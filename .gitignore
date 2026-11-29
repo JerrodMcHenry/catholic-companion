@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Generated Find a Parish dataset (OpenStreetMap, ODbL). Rebuild with: npm run parishes:build
+/public/parishes/
+/.parish-data/
