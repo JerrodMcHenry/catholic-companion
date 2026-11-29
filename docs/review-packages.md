@@ -282,3 +282,43 @@ None has been contacted.
 The questions: do they avoid encouraging scrupulosity or self-diagnosis, and do they point to appropriate pastoral, medical and civil help? **The bioethics and sexual-ethics lessons need pastoral review before release** (plan §14).
 
 **Package 10 additions:** the Peers translations on CCEL (*Dark Night*; *Way of Perfection*); Quo Primum on Papal Encyclicals; the Catholic Culture copy of the 1996 Eastern instruction.
+
+### Package 11 additions: subjects 4 and 14–16 (batch E6, 2026-11-29)
+
+**Who:**
+- a patristic and medieval scholar (Augustine, Anselm, Aquinas, Bonaventure);
+- a Newman scholar;
+- a historian of twentieth-century theology;
+- an ecumenist, ideally with an Orthodox reader and an Eastern Catholic reader;
+- a scholar of Catholic–Jewish relations, ideally with a Jewish reader;
+- a scholar of Islam, ideally with a Muslim reader;
+- a fundamental theologian;
+- a theologian familiar with feminist theology;
+- a historian or philosopher of science;
+- a philosopher of mind;
+- a scholar of AI ethics.
+
+None has been contacted.
+
+| # | Item | Questions | Priority | Required | Status |
+|---|---|---|---|---|---|
+| 11.35 | Subject 4: Augustine, Aquinas, Anselm, Bonaventure | Are the works, dates and arguments accurate? Is it clear what the Church adopted from each author and what remains one theological voice? Is the Aquinas reading path well chosen? | P0 | Corrections | Not started |
+| 11.36 | Subject 4: Newman and the twentieth-century masters | Are Newman, Gilson, Maritain, de Lubac, Congar and Ratzinger represented fairly, including the *Humani Generis* debate and the status of Ratzinger's writings? | P0 | Corrections | Not started |
+| 11.37 | Subject 14: ecumenism and the Christian East | Is every dialogue text's status correct (agreed statement, study document, joint or common declaration)? Are the Orthodox, Oriental Orthodox, Assyrian and Eastern Catholic positions fair in their own terms? Is the Palamas lesson balanced? | P0 | Corrections | Not started |
+| 11.38 | Subject 14: Protestant traditions, Judaism, Islam, other religions | Are other traditions represented by their own sources and without triumphalism? Is the teaching on the Jewish people (including *Gifts and Calling*) and on Islam precise? | P0 | Corrections | Not started |
+| 11.39 | Subject 15: apologetics and contemporary challenges | Are opposing arguments stated at full strength? Are claims about the historical Jesus and the Resurrection measured? Is the authority lesson accurate about infallibility? | P0 | Corrections | Not started |
+| 11.40 | Subject 15: feminist theology | Are the history, approaches, diversity, contributions and criticisms accurate and fair? Is scholarship distinguished from advocacy? Are the CDF 2004 and USCCB 2011 documents described within their scope? | P0 | Corrections | Not started |
+| 11.41 | Subject 16: science, mind and AI | Is the science current and correctly separated from hypothesis, philosophy, teaching, prudential judgment and speculation? Are the Galileo, evolution and AI lessons accurate? Is *Magnifica Humanitas* represented faithfully? | P0 | Corrections | Not started |
+| 11.42 | The 139 E6 references marked "Relevant section reviewed" | Do the cited passages support the lessons? | P1 | Confirm | Not started |
+
+**Package 1 (pastoral) and package 8 (safeguarding) additions:**
+- the pastoral notes on doubt (atheism lesson), suffering (evil lesson) and AI companionship (with 988 and findahelpline.com);
+- the Shoah content notice on the lesson on the Jewish people.
+
+The question: are they accurate, compassionate and appropriately directive toward pastoral and professional help?
+
+**Package 10 additions:**
+- Galileo's *Letter to the Grand Duchess Christina* on Fordham (copyright status uncertain, per Fordham);
+- the Maritain Center's online books (rights not stated);
+- the St Andrews Encyclopaedia articles (CC BY-NC);
+- the *Pensées* (Trotter) and *Orthodoxy* on CCEL (public domain per CCEL).

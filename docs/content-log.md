@@ -1462,3 +1462,25 @@ quiet prayer is documented as a gap.
   - the abuse-reporting notice corrected;
   - the states-of-life teaching completed.
 - **Status:** Draft. Review items 11.28–11.34 added, with pastoral and safeguarding review of the sensitive lessons.
+
+## Batch E6: Advanced Catholic Studies, subjects 4 and 14–16 (2026-11-29)
+
+- **Published:**
+  - Subject 4, Reading the Masters (12 lessons);
+  - Subject 14, Ecumenism, Eastern Orthodoxy and World Religions (12);
+  - Subject 15, Apologetics and the Evangelization of Culture (12);
+  - Subject 16, Faith, Science, Technology and AI (10).
+- **In all:** 46 lessons in 18 modules. All 17 subjects are now published: 216 lessons in 77 modules.
+- **Resources:** 271 used, 95 of them new. 139 references section-reviewed. The cumulative total is 1,066 unique resources.
+- **Deferred commitments completed:** Palamas and theosis; the Eastern Catholic Churches (ecclesial and ecumenical); feminist theology.
+- **Current documents added:** *Antiqua et Nova* (2025); *Magnifica Humanitas* (2026); the DDF notes *A Journey of Hope* and *Venite ad me* (2026).
+- **Pastoral care:** three pastoral notes and one content notice.
+- **Paid courses:** none added.
+- **Corrections before reporting:**
+  - three duplicate resources replaced by existing ones;
+  - section labels narrowed to the passages actually read;
+  - Galileo lesson corrected against John Paul II's 1992 address;
+  - two citations corrected (*Unitatis Redintegratio* 3 and 22);
+  - an unsupported claim removed;
+  - stale "philosophy only" copy on /learn and /learn/studies corrected.
+- **Status:** Draft. Review items 11.35–11.42 added, with pastoral, safeguarding and permissions additions.

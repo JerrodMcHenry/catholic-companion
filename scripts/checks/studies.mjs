@@ -22,7 +22,7 @@ const byId = new Map(C.resources.map((r) => [r.id, r]));
 const lessonHref = (l) => `/learn/studies/${l.subject.slug}/${l.lesson.slug}`;
 
 // 1. Content.
-ok(publishedSubjects.map((x) => x.number).join() === "0,1,2,3,5,6,7,9,10,11,8,12,13" && lessonSequence.length >= 165, `E2–E5 publish subjects 0–3 and 5–13 (${publishedSubjects.map((x) => x.number)}) with ${lessonSequence.length} lessons`);
+ok(publishedSubjects.map((x) => x.number).join() === "0,1,2,3,5,6,7,9,10,11,8,12,13,4,14,15,16" && publishedSubjects.length === studiesSubjects.length && lessonSequence.length >= 210, `E2–E6 publish all 17 subjects in study order (${publishedSubjects.map((x) => x.number)}) with ${lessonSequence.length} lessons`);
 for (const x of publishedSubjects) for (const m of x.modules) {
   const free = m.lessons.every((l) => l.resources.some((r) => r.role === "start") && l.resources.some((r) => ["core", "primary"].includes(r.role)));
   ok(free, `${x.slug}/${m.id}: every lesson has a free start and a free core or primary resource`);
@@ -62,6 +62,13 @@ for (const slug of ["conscience-and-its-formation", "sin-responsibility-mercy", 
 ok(Boolean(lessonSequence.find((l) => l.lesson.slug === "discernment-and-direction")?.lesson.resources.some((r) => r.id === "catholic-bishop-abuse-reporting")), "the spiritual-direction lesson links abuse reporting");
 // E4 closeout: the approved pastoral notes stay on the lessons where doctrines can cause fear or scrupulosity.
 for (const slug of ["purgatory-hell-and-hope", "predestination-grace-freedom"]) ok(Boolean(lessonSequence.find((l) => l.lesson.slug === slug)?.lesson.pastoralNote), `${slug} carries its pastoral note`);
+// E6: the four final subjects keep their approved modules; sensitive lessons keep their notes; the AI lesson shows crisis lines.
+for (const [n, k] of [[4, 5], [14, 5], [15, 4], [16, 4]]) { const x = publishedSubjects.find((s) => s.number === n); ok(Boolean(x?.overview && x?.prerequisites && x.modules?.length === k), `subject ${n} is published with an overview, prerequisites and ${k} modules`); }
+for (const slug of ["atheism-agnosticism-epistemology", "evil-suffering-hope", "antiqua-et-nova"]) ok(Boolean(lessonSequence.find((l) => l.lesson.slug === slug)?.lesson.pastoralNote), `${slug} carries its pastoral note`);
+{ const j = lessonSequence.find((l) => l.lesson.slug === "church-and-jewish-people")?.lesson; ok(Boolean(j?.contentNote?.includes("Shoah")), "the lesson on the Jewish people keeps its content note on the Shoah"); }
+{ const ai = lessonSequence.find((l) => l.lesson.slug === "antiqua-et-nova")?.lesson; ok(Boolean(ai?.pastoralNote?.includes("988") && ai.pastoralNote.includes("findahelpline.com")), "the AI lesson's pastoral note shows crisis lines"); }
+// E6: deferred commitments are kept: Palamas and theosis, the Eastern Catholic Churches (ecclesial), feminist theology.
+for (const slug of ["palamas-and-theosis", "eastern-catholic-churches-ecclesial", "feminist-theology"]) ok(lessonSequence.some((l) => l.lesson.slug === slug), `the deferred lesson ${slug} is published`);
 for (const n of [9, 10, 11]) { const x = publishedSubjects.find((s) => s.number === n); ok(Boolean(x?.overview && x?.prerequisites && x.modules?.length === 4), `subject ${n} is published with an overview, prerequisites and four modules`); }
 // YouTube transcripts cannot be retrieved for review, so no YouTube recording may be marked as section-reviewed.
 for (const { lesson: l } of lessonSequence) for (const ref of l.resources) if (ref.reviewed) ok(!/youtube\.com|youtu\.be/.test(byId.get(ref.id)?.url ?? ""), `${l.slug}: ${ref.id} is a YouTube recording and cannot be marked reviewed`);
@@ -171,6 +178,18 @@ for (const [q, slug] of [
   ["liberation theology", "liberation-theology"],
   ["euthanasia palliative care", "end-of-life"],
   ["theology of the body", "marriage-and-sexuality"],
+  ["Augustine's Confessions", "augustine-confessions"],
+  ["City of God two cities", "augustine-city-of-god"],
+  ["Grammar of Assent", "newman-grammar-of-assent"],
+  ["de Lubac Congar ressourcement", "ressourcement-de-lubac-congar"],
+  ["Palamas essence energies", "palamas-and-theosis"],
+  ["Unitatis Redintegratio ecumenism", "catholic-principles-of-ecumenism"],
+  ["Nostra Aetate", "interreligious-dialogue"],
+  ["feminist theology", "feminist-theology"],
+  ["religious pluralism", "religious-pluralism"],
+  ["Galileo", "the-galileo-case"],
+  ["Antiqua et Nova artificial intelligence", "antiqua-et-nova"],
+  ["transhumanism", "transhumanism-and-enhancement"],
 ]) ok(top(q).some((h) => h.endsWith(`/${slug}`)), `search "${q}" finds the lesson in the top 5 (got ${top(q).join(", ")})`);
 for (const [q, href] of [["does God exist", "/topic/does-god-exist"], ["what is the Trinity", "/topic/what-is-the-trinity"], ["problem of evil", "/topic/problem-of-evil"], ["what is truth", "/topic/what-is-truth"], ["Council of Nicaea", "/topic/council-of-nicaea"], ["what is the Bible", "/topic/what-is-the-bible"], ["sola scriptura", "/topic/sola-scriptura"], ["papal infallibility", "/topic/papal-infallibility"]])
   ok(top(q, 1)[0] === href, `search "${q}" still puts ${href} first (got ${top(q, 1)[0]})`);

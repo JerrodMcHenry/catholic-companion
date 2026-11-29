@@ -1363,3 +1363,39 @@ The 3G time now exceeds 8 seconds, which strengthens the case for decision D8.
 **Limitations:**
 - No authorized free Eastern Catholic catechism was confirmed (a pirated copy was rejected).
 - Video captions are unavailable.
+
+## Update: Advanced Catholic Studies, batch E6: subjects 4 and 14–16 (2026-11-29)
+
+E6 is implemented and awaiting the owner's approval. **All 17 subjects are now written, but none has had qualified academic review. The curriculum is not approved, and the site is not ready for public release. All earlier blockers remain open.** Nothing was deployed or purchased, no account was created, and no reviewer was contacted.
+
+**Content:** 46 lessons in 18 modules (subjects 4 and 14–16), with a complete free path in every module. The curriculum now has 216 lessons in 77 modules and uses 1,066 resources.
+
+**Pastoral and safeguarding:**
+- **Notes:** three pastoral notes (doubt; suffering; AI companionship, with 988 and findahelpline.com) and one content notice (the Shoah). Checks keep them in place.
+- **Unchanged:** crisis-search exclusion of all study pages and the 72 held recordings.
+- **Review required:** the comparative-religion lessons need review by readers from those traditions (package 11, items 11.37–11.38).
+
+**Current documents:** *Antiqua et Nova* (2025), *Magnifica Humanitas* (2026), and the 2026 DDF notes *A Journey of Hope* and *Venite ad me* were checked on vatican.va on 2026-11-29. AI teaching may develop, so this needs re-checking before release.
+
+**Verification:**
+- **Code:** lint and typecheck clean; unit tests pass (44/44); 499 pages build.
+- **Content checks:** safety 70/70, held 72/72, saints 895/895, learning 355/355, studies 17,610/17,610.
+- **Links:** 248/248 E6 links live (two confirmed in a browser).
+- **Layout:** 208 page views at 390 and 1280 px, light and dark, with no problems found.
+- **Search:** 32/32 cold loads succeed (slow 4G median 4.25 s; 3G median 8.59 s; queries 6–10 ms).
+- **Payload:** 478 KB gzipped.
+
+**Fresh static export** (a scratch copy with `output: "export"` only):
+- 14,161 files: 11,135 parish data files and 3,026 application files;
+- 154.9 MB (213 MB on disk);
+- largest file 2.6 MB;
+- about 29% under Cloudflare Pages' 20,000-file limit.
+
+The application file count has roughly doubled since Phase 8, because pages now also emit segment files. The 3G search time (8.6 s) and the export file count both belong to final technical optimization (D8, D1), which has not begun.
+
+**Permissions (package 10), added:** the Galileo letter on Fordham; the Maritain Center's online books; the St Andrews articles; the CCEL *Pensées* and *Orthodoxy*.
+
+**Limitations:**
+- No free translation of *On Free Choice of the Will* or the *Itinerarium*, and no free Gilson, Congar or Palamas texts.
+- No openable Pentecostal statement of faith.
+- Video captions remain unavailable.

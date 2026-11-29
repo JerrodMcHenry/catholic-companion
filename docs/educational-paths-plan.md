@@ -1,6 +1,6 @@
 # Educational Paths & Catholic Studies: plan
 
-**Status:** plan **approved by the owner** with the decisions below (2026-11-28). **E1–E4 approved and committed. E5 (subjects 12–13) implemented (2026-11-28), awaiting approval.** E6 not started.
+**Status:** plan **approved by the owner** with the decisions below (2026-11-28). **E1–E5 approved and committed. E6 (subjects 4 and 14–16) implemented (2026-11-29), awaiting approval.** All 17 subjects are now written; none has had qualified academic review, and the curriculum is not approved for release. Final curriculum reconciliation and technical optimization have not begun.
 - No account was created, nothing was purchased, and no institution or reviewer was contacted.
 - Resource checks are automated access checks (§10). They are not academic or theological review, and nothing here has had qualified review.
 
@@ -283,7 +283,7 @@ No new dependencies and no new client JavaScript.
 | Liberation theology | Subject 13, Catholic social teaching | E5 |
 | Feminist theology | Subject 15, contemporary challenges (cross-references from Subjects 3 and 11) | E6 |
 
-## Batch E5: Sacraments, liturgy and spirituality; moral theology, social teaching and bioethics (subjects 12–13), implemented 2026-11-28, awaiting approval
+## Batch E5: Sacraments, liturgy and spirituality; moral theology, social teaching and bioethics (subjects 12–13), implemented 2026-11-28, approved and committed
 
 **Published:** 2 subjects, 10 modules, 36 lessons (23 intermediate, 13 advanced). **Cumulative:** 13 subjects, 59 modules, 170 lessons.
 
@@ -327,6 +327,95 @@ Still reserved for E6: Palamas and the essence–energies distinction; the Easte
 - 3G: 16/16 runs succeed, median 8.27 s.
 - Queries: 6–8 ms.
 - Static export: about 13,330 files, estimated.
+
+## Batch E6: Reading the Masters; ecumenism and religions; apologetics; faith, science and AI (subjects 4 and 14–16), implemented 2026-11-29, awaiting approval
+
+**Published:** 4 subjects, 18 modules, 46 lessons (21 intermediate, 25 advanced). **Cumulative:** all 17 subjects, 77 modules, 216 lessons.
+
+| Subject | Modules | Lessons |
+|---|---|---|
+| 4 Reading the Masters | Augustine · Aquinas: The Summa and Its Sources · Anselm and Bonaventure · Newman: Development and Assent · Twentieth-Century Masters | 12 |
+| 14 Ecumenism, Eastern Orthodoxy and World Religions | Ecumenism · The Christian East · Protestant Traditions · Judaism and Islam · Other Religions and Interreligious Dialogue | 12 |
+| 15 Apologetics and the Evangelization of Culture | The History of Apologetics · Classical Arguments and the Challenge of Atheism · Responding to Contemporary Challenges · Evangelization and Culture | 12 |
+| 16 Faith, Science, Technology and AI | Faith and Reason: Fides et Ratio · Science and Theology · Philosophy of Mind and the Soul · Artificial Intelligence and Human Nature | 10 |
+
+**Departure for approval:** Subject 15 adds "The Case for the Church: Authority and Its Limits", because the checklist names Catholic authority. The Aquinas module has two lessons and does not repeat Subject 1's lesson on the Summa.
+
+**Deferred commitments, all completed:**
+- Palamas and the essence–energies distinction ("Theosis and Gregory Palamas");
+- the Eastern Catholic Churches in their ecclesial and ecumenical aspects;
+- feminist theology ("Feminist Theology and Catholic Teaching": history, approaches, diversity, contributions, criticisms, relationship to Catholic teaching, and scholarship distinguished from advocacy).
+
+**Architecture:** no change and no new dependency. Four curriculum files; resources appended; checks updated. Copy that still said only the philosophy subjects were available was corrected on /learn and /learn/studies.
+
+**Resources (E6):**
+- 271 used, cited 329 times;
+- 95 new registry entries;
+- 176 existing entries reused: 137 already used in earlier lessons and 39 used in a lesson for the first time;
+- 139 references section-reviewed;
+- no new paid course;
+- 12 new optional books.
+
+**Pastoral care:**
+- three pastoral notes: doubt; suffering; AI companionship, with 988 and findahelpline.com;
+- one content notice: the Shoah.
+
+**Search and size (final E6 baseline):**
+- Search data: 1.96 MB raw (2,302 entries when measured; 2,304 after the final two additions).
+- Search page: 478 KB gzipped.
+- Pages: 499.
+- Slow 4G: 16/16 runs succeed, median 4.25 s.
+- 3G: 16/16 runs succeed, median 8.59 s.
+- Queries: 6–10 ms.
+- Fresh static export (scratch copy): 14,161 files (11,135 parish data and 3,026 application files), 154.9 MB.
+
+### Preliminary reconciliation of all 17 subjects (2026-11-29)
+
+| # | Subject | Batch | Modules | Lessons | References |
+|---|---|---|---|---|---|
+| 0 | Introduction to Catholic Studies | E2 | 4 | 7 | 44 |
+| 1 | Logic, Knowledge and the History of Philosophy | E2 | 5 | 17 | 103 |
+| 2 | Being, Nature and God | E2 | 4 | 14 | 88 |
+| 3 | The Human Person, Ethics and Natural Law | E2 | 4 | 12 | 83 |
+| 4 | Reading the Masters | E6 | 5 | 12 | 103 |
+| 5 | Sacred Scripture | E3 | 6 | 15 | 96 |
+| 6 | Revelation, Tradition and the Magisterium | E3 | 4 | 7 | 42 |
+| 7 | Early Christianity and the Church Fathers | E3 | 5 | 11 | 70 |
+| 8 | Church History and the Ecumenical Councils | E3 | 5 | 10 | 66 |
+| 9 | God, Trinity and Christ | E4 | 4 | 14 | 137 |
+| 10 | Creation, Grace, Salvation and the Last Things | E4 | 4 | 14 | 138 |
+| 11 | Church, Mary and the Saints | E4 | 4 | 13 | 91 |
+| 12 | Sacraments, Liturgy and Spiritual Theology | E5 | 5 | 18 | 155 |
+| 13 | Moral Theology, Social Teaching and Bioethics | E5 | 5 | 18 | 117 |
+| 14 | Ecumenism, Eastern Orthodoxy and World Religions | E6 | 5 | 12 | 88 |
+| 15 | Apologetics and the Evangelization of Culture | E6 | 4 | 12 | 79 |
+| 16 | Faith, Science, Technology and AI | E6 | 4 | 10 | 59 |
+| | **Total** | | **77** | **216** | **1,559** |
+
+**Checks:**
+- **Every approved module is implemented.** Every module has a complete free path, enforced at build time and by `npm run check`.
+- **Navigation, search and Saved work:** checked for every lesson by `check:studies`, plus a live browser test of search and Saved.
+- **Foundations and Advanced remain distinct.** All 225 topics are intact.
+
+**Resource counts (methodology):**
+
+| Measure | E5 | E6 (final) |
+|---|---|---|
+| Unique resources used by lessons | 932 | **1,066** |
+| Study registry entries (new resources created for Advanced Studies) | 787 | **882** (+95) |
+| Existing general-registry resources reused | 145 | **184** |
+| Resources used in two or more subjects | 103 | **223** |
+| Lesson–resource references | 1,230 | **1,559** |
+| References with the relevant section reviewed | 560 | **699** |
+| Optional paid courses | 5 | 5 |
+
+The earlier projection of 900–960 resources was exceeded (1,066), as expected from the Catechism and Summa section entries. The planning range was an estimate, not a quota.
+
+**Open items for final curriculum reconciliation (not begun):**
+- remaining free-text gaps (*On Free Choice of the Will*, the *Itinerarium*, Gilson, Congar, Palamas, a Pentecostal statement);
+- *In Unitate Fidei* (2025) as a candidate resource;
+- 89 multi-page Catechism labels in E2–E3, which are deliberate but could be split;
+- the search payload (D8).
 
 ## 1. Mission and educational philosophy
 

@@ -1,6 +1,6 @@
 // Advanced Catholic Studies: the approved subject framework (docs/educational-paths-plan.md §4). A subject is
 // "in preparation" until its modules and lessons are written (content/curriculum/), verified and approved; only
-// then does it get pages. Nothing is presented as finished before it is. Batches: E2 = subjects 0–3; E3 = subjects 5–8; E4 = subjects 9–11; E5 = subjects 12–13.
+// then does it get pages. Nothing is presented as finished before it is. Batches: E2 = subjects 0–3; E3 = subjects 5–8; E4 = subjects 9–11; E5 = subjects 12–13; E6 = subjects 4 and 14–16.
 
 import type { Level } from "./types";
 import { introduction } from "./curriculum/introduction";
@@ -16,6 +16,10 @@ import { creationGraceSalvation } from "./curriculum/creation-grace-salvation";
 import { churchMarySaints } from "./curriculum/church-mary-saints";
 import { sacramentsLiturgySpirituality } from "./curriculum/sacraments-liturgy-spirituality";
 import { moralTheologySocialTeaching } from "./curriculum/moral-theology-social-teaching";
+import { readingTheMasters } from "./curriculum/reading-the-masters";
+import { ecumenismOrthodoxyReligions } from "./curriculum/ecumenism-orthodoxy-religions";
+import { apologeticsEvangelization } from "./curriculum/apologetics-evangelization";
+import { faithScienceTechnology } from "./curriculum/faith-science-technology";
 
 export type StudiesPart = { id: string; title: string; description: string };
 
@@ -78,7 +82,7 @@ export const studiesSubjects: StudiesSubject[] = [
   { number: 1, slug: "logic-knowledge-history-of-philosophy", title: "Logic, Knowledge and the History of Philosophy", part: "philosophy", status: "published", description: "Logic, the philosophy of knowledge, and the history of philosophy from Plato and Aristotle to today.", ...logicKnowledge },
   { number: 2, slug: "being-nature-and-god", title: "Being, Nature and God", part: "philosophy", status: "published", description: "Philosophy of nature, metaphysics, natural theology and the philosophy of religion.", ...beingNatureGod },
   { number: 3, slug: "human-person-ethics-natural-law", title: "The Human Person, Ethics and Natural Law", part: "philosophy", status: "published", description: "Philosophical anthropology, virtue, natural law and the common good.", ...humanPerson },
-  { number: 4, slug: "reading-the-masters", title: "Reading the Masters", part: "philosophy", status: "in-preparation", description: "Close reading of Augustine, Aquinas, Anselm, Bonaventure, Newman and the great twentieth-century theologians." },
+  { number: 4, slug: "reading-the-masters", title: "Reading the Masters", part: "philosophy", status: "published", description: "Close reading of Augustine, Aquinas, Anselm, Bonaventure, Newman and the great twentieth-century theologians.", ...readingTheMasters },
   { number: 5, slug: "sacred-scripture", title: "Sacred Scripture", part: "sources", status: "published", description: "Inspiration and interpretation, the Old and New Testaments, and biblical theology.", ...scripture },
   { number: 6, slug: "revelation-tradition-magisterium", title: "Revelation, Tradition and the Magisterium", part: "sources", status: "published", description: "Fundamental theology: revelation and faith, Tradition and the development of doctrine, and the Church's teaching office.", ...revelation },
   { number: 7, slug: "early-christianity-church-fathers", title: "Early Christianity and the Church Fathers", part: "sources", status: "published", description: "The apostolic Fathers, the martyrs, the great Fathers of East and West, and early monasticism.", ...fathers },
@@ -88,9 +92,9 @@ export const studiesSubjects: StudiesSubject[] = [
   { number: 11, slug: "church-mary-saints", title: "Church, Mary and the Saints", part: "systematic", status: "published", description: "Ecclesiology, the papacy and the bishops, Mariology, and the communion of saints.", ...churchMarySaints },
   { number: 12, slug: "sacraments-liturgy-spirituality", title: "Sacraments, Liturgy and Spiritual Theology", part: "worship-life", status: "published", description: "Sacramental and liturgical theology, the Eucharist, and the great spiritual traditions.", ...sacramentsLiturgySpirituality },
   { number: 13, slug: "moral-theology-social-teaching", title: "Moral Theology, Social Teaching and Bioethics", part: "worship-life", status: "published", description: "The foundations of moral theology, virtue and law, Catholic social teaching, and bioethics.", ...moralTheologySocialTeaching },
-  { number: 14, slug: "ecumenism-orthodoxy-religions", title: "Ecumenism, Eastern Orthodoxy and World Religions", part: "world", status: "in-preparation", description: "Christian unity, the Christian East, Protestant traditions, Judaism, Islam and interreligious dialogue." },
-  { number: 15, slug: "apologetics-evangelization", title: "Apologetics and the Evangelization of Culture", part: "world", status: "in-preparation", description: "The history and methods of apologetics, contemporary challenges, and evangelization." },
-  { number: 16, slug: "faith-science-technology", title: "Faith, Science, Technology and AI", part: "world", status: "in-preparation", description: "Faith and reason, science and theology, the philosophy of mind, and artificial intelligence." },
+  { number: 14, slug: "ecumenism-orthodoxy-religions", title: "Ecumenism, Eastern Orthodoxy and World Religions", part: "world", status: "published", description: "Christian unity, the Christian East, Protestant traditions, Judaism, Islam and interreligious dialogue.", ...ecumenismOrthodoxyReligions },
+  { number: 15, slug: "apologetics-evangelization", title: "Apologetics and the Evangelization of Culture", part: "world", status: "published", description: "The history and methods of apologetics, contemporary challenges, and evangelization.", ...apologeticsEvangelization },
+  { number: 16, slug: "faith-science-technology", title: "Faith, Science, Technology and AI", part: "world", status: "published", description: "Faith and reason, science and theology, the philosophy of mind, and artificial intelligence.", ...faithScienceTechnology },
 ];
 
 // The recommended order (philosophy first, as Catholic programs require); learners may start anywhere.

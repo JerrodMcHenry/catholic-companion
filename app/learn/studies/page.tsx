@@ -25,9 +25,9 @@ export default function StudiesPage() {
       </p>
 
       <div role="note" className="mt-6 rounded-2xl border border-feature-line bg-feature px-5 py-4 leading-relaxed text-ink">
-        <p className="font-semibold">A curriculum in progress</p>
+        <p className="font-semibold">A curriculum awaiting review</p>
         <p className="mt-1">
-          The introduction and philosophy subjects are available; the others are being prepared. Lessons were prepared with
+          All seventeen subjects are now available as a first edition. Lessons were prepared with
           AI-assisted research and have not yet been reviewed by qualified scholars. New to the faith? Begin with{" "}
           <Link href="/learn/foundations" className="font-medium text-feature-ink underline underline-offset-2">Foundations of the Catholic Faith</Link>.
         </p>
