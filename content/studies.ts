@@ -1,6 +1,6 @@
 // Advanced Catholic Studies: the approved subject framework (docs/educational-paths-plan.md §4). A subject is
 // "in preparation" until its modules and lessons are written (content/curriculum/), verified and approved; only
-// then does it get pages. Nothing is presented as finished before it is. Batches: E2 = subjects 0–3; E3 = subjects 5–8.
+// then does it get pages. Nothing is presented as finished before it is. Batches: E2 = subjects 0–3; E3 = subjects 5–8; E4 = subjects 9–11.
 
 import type { Level } from "./types";
 import { introduction } from "./curriculum/introduction";
@@ -11,6 +11,9 @@ import { scripture } from "./curriculum/scripture";
 import { revelation } from "./curriculum/revelation";
 import { fathers } from "./curriculum/fathers";
 import { churchHistory } from "./curriculum/church-history";
+import { godTrinityChrist } from "./curriculum/god-trinity-christ";
+import { creationGraceSalvation } from "./curriculum/creation-grace-salvation";
+import { churchMarySaints } from "./curriculum/church-mary-saints";
 
 export type StudiesPart = { id: string; title: string; description: string };
 
@@ -40,6 +43,7 @@ export type StudiesLesson = {
   terms?: { term: string; meaning: string }[]; // Unfamiliar words, explained without losing precision.
   teaching?: string; // What is Church teaching here, and what is philosophical argument or open debate.
   contentNote?: string; // A short, factual notice when sources describe violence or other distressing matters.
+  pastoralNote?: string; // A short pastoral word where a doctrine can cause fear or scrupulosity (approved wording; package 8).
   resources: LessonResource[];
   related?: string[]; // Existing topic slugs.
 };
@@ -77,9 +81,9 @@ export const studiesSubjects: StudiesSubject[] = [
   { number: 6, slug: "revelation-tradition-magisterium", title: "Revelation, Tradition and the Magisterium", part: "sources", status: "published", description: "Fundamental theology: revelation and faith, Tradition and the development of doctrine, and the Church's teaching office.", ...revelation },
   { number: 7, slug: "early-christianity-church-fathers", title: "Early Christianity and the Church Fathers", part: "sources", status: "published", description: "The apostolic Fathers, the martyrs, the great Fathers of East and West, and early monasticism.", ...fathers },
   { number: 8, slug: "church-history-councils", title: "Church History and the Ecumenical Councils", part: "sources", status: "published", description: "From the early councils to the Second Vatican Council.", ...churchHistory },
-  { number: 9, slug: "god-trinity-christ", title: "God, Trinity and Christ", part: "systematic", status: "in-preparation", description: "The Triune God, the development of Trinitarian doctrine, Christology and the Holy Spirit." },
-  { number: 10, slug: "creation-grace-salvation", title: "Creation, Grace, Salvation and the Last Things", part: "systematic", status: "in-preparation", description: "Creation and the human person, sin and grace, redemption, and eschatology." },
-  { number: 11, slug: "church-mary-saints", title: "Church, Mary and the Saints", part: "systematic", status: "in-preparation", description: "Ecclesiology, the papacy and the bishops, Mariology, and the communion of saints." },
+  { number: 9, slug: "god-trinity-christ", title: "God, Trinity and Christ", part: "systematic", status: "published", description: "The Triune God, the development of Trinitarian doctrine, Christology and the Holy Spirit.", ...godTrinityChrist },
+  { number: 10, slug: "creation-grace-salvation", title: "Creation, Grace, Salvation and the Last Things", part: "systematic", status: "published", description: "Creation and the human person, sin and grace, redemption, and eschatology.", ...creationGraceSalvation },
+  { number: 11, slug: "church-mary-saints", title: "Church, Mary and the Saints", part: "systematic", status: "published", description: "Ecclesiology, the papacy and the bishops, Mariology, and the communion of saints.", ...churchMarySaints },
   { number: 12, slug: "sacraments-liturgy-spirituality", title: "Sacraments, Liturgy and Spiritual Theology", part: "worship-life", status: "in-preparation", description: "Sacramental and liturgical theology, the Eucharist, and the great spiritual traditions." },
   { number: 13, slug: "moral-theology-social-teaching", title: "Moral Theology, Social Teaching and Bioethics", part: "worship-life", status: "in-preparation", description: "The foundations of moral theology, virtue and law, Catholic social teaching, and bioethics." },
   { number: 14, slug: "ecumenism-orthodoxy-religions", title: "Ecumenism, Eastern Orthodoxy and World Religions", part: "world", status: "in-preparation", description: "Christian unity, the Christian East, Protestant traditions, Judaism, Islam and interreligious dialogue." },

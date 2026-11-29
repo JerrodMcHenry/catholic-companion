@@ -1419,3 +1419,29 @@ quiet prayer is documented as a gap.
   - The single year (1442) was removed. The id is unchanged, so saved bookmarks keep working.
   - Usages checked: the topic "The Books of the Catholic Bible" (its text names the Copts bull) and the lesson "The Filioque Controversy" (section: the decree of union with the Greeks, Session 6).
   - The permissions flag (Tanner translation) is preserved.
+
+## Batch E4: Advanced Catholic Studies, subjects 9–11 (2026-11-28)
+
+- **Published:**
+  - Subject 9, God, Trinity and Christ (12 lessons);
+  - Subject 10, Creation, Grace, Salvation and the Last Things (13 lessons);
+  - Subject 11, Church, Mary and the Saints (13 lessons).
+- **In all:** 38 lessons in 12 modules, built on the E2 and E3 lesson format.
+- **Resources:** 252 used, 192 of them new. 198 references section-reviewed.
+- **Corrections made before reporting:**
+  - eight duplicate resources replaced by existing registry entries;
+  - a held recording (Aquinas 101, "Angels and Demons") caught by the held-resource check and removed;
+  - unverified claims removed or rewritten (detail in `docs/evidence/studies.md`).
+- **Status:** Draft. Review items 11.18–11.24 added to package 11.
+
+## E4 closeout (2026-11-28)
+
+- **Added lessons:** "The Mysteries of Christ's Life" and "The Resurrection of Jesus Christ" (Subject 9); "Predestination, Grace and Human Freedom" (Subject 10).
+  - 58 references, 43 of them section-reviewed.
+  - 50 resources new to the curriculum.
+- **Pastoral notes:** a new `pastoralNote` field, with approved wording on the hell and predestination lessons.
+- **Paid courses:** two optional Notre Dame STEP courses added (Ecclesiology; Creation).
+- **OAPEN:** Shoemaker's book confirmed (CC BY-NC-ND 4.0).
+- **Bible wording:** NABRE wording quoted in seven places across E4 lessons was replaced by paraphrase.
+- **Coverage:** placements for the remaining gaps (Palamas, laity and religious life, Eastern Catholic Churches, liberation and feminist theologies) documented in the plan.
+- **Status:** Draft. Review items 11.25–11.27 added; pastoral-note review added to packages 1 and 8.

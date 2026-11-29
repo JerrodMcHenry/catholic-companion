@@ -70,6 +70,12 @@ export default async function LessonPage({ params }: PageProps<"/learn/studies/[
           {lesson.contentNote}
         </p>
       )}
+      {lesson.pastoralNote && (
+        <p role="note" className="mt-4 rounded-xl border border-line bg-tint px-4 py-3 text-base leading-relaxed text-ink">
+          <span className="font-semibold">Pastoral note: </span>
+          {lesson.pastoralNote}
+        </p>
+      )}
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <section aria-labelledby="why-title" className="rounded-2xl border border-line bg-card p-5">

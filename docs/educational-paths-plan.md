@@ -1,6 +1,6 @@
 # Educational Paths & Catholic Studies: plan
 
-**Status:** plan **approved by the owner** with the decisions below (2026-11-28). **E1 and E2 approved and committed. E3 (subjects 5–8) conditionally approved; closeout complete (2026-11-28), awaiting the owner's Git checkpoint.** E4–E6 not started.
+**Status:** plan **approved by the owner** with the decisions below (2026-11-28). **E1–E3 approved and committed. E4 (subjects 9–11) conditionally approved; theological coverage closeout complete (2026-11-28), awaiting the owner's Git checkpoint.** E5–E6 not started.
 - No account was created, nothing was purchased, and no institution or reviewer was contacted.
 - Resource checks are automated access checks (§10). They are not academic or theological review, and nothing here has had qualified review.
 
@@ -202,6 +202,86 @@ Six further corrections were found while checking sections (`docs/evidence/studi
 - The failed slow-4G run traced to a real defect: text typed into the static fallback search box before the interactive search mounted was discarded. All 32 test loads failed before the fix; 32 of 32 succeed after it.
 - The fix is one change in `components/search.tsx`.
 - Results ready: median 3.87 s on slow 4G (worst 3.88 s), 7.83 s on 3G (worst 7.85 s). Subsequent queries: 6–8 ms.
+
+## Batch E4: Systematic theology (subjects 9–11), implemented 2026-11-28, awaiting approval
+
+**Published:** 3 subjects, 12 modules, 38 lessons (1 foundational, 23 intermediate, 14 advanced). **Cumulative:** 11 subjects, 49 modules, 131 lessons.
+
+| Subject | Modules | Lessons |
+|---|---|---|
+| 9 God, Trinity and Christ | The Triune God · Trinitarian Theology: The Fathers and Today · Christology · The Holy Spirit | 12 |
+| 10 Creation, Grace, Salvation and the Last Things | Creation and the Human Person · Sin and Grace · Redemption and Salvation · The Last Things | 13 |
+| 11 Church, Mary and the Saints | The Mystery of the Church · Peter, the Pope and the Bishops · Mary: Dogmas, Devotion and Private Revelation · The Communion of Saints | 13 |
+
+**Scope:**
+- The modules follow §4 exactly.
+- Lessons that touch E3 material develop the theology rather than repeat the history: Christology, the procession of the Spirit (building on the E3 filioque lesson) and the primacy.
+- Subject 11's Mariology module has four lessons, because private revelation is treated separately, as §4 names it.
+
+**Architecture:** no change. Lessons are data only:
+- three new `content/curriculum/` files;
+- resources appended to `content/resources-studies.ts`;
+- subjects 9–11 published in `content/studies.ts`;
+- check updates in `scripts/checks/learning.mjs` and `scripts/checks/studies.mjs`.
+
+No new dependencies and no new client JavaScript.
+
+**Resources:**
+- E4 uses 252 resources (192 new, 60 reused: 22 from E2–E3, 38 from the shared registry).
+- The cumulative total is 683 (585 new study resources, 98 reused).
+- **Access (cumulative):**
+  - open access (copyrighted, free to read): 408;
+  - public domain: 192;
+  - openly licensed: 25;
+  - free with registration: 2;
+  - commercial books (buy or borrow): 55;
+  - paid course: 1 (optional; Notre Dame STEP Christology, $99, verified 2026-11-28).
+- **Verification:**
+  - Availability is checked for all.
+  - The relevant section was reviewed for 319 references (198 of them in E4).
+  - No substantive or qualified academic review has been done.
+  - Limitations: the Joint Declaration PDF; OAPEN could not be re-checked; YouTube captions.
+
+**Resource projection:**
+- E2–E4 used 585 new resources over 131 lessons (4.5 per lesson).
+- About 70 remaining lessons (subjects 4 and 12–16) at 3–3.5 each would add about 210–245, giving **about 800–830 new resources in total**.
+- That is within the 650–850 planning range but near its top. It is a projection, not a quota.
+
+**Search and size:**
+- Search data: 1.69 MB raw (+7.5% since E3).
+- Search page: 432 KB gzipped.
+- Pages: 408 (+41).
+- Slow 4G: 16/16 runs succeed, results ready in a median 3.98 s (E3: 3.87 s).
+- 3G: 16/16 runs succeed, median 8.04 s (E3: 7.83 s).
+- Queries: 6–8 ms.
+- Static export: about 13,150 files, estimated; about 13,500 projected at completion, against the 20,000 limit.
+
+### E4 closeout (2026-11-28)
+
+**Added lessons:** three lessons, bringing E4 to 41 lessons and the cumulative total to **134 lessons** in 49 modules:
+- "The Mysteries of Christ's Life" (Subject 9);
+- "The Resurrection of Jesus Christ" (Subject 9);
+- "Predestination, Grace and Human Freedom" (Subject 10).
+
+**Resources:** 58 references (43 section-reviewed) and 52 new study resources, including two optional courses. E4 now uses 305 resources, with 241 section-reviewed references. The cumulative total is 735 resources, with 362 section-reviewed references.
+
+**Pastoral notes:** a new optional `pastoralNote` field, separate from `contentNote` because it gives pastoral context rather than a warning. The approved wording is used on "Purgatory, Hell and Christian Hope" and "Predestination, Grace and Human Freedom" (text in `docs/evidence/studies.md`). It remains subject to pastoral and safeguarding review.
+
+**Paid courses:**
+- **Added:** Notre Dame STEP *Ecclesiology* (John Sehorn) and *In God's Image: The Mystery of Creation* (John Cavadini), $99 each. Both are optional.
+- **Not added:** *Mary in the Catholic Tradition* and *The Doctrine of Salvation in Jesus Christ*, because their pages name no instructor.
+
+**OAPEN:** confirmed in a browser (Oxford University Press; CC BY-NC-ND 4.0).
+
+**Remaining coverage commitments** (to be completed before final curriculum approval; details in `docs/evidence/studies.md`):
+
+| Topic | Placement | Batch |
+|---|---|---|
+| Essence–energies distinction; Gregory Palamas | Subject 14, The Christian East and Orthodoxy (cross-references from Subjects 9 and 12) | E6 |
+| Laity and religious life | Subject 12, spiritual theology (states of life) | E5 |
+| Eastern Catholic Churches | Subject 14, The Christian East (liturgical traditions in Subject 12) | E6 |
+| Liberation theology | Subject 13, Catholic social teaching | E5 |
+| Feminist theology | Subject 15, contemporary challenges (cross-references from Subjects 3 and 11) | E6 |
 
 ## 1. Mission and educational philosophy
 

@@ -22,7 +22,7 @@ const byId = new Map(C.resources.map((r) => [r.id, r]));
 const lessonHref = (l) => `/learn/studies/${l.subject.slug}/${l.lesson.slug}`;
 
 // 1. Content.
-ok(publishedSubjects.map((x) => x.number).join() === "0,1,2,3,5,6,7,8" && lessonSequence.length >= 90, `E2–E3 publish subjects 0–3 and 5–8 (${publishedSubjects.map((x) => x.number)}) with ${lessonSequence.length} lessons`);
+ok(publishedSubjects.map((x) => x.number).join() === "0,1,2,3,5,6,7,9,10,11,8" && lessonSequence.length >= 125, `E2–E4 publish subjects 0–3 and 5–11 (${publishedSubjects.map((x) => x.number)}) with ${lessonSequence.length} lessons`);
 for (const x of publishedSubjects) for (const m of x.modules) {
   const free = m.lessons.every((l) => l.resources.some((r) => r.role === "start") && l.resources.some((r) => ["core", "primary"].includes(r.role)));
   ok(free, `${x.slug}/${m.id}: every lesson has a free start and a free core or primary resource`);
@@ -53,6 +53,12 @@ for (const slug of ["nicaea-and-constantinople", "ephesus-and-chalcedon", "the-f
   const l = lessonSequence.find((x) => x.lesson.slug === slug)?.lesson;
   ok(Boolean(l) && l.resources.some((r) => r.id.startsWith("st-npnf-")) && !l.resources.some((r) => /papalencyclicals\.net\/councils\/ecum0[1-4]/.test(byId.get(r.id)?.url ?? "")), `${slug}: early-council texts come from the public-domain NPNF translation`);
 }
+// E4: the Joint Declaration PDF could not be examined, so no lesson may mark it as reviewed; every E4 subject keeps its
+// subject-level overview and prerequisites; paid courses carry a dated price.
+ok(lessonSequence.every((l) => l.lesson.resources.every((r) => r.id !== "st-jddj" || !r.reviewed)), "the unreadable Joint Declaration PDF is never marked reviewed");
+// E4 closeout: the approved pastoral notes stay on the lessons where doctrines can cause fear or scrupulosity.
+for (const slug of ["purgatory-hell-and-hope", "predestination-grace-freedom"]) ok(Boolean(lessonSequence.find((l) => l.lesson.slug === slug)?.lesson.pastoralNote), `${slug} carries its pastoral note`);
+for (const n of [9, 10, 11]) { const x = publishedSubjects.find((s) => s.number === n); ok(Boolean(x?.overview && x?.prerequisites && x.modules?.length === 4), `subject ${n} is published with an overview, prerequisites and four modules`); }
 // YouTube transcripts cannot be retrieved for review, so no YouTube recording may be marked as section-reviewed.
 for (const { lesson: l } of lessonSequence) for (const ref of l.resources) if (ref.reviewed) ok(!/youtube\.com|youtu\.be/.test(byId.get(ref.id)?.url ?? ""), `${l.slug}: ${ref.id} is a YouTube recording and cannot be marked reviewed`);
 
@@ -94,6 +100,7 @@ if (existsSync(APP)) {
     ok(!next || html.includes(`href="${lessonHref(next)}"`), `${lesson.slug}: next lesson link`);
     ok(/not yet been reviewed by qualified scholars/.test(html), `${lesson.slug}: states its review status`);
     if (lesson.contentNote) ok(html.includes("Content note:") && html.includes(esc(lesson.contentNote.slice(0, 40))), `${lesson.slug}: shows its content note`);
+    if (lesson.pastoralNote) ok(html.includes("Pastoral note:") && html.includes(esc(lesson.pastoralNote.slice(0, 40))), `${lesson.slug}: shows its pastoral note`);
     // Every internal link on the page resolves to a built page (and its anchor, if any).
     for (const [, href] of html.matchAll(/href="(\/[^"#?]*)(?:#[^"]*)?"/g)) {
       if (href.startsWith("/_next") || /\.(ico|png|svg|webmanifest|pdf)$/.test(href)) continue;
@@ -128,6 +135,24 @@ for (const [q, slug] of [
   ["biblical Greek Hebrew Latin", "biblical-languages-and-tools"],
   ["Council of Trent", "council-of-trent"],
   ["filioque", "the-filioque"],
+  ["hypostatic union", "the-hypostatic-union"],
+  ["Monothelitism two wills of Christ", "christs-mind-and-will"],
+  ["procession of the Holy Spirit", "theology-of-the-procession"],
+  ["ousia hypostasis Cappadocians", "ousia-and-hypostasis"],
+  ["creation from nothing", "creation-from-nothing"],
+  ["Pelagius", "augustine-and-pelagius"],
+  ["nature and grace", "nature-and-grace"],
+  ["Molina Báñez grace", "nature-and-grace"],
+  ["theories of the atonement", "theories-of-the-atonement"],
+  ["Anselm Cur Deus Homo", "why-god-became-man"],
+  ["subsists in Lumen Gentium", "the-church-as-mystery"],
+  ["collegiality synodality", "collegiality-and-synodality"],
+  ["private revelation apparitions", "private-revelation"],
+  ["Co-redemptrix", "mary-in-the-church"],
+  ["canonization infallible", "saints-and-canonization"],
+  ["resurrection of Jesus glorified body", "the-resurrection-of-christ"],
+  ["mysteries of Christ's life", "the-mysteries-of-christs-life"],
+  ["predestination", "predestination-grace-freedom"],
 ]) ok(top(q).some((h) => h.endsWith(`/${slug}`)), `search "${q}" finds the lesson in the top 5 (got ${top(q).join(", ")})`);
 for (const [q, href] of [["does God exist", "/topic/does-god-exist"], ["what is the Trinity", "/topic/what-is-the-trinity"], ["problem of evil", "/topic/problem-of-evil"], ["what is truth", "/topic/what-is-truth"], ["Council of Nicaea", "/topic/council-of-nicaea"], ["what is the Bible", "/topic/what-is-the-bible"], ["sola scriptura", "/topic/sola-scriptura"], ["papal infallibility", "/topic/papal-infallibility"]])
   ok(top(q, 1)[0] === href, `search "${q}" still puts ${href} first (got ${top(q, 1)[0]})`);

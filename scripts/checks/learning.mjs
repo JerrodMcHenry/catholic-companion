@@ -69,7 +69,7 @@ if (built) {
     ok(x.status === "published" ? linked && Boolean(page(`/learn/studies/${x.slug}`)) : !linked && !page(`/learn/studies/${x.slug}`),
       `${x.title}: ${x.status === "published" ? "linked, with a page" : "not linked and no page (in preparation)"}`);
   }
-  ok(studiesSubjects.filter((x) => x.status === "published").map((x) => x.number).join() === "0,1,2,3,5,6,7,8", "exactly subjects 0–3 (E2) and 5–8 (E3) are published");
+  ok(studiesSubjects.filter((x) => x.status === "published").map((x) => x.number).join() === "0,1,2,3,5,6,7,8,9,10,11", "exactly subjects 0–3 (E2), 5–8 (E3) and 9–11 (E4) are published");
   ok(/In preparation/.test(a) && /not a degree/.test(a) && /not yet been reviewed by qualified scholars/.test(a), "/learn/studies marks what is in preparation, is not a degree, and states the review status");
   ok(Boolean(page("/learn")), "built /learn");
 

@@ -1363,7 +1363,8 @@ const general: Resource[] = [
     source: "Stephen J. Shoemaker, Oxford University Press (open access)",
     year: 2002,
     url: "https://library.oapen.org/handle/20.500.12657/85761",
-    note: "A scholarly history of the earliest traditions about the end of Mary's life, free under an open-access licence.",
+    note: "A scholarly history of the earliest traditions about the end of Mary's life, free under an open-access licence (CC BY-NC-ND 4.0; licence confirmed on OAPEN 2026-11-28).",
+    rights: "open-license",
   },
   {
     id: "newman-essay-development",

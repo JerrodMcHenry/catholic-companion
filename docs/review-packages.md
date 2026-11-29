@@ -208,3 +208,43 @@ Inventory: `docs/permissions-inventory.md` ("Phase 8 reconciliation"). The draft
 - the EWTN copy of the 1995 Vatican clarification.
 
 **Package 8 addition:** confirm that the wording of the content notes (martyrdom lessons) and the Yale lecture notes is appropriate.
+
+### Package 11 additions: subjects 9–11 (batch E4, 2026-11-28)
+
+**Who:**
+- a systematic (dogmatic) theologian for all three subjects;
+- ideally specialists in Trinitarian theology and Christology, ecclesiology, and Mariology;
+- an Orthodox reader for the procession, primacy and Marian lessons;
+- a Lutheran or Reformed reader for justification, the atonement and the saints.
+
+None has been contacted.
+
+| # | Item | Questions | Priority | Required | Status |
+|---|---|---|---|---|---|
+| 11.18 | Subject 9: Trinity and the procession of the Spirit | Are the dogmatic terms (procession, relation, person, mission) stated precisely? Are Augustine, Aquinas, the Cappadocians and the Orthodox emphasis on the Father as sole source represented accurately and fairly? Is the line between dogma and explanatory model clear? | P0 | Corrections | Not started |
+| 11.19 | Subject 9: Christology | Are the hypostatic union, the two wills and the Oriental Orthodox common declarations stated accurately? Is the debate on Christ's knowledge, including Pius XII (*Mystici Corporis* 75) and the ITC (1985), fairly presented? | P0 | Corrections | Not started |
+| 11.20 | Subject 10: original sin, grace and justification | Are Trent, Orange, the Thomist–Molinist question (Paul V, 1607), de Lubac and the Joint Declaration stated accurately? Are the Lutheran and Orthodox positions fair? Is the treatment of evolution and *Humani Generis* 37 accurate? | P0 | Corrections | Not started |
+| 11.21 | Subject 10: atonement and eschatology | Is penal substitution fairly presented and the Catholic position precisely stated? Are purgatory, hell and the debate on hope for universal salvation (Balthasar and Martin) presented with the right authority levels? | P0 | Corrections | Not started |
+| 11.22 | Subject 11: Church, papacy and collegiality | Are "subsists in", *Communionis Notio*, collegiality and the ecumenical documents on primacy (Ravenna; the Moscow response; *The Bishop of Rome*, 2024) stated with the correct status? | P0 | Corrections | Not started |
+| 11.23 | Subject 11: Mariology and the saints | Are the four Marian dogmas, the 2025 note *Mater Populi Fidelis*, the 2024 norms on apparitions and the status of canonizations stated precisely? Are the Orthodox, Anglican and Lutheran positions fair? | P0 | Corrections | Not started |
+| 11.24 | The 198 E4 references marked "Relevant section reviewed" | Do the cited passages support the lessons? | P1 | Confirm | Not started |
+
+**Package 10 additions:**
+- *Benedictus Deus* on Papal Encyclicals (translator not named);
+- the Council of Orange canons on Fordham (translation not credited);
+- the Papal Encyclicals texts of Vatican I and *Ineffabilis Deus*, now also used in E4 (translations not credited);
+- the Lutheran confessions on BookOfConcord.org (confirm the edition and rights).
+
+**Package 8 addition:** whether "Purgatory, Hell and Christian Hope" needs a short pastoral note for anxious or scrupulous readers.
+
+### Package 11 additions: E4 closeout (2026-11-28)
+
+| # | Item | Questions | Priority | Required | Status |
+|---|---|---|---|---|---|
+| 11.25 | "The Resurrection of Jesus Christ" and "The Mysteries of Christ's Life" (Subject 9) | Are the distinctions between historical event, transcendent event, theological interpretation and defined teaching stated accurately? Is Aquinas fairly represented? | P0 | Corrections | Not started |
+| 11.26 | "Predestination, Grace and Human Freedom" (Subject 10) | Are Orange, Trent, Catechism 600 and 1037, Aquinas on reprobation, and the Thomist–Molinist question stated precisely? Are the Lutheran and Reformed positions fair? Is anything in the lesson deterministic or likely to cause distress? | P0 | Corrections | Not started |
+| 11.27 | Coverage commitments for E5 and E6 (Palamas; laity and religious life; Eastern Catholic Churches; liberation and feminist theologies) | Are the placements and the intended coverage academically appropriate and balanced? | P1 | Confirm | Not started |
+
+**Packages 1 and 8 additions:** review the wording of the two pastoral notes, on "Purgatory, Hell and Christian Hope" and "Predestination, Grace and Human Freedom". The questions:
+- Do they point readers with persistent religious anxiety or scrupulosity to appropriate pastoral and professional help?
+- Do they avoid encouraging reassurance-seeking or self-diagnosis?

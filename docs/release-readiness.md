@@ -1267,3 +1267,67 @@ E3 is conditionally approved and the closeout is complete. **All earlier blocker
 **Filioque:** one new lesson (Subject 8). The theology of the procession is reserved for Subject 9 and the dialogue for Subject 14.
 
 **Verification:** 367 pages; all checks pass (see the closeout report).
+
+## Update: Advanced Catholic Studies, batch E4: subjects 9–11 (2026-11-28)
+
+E4 is implemented and awaiting the owner's approval. **All earlier blockers remain open.** Nothing was deployed or purchased, no account was created, and no reviewer was contacted.
+
+**Content:** 38 lessons in 12 modules (subjects 9–11), with a complete free path in every module, enforced at build time. One optional paid course and 17 optional books.
+
+**Verification:**
+- **Code:** lint and typecheck clean; 408 pages build; 44 unit tests pass.
+- **Content checks:** studies 10,386 checks; learning 355; saints 895; search safety 70/70.
+- **Held items:** 72 held items with 0 problems.
+- **Search and links:** search regression 303/303; internal links 0 problems.
+- **Dependencies:** production audit clean; no new dependencies.
+- **Layout:** all 41 E4 pages checked at 390 px and 1280 px, in light and dark mode (164 page views): no control under 44 px, no horizontal overflow, no console errors.
+
+**Held protection:** the held-resource check caught a held recording ("Angels and Demons", Aquinas 101) that had been added under a new ID during E4. It was removed; all 72 remain held.
+
+**Search performance (laboratory):**
+- **Runs:** 32 of 32 cold loads succeed, including all 16 that type before the interactive search loads.
+- **Slow 4G:** results ready in a median 3.98 s (worst 3.99 s).
+- **3G:** median 8.04 s (worst 8.08 s).
+- **Queries:** 6–8 ms.
+- **Payload:** the search page is 432 KB gzipped.
+- **Still open:** real-device testing (P0-5) and the search-size decision (D8).
+
+**Permissions (package 10), unresolved and added:**
+- *Benedictus Deus* and the Vatican I and *Ineffabilis Deus* texts on Papal Encyclicals: translators not credited.
+- The Orange canons on Fordham: translation not credited.
+- BookOfConcord.org: edition and rights to confirm.
+- The existing Tanner and EWTN flags remain.
+
+No substantial copyrighted passage is reproduced.
+
+**Review:** items 11.18–11.24 added. A systematic theologian, with Orthodox and Lutheran or Reformed readers, should review subjects 9–11 before release. Package 8: an optional pastoral note on the hell lesson.
+
+**Known limitations:**
+- The Joint Declaration PDF cannot be examined automatically.
+- OAPEN's bot protection prevented re-checking one optional open-access book.
+- Video captions are unavailable, so videos stay at availability level.
+
+## Update: E4 closeout (2026-11-28)
+
+E4 is conditionally approved and the theological coverage closeout is complete. **All earlier blockers remain open.** Nothing was deployed or purchased, no account was created, and no reviewer was contacted.
+
+**Content:** three lessons were added (Mysteries of Christ's Life; Resurrection; Predestination, Grace and Human Freedom). The curriculum now has 134 lessons, 735 resources and 362 section-reviewed references, with a complete free path in every module.
+
+**Pastoral notes:** approved wording on the hell and predestination lessons, using a new optional `pastoralNote` field, enforced by a check. Pastoral and safeguarding review (packages 1 and 8) is still required.
+
+**Paid courses:** two further optional Notre Dame STEP courses (Ecclesiology; Creation), $99 each, verified 2026-11-28. Two others were not added, because their pages name no instructor.
+
+**Coverage commitments:** Palamas and the essence–energies distinction, laity and religious life, the Eastern Catholic Churches, and liberation and feminist theologies are placed in Subjects 12–15 (E5–E6). They must be completed before final curriculum approval.
+
+**Verification:**
+- **Code:** lint and typecheck clean; 411 pages build; unit tests pass.
+- **Content checks:** all regression checks pass; 72 held items with 0 problems; crisis search unchanged.
+- **Search:** 12/12 cold loads succeed (slow 4G median 4.00 s; 3G median 8.08 s).
+- **Layout:** no problems found in the layout audit.
+
+**Limitation resolved:** OAPEN was confirmed in a browser.
+
+**Limitations remaining:**
+- The Joint Declaration PDF cannot be examined automatically.
+- Video captions are unavailable.
+- Two STEP course pages name no instructor.
