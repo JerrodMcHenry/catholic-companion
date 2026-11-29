@@ -11,6 +11,7 @@ import type { SavedItem } from "@/content";
 
 const groups: { kind: BookmarkKind; title: string }[] = [
   { kind: "topic", title: "Topics and questions" },
+  { kind: "lesson", title: "Advanced Catholic Studies lessons" },
   { kind: "tradition", title: "Religious traditions" },
   { kind: "resource", title: "Resources" },
 ];

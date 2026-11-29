@@ -27,7 +27,7 @@ export type ResourceType = "document" | "source" | "article" | "video" | "podcas
 // it without pulling the whole content registry into the JavaScript bundle.
 export const resourceTypeLabel: Record<ResourceType, string> = {
   document: "Church document",
-  source: "Source",
+  source: "Primary source",
   article: "Article",
   video: "Video",
   podcast: "Podcast",
@@ -37,9 +37,50 @@ export const resourceTypeLabel: Record<ResourceType, string> = {
   guide: "Printable guide",
 };
 
+// How a resource can be reached. Omitted on a resource means free to read, watch or listen to, with no sign-up.
+export type Access = "registration" | "audit" | "partial" | "paid" | "subscription" | "purchase";
+export const accessLabel: Record<Access | "free", string> = {
+  free: "Free",
+  registration: "Free with sign-up",
+  audit: "Free to audit",
+  partial: "Partly free",
+  paid: "Paid",
+  subscription: "Subscription",
+  purchase: "Buy or borrow from a library", // Commercially published books. Library holdings vary; this is not a free resource.
+};
+
+// The basis on which a free resource is free (Advanced Catholic Studies). "free-to-read": copyrighted but offered free
+// by its publisher or author; "open-license": an open licence such as Creative Commons; "commercial": sold.
+export type Rights = "public-domain" | "open-license" | "free-to-read" | "commercial";
+export const rightsLabel: Record<Rights, string> = {
+  "public-domain": "Public domain",
+  "open-license": "Openly licensed",
+  "free-to-read": "Free to read from the publisher",
+  commercial: "Commercially published",
+};
+
+// Advanced Catholic Studies: how demanding a resource or lesson is, and whose perspective a resource represents.
+export type Level = "foundational" | "intermediate" | "advanced" | "scholarly";
+export const levelLabel: Record<Level, string> = {
+  foundational: "Foundational",
+  intermediate: "Intermediate",
+  advanced: "Advanced",
+  scholarly: "Scholarly",
+};
+export type SourcePerspective = "church" | "catholic" | "christian" | "classical" | "other-religion" | "secular" | "non-catholic";
+export const perspectiveLabel: Record<SourcePerspective, string> = {
+  church: "Official Church teaching",
+  catholic: "Catholic author (not official teaching)",
+  christian: "Non-Catholic Christian author",
+  classical: "Classical source (pre-Christian)",
+  "other-religion": "Jewish or Islamic thought",
+  secular: "Secular academic",
+  "non-catholic": "Non-Catholic philosopher",
+};
+
 // The small label shown above a resource: its type, publisher, year, and any cost or sign-up.
 export function resourceLabel(r: Resource) {
-  const access = r.access === "paid" ? " · Paid" : r.access === "registration" ? " · Free with sign-up" : "";
+  const access = r.access ? ` · ${accessLabel[r.access]}` : "";
   return `${resourceTypeLabel[r.type]} · ${r.presenter ? `${r.presenter} · ` : ""}${r.source}${r.year ? ` · ${r.year}` : ""}${access}`;
 }
 
@@ -52,7 +93,7 @@ export type Resource = {
   year?: number; // Year of publication, where it matters (Church documents, councils).
   url: string;
   note?: string; // One line on what it is or why it is recommended.
-  access?: "paid" | "registration"; // Omitted when the resource is free to read or watch.
+  access?: Access; // Omitted when the resource is free to read or watch.
   // Video and audio only (shown in Watch & Learn on topic pages):
   presenter?: string; // Who speaks, when verified from the publisher's own page or description.
   duration?: string; // "9 min", from the platform's own listing.
@@ -61,6 +102,16 @@ export type Resource = {
   // Printable guides only: the file format and page count, from the publisher's file itself.
   format?: "PDF";
   pages?: number;
+  // Advanced Catholic Studies resources (content/resources-studies.ts). See docs/evidence/studies.md.
+  level?: Level;
+  perspective?: SourcePerspective;
+  verified?: string; // ISO date the link, title, author and access were last checked by request. Not a content review.
+  rights?: Rights;
+  edition?: string; // Books: publisher, year, translation: "Oneworld, 2009".
+  worldcat?: string; // Books: a WorldCat search, for borrowing from a library or through interlibrary loan.
+  freeEdition?: string; // Books: a legitimate free edition (public domain or the publisher's own), when one exists.
+  price?: string; // Paid courses only, and only when reliably verified: "$27 a month".
+  priceVerified?: string; // ISO date the price was checked.
 };
 
 // How much of a recording has been reviewed. "supplementary": source, title, presenter, and relevance verified

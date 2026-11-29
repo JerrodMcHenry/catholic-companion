@@ -2,10 +2,10 @@
 // Only stable identifiers are stored; titles and links are looked up in the content
 // registries when displayed, so saved items never go stale.
 
-export type BookmarkKind = "topic" | "tradition" | "resource";
+export type BookmarkKind = "topic" | "tradition" | "resource" | "lesson";
 export type Bookmark = { kind: BookmarkKind; id: string };
 
-const KINDS: readonly string[] = ["topic", "tradition", "resource"];
+const KINDS: readonly string[] = ["topic", "tradition", "resource", "lesson"];
 const STORAGE_KEY = "catholic-companion:saved:v1";
 const CHANGE_EVENT = "catholic-companion:saved-change";
 

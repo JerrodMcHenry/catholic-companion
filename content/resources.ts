@@ -1,7 +1,9 @@
 import type { Resource } from "./types";
+import { studyResources } from "./resources-studies";
 
 // The shared resource registry. Every URL here was opened and checked by hand.
-export const resources: Resource[] = [
+// Advanced Catholic Studies resources live in their own file (resources-studies.ts) and are merged in at the end.
+const general: Resource[] = [
   // Official Church documents
   {
     id: "usccb-ocia",
@@ -8302,3 +8304,5 @@ export const resources: Resource[] = [
     review: "supplementary",
   },
 ];
+
+export const resources: Resource[] = [...general, ...studyResources];

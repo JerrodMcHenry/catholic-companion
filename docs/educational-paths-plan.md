@@ -1,6 +1,6 @@
 # Educational Paths & Catholic Studies: plan
 
-**Status:** plan **approved by the owner** with the decisions below (2026-11-28). **Batch E1 implemented; awaiting approval.** E2–E6 not started.
+**Status:** plan **approved by the owner** with the decisions below (2026-11-28). **E1 approved and committed. E2 (subjects 0–3) conditionally approved; closeout complete (2026-11-28), awaiting the owner's Git checkpoint.** E3–E6 not started.
 - No account was created, nothing was purchased, and no institution or reviewer was contacted.
 - Resource checks are automated access checks (§10). They are not academic or theological review, and nothing here has had qualified review.
 
@@ -49,9 +49,104 @@
 - **Saved:** every Foundations topic is already savable on its page. A `lesson:` kind will be added with the first lesson pages (E2); no empty plumbing was added now.
 - **Navigation:** `/learn` pages mark the Discover tab, as `/start` does.
 
-**Implementation note, for your approval:** following §4's text ("Part I, philosophy: subjects 1–4"), subject 4, Reading the Masters, is listed in Part I, and subject 0 forms a separate "Start here" group. The suggested order is unchanged.
+Subject 4, Reading the Masters, is listed in Part I, and subject 0 forms a separate "Start here" group. The owner approved this placement at the E1 closeout.
 
 ---
+
+## Batch E2: Introduction and Philosophy (subjects 0–3), implemented 2026-11-28, awaiting approval
+
+**Published:** 4 subjects, 17 modules, 50 lessons. Subjects 4–16 remain *in preparation*, with no pages and no links.
+
+| Subject | Modules | Lessons |
+|---|---|---|
+| 0 Introduction to Catholic Studies | Faith Seeking Understanding · The Catechism and the Weight of Church Teaching · Reading Primary Sources · Tools for Study | 7 |
+| 1 Logic, Knowledge and the History of Philosophy | Logic · Knowledge and Certainty · Ancient Philosophy · Medieval and Modern Philosophy · Contemporary Philosophy | 17 |
+| 2 Being, Nature and God | Philosophy of Nature · Metaphysics · Natural Theology · Philosophy of Religion | 14 |
+| 3 The Human Person, Ethics and Natural Law | The Human Person · Happiness and Virtue · Natural Law · The Common Good and Political Life | 12 |
+
+**Lessons by level:** 8 foundational, 27 intermediate, 15 advanced. Scholarly-level material appears inside lessons, for example Wippel, Stump, Finnis, the scholarly SEP entries and Aquinas's *De ente*. No whole lesson is labelled scholarly yet.
+
+**Departures from §4 (for approval):**
+- Subject 2's Module 4 (philosophy of religion) has two lessons, the problem of evil and miracles. Faith and reason sits in Subject 0, as it underlies the whole curriculum.
+- Subject 0 omits the planned biblical-languages lesson, because no free Latin or Greek grammar could be verified. Its tools lesson lists the Latin *Corpus Thomisticum* for those who already read Latin.
+- Subject 1 adds "Plotinus and Neoplatonism", the bridge to Augustine.
+
+**Lesson structure (one shape for every subject; E3–E6 add data only):**
+- Title, level, introduction, why it matters, outcomes, key terms (35 lessons), and "Church teaching and open questions" (26 lessons).
+- A suggested order, following the approved progression:
+  1. Start here (one free, accessible resource).
+  2. Understand it more deeply (academic explanations).
+  3. Read the primary sources.
+  4. Going further (optional free supplementary resources and advanced scholarship).
+  5. Optional books and courses.
+- Other formats are marked "Or instead", as alternatives.
+- Related Catholic Companion topics, and previous and next links across the whole curriculum.
+- Every page states when links were checked, and that the lesson was prepared with AI-assisted research and has not been reviewed by qualified scholars.
+
+**Resources:**
+- 253 used: 229 new and 24 reused from the registry, including *Fides et Ratio*, *Veritatis Splendor*, *Dei Filius*, the Compendium and existing Aquinas 101 videos.
+- Every module has a complete free path. 251 resources are free with no sign-up; 2 (Institute of Catholic Culture courses) are free with sign-up. None is paid.
+- Records and permissions notes: `docs/evidence/studies.md`.
+
+**Architecture (new files, each justified):**
+- `content/curriculum/{introduction,logic-knowledge,being-nature-god,human-person}.ts`: lesson data, one file per subject, keeping `content/studies.ts` readable.
+- `content/resources-studies.ts`: the academic resources, merged into the one registry (`content/resources.ts`) so Saved, search and the Resources directory reuse them.
+- `components/lesson-resources.tsx`: one small component that renders a lesson's resources with sections, levels, perspectives and library links, reusing `CardLink` and `SaveButton`.
+- Two routes: `app/learn/studies/[subject]/page.tsx` and `app/learn/studies/[subject]/[lesson]/page.tsx`, approved decision 2. Both static, with `dynamicParams = false`.
+- `scripts/checks/studies.mjs` (`npm run check:studies`): curriculum regression checks.
+
+**Type extensions:**
+- `Resource`: `level`, `perspective`, `verified`, `edition`, `worldcat`, `freeEdition`, `price` and `priceVerified`.
+- `access`: adds `audit`, `partial` and `subscription`, with labels.
+- Bookmark kind `lesson`, and search kind `lesson`.
+
+**Search:**
+- Subjects and lessons are indexed by title, key terms, module and subject names, and introduction.
+- Study resources are indexed by title only (decision 3).
+- All study pages carry `avoid-in-crisis`, so they are never listed under crisis guidance.
+- The search data grew by 8.0%: 1,367,170 to 1,476,558 bytes, within the §12.3 estimate.
+
+**Pages:** 320 static pages (+54: 4 subject pages and 50 lesson pages). Lesson pages are 13–14 KB gzipped.
+
+**Gaps and limitations:**
+- No paid course could be verified as adding value, so none is recommended.
+- Biblical and classical languages are not covered.
+- The Institute of Catholic Culture's courses require a free account.
+- Eight podcast pages rate-limit rapid checking; each was verified with a slower check.
+- No resource was read or watched in full.
+
+### E2 closeout (2026-11-28)
+
+**Owner decisions:**
+- **Approved:** the Plotinus lesson; faith and reason in Subject 0; the lesson architecture; the search and Saved implementation.
+- **D10:** Open Yale PHIL 176 stays held. The course page and seven candidate lectures are now on the held list (72 entries), with publication conditions.
+- **D11:** keep researching exceptional optional paid courses through E3–E6, and revisit philosophy at final reconciliation. There is no quota.
+- **Latin and Greek:** the gap stays open, for the Scripture and primary-source subjects.
+
+**Access, reconciled:** 253 resources = 229 free with no sign-up (public domain 58, open access 171) + 2 free with registration + 22 commercial books (buy or borrow; never counted as free). The earlier "251 free" wrongly included the books. Books now display "Buy or borrow from a library". Every module keeps a complete free path, enforced at build time.
+
+**Verification levels:**
+1. Availability verified: all 253.
+2. Relevant section reviewed: 18 references in 7 lessons.
+3. Substantive review: 0.
+4. Qualified academic review: 0.
+
+Mapped to the multimedia levels in `docs/evidence/studies.md`.
+
+**Representative review:** Act and Potency, The Five Ways, Faith and Reason, Debates in Natural Law Theory, and Critics of Natural Theology. Corrections:
+- two wrong encyclopedia sections;
+- a misquoted line of Aquinas;
+- an ambiguous Vatican I reference;
+- a jurisprudence article used as an ethics start;
+- an overstated description of new natural law;
+- Hume's Part 9 mislabelled;
+- a missing free resource for Kant's objection.
+
+Six further corrections were found while checking sections (`docs/evidence/studies.md`).
+
+**Resource projection:** E2 used 4.6 new resources per lesson. With growing reuse, the whole curriculum should need about 680–780 new resources. The working range is revised from 600–750 to **650–850**; this is not a cap.
+
+**Search performance:** unchanged from Phase 8. Slow 4G: usable in 3.87 s (3.8 s before). 3G: 7.77 s (7.6 s). Transfer: 630 KB (610 KB). Queries: 10–71 ms.
 
 ## 1. Mission and educational philosophy
 

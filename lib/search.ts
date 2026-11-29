@@ -1,7 +1,7 @@
 // Local search: text normalization, a small in-memory index, and ranking.
 // Pure functions with no dependencies, so they run anywhere and are easy to test.
 
-export type SearchKind = "topic" | "tradition" | "category" | "resource";
+export type SearchKind = "topic" | "tradition" | "category" | "lesson" | "resource";
 
 export type SearchEntry = {
   kind: SearchKind;

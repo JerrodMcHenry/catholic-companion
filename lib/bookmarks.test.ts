@@ -29,3 +29,9 @@ test("malformed entries are skipped, valid ones kept", () => {
   const raw = JSON.stringify([null, 42, { kind: "folder", id: "x" }, { kind: "topic", id: "" }, { kind: "topic" }, mass]);
   assert.deepEqual(parseBookmarks(raw), [mass]);
 });
+
+test("Advanced Catholic Studies lessons can be saved and are read back", () => {
+  const lesson: Bookmark = { kind: "lesson", id: "act-and-potency" };
+  assert.deepEqual(parseBookmarks(JSON.stringify(toggleBookmark([], lesson))), [lesson]);
+  assert.deepEqual(parseBookmarks('[{"kind":"course","id":"x"}]'), []); // Unknown kinds are still ignored.
+});

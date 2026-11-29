@@ -60,13 +60,17 @@ if (built) {
   ok(order.every((i) => i > 0) && order[0] < order[1] && order[1] < order[2], "Discover: Educational Paths is between Journey to Catholicism and What Catholics Believe");
   for (const h of ["/learn", "/learn/foundations", "/learn/studies"]) ok(d.includes(`href="${h}"`) && resolves(h), `Discover links ${h}`);
 
-  // 4. Advanced Studies: the framework only, with no link to an unfinished subject or lesson.
+  // 4. Advanced Studies: published subjects are linked and have pages; subjects in preparation have neither.
   const a = page("/learn/studies");
   ok(Boolean(a), "built /learn/studies");
-  for (const x of studiesSubjects) ok(a.includes(x.title.replace(/&/g, "&amp;")), `/learn/studies lists ${x.title}`);
-  ok(!/href="\/learn\/studies\//.test(a), "no unfinished subject or lesson is linked");
-  ok(studiesSubjects.every((x) => x.status === "in-preparation"), "every subject is marked in preparation");
-  ok(/In preparation/.test(a) && /not a degree/.test(a), "/learn/studies says it is in preparation and is not a degree");
+  for (const x of studiesSubjects) {
+    ok(a.includes(x.title.replace(/&/g, "&amp;")), `/learn/studies lists ${x.title}`);
+    const linked = a.includes(`href="/learn/studies/${x.slug}"`);
+    ok(x.status === "published" ? linked && Boolean(page(`/learn/studies/${x.slug}`)) : !linked && !page(`/learn/studies/${x.slug}`),
+      `${x.title}: ${x.status === "published" ? "linked, with a page" : "not linked and no page (in preparation)"}`);
+  }
+  ok(studiesSubjects.filter((x) => x.status === "published").map((x) => x.number).join() === "0,1,2,3", "exactly subjects 0–3 are published (batch E2)");
+  ok(/In preparation/.test(a) && /not a degree/.test(a) && /not yet been reviewed by qualified scholars/.test(a), "/learn/studies marks what is in preparation, is not a degree, and states the review status");
   ok(Boolean(page("/learn")), "built /learn");
 
   // 5. Nothing lost: every topic page is still built.

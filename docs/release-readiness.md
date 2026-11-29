@@ -1166,3 +1166,52 @@ The plan is approved (`docs/educational-paths-plan.md`, with decisions). E1 is i
   - `/learn/foundations` 160 KB (19 KB gzipped);
   - `/start` 121 KB (18 KB gzipped);
   - search data +7 KB (about 0.5%); no new client JavaScript.
+
+## Update: Advanced Catholic Studies, batch E2: subjects 0–3 (2026-11-28)
+
+E1 approved and committed (`350bed9`). E2 is implemented and awaiting approval. **All earlier findings, P0 blockers and V1 closeout requirements remain open and unchanged.**
+
+**Blocker status:**
+- **P0-11 (curriculum complete before public launch):** in progress. Subjects 0–3 are published; 4–16 are in preparation, with no pages or links.
+- **P0-12 (qualified academic review):** not started. Review package 11 has been prepared, covering 50 lessons; reviewers have not been contacted.
+- **P0-13 (resource verification):** done for E2 resources at the availability level. All 253 lesson resources have dated records; 259 URLs were checked on 2026-11-28 (the podcast site with a slower re-check). This is availability checking only; content review is part of P0-12.
+
+**New items:**
+- **D10 (owner decision):** may Open Yale PHIL 176 (Kagan) be linked for its lectures on dualism and physicalism? Its course description includes the permissibility of suicide. It is excluded until a decision and safeguarding review.
+- **D11 (owner decision):** E2 recommends no paid course, because none could be verified as adding value with confirmed access and price. Keep it that way for philosophy, or research candidates in E3+?
+- **P1-10:** biblical and classical languages have no verified free grammar. Find one or leave the topic out.
+
+**E2 verification (automated; human testing still required, P0-5):**
+- **Build and code checks:** 320 static pages (+54); typecheck and lint clean; unit tests 44/44 (+1: lesson bookmarks).
+- **`npm run check`:**
+  - safety searches 70/70;
+  - held recordings 64, with 0 problems (1,472 search entries);
+  - saints 895/895; learning 355/355;
+  - **new `check:studies` passes.** It checks every lesson's free path, references, dated records and absence of affiliate codes; every built subject and lesson page; every resource link and access, perspective and library label; every internal link; the previous/next chain; search findability and topic precedence; no study page under crisis guidance; title-only indexing; Saved.
+- **Other suites:** search regression 303/303; journeys 37/37 and 24/24; parish 10/10; Faith & Life 36/36; Phase 3 22/22; resource search 14/14; Catechism references 629 and inline citations, 0 problems.
+- **Accessibility (automated DOM audit, 390px):** studies hub, two subject pages and three lessons. One h1 per page, no skipped heading levels, no duplicate ids, no non-inline target under 44px, all links named, no horizontal overflow; Discover marked in the navigation.
+- **Browsers:** checked in light and dark mode, desktop and mobile. A real Save click on a lesson appeared on Saved under "Advanced Catholic Studies lessons", then was removed.
+- **Size:** search data +8.0% (1,476,558 bytes); lesson pages about 79–83 KB (13–14 KB gzipped); no new client JavaScript; no new dependencies.
+
+## Update: E2 closeout (2026-11-28)
+
+E2 is conditionally approved and the closeout is complete. **All earlier blockers remain open.**
+
+- **D10:** resolved as *hold*. The course page and seven candidate lectures are on the held list (72 entries); `check:held` and `check:studies` enforce it. Publication conditions are in `docs/evidence/studies.md`.
+- **D11:** continuing. Paid courses will be researched through E3–E6, with no quota.
+- **P1-10 (Latin and Greek):** kept open for the Scripture and primary-source subjects.
+- **P0-13 (resource verification), corrected:**
+  - Access, reconciled: 253 resources = 231 free (229 with no sign-up, 2 with registration) + 22 commercial books.
+  - Verification levels: availability verified for all 253; relevant section reviewed for 18 references in 7 lessons; no substantive or academic review.
+  - The earlier "251 free" figure was wrong.
+- **Representative review:** 5 lessons. Corrections are recorded in `docs/evidence/studies.md`.
+- **Search on slow networks:** unchanged from Phase 8.
+  - Slow 4G: usable in 3.87 s.
+  - 3G: 7.77 s.
+  - 630 KB transferred; 398 KB gzipped search page.
+  - Queries: 10–71 ms.
+- **Verification after corrections:**
+  - build: 320 pages;
+  - unit tests: 44/44;
+  - `npm run check`: safety 70/70, held 72 with 0 problems, saints 895/895, learning 355/355, studies 3,587/3,587;
+  - all other suites unchanged.

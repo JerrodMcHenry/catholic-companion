@@ -1364,3 +1364,36 @@ quiet prayer is documented as a gap.
 - **Journey to Catholicism** (`/start`): the learning stages moved to Foundations. The page text and Discover description now describe the practical journey.
 - **Advanced Catholic Studies:** 17 one-sentence subject descriptions, marked in preparation. No resources were added.
 - **Status:** Draft. No qualified review. Needs pastoral (package 1) and OCIA director (package 3) review; academic review is required before any advanced material is published.
+
+## Advanced Catholic Studies, batch E2: subjects 0–3 (2026-11-28)
+
+- **Published:** 4 subjects, 17 modules, 50 lessons (`content/curriculum/`), with 253 resources (229 new in `content/resources-studies.ts`).
+- **How the text was written:** lesson introductions, outcomes, key terms and "Church teaching and open questions" notes were drafted with AI assistance from general knowledge of the field. Cited Catechism, council and encyclical paragraphs are given for checking. Resource sections were taken from each resource's own table of contents where available (SEP and IEP section headings, *Summa* question titles, ITC chapter divisions, MIT chapter divisions).
+- **Verification:**
+  - every link was opened by request and its title matched, with author or translator where shown;
+  - videos were checked for playability and publisher channel;
+  - the Institute of Catholic Culture pages were read in a browser.
+- **Not done:** no resource read or watched in full; no qualified academic, theological or permissions review.
+- **Status:** Draft. Review package 11 (academic reviewers) plus items in packages 8 and 10. Evidence: `docs/evidence/studies.md`.
+
+## Advanced Catholic Studies, E2 closeout (2026-11-28)
+
+**Corrections from the section review:**
+- **Act and Potency:** IEP and SEP sections now point to where act and potency are actually discussed.
+- **The Five Ways:** Aquinas's wording is quoted exactly.
+- **Faith and Reason:** the *Dei Filius* reference now names Session 3 and its chapters.
+- **Debates in Natural Law Theory:** restructured; the description of new natural law is restated.
+- **Critics of Natural Theology:** Hume's parts relabelled; Kant's objection now has free resources.
+- **What Is a Person?:** the core resource changed to SEP *Stein* §3.2.
+- **Links fixed:** Prior Analytics and On Sophistical Refutations (from contents pages to text pages); Newman (directly to chapter 9).
+- **Section names fixed:** Descartes' meditations and Kant's Prolegomena.
+
+**Classification:**
+- Books are labelled commercial ("Buy or borrow from a library").
+- Free resources record their rights basis: public domain, openly licensed, or free to read.
+
+**Review markers:** 18 references in 7 lessons are marked "Relevant section reviewed". No resource was read or watched in full.
+
+**D10:** Open Yale PHIL 176 is held: the course page and seven candidate lectures are on the held list.
+
+**Status:** Draft. Qualified academic review (package 11) is still required.

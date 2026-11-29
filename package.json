@@ -14,7 +14,8 @@
     "check:held": "node --import ./scripts/checks/register.mjs scripts/checks/held.mjs",
     "check:saints": "node --import ./scripts/checks/register.mjs scripts/checks/saints.mjs",
     "check:learning": "node --import ./scripts/checks/register.mjs scripts/checks/learning.mjs",
-    "check": "npm run check:safety && npm run check:held && npm run check:saints && npm run check:learning",
+    "check:studies": "node --import ./scripts/checks/register.mjs scripts/checks/studies.mjs",
+    "check": "npm run check:safety && npm run check:held && npm run check:saints && npm run check:learning && npm run check:studies",
     "parishes:build": "node scripts/parishes/build.mjs"
   },
   "dependencies": {

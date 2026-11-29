@@ -14,6 +14,7 @@ const groupTitles: Record<SearchKind, string> = {
   topic: "Topics and questions",
   tradition: "Religious traditions",
   category: "Categories",
+  lesson: "Advanced Catholic Studies",
   resource: "Resources",
 };
 

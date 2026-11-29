@@ -1,8 +1,45 @@
-// Advanced Catholic Studies: the approved subject framework (docs/educational-paths-plan.md §4). In E1 only the
-// subjects exist, marked "in preparation"; modules and lessons arrive in batches E2–E6, each after review, and are
-// added here then. Nothing is presented as finished before it is.
+// Advanced Catholic Studies: the approved subject framework (docs/educational-paths-plan.md §4). A subject is
+// "in preparation" until its modules and lessons are written (content/curriculum/), verified and approved; only
+// then does it get pages. Nothing is presented as finished before it is. Batches: E2 = subjects 0–3.
+
+import type { Level } from "./types";
+import { introduction } from "./curriculum/introduction";
+import { logicKnowledge } from "./curriculum/logic-knowledge";
+import { beingNatureGod } from "./curriculum/being-nature-god";
+import { humanPerson } from "./curriculum/human-person";
 
 export type StudiesPart = { id: string; title: string; description: string };
+
+// How a resource is used in a lesson. Steps follow the approved progression: an accessible introduction ("start"),
+// an academic explanation ("core"), the primary source ("primary"), then optional further study ("further").
+// "book" and "course" are optional extras and may be paid; everything in start, core and primary must be free.
+export type LessonRole = "start" | "core" | "primary" | "further" | "book" | "course";
+export type LessonResource = {
+  id: string; // Resource registry id.
+  role: LessonRole;
+  section?: string; // Exactly what to read, watch or hear: "Question 2, article 3"; "Book II, chapters 1–3".
+  why?: string; // Why it is here, when the resource's own note does not say it for this lesson.
+  alt?: boolean; // Another format of the step before it (a video instead of a reading): an alternative, not extra work.
+  // How far this recommendation has been checked beyond the link itself (which every resource has: availability verified).
+  // "sections": the cited section was read and found to support the lesson's objectives (scope in docs/evidence/studies.md).
+  // Substantive review of a whole work, and qualified academic review, have not been done for any resource.
+  reviewed?: "sections";
+};
+
+export type StudiesLesson = {
+  slug: string; // Unique across the curriculum; URL /learn/studies/[subject]/[lesson].
+  title: string;
+  level: Level;
+  intro: string; // What the lesson is about, in two to four sentences.
+  why: string; // Why it matters.
+  outcomes: string[]; // What the learner will understand.
+  terms?: { term: string; meaning: string }[]; // Unfamiliar words, explained without losing precision.
+  teaching?: string; // What is Church teaching here, and what is philosophical argument or open debate.
+  resources: LessonResource[];
+  related?: string[]; // Existing topic slugs.
+};
+
+export type StudiesModule = { id: string; title: string; level: Level; description: string; lessons: StudiesLesson[] };
 
 export type StudiesSubject = {
   number: number; // Order in the recommended sequence is given separately (studiesOrder).
@@ -11,6 +48,9 @@ export type StudiesSubject = {
   part: string; // StudiesPart id.
   description: string;
   status: "in-preparation" | "published";
+  overview?: string; // Published subjects: what the subject covers and how to approach it.
+  prerequisites?: string; // Published subjects: what helps to have read first. Never a requirement.
+  modules?: StudiesModule[];
 };
 
 export const studiesParts: StudiesPart[] = [
@@ -23,10 +63,10 @@ export const studiesParts: StudiesPart[] = [
 ];
 
 export const studiesSubjects: StudiesSubject[] = [
-  { number: 0, slug: "introduction", title: "Introduction to Catholic Studies", part: "start", status: "in-preparation", description: "How to study theology: its sources and method, the Catechism as a map, and reading primary texts." },
-  { number: 1, slug: "logic-knowledge-history-of-philosophy", title: "Logic, Knowledge and the History of Philosophy", part: "philosophy", status: "in-preparation", description: "Logic, the philosophy of knowledge, and the history of philosophy from Plato and Aristotle to today." },
-  { number: 2, slug: "being-nature-and-god", title: "Being, Nature and God", part: "philosophy", status: "in-preparation", description: "Philosophy of nature, metaphysics, natural theology and the philosophy of religion." },
-  { number: 3, slug: "human-person-ethics-natural-law", title: "The Human Person, Ethics and Natural Law", part: "philosophy", status: "in-preparation", description: "Philosophical anthropology, virtue, natural law and the common good." },
+  { number: 0, slug: "introduction", title: "Introduction to Catholic Studies", part: "start", status: "published", description: "How to study theology: its sources and method, the Catechism as a map, and reading primary texts.", ...introduction },
+  { number: 1, slug: "logic-knowledge-history-of-philosophy", title: "Logic, Knowledge and the History of Philosophy", part: "philosophy", status: "published", description: "Logic, the philosophy of knowledge, and the history of philosophy from Plato and Aristotle to today.", ...logicKnowledge },
+  { number: 2, slug: "being-nature-and-god", title: "Being, Nature and God", part: "philosophy", status: "published", description: "Philosophy of nature, metaphysics, natural theology and the philosophy of religion.", ...beingNatureGod },
+  { number: 3, slug: "human-person-ethics-natural-law", title: "The Human Person, Ethics and Natural Law", part: "philosophy", status: "published", description: "Philosophical anthropology, virtue, natural law and the common good.", ...humanPerson },
   { number: 4, slug: "reading-the-masters", title: "Reading the Masters", part: "philosophy", status: "in-preparation", description: "Close reading of Augustine, Aquinas, Anselm, Bonaventure, Newman and the great twentieth-century theologians." },
   { number: 5, slug: "sacred-scripture", title: "Sacred Scripture", part: "sources", status: "in-preparation", description: "Inspiration and interpretation, the Old and New Testaments, and biblical theology." },
   { number: 6, slug: "revelation-tradition-magisterium", title: "Revelation, Tradition and the Magisterium", part: "sources", status: "in-preparation", description: "Fundamental theology: revelation and faith, Tradition and the development of doctrine, and the Church's teaching office." },
@@ -44,3 +84,10 @@ export const studiesSubjects: StudiesSubject[] = [
 
 // The recommended order (philosophy first, as Catholic programs require); learners may start anywhere.
 export const studiesOrder = [0, 1, 2, 3, 5, 6, 7, 9, 10, 11, 8, 12, 13, 4, 14, 15, 16];
+
+// Lessons in reading order across the whole curriculum (subjects in the recommended order), for previous and next links.
+export const publishedSubjects = studiesOrder.map((n) => studiesSubjects.find((x) => x.number === n)!).filter((x) => x.status === "published");
+export const lessonSequence = publishedSubjects.flatMap((subject) =>
+  (subject.modules ?? []).flatMap((module) => module.lessons.map((lesson) => ({ subject, module, lesson }))),
+);
+export const findLesson = (slug: string) => lessonSequence.find((l) => l.lesson.slug === slug);

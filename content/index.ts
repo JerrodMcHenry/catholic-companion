@@ -8,7 +8,7 @@ import { traditions } from "./traditions";
 import { lifeGroups } from "./faith-and-life";
 import { journeySlugs } from "./journey";
 import { foundationsSlugs, foundationsUnits, legacyStages } from "./learning";
-import { studiesOrder, studiesParts, studiesSubjects } from "./studies";
+import { lessonSequence, studiesOrder, studiesParts, studiesSubjects } from "./studies";
 import { collectionSlugs, doctorsOfTheChurch, SAINTS_CATEGORY, saintCollections } from "./saints";
 import { citationData, citeSegments } from "../lib/citations";
 import { resourceLabel, statusAbbreviation, type Tradition } from "./types";
@@ -60,6 +60,14 @@ export function savableItems(): Record<string, SavedItem> {
       label: categoryBySlug.get(t.category)!.title,
     };
   }
+  for (const { subject, lesson } of lessonSequence) {
+    items[`lesson:${lesson.slug}`] = {
+      title: lesson.title,
+      href: `/learn/studies/${subject.slug}/${lesson.slug}`,
+      label: `Advanced Catholic Studies · ${subject.title}`,
+      description: lesson.intro,
+    };
+  }
   for (const t of traditions.filter(hasPage)) {
     items[`tradition:${t.slug}`] = { title: t.name, href: `/apologetics/${t.slug}`, label: "Religious tradition" };
   }
@@ -93,6 +101,7 @@ export function resourceSubjects(): Map<string, string[]> {
     add(t.sources, "Other traditions");
     add(t.resources, "Other traditions");
   }
+  for (const { lesson } of lessonSequence) add(lesson.resources.map((r) => r.id), "Advanced Catholic Studies");
   return new Map([...subjects].map(([id, s]) => [id, [...s].sort()]));
 }
 
@@ -144,6 +153,34 @@ for (const st of legacyStages) {
 check(new Set(studiesSubjects.map((x) => x.slug)).size === studiesSubjects.length, "two Advanced Studies subjects share a slug");
 check(studiesSubjects.every((x) => studiesParts.some((p) => p.id === x.part)), "an Advanced Studies subject has an unknown part");
 check([...studiesOrder].sort((a, b) => a - b).join() === studiesSubjects.map((x) => x.number).sort((a, b) => a - b).join(), "studiesOrder must list every subject once");
+// Advanced Catholic Studies lessons: a subject has pages only when published; every lesson has one free starting
+// resource and a complete free path (start plus core or primary); start, core and primary are never paid; every
+// reference resolves; every study resource is used and records its verification date.
+const freeAccess = (id: string) => [undefined, "registration", "audit"].includes(resourceById.get(id)?.access);
+for (const x of studiesSubjects) {
+  check(x.status === "published" ? (x.modules?.length ?? 0) > 0 && Boolean(x.overview) : !x.modules, `subject "${x.slug}" must have modules exactly when published`);
+  check(new Set((x.modules ?? []).map((m) => m.id)).size === (x.modules ?? []).length, `subject "${x.slug}" has two modules with one id`);
+  for (const m of x.modules ?? []) check(m.lessons.length > 0, `module "${m.id}" has no lessons`);
+}
+check(new Set(lessonSequence.map((l) => l.lesson.slug)).size === lessonSequence.length, "two lessons share a slug");
+for (const { lesson: l } of lessonSequence) {
+  const where = `lesson "${l.slug}"`;
+  checkTopics(where, l.related);
+  check(l.outcomes.length >= 2 && Boolean(l.intro && l.why), `${where} needs an introduction, why it matters and outcomes`);
+  check(new Set(l.resources.map((r) => r.id)).size === l.resources.length, `${where} lists a resource twice`);
+  for (const r of l.resources) check(resourceById.has(r.id), `${where} has unknown resource "${r.id}"`);
+  check(l.resources.filter((r) => r.role === "start" && !r.alt).length === 1, `${where} needs exactly one starting resource`);
+  check(l.resources.some((r) => r.role === "core" || r.role === "primary"), `${where} has no core or primary resource`);
+  for (const r of l.resources.filter((r) => ["start", "core", "primary"].includes(r.role))) check(freeAccess(r.id), `${where}: "${r.id}" is in the free path but is not free`);
+  for (const r of l.resources) check(!r.alt || l.resources.indexOf(r) > 0, `${where}: an alternative must follow the resource it replaces`);
+}
+const usedInLessons = new Set(lessonSequence.flatMap((l) => l.lesson.resources.map((r) => r.id)));
+for (const r of resources.filter((r) => r.id.startsWith("st-") || r.id.startsWith("bk-"))) {
+  check(usedInLessons.has(r.id), `study resource "${r.id}" is not used by any lesson`);
+  check(/^\d{4}-\d{2}-\d{2}$/.test(r.verified ?? ""), `study resource "${r.id}" has no verification date`);
+  check(r.type !== "book" || Boolean(r.worldcat || r.freeEdition), `book "${r.id}" needs a WorldCat link or a legitimate free edition`);
+  check(!r.price || Boolean(r.priceVerified), `"${r.id}" shows a price without the date it was verified`);
+}
 for (const g of lifeGroups) {
   check(g.prompts.length > 0, `Faith & Life group "${g.id}" is empty`);
   checkTopics(`Faith & Life group "${g.id}"`, g.prompts.map((p) => p.slug));

@@ -16,10 +16,11 @@ type CardLinkProps = {
   eyebrow?: string; // Small label above the title: what kind of thing this is.
   external?: boolean; // External links open in a new tab so the reader keeps their place.
   icon?: React.ReactNode; // Optional line-icon paths (24×24), drawn in the accent color before the title.
+  meta?: string; // Small print under the description: level, perspective, review status (Advanced Catholic Studies).
 };
 
 // A link drawn as a card. Used for topics, categories, resources, and search results.
-export function CardLink({ href, title, description, eyebrow, external, icon: glyph }: CardLinkProps) {
+export function CardLink({ href, title, description, eyebrow, external, icon: glyph, meta }: CardLinkProps) {
   const body = (
     <>
       {glyph && (
@@ -35,6 +36,7 @@ export function CardLink({ href, title, description, eyebrow, external, icon: gl
         )}
         <span className="block font-medium text-ink">{title}</span>
         {description && <span className="mt-0.5 block text-base leading-snug text-ink-soft">{description}</span>}
+        {meta && <span className="mt-1.5 block text-[0.9375rem] leading-snug text-ink-soft">{meta}</span>}
         {external && <span className="sr-only">(opens in a new tab)</span>}
       </span>
       {external ? (

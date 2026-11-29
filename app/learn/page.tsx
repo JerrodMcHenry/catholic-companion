@@ -40,7 +40,7 @@ export default function LearnPage() {
             level={2}
             href="/learn/studies"
             title="Advanced Catholic Studies"
-            description="A structured guide to Catholic philosophy and theology, from college to graduate level, built on primary sources and free scholarship. In preparation."
+            description="A structured guide to Catholic philosophy and theology, from college to graduate level, built on primary sources and free scholarship. The introduction and philosophy subjects are available; more are in preparation."
             icon={icons.studies}
           />
         </li>

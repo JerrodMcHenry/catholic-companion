@@ -12,7 +12,7 @@ export default function SavedPage() {
       <h1 tabIndex={-1} className="type-h1 text-ink focus:outline-none">
         Saved
       </h1>
-      <p className="mt-3 leading-relaxed text-ink-soft">Topics, traditions, and resources you have saved.</p>
+      <p className="mt-3 leading-relaxed text-ink-soft">Topics, lessons, traditions, and resources you have saved.</p>
       <SavedList items={savableItems()} />
     </div>
   );

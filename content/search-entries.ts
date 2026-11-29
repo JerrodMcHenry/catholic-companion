@@ -22,7 +22,7 @@ import {
 } from "./index";
 import { ociaGroups } from "./journey";
 import { foundationsUnits } from "./learning";
-import { studiesSubjects } from "./studies";
+import { lessonSequence, publishedSubjects, studiesSubjects } from "./studies";
 import type { Topic } from "./types";
 
 const firstSentence = (text = "") => text.match(/^.*?[.?!](\s|$)/)?.[0].trim() ?? text;
@@ -240,7 +240,7 @@ export function searchEntries(): SearchEntry[] {
     title: "Advanced Catholic Studies",
     href: "/learn/studies",
     label: "Learn",
-    description: "A free, self-paced curriculum in Catholic philosophy and theology, from college to graduate level. In preparation.",
+    description: "A free, self-paced curriculum in Catholic philosophy and theology, from college to graduate level.",
     fields: [
       ["Advanced Catholic Studies", WEIGHT.title],
       ["study theology; Catholic theology course; Catholic philosophy course; theology curriculum; theology reading list; graduate theology", WEIGHT.alias],
@@ -298,21 +298,60 @@ export function searchEntries(): SearchEntry[] {
     });
   }
 
+  // Advanced Catholic Studies: published subjects and their lessons. Titles are matched as keywords, so an existing
+  // topic with the same name stays first; academic material is never listed under crisis guidance.
+  for (const x of publishedSubjects) {
+    entries.push({
+      kind: "category",
+      title: x.title,
+      href: `/learn/studies/${x.slug}`,
+      label: "Advanced Catholic Studies",
+      description: x.description,
+      fields: [
+        [x.title, WEIGHT.keyword],
+        [x.description, WEIGHT.summary],
+        [(x.modules ?? []).map((m) => m.title).join("; "), WEIGHT.context],
+      ],
+      safety: "avoid-in-crisis",
+    });
+  }
+  for (const { subject, module, lesson } of lessonSequence) {
+    entries.push({
+      kind: "lesson",
+      title: lesson.title,
+      href: `/learn/studies/${subject.slug}/${lesson.slug}`,
+      label: `${subject.title} · ${module.title}`,
+      description: lesson.intro,
+      fields: [
+        [lesson.title, WEIGHT.keyword],
+        [(lesson.terms ?? []).map((t) => t.term).join("; "), WEIGHT.context],
+        [`${module.title} ${subject.title}`, WEIGHT.context],
+        [lesson.intro, WEIGHT.summary],
+      ],
+      safety: "avoid-in-crisis",
+    });
+  }
+
+  // Study resources (content/resources-studies.ts) are indexed by title only (approved decision 3), which keeps the
+  // search data small; everything else is indexed by title, author, publisher, format and note.
   for (const r of resources) {
+    const study = r.id.startsWith("st-") || r.id.startsWith("bk-");
     entries.push({
       kind: "resource",
       title: r.title,
       href: r.url,
       external: true,
       label: resourceLabel(r),
-      description: r.note,
-      fields: [
-        [r.title, WEIGHT.resourceTitle],
-        [r.source, WEIGHT.keyword],
-        [r.presenter ?? "", WEIGHT.keyword],
-        [resourceTypeLabel[r.type], WEIGHT.context],
-        [r.note ?? "", WEIGHT.summary],
-      ],
+      description: study ? undefined : r.note,
+      fields: study
+        ? [[r.title, WEIGHT.resourceTitle]]
+        : [
+            [r.title, WEIGHT.resourceTitle],
+            [r.source, WEIGHT.keyword],
+            [r.presenter ?? "", WEIGHT.keyword],
+            [resourceTypeLabel[r.type], WEIGHT.context],
+            [r.note ?? "", WEIGHT.summary],
+          ],
     });
   }
 

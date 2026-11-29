@@ -150,3 +150,36 @@ Inventory: `docs/permissions-inventory.md` ("Phase 8 reconciliation"). The draft
 | 10.8 | Other traditions' texts (Qur'an translations, LDS, Watchtower, OCA and others) | Debate sections; tradition pages | Short quotations stating their own positions | Acceptable? | P1 | Confirm | Not started |
 | 10.9 | OpenStreetMap parish data (ODbL), OpenFreeMap and OpenMapTiles | /find-a-parish | Attribution and share-alike for the derived dataset | Is our attribution and dataset notice compliant? | P0 | Confirm | Not started |
 | 10.10 | Recordings and printable PDFs | 365 recordings; 4 guides | Linked on the publishers' own channels and sites, not hosted | Confirm that linking needs no permission | P1 | Confirm | Not started |
+
+---
+
+## 11. Academic reviewers: Advanced Catholic Studies, subjects 0–3 (batch E2, 2026-11-28)
+
+**Who:** a professor of philosophy (subjects 1–3) and a professor of theology (subject 0 and every "Church teaching and open questions" note), ideally at a Catholic university or seminary. **Not contacted** (decision 10: qualified academic review is required before public publication).
+
+**Where:**
+- `/learn/studies` and the four subject pages;
+- 50 lesson pages under `/learn/studies/…`;
+- data in `content/curriculum/*.ts`;
+- every resource, with what each lesson asks the learner to read: `docs/evidence/studies.md`.
+
+**Status of the material:**
+- Lesson text was written with AI assistance, from general knowledge of the field and the resources' own descriptions and tables of contents.
+- Links, titles and authors were verified by request. No resource was read or watched in full.
+
+| # | Item | Questions | Priority | Required | Status |
+|---|---|---|---|---|---|
+| 11.1 | Subject and module structure (4 subjects, 17 modules, 50 lessons) | Is the order sound? Are important topics missing, such as philosophy of language, aesthetics, or a separate history of medieval Jewish and Islamic thought? Is anything misplaced? | P0 | Written assessment | Not started |
+| 11.2 | Every lesson's introduction, "why it matters", outcomes and key terms | Accurate? Fair to the positions described? Level labels right? | P0 | Corrections | Not started |
+| 11.3 | Every "Church teaching and open questions" note (26 lessons) | Is anything stated as doctrine that is opinion, or as open that is taught? Are the cited Catechism, council and encyclical paragraphs right? | P0 | Corrections (theologian) | Not started |
+| 11.4 | Resource choices and the sections assigned | Are these the best free resources? Are the assigned sections (chapters, articles, Stephanus pages, encyclopedia sections) right? Are any too advanced or too slight for their step? | P0 | Corrections | Not started |
+| 11.5 | Non-Catholic and secular perspectives (Hume, Kant, Mill, Kenny, Mackie, Plantinga, the SEP and IEP) | Are opposing views represented at full strength and labelled fairly? | P0 | Assessment | Not started |
+| 11.6 | Thomism and legitimate pluralism (lessons "Thomism and the Church Today", "Essence and Existence", "Analogy and the Transcendentals", "Debates in Natural Law Theory") | Is St. Thomas commended without presenting Thomism as binding? Are Scotist, Suárezian, transcendental, analytical and new-natural-law positions treated fairly? | P0 | Assessment | Not started |
+| 11.7 | Optional books (23) and their editions | Are these the right books? Are the editions and levels right? | P1 | Corrections | Not started |
+| 11.8 | Gaps to decide: biblical languages and Latin, which have no verified free grammar yet; paid courses, of which none was found that could be verified as adding value; the excluded Open Yale PHIL 176 | Should these be filled, and with what? | P1 | Recommendation | Not started |
+| 11.9 | Open Yale PHIL 176 candidate lectures 2, 3, 5 and 10–13 (held; decision D10). Details in `docs/evidence/held-recordings.json` and `docs/evidence/studies.md` | Do they fit the mind-and-body and personal-identity lessons, labelled as a secular argument against the soul? A safeguarding reviewer (package 8) must also approve the lecture pages | P1 | Philosophy and safeguarding sign-off | Not started |
+| 11.10 | The 18 references marked "Relevant section reviewed" and the closeout corrections | Do the corrected sections support the lessons? | P0 | Confirm | Not started |
+
+**Also added to existing packages:**
+- **Package 10 (permissions):** the Fordham translator licence for *On Being and Essence*; Early Modern Texts' terms; the exclusion of isidore.co texts.
+- **Package 8 (safeguarding):** the "Problem of Evil" lesson's pointer to Faith & Life; whether Open Yale PHIL 176 may be linked (its course description includes the permissibility of suicide); confirmation that no Advanced Studies page appears under crisis guidance, which `check:studies` tests.

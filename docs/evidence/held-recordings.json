@@ -1,6 +1,6 @@
 {
  "description": "Recordings held from Catholic Companion (multimedia review). A held recording is removed from the resource registry and every placement; it may return only when its stated condition is met. Checked by lib/held.test.ts.",
- "updated": "2026-11-29",
+ "updated": "2026-11-28 (E2 closeout: Open Yale PHIL 176 added)",
  "recordings": [
   {
    "id": "video-horn-wacky-theories-nicaea",
@@ -769,6 +769,102 @@
    "levelWhenHeld": "candidate (never published)",
    "heldOn": "2026-11-29",
    "reasonAndCondition": "Exorcism and deliverance: held until content review and review by a priest experienced in this ministry; no instructions or self-diagnosis (Phase 7)."
+  },
+  {
+   "id": "oyc-phil176-lecture-1",
+   "title": "PHIL 176 Lecture 1: Course introduction",
+   "presenter": "Shelly Kagan",
+   "source": "Open Yale Courses (YaleCourses)",
+   "url": "https://oyc.yale.edu/philosophy/phil-176",
+   "youtubeId": "p2J7wSuFRl8",
+   "duration": "46 min",
+   "levelWhenHeld": "supplementary",
+   "heldOn": "2026-11-28 (E2 closeout, decision D10)",
+   "reasonAndCondition": "Open Yale Courses PHIL 176, Death (Shelly Kagan). Held in full (decision D10, 2026-11-28): Lecture 1 states the course will argue that there is no soul and that suicide may be rationally and morally justified; Lectures 21 and 24–26 discuss suicide at length. Never to be linked as a course."
+  },
+  {
+   "id": "oyc-phil176-lecture-2",
+   "title": "PHIL 176 Lecture 2: The Nature of Persons: Dualism vs. Physicalism",
+   "presenter": "Shelly Kagan",
+   "source": "Open Yale Courses (YaleCourses)",
+   "url": "https://oyc.yale.edu/philosophy/phil-176/lecture-2",
+   "youtubeId": "gh-6HyTRNNY",
+   "duration": "42 min",
+   "levelWhenHeld": "supplementary",
+   "heldOn": "2026-11-28 (E2 closeout, decision D10)",
+   "reasonAndCondition": "Candidate for Advanced Catholic Studies (mind and body, personal identity). Its full transcript on the lecture page was scanned and contains no mention of suicide, self-harm or depression; the overview was read. Not watched in full. Held until: (1) the owner approves; (2) a safeguarding reviewer confirms the lecture page and its links are suitable (the course home it links to describes the suicide lectures); (3) a philosophy reviewer confirms the lecture fits the lesson; (4) the lesson labels it a secular argument against the soul. Lecturer's stated aim (Lecture 1): to argue there is no soul."
+  },
+  {
+   "id": "oyc-phil176-lecture-3",
+   "title": "PHIL 176 Lecture 3: Arguments for the Existence of the Soul, Part I",
+   "presenter": "Shelly Kagan",
+   "source": "Open Yale Courses (YaleCourses)",
+   "url": "https://oyc.yale.edu/philosophy/phil-176/lecture-3",
+   "youtubeId": "GR63MMAi-fs",
+   "duration": "46 min",
+   "levelWhenHeld": "supplementary",
+   "heldOn": "2026-11-28 (E2 closeout, decision D10)",
+   "reasonAndCondition": "Candidate for Advanced Catholic Studies (mind and body, personal identity). Its full transcript on the lecture page was scanned and contains no mention of suicide, self-harm or depression; the overview was read. Not watched in full. Held until: (1) the owner approves; (2) a safeguarding reviewer confirms the lecture page and its links are suitable (the course home it links to describes the suicide lectures); (3) a philosophy reviewer confirms the lecture fits the lesson; (4) the lesson labels it a secular argument against the soul. Lecturer's stated aim (Lecture 1): to argue there is no soul."
+  },
+  {
+   "id": "oyc-phil176-lecture-5",
+   "title": "PHIL 176 Lecture 5: Arguments for the Existence of the Soul, Part III: Free Will and Near-Death Experiences",
+   "presenter": "Shelly Kagan",
+   "source": "Open Yale Courses (YaleCourses)",
+   "url": "https://oyc.yale.edu/philosophy/phil-176/lecture-5",
+   "youtubeId": "CWVlorPM3rA",
+   "duration": "48 min",
+   "levelWhenHeld": "supplementary",
+   "heldOn": "2026-11-28 (E2 closeout, decision D10)",
+   "reasonAndCondition": "Candidate for Advanced Catholic Studies (mind and body, personal identity). Its full transcript on the lecture page was scanned and contains no mention of suicide, self-harm or depression; the overview was read. Not watched in full. Held until: (1) the owner approves; (2) a safeguarding reviewer confirms the lecture page and its links are suitable (the course home it links to describes the suicide lectures); (3) a philosophy reviewer confirms the lecture fits the lesson; (4) the lesson labels it a secular argument against the soul. Lecturer's stated aim (Lecture 1): to argue there is no soul."
+  },
+  {
+   "id": "oyc-phil176-lecture-10",
+   "title": "PHIL 176 Lecture 10: Personal Identity, Part I: Identity Across Space and Time and the Soul Theory",
+   "presenter": "Shelly Kagan",
+   "source": "Open Yale Courses (YaleCourses)",
+   "url": "https://oyc.yale.edu/philosophy/phil-176/lecture-10",
+   "youtubeId": "00KDsArsQ3A",
+   "duration": "50 min",
+   "levelWhenHeld": "supplementary",
+   "heldOn": "2026-11-28 (E2 closeout, decision D10)",
+   "reasonAndCondition": "Candidate for Advanced Catholic Studies (mind and body, personal identity). Its full transcript on the lecture page was scanned and contains no mention of suicide, self-harm or depression; the overview was read. Not watched in full. Held until: (1) the owner approves; (2) a safeguarding reviewer confirms the lecture page and its links are suitable (the course home it links to describes the suicide lectures); (3) a philosophy reviewer confirms the lecture fits the lesson; (4) the lesson labels it a secular argument against the soul. Lecturer's stated aim (Lecture 1): to argue there is no soul."
+  },
+  {
+   "id": "oyc-phil176-lecture-11",
+   "title": "PHIL 176 Lecture 11: Personal Identity, Part II: The Body Theory and the Personality Theory",
+   "presenter": "Shelly Kagan",
+   "source": "Open Yale Courses (YaleCourses)",
+   "url": "https://oyc.yale.edu/philosophy/phil-176/lecture-11",
+   "youtubeId": "ifIbyexApas",
+   "duration": "51 min",
+   "levelWhenHeld": "supplementary",
+   "heldOn": "2026-11-28 (E2 closeout, decision D10)",
+   "reasonAndCondition": "Candidate for Advanced Catholic Studies (mind and body, personal identity). Its full transcript on the lecture page was scanned and contains no mention of suicide, self-harm or depression; the overview was read. Not watched in full. Held until: (1) the owner approves; (2) a safeguarding reviewer confirms the lecture page and its links are suitable (the course home it links to describes the suicide lectures); (3) a philosophy reviewer confirms the lecture fits the lesson; (4) the lesson labels it a secular argument against the soul. Lecturer's stated aim (Lecture 1): to argue there is no soul."
+  },
+  {
+   "id": "oyc-phil176-lecture-12",
+   "title": "PHIL 176 Lecture 12: Personal Identity, Part III: Objections to the Personality Theory",
+   "presenter": "Shelly Kagan",
+   "source": "Open Yale Courses (YaleCourses)",
+   "url": "https://oyc.yale.edu/philosophy/phil-176/lecture-12",
+   "youtubeId": "rzbJ5nkAVfE",
+   "duration": "52 min",
+   "levelWhenHeld": "supplementary",
+   "heldOn": "2026-11-28 (E2 closeout, decision D10)",
+   "reasonAndCondition": "Candidate for Advanced Catholic Studies (mind and body, personal identity). Its full transcript on the lecture page was scanned and contains no mention of suicide, self-harm or depression; the overview was read. Not watched in full. Held until: (1) the owner approves; (2) a safeguarding reviewer confirms the lecture page and its links are suitable (the course home it links to describes the suicide lectures); (3) a philosophy reviewer confirms the lecture fits the lesson; (4) the lesson labels it a secular argument against the soul. Lecturer's stated aim (Lecture 1): to argue there is no soul."
+  },
+  {
+   "id": "oyc-phil176-lecture-13",
+   "title": "PHIL 176 Lecture 13: Personal Identity, Part IV: What Matters?",
+   "presenter": "Shelly Kagan",
+   "source": "Open Yale Courses (YaleCourses)",
+   "url": "https://oyc.yale.edu/philosophy/phil-176/lecture-13",
+   "youtubeId": "OGA0Yo-SoPM",
+   "duration": "49 min",
+   "levelWhenHeld": "supplementary",
+   "heldOn": "2026-11-28 (E2 closeout, decision D10)",
+   "reasonAndCondition": "Candidate for Advanced Catholic Studies (mind and body, personal identity). Its full transcript on the lecture page was scanned and contains no mention of suicide, self-harm or depression; the overview was read. Not watched in full. Held until: (1) the owner approves; (2) a safeguarding reviewer confirms the lecture page and its links are suitable (the course home it links to describes the suicide lectures); (3) a philosophy reviewer confirms the lecture fits the lesson; (4) the lesson labels it a secular argument against the soul. Lecturer's stated aim (Lecture 1): to argue there is no soul."
   }
  ]
 }
