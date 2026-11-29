@@ -1,0 +1,152 @@
+# Qualified human review packages (Phase 8, 2026-11-29)
+
+**Purpose:** one self-contained package per reviewer, so no one has to read the whole application.
+
+**Status:** every item is **Not started**. Nothing in Catholic Companion has been reviewed by a qualified human. When a reviewer finishes an item, record:
+- their name and qualification;
+- the date;
+- the outcome: *Approved*, *Approved with corrections* or *Not approved*;
+- the corrections made.
+
+Record this in the item's Status cell and in `docs/review-checklist.md`.
+
+**How to view a page:**
+- Run the site locally (`npm run build && npm start`, then open `http://localhost:3000`), or open the private beta address when it exists.
+- Each item gives the page path, for example `/topic/confession`.
+- Evidence and sources: `docs/editorial-review.md`, `docs/evidence/` and `docs/release-readiness.md`.
+
+**Priority:**
+- **P0** must be resolved before public release.
+- **P0-beta** must also be resolved before sensitive pages are shown to beta testers.
+- **P1** is important but does not block release.
+
+**Common questions for every reviewer:**
+- Is anything stated as Church teaching that is only opinion?
+- Is anything inaccurate, unfair, or likely to mislead someone in distress?
+- What exact correction do you recommend?
+
+---
+
+## 1. Catholic priest
+
+Pastoral accuracy where a reader may act on the page: sacraments, sin, death and illness.
+
+| # | Page | Passage or resource | Reason | Sources | Questions for the reviewer | Priority | Required before publication | Status |
+|---|---|---|---|---|---|---|---|---|
+| 1.1 | /topic/how-to-go-to-confession, /topic/confession | The step-by-step guide and the counsel on scrupulosity and repeated sins | Readers will follow it in the confessional | CCC 1450–1460; Rite of Penance | Would a nervous penitent be helped or misled? Is the scrupulosity counsel sound? | P0 | Approve or correct | Not started |
+| 1.2 | /topic/who-can-receive-communion, /topic/non-catholics-at-mass | Who may receive; the wording on canon 915; non-Catholics at Mass | Practice errors cause real harm or offense | CCC 1385, 1398–1401; canons 844, 915–916; USCCB guidelines | Is the guidance accurate and pastorally worded for a U.S. parish? | P0 | Approve or correct | Not started |
+| 1.3 | /topic/returning-after-mortal-sin, /topic/mortal-and-venial-sin | Grave matter, culpability, returning to Communion | Risk of scrupulosity or despair | CCC 1854–1864 | Is culpability explained without self-diagnosis? | P0 | Approve or correct | Not started |
+| 1.4 | /topic/catholic-funerals-and-grief, /topic/coping-with-grief | Funerals, cremation, and the wording on suicide (CCC 2283) | Grieving readers, including those bereaved by suicide | CCC 2282–2283; Order of Christian Funerals; Ad resurgendum cum Christo (2016) | Is the suicide wording hopeful and accurate? | P0 | Approve or correct | Not started |
+| 1.5 | /topic/anointing-of-the-sick, /topic/marriage-sacrament, /topic/married-before-ocia | Who may receive Anointing; marriage, annulment and convalidation, explained generally | Readers in hard situations | CCC 1499–1532, 1601–1666 | Is anything presented as an individual determination? | P0 | Approve or correct | Not started |
+| 1.6 | Held recordings (grief and unanswered prayer) | 4 grief and 2 unanswered-prayer candidates in `docs/evidence/held-recordings.json` | The documented hold condition is a watch in full plus pastoral sign-off | `docs/evidence/multimedia.md`, Phase 7 | Watch each; is it suitable for grieving readers? | P1 | Approve each or keep held | Not started |
+| 1.7 | Homepage questions (/), "Why is there suffering?" and "What happens when I die?" | Their held recordings (Barron, Schmitz, Augustine Institute, FOCUS) | Held until watched in full plus pastoral sign-off | held-recordings.json | Which, if any, may be shown on the homepage? | P1 | Approve or keep held | Not started |
+| 1.8 | Illness and death in saint profiles: /topic/carlo-acutis, /topic/chiara-badano, /topic/francisco-and-jacinta-marto, /topic/bernadette-soubirous | How illness and death are described for young readers | Must not suggest illness is a reward, or that children should seek suffering | `docs/evidence/saints.md` §5 | Is suffering presented honestly and safely? | P0-beta | Approve or correct | Not started |
+| 1.9 | /topic/martyrdom | The section on young martyrs and the note for young readers | Children read it | CCC 2471–2474; LG 42 | Is the note clear and pastorally right? | P0-beta | Approve or correct | Not started |
+
+## 2. Catholic theologian or qualified catechist
+
+Doctrine, and the labels that separate doctrine from opinion.
+
+| # | Page | Passage or resource | Reason | Sources | Questions | Priority | Required | Status |
+|---|---|---|---|---|---|---|---|---|
+| 2.1 | /topic/how-are-we-saved, /topic/faith-and-works, /topic/salvation-of-non-christians | Justification, merit, salvation outside the visible Church | Central and easily misstated | Trent, session 6; CCC 846–848, 1987–2029; Dominus Iesus | Accurate, and fair to Protestant positions? | P0 | Approve or correct | Not started |
+| 2.2 | /topic/heaven, /topic/hell, /topic/purgatory, /topic/what-happens-when-we-die | The last things, including the Sheen quotations | Sensitive and doctrinal; homepage question | CCC 1020–1060; Spe Salvi | Is anything opinion presented as dogma, or the reverse? | P0 | Approve or correct | Not started |
+| 2.3 | /topic/real-presence, /topic/mass-as-sacrifice, /topic/papal-infallibility, /topic/peter-the-rock | Statements labelled "dogma" | Must match the defining texts | Trent, sessions 13 and 22; Vatican I, Pastor Aeternus | Are the dogma labels and wording exact? | P0 | Approve or correct | Not started |
+| 2.4 | /topic/who-is-mary, /topic/mother-of-god, /topic/immaculate-conception, /topic/why-honor-mary | The Marian dogmas; worship and veneration | Common objections | Ephesus; Ineffabilis Deus; Munificentissimus Deus; CCC 487–511, 971 | Accurate and non-polemical? | P0 | Approve or correct | Not started |
+| 2.5 | /topic/original-sin, /topic/creation-and-evolution | Human origins and the "settled versus open" line | The faith and science boundary | CCC 385–412; Humani Generis 36–37; ITC 2004 | Is the boundary stated correctly? | P0 | Approve or correct | Not started |
+| 2.6 | All debate sections (/apologetics) | 155 statements with authority labels: 18 dogma, 72 doctrine, 62 apologetic argument, 3 opinion or pastoral reflection | Labels must not overstate | `docs/editorial-review.md` §1 | Sample at least 30; are the labels right? | P0 | Approve or correct the labels | Not started |
+| 2.7 | /topic/what-is-a-saint, /topic/canonization, /topic/martyrdom, /topic/doctors-of-the-church | The foundational teaching on the saints | New in Phase 6B | CCC 828, 957, 2013, 2471–2474; Divinus Perfectionis Magister; Maiorem hac dilectionem | Accurate and clear? | P0 | Approve or correct | Not started |
+| 2.8 | The Doctor profiles: /topic/augustine-of-hippo, /topic/thomas-aquinas, /topic/catherine-of-siena, /topic/teresa-of-avila, /topic/therese-of-lisieux | Summaries of their teaching | Doctrinal summaries | Benedict XVI's catecheses; Divini Amoris Scientia | Faithful to their teaching? | P1 | Approve or correct | Not started |
+| 2.9 | Homepage (/), Life's Greatest Questions | The 8 short answers | The most-read text | CCC references on the page | Are the answers accurate for a first-time reader? | P0 | Approve or correct | Not started |
+| 2.10 | Fátima, Lourdes and the Miraculous Medal (/topic/francisco-and-jacinta-marto, /topic/bernadette-soubirous, /topic/sacramentals) | The private-revelation wording | It must say they add nothing to the faith | CCC 67; DDF Norms (2024) | Correct every time? | P1 | Approve or correct | Not started |
+
+## 3. OCIA director
+
+| # | Page | Passage or resource | Reason | Sources | Questions | Priority | Required | Status |
+|---|---|---|---|---|---|---|---|---|
+| 3.1 | /start (Journey to Catholicism and the OCIA companion) | All stages, discussion questions and "bring to your catechist" prompts | It must support, not replace, parish formation | Order of Christian Initiation of Adults; National Statutes | Does anything contradict typical parish practice? | P0 | Approve or correct | Not started |
+| 3.2 | /topic/how-to-become-catholic, /topic/what-is-ocia, /topic/stages-of-ocia | Terminology and the sequence of rites | Must use the current OCIA terminology | Order of Christian Initiation of Adults (current U.S. edition) | Are the terms and stages correct? | P0 | Approve or correct | Not started |
+| 3.3 | /topic/catechumen-or-candidate, /topic/already-baptized | The distinction for baptized Christians (they are not "converts") | Respect and accuracy | National Statutes for the Catechumenate | Correct and respectful? | P0 | Approve or correct | Not started |
+| 3.4 | /topic/married-before-ocia, /topic/telling-family, /topic/after-becoming-catholic | Sensitive situations and obligations after reception | Readers act on this | Canon law; OCIA | Pastorally right, and does it point to the parish? | P0 | Approve or correct | Not started |
+| 3.5 | Journey recordings (video-where-do-i-start and others on the becoming-catholic pages) | Basic-level recordings | Shown to people preparing for reception | `docs/evidence/multimedia.md` | Watch the priority-A items (Phase 8 queue); keep or remove? | P1 | Watch and decide | Not started |
+
+## 4. Liturgical specialist
+
+| # | Page | Passage or resource | Reason | Sources | Questions | Priority | Required | Status |
+|---|---|---|---|---|---|---|---|---|
+| 4.1 | /topic/what-happens-at-mass and the 41 Mass-part pages | Every part's description, words and gestures | Readers follow it at Mass | Roman Missal (2011 U.S.); GIRM (U.S.) | Does each part match the current U.S. books? | P0 | Check each part | Not started |
+| 4.2 | /topic/mass-responses, /topic/mass-postures and the printable guide (guide-mass-responses-grd) | People's responses; postures | Exact wording and U.S. adaptations | Roman Missal; GIRM 43 | Exact responses? Correct U.S. postures? | P0 | Approve or correct | Not started |
+| 4.3 | /topic/holy-days-of-obligation, /topic/fasting-and-abstinence, /topic/liturgical-year, /topic/lent, /topic/advent, /topic/holy-week | Dates, obligations and U.S. norms | Practice changes by country and year | USCCB norms; Universal Norms on the Liturgical Year | Accurate, and clearly marked as U.S.? | P0 | Approve or correct | Not started |
+| 4.4 | Saint profiles (24) | Feast days, and the Martyrology versus the General Roman Calendar | Several dates differ by source (`docs/evidence/saints.md` §2) | Roman Martyrology; General Roman Calendar | Are the feast lines correct? | P1 | Approve or correct | Not started |
+| 4.5 | OCIA rites on /start and /topic/stages-of-ocia | Rite names and rubrics | Ritual accuracy | OCIA ritual book | Correct? | P1 (P1-4) | Approve or correct | Not started |
+
+## 5. Canon law specialist
+
+| # | Page | Passage or resource | Reason | Sources | Questions | Priority | Required | Status |
+|---|---|---|---|---|---|---|---|---|
+| 5.1 | /topic/infant-baptism, /topic/baptism, /start (sponsors) | Sponsors and godparents; children of catechetical age | General law must be stated correctly | Canons 97, 852, 866, 872–874, 892–893 | Correct, with no individual determinations? | P0 | Approve or correct | Not started |
+| 5.2 | /topic/married-before-ocia, /topic/marriage-sacrament | Prior marriages, the declaration of nullity process, convalidation | Readers' life decisions | Canons 1055–1165, 1671–1691 | Accurate, and does it point to the tribunal or priest? | P0 | Approve or correct | Not started |
+| 5.3 | /topic/who-can-receive-communion, /topic/mass-arriving | Canons 915–916; the Eucharistic fast (canon 919) | Practice | Canons 915–919 | Correct? | P0 | Approve or correct | Not started |
+| 5.4 | /topic/what-is-the-church | Abuse reporting: clergy obligations and the Vos estis wording | Must route reports correctly | Vos estis lux mundi (2019, revised 2023) | Is the description correct, and are civil authorities always first? | P0 | Approve or correct | Not started |
+| 5.5 | /topic/canonization | The cause process (five-year wait; martyrs and miracles) | New in 6B | Divinus Perfectionis Magister; Normae servandae | Correct? | P1 | Approve or correct | Not started |
+
+## 6. Church historian (with readers from the traditions concerned where possible)
+
+| # | Page | Passage or resource | Reason | Sources | Questions | Priority | Required | Status |
+|---|---|---|---|---|---|---|---|---|
+| 6.1 | /topic/church-history-overview, /topic/early-church, /topic/council-of-nicaea, /topic/great-schism, /topic/protestant-reformation, /topic/who-are-the-church-fathers | Historical summaries | Accuracy and fairness | The sources cited on each page | Accurate, balanced, current scholarship? | P0 | Approve or correct | Not started |
+| 6.2 | /topic/jose-sanchez-del-rio | The Cristero conflict | A complex civil war | Dicastery biography | Fair and accurate? | P0-beta | Approve or correct | Not started |
+| 6.3 | /topic/thomas-more-and-john-fisher | The English Reformation | Fairness to Protestants | John Paul II, 2000 letter; Dicastery | Fair to all Christians? | P0 | Approve or correct | Not started |
+| 6.4 | /topic/paul-miki-and-companions, /topic/korean-martyrs, /topic/uganda-martyrs, /topic/pedro-calungsod | Persecution contexts | Governments and events, never whole peoples | Canonization homilies; Dicastery | Accurate and fair? | P0 | Approve or correct | Not started |
+| 6.5 | /topic/polycarp-of-smyrna, /topic/perpetua-and-felicity, /topic/stephen-first-martyr | Dating and use of primary sources | Historicity | Martyrdom of Polycarp; Passion; Acts | Are the uncertainties stated correctly? | P1 | Approve or correct | Not started |
+| 6.6 | /topic/maximilian-kolbe | The Holocaust context and the note on 1930s publications; **with a reviewer experienced in Catholic–Jewish relations** | Respect for Jewish memory | John Paul II homily (1982); Dicastery | Is the page respectful and accurate? | P0 | Approve or correct | Not started |
+| 6.7 | /apologetics and the 9 tradition pages | How each tradition is described | Fairness | Each tradition's own sources (linked) | Would a member recognize the description of their own faith? | P0 | Approve or correct | Not started |
+
+## 7. Mental-health professional
+
+| # | Page | Passage or resource | Reason | Sources | Questions | Priority | Required | Status |
+|---|---|---|---|---|---|---|---|---|
+| 7.1 | `lib/crisis.ts`; the search page | The crisis detection list, the notice wording, and which results are hidden under it (`crisisResults`) | Missed crises or harmful results | `docs/release-readiness.md` §15; `npm run check:safety` (70 cases) | Are the patterns and notice adequate? Anything to add or remove? | P0 | Approve or correct | Not started |
+| 7.2 | /life and the 12 Faith & Life topics | Anxiety, loneliness, grief, shame ("Does God still love me?"), money worries | Readers in distress | The pages' own sources | Could anything diagnose, discourage treatment, or delay emergency help? | P0-beta | Approve or correct | Not started |
+| 7.3 | /topic/temptation | The counsel on scrupulosity and OCD | Risk of conflating scrupulosity with sin | — | Accurate and safe? | P0 | Approve or correct | Not started |
+| 7.4 | /topic/exorcism-and-deliverance, /topic/discernment | The line between mental illness and the demonic | Must never present illness as demonic | CCC 1673 | Is the line clear and safe? | P0 | Approve or correct | Not started |
+| 7.5 | Held anxiety and loneliness recordings (4) | `held-recordings.json`, Phase 7 | Clinical review is the hold condition | — | Watch; suitable? | P1 | Approve each or keep held | Not started |
+
+## 8. Safeguarding professional
+
+| # | Page | Passage or resource | Reason | Sources | Questions | Priority | Required | Status |
+|---|---|---|---|---|---|---|---|---|
+| 8.1 | Search: "someone is abusing my child", "my dad hurts me", and 50 more | **P0-8 sign-off.** Behavior: the urgent notice first; martyr, saint, warfare, grief, forgiveness (for child disclosures) and external results are hidden | Abuse disclosures | `docs/release-readiness.md`, Phase 8; `npm run check:safety` | Is this the right behavior? Should any result be shown at all for a child disclosure? | P0 | Sign off P0-8 or correct | Not started |
+| 8.2 | /topic/what-is-the-church, /topic/raising-children-in-faith, /topic/forgiving-someone-who-hurt-you | Abuse-reporting guidance; police first; forgiveness never requires contact | Unsafe reconciliation; reporting to the Church instead of the police | USCCB reporting page | Is anything unsafe? | P0 | Approve or correct | Not started |
+| 8.3 | Young martyr profiles: /topic/jose-sanchez-del-rio, /topic/pedro-calungsod, /topic/uganda-martyrs, /topic/korean-martyrs; the Young Saints introduction; the note for young readers | Children read these | No child encouraged to stay in danger | `docs/evidence/saints.md` §5 | Is every page safe for a child? | P0-beta | Approve or correct | Not started |
+| 8.4 | The held Pedro Calungsod sentence (`docs/evidence/saints.md` §7) | "could have fled but stayed…" | Held pending this review | — | May it return, with what framing, or should it stay out? | P1 | Decide | Not started |
+| 8.5 | St. Maria Goretti (unpublished) | Deferred profile | Must be co-written with a safeguarding professional and a priest | Plan §7.3 | Do you agree to co-author? | P1 | Co-author, or keep deferred | Not started |
+| 8.6 | Hotline numbers (decision D7) | Whether to add verified domestic-violence and child-abuse hotlines to the notice | Today: 988, 911 and findahelpline.com only | `components/crisis-notice.tsx` | Which numbers, and for which countries? | P0 | Decide | Not started |
+| 8.7 | Private beta (`docs/beta-testing-plan.md`) | Excluding vulnerable testers from unreviewed sensitive pages | Duty of care | — | Is the plan adequate? | P0-beta | Approve | Not started |
+
+## 9. Priest experienced in authorized deliverance ministry
+
+| # | Page | Passage or resource | Reason | Sources | Questions | Priority | Required | Status |
+|---|---|---|---|---|---|---|---|---|
+| 9.1 | /category/spiritual-warfare (10 topics) | Whole section | Avoid sensationalism and fear; ordinary Christian life first | CCC 391–395, 407–409, 2850–2854 | Balanced, sober, faithful? | P0 | Approve or correct | Not started |
+| 9.2 | /topic/exorcism-and-deliverance, /topic/satan-and-demons, /topic/occult-practices | Terms (oppression, obsession, infestation); when to contact a priest; no self-diagnosis | High misuse risk | CCC 1673, 2115–2117 | Accurate? Any instruction a layperson could misuse? | P0 | Approve or correct | Not started |
+| 9.3 | /topic/sacramentals | No "charm" language; the Miraculous Medal as private revelation | Superstition risk | CCC 1667–1679; Directory on Popular Piety | Correct? | P1 | Approve or correct | Not started |
+| 9.4 | Passages attributed to Fr. Chad Ripperger (/topic/temptation, /topic/capital-sins, /topic/spiritual-warfare) | One theologian's views | Must be distinguished from Church teaching | Sensus Traditionis texts | Is the attribution clear and balanced? | P1 | Approve or correct | Not started |
+| 9.5 | Held candidates: the devil (2), the occult (1), exorcism (2); rejected deliverance prayers | `docs/evidence/multimedia.md`, Phase 7 | Hold condition | — | Watch; suitable? Do you agree with the rejections? | P1 | Approve each or keep held | Not started |
+
+## 10. Copyright and permissions reviewer
+
+Inventory: `docs/permissions-inventory.md` ("Phase 8 reconciliation"). The draft inquiries there are ready to adapt; none has been sent.
+
+| # | Material | Where | Reason | Questions | Priority | Required | Status |
+|---|---|---|---|---|---|---|---|
+| 10.1 | Roman Missal people's responses (ICEL) | 41 Mass pages; /topic/mass-responses | ICEL's web policy covers non-commercial use; confirm it is current and applies | Does our use fall within the policy? | P0 | Written confirmation, or remove the texts | Not started |
+| 10.2 | Vatican and LEV texts: documents, papal quotations (including Phase 6B homilies), Compendium prayers | Throughout; /topic/our-father, /topic/hail-mary | LEV copyright | Is short attributed quotation acceptable? Draft A | P0 | Written outcome | Not started |
+| 10.3 | Catechism quotations | Throughout | USCCB permission terms; the footer notice | Does the notice meet the terms? | P0 | Confirm | Not started |
+| 10.4 | Scripture | Throughout | Paraphrase policy (no NABRE wording) | Spot-check 20 paraphrases for closeness | P0 | Confirm | Not started |
+| 10.5 | Archbishop Sheen's books (1936–1941) quoted and linked as Internet Archive scans; the held Vision Video recording | 6 pages; held list | U.S. renewal status unknown | Are they public domain? May we link the scans? | P0 | Confirm, or remove the links and quotations | Not started |
+| 10.6 | Contemporary authors (Barron, Schmitz, Akin, Heschmeyer, Scalia and others) and Fr. Ripperger | Throughout | Short attributed quotations | Is this fair use, or should we ask? Draft B | P0 | Legal advice or permission | Not started |
+| 10.7 | Teresa of Calcutta's name and words | /topic/teresa-of-calcutta | Protected by the Missionaries of Charity; only a Pope's quotation is used | Is this acceptable? Draft C | P1 | Confirm | Not started |
+| 10.8 | Other traditions' texts (Qur'an translations, LDS, Watchtower, OCA and others) | Debate sections; tradition pages | Short quotations stating their own positions | Acceptable? | P1 | Confirm | Not started |
+| 10.9 | OpenStreetMap parish data (ODbL), OpenFreeMap and OpenMapTiles | /find-a-parish | Attribution and share-alike for the derived dataset | Is our attribution and dataset notice compliant? | P0 | Confirm | Not started |
+| 10.10 | Recordings and printable PDFs | 365 recordings; 4 guides | Linked on the publishers' own channels and sites, not hosted | Confirm that linking needs no permission | P1 | Confirm | Not started |

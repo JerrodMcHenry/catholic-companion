@@ -1038,6 +1038,8 @@ Not found with a verifiable direct URL this session: Scott Hahn, John Bergsma, S
 
 ## Phase 8 review requirements (consolidated)
 
+> **Superseded naming (2026-11-29):** "Phase 8" is now defined by the owner's brief "Final Editorial Review and Release Readiness" (see `docs/editorial-review.md`). The requirements below are its qualified-review workstream; the practical, per-reviewer form is `docs/review-packages.md`.
+
 Phase 7 is implemented. Implementation is not release readiness: none of the items below has been completed, and no topic has received independent theological review. The detailed pending list that follows remains the record of specific source items.
 
 **1. Theological and doctrinal review** (**R** topics):
@@ -1157,3 +1159,208 @@ These stay open until checked against an authoritative source; topics describe t
 ## Earlier topics (Phases 2–4)
 
 `how-to-become-catholic`, `what-happens-at-mass`, `real-presence`, `sola-scriptura`, `divinity-of-jesus`, `problem-of-evil`: verified when written (see the phase reports). Status: Draft, awaiting external theological review.
+
+## Source-verification phase, Batches 1–8 (2026-11-26)
+
+The batch-by-batch records of this phase are in `docs/evidence/batch-1.md` to `batch-8.md`, with multimedia in `docs/evidence/multimedia.md` and the ledger in `docs/source-verification-plan.md`. Batch 8 classifies all 185 topics (§2), reconciles all 41 objections (§5), and assesses release readiness (§15). Status values in the tables above ("Draft", "**R**") are from the earlier authoring phase and are not updated individually; the Batch 8 classification supersedes them for verification status. Faith & Life planning: `docs/faith-and-life-plan.md`.
+
+
+
+## Journey to Catholicism & OCIA Companion (2026-11-26)
+
+`/start` rebuilt as Journey to Catholicism (three starting points, eight stages, OCIA companion, after you're received); new topic `what-did-jesus-teach` (198 topics); additions on sponsors and godparents, unbaptized children of catechetical age, the works of mercy, and the Act of Contrition and a prayer to the Holy Spirit. Record: `docs/evidence/journey-to-catholicism.md`; plan and results: `docs/journey-to-catholicism-plan.md`.
+
+## Readability refinement (2026-11-27)
+
+Concept A applied app-wide: Inter throughout (Cormorant Garamond removed), neutral warm palette with near-black and near-white reading text, Marian blue reserved for links, icons and selected states, soft yellow for featured surfaces only (no yellow headings), 18px article body, smaller card padding and icons, underlined inline links. No content, routes, anchors, or features changed. Specification and contrast measurements: `docs/design-system.md`.
+
+Hybrid typography approved and applied the same day: Cormorant Garamond (600–700) restored for the wordmark, homepage headline and message, featured Scripture, page titles and major section headings; Inter kept for all reading and interface text. Palette, spacing and contrast unchanged (see `docs/design-system.md`).
+
+Design milestone closed (2026-11-27). Next milestone: Find a Parish, research and plan only (`docs/find-a-parish-plan.md`); implementation awaits approval.
+
+## Find a Parish (2026-11-27)
+
+Implemented `/find-a-parish`: OpenStreetMap Catholic church dataset generated into static 0.5° cells (276,879 churches, 10.9 MB gzipped, git-ignored), MapLibre map with OpenFreeMap tiles, geocoder adapter (Nominatim opt-in for production; Photon in development only), straight-line distance in the browser, external directions. No content, topic, or route changed; entry points added. Record: `docs/find-a-parish-plan.md` Part A; inquiry draft: `docs/drafts/mass-times-trust-inquiry.md`.
+
+Find a Parish financial and resilience checks (2026-11-27): Geoapify rejected (soft limits, overage clause); Nominatim adopted as the only production geocoder (no account or billing, opt-in at build time); production builds never fall back to Photon; refresh failure, outage isolation, and graceful 429 handling verified. Record: `docs/find-a-parish-plan.md` A14.
+
+## Multimedia Phase 1: Life's Greatest Questions (2026-11-27)
+
+**Homepage:**
+- "Watch & Learn" now appears inside six of the eight expanded answers: 25 recordings, 16 new, all Level 1, using the
+  shared registry and cards.
+- Suffering and death are held until full viewing and pastoral review.
+
+**Registry and topics:**
+- The 16 new recordings were also added to the topics they answer: does-god-exist, why-did-god-create-us,
+  who-is-jesus, incarnation, divinity-of-jesus, faith-and-works, what-is-grace, how-to-pray, what-is-prayer, virtues
+  and what-is-truth.
+- 69 recording titles were restored to the exact publisher wording.
+
+**Records:** `docs/multimedia-coverage-audit.md` §0 and `docs/evidence/multimedia.md`.
+
+## Multimedia Phase 2: Foundational Beliefs (2026-11-27)
+
+**What was added:**
+- 41 new recordings across 24 foundational topics: 39 at Level 1, and 2 at Level 2 (Catholic Answers transcripts read
+  in full).
+- 15 previously empty topics are now covered: the Creed, revelation, the Catechism, creation, original sin,
+  evolution, the Magisterium, inspiration, Bible translations, sin, salvation history, Catholics and Protestants,
+  Catholics and Muslims, what "Catholic" means, and what Catholics believe.
+
+**Not done:**
+- are-catholics-christians, was-jesus-crucified and heaven remain without recordings, with reasons recorded.
+- The suffering and death recordings stay held.
+
+**Records:** `docs/multimedia-coverage-audit.md` §0a and `docs/evidence/multimedia.md`.
+
+## Multimedia Phase 3: Becoming Catholic and OCIA (2026-11-27)
+
+**What was added:**
+- 26 new recordings (25 videos, 1 podcast) and 7 reuses across 13 topics.
+- 11 previously empty topics are now covered: OCIA, its stages, catechumens and candidates, the already baptized,
+  family, returning Catholics, life after reception, the seven sacraments, non-Catholics at Mass, who may receive
+  Communion, and the Easter Vigil.
+- 5 personal testimonies, each labelled.
+- Journey essentials covered: 39 of 40.
+
+**Not done:** married-before-ocia and finding-a-parish remain uncovered, with reasons recorded.
+
+**Records:** `docs/multimedia-coverage-audit.md` §0b and `docs/evidence/multimedia.md`.
+
+## Multimedia Phase 4: Apologetics and Religious Traditions (2026-11-27)
+
+**What was added:**
+- Tradition pages now show recordings in a "Watch & Learn" section, using the same code as topic pages
+  (`app/apologetics/[tradition]/page.tsx`).
+- 44 new recordings (5 at Level 2, after transcripts were read) and 10 reuses, across 18 objection topics and all 9
+  tradition pages.
+- 5 personal testimonies.
+
+**Objections:** coverage was audited claim by claim. 31 of 41 now have 2 or more direct recordings.
+
+**Not done:** "Catholics aren't Christians" (no suitable recording) and the abuse objection (held for safeguarding
+review) remain without recordings.
+
+**Records:** `docs/multimedia-coverage-audit.md` §0c and `docs/evidence/multimedia.md`.
+
+## Multimedia Phase 4 corrections and Phase 5: Mass and Sacraments (2026-11-28)
+
+**Corrections:**
+- 28 recordings held and removed from the registry: the Nicaea errors, suffering, death and hell, unconfirmed rights,
+  and unreviewed comparative material.
+- The Mary-worship and Trinity answers moved to Level 2 after transcript review.
+- A Level 2 Broussard answer replaced the "Refutes" clip.
+- Two explanatory Nicaea recordings added.
+
+**Phase 5:**
+- 54 new Mass and sacrament recordings: 29 of 41 Mass moments now covered.
+- A printable "Mass Responses & Prayers" card (Diocese of Grand Rapids PDF) on the Mass overview, "First time at
+  Mass", the Mass category, Journey Stage 6 and the OCIA companion; a Spanish sheet and the USCCB posture guide on
+  their topics.
+
+**Code:** a "guide" resource type, a topic `guides` list, and a `PdfGuide` card.
+
+**Records:** `docs/multimedia-coverage-audit.md` §0d, `docs/evidence/multimedia.md` and
+`docs/permissions-inventory.md`.
+
+## Multimedia Phase 5 completed (2026-11-28)
+
+**Mass moments:** 14 recordings added (VEYM "Wonders of the Mass"; Ascension). 40 of 41 Mass moments now covered;
+quiet prayer is documented as a gap.
+
+**Retroactive audit:** 11 recordings held (39 in total).
+
+**Printable guides:** no further guide added; the three existing guides are retained.
+
+**Coverage:** 150 of 198 topics.
+
+**Tests:** resource search is 12/14 because two expected recordings are held; the tests were not changed.
+
+**Records:** `docs/multimedia-coverage-audit.md` §0e and `docs/evidence/multimedia.md`.
+
+## Multimedia Phase 6 (2026-11-29)
+
+**Added:** 37 Level 1 recordings, 2 transcript-reviewed Catholic Answers episodes and the USCCB Lectio Divina guide.
+
+**Coverage:** 16 topics newly covered; 166 of 198 in total.
+
+**Tests:**
+- Resource-search expectations moved to visible recordings (owner-approved).
+- New `lib/held.test.ts`, and the held list at `docs/evidence/held-recordings.json`.
+
+**Records:** `docs/multimedia-coverage-audit.md` §0f and `docs/evidence/multimedia.md`.
+
+## Phase 6B: Mary, Saints & Martyrs, Release 1 (2026-11-29)
+
+**Added:**
+- Category renamed "Mary, Saints & Martyrs"; the slug is unchanged.
+- Seven collections (`content/saints.ts`), with Young Saints & Martyrs featured first: 8 entries who were not martyrs and 4 young martyrs.
+- 24 profiles (`content/topics/saints.ts`) covering 29 named people. The five shared profiles give each person a section with its own anchor, found by search.
+- New topics: canonization, martyrdom and doctors-of-the-church. *What is a saint?* is expanded with the universal call to holiness and the titles; its four original paragraphs are kept.
+- An optional `profile` field on topics, shown as a fact panel. Build checks cover status titles, collections, duplicates and the list of 38 Doctors.
+- 50 sources and 18 Level 1 recordings; `related` links from 21 existing topics.
+
+**Search changes:**
+- Every person in a shared profile has their own entry; collections can be searched.
+- *Papal infallibility* gained the alternative name "Infallible papal teaching". The new profiles shifted word weights, and without it *What is a dogma?* edged ahead for "is the pope infallible".
+- The keywords "grief" and "mother died" were removed from St. Thérèse, which had ranked first for "my mother died".
+- The regression case "canonization" now expects the new canonization topic; it previously expected what-is-a-saint.
+
+**Status:** not reviewed. Every page needs the reviews in `docs/evidence/saints.md` §6.
+
+**Records:** `docs/evidence/saints.md`, `docs/evidence/multimedia.md` (Phase 6B), `docs/multimedia-coverage-audit.md` §0g.
+
+## Phase 6B closeout and Phase 7: Faith & Life and Spiritual Warfare (2026-11-29)
+
+**Closeout:**
+- Saints, held-recording and search-safety checks moved into `scripts/checks/` and wired to `npm run check`.
+- The Pedro Calungsod flee-or-stay sentence is held.
+- The held list grew from 39 to 47.
+
+**Phase 7 content changes (no new topics or biographies):**
+- 19 recordings added and 2 reused across 14 topics.
+- `related` links to saint profiles from 9 topics.
+- Search keywords for child safety on raising-children-in-faith; danger wording on forgiving-someone-who-hurt-you; child-loss wording on coping-with-grief.
+- The martyrdom keyword "died for the faith" became "martyred for the faith".
+
+**Search engine:** "-ing" forms match their base word (`lib/search.ts`, with a unit test).
+
+**Held:** 17 new sensitive candidates (64 unique).
+
+**Status:** P0-8 technically resolved, awaiting safeguarding sign-off. Nothing is reviewed by a qualified reviewer yet.
+
+**Records:** `docs/evidence/phase-7-faith-life-warfare.md`, `docs/evidence/multimedia.md` (Phase 7), `docs/multimedia-coverage-audit.md` §0h.
+
+## Navigation correction: Mary, Saints & Martyrs on Discover (2026-11-29)
+
+**What changed:**
+- A full-width Mary, Saints & Martyrs card was added to Discover (`/explore`), between What Catholics Believe and Common Questions & Objections. It reuses `GuideCard`, the same component as its neighbours.
+- The card opens `/category/mary-and-the-saints`. Its quick links open the Blessed Virgin Mary, Young Saints & Martyrs, Christian Martyrs, Understanding the Saints, Doctors of the Church and Modern Saints sections, plus All Saints, which opens the category.
+- No URLs, navigation or other cards changed.
+
+**Verification:**
+- A browser click test of all 8 links at 390 px and 1280 px: each opens the category, and each collection link lands at its section heading.
+- `npm run check:saints` (894 checks) now also confirms the card's position and that every link resolves to an existing section.
+- axe: 0 violations, desktop and mobile, light and dark, with no overflow.
+
+## Phase 8: Final Editorial Review and Release Readiness (2026-11-29)
+
+**Feature freeze:** no new topics, biographies, features or dependencies. 225 topics, 263 pages.
+
+**Corrections:**
+- 7 editorial corrections: a Matthew 5 paraphrase shown as a quotation (*Who is Jesus?*); a 1 Corinthians 15 phrase in NABRE wording (*Resurrection*); the Miraculous Medal now labelled private revelation (*Sacramentals*); 4 missing citations added (Smyrnaeans 8, CCC 156, CCC 1569, CCC 1373).
+- 1 resource title fixed (`ds-chiara-badano`: she is Blessed, not canonized).
+- Safety search: results under crisis guidance are filtered (`crisisResults`), and crisis detection was widened; unit tests added. Young Saints & Martyrs is found again by "saints for kids".
+
+**New documents:** `docs/editorial-review.md`, `docs/review-packages.md` (10 reviewer packages, 68 items) and `docs/beta-testing-plan.md`. The permissions inventory was reconciled, with draft inquiries (not sent).
+
+**Status:** no qualified human review has taken place. P0-8 stays open pending safeguarding sign-off.
+
+## Educational Paths, batch E1 (2026-11-28)
+
+- **Foundations of the Catholic Faith** (`content/learning.ts`, `/learn/foundations`): 10 numbered units plus an on-page "how to use this path". It uses existing topics only; no new topic text. The unit descriptions are new short text (one sentence each).
+- **"Read alongside":** 10 Catechism links, each page opened and its starting paragraph confirmed (27, 101, 185, 422, 748, 963, 1229, 1322, 1691, 2558). Also 10 Scripture chapter links on bible.usccb.org, in the existing citation format; no Scripture wording is quoted.
+- **Journey to Catholicism** (`/start`): the learning stages moved to Foundations. The page text and Discover description now describe the practical journey.
+- **Advanced Catholic Studies:** 17 one-sentence subject descriptions, marked in preparation. No resources were added.
+- **Status:** Draft. No qualified review. Needs pastoral (package 1) and OCIA director (package 3) review; academic review is required before any advanced material is published.

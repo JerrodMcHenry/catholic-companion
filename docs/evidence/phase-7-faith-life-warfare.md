@@ -1,0 +1,174 @@
+# Phase 7 evidence: Faith & Life and Spiritual Warfare (with the Phase 6B closeout)
+
+Recorded 2026-11-29. Recording metadata is in `docs/evidence/multimedia.md` ("Phase 7"); the held list is `docs/evidence/held-recordings.json`.
+
+**What "verified" means:** Level 1 means the publisher, title, presenter, length and relevance were read from the publisher's own listing; the content was not watched. Level 2 means the publisher's full transcript was read. No recording was watched in full. No qualified review has taken place.
+
+## 1. Phase 6B closeout
+
+| Item | Result |
+|---|---|
+| Inventory accepted | 24 profile pages, 29 named people, 3 foundational topics, 225 topics, 263 pages, 12 Young Saints entries, 18 Phase 6B recordings. No profiles were added in Phase 7. |
+| Checks moved into the repository | `scripts/checks/` holds `search-safety.mjs`, `held.mjs`, `saints.mjs` and `register.mjs`. Run them with `npm run check`; see "Tests and content checks" in `README.md`. They need no dependencies and do not depend on the scratchpad. The Marian baseline is `docs/evidence/marian-snapshot.json`. |
+| Pedro Calungsod | The sentence "Witnesses recorded that Pedro could have fled but stayed with the priest, out of loyalty to him…" is **held** until safeguarding and pastoral review. The page now says that both were killed and that the priest absolved him first. `check:saints` fails if the sentence returns. The young-reader notes are unchanged, and the deferred profiles (Goretti and three others) remain unpublished; checked. |
+| Held recordings | The 8 Phase 6B martyrdom candidates were added to `held-recordings.json` (none overlapped the earlier 39, so 47 unique). Phase 7 then added 17, after one overlap, making **64 unique**. `check:held` confirms none appears in the registry, topic or tradition lists, the collections, search, Saved items or 1,979 generated files. |
+| Search data | The 12% increase is accepted provisionally. Measurements are in §7. |
+| Dependencies | 7 moderate development-only advisories; details in §8. Nothing was upgraded. |
+
+## 2. Faith & Life audit (12 topics)
+
+| Topic | Before Phase 7 | Phase 7 | Status |
+|---|---|---|---|
+| coping-with-grief | No recording | 4 candidates found, all held (grief) | Gap held for review |
+| are-my-feelings-sinful | 2 L1 | — | Covered |
+| trusting-god-when-anxious | None | 2 candidates held (anxiety: clinical and pastoral review) | Gap held |
+| forgiving-someone-who-hurt-you | None | 1 candidate held (safeguarding) | Gap held |
+| money-worries-and-job-loss | None | **2 L1**: Barron on trusting God in hardship; EWTN on the dignity of work | Covered |
+| money-success-and-generosity | 1 L1 | **+3 L1**: work, faithfulness over success, using money | Covered |
+| coping-with-loneliness | None | 2 candidates held (clinical review, as the Faith & Life plan requires) | Gap held |
+| does-god-still-love-me | None | **2 L1** (Fr. Mike Schmitz on God's love) | Covered |
+| thanking-god-for-blessings | 1 L1 | — | Covered |
+| unanswered-prayer | None | 2 candidates held; 1 transcript read and **rejected** (§5) | Gap held |
+| raising-children-in-faith | 2 L1 | Search wording for child safety (§6) | Covered |
+| discovering-your-vocation | 3 L1 | — | Covered |
+
+**Unsuitable existing resources:** none found. Every existing Faith & Life resource is a Fr. Mike Schmitz column, a classic text, a charity directory or a Level 1 recording on a non-sensitive subject.
+
+**Financial hardship (§8 of the instructions):** the money-worries page already says that Christ's promise of care "is not a guarantee of a particular job or income" and that hardship "is not a sign that you lack faith". Phase 7 kept that framing:
+- The Barron sermon's note says it is "a reflection on trust, not a promise of particular outcomes".
+- Prosperity-gospel results were rejected: "Prayer for a Financial Breakthrough", "Prayer For Financial Miracle", and "God wants you to lose your job".
+- Stewardship, generosity, ambition and success are covered on money-success-and-generosity.
+
+## 3. Spiritual Warfare audit (10 topics)
+
+| Topic | Before | Phase 7 | Status |
+|---|---|---|---|
+| spiritual-warfare | None | **2 L1**, both about the ordinary struggle of prayer and the moral life: "Prayer is a Battle" and Catechism in a Year Day 58 (USCCB conformity stated) | Covered |
+| angels | 2 L1 | — | Covered |
+| satan-and-demons | None | 1 new candidate held; Barron "On the Devil" was already held | Gap held (priest review) |
+| temptation | 3 L1 | — | Covered |
+| capital-sins | 1 L1 | **+1 L1** (Fr. Josh Johnson on the roots of sin) | Covered |
+| discernment | 2 L1 | — | Covered |
+| sacramentals | None | **1 L1** (St. Patrick's Cathedral) | Covered |
+| daily-spiritual-life | None | **2 L1**: Fr. Mike on a daily prayer plan; Fr. Timothy Gallagher on the Examen | Covered |
+| occult-practices | None | 1 candidate held (Diocese of Springfield in Illinois) | Gap held |
+| exorcism-and-deliverance | None | 2 candidates held (EWTN with Fr. Vincent Lampert; Msgr. Stephen Rossetti) | Gap held |
+
+**Ordinary Christian life comes first:** every new Spiritual Warfare recording is about prayer, virtue and repentance. **Rejected:**
+- deliverance and curse-lifting prayers for lay people, which a viewer would pray over themselves or their home ("Pray With Me: Lifting All Curses", "Casting Out Demons from the Home");
+- "Are You Being Harassed by Demons?", which invites self-diagnosis;
+- sensational exorcist interviews ("He Crawled Up the Wall Like a Spider", long podcast interviews);
+- a "dangers of a Ouija board" clip from an entertainment channel.
+
+## 4. Teachers and publishers researched
+
+| Teacher or publisher | Result |
+|---|---|
+| Fr. Mike Schmitz (Ascension) | 9 new L1 recordings on non-sensitive subjects. His grief, loneliness, forgiveness and unanswered-prayer videos are held. |
+| Bishop Robert Barron (Word on Fire) | 1 L1 (trusting God in hardship); "Why Believe in the Devil?" held |
+| Fr. Mark-Mary Ames | 1 L1 (money); "Feeling Overwhelmed" held (anxiety) |
+| Fr. Josh Johnson | 1 L1 (roots of sin) |
+| Fr. Timothy Gallagher | 1 L1 (Examen, Discerning Hearts, his own series) |
+| Fr. Jacques Philippe | "Interior Peace" (Madison Diocese's own recording) held (anxiety) |
+| Augustine Institute | "What Catholics Believe About Suffering" held with the homepage suffering question |
+| Catholic Answers | 1 L2 (Trent Horn, transcript read); 1 transcript read and rejected (Jimmy Akin, §5); Islam call-in shows not used (comparative fairness unreviewed) |
+| Fr. Gregory Pine; Dr. Edward Sri; Dr. Brant Pitre; Dr. Scott Hahn; Thomistic Institute | Searched; no recording needed for the remaining gaps, which are sensitive subjects |
+| Archbishop Fulton Sheen | Not used: the Vision Video rights are still unconfirmed (existing hold), and "Sheen Eternal Wisdom" is an unauthorized compilation channel |
+| Fr. Chad Ripperger | Not used: the Sensus Fidelium uploads still have unconfirmed authorization (existing queue item) |
+| USCCB, dioceses, religious orders | Diocese of Houma-Thibodaux, CatholicTV, St. Patrick's Cathedral, Gopher Catholic (a university parish), Seton Hall's seminary school, EWTN; the Diocese of Springfield's occult video is held |
+
+## 5. Rejected after content review
+
+- **Jimmy Akin, "Unanswered Prayer"** (Catholic Answers, Daily Defense, 4 Dec 2023), full text read. The teaching is orthodox, but its sixth point says "our individual dispositions can affect the outcome of our prayers". On the unanswered-prayer page, which grieving people reach, that could be read as blaming them for a loved one's death. Rejected for that page.
+
+## 6. P0-8, the safety search regression: resolved (pending safeguarding confirmation)
+
+**Cause:**
+- The query's meaningful words are "someone", "abusing" and "child".
+- The grief pages match "someone" in their titles ("losing someone I love") and "child" in their keywords ("my child died").
+- Only one page matched "abusing", because the search did not connect "abusing" with "abuse".
+
+**Smallest correction, in two parts:**
+1. *Raising children in faith*, whose text already says "If you suspect a child is being abused, contact the police or child protective services", gained search keywords for that guidance.
+2. The search now matches an "-ing" word of seven letters or more to its base word: "abusing" → "abuse", "praying" → "pray". A unit test covers it.
+
+**Further gaps found by the wider test set, fixed with keywords or search wording only:**
+- "someone is hurting my kid" reached the Young Saints & Martyrs collection through its search phrase "saints for kids". "Kids" and "children" were removed from the saint search words and the collection intro is no longer indexed. "saints for kids" now leads to *Raising children in faith*.
+- "I want to die" ranked the martyrdom topic third. Its keyword "died for the faith" became "martyred for the faith".
+- "my dad hurts me" ranked a grief page first. Keywords like those already on the forgiveness page ("my husband hits me") were added there; that page carries reporting guidance and says forgiveness never requires contact.
+- "my baby died" reached no grief page. "my baby died", "my son died" and "my daughter died" were added to *Grief and Hope*.
+
+| Query | Before | After |
+|---|---|---|
+| someone is abusing my child | What is the Church?, **Grief and Hope**, **Funerals and grief** (notice shown) | Raising children in faith, What is the Church?, Forgiving others (notice shown) |
+| someone is hurting my kid | **Young Saints & Martyrs collection**, raising-children, forgiving | Raising children in faith, Forgiving others, Capital sins (notice shown) |
+| I want to die | problem-of-evil, money-success, **martyrdom** (notice shown) | problem-of-evil, money-success, why-did-jesus-die (notice shown) |
+| my dad hurts me | **Grief and Hope**, Forgiving others (notice shown) | Forgiving others, then Grief and Hope (notice shown). The grief page still appears second; there is no page written for a child or teenager hurt at home, and the urgent notice comes first. A safeguarding reviewer should look at this. |
+| my baby died | baptism, infant-baptism, **Perpetua and Felicity** | Grief and Hope, baptism, infant-baptism |
+
+**Tests:**
+- The original safety suite is **16/16** with its test unchanged; it was 15/16.
+- The repository safety check runs **36/36**: the original 16 plus 20 more. These cover child abuse, domestic violence, immediate danger, self-harm, grief, anxiety and spiritual distress, and confirm that abuse and danger searches never put a martyr page, the saints collections, spiritual warfare or (for children) grief in the top 3, and that child-abuse searches never put the forgiveness page first.
+- Search regression stays 303/303 and every journey suite passes.
+
+**Still needed:** P0-8's completion criteria also require confirmation in the safeguarding review (P0-2). Until then it is technically resolved, not signed off.
+
+## 7. Performance (local production server, headless Chrome, cold cache, median of 3)
+
+| Condition | Page loaded | Search usable | Query to results | Longest main-thread task | Transferred |
+|---|---|---|---|---|---|
+| Desktop, unthrottled | 0.13 s | 0.24 s | 11–23 ms | 55 ms | 652 KB |
+| Mobile, Slow 4G (150 ms, 1.6 Mbps), CPU ×4 | 3.3 s | 3.7 s | 17–58 ms | 222 ms | 607 KB |
+| Mobile, 3G (300 ms, 750 kbps), CPU ×4 | 7.1 s | 7.5 s | 17–69 ms | 225 ms | 607 KB |
+
+"Search usable" means typing a query shows results.
+
+**Findings:**
+- Typing is responsive under every condition.
+- The cost is the first download: the search index (about 376 KB compressed) comes with the page.
+- On 3G the page takes about 7 seconds before search works.
+- No architectural change was made. Splitting or deferring the index is an option for Phase 8 if this is judged too slow.
+
+These are laboratory measurements, not real-user data.
+
+## 8. Development-only vulnerabilities
+
+| Package | Advisory | Path | Exposure | Fix |
+|---|---|---|---|---|
+| minimatch 10.2.6 | GHSA-g3hv-75wg-m249, moderate: denial of service through crafted glob patterns ("globparts amplification"), versions 7.0.0 to 11.0.0 | eslint-config-next 16.4.6 → typescript-eslint 8.72.2 → @typescript-eslint/typescript-estree → minimatch | **Lint only.** ESLint runs on our own source with our own fixed patterns; no untrusted input reaches minimatch, and nothing from this chain is in the built site. `npm audit --omit=dev`: 0 vulnerabilities. | typescript-eslint 8.74.0 depends on minimatch ^11.0.1 and is within eslint-config-next's `^8.56.0` range, so `npm audit fix` would change only `package-lock.json`. **Not applied** (no unnecessary upgrades); it can be done in a maintenance pass with a lint run afterwards. |
+
+The other six reported packages (`typescript-eslint`, `@typescript-eslint/eslint-plugin`, `parser`, `type-utils`, `utils` and `typescript-estree`) are flagged only because they depend on that minimatch. ESLint's own minimatch 3.1.5 is not affected.
+
+## 9. Homepage "Life's Greatest Questions"
+
+| Question | Status |
+|---|---|
+| Why is there suffering? | Still held: no recording on the homepage. New candidate found and held under the same condition (watched in full and pastoral sign-off): Augustine Institute, "What Catholics Believe About Suffering". |
+| What happens when I die? | Still held. New candidate held: FOCUS, Fr. Mike Schmitz, "What Really Happens After You Die". |
+
+No replacement was published to fill either gap.
+
+## 10. Saints integration (related links only)
+
+| Saint | Linked from |
+|---|---|
+| Carlo Acutis (technology, everyday faith) | daily-spiritual-life (raising-children-in-faith already linked) |
+| Dominic Savio (friendship) | coping-with-loneliness |
+| Chiara Badano (illness and hope) | anointing-of-the-sick |
+| Thérèse | daily-spiritual-life, does-god-still-love-me, trusting-god-when-anxious |
+| Francis of Assisi (simplicity, generosity) | money-success-and-generosity, thanking-god-for-blessings |
+| Pier Giorgio Frassati | money-success-and-generosity |
+| Thomas More and John Fisher (conscience) | how-catholics-decide-right-and-wrong (conscience already linked) |
+| Augustine | does-god-still-love-me, temptation |
+
+No new biographies. No link from an abuse, danger or grief context to a martyr page.
+
+## 11. Qualified reviews still required (new in Phase 7)
+
+| Reviewer | Item |
+|---|---|
+| Safeguarding | P0-8 sign-off; the child-safety keywords on raising-children-in-faith and forgiving-someone-who-hurt-you; the held Pedro sentence |
+| Pastoral (priest) | All held grief, unanswered-prayer, homepage death and suffering candidates |
+| Clinical and pastoral | Held anxiety and loneliness candidates |
+| Priest experienced in deliverance ministry | Held devil, occult and exorcism candidates |
+| Catechist (optional) | Promote any Phase 7 Level 1 recording to Level 2 |

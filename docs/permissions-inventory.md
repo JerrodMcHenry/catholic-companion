@@ -1,4 +1,4 @@
-# Permissions Inventory (updated 2026-11-25, closeout)
+# Permissions Inventory (updated 2026-11-26, Batch 8 reconciliation)
 
 What the app reproduces from copyrighted sources, under what terms, and what was done. This is not legal advice and is not a legal clearance; the open items below require confirmation from the rights holders.
 
@@ -15,11 +15,112 @@ What the app reproduces from copyrighted sources, under what terms, and what was
 | **USCCB web pages** (abuse reporting, annulment FAQ, funerals) | USCCB | Standard copyright | A few short quotations | Retained (short and attributed); the Order of Christian Funerals line was paraphrased. | — | No (short quotations). |
 | **Other traditions' sources** (quran.com Sahih International, Orthodox Church in America, Jewish and other texts) | Various | Not reviewed | Short quotations stating their own positions | Retained as short, attributed quotations. | Policies not reviewed. | Low risk; review before public release. |
 | **Contemporary Catholic authors** (Catholic Answers, the Coming Home Network, etc.) | Authors and publishers | Not reviewed | Links plus one short quotation (the Coming Home Network) | Retained. | — | No. |
-| **Fr. Ripperger (Sensus Traditionis)** | Fr. Chad Ripperger | The site invites personal download of its texts; audio is "PenanceWare" and must not be hard-linked. | One free document linked; no text reproduced | Linked to the site page only. | — | No. |
+| **Fr. Ripperger (Sensus Traditionis)** | Fr. Chad Ripperger | The site invites personal download of its texts; audio is "PenanceWare" and must not be hard-linked. | Batch 6: short attributed quotations (under 25 words each) from two free texts ("Philosophy of Man and Pastoral Theology"; the 1999 Self-Knowledge conference); site page linked, PDFs not hard-linked | Short quotations, attributed and linked to the free-texts page. | No stated quotation policy. | Ask whether short quotations are acceptable (low risk). |
+| **Contemporary Catholic teachers quoted (Batches 1–8)** | Authors and publishers: Fr. Mike Schmitz (Aleteia; bulldogCatholic; The Catholic Spirit), Bishop Robert Barron (Word on Fire), Catholic Answers authors (Akin, Horn, Staples, Broussard, Heschmeyer, Keating-era tracts), Scott Hahn and Brant Pitre (USCCB-hosted essays), Fulton Sheen (books), Stephen Shoemaker (OUP open access), Helge Kragh (arXiv abstract), Fr. Timothy Gallagher (seminar handouts with his translation of Ignatius) | Not reviewed individually; all are short, attributed quotations or paraphrases with links to the source | About 60 short quotations, each a sentence or less | Retained as short, attributed quotations with links. | Fair use is a legal judgment; no permission has been sought. Sheen's books carry their own unresolved permissions item. Gallagher's translation of two Ignatian rules is quoted (two sentences). | Review before public release (see checklist). |
+| **Classic texts linked or quoted (Batch 7)** | St. Francis de Sales (CCEL translation), St. Thérèse (T. N. Taylor, 1912; CCEL lists it as public domain), St. Teresa of Ávila and St. John of the Cross (E. Allison Peers translations on CCEL), Rule of St. Benedict (Verheyen, 1949; CCEL lists it as public domain), Augustine (Pilkington via New Advent), Eusebius and Socrates (Nicene and Post-Nicene Fathers via New Advent) | Older translations; CCEL's own rights statements noted where given | De Sales, Thérèse, Augustine, Eusebius, Socrates: short quotations. Peers translations: linked only, never quoted | — | The copyright status of the Peers translations was not determined; they are not quoted. The de Sales translation on CCEL was not identified by name. | No for linked items; confirm the de Sales translation's date before release. |
+| **Faith & Life Phase 2 quotations (2026-11-26)** | Fr. Mike Schmitz (bulldogCatholic; The Catholic Spirit), Elizabeth Scalia (Word on Fire), John Paul II (Laborem Exercens, Centesimus Annus; LEV), plus classic texts already listed | Not reviewed individually | About 15 short, attributed quotations, each a sentence or less, with links | Retained as short, attributed quotations. | No permission sought; same open question as other contemporary teachers. | Include in the pre-release permissions review. |
+| **Faith & Life Phase 3 quotations (2026-11-26)** | Fr. Mike Schmitz (bulldogCatholic; Aleteia), Pope Francis (Amoris Laetitia; LEV), John Paul II (Familiaris Consortio; LEV), Second Vatican Council (Gravissimum Educationis, Lumen Gentium via the Catechism), plus public-domain Augustine, Aquinas, de Sales | Not reviewed individually | About 15 short, attributed quotations, each a sentence or less, with links | Retained as short, attributed quotations. | Same open question as other contemporary teachers and LEV texts. | Include in the pre-release permissions review. |
+| **Journey to Catholicism (2026-11-26)** | Libreria Editrice Vaticana (Compendium of the Catechism, Appendix A prayers; Veritatis Splendor; Gaudete et Exsultate); Code of Canon Law (vatican.va, paraphrased, not quoted); USCCB works-of-mercy pages (lists only) | LEV policy as above (not confirmed for this use) | New: the traditional Act of Contrition (about 60 words) and the first stanza of the Veni Creator in the Compendium's English (about 30 words), each quoted once in `basic-catholic-prayers` with the Compendium named as the source; short quotations of VS 15–16 and GE 63 | The Act of Contrition is a traditional devotional text long in common use; the Veni Creator English is the Compendium's translation. Longer texts and the Rite of Penance forms are linked or named, not reproduced. | Whether LEV considers the Compendium's English prayer translations covered by its short-quotation practice; the Veni Creator stanza is a translation whose translator is not named. | Add to the LEV question below; low risk. |
+| **Find a Parish (2026-11-27)** | OpenStreetMap contributors (ODbL 1.0); OpenFreeMap (Hyperknot Software Kft.); OpenMapTiles; MapLibre (BSD-3-Clause); Photon/komoot (development only; no production geocoder) | ODbL; OpenFreeMap Terms of Service (commercial use allowed, attribution required, no SLA); OSMF Nominatim Usage Policy (moderate end-user searches, max 1 request per second, no autocomplete, attribution); Photon fair-use terms (development only) | Generated church dataset (`public/parishes/`, a derivative database), map tiles, geocoding results displayed in the finder | ODbL notices in every data file, the manifest, and README.txt; dataset and method free to download; ODbL §4.3 notice and links on the page and the map; tile and geocoder attribution on the page; MapLibre licence header kept | Legal review of ODbL compliance and provider terms not done; "moderate" use under the Nominatim policy is not quantified | No permission or account needed for ODbL, OpenFreeMap, MapLibre or Nominatim if terms are followed. Geoapify was rejected (soft limits, overage clause). MassTimes.org data is not used (written permission required; inquiry drafted). |
+| **Printable Mass guides (Phase 5, 2026-11-28)** | (1) "Mass Responses and Prayers" (FAITH Catholic, Diocese of Grand Rapids, hosted at grdiocese.org; 2 pages). Notice in the file: "Excerpts from the English translation of The Roman Missal © 2011, International Committee on English in the Liturgy, Inc. All rights reserved. Published with the approval of the Committee on Divine Worship, United States Conference of Catholic Bishops." (2) "Ordinario de la Misa: Respuestas y textos para participar" (Diocese of Fort Wayne-South Bend; 2 pages). Notice: "Misal Romano, tercera edición © 2014 United States Conference of Catholic Bishops – Conferencia Episcopal Mexicana." (3) "Praying with Body, Mind, and Voice" (USCCB; 2 pages). Notice: "Copyright © 2010, United States Conference of Catholic Bishops… Gratis permission is hereby granted to reproduce these materials for nonprofit educational use"; it also quotes the NAB with CCD permission. | Each publisher's own notice, read in the file itself on 2026-11-28 | **Linked only.** The app opens each publisher's own PDF in a new tab. No file is downloaded into the app, rehosted, reproduced, excerpted or altered, and the publishers' copyright notices stay intact in their files. | Registry entries with type "guide", format and page count; card text written by us (the Grand Rapids description wording is the owner's). The Grand Rapids sheet is described as "principal" responses because it omits the Kyrie (as a separate text), the responses after the readings, the Great Amen and the Lamb of God. The Spanish sheet was checked to cover the whole Mass. | The files could be moved or removed by their publishers; the links are tested in the regression run. | No: linking to a publisher's freely posted file needs no permission. Permission would be needed only to copy or rehost a file. |
+| **USCCB Lectio Divina guide (2026-11-29)** | "Ever Ancient, Ever New: The Art and Practice of Lectio Divina", https://www.usccb.org/resources/lectio-divina.pdf. Notice: "Copyright © 2009, United States Conference of Catholic Bishops … Permission is hereby granted to duplicate this work without adaptation for noncommercial use." | USCCB | Linked only (PDF guide card on How to Start Praying). Not rehosted. | — | — | Link only. |
+| **Prayer PDFs considered, not added (2026-11-29)** | USCCB Prayers of the Rosary (redundant; no publisher notice on the page); USCCB Divine Mercy and Rosary for Life PDFs (403 to automated requests; not verified); Divine Mercy PDFs hosted by third parties; yearly liturgical calendars. | — | Not linked. | — | — | No. |
+| **Printable guides searched but not added (2026-11-28)** | Diocese of Raleigh, "The People's Parts of the Mass" (ICEL © 2010; USCCB approval): incomplete for our purpose. Bilingual candidates: event-specific worship aids, a non-U.S. parish booklet, and sites of unestablished publisher. | — | Not linked. | — | — | No. |
+| **Qur'an translations** | Saheeh International (quran.com); Abdullah Yusuf Ali (1934) | Not reviewed | Short verse quotations, each labeled with its translation (Batch 8 made 33:40 exact in Yusuf Ali) | — | Policies not reviewed. | Low risk; review before release. |
+
+| **Saints and martyrs (Phase 6B, 2026-11-29)** | Libreria Editrice Vaticana (homilies, audiences and apostolic letters on vatican.va); the Dicastery for the Causes of Saints (causesanti.va, Italian); public-domain translations (Ante-Nicene Fathers on New Advent; Pilkington's *Confessions*; CCEL's *Dialogue* and *Life*) | LEV policy as for Vatican documents above; causesanti.va pages are linked and paraphrased, not reproduced; the translations are 19th-century public domain | 14 short quotations under "In their own words": 10 from papal texts and the Dicastery, 3 from public-domain texts (Polycarp, Perpetua, Augustine), 1 traditional saying of Aquinas via Benedict XVI. About 15 short phrases from papal homilies, audiences and letters are quoted within the stories. Everything else is paraphrased. | Retained, each with its source on the page (`docs/evidence/saints.md` §4) | Teresa of Calcutta's name, words and image are protected by the Missionaries of Charity; only words quoted by a Pope are used, and no image | Confirm the LEV short-quotation allowance covers the papal quotations, as for earlier phases. No images were used (approved decision), so no image permissions are needed for Release 1 |
+| **Phase 6B recordings** | Publishers listed in `docs/evidence/multimedia.md` (Phase 6B) | Linked on the publisher's own YouTube channel; nothing rehosted or embedded | 18 links | Retained | Sponsor messages in the two FOCUS videos are noted | None for linking |
+
+| **Phase 7 recordings (2026-11-29)** | Publishers listed in `docs/evidence/multimedia.md` (Phase 7): Ascension, Word on Fire, EWTN, Catholic Answers, the Diocese of Houma-Thibodaux, CatholicTV, St. Patrick's Cathedral, Gopher Catholic, Seton Hall University, Discerning Hearts | Linked on the publisher's own channel or site; nothing rehosted or embedded | 19 links | Retained | Unauthorized or unconfirmed channels rejected: Sheen compilations, Vision Video Sheen episodes (rights unconfirmed), Sensus Fidelium Ripperger uploads | None for linking |
 
 ## Remaining permissions actions before public release
 
 1. Confirm the app will be **free and non-commercial**; this is the condition of ICEL's website permission.
 2. Confirm with ICEL that its online publication policy is current.
-3. Ask LEV whether short, attributed quotations of Vatican documents in a free educational app need any permission.
+3. Ask LEV whether short, attributed quotations of Vatican documents in a free educational app need any permission, including the two Compendium prayer texts added for the Journey to Catholicism (Act of Contrition; first stanza of the Veni Creator).
 4. Have a reviewer spot-check that no verbatim NABRE text remains, and review the policies for the other traditions' sources.
+
+## Public-release permissions checklist (Batch 8)
+
+- [ ] Scripture: reviewer spot-check of paraphrases against NABRE (Batches 2–8 reworded about a dozen close paraphrases; automated detection is not possible without the NABRE text). The Douay-Rheims homepage verse is public domain.
+- [ ] Catechism: prescribed USCCB notice present in footer (verified); excerpts complete and accurate (machine-checked in Batch 8: every Catechism quotation found in the vatican.va text, except deliberate ellipses).
+- [ ] Liturgical texts (ICEL): confirm the app is free and non-commercial; confirm ICEL's online policy is current; confirm the ICEL notice appears on every page displaying Mass texts (footer is site-wide). The Mass guide quotes short people's responses and acclamations verbatim (for example the response to "Pray, brethren" and the three Mystery of Faith acclamations' opening words).
+- [ ] Vatican documents (LEV): ask whether short, attributed quotations need permission.
+- [ ] Fathers and historical sources: public-domain translations via New Advent and CCEL; New Advent's own editing notice noted.
+- [ ] Contemporary teachers: decide whether to request permission for the quoted sentences (Schmitz, Barron, Catholic Answers authors, Sheen, Gallagher, Shoemaker) or rely on short-quotation fair use after legal advice.
+- [ ] Fr. Ripperger: ask about short quotations.
+- [x] Multimedia: plain links only. The repository has no iframes, embeds, thumbnails, or `<img>` elements (checked in Batch 8), so nothing from the recordings is reproduced.
+- [x] Images: none in the app (no `public/` assets, no image components).
+- [ ] Other traditions' texts (Qur'an translations, Orthodox Church in America, Jewish sources, LDS and Jehovah's Witness publications): short quotations; review policies.
+- [ ] Find a Parish: confirm ODbL compliance (derivative database offered publicly, notices, attribution), OpenFreeMap and geocoder terms; place search is disabled in production (Nominatim removed; see release readiness); do not use MassTimes.org data without written permission.
+- [ ] Final step: a person qualified to give legal advice reviews this inventory. This document is not legal clearance.
+
+## Phase 8 reconciliation (2026-11-29)
+
+**Linking and reproducing are separate questions:**
+- Catholic Companion **links** to third-party pages, recordings and PDFs, opening them on the publisher's own site or channel.
+- It **reproduces** only:
+  - short quotations;
+  - the people's responses at Mass;
+  - four traditional prayers (from the Compendium);
+  - its own paraphrases of Scripture.
+- No recording, PDF, image or document is hosted, embedded or framed. There are no `<iframe>`, `<img>` or embed elements; checked again in Phase 8.
+
+| # | Material | Linked or reproduced | Current status | Blocks public release? |
+|---|---|---|---|---|
+| 1 | Roman Missal responses (ICEL, 2010) | **Reproduced**: short people's responses and acclamations on the Mass pages and in the Mass-responses topic | Within ICEL's web policy for non-commercial sites, if that policy is current and the app stays free; ICEL notice in the footer | **Yes**, until ICEL confirms (Draft D) |
+| 2 | Scripture (NABRE) | Paraphrased; links to bible.usccb.org | Phase 8 fixed 2 quotation-mark issues; a human spot-check of paraphrase closeness is still needed | **Yes**, until the spot-check is done (package 10.4) |
+| 3 | Catechism | **Reproduced**: short quotations | USCCB guidelines; prescribed notice in the footer (verified) | No, if the reviewer confirms the notice |
+| 4 | Vatican documents and papal texts (LEV), including the Phase 6B homilies and audiences | **Reproduced**: short attributed quotations; otherwise linked | LEV inquiry not sent | **Yes**, until LEV answers or legal advice is obtained (Draft A) |
+| 5 | Traditional prayers: Our Father, Hail Mary, Glory Be, Sign of the Cross, Act of Contrition, a Veni Creator stanza | **Reproduced** from the Compendium (LEV) | Traditional texts, but a copyrighted English edition | **Yes**, included in Draft A |
+| 6 | Contemporary Catholic authors (Schmitz, Barron, Catholic Answers authors, Scalia, Gallagher, Shoemaker and others) | **Reproduced**: short attributed quotations, linked | Fair-use position, not confirmed | **Yes**, until legal advice or permission (Draft B) |
+| 7 | Archbishop Sheen, 3 books (1936–1941) | **Reproduced**: about 7 short quotations on 6 pages; **linked** to Internet Archive scans | Claremont marks two as public domain; one is pending. Renewal status not verified. Linking scans of a work still under copyright would be a problem | **Yes**: confirm, or remove the scan links and quotations |
+| 8 | Fr. Chad Ripperger (Sensus Traditionis texts) | Short quotations; links to his own site | Inquiry not sent | **Yes**, until permission or legal advice (Draft B) |
+| 9 | St. Teresa of Calcutta's name and words | One sentence quoted from Pope Francis's homily; no image | The Missionaries of Charity protect her name and image | No (only a papal quotation); confirm with the reviewer (Draft C optional) |
+| 10 | Saint biographies (Phase 6B) | Written in our own words from Vatican and Dicastery sources; public-domain primary texts quoted (Polycarp, Perpetua, Augustine) | Dicastery pages paraphrased and linked; the translations are 19th-century | No |
+| 11 | Other traditions' texts (Qur'an translations, LDS, Watchtower, OCA, Lausanne, Jewish sources) | Short quotations stating each tradition's own position | Policies not reviewed | Recommended before release (package 10.8) |
+| 12 | Recordings (365 visible) | **Linked only** | No reproduction; unauthorized channels were rejected in Phases 6B and 7 | No |
+| 13 | Printable PDFs (4) | **Linked only**, to the publishers' own files | Publishers' notices recorded above | No |
+| 14 | OpenStreetMap parish data (ODbL 1.0), OpenFreeMap and OpenMapTiles | **Reproduced**: a derived dataset served as static files | Attribution on the page and map; dataset notice and method offered | **Yes**, until compliance is reviewed (package 10.9) |
+| 15 | Fonts (Inter, Cormorant Garamond: OFL 1.1); software (MIT, BSD-3) | Bundled | Verified licences | No |
+| 16 | MassTimes.org | Not used | — | No |
+
+**What blocks public release:** rows 1, 2, 4, 5, 6, 7, 8 and 14. None blocks a private beta behind access control, though the welcome message says the site is unreviewed.
+
+### Draft permission inquiries (not sent; the owner decides whether and when)
+
+**Draft A — Libreria Editrice Vaticana (Vatican texts and Compendium prayers)**
+
+> Subject: Permission inquiry: short quotations in a free Catholic educational app
+>
+> Dear Sir or Madam,
+>
+> I am preparing *Catholic Companion*, a free, non-commercial website that explains the Catholic faith to newcomers and to Catholics. It has no advertising, accounts or fees. It quotes short, attributed passages (usually one or two sentences) from documents on vatican.va, papal homilies and catecheses, and reproduces four traditional prayers as printed in Appendix A of the Compendium of the Catechism (Our Father, Hail Mary, Glory Be, Sign of the Cross), together with the Act of Contrition and the first stanza of the Veni Creator. Each quotation links to the full text on vatican.va.
+>
+> Could you tell me whether this use requires permission, and if so, the terms and the credit line you would like? I would be glad to send the list of passages.
+>
+> With thanks, *[name, contact]*
+
+**Draft B — Contemporary publishers (for example Word on Fire, Ascension, Catholic Answers, Sensus Traditionis)**
+
+> Subject: Permission request: short quotations of *[author]* in a free Catholic educational app
+>
+> Dear *[publisher]*,
+>
+> *Catholic Companion* is a free, non-commercial site explaining the Catholic faith. On *[n]* pages it quotes *[author]* briefly (one or two sentences each, listed below), always attributed and linked to your original page. May we continue to quote these passages? If you prefer different wording, a credit line, or removal, we will follow your wishes.
+>
+> *[list: page — quotation — source link]*
+>
+> With thanks, *[name, contact]*
+
+**Draft C — Missionaries of Charity (optional)**
+
+> Subject: Use of St. Teresa of Calcutta's name in a free educational website
+>
+> *Catholic Companion*, a free and non-commercial site, includes a short biography of St. Teresa of Calcutta written from the Dicastery for the Causes of Saints' record. It quotes one sentence of hers only as quoted by Pope Francis in the canonization homily, and uses no images. We would be grateful to know whether this use is acceptable to the Congregation.
+
+**Draft D — ICEL (Roman Missal texts)**
+
+> Subject: Confirming the online publication policy for people's responses
+>
+> *Catholic Companion* is a free, non-commercial website that helps newcomers follow the Mass. Following ICEL's policy on the use of ICEL materials on global computer networks, it shows the people's short responses and acclamations from the *Roman Missal* (2010 English translation), with the ICEL notice on every page. Could you confirm that this policy is current and that our use falls within it?
