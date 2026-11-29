@@ -1331,3 +1331,35 @@ E4 is conditionally approved and the theological coverage closeout is complete. 
 - The Joint Declaration PDF cannot be examined automatically.
 - Video captions are unavailable.
 - Two STEP course pages name no instructor.
+
+## Update: Advanced Catholic Studies, batch E5: subjects 12–13 (2026-11-28)
+
+E5 is implemented and awaiting the owner's approval. **All earlier blockers remain open.** Nothing was deployed or purchased, no account was created, and no reviewer was contacted.
+
+**Content:** 36 lessons in 10 modules (subjects 12–13), with a complete free path in every module. The curriculum now has 170 lessons and 932 resources.
+
+**Pastoral and safeguarding:**
+- **Notes:** seven pastoral notes and three content notices. The end-of-life notice includes 988 and findahelpline.com. Checks keep them all in place.
+- **Abuse reporting:** the spiritual-direction lesson links abuse reporting and states that abuse goes to civil authorities and the diocese.
+- **Review required:** the bioethics and sexual-ethics lessons need pastoral review (packages 1 and 8) before release.
+- **Unchanged:** crisis-search exclusion and the 72 held recordings.
+
+**Current law:** Traditionis Custodes was checked as current on 2026-11-28. Liturgical law can change, so this needs re-checking before release.
+
+**Verification:**
+- **Code:** lint and typecheck clean; 449 pages build; unit tests pass.
+- **Content checks:** all regression checks pass.
+- **Layout:** 152 page views, with no problems found.
+- **Search:** 32/32 cold loads succeed (slow 4G median 4.10 s; 3G median 8.27 s; queries 6–8 ms).
+- **Payload:** 453 KB gzipped.
+
+The 3G time now exceeds 8 seconds, which strengthens the case for decision D8.
+
+**Permissions (package 10), added:**
+- the Peers translations on CCEL;
+- Quo Primum on Papal Encyclicals;
+- the Catholic Culture copy of the 1996 Eastern instruction.
+
+**Limitations:**
+- No authorized free Eastern Catholic catechism was confirmed (a pirated copy was rejected).
+- Video captions are unavailable.

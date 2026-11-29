@@ -22,7 +22,7 @@ const byId = new Map(C.resources.map((r) => [r.id, r]));
 const lessonHref = (l) => `/learn/studies/${l.subject.slug}/${l.lesson.slug}`;
 
 // 1. Content.
-ok(publishedSubjects.map((x) => x.number).join() === "0,1,2,3,5,6,7,9,10,11,8" && lessonSequence.length >= 125, `E2–E4 publish subjects 0–3 and 5–11 (${publishedSubjects.map((x) => x.number)}) with ${lessonSequence.length} lessons`);
+ok(publishedSubjects.map((x) => x.number).join() === "0,1,2,3,5,6,7,9,10,11,8,12,13" && lessonSequence.length >= 165, `E2–E5 publish subjects 0–3 and 5–13 (${publishedSubjects.map((x) => x.number)}) with ${lessonSequence.length} lessons`);
 for (const x of publishedSubjects) for (const m of x.modules) {
   const free = m.lessons.every((l) => l.resources.some((r) => r.role === "start") && l.resources.some((r) => ["core", "primary"].includes(r.role)));
   ok(free, `${x.slug}/${m.id}: every lesson has a free start and a free core or primary resource`);
@@ -56,6 +56,10 @@ for (const slug of ["nicaea-and-constantinople", "ephesus-and-chalcedon", "the-f
 // E4: the Joint Declaration PDF could not be examined, so no lesson may mark it as reviewed; every E4 subject keeps its
 // subject-level overview and prerequisites; paid courses carry a dated price.
 ok(lessonSequence.every((l) => l.lesson.resources.every((r) => r.id !== "st-jddj" || !r.reviewed)), "the unreadable Joint Declaration PDF is never marked reviewed");
+// E5: sensitive lessons keep their pastoral notes, the end-of-life lesson shows crisis lines, and the abuse notice stays.
+for (const slug of ["conscience-and-its-formation", "sin-responsibility-mercy", "beginning-of-life", "end-of-life", "questions-in-sexual-ethics", "growth-in-holiness", "carmelite-spirituality"]) ok(Boolean(lessonSequence.find((l) => l.lesson.slug === slug)?.lesson.pastoralNote), `${slug} carries its pastoral note`);
+{ const eol = lessonSequence.find((l) => l.lesson.slug === "end-of-life")?.lesson; ok(Boolean(eol?.contentNote?.includes("988") && eol.contentNote.includes("findahelpline.com")), "the end-of-life lesson shows crisis lines in its content note"); }
+ok(Boolean(lessonSequence.find((l) => l.lesson.slug === "discernment-and-direction")?.lesson.resources.some((r) => r.id === "catholic-bishop-abuse-reporting")), "the spiritual-direction lesson links abuse reporting");
 // E4 closeout: the approved pastoral notes stay on the lessons where doctrines can cause fear or scrupulosity.
 for (const slug of ["purgatory-hell-and-hope", "predestination-grace-freedom"]) ok(Boolean(lessonSequence.find((l) => l.lesson.slug === slug)?.lesson.pastoralNote), `${slug} carries its pastoral note`);
 for (const n of [9, 10, 11]) { const x = publishedSubjects.find((s) => s.number === n); ok(Boolean(x?.overview && x?.prerequisites && x.modules?.length === 4), `subject ${n} is published with an overview, prerequisites and four modules`); }
@@ -153,6 +157,20 @@ for (const [q, slug] of [
   ["resurrection of Jesus glorified body", "the-resurrection-of-christ"],
   ["mysteries of Christ's life", "the-mysteries-of-christs-life"],
   ["predestination", "predestination-grace-freedom"],
+  ["ex opere operato sacramental character", "signs-of-grace"],
+  ["transubstantiation", "real-presence"],
+  ["Eastern Catholic liturgical traditions", "eastern-catholic-liturgies"],
+  ["Traditionis Custodes", "development-of-the-liturgy"],
+  ["Liturgy of the Hours", "liturgical-year-and-hours"],
+  ["Carmelite spirituality", "carmelite-spirituality"],
+  ["Spiritual Exercises Ignatius", "ignatian-spirituality"],
+  ["consecrated life laity", "states-of-life"],
+  ["double effect", "double-effect-and-cooperation"],
+  ["conscience formation", "conscience-and-its-formation"],
+  ["subsidiarity solidarity", "principles-of-cst"],
+  ["liberation theology", "liberation-theology"],
+  ["euthanasia palliative care", "end-of-life"],
+  ["theology of the body", "marriage-and-sexuality"],
 ]) ok(top(q).some((h) => h.endsWith(`/${slug}`)), `search "${q}" finds the lesson in the top 5 (got ${top(q).join(", ")})`);
 for (const [q, href] of [["does God exist", "/topic/does-god-exist"], ["what is the Trinity", "/topic/what-is-the-trinity"], ["problem of evil", "/topic/problem-of-evil"], ["what is truth", "/topic/what-is-truth"], ["Council of Nicaea", "/topic/council-of-nicaea"], ["what is the Bible", "/topic/what-is-the-bible"], ["sola scriptura", "/topic/sola-scriptura"], ["papal infallibility", "/topic/papal-infallibility"]])
   ok(top(q, 1)[0] === href, `search "${q}" still puts ${href} first (got ${top(q, 1)[0]})`);

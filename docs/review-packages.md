@@ -248,3 +248,37 @@ None has been contacted.
 **Packages 1 and 8 additions:** review the wording of the two pastoral notes, on "Purgatory, Hell and Christian Hope" and "Predestination, Grace and Human Freedom". The questions:
 - Do they point readers with persistent religious anxiety or scrupulosity to appropriate pastoral and professional help?
 - Do they avoid encouraging reassurance-seeking or self-diagnosis?
+
+### Package 11 additions: subjects 12–13 (batch E5, 2026-11-28)
+
+**Who:**
+- a sacramental and liturgical theologian, ideally with an Eastern Catholic liturgist;
+- a spiritual theologian;
+- a moral theologian;
+- a scholar of Catholic social teaching;
+- a Catholic bioethicist.
+
+None has been contacted.
+
+| # | Item | Questions | Priority | Required | Status |
+|---|---|---|---|---|---|
+| 11.28 | Subject 12: sacramental and Eucharistic lessons | Are Trent, Florence and the Catechism stated precisely? Are the Eastern practices (Chrismation, married clergy, the minister of marriage) and the Lutheran, Reformed and Baptist positions fair? | P0 | Corrections | Not started |
+| 11.29 | Subject 12: liturgy lessons | Are liturgical law (Traditionis Custodes, current on 2026-11-28), doctrine and legitimate diversity correctly distinguished? Is the Eastern Catholic lesson accurate, and does it avoid treating the Latin Church as the whole Church? | P0 | Corrections | Not started |
+| 11.30 | Subject 12: spiritual theology, mysticism and discernment | Are the schools fairly presented? Is it clear that extraordinary experiences are not required for holiness? Is the states-of-life teaching complete? | P0 | Corrections | Not started |
+| 11.31 | Subject 13: moral foundations and virtues | Are the sources of morality, conscience, sin and culpability, double effect and cooperation stated precisely and with the right authority levels? | P0 | Corrections | Not started |
+| 11.32 | Subject 13: Catholic social teaching and liberation theology | Are binding principles distinguished from prudential judgments? Is the lesson politically non-partisan? Are Gutiérrez and the 1984 and 1986 instructions represented accurately? | P0 | Corrections | Not started |
+| 11.33 | Subject 13: bioethics and sexual ethics | Is the teaching accurate, including the declarations in *Evangelium Vitae* 57, 62 and 65? Is the language compassionate and precise? Are *Amoris Laetitia* 8 and *Fiducia Supplicans* presented fairly? | P0 | Corrections | Not started |
+| 11.34 | The 198 E5 references marked "Relevant section reviewed" | Do the cited passages support the lessons? | P1 | Confirm | Not started |
+
+**Package 1 (pastoral) and package 8 (safeguarding) additions:** review the seven pastoral notes and three content notices in E5, covering:
+- holiness and fasting;
+- the dark night and depression;
+- conscience and scrupulosity;
+- sin and culpability;
+- the beginning and end of life (including the 988 and findahelpline.com notice);
+- sexual ethics;
+- abuse reporting in spiritual direction.
+
+The questions: do they avoid encouraging scrupulosity or self-diagnosis, and do they point to appropriate pastoral, medical and civil help? **The bioethics and sexual-ethics lessons need pastoral review before release** (plan §14).
+
+**Package 10 additions:** the Peers translations on CCEL (*Dark Night*; *Way of Perfection*); Quo Primum on Papal Encyclicals; the Catholic Culture copy of the 1996 Eastern instruction.

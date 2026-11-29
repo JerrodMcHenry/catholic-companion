@@ -1445,3 +1445,20 @@ quiet prayer is documented as a gap.
 - **Bible wording:** NABRE wording quoted in seven places across E4 lessons was replaced by paraphrase.
 - **Coverage:** placements for the remaining gaps (Palamas, laity and religious life, Eastern Catholic Churches, liberation and feminist theologies) documented in the plan.
 - **Status:** Draft. Review items 11.25–11.27 added; pastoral-note review added to packages 1 and 8.
+
+## Batch E5: Advanced Catholic Studies, subjects 12–13 (2026-11-28)
+
+- **Published:**
+  - Subject 12, Sacraments, Liturgy and Spiritual Theology (18 lessons);
+  - Subject 13, Moral Theology, Social Teaching and Bioethics (18 lessons).
+- **In all:** 36 lessons in 10 modules.
+- **Resources:** 214 used, 152 of them new. 198 references section-reviewed.
+- **E4 commitments completed:** laity and religious life; Eastern Catholic liturgical traditions; liberation theology.
+- **Pastoral care:** seven pastoral notes and three content notices.
+- **Paid courses:** two optional STEP courses.
+- **Corrections before reporting:**
+  - seven duplicate resources replaced by existing registry entries (two of them from the E4 closeout);
+  - unverified claims removed;
+  - the abuse-reporting notice corrected;
+  - the states-of-life teaching completed.
+- **Status:** Draft. Review items 11.28–11.34 added, with pastoral and safeguarding review of the sensitive lessons.

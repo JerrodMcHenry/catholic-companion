@@ -1,6 +1,6 @@
 # Educational Paths & Catholic Studies: plan
 
-**Status:** plan **approved by the owner** with the decisions below (2026-11-28). **E1–E3 approved and committed. E4 (subjects 9–11) conditionally approved; theological coverage closeout complete (2026-11-28), awaiting the owner's Git checkpoint.** E5–E6 not started.
+**Status:** plan **approved by the owner** with the decisions below (2026-11-28). **E1–E4 approved and committed. E5 (subjects 12–13) implemented (2026-11-28), awaiting approval.** E6 not started.
 - No account was created, nothing was purchased, and no institution or reviewer was contacted.
 - Resource checks are automated access checks (§10). They are not academic or theological review, and nothing here has had qualified review.
 
@@ -282,6 +282,51 @@ No new dependencies and no new client JavaScript.
 | Eastern Catholic Churches | Subject 14, The Christian East (liturgical traditions in Subject 12) | E6 |
 | Liberation theology | Subject 13, Catholic social teaching | E5 |
 | Feminist theology | Subject 15, contemporary challenges (cross-references from Subjects 3 and 11) | E6 |
+
+## Batch E5: Sacraments, liturgy and spirituality; moral theology, social teaching and bioethics (subjects 12–13), implemented 2026-11-28, awaiting approval
+
+**Published:** 2 subjects, 10 modules, 36 lessons (23 intermediate, 13 advanced). **Cumulative:** 13 subjects, 59 modules, 170 lessons.
+
+| Subject | Modules | Lessons |
+|---|---|---|
+| 12 Sacraments, Liturgy and Spiritual Theology | Sacramental Theology · The Eucharist · Liturgical Theology and History · Spiritual Theology: The Carmelite, Ignatian and Other Traditions · Mysticism and Discernment | 18 |
+| 13 Moral Theology, Social Teaching and Bioethics | Foundations: Veritatis Splendor and Conscience · Virtues and Law in Aquinas · Catholic Social Teaching · Bioethics: The Beginning and End of Life · Sexual Ethics | 18 |
+
+**Departure for approval:** the spiritual-theology module adds Benedictine, Franciscan and Dominican spirituality, and states of life, to the approved Carmelite and Ignatian focus. Its title is extended accordingly.
+
+**E4 commitments completed:**
+- laity and religious life ("States of Life");
+- Eastern Catholic liturgical traditions;
+- liberation theology.
+
+Still reserved for E6: Palamas and the essence–energies distinction; the Eastern Catholic Churches (ecclesial and ecumenical aspects); feminist theology.
+
+**Architecture:** no change. The lessons are data only, using the existing `pastoralNote` and `contentNote` fields. Two new curriculum files; resources appended; checks updated.
+
+**Resources:**
+- E5 uses 214 resources (152 new, 62 reused).
+- The cumulative total is 932 (787 new study resources, 145 reused).
+- **Access (cumulative):**
+  - open access (copyrighted, free to read): 577;
+  - public domain: 254;
+  - openly licensed: 26;
+  - free with registration: 2;
+  - commercial books: 68;
+  - optional paid courses: 5.
+- The relevant section was reviewed for 560 references (198 of them in E5).
+
+**Resource projection:** 787 new study resources over 170 lessons. The remaining lessons (subjects 4 and 14–16, about 30–45) at 3–4 each would add about 110–170, giving **about 900–960 in total**. That is above the 650–850 planning range, which was an estimate, not a quota. The growth comes mostly from the Catechism and Summa section entries, which are small links.
+
+**Pastoral care:** seven pastoral notes and three content notices. The bioethics and sexual-ethics lessons need pastoral review before release.
+
+**Search and size:**
+- Search data: 1.81 MB raw (+6.3%).
+- Search page: 453 KB gzipped.
+- Pages: 449.
+- Slow 4G: 16/16 runs succeed, median 4.10 s.
+- 3G: 16/16 runs succeed, median 8.27 s.
+- Queries: 6–8 ms.
+- Static export: about 13,330 files, estimated.
 
 ## 1. Mission and educational philosophy
 

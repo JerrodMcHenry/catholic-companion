@@ -1,6 +1,6 @@
 // Advanced Catholic Studies: the approved subject framework (docs/educational-paths-plan.md §4). A subject is
 // "in preparation" until its modules and lessons are written (content/curriculum/), verified and approved; only
-// then does it get pages. Nothing is presented as finished before it is. Batches: E2 = subjects 0–3; E3 = subjects 5–8; E4 = subjects 9–11.
+// then does it get pages. Nothing is presented as finished before it is. Batches: E2 = subjects 0–3; E3 = subjects 5–8; E4 = subjects 9–11; E5 = subjects 12–13.
 
 import type { Level } from "./types";
 import { introduction } from "./curriculum/introduction";
@@ -14,6 +14,8 @@ import { churchHistory } from "./curriculum/church-history";
 import { godTrinityChrist } from "./curriculum/god-trinity-christ";
 import { creationGraceSalvation } from "./curriculum/creation-grace-salvation";
 import { churchMarySaints } from "./curriculum/church-mary-saints";
+import { sacramentsLiturgySpirituality } from "./curriculum/sacraments-liturgy-spirituality";
+import { moralTheologySocialTeaching } from "./curriculum/moral-theology-social-teaching";
 
 export type StudiesPart = { id: string; title: string; description: string };
 
@@ -84,8 +86,8 @@ export const studiesSubjects: StudiesSubject[] = [
   { number: 9, slug: "god-trinity-christ", title: "God, Trinity and Christ", part: "systematic", status: "published", description: "The Triune God, the development of Trinitarian doctrine, Christology and the Holy Spirit.", ...godTrinityChrist },
   { number: 10, slug: "creation-grace-salvation", title: "Creation, Grace, Salvation and the Last Things", part: "systematic", status: "published", description: "Creation and the human person, sin and grace, redemption, and eschatology.", ...creationGraceSalvation },
   { number: 11, slug: "church-mary-saints", title: "Church, Mary and the Saints", part: "systematic", status: "published", description: "Ecclesiology, the papacy and the bishops, Mariology, and the communion of saints.", ...churchMarySaints },
-  { number: 12, slug: "sacraments-liturgy-spirituality", title: "Sacraments, Liturgy and Spiritual Theology", part: "worship-life", status: "in-preparation", description: "Sacramental and liturgical theology, the Eucharist, and the great spiritual traditions." },
-  { number: 13, slug: "moral-theology-social-teaching", title: "Moral Theology, Social Teaching and Bioethics", part: "worship-life", status: "in-preparation", description: "The foundations of moral theology, virtue and law, Catholic social teaching, and bioethics." },
+  { number: 12, slug: "sacraments-liturgy-spirituality", title: "Sacraments, Liturgy and Spiritual Theology", part: "worship-life", status: "published", description: "Sacramental and liturgical theology, the Eucharist, and the great spiritual traditions.", ...sacramentsLiturgySpirituality },
+  { number: 13, slug: "moral-theology-social-teaching", title: "Moral Theology, Social Teaching and Bioethics", part: "worship-life", status: "published", description: "The foundations of moral theology, virtue and law, Catholic social teaching, and bioethics.", ...moralTheologySocialTeaching },
   { number: 14, slug: "ecumenism-orthodoxy-religions", title: "Ecumenism, Eastern Orthodoxy and World Religions", part: "world", status: "in-preparation", description: "Christian unity, the Christian East, Protestant traditions, Judaism, Islam and interreligious dialogue." },
   { number: 15, slug: "apologetics-evangelization", title: "Apologetics and the Evangelization of Culture", part: "world", status: "in-preparation", description: "The history and methods of apologetics, contemporary challenges, and evangelization." },
   { number: 16, slug: "faith-science-technology", title: "Faith, Science, Technology and AI", part: "world", status: "in-preparation", description: "Faith and reason, science and theology, the philosophy of mind, and artificial intelligence." },

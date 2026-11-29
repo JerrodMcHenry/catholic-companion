@@ -322,7 +322,7 @@ export const godTrinityChrist: Pick<StudiesSubject, "overview" | "prerequisites"
           resources: [
             { id: "st-ti-life-of-christ", role: "start" },
             { id: "st-ccc-mysteries", role: "core", section: "Paragraphs 512–570", reviewed: "sections" },
-            { id: "st-irenaeus-ah-3-18", role: "primary", section: "The chapter (short), especially its closing section", reviewed: "sections" },
+            { id: "irenaeus-against-heresies-3-18", role: "primary", section: "The chapter (short), especially its closing section", reviewed: "sections" },
             { id: "st-leo-sermon-21", role: "primary", section: "Section 3 (“Christian, acknowledge your dignity”)", reviewed: "sections" },
             { id: "st-bible-luke-2", role: "primary", section: "Verses 1–20 and 41–52", reviewed: "sections" },
             { id: "st-bible-matthew-3", role: "primary", section: "Verses 13–17", reviewed: "sections" },
@@ -337,7 +337,7 @@ export const godTrinityChrist: Pick<StudiesSubject, "overview" | "prerequisites"
             { id: "st-summa-iii-q57", role: "further", section: "Articles 1 and 6 (the Ascension)", reviewed: "sections" },
             { id: "st-summa-iii-q36", role: "further", section: "Article 1 (the manifestation of the Nativity)", reviewed: "sections" },
             { id: "st-ccc-ascension", role: "further", section: "Paragraphs 659–664", reviewed: "sections" },
-            { id: "st-rosarium-virginis-mariae", role: "further", section: "Paragraphs 19–25 (the mysteries, including the “mysteries of light”)", reviewed: "sections" },
+            { id: "rosarium-virginis-mariae", role: "further", section: "Paragraphs 19–25 (the mysteries, including the “mysteries of light”)", reviewed: "sections" },
             { id: "st-ti-pine-mysteries", role: "further" },
             { id: "st-ce-transfiguration", role: "further" },
             { id: "st-ce-miracle", role: "further" },
