@@ -58,7 +58,11 @@ function group(results: SearchResult[]) {
 
 export function Search({ entries }: { entries: SearchEntry[] }) {
   const initial = useSearchParams().get("q") ?? "";
-  const [query, setQuery] = useState(initial);
+  // On slow connections people can type into the static fallback box before this component mounts. That box is
+  // still in the page while this first renders, so carry its text over instead of discarding it.
+  const [query, setQuery] = useState(
+    () => initial || (typeof document === "undefined" ? "" : (document.querySelector<HTMLInputElement>("form[role=search] input#q")?.value ?? "")),
+  );
   const input = useRef<HTMLInputElement>(null);
   const index = useMemo(() => buildIndex(entries), [entries]);
   const deferred = useDeferredValue(query); // Keeps typing smooth while results update.

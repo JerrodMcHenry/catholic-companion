@@ -25,8 +25,9 @@ export function LessonResources({ items }: { items: LessonResource[] }) {
           r.rights && r.rights !== "commercial" && rightsLabel[r.rights],
           r.edition,
           r.duration,
-          r.review && mediaReviewLabel[r.review],
-          item.reviewed === "sections" && "Relevant section reviewed",
+          // A recording whose transcript section was read for this lesson says so, instead of "content not yet reviewed".
+          item.reviewed === "sections" && r.review === "supplementary" ? "Relevant transcript section reviewed" : r.review && mediaReviewLabel[r.review],
+          item.reviewed === "sections" && r.review !== "supplementary" && "Relevant section reviewed",
         ]
           .filter(Boolean)
           .join(" · ");

@@ -1,6 +1,6 @@
 # Educational Paths & Catholic Studies: plan
 
-**Status:** plan **approved by the owner** with the decisions below (2026-11-28). **E1 approved and committed. E2 (subjects 0–3) conditionally approved; closeout complete (2026-11-28), awaiting the owner's Git checkpoint.** E3–E6 not started.
+**Status:** plan **approved by the owner** with the decisions below (2026-11-28). **E1 and E2 approved and committed. E3 (subjects 5–8) conditionally approved; closeout complete (2026-11-28), awaiting the owner's Git checkpoint.** E4–E6 not started.
 - No account was created, nothing was purchased, and no institution or reviewer was contacted.
 - Resource checks are automated access checks (§10). They are not academic or theological review, and nothing here has had qualified review.
 
@@ -147,6 +147,61 @@ Six further corrections were found while checking sections (`docs/evidence/studi
 **Resource projection:** E2 used 4.6 new resources per lesson. With growing reuse, the whole curriculum should need about 680–780 new resources. The working range is revised from 600–750 to **650–850**; this is not a cap.
 
 **Search performance:** unchanged from Phase 8. Slow 4G: usable in 3.87 s (3.8 s before). 3G: 7.77 s (7.6 s). Transfer: 630 KB (610 KB). Queries: 10–71 ms.
+
+## Batch E3: Scripture, revelation, the Fathers and Church history (subjects 5–8), implemented 2026-11-28, awaiting approval
+
+**Published:** 4 subjects, 20 modules, 42 lessons. **Cumulative:** 8 subjects, 37 modules, 92 lessons.
+
+| Subject | Modules | Lessons |
+|---|---|---|
+| 5 Sacred Scripture | Inspiration, Canon and Interpretation · The Pentateuch and Salvation History · Prophets, Wisdom and Psalms · The Gospels and the Historical Jesus · Paul and the Apostolic Writings · Biblical Theology and Typology | 15 |
+| 6 Revelation, Tradition and the Magisterium | Revelation and Faith · Tradition and the Development of Doctrine · The Magisterium · Theological Method | 7 |
+| 7 Early Christianity and the Church Fathers | The Apostolic Fathers and the Apologists · Martyrs and Persecution · The Great Fathers of East and West · Monasticism · How the Fathers Read Scripture | 11 |
+| 8 Church History and the Ecumenical Councils | The Early Councils · East and West · The Medieval Church and the Universities · The Reformation and Trent · The Vatican Councils and the Modern Church | 9 |
+
+**Departures from §4 (for approval):**
+- Subject 5 adds an optional lesson, "Hebrew, Greek and Latin", which addresses the language gap (P1-10).
+- Subject 8's East–West module has one lesson. A filioque lesson was not added, because the Vatican's study of the Greek and Latin traditions on the procession of the Spirit could not be located on christianunity.va.
+
+**Architecture:** no change. Lessons are data only: four new `content/curriculum/` files, resources appended to `content/resources-studies.ts`, and E3 subjects published in `content/studies.ts`. There is one small display rule in `components/lesson-resources.tsx`: a recording whose transcript section was reviewed for a lesson says "Relevant transcript section reviewed", instead of "content not yet reviewed". Checks were extended.
+
+**Resources:**
+- E3 uses 215 resources (154 new, 61 reused). The cumulative total is 459 (383 new study resources, 76 reused from the registry).
+- Access (cumulative): 281 open access (copyrighted, free to read), 114 public domain, 25 openly licensed, 2 free with registration, 37 commercial books (buy or borrow). There are 0 paid courses, 0 audit and 0 subscription.
+- **Verification:** availability for all 459. Relevant section reviewed for 113 references in 48 lessons (95 of them in E3). No substantive or qualified academic review. Video transcripts could not be retrieved from YouTube, so no YouTube video is above availability level (enforced by a check).
+
+**Resource projection:**
+- E2 and E3 used 383 new resources over 92 lessons (4.2 per lesson).
+- The remaining roughly 108 lessons (subjects 4 and 9–16) at 3–3.5 each would add about 330–380, giving **about 710–760 new resources in total**. That is within the 650–850 working range; it is a projection, not a quota.
+
+**Search and size:**
+- Search data: 1.57 MB raw (+6% since E2).
+- Search page: 413 KB gzipped.
+- Slow 4G: usable in 3.96 s (3.87 s at E2). 3G: 7.99 s (7.77 s). Queries: 10–64 ms.
+- Pages: 366 (+46).
+- Projected static export: about 12,960 files now, about 13,200 at completion, against the 20,000 limit.
+
+### E3 closeout (2026-11-28)
+
+**Owner decisions:**
+- **Approved:** the optional ancient-language lesson; the "Relevant transcript section reviewed" label.
+- **Academic review plan:** includes Scripture, Church history and patristics specialists (package 11; not contacted).
+- **Continuing:** paid-course research, with no quota (D11).
+- **Still open:** the modern classical Latin grammar gap.
+
+**Filioque:**
+- **Added to E3** as "The Filioque Controversy" (Subject 8, East and West module). The sources are verified, and Catholic and Orthodox positions are each stated from their own sources: the Catechism (243–248), the Creed of 381 (public-domain translation), Florence, the Vatican's 1995 clarification (EWTN copy; not on vatican.va), the 2003 North American Orthodox–Catholic agreed statement (availability only), and the Orthodox Church in America.
+- **Reserved for later subjects:** the theology of the procession of the Spirit (Subject 9) and the dialogue (Subject 14).
+- Totals are now 43 lessons in E3 and **93 cumulative**.
+
+**Permissions:** papalencyclicals.net uses Tanner's copyrighted translation. The early-council lessons now use the public-domain NPNF translation on New Advent (enforced by a check). Lateran IV, Florence, Trent and Unam Sanctam stay on third-party pages, as recorded in package 10.
+
+**Safeguarding:** a new optional `contentNote` on lessons, used on the two martyrdom lessons. Factual notes added to two Yale lectures.
+
+**Search defect found and fixed:**
+- The failed slow-4G run traced to a real defect: text typed into the static fallback search box before the interactive search mounted was discarded. All 32 test loads failed before the fix; 32 of 32 succeed after it.
+- The fix is one change in `components/search.tsx`.
+- Results ready: median 3.87 s on slow 4G (worst 3.88 s), 7.83 s on 3G (worst 7.85 s). Subsequent queries: 6–8 ms.
 
 ## 1. Mission and educational philosophy
 

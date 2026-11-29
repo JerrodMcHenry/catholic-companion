@@ -1397,3 +1397,25 @@ quiet prayer is documented as a gap.
 **D10:** Open Yale PHIL 176 is held: the course page and seven candidate lectures are on the held list.
 
 **Status:** Draft. Qualified academic review (package 11) is still required.
+
+## Advanced Catholic Studies, batch E3: subjects 5–8 (2026-11-28)
+
+- **Published:** 42 lessons in 20 modules (`content/curriculum/scripture.ts`, `revelation.ts`, `fathers.ts`, `church-history.ts`), with 154 new resources and 61 reused.
+- **How the text was written:** lesson text drafted with AI assistance. Church-teaching statements cite the Catechism, councils and documents for checking.
+- **Section review:** 95 references were reviewed by reading the cited passages against what each lesson claims. Ten problems found during review were corrected, including a misquoted Chalcedonian formula, the Perpetua chapter numbers, a Yale lecture assigned to the wrong lesson, an inaccessible papal address (removed), and an outcome without a resource (the 1994 declaration added). Details: `docs/evidence/studies.md`.
+- **Representative review:** six lessons across all four subjects.
+- **Not done:** no whole work read; no video transcripts (YouTube captions unavailable); no qualified review.
+- **Status:** Draft. Review package 11 has been extended (items 11.11–11.16).
+
+## E3 closeout (2026-11-28)
+
+- **New lesson:** "The Filioque Controversy" (Subject 8), with 9 resources. Catholic and Orthodox positions are each stated from their own sources; one uncertain date is marked "probably". 7 of the lesson's references were section-reviewed.
+- **Public-domain councils:** the early-council lessons switched to the public-domain NPNF translations (Nicaea, Constantinople, Ephesus, Chalcedon). The Chalcedon intro now quotes that translation.
+- **Content notes:** added on "The Martyrs in Their Own Words" and "Persecution in the Roman Empire", plus factual notes on two Yale lectures.
+- **Search:** fixed loss of text typed before the interactive search mounts (`components/search.tsx`).
+- **Status:** Draft. Package 11 item 11.17 (filioque) added.
+- **Florence resource retitled (E3 approval, 2026-11-28):** the shared entry `florence-decree-copts` is now "Council of Florence — Decrees of Union". Its linked page holds the documents of the Council of Basel–Ferrara–Florence, including the decrees of union with the Greeks (Session 6, 6 July 1439), the Armenians (Session 8) and the Copts (Session 11, 4 February 1442); this was verified on the page.
+  - The note names the decrees and says the Copts bull lists the books of Scripture.
+  - The single year (1442) was removed. The id is unchanged, so saved bookmarks keep working.
+  - Usages checked: the topic "The Books of the Catholic Bible" (its text names the Copts bull) and the lesson "The Filioque Controversy" (section: the decree of union with the Greeks, Session 6).
+  - The permissions flag (Tanner translation) is preserved.

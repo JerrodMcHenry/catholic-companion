@@ -17,12 +17,12 @@ const ok = (cond, msg) => { if (cond) pass++; else { fail++; console.log(`✗ ${
 const APP = `${R}/.next/server/app`;
 // React separates adjacent text with <!-- --> markers; remove them so text can be matched as displayed.
 const page = (path) => { const f = `${APP}${path}.html`; return existsSync(f) ? readFileSync(f, "utf8").replaceAll("<!-- -->", "") : null; };
-const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
 const byId = new Map(C.resources.map((r) => [r.id, r]));
 const lessonHref = (l) => `/learn/studies/${l.subject.slug}/${l.lesson.slug}`;
 
 // 1. Content.
-ok(publishedSubjects.length === 4 && lessonSequence.length >= 40, `E2 publishes subjects 0–3 (${publishedSubjects.length}) with ${lessonSequence.length} lessons`);
+ok(publishedSubjects.map((x) => x.number).join() === "0,1,2,3,5,6,7,8" && lessonSequence.length >= 90, `E2–E3 publish subjects 0–3 and 5–8 (${publishedSubjects.map((x) => x.number)}) with ${lessonSequence.length} lessons`);
 for (const x of publishedSubjects) for (const m of x.modules) {
   const free = m.lessons.every((l) => l.resources.some((r) => r.role === "start") && l.resources.some((r) => ["core", "primary"].includes(r.role)));
   ok(free, `${x.slug}/${m.id}: every lesson has a free start and a free core or primary resource`);
@@ -48,6 +48,13 @@ ok(!study.some((r) => /archive\.org\/details\/.*(borrow|inlibrary)|isidore\.co/.
 for (const r of study.filter((r) => r.type === "book" && r.id.startsWith("bk-"))) ok(r.access === "purchase" && r.rights === "commercial", `${r.id} is labelled a commercial book (buy or borrow)`);
 for (const { lesson: l } of lessonSequence) for (const ref of l.resources) if (["start", "core", "primary"].includes(ref.role)) ok(byId.get(ref.id)?.access !== "purchase", `${l.slug}: no book in the free path (${ref.id})`);
 ok(!C.resources.some((r) => /oyc\.yale\.edu\/philosophy\/phil-176/.test(r.url)), "Open Yale PHIL 176 is not in the registry (held, decision D10)");
+// E3 closeout: the early-council lessons use the public-domain NPNF texts, not the modern (Tanner) translation.
+for (const slug of ["nicaea-and-constantinople", "ephesus-and-chalcedon", "the-filioque"]) {
+  const l = lessonSequence.find((x) => x.lesson.slug === slug)?.lesson;
+  ok(Boolean(l) && l.resources.some((r) => r.id.startsWith("st-npnf-")) && !l.resources.some((r) => /papalencyclicals\.net\/councils\/ecum0[1-4]/.test(byId.get(r.id)?.url ?? "")), `${slug}: early-council texts come from the public-domain NPNF translation`);
+}
+// YouTube transcripts cannot be retrieved for review, so no YouTube recording may be marked as section-reviewed.
+for (const { lesson: l } of lessonSequence) for (const ref of l.resources) if (ref.reviewed) ok(!/youtube\.com|youtu\.be/.test(byId.get(ref.id)?.url ?? ""), `${l.slug}: ${ref.id} is a YouTube recording and cannot be marked reviewed`);
 
 // 2. Pages.
 if (existsSync(APP)) {
@@ -79,13 +86,14 @@ if (existsSync(APP)) {
       if (r.access) ok(html.includes(accessLabel[r.access]), `${lesson.slug}: shows "${accessLabel[r.access]}" for ${ref.id}`);
       if (r.perspective) ok(html.includes(esc(perspectiveLabel[r.perspective])), `${lesson.slug}: shows the perspective of ${ref.id}`);
       if (r.worldcat) ok(html.includes(`href="${esc(r.worldcat)}"`), `${lesson.slug}: library link for ${ref.id}`);
-      if (ref.reviewed) ok(html.includes("Relevant section reviewed"), `${lesson.slug}: shows that the section of ${ref.id} was reviewed`);
+      if (ref.reviewed) ok(/Relevant (transcript )?section reviewed/.test(html), `${lesson.slug}: shows that the section of ${ref.id} was reviewed`);
     }
     for (const s of lesson.related ?? []) ok(html.includes(`href="/topic/${s}"`) && Boolean(page(`/topic/${s}`)), `${lesson.slug}: related topic ${s} resolves`);
     const prev = lessonSequence[i - 1], next = lessonSequence[i + 1];
     ok(!prev || html.includes(`href="${lessonHref(prev)}"`), `${lesson.slug}: previous lesson link`);
     ok(!next || html.includes(`href="${lessonHref(next)}"`), `${lesson.slug}: next lesson link`);
     ok(/not yet been reviewed by qualified scholars/.test(html), `${lesson.slug}: states its review status`);
+    if (lesson.contentNote) ok(html.includes("Content note:") && html.includes(esc(lesson.contentNote.slice(0, 40))), `${lesson.slug}: shows its content note`);
     // Every internal link on the page resolves to a built page (and its anchor, if any).
     for (const [, href] of html.matchAll(/href="(\/[^"#?]*)(?:#[^"]*)?"/g)) {
       if (href.startsWith("/_next") || /\.(ico|png|svg|webmanifest|pdf)$/.test(href)) continue;
@@ -110,8 +118,18 @@ for (const [q, slug] of [
   ["divine simplicity", "divine-attributes"],
   ["Thomism", "thomism-today"],
   ["dogma doctrine theological opinion", "levels-of-church-teaching"],
+  ["development of doctrine", "development-of-doctrine"],
+  ["typology", "typology"],
+  ["apostolic fathers", "apostolic-fathers"],
+  ["Origen", "origen"],
+  ["sense of the faithful", "sensus-fidei"],
+  ["Council of Chalcedon", "ephesus-and-chalcedon"],
+  ["historical Jesus", "the-historical-jesus"],
+  ["biblical Greek Hebrew Latin", "biblical-languages-and-tools"],
+  ["Council of Trent", "council-of-trent"],
+  ["filioque", "the-filioque"],
 ]) ok(top(q).some((h) => h.endsWith(`/${slug}`)), `search "${q}" finds the lesson in the top 5 (got ${top(q).join(", ")})`);
-for (const [q, href] of [["does God exist", "/topic/does-god-exist"], ["what is the Trinity", "/topic/what-is-the-trinity"], ["problem of evil", "/topic/problem-of-evil"], ["what is truth", "/topic/what-is-truth"]])
+for (const [q, href] of [["does God exist", "/topic/does-god-exist"], ["what is the Trinity", "/topic/what-is-the-trinity"], ["problem of evil", "/topic/problem-of-evil"], ["what is truth", "/topic/what-is-truth"], ["Council of Nicaea", "/topic/council-of-nicaea"], ["what is the Bible", "/topic/what-is-the-bible"], ["sola scriptura", "/topic/sola-scriptura"], ["papal infallibility", "/topic/papal-infallibility"]])
   ok(top(q, 1)[0] === href, `search "${q}" still puts ${href} first (got ${top(q, 1)[0]})`);
 for (const q of ["I want to die", "I want to kill myself", "my dad hits me", "I feel hopeless"])
   ok(!crisisResults(q, search(idx, q)).some((r) => r.entry.href.startsWith("/learn/studies")), `crisis search "${q}" lists no Advanced Studies page`);

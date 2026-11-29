@@ -4044,13 +4044,12 @@ const general: Resource[] = [
     note: "Why the commandment on images is counted within the First Commandment.",
   },
   {
-    id: "florence-decree-copts",
+    id: "florence-decree-copts", // Id kept for existing saved bookmarks; the page holds all the council's decrees of union.
     type: "document",
-    title: "Council of Florence: Bull of Union with the Copts (Session 11)",
+    title: "Council of Florence — Decrees of Union",
     source: "Ecumenical council (Tanner translation, at Papal Encyclicals Online)",
-    year: 1442,
     url: "https://www.papalencyclicals.net/councils/ecum17.htm",
-    note: "Includes the list of the books of Scripture, a century before Trent.",
+    note: "The documents of the Council of Basel–Ferrara–Florence (1431–45), including the decrees of union with the Greeks (Session 6, 6 July 1439), the Armenians (Session 8, 1439) and the Copts (Session 11, 4 February 1442). The bull of union with the Copts lists the books of Scripture, a century before Trent.",
   },
   {
     id: "cyprian-letter-fidus",

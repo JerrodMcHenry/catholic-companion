@@ -1,12 +1,16 @@
 // Advanced Catholic Studies: the approved subject framework (docs/educational-paths-plan.md §4). A subject is
 // "in preparation" until its modules and lessons are written (content/curriculum/), verified and approved; only
-// then does it get pages. Nothing is presented as finished before it is. Batches: E2 = subjects 0–3.
+// then does it get pages. Nothing is presented as finished before it is. Batches: E2 = subjects 0–3; E3 = subjects 5–8.
 
 import type { Level } from "./types";
 import { introduction } from "./curriculum/introduction";
 import { logicKnowledge } from "./curriculum/logic-knowledge";
 import { beingNatureGod } from "./curriculum/being-nature-god";
 import { humanPerson } from "./curriculum/human-person";
+import { scripture } from "./curriculum/scripture";
+import { revelation } from "./curriculum/revelation";
+import { fathers } from "./curriculum/fathers";
+import { churchHistory } from "./curriculum/church-history";
 
 export type StudiesPart = { id: string; title: string; description: string };
 
@@ -35,6 +39,7 @@ export type StudiesLesson = {
   outcomes: string[]; // What the learner will understand.
   terms?: { term: string; meaning: string }[]; // Unfamiliar words, explained without losing precision.
   teaching?: string; // What is Church teaching here, and what is philosophical argument or open debate.
+  contentNote?: string; // A short, factual notice when sources describe violence or other distressing matters.
   resources: LessonResource[];
   related?: string[]; // Existing topic slugs.
 };
@@ -68,10 +73,10 @@ export const studiesSubjects: StudiesSubject[] = [
   { number: 2, slug: "being-nature-and-god", title: "Being, Nature and God", part: "philosophy", status: "published", description: "Philosophy of nature, metaphysics, natural theology and the philosophy of religion.", ...beingNatureGod },
   { number: 3, slug: "human-person-ethics-natural-law", title: "The Human Person, Ethics and Natural Law", part: "philosophy", status: "published", description: "Philosophical anthropology, virtue, natural law and the common good.", ...humanPerson },
   { number: 4, slug: "reading-the-masters", title: "Reading the Masters", part: "philosophy", status: "in-preparation", description: "Close reading of Augustine, Aquinas, Anselm, Bonaventure, Newman and the great twentieth-century theologians." },
-  { number: 5, slug: "sacred-scripture", title: "Sacred Scripture", part: "sources", status: "in-preparation", description: "Inspiration and interpretation, the Old and New Testaments, and biblical theology." },
-  { number: 6, slug: "revelation-tradition-magisterium", title: "Revelation, Tradition and the Magisterium", part: "sources", status: "in-preparation", description: "Fundamental theology: revelation and faith, Tradition and the development of doctrine, and the Church's teaching office." },
-  { number: 7, slug: "early-christianity-church-fathers", title: "Early Christianity and the Church Fathers", part: "sources", status: "in-preparation", description: "The apostolic Fathers, the martyrs, the great Fathers of East and West, and early monasticism." },
-  { number: 8, slug: "church-history-councils", title: "Church History and the Ecumenical Councils", part: "sources", status: "in-preparation", description: "From the early councils to the Second Vatican Council." },
+  { number: 5, slug: "sacred-scripture", title: "Sacred Scripture", part: "sources", status: "published", description: "Inspiration and interpretation, the Old and New Testaments, and biblical theology.", ...scripture },
+  { number: 6, slug: "revelation-tradition-magisterium", title: "Revelation, Tradition and the Magisterium", part: "sources", status: "published", description: "Fundamental theology: revelation and faith, Tradition and the development of doctrine, and the Church's teaching office.", ...revelation },
+  { number: 7, slug: "early-christianity-church-fathers", title: "Early Christianity and the Church Fathers", part: "sources", status: "published", description: "The apostolic Fathers, the martyrs, the great Fathers of East and West, and early monasticism.", ...fathers },
+  { number: 8, slug: "church-history-councils", title: "Church History and the Ecumenical Councils", part: "sources", status: "published", description: "From the early councils to the Second Vatican Council.", ...churchHistory },
   { number: 9, slug: "god-trinity-christ", title: "God, Trinity and Christ", part: "systematic", status: "in-preparation", description: "The Triune God, the development of Trinitarian doctrine, Christology and the Holy Spirit." },
   { number: 10, slug: "creation-grace-salvation", title: "Creation, Grace, Salvation and the Last Things", part: "systematic", status: "in-preparation", description: "Creation and the human person, sin and grace, redemption, and eschatology." },
   { number: 11, slug: "church-mary-saints", title: "Church, Mary and the Saints", part: "systematic", status: "in-preparation", description: "Ecclesiology, the papacy and the bishops, Mariology, and the communion of saints." },

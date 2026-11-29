@@ -183,3 +183,28 @@ Inventory: `docs/permissions-inventory.md` ("Phase 8 reconciliation"). The draft
 **Also added to existing packages:**
 - **Package 10 (permissions):** the Fordham translator licence for *On Being and Essence*; Early Modern Texts' terms; the exclusion of isidore.co texts.
 - **Package 8 (safeguarding):** the "Problem of Evil" lesson's pointer to Faith & Life; whether Open Yale PHIL 176 may be linked (its course description includes the permissibility of suicide); confirmation that no Advanced Studies page appears under crisis guidance, which `check:studies` tests.
+
+### Package 11 additions: subjects 5–8 (batch E3, 2026-11-28)
+
+**Who:** a Scripture scholar (subject 5), a Church historian and a patristics scholar (subjects 7–8), and a theologian (subject 6 and all teaching notes). Not contacted.
+
+| # | Item | Questions | Priority | Required | Status |
+|---|---|---|---|---|---|
+| 11.11 | Subject 5: inspiration, inerrancy and the canon lessons; the balance of historical-critical (Yale) and Catholic resources | Is the teaching on inerrancy stated accurately, including the open questions after Dei Verbum 11? Are the historical-critical resources labelled fairly? | P0 | Corrections | Not started |
+| 11.12 | Subject 5: Gospels, historical Jesus and Paul lessons | Are the descriptions of the Synoptic problem, the historical-Jesus quests and the New Perspective accurate and fair? | P0 | Corrections | Not started |
+| 11.13 | Subject 6: development of doctrine, infallibility and the sense of the faithful | Are defined teaching and theological theory (Newman) clearly distinguished? Are the conditions of infallibility stated precisely? | P0 | Corrections | Not started |
+| 11.14 | Subject 7: patristic dates, attributions and the Origen note | Are dates and authorship (the Didache, Diognetus) stated with appropriate uncertainty? Is the note on the Origenist condemnations accurate? | P0 | Corrections | Not started |
+| 11.15 | Subject 8: Unam Sanctam, the schism and Vatican II interpretation | Is the statement on what in Unam Sanctam is generally regarded as defined accurate? Are the Catholic and Orthodox narratives and the continuity and rupture debate fairly presented? | P0 | Corrections | Not started |
+| 11.16 | The 95 E3 references marked "Relevant section reviewed" | Do the cited passages support the lessons? | P1 | Confirm | Not started |
+
+### Package 11 addition: E3 closeout (2026-11-28)
+
+| # | Item | Questions | Priority | Required | Status |
+|---|---|---|---|---|---|
+| 11.17 | "The Filioque Controversy" (Subject 8) | Are the Catholic position (Catechism 246–248, Florence) and the Orthodox position stated accurately and fairly? Is the history (Toledo, Photius, Benedict VIII, Florence) accurate? Ideally reviewed by both a Catholic and an Orthodox scholar | P0 | Corrections | Not started |
+
+**Package 10 additions:**
+- the Tanner translation on papalencyclicals.net (council texts used by topic pages and by Lateran IV, Florence, Trent and Unam Sanctam);
+- the EWTN copy of the 1995 Vatican clarification.
+
+**Package 8 addition:** confirm that the wording of the content notes (martyrdom lessons) and the Yale lecture notes is appropriate.

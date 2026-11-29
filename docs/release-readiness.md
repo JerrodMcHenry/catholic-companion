@@ -1215,3 +1215,55 @@ E2 is conditionally approved and the closeout is complete. **All earlier blocker
   - unit tests: 44/44;
   - `npm run check`: safety 70/70, held 72 with 0 problems, saints 895/895, learning 355/355, studies 3,587/3,587;
   - all other suites unchanged.
+
+## Update: Advanced Catholic Studies, batch E3: subjects 5–8 (2026-11-28)
+
+E2 approved and committed (`e89b41a`). E3 is implemented and awaiting approval. **All earlier findings and blockers remain open and unchanged.**
+
+**Blocker status:**
+- **P0-11 (curriculum complete):** in progress. Subjects 0–3 and 5–8 are published; 4 and 9–16 are in preparation.
+- **P0-12 (academic review):** not started. Package 11 extended to subjects 5–8, with a Scripture scholar, a Church historian and a patristics scholar recommended.
+- **P0-13 (resource verification):**
+  - Availability verified for all 459 resources. The 23 Bible links were verified in a browser, because the USCCB site blocks automated checks.
+  - Relevant section reviewed: 113 references.
+  - Limitation recorded: no video transcripts could be reviewed.
+- **P1-10 (ancient languages):** partly closed. There are now free tools for Hebrew, Greek and Latin and public-domain grammars for Greek, ecclesiastical Latin and Hebrew. No free modern classical Latin grammar was verified.
+- **D11 (paid courses):** continuing. None recommended in E3.
+
+**Permissions additions (package 10):** the hosting basis of the papalencyclicals.net council translations (already flagged for earlier councils); USCCB NABRE linking; Open Yale (CC BY-NC-SA); Internet Archive public-domain grammars.
+
+**Safeguarding additions (package 8):** martyr accounts describe violence; two Yale Old Testament lectures mention rape in academic discussion. All study pages are excluded from crisis search (tested). Held entries: 72, unchanged.
+
+**E3 verification:**
+- **Build and code checks:** 366 pages; typecheck and lint clean; unit tests 44/44.
+- **`npm run check`:**
+  - safety 70/70;
+  - held 72, with 0 problems;
+  - saints 895/895;
+  - learning 355/355;
+  - studies 6,679/6,679 (adds E3 search expectations, topic precedence for Nicaea, the Bible, sola scriptura and infallibility, and the rule that no YouTube video may be marked reviewed).
+- **Other suites:** search regression 303/303 and all other suites unchanged.
+- **Accessibility (automated, 390px):** seven E3 pages clean (one h1, no skipped levels, no duplicate ids, no target under 44px, no overflow).
+- **Performance:** slow 4G usable in 3.96 s; 3G in 7.99 s. One slow-4G run failed to detect results (a harness timing failure) and was re-run.
+- **Static export:** about 12,960 files against 20,000.
+
+## Update: E3 closeout (2026-11-28)
+
+E3 is conditionally approved and the closeout is complete. **All earlier blockers remain open.**
+
+**Search defect, fixed:**
+- **The defect:** on slow connections, text typed into the static fallback search box before the interactive search mounted (about 260 ms after the load event) was discarded. In 32 cold loads on slow 4G and 3G, all 32 lost the typed text.
+- **The fix:** one change in `components/search.tsx`; the interactive search starts from the fallback box's text.
+- **After the fix:** 32 of 32 runs succeed. Results ready: slow 4G median 3.87 s (worst 3.88 s); 3G median 7.83 s (worst 7.85 s). Subsequent queries: 6–8 ms.
+- **Still open:** real-device testing (P0-5) and decision D8 (brotli hosting; possibly a lighter index), because 3G remains slow.
+
+**Permissions (package 10), unresolved:**
+- papalencyclicals.net council texts are "taken from *Decrees of the Ecumenical Councils*, ed. Norman P. Tanner" (copyrighted). E3's early-council lessons now use the public-domain NPNF translation; the registry's existing Tanner links (used by topic pages) and the Lateran IV, Florence, Trent and Unam Sanctam pages remain to be confirmed.
+- The 1995 Vatican clarification on the filioque is linked from EWTN, a third-party copy (no vatican.va copy found).
+- No substantial copyrighted passages are reproduced.
+
+**Safeguarding (package 8):** content notes added to the martyrdom lessons; Yale lecture notes added. Crisis-search exclusion and the 72 held entries are unchanged.
+
+**Filioque:** one new lesson (Subject 8). The theology of the procession is reserved for Subject 9 and the dialogue for Subject 14.
+
+**Verification:** 367 pages; all checks pass (see the closeout report).
