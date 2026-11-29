@@ -19,6 +19,7 @@ export const morality: Topic[] = [
       "Three questions about any act: the morality of an act depends on “the object chosen; the end in view or the intention; the circumstances of the action” (CCC 1750). A good act needs all three to be good (CCC 1755).",
       "The end does not justify the means: a good intention “does not make behavior that is intrinsically disordered, such as lying and calumny, good or just” (CCC 1753). Some acts, such as murder, are “always gravely illicit by reason of their object,” whatever the intention or circumstances (CCC 1756). The Church calls such acts intrinsically evil.",
       "The act and the person: an act can be objectively wrong while a person's responsibility for it is lessened. Responsibility “can be diminished or even nullified by ignorance, inadvertence, duress, fear, habit, inordinate attachments, and other psychological or social factors” (CCC 1735).",
+      "Out of step with modern society? Many people, including some Catholics, find parts of Catholic moral teaching hard to accept, especially on sexuality, marriage, contraception, abortion, and euthanasia. Some argue that moral understanding grows with history and experience, that appeals to “nature” are contested, and that rules formed in earlier centuries cannot simply bind people in circumstances their authors never foresaw. The Church's answer is that its moral teaching rests on what human beings are, not on the customs of one period: the natural law “is immutable and permanent throughout the variations of history” (CCC 1958). St. John Paul II granted that every person lives within a particular culture, but wrote that “man is not exhaustively defined by that same culture”; he added that such norms, while valid in their substance, must be applied in the light of historical circumstances and expressed in ways suited to different cultures (Veritatis Splendor 53). Catholic teaching on human dignity also leads the Church to defend the poor, workers, migrants, the sick, and the dying (see “What is Catholic social teaching?”). Disagreement is best met with honest conversation, not contempt on either side.",
       "Conscience applies all this to real choices; see “What is conscience?” This page explains the Church's general teaching; it is not personal pastoral, medical, or legal advice. For a particular situation, speak with a priest.",
     ],
     teaching: {
@@ -26,7 +27,7 @@ export const morality: Topic[] = [
         { paragraphs: "1735", url: ccc("__P5N") },
         { paragraphs: "1750, 1753", url: ccc("__P5R") },
         { paragraphs: "1755–1756", url: ccc("__P5S") },
-        { paragraphs: "1954–1956", url: ccc("__P6U") },
+        { paragraphs: "1954–1958", url: ccc("__P6U") },
         { paragraphs: "2055", url: ccc("__P78") },
       ],
       scripture: [
@@ -36,8 +37,8 @@ export const morality: Topic[] = [
       ],
       documents: ["veritatis-splendor", "gaudium-et-spes"],
     },
-    resources: ["ca-conscience-heschmeyer"],
-    related: ["conscience", "ten-commandments", "what-is-sin", "mortal-and-venial-sin"],
+    resources: ["ca-conscience-heschmeyer", "video-ti-natural-law", "video-barron-modernity-morality"],
+    related: ["conscience", "ten-commandments", "what-is-sin", "mortal-and-venial-sin", "thomas-more-and-john-fisher"],
   },
   {
     slug: "conscience",
@@ -71,8 +72,8 @@ export const morality: Topic[] = [
       ],
       documents: ["gaudium-et-spes", "veritatis-splendor"],
     },
-    resources: ["ca-conscience-heschmeyer"],
-    related: ["how-catholics-decide-right-and-wrong", "what-is-sin", "how-to-go-to-confession", "mortal-and-venial-sin"],
+    resources: ["ca-conscience-heschmeyer", "video-cc-conscience", "video-ascension-examination"],
+    related: ["how-catholics-decide-right-and-wrong", "what-is-sin", "how-to-go-to-confession", "mortal-and-venial-sin", "thomas-more-and-john-fisher"],
   },
   {
     slug: "ten-commandments",
@@ -89,6 +90,7 @@ export const morality: Topic[] = [
       "Different numberings: the Catholic Church follows the division of St. Augustine, as do the Lutheran confessions; the Orthodox Churches and Reformed communities divide them slightly differently (CCC 2066). The content is the same.",
       "Love of God and neighbor: the first three commandments concern love of God, the other seven love of neighbor (CCC 2067). When asked how to reach eternal life, Jesus answered that the way into life is to keep the commandments (Matthew 19:17).",
       "Still binding: the commandments “are fundamentally immutable, and they oblige always and everywhere. No one can dispense from them” (CCC 2072). They are to be read in the light of the commandment of love (CCC 2055).",
+      "Why the numbering differs: Scripture says there are ten (Exodus 34:28) but does not number them. Tim Staples points out that the text contains more than ten commands, so any list depends on how the commands are grouped, and notes that the Catholic numbering keeps coveting a neighbor's wife and coveting a neighbor's goods as two separate commandments [cite:ca-ten-commandments-staples]. The Catholic division follows St. Augustine and is also that of the Lutheran confessions; the Orthodox and Reformed follow a division worked out by the Greek Fathers (CCC 2066).",
       "Did the Church remove the commandment against images? No. In the Catholic numbering, “You shall not make for yourself an idol” is part of the First Commandment rather than counted separately, and the full text is in Exodus 20 and Deuteronomy 5 in every Bible. Short catechism lists can make it look omitted, which is an understandable source of the charge. The Catechism teaches that the commandment forbids representing God “by the hand of man” and worshiping images (CCC 2129), and that the veneration of sacred images “is not contrary to the first commandment which proscribes idols,” because “the honor rendered to an image passes to its prototype” (CCC 2132). The Second Council of Nicaea (787) defended icons on the basis of the Incarnation (CCC 2131).",
     ],
     teaching: {
@@ -104,7 +106,7 @@ export const morality: Topic[] = [
       ],
       documents: ["veritatis-splendor"],
     },
-    resources: ["ca-ten-commandments-staples"],
+    resources: ["ca-ten-commandments-staples", "video-broussard-ten-commandments", "video-staples-ten-commandments"],
     related: ["how-catholics-decide-right-and-wrong", "what-is-sin", "why-go-to-mass-on-sunday", "human-life-dignity"],
   },
   {
@@ -137,7 +139,7 @@ export const morality: Topic[] = [
       ],
       documents: ["reconciliatio-et-paenitentia"],
     },
-    resources: [],
+    resources: ["video-schmitz-what-is-sin", "video-barron-what-is-sin", "video-ti-vice-and-sin"],
     related: ["mortal-and-venial-sin", "original-sin", "confession", "conscience"],
   },
   {
@@ -171,7 +173,7 @@ export const morality: Topic[] = [
       documents: ["evangelium-vitae", "dignitas-infinita"],
     },
     resources: [],
-    related: ["abortion", "what-is-catholic-social-teaching", "ten-commandments", "why-did-god-create-us"],
+    related: ["abortion", "what-is-catholic-social-teaching", "ten-commandments", "why-did-god-create-us", "money-worries-and-job-loss", "maximilian-kolbe", "teresa-of-calcutta"],
   },
   {
     slug: "abortion",
@@ -275,8 +277,8 @@ export const morality: Topic[] = [
       ],
       documents: ["compendium-social-doctrine", "rerum-novarum", "gaudium-et-spes"],
     },
-    resources: ["usccb-seven-themes"],
-    related: ["human-life-dignity", "ten-commandments", "what-is-sin", "why-did-god-create-us"],
+    resources: ["usccb-seven-themes", "video-cc-social-teaching", "video-ascension-cst-one-thing", "video-godsplaining-cst"],
+    related: ["human-life-dignity", "ten-commandments", "what-is-sin", "why-did-god-create-us", "money-worries-and-job-loss", "money-success-and-generosity", "pier-giorgio-frassati", "teresa-of-calcutta"],
   },
   {
     slug: "virtues",
@@ -284,7 +286,7 @@ export const morality: Topic[] = [
     question: "What are the virtues?",
     alsoKnownAs: ["Theological virtues", "Cardinal virtues", "Holiness"],
     category: "morality",
-    keywords: ["virtue", "virtues", "faith hope and charity", "faith hope and love", "cardinal virtues", "prudence", "justice", "fortitude", "courage", "temperance", "self-control", "holiness", "become a better person", "good habits", "character", "spiritual growth", "fruits of the Spirit"],
+    keywords: ["virtue", "virtues", "faith hope and charity", "faith hope and love", "cardinal virtues", "prudence", "justice", "fortitude", "courage", "temperance", "self-control", "holiness", "become a better person", "good habits", "character", "spiritual growth", "fruits of the Spirit", "works of mercy", "corporal works of mercy", "spiritual works of mercy", "feed the hungry", "visit the sick"],
     summary:
       "A virtue is a firm habit of doing good. Catholics speak of three theological virtues, faith, hope, and charity, which are God's gifts uniting us to him, and four cardinal virtues, prudence, justice, fortitude, and temperance, in which we grow by practice, strengthened by grace. Holiness is not a matter of rare heroics but of growing, day by day, in love for God and neighbor.",
     explanation: [
@@ -294,6 +296,7 @@ export const morality: Topic[] = [
       "Grace and effort: human virtues grow “by deliberate acts and by a perseverance ever-renewed in repeated efforts,” and they are “purified and elevated by divine grace” (CCC 1810). Grace does not replace our effort, and our effort cannot replace grace. Prayer, the sacraments, and the gifts of the Holy Spirit sustain this growth (CCC 1811, 1830–1831).",
       "An early witness: St. Augustine described the cardinal virtues as forms of love for God: “temperance is love giving itself entirely to that which is loved; fortitude is love readily bearing all things for the sake of the loved object; justice is love serving only the loved object, and therefore ruling rightly; prudence is love distinguishing with sagacity between what hinders it and what helps it” (On the Morals of the Catholic Church 15).",
       "Living them day to day (suggestions, not rules): faith, pray the Creed and read the Gospels; hope, in hard times entrust the future to God instead of giving in to despair; charity, do a concrete act of kindness each day, especially for someone hard to love; prudence, before important decisions, pray, seek good advice, and consider the consequences; justice, be honest at work, pay what you owe, and stand up for the vulnerable; fortitude, do what is right when it costs you and keep praying when it is hard; temperance, practice moderation in food, drink, screens, and spending, for example through Friday penance.",
+      "The works of mercy: love becomes concrete in “charitable actions by which we come to the aid of our neighbor in his spiritual and bodily necessities” (CCC 2447). The traditional list, given in the Compendium of the Catechism, has seven corporal works of mercy (feed the hungry, give drink to the thirsty, clothe the naked, shelter the homeless, visit the sick, visit the imprisoned, bury the dead) and seven spiritual works of mercy (counsel the doubtful, instruct the ignorant, admonish sinners, comfort the afflicted, forgive offenses, bear wrongs patiently, pray for the living and the dead). The U.S. bishops' list also includes giving alms to the poor, which the Catechism calls “one of the chief witnesses to fraternal charity” (CCC 2447). They come from Jesus' own teaching: at the last judgment the King says that whatever was done for the least of his brothers and sisters was done for him (Matthew 25:31–46). In practice: bring a meal to a neighbor, give to a food bank, visit someone in the hospital or a nursing home, go to a funeral, listen to someone who is struggling, forgive a hurt, pray for the dead by name.",
       "Holiness: all Christians, in every state of life, are called to holiness (CCC 2013). “There is no holiness without renunciation and spiritual battle” (CCC 2015), but holiness is above all growth in love. Peter urges believers to add to their faith goodness, then knowledge, self-control, perseverance, godliness, affection for one another, and finally love (2 Peter 1:5–7). The fruits of the Spirit are signs of this growth (Galatians 5:22–23; CCC 1832).",
       "Virtues against the capital sins: Christian tradition pairs the virtues with the vices they heal: humility against pride, generosity against greed, chastity against lust, kindness against envy, temperance against gluttony, patience against anger, and diligence against sloth. Practicing the opposite virtue, with God's grace, is one of the most practical ways to resist temptation; see What are the seven deadly sins?",
     ],
@@ -314,7 +317,7 @@ export const morality: Topic[] = [
       ],
       documents: [],
     },
-    resources: ["augustine-morals-catholic-church", "aquinas-summa-i-ii-q61"],
+    resources: ["augustine-morals-catholic-church", "aquinas-summa-i-ii-q61", "video-pine-virtues", "video-ti-virtue-happiness", "desales-introduction-devout-life", "usccb-corporal-works-of-mercy", "usccb-spiritual-works-of-mercy"],
     related: ["what-is-faith", "ten-commandments", "how-catholics-decide-right-and-wrong", "how-to-pray", "after-becoming-catholic", "what-is-grace", "capital-sins", "temptation"],
   },
 ];

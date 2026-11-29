@@ -9,9 +9,16 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "node --test \"lib/*.test.ts\""
+    "test": "node --test \"lib/*.test.ts\"",
+    "check:safety": "node --import ./scripts/checks/register.mjs scripts/checks/search-safety.mjs",
+    "check:held": "node --import ./scripts/checks/register.mjs scripts/checks/held.mjs",
+    "check:saints": "node --import ./scripts/checks/register.mjs scripts/checks/saints.mjs",
+    "check:learning": "node --import ./scripts/checks/register.mjs scripts/checks/learning.mjs",
+    "check": "npm run check:safety && npm run check:held && npm run check:saints && npm run check:learning",
+    "parishes:build": "node scripts/parishes/build.mjs"
   },
   "dependencies": {
+    "maplibre-gl": "^6.20.0",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"

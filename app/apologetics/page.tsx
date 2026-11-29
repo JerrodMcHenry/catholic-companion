@@ -19,9 +19,9 @@ export default function CommonQuestionsPage() {
   const traditionPages = traditions.filter((t) => !t.parent && hasPage(t));
 
   return (
-    <>
-      <BackLink href="/explore" label="Learn the Faith" />
-      <h1 className="mt-4 font-serif text-5xl leading-tight font-semibold text-ink">Common Questions &amp; Objections</h1>
+    <div className="mx-auto max-w-3xl">
+      <BackLink href="/explore" label="Discover" />
+      <h1 className="type-h1 mt-4 text-ink">Common Questions &amp; Objections</h1>
       <p className="mt-4 leading-relaxed text-ink-soft">
         Answers to the questions and objections people most often meet when they look into the
         Catholic faith. Each answer explains what the Church actually teaches and points you to the
@@ -72,7 +72,7 @@ export default function CommonQuestionsPage() {
         <section aria-labelledby="more-title" className="mt-12">
           <details className="group rounded-2xl border border-line bg-card">
             <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-4">
-              <span id="more-title" className="font-serif text-2xl font-semibold text-ink">More questions</span>
+              <span id="more-title" className="type-h3 text-ink">More questions</span>
               <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 shrink-0 text-gold-ink transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="m6 9 6 6 6-6" />
               </svg>
@@ -85,7 +85,7 @@ export default function CommonQuestionsPage() {
       )}
 
       <section id="traditions" aria-labelledby="traditions-title" className="mt-12 scroll-mt-6">
-        <h2 id="traditions-title" className="mb-2 font-serif text-2xl font-semibold text-ink">
+        <h2 id="traditions-title" className="type-h2 mb-2 text-ink">
           Other traditions and religions
         </h2>
         <p className="mb-4 leading-relaxed text-ink-soft">
@@ -100,6 +100,6 @@ export default function CommonQuestionsPage() {
           ))}
         </ul>
       </section>
-    </>
+    </div>
   );
 }

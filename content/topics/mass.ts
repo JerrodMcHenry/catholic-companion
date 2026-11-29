@@ -33,6 +33,7 @@ export const mass: Topic[] = [
       "In the Liturgy of the Eucharist, bread and wine are brought to the altar. In the Eucharistic Prayer, the heart of the Mass, the priest gives thanks to God and repeats the words of Jesus at the Last Supper. After the Lord’s Prayer and the sign of peace, Catholics who are prepared receive Communion. The Mass ends with a blessing and a sending forth into the world.",
       "Anyone is welcome to attend Mass. Holy Communion is received by Catholics who are prepared to receive it; visitors are welcome to remain in the pew in prayer.",
     ],
+    guides: ["guide-mass-responses-grd"],
     teaching: {
       catechism: [
         { paragraphs: "1324", url: ccc("__P3X") },
@@ -45,7 +46,7 @@ export const mass: Topic[] = [
       ],
       documents: ["sacrosanctum-concilium", "girm"],
     },
-    resources: ["usccb-order-of-mass", "video-mass-explained-arlington", "wof-what-is-happening-at-mass", "video-mass-pitre", "ec-walk-through-the-mass"],
+    resources: ["video-cc-the-mass", "usccb-order-of-mass", "video-mass-explained-arlington", "wof-what-is-happening-at-mass", "video-mass-pitre", "ec-walk-through-the-mass"],
     related: ["first-time-at-mass", "mass-postures", "mass-responses", "mass-in-scripture", "real-presence", "how-to-receive-communion"],
   },
   {
@@ -62,13 +63,15 @@ export const mass: Topic[] = [
       "The congregation stands, sits, and kneels together as a sign of unity. If you can't kneel or stand, simply sit; the Church's instructions allow for health and other good reasons (GIRM 43).",
       "Join the singing and responses you know, make the Sign of the Cross if you wish, or simply listen and pray. Nothing more is expected of you than quiet respect.",
       "At Communion, Catholics who are prepared go forward. The U.S. bishops ask other Christians and those of other faiths not to receive, out of respect for what Communion means, and invite everyone to pray for unity. In some parishes, people who are not receiving come forward with arms crossed for a blessing; this is a local custom, so follow what others do.",
+      "You are welcome before you decide anything: you do not need to be Catholic, or to have made up your mind, to attend Mass, and many people come for months while they ask questions. Nor do you need to learn every part of the Mass first; follow the people around you and the worship aid. Many Catholics bless themselves with holy water at the door and genuflect toward the tabernacle before entering a pew; these are signs of reverence, not requirements for visitors (see “What do bows, genuflections, and signs of the cross mean?”). If you want to learn more afterward, speak with a priest or the parish office, or see “What is OCIA?”",
     ],
+    guides: ["guide-mass-responses-grd"],
     teaching: {
       catechism: [{ paragraphs: "1345–1355", url: ccc("__P40") }],
       scripture: [{ passage: "Luke 24:13–35", url: bible("luke/24") }],
       documents: ["usccb-communion-guidelines", "girm"],
     },
-    resources: ["wof-what-is-happening-at-mass", "video-mass-explained-arlington"],
+    resources: ["wof-what-is-happening-at-mass", "video-risen-christ-first-mass", "video-mass-explained-arlington"],
     related: ["what-happens-at-mass", "mass-postures", "non-catholics-at-mass", "mass-etiquette"],
   },
   {
@@ -101,7 +104,7 @@ export const mass: Topic[] = [
       ],
       documents: ["dies-domini", "canon-law-sunday"],
     },
-    resources: ["wof-come-back-to-mass"],
+    resources: ["wof-come-back-to-mass", "video-schmitz-sunday-obligation"],
     related: ["what-happens-at-mass", "resurrection", "mortal-and-venial-sin", "real-presence"],
   },
   {
@@ -136,7 +139,7 @@ export const mass: Topic[] = [
       ],
       documents: ["sacrosanctum-concilium"],
     },
-    resources: ["video-mass-pitre", "stpaul-fourth-cup", "ewtn-eucharist-in-scripture", "book-lambs-supper"],
+    resources: ["video-mass-pitre", "stpaul-fourth-cup", "ewtn-eucharist-in-scripture", "book-lambs-supper", "video-hahn-mass-in-scripture", "video-bith-mass-from-scripture"],
     related: ["mass-as-sacrifice", "real-presence", "what-happens-at-mass", "why-did-jesus-die"],
     debate: {
       catholicPosition: {
@@ -205,6 +208,7 @@ export const mass: Topic[] = [
       "Catholics who will receive Communion fast for at least one hour beforehand from food and drink, except water and medicine. The elderly, the sick, and those who care for them are exempt (canon 919).",
       "Children are welcome. Many parents sit where they can step out briefly if a child needs a break. If you arrive late or must leave early, do so quietly. These are customs and courtesies, not Church law.",
     ],
+    resources: ["video-bith-before-mass"],
     teaching: {
       catechism: [{ paragraphs: "1385–1390", url: ccc("__P42") }],
       documents: ["girm", "canon-law-eucharist"],
@@ -227,10 +231,11 @@ export const mass: Topic[] = [
       "Stand for the Lord's Prayer and the sign of peace. In the United States, the faithful kneel after the Lamb of God unless the diocesan bishop decides otherwise. After Communion, kneel or sit for the time of silence, then stand for the prayer after Communion and the end of Mass.",
       "These postures come from the General Instruction of the Roman Missal with its U.S. adaptations (GIRM 43). The same instruction explains that a common posture is “a sign of the unity” of the members of the Christian community gathered for the liturgy (GIRM 42).",
     ],
+    guides: ["guide-usccb-postures"],
     teaching: {
       documents: ["girm", "usccb-praying-body-mind-voice"],
     },
-    resources: ["aleteia-stand-sit-kneel", "ewtn-postures"],
+    resources: ["aleteia-stand-sit-kneel", "ewtn-postures", "video-houma-stand-sit-kneel", "video-catholictv-sit-stand-kneel"],
     related: ["mass-gestures", "first-time-at-mass", "what-happens-at-mass"],
   },
   {
@@ -256,7 +261,7 @@ export const mass: Topic[] = [
       ],
       documents: ["girm", "usccb-praying-body-mind-voice"],
     },
-    resources: ["ncr-catholic-calisthenics", "catholicculture-gestures-of-worship"],
+    resources: ["ncr-catholic-calisthenics", "catholicculture-gestures-of-worship", "video-sentinel-genuflect-bow"],
     related: ["mass-postures", "mass-genuflection", "mass-penitential-act", "mass-gospel"],
   },
   {
@@ -275,11 +280,12 @@ export const mass: Topic[] = [
       "Why it matters: the Second Vatican Council asked that all the faithful be led to “fully conscious, and active participation” in the liturgy (Sacrosanctum Concilium 14).",
       "Where to find the words: the official English texts come from the Roman Missal, Third Edition. Parishes print them in missals and worship aids, and the bishops of England and Wales publish a free leaflet of the people's texts in the same translation (linked below). Catholic Companion quotes short responses on each part's page and links to the official texts for longer prayers such as the Gloria and the Creed, because the translation is copyrighted.",
     ],
+    guides: ["guide-mass-responses-grd", "guide-ordinario-misa-fwsb"],
     teaching: {
       catechism: [{ paragraphs: "1062–1064", url: ccc("__P2S") }],
       documents: ["sacrosanctum-concilium", "usccb-parts-of-the-mass", "girm"],
     },
-    resources: ["liturgy-office-order-of-mass", "usccb-order-of-mass"],
+    resources: ["liturgy-office-order-of-mass", "usccb-order-of-mass", "video-setonhall-with-your-spirit"],
     related: ["what-happens-at-mass", "mass-greeting", "mass-creed", "mass-postures"],
   },
   {
@@ -296,6 +302,7 @@ export const mass: Topic[] = [
       "People preparing to become Catholic through OCIA wait to receive Communion until they are received into the Church, usually at the Easter Vigil, when Christian initiation reaches its culmination in the Eucharist. Catechumens (those preparing for Baptism) are often dismissed with a catechist after the homily to reflect on the readings, a practice the U.S. bishops call praiseworthy (National Statutes for the Christian Initiation of Adults, Norm 10).",
       "Not receiving is normal: Catholics who are not prepared also stay in the pew. In some parishes people who are not receiving come forward with arms crossed for a blessing; this is a local custom rather than part of the liturgy, so follow the practice of the parish. The same norms apply at weddings and funerals.",
     ],
+    resources: ["video-risen-christ-first-mass", "video-schmitz-non-catholics-communion"],
     teaching: {
       catechism: [
         { paragraphs: "1233", url: ccc("__P3J") },
@@ -330,7 +337,7 @@ export const mass: Topic[] = [
       scripture: [{ passage: "1 Corinthians 11:27–29", url: bible("1corinthians/11") }],
       documents: ["usccb-happy-are-those", "canon-law-eucharist", "girm"],
     },
-    resources: ["video-springfield-receiving-communion", "video-dominicast-communion"],
+    resources: ["video-springfield-receiving-communion", "video-veym-receive-communion"],
     related: ["who-can-receive-communion", "real-presence", "mass-gestures", "first-time-at-mass"],
   },
 ];

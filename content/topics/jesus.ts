@@ -13,11 +13,16 @@ export const jesus: Topic[] = [
     category: "beliefs",
     keywords: ["Jesus", "Christ", "Messiah", "Son of God", "Lord", "Savior", "Jesus of Nazareth", "why believe in Jesus"],
     summary:
-      "Catholics believe that Jesus of Nazareth, a Jew born in Bethlehem and crucified under Pontius Pilate, is the eternal Son of God made man. His name means “God saves.” He is the Christ, the Messiah anointed by God; the Son of God; and the Lord. By his life, death, and resurrection he reconciles us to God.",
+      "Catholics believe that Jesus of Nazareth, a Jew born in Bethlehem and crucified under Pontius Pilate, is the eternal Son of God made man, truly God and truly man. His name means “God saves.” He is the Christ, the Messiah anointed by God; the Son of God; and the Lord. By his life, death, and resurrection he reconciles us to God.",
     explanation: [
       "Jesus was a real man of history: born of the Virgin Mary in the time of King Herod and the emperor Caesar Augustus, a carpenter by trade, who died on a cross in Jerusalem. Christians believe this same man is the eternal Son of God.",
-      "His names tell us who he is. “Jesus” means “God saves.” “Christ” comes from the Greek translation of the Hebrew “Messiah,” meaning “anointed.” “Son of God” in his case means God's unique, eternal Son. And “Lord,” the title the Greek Old Testament used for God's own name, is given to Jesus in the New Testament to recognize his divinity.",
-      "When Jesus asked his disciples who they thought he was, Peter answered that he was the Messiah (Mark 8:29). Christians have been answering that question ever since.",
+      "His names tell us who he is. “Jesus” means “God saves” (CCC 430). “Christ” comes from the Greek translation of the Hebrew “Messiah,” meaning “anointed” (CCC 436). “Son of God” in his case means God's unique, eternal Son (CCC 442–445). And “Lord,” the title the Greek Old Testament used for God's own name, is given to Jesus in the New Testament to recognize his divinity (CCC 446).",
+      "True God and true man: Jesus is not part God and part man, nor a blend of the two. “He became truly man while remaining truly God” (CCC 464). He is one person, the eternal Son, with a complete human nature: he “worked with human hands,” “thought with a human mind,” and “with a human heart he loved” (CCC 470). He grew up, felt hunger, and wept at the grave of a friend (Luke 2:52; Matthew 4:2; John 11:35), and he is God.",
+      "The Son of the Father: John's Gospel opens by saying that the Word was with God and was God, and that the Word became flesh (John 1:1, 14). Jesus revealed God as Father “in an unheard-of sense”: not only as Creator, but as the eternal Father of his only Son (CCC 240). He said that he and the Father are one (John 10:30) and that whoever has seen him has seen the Father (John 14:9). In 325 the Council of Nicaea confessed that the Son is “consubstantial” with the Father, that is, one God with him (CCC 242).",
+      "What set him apart: Bishop Robert Barron points out that Jesus, like Abraham, Moses, and the prophets, is sent by God, yet he “speaks and acts consistently in the very person of God.” He forgives sins (Mark 2:5), sets his own word beside the Law given through Moses, contrasting what his hearers had been told with what he now tells them (Matthew 5:21–22), and says that his words will outlast heaven and earth (Mark 13:31). For Barron, the one who is sent is at the same time God [cite:barron-reflection-jesus-person-of-god].",
+      "Where God chose to be found: Archbishop Fulton Sheen observed that if the world had been told of the birth of the King of Kings, it would have looked in palaces and great cities, not in a stable where the newborn was warmed by the breath of animals. His conclusion: “Divinity is always where you least expect to find It” [cite:sheen-moral-universe].",
+      "Why he came: the Catechism gives four reasons the Word became flesh: to save us by reconciling us with God, so that we might know God's love, to be our model of holiness, and to make us “partakers of the divine nature” (CCC 457–460). He freely gave his life on the Cross for our sins and rose bodily on the third day (CCC 639–646). “By his death, Christ liberates us from sin; by his Resurrection, he opens for us the way to a new life” (CCC 654). See “Why did Jesus die on the cross?” and “Did Jesus really rise from the dead?”",
+      "What it means for you: the Second Vatican Council, quoted in the Catechism, teaches that by his Incarnation the Son of God “has in a certain way united himself with each man” (CCC 521), and that in revealing the Father's love Christ “makes man fully manifest to himself” (CCC 1701). When Jesus asked his disciples who they thought he was, Peter answered that he was the Messiah (Mark 8:29). Everyone who meets Jesus is asked the same question.",
     ],
     teaching: {
       catechism: [
@@ -26,14 +31,22 @@ export const jesus: Topic[] = [
         { paragraphs: "436–440", url: ccc("__P1F") },
         { paragraphs: "441–445", url: ccc("__P1G") },
         { paragraphs: "446–451", url: ccc("__P1H") },
+        { paragraphs: "240–242", url: ccc("__P17") },
+        { paragraphs: "456–460, 464–470", url: ccc("__P1J") },
+        { paragraphs: "521", url: ccc("__P1L") },
+        { paragraphs: "639–646, 654", url: ccc("__P1S") },
+        { paragraphs: "1701", url: ccc("__P5G") },
       ],
       scripture: [
         { passage: "Mark 8:27–30", url: bible("mark/8") },
         { passage: "John 1:1–18", url: bible("john/1") },
+        { passage: "John 10:30", url: bible("john/10") },
+        { passage: "John 14:8–11", url: bible("john/14") },
+        { passage: "Mark 2:1–12", url: bible("mark/2") },
       ],
     },
-    resources: ["ncr-christology-101", "ca-god-became-man"],
-    related: ["divinity-of-jesus", "incarnation", "why-did-jesus-die", "resurrection"],
+    resources: ["ncr-christology-101", "ca-god-became-man", "barron-reflection-jesus-person-of-god", "sheen-moral-universe", "video-schmitz-which-jesus", "video-barron-who-jesus-truly-is"],
+    related: ["divinity-of-jesus", "incarnation", "why-did-jesus-die", "resurrection", "what-did-jesus-teach"],
   },
   {
     slug: "did-jesus-exist",
@@ -57,7 +70,7 @@ export const jesus: Topic[] = [
       ],
       scripture: [{ passage: "1 Corinthians 15:3–8", url: bible("1corinthians/15") }],
     },
-    resources: ["ca-did-jesus-exist", "ca-four-reasons-jesus-existed", "ehrman-did-jesus-exist", "tacitus-annals-15"],
+    resources: ["ca-did-jesus-exist", "ca-four-reasons-jesus-existed", "ehrman-did-jesus-exist", "tacitus-annals-15", "video-akin-did-jesus-exist", "video-barron-historical-jesus"],
     related: ["who-is-jesus", "resurrection", "divinity-of-jesus"],
     debate: {
       catholicPosition: {
@@ -109,8 +122,8 @@ export const jesus: Topic[] = [
     explanation: [
       "The Son of God emptied himself and took the form of a servant (Philippians 2:7). He came, as the Nicene Creed says, “for us men and for our salvation.”",
       "He came to save us: our fallen nature needed to be healed and raised up. And he came so that we might know God's love: God loved the world so much that he gave his only Son (John 3:16).",
-      "He came to be our model, showing what a fully human life looks like when it is lived in love for the Father and for others. And he came so that we might come to share in God's own nature (2 Peter 1:4). St. Athanasius put it boldly: the Son of God became man so that we might become God, that is, share by grace in God's own life.",
-      "Jesus is not part God and part man, nor a mixture of the two. He is truly God and truly man, a truth the Church defended against early heresies.",
+      "He came to be our model, showing what a fully human life looks like when it is lived in love for the Father and for others. And he came so that we might come to share in God's own nature (2 Peter 1:4). St. Athanasius put it boldly: the Son of God became man so that we might become God, that is, share by grace in God's own life (On the Incarnation 54; CCC 460).",
+      "Jesus is not part God and part man, nor a mixture of the two. He is truly God and truly man, a truth the Church defended against early heresies (CCC 464–469).",
     ],
     teaching: {
       catechism: [{ paragraphs: "456–469", url: ccc("__P1J") }],
@@ -121,7 +134,7 @@ export const jesus: Topic[] = [
         { passage: "2 Peter 1:3–4", url: bible("2peter/1") },
       ],
     },
-    resources: ["ca-god-became-man", "athanasius-on-the-incarnation"],
+    resources: ["ca-god-became-man", "athanasius-on-the-incarnation", "video-schmitz-why-incarnation", "video-barron-incarnation"],
     related: ["who-is-jesus", "divinity-of-jesus", "why-did-jesus-die"],
   },
   {
@@ -136,8 +149,8 @@ export const jesus: Topic[] = [
     explanation: [
       "Jesus said he came to give his life as a ransom for many (Mark 10:45). The earliest Christian creed, passed on by St. Paul says that Christ died for our sins in fulfillment of the Scriptures (1 Corinthians 15:3), recalling Isaiah's suffering Servant, by whose wounds we are healed (Isaiah 53:5).",
       "The cross reveals God's love: Christ died for us while we were still sinners (Romans 5:8). The Father gave his Son, and the Son freely offered himself in obedience and love, in place of our disobedience.",
-      "Christ's sacrifice is unique: it completes and surpasses all the sacrifices of the Old Testament. It is his love “to the end” that gives his death its power to save, and because he is a divine person, his offering embraces every human being.",
-      "The Church teaches that responsibility for Jesus' death cannot be laid on the Jewish people as a whole. Rather, all sinners share responsibility for his sufferings, and Christians bear the gravest responsibility of all.",
+      "Christ's sacrifice is unique: it completes and surpasses all other sacrifices (CCC 614). It is his love “to the end” that gives his death its power to save, and because he is a divine person, his offering embraces every human being (CCC 616).",
+      "The Church teaches that responsibility for Jesus' death cannot be laid on the Jewish people as a whole. Rather, all sinners share responsibility for his sufferings, and Christians bear the gravest responsibility (CCC 597–598).",
       "An early witness: in the fourth century, St. Athanasius explained that the Word took a human body and, “because all were under penalty of the corruption of death He gave it over to death in the stead of all, and offered it to the Father — doing this, moreover, of His loving-kindness” (On the Incarnation 8).",
       "Was the Father punishing his Son? Some critics call the Cross cruel, and Christians explain the atonement in different ways. The Catholic Church teaches that the Father and the Son act in one love. God's plan is “one of benevolent love, prior to any merit on our part” (CCC 604), and “it is love ‘to the end’ that confers on Christ's sacrifice its value as redemption and reparation, as atonement and satisfaction” (CCC 616). Jesus “did not experience reprobation as if he himself had sinned” (CCC 603), and he laid down his life freely (John 10:17–18). John explains what love is: not that we loved God first, but that he loved us and sent his Son to be the atoning sacrifice for our sins (1 John 4:10).",
     ],
@@ -154,7 +167,7 @@ export const jesus: Topic[] = [
         { passage: "1 John 4:9–10", url: bible("1john/4") },
       ],
     },
-    resources: ["video-why-jesus-had-to-die", "ca-why-jesus-died", "athanasius-on-the-incarnation"],
+    resources: ["video-why-jesus-had-to-die", "ca-why-jesus-died", "athanasius-on-the-incarnation", "sheen-seven-last-words", "video-barron-why-jesus-die-way"],
     related: ["incarnation", "resurrection", "who-is-jesus"],
   },
   {
@@ -187,7 +200,7 @@ export const jesus: Topic[] = [
       ],
       documents: ["nostra-aetate"],
     },
-    resources: ["ehrman-did-jesus-exist", "tacitus-annals-15"],
+    resources: ["ehrman-did-jesus-exist", "tacitus-annals-15", "ca-horn-new-evidence-jesus"],
     related: ["why-did-jesus-die", "resurrection", "did-jesus-exist", "divinity-of-jesus"],
     debate: {
       catholicPosition: {
@@ -237,11 +250,11 @@ export const jesus: Topic[] = [
     category: "beliefs",
     keywords: ["resurrection", "rose from the dead", "empty tomb", "Easter", "risen", "appearances", "evidence for the resurrection"],
     summary:
-      "Catholics believe that on the third day after his death, Jesus truly rose from the dead in his own body, now glorified, and appeared to his disciples. The Resurrection is the crowning truth of the Christian faith; St. Paul wrote that faith would be in vain “if Christ has not been raised.” It confirms Jesus' teaching and divinity and is the source of our own future resurrection.",
+      "Catholics believe that on the third day after his death, Jesus truly rose from the dead in his own body, now glorified, and appeared to his disciples. The Resurrection is the crowning truth of the Christian faith; St. Paul wrote that if Christ had not been raised, faith would be in vain (1 Corinthians 15:14). It confirms Jesus' teaching and divinity and is the source of our own future resurrection.",
     explanation: [
-      "The Church teaches that the Resurrection is a real event with manifestations that were historically verified, as the New Testament bears witness. It is also more than a return to ordinary life: Jesus passed into a new, glorified life.",
+      "The Church teaches that the Resurrection is a real event with manifestations that were historically verified, as the New Testament bears witness (CCC 639). It is also more than a return to ordinary life: Jesus passed into a new, glorified life (CCC 646).",
       "The New Testament gives two kinds of evidence: the empty tomb, found by the women who came to anoint his body, and the appearances of the risen Jesus to Peter, to the Twelve, and to many others (1 Corinthians 15:3–8; Luke 24).",
-      "The disciples were not expecting it. The Gospels record their fear and doubt even when they saw him, so the Catechism notes that the Resurrection cannot be explained as something the apostles produced out of their own faith or credulity.",
+      "The disciples were not expecting it. The Gospels record their fear and doubt even when they saw him, so the Catechism notes that the Resurrection cannot be explained as something the apostles produced out of their own faith or credulity (CCC 644). Bishop Robert Barron adds that ancient people were not naive: they knew about visions, dreams, and ghosts. In Luke's account the disciples first think they are seeing a ghost, and Jesus answers by inviting them to look at his hands and feet and touch him, and by eating fish in front of them (Luke 24:36–43). The first witnesses were claiming a bodily resurrection, not a figure of speech for the continuing influence of his message [cite:barron-startlingly-good-news-resurrection].",
       "For Christians, Easter changes everything: it confirms that Jesus is who he said he was, opens the way to new life now, and is the promise that our bodies too will rise.",
     ],
     teaching: {
@@ -252,7 +265,7 @@ export const jesus: Topic[] = [
         { passage: "John 20:24–29", url: bible("john/20") },
       ],
     },
-    resources: ["ca-resurrection-reasonable", "video-barron-resurrection"],
+    resources: ["ca-resurrection-reasonable", "video-barron-resurrection", "video-pitre-empty-tomb", "video-pitre-1-corinthians-15", "barron-startlingly-good-news-resurrection"],
     related: ["why-did-jesus-die", "did-jesus-exist", "who-is-jesus"],
     debate: {
       catholicPosition: {
@@ -305,5 +318,62 @@ export const jesus: Topic[] = [
         },
       ],
     },
+  },
+  {
+    slug: "what-did-jesus-teach",
+    title: "The Teaching of Jesus",
+    question: "What did Jesus teach?",
+    alsoKnownAs: ["The Kingdom of God", "The Sermon on the Mount", "The Beatitudes"],
+    category: "beliefs",
+    keywords: [
+      "what did Jesus teach", "teachings of Jesus", "Jesus' message", "kingdom of God", "kingdom of heaven", "Sermon on the Mount",
+      "Beatitudes", "what are the Beatitudes", "blessed are the poor in spirit", "love your enemies", "greatest commandment",
+      "love your neighbor", "new commandment", "golden rule", "parables", "parables of Jesus", "miracles of Jesus", "why did Jesus do miracles",
+      "Good Samaritan", "prodigal son", "repent and believe", "discipleship", "follow Jesus", "take up your cross", "Jesus and the poor",
+    ],
+    summary:
+      "Jesus proclaimed that the Kingdom of God had begun in him, and he called everyone to turn back to God and believe the good news. He taught that the whole law is summed up in loving God with all your heart and your neighbor as yourself, and in the Sermon on the Mount he showed what that love looks like: the Beatitudes, mercy, forgiveness, love even for enemies, humble prayer, and trust in the Father. His teaching cannot be separated from who he is: he did not only point the way; he invited people to follow him.",
+    explanation: [
+      "The Kingdom has begun: Jesus began his preaching in Galilee by announcing that the time was fulfilled and the Kingdom of God was at hand, and by calling people to repent and believe the good news (Mark 1:14–15). “To carry out the will of the Father Christ inaugurated the kingdom of heaven on earth” (CCC 541). This Kingdom “shone out before men in the word, in the works and in the presence of Christ” (CCC 567, quoting Lumen Gentium 5). Everyone is invited (CCC 543), and it belongs especially to the poor and lowly who receive it with humble hearts (CCC 544). It is present now as a seed, in the Church, “the seed and beginning of that kingdom” (CCC 541), and it will be fulfilled when Christ comes in glory.",
+      "Turn back to God: “Jesus calls to conversion. This call is an essential part of the proclamation of the kingdom” (CCC 1427). It aims first not at outward works but at “the conversion of the heart, interior conversion” (CCC 1430). See “What is Confession?” and “How are we saved?”",
+      "Love God, love your neighbor: asked which commandment is the greatest, Jesus answered: love the Lord your God with all your heart, soul, and mind, and love your neighbor as yourself; on these two hang the whole law and the prophets (Matthew 22:34–40). When a lawyer asked who his neighbor was, Jesus told of a Samaritan, an outsider, who cared for a wounded stranger that others passed by, and said, go and do the same (Luke 10:25–37). At the Last Supper he gave a new commandment: love one another as I have loved you; by this everyone will know you are my disciples (John 13:34–35). “The entire Law of the Gospel is contained in the ‘new commandment’ of Jesus, to love one another as he has loved us” (CCC 1970).",
+      "The Beatitudes: the Sermon on the Mount (Matthew 5–7) opens with the Beatitudes (Matthew 5:3–12); the Catechism quotes the eight blessings as: “Blessed are the poor in spirit, for theirs is the kingdom of heaven. Blessed are those who mourn, for they shall be comforted. Blessed are the meek, for they shall inherit the earth. Blessed are those who hunger and thirst for righteousness, for they shall be satisfied. Blessed are the merciful, for they shall obtain mercy. Blessed are the pure in heart, for they shall see God. Blessed are the peacemakers, for they shall be called sons of God. Blessed are those who are persecuted for righteousness' sake, for theirs is the kingdom of heaven” (CCC 1716). “The Beatitudes are at the heart of Jesus' preaching” (CCC 1716); they “depict the countenance of Jesus Christ and portray his charity” (CCC 1717), and they answer the desire for happiness that God has placed in every heart (CCC 1718). St. John Paul II called them “a sort of self-portrait of Christ, and for this very reason… invitations to discipleship and to communion of life with Christ” (Veritatis Splendor 16). Pope Francis wrote, “The Beatitudes are like a Christian's identity card” (Gaudete et Exsultate 63).",
+      "The rest of the Sermon: Jesus said he came not to abolish the law and the prophets but to fulfill them (Matthew 5:17); his teaching “proceeds to reform the heart, the root of human acts” (CCC 1968). He told his hearers to love their enemies and pray for those who persecute them, so as to be children of the Father who sends sun and rain on good and bad alike (Matthew 5:43–48); he taught them the Our Father (Matthew 6:9–13); he warned against storing up treasure on earth instead of in heaven (Matthew 6:19–21); and he summed it up in the golden rule: treat others as you would have them treat you (Matthew 7:12). This is not a program we carry out alone: “The New Law is the grace of the Holy Spirit given to the faithful through faith in Christ” (CCC 1966). St. Augustine wrote that anyone who meditates on this sermon “will doubtless find there . . . the perfect way of the Christian life” (quoted in CCC 1966).",
+      "Mercy, humility, and service: in the parables of the lost sheep, the lost coin, and the prodigal son, Jesus shows a God who goes looking for the lost and rejoices when they come home (Luke 15). He told his disciples that unless they became like little children they would not enter the Kingdom, and that the greatest is the one who humbles himself (Matthew 18:3–4). Greatness among his followers means serving, because he himself came not to be served but to serve and to give his life as a ransom for many (Mark 10:42–45). He looked with love at a rich man and invited him to give his wealth to the poor and follow him, then warned how hard it is for those attached to riches to enter the Kingdom (Mark 10:21–25; see “What does God want me to do with money and success?”).",
+      "Parables and miracles: parables are “a characteristic feature of his teaching”: through them he invites people to the feast of the Kingdom, “but he also asks for a radical choice” (CCC 546). The Kingdom grows like a tiny mustard seed into a great tree (Matthew 13:31–32). His miracles “manifest that the kingdom is present in him” (CCC 547); they are “not intended to satisfy people's curiosity or desire for magic” (CCC 548). When he forgave a paralyzed man's sins and then healed him, he showed that he had authority to forgive sins, something only God can do (Mark 2:5–12). He “did not come to abolish all evils here below, but to free men from the gravest slavery, sin” (CCC 549).",
+      "The cost and joy of discipleship: Jesus told anyone who wished to follow him to deny himself, take up his cross, and follow, because whoever loses his life for his sake will save it (Luke 9:23–24). He called himself the vine and his disciples the branches, saying that apart from him they can do nothing, and he called them his friends (John 15:5, 15). He invited the weary and burdened to come to him and find rest (Matthew 11:28–30).",
+      "The apostles and the Church: Jesus chose twelve “to be with him and to participate in his mission” (CCC 551; Mark 3:13–15). When Peter confessed him as the Christ, the Son of the living God, Jesus called him the rock on which he would build his Church and gave him the keys of the Kingdom (Matthew 16:13–19; CCC 552–553). After his resurrection he sent the apostles to make disciples of all nations, baptizing them and teaching them all he had commanded, and promised to be with them always (Matthew 28:18–20). He prayed that all who would believe through their word might be one (John 17:20–21). See “Did Jesus found a Church?”",
+      "Eternal life: Jesus said that eternal life is knowing the one true God and Jesus Christ whom he sent (John 17:3), and that he came so that people might have life in abundance (John 10:10). In his picture of the last judgment, the King identifies himself with the hungry, the thirsty, the stranger, the naked, the sick, and the imprisoned: whatever was done for the least of his brothers and sisters was done for him (Matthew 25:31–46). This is the root of the works of mercy (see “What are the virtues?”).",
+      "More than a moral teacher: Jesus' teaching is inseparable from who he is. He spoke with his own authority, forgave sins, and called people to follow him personally. St. John Paul II wrote that Jesus “himself becomes a living and personal Law, who invites people to follow him; through the Spirit, he gives the grace to share his own life and love” (Veritatis Splendor 15). His teaching leads to his cross and resurrection, by which he saves us; see “Who is Jesus?” and “Why did Jesus die on the cross?”",
+    ],
+    teaching: {
+      catechism: [
+        { paragraphs: "541–556, 567", url: ccc("__P1L") },
+        { paragraphs: "1427", url: ccc("__P49") },
+        { paragraphs: "1716–1717", url: ccc("__P5I") },
+        { paragraphs: "1718–1719", url: ccc("__P5J") },
+        { paragraphs: "1720–1724", url: ccc("__P5K") },
+        { paragraphs: "1965–1974", url: ccc("__P6W") },
+        { paragraphs: "2055", url: ccc("__P78") },
+      ],
+      scripture: [
+        { passage: "Mark 1:14–15", url: bible("mark/1") },
+        { passage: "Matthew 5–7", url: bible("matthew/5") },
+        { passage: "Matthew 22:34–40", url: bible("matthew/22") },
+        { passage: "Luke 10:25–37", url: bible("luke/10") },
+        { passage: "Luke 15", url: bible("luke/15") },
+        { passage: "Mark 10:17–45", url: bible("mark/10") },
+        { passage: "Luke 9:23–24", url: bible("luke/9") },
+        { passage: "Matthew 25:31–46", url: bible("matthew/25") },
+        { passage: "Matthew 16:13–19", url: bible("matthew/16") },
+        { passage: "Matthew 28:16–20", url: bible("matthew/28") },
+        { passage: "John 13:34–35", url: bible("john/13") },
+        { passage: "John 15:1–17", url: bible("john/15") },
+        { passage: "John 17", url: bible("john/17") },
+      ],
+      documents: ["veritatis-splendor", "gaudete-et-exsultate", "lumen-gentium"],
+    },
+    resources: ["video-ciy-233-beatitudes", "video-barron-key-to-happiness", "video-barron-kingdom-of-god", "augustine-sermon-on-the-mount"],
+    related: ["who-is-jesus", "divinity-of-jesus", "why-did-jesus-die", "did-jesus-found-a-church", "virtues", "our-father"],
   },
 ];

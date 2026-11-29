@@ -11,14 +11,17 @@ export type SearchEntry = {
   description?: string;
   external?: boolean;
   fields: [text: string, weight: number][]; // Searchable text; higher weight is a stronger signal.
+  // How the entry behaves when a search triggers crisis guidance (see crisisResults in lib/crisis.ts).
+  safety?: "avoid-in-crisis" | "grief" | "abuse-help" | "partner-abuse";
 };
 
 export type SearchResult = { entry: SearchEntry; score: number };
 
 // Field weights, strongest first. Shared with the code that builds entries.
-// External resources use `resourceTitle`: strong, but below the app's own pages, and below
-// the threshold for phrase bonuses, so an article never outranks the topic it supports.
-export const WEIGHT = { title: 10, alias: 8, resourceTitle: 7, keyword: 6, context: 3, summary: 2, detail: 1 } as const;
+// External resources use `resourceTitle`: strong, but below the app's own pages (including topic
+// keywords) and below the threshold for phrase bonuses, so an article never outranks the topic
+// it supports.
+export const WEIGHT = { title: 10, alias: 8, keyword: 6, resourceTitle: 5, context: 3, summary: 2, detail: 1 } as const;
 
 // Words too common to signal meaning. Ignored unless the query has nothing else.
 // Contractions appear without their apostrophes, because normalize() removes them.
@@ -68,6 +71,9 @@ function matchQuality(term: string, word: string, fuzzy: boolean): number {
   if (word === term) return 1;
   if (term.length >= 2 && word.startsWith(term)) return 0.8; // Partial word: "euchar" → "eucharist".
   if (word.length >= 4 && term.startsWith(word) && term.length - word.length <= 2) return 0.8; // "muslims" → "muslim".
+  // "-ing" forms match their base word: "abusing" → "abuse", "praying" → "pray". Seven letters or more, so short
+  // words ("king", "sing") are untouched.
+  if (term.length >= 7 && term.endsWith("ing") && (word === term.slice(0, -3) || word === `${term.slice(0, -3)}e`)) return 0.8;
   // One typo for words of 5+ letters, two for 9+: "athiest" → "atheist".
   if (fuzzy && term.length >= 5 && Math.abs(term.length - word.length) <= 2) {
     if (editDistance(term, word) <= (term.length >= 9 ? 2 : 1)) return 0.6;

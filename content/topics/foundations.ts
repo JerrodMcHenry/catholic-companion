@@ -33,7 +33,7 @@ export const foundations: Topic[] = [
       ],
       documents: ["catechism-vatican", "compendium-ccc"],
     },
-    resources: ["ca-what-catholics-believe"],
+    resources: ["ca-what-catholics-believe", "video-bith-catholicism-10-min", "video-ciy-3-what-we-believe"],
     related: ["what-is-the-creed", "who-is-jesus", "what-is-the-church", "how-to-become-catholic"],
   },
   {
@@ -48,14 +48,14 @@ export const foundations: Topic[] = [
     explanation: [
       "The Church is catholic, first, because it is whole: Christ gives it the complete profession of faith, the full sacramental life, and ordained ministry handed down from the apostles.",
       "It is catholic, second, because it is for everyone. Christ sent the apostles to make disciples of all nations, so the Church is meant to embrace people of every culture, language, and time.",
-      "St. Ignatius of Antioch, writing on his way to martyrdom, said that “wherever Jesus Christ is, there is the Catholic Church.” It is one of the earliest known uses of the phrase.",
+      "St. Ignatius of Antioch, writing on his way to martyrdom, said that “wherever Jesus Christ is, there is the Catholic Church” (Letter to the Smyrnaeans 8). It is one of the earliest known uses of the phrase.",
       "In English, “Roman Catholic” is a common name, but the Church usually calls itself simply the Catholic Church, as in the title of the Catechism of the Catholic Church.",
     ],
     teaching: {
       catechism: [{ paragraphs: "830–831", url: ccc("__P29") }],
       scripture: [{ passage: "Matthew 28:19–20", url: bible("matthew/28") }],
     },
-    resources: ["ca-catholic-akin"],
+    resources: ["ca-catholic-akin", "video-ciy-117-church-catholic"],
     related: ["are-catholics-christians", "what-is-the-church", "what-do-catholics-believe"],
   },
   {
@@ -81,7 +81,7 @@ export const foundations: Topic[] = [
       scripture: [{ passage: "Acts 11:19–26", url: bible("acts/11") }],
       documents: ["unitatis-redintegratio"],
     },
-    resources: ["ca-are-catholics-christian"],
+    resources: ["ca-are-catholics-christian", "video-schmitz-why-be-catholic"],
     related: ["catholic-and-protestant-differences", "what-does-catholic-mean", "what-is-the-creed", "sola-scriptura"],
     debate: {
       catholicPosition: {
@@ -150,7 +150,7 @@ export const foundations: Topic[] = [
         { passage: "Matthew 28:19", url: bible("matthew/28") },
       ],
     },
-    resources: ["ca-nicene-creed", "ca-which-creed-first"],
+    resources: ["ca-nicene-creed", "ca-which-creed-first", "video-bith-nicene-creed", "video-ciy-27-gift-of-creed"],
     related: ["what-do-catholics-believe", "what-is-the-trinity", "divinity-of-jesus"],
   },
   {
@@ -163,11 +163,11 @@ export const foundations: Topic[] = [
     summary:
       "For Catholics, faith is our response to God who reveals himself: trusting him personally and accepting as true what he has revealed. It is a gift of God's grace and also a free, fully human act. Faith is not opposed to reason; the same God gives both, so truth cannot contradict truth.",
     explanation: [
-      "Faith has two sides that belong together: personal commitment to God, and assent to the truth he has revealed. We believe not because revealed truths are proved by our own reasoning, but because of the authority of God, who “can neither deceive nor be deceived.”",
+      "Faith has two sides that belong together: personal commitment to God, and assent to the truth he has revealed. We believe not because revealed truths are proved by our own reasoning, but because of the authority of God, who “can neither deceive nor be deceived” (CCC 156).",
       "Faith is a gift: no one can believe without the help of the Holy Spirit, who moves the heart and opens the mind. Yet believing is also a free human act. Trusting God is no more contrary to our dignity than trusting the word of someone we love.",
       "Faith seeks understanding. Believers want to know better the One they trust, and the Church teaches that genuine scientific research can never truly conflict with faith, because the same God made the world and revealed himself.",
       "Faith can grow or be lost. The Catechism encourages nourishing it with the word of God, with prayer, with love for others, and within the faith of the Church.",
-      "Questions and doubts: not every question is a crisis of faith. Intellectual questions and difficulty understanding a teaching are normal; in St. John Henry Newman's words, “Ten thousand difficulties do not make one doubt” (CCC 157). The Catechism distinguishes involuntary doubt, “hesitation in believing, difficulty in overcoming objections connected with the faith, or also anxiety aroused by it,” from voluntary doubt, which refuses to hold as true what God has revealed (CCC 2088). Feeling uncertain is not the same as rejecting the faith.",
+      "Questions and doubts: not every question is a crisis of faith. Intellectual questions and difficulty understanding a teaching are normal; in St. John Henry Newman's words, “Ten thousand difficulties do not make one doubt” (CCC 157). The Catechism distinguishes involuntary doubt, “hesitation in believing, difficulty in overcoming objections connected with the faith, or also anxiety aroused by its obscurity,” from voluntary doubt, which disregards or refuses to hold as true what God has revealed (CCC 2088). Feeling uncertain is not the same as rejecting the faith. Fr. Mike Schmitz puts the difference simply: “Doubt is a decision. A difficulty is a dilemma.” (By “doubt” he means the deliberate, voluntary kind the Catechism describes.) Faith, he writes, is not the absence of struggle, and for someone wrestling to give their whole self to Christ, “it is not failure, it is engaging the call” [cite:schmitz-struggling-to-believe].",
       "Faith is not a feeling: faith rests on God who reveals himself, not on how certain we feel at a given moment (CCC 157). Scripture is honest about this. A father cried out to Jesus that he believed, and asked Jesus to help his unbelief (Mark 9:24), and even when the apostles saw the risen Lord, Matthew says they worshiped him, though some doubted (Matthew 28:17). Bring your questions to someone who can help, such as a priest or OCIA leader, read good books, and keep praying and going to Mass while you look for answers (CCC 162).",
     ],
     teaching: {
@@ -185,7 +185,7 @@ export const foundations: Topic[] = [
       ],
       documents: ["lumen-fidei", "dei-verbum"],
     },
-    resources: ["video-aquinas101-faith-reason", "wof-i-believe"],
+    resources: ["video-aquinas101-faith-reason", "wof-i-believe", "schmitz-struggling-to-believe", "video-schmitz-question-faith"],
     related: ["divine-revelation", "what-do-catholics-believe", "what-is-the-creed", "what-is-truth"],
   },
   {
@@ -231,7 +231,7 @@ export const foundations: Topic[] = [
       ],
       documents: ["dei-verbum"],
     },
-    resources: ["irenaeus-against-heresies-4-9", "clement-1-corinthians"],
+    resources: ["irenaeus-against-heresies-4-9", "clement-1-corinthians", "video-bible-in-10-minutes", "video-barron-story-of-salvation"],
     related: ["divine-revelation", "original-sin", "who-is-jesus", "how-are-we-saved", "what-is-the-bible"],
   },
   {
@@ -262,8 +262,8 @@ export const foundations: Topic[] = [
       ],
       documents: ["dei-verbum"],
     },
-    resources: ["ca-revelation-public-private"],
-    related: ["what-is-sacred-tradition", "inspiration-of-scripture", "what-is-faith", "sola-scriptura", "what-is-truth"],
+    resources: ["ca-revelation-public-private", "video-spi-divine-revelation", "video-ciy-9-fullness-revelation", "video-ciy-11-sources-revelation"],
+    related: ["what-is-sacred-tradition", "inspiration-of-scripture", "what-is-faith", "sola-scriptura", "what-is-truth", "francisco-and-jacinta-marto"],
   },
   {
     slug: "what-is-the-catechism",
@@ -280,6 +280,7 @@ export const foundations: Topic[] = [
       "The Catechism contains teaching of different weights, from defined dogma to explanation and application. A citation alone does not show how binding a statement is (see “What is a dogma?”).",
       "For a shorter version, the Compendium of the Catechism (2005) presents the same teaching as questions and answers.",
     ],
+    resources: ["video-ti-bible-and-catechism", "video-ciy-2-how-catechism-works"],
     teaching: {
       catechism: [
         { paragraphs: "11–12", url: ccc("__P4") },
@@ -299,11 +300,11 @@ export const foundations: Topic[] = [
     summary:
       "A dogma is a truth that the Church teaches infallibly as revealed by God, which Catholics believe with faith. The Church teaches some truths infallibly by a solemn definition, such as a council's decree, and others through the ordinary and universal teaching of the bishops in communion with the pope. Other teachings are authoritative without being infallible, and many questions remain open to legitimate theological opinion.",
     explanation: [
-      "The Church distinguishes levels of teaching. Truths taught as divinely revealed are believed with faith. Truths the Church proposes definitively, because they are closely connected with revelation, are to be firmly accepted and held. Authentic teaching that is not proposed definitively calls for “religious submission of will and intellect.”",
+      "The Church distinguishes levels of teaching. Truths taught as divinely revealed are believed with faith. Truths the Church proposes definitively, because they are closely connected with revelation, are to be firmly accepted and held. Authentic teaching that is not proposed definitively calls for “religious submission of will and intellect” (Profession of Faith, 1989).",
       "Infallible teaching is not limited to solemn definitions. The Second Vatican Council taught that the bishops, even while dispersed throughout the world, teach infallibly when, in communion with one another and with the pope, they agree that a matter of faith or morals is to be held definitively (Lumen Gentium 25).",
       "Solemn definitions include the Immaculate Conception, proclaimed by Pope Pius IX in 1854, and the Assumption of Mary, defined by Pope Pius XII in 1950.",
       "Not every question is settled, and faithful theologians may disagree where the Church has not decided. The Church also speaks of a “hierarchy of truths,” because some truths are closer than others to the heart of the faith. In its apologetics sections, Catholic Companion labels each claim so readers can tell Church teaching from opinion and argument.",
-      "Hasn't the Church changed its doctrines? The Church teaches that revelation is complete but “has not been made completely explicit,” so that understanding of it grows over the centuries (CCC 66, 94). In the fifth century St. Vincent of Lérins described true progress as growth “in the same doctrine, in the same sense, and in the same meaning,” like a child growing into an adult (Commonitorium 23), and the First Vatican Council taught that the meaning of a dogma once declared must never be abandoned “under the pretext or in the name of a more profound understanding” (Dei Filius, ch. 4). Disciplines, such as the rules for fasting, can change. Critics point to particular teachings they regard as reversals; those claims are best examined case by case.",
+      "Hasn't the Church changed its doctrines? The Church teaches that revelation is complete but “has not been made completely explicit,” so that understanding of it grows over the centuries (CCC 66, 94). In the fifth century St. Vincent of Lérins described true progress as growth “in the same doctrine, in the same sense, and in the same meaning,” like a child growing into an adult (Commonitorium 23), and the First Vatican Council taught that the meaning of a dogma once declared must never be abandoned “under the pretext or in the name of a more profound understanding” (Dei Filius, ch. 4). St. John Henry Newman, writing as he was becoming Catholic, argued that as circumstances change, a living idea “changes with them in order to remain the same,” and proposed tests for telling genuine development from corruption: among them, that it keeps the same type and principles, that its beginnings anticipate its later forms, and that its later forms protect rather than overturn what came before (Essay on the Development of Christian Doctrine, chapters 1 and 5). Disciplines, such as the rules for fasting, can change. Critics point to particular teachings they regard as reversals; those claims are best examined case by case.",
     ],
     teaching: {
       catechism: [
@@ -313,7 +314,7 @@ export const foundations: Topic[] = [
       ],
       documents: ["lumen-gentium", "professio-fidei", "vatican-i-dei-filius"],
     },
-    resources: ["ca-dogma", "ca-infallible-teachings", "vincent-commonitorium"],
+    resources: ["ca-dogma", "ca-infallible-teachings", "vincent-commonitorium", "newman-essay-development", "video-ciy-12-receiving-dogmas", "video-barron-development-of-doctrine"],
     related: ["what-is-the-magisterium", "what-is-the-catechism", "papal-infallibility", "what-is-sacred-tradition"],
   },
 ];

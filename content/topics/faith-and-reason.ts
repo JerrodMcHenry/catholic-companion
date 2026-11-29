@@ -40,7 +40,7 @@ export const faithAndReason: Topic[] = [
       ],
       documents: ["fides-et-ratio"],
     },
-    resources: ["aquinas-summa-i-q16", "augustine-confessions-10", "ratzinger-homily-2005"],
+    resources: ["aquinas-summa-i-q16", "augustine-confessions-10", "ratzinger-homily-2005", "video-schmitz-real-truth", "video-horn-moral-relativism", "video-ti-non-contradiction", "video-ti-what-is-truth"],
     related: ["what-is-faith", "does-god-exist", "divine-revelation", "who-is-jesus", "faith-and-science", "did-jesus-exist"],
   },
   {
@@ -55,8 +55,8 @@ export const faithAndReason: Topic[] = [
     explanation: [
       "What the Church teaches: the First Vatican Council taught that God “can be known with certainty from the consideration of created things, by the natural power of human reason” (Dei Filius 2; CCC 36). St. Paul writes that God's invisible qualities, his eternal power and divine nature, can be clearly seen and understood through the things he has made (Romans 1:20).",
       "Not laboratory proofs: these are proofs “not in the sense of proofs in the natural sciences, but rather in the sense of ‘converging and convincing arguments’” (CCC 31). They are philosophical arguments about why anything exists at all, not scientific experiments or measurements.",
-      "Arguments from the world: “starting from movement, becoming, contingency, and the world's order and beauty, one can come to a knowledge of God” (CCC 32). These are cosmological arguments: they reason from the fact that the things around us are changing and dependent, and could have not existed, to a first cause that depends on nothing. St. Thomas Aquinas set out five such “ways,” beginning with change: nothing passes from potential to actual except by something already actual (Summa Theologiae I, q. 2, a. 3).",
-      "Arguments from the person: our openness to truth and beauty, our sense of moral goodness, our freedom and conscience, and our longing for the infinite also lead people to ask about God (CCC 33).",
+      "Arguments from the world: “starting from movement, becoming, contingency, and the world's order and beauty, one can come to a knowledge of God” (CCC 32). These are cosmological arguments: they reason from the fact that the things around us are changing and dependent, and could have not existed, to a first cause that depends on nothing. St. Thomas Aquinas set out five “ways,” beginning with change: nothing passes from potential to actual except by something already actual (Summa Theologiae I, q. 2, a. 3). Bishop Robert Barron regards the argument from contingency as the most fundamental. We, a tree, even the solar system all depend on other things in order to exist, and explaining dependent things only by other dependent things never completes the explanation. So there must finally be a reality whose very nature is to exist, which is what the Catholic tradition, following Aquinas, means by God. On this view God is not one cause competing with others inside the universe but the ground of the existence of everything, which is why the sciences, which study things within the universe, could never rule him out [cite:barron-sciences-never-disprove-god]. Not every philosopher accepts that an endless chain of dependent causes is impossible; see the objections below.",
+      "Arguments from the person: our openness to truth and beauty, our sense of moral goodness, our freedom and conscience, and our longing for the infinite also lead people to ask about God (CCC 33). One version is the argument from desire: natural desires, such as hunger or thirst, correspond to something real that can satisfy them, and every person longs for a complete happiness that nothing in this world can give; so, the argument concludes, something real must answer that longing, and this is what people call God. Bishop Barron defends it against the charge of wishful thinking by distinguishing natural desires from invented ones, like the wish to fly [cite:barron-argument-from-desire].",
       "Reason and faith: the world and the person point to “a reality which is the first cause and final end of all things” (CCC 34). Such arguments “can predispose one to faith,” but to know God personally we rely on his revelation (CCC 35). The Church also recognizes that in our actual condition people meet “many difficulties in coming to know God by the light of reason alone” (CCC 37).",
       "Atheism and agnosticism are not a single position, and the arguments for God are disputed among philosophers. Their views and the Catholic responses are set out below.",
     ],
@@ -73,8 +73,8 @@ export const faithAndReason: Topic[] = [
       ],
       documents: ["vatican-i-dei-filius", "fides-et-ratio"],
     },
-    resources: ["aquinas-five-ways", "sep-cosmological", "kreeft-can-you-prove-god"],
-    related: ["problem-of-evil", "who-is-god", "faith-and-science", "creation", "what-is-truth"],
+    resources: ["aquinas-five-ways", "sep-cosmological", "kreeft-can-you-prove-god", "barron-sciences-never-disprove-god", "barron-argument-from-desire", "video-barron-why-believe-in-god", "video-ascension-prove-god-exists", "video-ti-five-ways", "video-barron-scientism-god"],
+    related: ["problem-of-evil", "who-is-god", "faith-and-science", "creation", "what-is-truth", "thomas-aquinas"],
     debate: {
       catholicPosition: {
         summary:
@@ -149,6 +149,7 @@ export const faithAndReason: Topic[] = [
       "Freedom of research: methodical research in all branches of knowledge, “provided it is carried out in a truly scientific manner and does not override moral laws, can never conflict with the faith” (CCC 159). St. John Paul II wrote that “faith and reason are like two wings on which the human spirit rises to the contemplation of truth” (Fides et Ratio).",
       "Three different things: scientific findings come from observation and experiment; philosophical naturalism is the further claim that nature is all there is, which philosophers distinguish from science's method of looking for natural explanations; theology reflects on what God has revealed. Confusing them causes many apparent conflicts.",
       "History: the idea of a permanent war between science and religion relies heavily on the trial of Galileo and the reception of Darwin's theory. Most scholars in the field of science and religion now regard that “conflict model” as a “shallow and partisan reading of the historical record” (Stanford Encyclopedia of Philosophy).",
+      "God is not one cause among others: Bishop Robert Barron argues that the sciences can never rule God out, because God is not a thing within the universe competing with natural causes but the ground of the existence of everything [cite:barron-sciences-never-disprove-god]. A priest can also be a pioneering scientist: the Belgian priest and cosmologist Georges Lemaître, a member of the Pontifical Academy of Sciences, predicted in 1927 the relation between galaxies' distances and their speeds of recession that is the observational basis for an expanding universe. In 2018 the International Astronomical Union recommended renaming the Hubble law the Hubble–Lemaître law; the historian Helge Kragh, who agrees on Lemaître's 1927 priority, criticized the resolution's historical reasoning (Kragh, 2018).",
       "Some people see a conflict between faith and science. Their views and the Catholic responses are set out below.",
     ],
     teaching: {
@@ -162,7 +163,7 @@ export const faithAndReason: Topic[] = [
       ],
       documents: ["fides-et-ratio", "vatican-i-dei-filius"],
     },
-    resources: ["sep-religion-science", "baglow-fake-conflict"],
+    resources: ["sep-religion-science", "baglow-fake-conflict", "barron-sciences-never-disprove-god", "pas-lemaitre", "kragh-hubble-lemaitre", "video-ti-faith-science-wisdom", "video-barron-science-opposed-faith"],
     related: ["creation-and-evolution", "creation", "does-god-exist", "what-is-the-bible", "what-is-truth"],
     debate: {
       catholicPosition: {
@@ -226,7 +227,7 @@ export const faithAndReason: Topic[] = [
       ],
       documents: ["humani-generis", "jp2-evolution-1996", "itc-communion-stewardship"],
     },
-    resources: ["smithsonian-human-evolution", "nasa-universe"],
+    resources: ["smithsonian-human-evolution", "nasa-universe", "video-ti-adam-and-eve", "video-ti-evolution-creation-man", "video-wofi-evolution-theology"],
     related: ["creation", "original-sin", "faith-and-science", "does-god-exist"],
     debate: {
       catholicPosition: {

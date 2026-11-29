@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BackLink, CardLink, ResourceList, SectionTitle, TopicList } from "@/components/cards";
+import { BackLink, CardLink, MediaList, ResourceList, SectionTitle, TopicList } from "@/components/cards";
 import { SaveButton } from "@/components/save-button";
 import {
   debatesFor,
@@ -28,11 +28,15 @@ export default async function TraditionPage({ params }: PageProps<"/apologetics/
   if (!tradition?.overview) notFound();
   const parent = tradition.parent ? getTradition(tradition.parent) : undefined;
   const denominations = subTraditions(tradition.slug);
+  // As on topic pages: recordings get their own Watch & Learn section; everything else stays in Catholic resources.
+  const isMedia = (type: string) => type === "video" || type === "podcast";
+  const media = resourcesFor(tradition.resources).filter((r) => isMedia(r.type));
+  const reading = resourcesFor(tradition.resources).filter((r) => !isMedia(r.type));
   const questions = debatesFor(tradition.slug);
   const related = topicsFor(tradition.related);
 
   return (
-    <>
+    <div className="mx-auto max-w-3xl">
       <div className="flex items-center justify-between gap-4">
         <BackLink
           href={parent ? `/apologetics/${parent.slug}` : "/apologetics#traditions"}
@@ -40,7 +44,7 @@ export default async function TraditionPage({ params }: PageProps<"/apologetics/
         />
         <SaveButton kind="tradition" id={tradition.slug} title={tradition.name} />
       </div>
-      <h1 className="mt-4 font-serif text-5xl leading-tight font-semibold text-ink">{tradition.name}</h1>
+      <h1 className="type-h1 mt-4 text-ink">{tradition.name}</h1>
 
       <div className="mt-5 space-y-4 leading-relaxed">
         {tradition.overview.map((paragraph, i) => (
@@ -77,7 +81,7 @@ export default async function TraditionPage({ params }: PageProps<"/apologetics/
           <ul className="space-y-3 rounded-2xl border border-line bg-card px-5 py-5">
             {tradition.differences.map((d) => (
               <li key={d} className="flex gap-3 leading-snug">
-                <span aria-hidden="true" className="mt-0.5 text-gold">✦</span>
+                <span aria-hidden="true" className="mt-0.5 text-accent">✦</span>
                 {d}
               </li>
             ))}
@@ -99,12 +103,19 @@ export default async function TraditionPage({ params }: PageProps<"/apologetics/
         </section>
       )}
 
-      {tradition.resources && (
-        <section aria-labelledby="catholic-resources" className="mt-12">
-          <SectionTitle id="catholic-resources">Catholic resources</SectionTitle>
-          <ResourceList resources={resourcesFor(tradition.resources)} />
+      {media.length > 0 && (
+        <section id="watch" aria-labelledby="watch-title" className="mt-12 scroll-mt-6">
+          <SectionTitle id="watch-title">Watch &amp; Learn</SectionTitle>
+          <MediaList resources={media} />
         </section>
       )}
-    </>
+
+      {reading.length > 0 && (
+        <section aria-labelledby="catholic-resources" className="mt-12">
+          <SectionTitle id="catholic-resources">Catholic resources</SectionTitle>
+          <ResourceList resources={reading} />
+        </section>
+      )}
+    </div>
   );
 }

@@ -34,7 +34,7 @@ export const historyTopics: Topic[] = [
       ],
       documents: ["lumen-gentium", "unitatis-redintegratio"],
     },
-    resources: ["britannica-reformation"],
+    resources: ["britannica-reformation", "video-cc-history-5-moments", "video-bith-church-history", "video-cc-vatican-ii"],
     related: ["early-church", "council-of-nicaea", "great-schism", "protestant-reformation"],
   },
   {
@@ -74,8 +74,8 @@ export const historyTopics: Topic[] = [
       ],
       documents: ["dei-verbum"],
     },
-    resources: ["clement-1-corinthians", "ignatius-smyrnaeans", "justin-first-apology", "irenaeus-against-heresies-3-3", "tacitus-annals-15", "lactantius-deaths-of-persecutors", "ca-is-catholicism-pagan"],
-    related: ["who-are-the-church-fathers", "apostolic-succession", "did-jesus-found-a-church", "what-is-sacred-tradition"],
+    resources: ["clement-1-corinthians", "ignatius-smyrnaeans", "justin-first-apology", "irenaeus-against-heresies-3-3", "tacitus-annals-15", "lactantius-deaths-of-persecutors", "ca-is-catholicism-pagan", "video-horn-heschmeyer-bishop-of-rome", "ca-akin-constantine"],
+    related: ["who-are-the-church-fathers", "apostolic-succession", "did-jesus-found-a-church", "what-is-sacred-tradition", "stephen-first-martyr", "polycarp-of-smyrna", "perpetua-and-felicity"],
     debate: {
       catholicPosition: {
         summary:
@@ -158,9 +158,9 @@ export const historyTopics: Topic[] = [
     summary:
       "The Council of Nicaea, held in 325 and called by the emperor Constantine, was the first ecumenical council. It met to settle the controversy over Arius, a priest of Alexandria who taught that the Son of God was a created being. The council professed that the Son is “consubstantial” (of the same substance) with the Father, true God from true God. It did not invent belief in Christ's divinity, and it did not decide which books belong in the Bible.",
     explanation: [
-      "The controversy: Arius taught that the Son was a creature; the council condemned the sayings that “there once was when he was not” and that “before he was begotten he was not” (Council of Nicaea, profession of faith). Constantine, still unbaptized, convened the council and took part in its discussions (Britannica).",
-      "Consubstantial: the council's creed calls the Son “begotten not made, consubstantial [Greek homoousion] with the Father.” “Consubstantial” means sharing the same divine substance, so that the Son is “one only God with him” (CCC 242). Britannica notes that the council adopted this non-biblical word, “with reluctance on the part of some,” to express the Son's full equality with the Father.",
-      "Not an invention: Christians already worshiped Jesus as God long before 325; around 110, Ignatius of Antioch called him “Jesus Christ, our God.” The council's creed itself built on an earlier baptismal creed (Tanner, Decrees of the Ecumenical Councils). Its surviving texts, the creed, canons on church discipline, and a letter on the date of Easter, do not deal with the canon of Scripture.",
+      "The controversy: Arius taught that the Son was a creature; the council condemned the sayings that “there once was when he was not” and that “before he was begotten he was not” (Council of Nicaea, profession of faith). The emperor Constantine summoned the bishops and took part in their debates (Eusebius, Life of Constantine 3.6, 3.13); he was baptized only near the end of his life (Life of Constantine 4.62), in 337.",
+      "Consubstantial: the council's creed calls the Son “begotten not made, consubstantial with the Father,” where “consubstantial” translates the Greek homoousion (Council of Nicaea, profession of faith). “Consubstantial” means sharing the same divine substance, so that the Son is “one only God with him” (CCC 242). The word is not found in Scripture, and not every bishop welcomed it: the fifth-century historian Socrates records that five bishops refused it, objecting to the term (two later accepted it), and that Eusebius of Caesarea hesitated before accepting the creed (Ecclesiastical History 1.8).",
+      "Not an invention: Christians were worshiping Jesus as God long before 325, though they had not yet agreed on precise terms for his relation to the Father; around 110, Ignatius of Antioch called him “Jesus Christ our God” (Letter to the Romans, greeting). The council's creed probably built on an earlier local creed, likely one used at baptism (Tanner, Decrees of the Ecumenical Councils). Its surviving texts, the creed, canons on church discipline, and a synodal letter (on Arius, Meletius, and the date of Easter), do not deal with the canon of Scripture.",
       "325 and 381: the creed of 325 ends simply, “And in the holy Spirit,” followed by condemnations of Arius' teaching. The creed prayed at Mass today is the Niceno-Constantinopolitan Creed, associated with the Council of Constantinople (381), which kept “consubstantial” and confessed the Holy Spirit as “the Lord and giver of life, who proceeds from the Father” (CCC 242, 245). Scholars debate how this longer creed originated, since ancient witnesses first mention it at the Council of Chalcedon in 451 (Tanner).",
       "After Nicaea: Arian views persisted for decades in parts of the Church and the empire (Britannica).",
       "Ecumenical councils: an ecumenical council is a gathering of the world's bishops whose decisions bind the whole Church; Catholics teach that the college of bishops exercises its authority “in a solemn manner in an ecumenical council,” which is always confirmed or recognized by Peter's successor (CCC 884). The Orthodox Churches also accept Nicaea as the first of the ecumenical councils.",
@@ -179,7 +179,7 @@ export const historyTopics: Topic[] = [
       ],
       documents: ["nicaea-325", "constantinople-381"],
     },
-    resources: ["britannica-nicaea", "athanasius-on-the-incarnation"],
+    resources: ["britannica-nicaea", "athanasius-on-the-incarnation", "eusebius-life-of-constantine-3", "socrates-ecclesiastical-history-1", "video-ewtn-nicene-creed-1700", "video-bith-nicene-creed"],
     related: ["divinity-of-jesus", "what-is-the-trinity", "what-is-the-creed", "trinity-in-scripture"],
   },
   {
@@ -212,7 +212,7 @@ export const historyTopics: Topic[] = [
       ],
       documents: ["common-declaration-1965", "ut-unum-sint", "unitatis-redintegratio"],
     },
-    resources: ["britannica-east-west-schism", "oca-great-schism"],
+    resources: ["britannica-east-west-schism", "oca-great-schism", "ca-horn-dozier-orthodoxy"],
     related: ["catholic-and-orthodox-differences", "papal-infallibility", "peter-the-rock", "church-history-overview"],
     debate: {
       catholicPosition: {
@@ -276,8 +276,8 @@ export const historyTopics: Topic[] = [
       ],
       documents: ["trent-session-6", "trent-session-25", "joint-declaration-justification", "unitatis-redintegratio"],
     },
-    resources: ["britannica-reformation", "luther-95-theses", "augsburg-confession", "schleitheim-confession", "westminster-confession"],
-    related: ["catholic-and-protestant-differences", "sola-scriptura", "faith-and-works", "church-history-overview"],
+    resources: ["britannica-reformation", "luther-95-theses", "augsburg-confession", "schleitheim-confession", "westminster-confession", "video-barron-council-of-trent", "ca-horn-luther-myths"],
+    related: ["catholic-and-protestant-differences", "sola-scriptura", "faith-and-works", "church-history-overview", "thomas-more-and-john-fisher"],
   },
   {
     slug: "who-are-the-church-fathers",
@@ -310,8 +310,8 @@ export const historyTopics: Topic[] = [
       ],
       documents: ["dei-verbum", "trent-session-4"],
     },
-    resources: ["ce-fathers-of-the-church", "ce-doctors-of-the-church", "didache"],
-    related: ["fathers-on-the-eucharist", "early-church", "what-is-sacred-tradition", "church-history-overview"],
+    resources: ["ce-fathers-of-the-church", "ce-doctors-of-the-church", "didache", "video-ca-who-church-fathers", "video-barron-church-fathers-101"],
+    related: ["fathers-on-the-eucharist", "early-church", "what-is-sacred-tradition", "church-history-overview", "polycarp-of-smyrna", "augustine-of-hippo", "doctors-of-the-church"],
   },
   {
     slug: "fathers-on-the-eucharist",
@@ -343,7 +343,7 @@ export const historyTopics: Topic[] = [
       ],
       documents: ["ecclesia-de-eucharistia", "trent-session-22"],
     },
-    resources: ["ignatius-smyrnaeans", "justin-first-apology", "irenaeus-against-heresies-4-18", "cyril-catechetical-lecture-22", "augustine-psalm-99", "ca-early-church-sacrifice"],
+    resources: ["ignatius-smyrnaeans", "justin-first-apology", "irenaeus-against-heresies-4-18", "cyril-catechetical-lecture-22", "augustine-psalm-99", "ca-early-church-sacrifice", "video-ascension-early-eucharist"],
     related: ["real-presence", "what-is-the-eucharist", "mass-as-sacrifice", "what-happens-at-mass"],
   },
 ];

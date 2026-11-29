@@ -36,7 +36,7 @@ export const bibleTopics: Topic[] = [
       ],
       documents: ["dei-verbum", "verbum-domini"],
     },
-    resources: ["ca-how-to-read-the-bible", "ascension-bible-in-a-year"],
+    resources: ["ca-how-to-read-the-bible", "video-bible-in-10-minutes", "ascension-bible-in-a-year"],
     related: ["catholic-bible-books", "inspiration-of-scripture", "how-to-read-the-bible", "where-to-start-reading-the-bible", "what-is-sacred-tradition"],
   },
   {
@@ -52,6 +52,7 @@ export const bibleTopics: Topic[] = [
       "What Catholics believe: “It was by the apostolic Tradition that the Church discerned which writings are to be included in the list of the sacred books” (CCC 120). The Church accepts as inspired 46 Old Testament books and 27 New Testament books (CCC 138). The Council of Trent listed them, including Tobit, Judith, Wisdom, Sirach, Baruch, and two books of Maccabees, and taught that God is the author of both Testaments (Session 4, 1546). The canon is therefore a matter of defined Catholic teaching.",
       "Early witnesses: the African Council of Carthage of 419 listed Tobit, Judith, and two books of Maccabees among the books to be read in church as Scripture (canon 24), recording what it had “received from our fathers.” The Church also adopted the ancient Greek translation of the Old Testament, the Septuagint, which contained these books (Dei Verbum 22).",
       "Why “deuterocanonical”: the name reflects that some early writers questioned these books and that their place in the canon was settled after the others. It does not mean they are less inspired.",
+      "The early doubts, honestly told: in 367 St. Athanasius listed the Old Testament without most of these books (though he counted Baruch with Jeremiah) and placed Wisdom, Sirach, Judith, Tobit, and even Esther, which Protestants accept, among books “appointed by the Fathers to be read” by those newly joining the Church (Festal Letter 39). St. Jerome, who learned Hebrew from Jewish teachers, wrote in his preface to Kings that Wisdom, Sirach, Judith, and Tobit “are not in the canon.” Jimmy Akin notes that Jerome's view is less settled than it first appears: he translated Judith because, he wrote, the Council of Nicaea had counted it among the Scriptures (no surviving record of Nicaea confirms this), though in the same preface he noted that the Jews did not use it to settle disputed questions, and when criticized over the Greek portions of Daniel he defended reading Daniel in the version the churches used, asking, “What sin have I committed in following the judgment of the churches?”, and said that in his preface he had reported what Jewish critics said against those portions, not his own view (Against Rufinus 2.33). Akin's conclusion is that no single Father, however learned, settles the canon, and that on this question Jerome was in the minority [cite:akin-jerome-deuterocanonicals]. Augustine and the African councils, by contrast, included these books. Today the Church teaches, as the Council of Trent defined, that all 46 Old Testament books are inspired Scripture (CCC 138).",
       "Where Protestants differ: the Reformers adopted the shorter Old Testament of the Hebrew Bible, and Protestant traditions differ in how they regard these books. Catholics and Protestants agree on the New Testament. Their views and the Catholic responses are set out below.",
       "Why it matters: these books contain passages that bear on Catholic teaching and prayer, such as Judas Maccabeus' prayer for the dead (2 Maccabees 12:43–46; CCC 1032), and they are read at Mass. Scholars on both sides continue to discuss the history, including the role of the Septuagint and how the Jewish canon took shape.",
       "Before Trent: a century earlier, the Council of Florence’s bull of union with the Copts (4 February 1442) already listed the same books, including Tobit, Judith, Wisdom, Ecclesiasticus (Sirach), Baruch, and two books of Maccabees. Trent did not add them; it defined a list the Church already used.",
@@ -69,7 +70,7 @@ export const bibleTopics: Topic[] = [
       ],
       documents: ["dei-verbum", "trent-session-4", "council-of-carthage-419", "florence-decree-copts"],
     },
-    resources: ["ca-council-that-wasnt", "westminster-confession"],
+    resources: ["ca-council-that-wasnt", "akin-jerome-deuterocanonicals", "athanasius-festal-letter-39", "jerome-vulgate-prefaces", "jerome-against-rufinus-2", "westminster-confession", "video-akin-deuterocanon-canonized"],
     related: ["what-is-the-bible", "sola-scriptura", "what-is-sacred-tradition", "which-bible-translation"],
     debate: {
       catholicPosition: {
@@ -130,7 +131,7 @@ export const bibleTopics: Topic[] = [
       "God and human authors together: the Second Vatican Council taught that the books of both Testaments, “in their entirety, with all their parts,” are sacred because they were written under the inspiration of the Holy Spirit and “have God as their author.” God chose human writers who “made use of their powers and abilities,” so that “as true authors” they wrote “everything and only those things which He wanted” (Dei Verbum 11; CCC 105–106).",
       "Not dictation: inspiration does not erase the writers' personalities. Luke researched his Gospel carefully (Luke 1:1–4); Paul wrote letters to real churches with real problems. Their human styles and literary forms are part of how God speaks (CCC 109–110).",
       "In Scripture itself: Paul writes that all Scripture is inspired by God and useful for teaching, for correcting error, for setting things right, and for training in righteousness (2 Timothy 3:16). Peter explains that prophecy came as people, carried along by the Holy Spirit, spoke from God (2 Peter 1:21).",
-      "Without error: since what the inspired authors assert is asserted by the Holy Spirit, Scripture teaches “solidly, faithfully and without error that truth which God wanted put into sacred writings for the sake of salvation” (Dei Verbum 11; CCC 107). How to understand this, especially in passages that raise questions of history or science, is the subject of a separate topic on inerrancy, and depends on reading each text according to its literary form (CCC 110).",
+      "Without error: since what the inspired authors assert is asserted by the Holy Spirit, Scripture teaches “solidly, faithfully and without error that truth which God wanted put into sacred writings for the sake of salvation” (Dei Verbum 11; the Catechism gives a different translation in CCC 107). How to understand this, especially in passages that raise questions of history or science, is the subject of a separate topic on inerrancy, and depends on reading each text according to its literary form (CCC 110).",
       "Living and active: because it is God's word, Scripture is not only a record of the past. Hebrews calls the word of God living and active (Hebrews 4:12), and in it “the Father who is in heaven meets His children with great love and speaks with them” (Dei Verbum 21).",
       "How far does inerrancy extend? Dei Verbum 11 teaches that Scripture teaches “solidly, faithfully and without error that truth which God wanted put into sacred writings for the sake of salvation.” Interpreters disagree about that last phrase. Some read it as limiting inerrancy to matters of faith and morals; others read it as describing the saving purpose of all Scripture, so that whatever the sacred authors truly assert is without error. Earlier teaching rejected restricting inspiration to faith and morals: Pope Leo XIII called it “absolutely wrong and forbidden, either to narrow inspiration to certain parts only of Holy Scripture, or to admit that the sacred writer has erred” (Providentissimus Deus 20). What the Church plainly teaches is that the books are inspired “in their entirety, with all their parts” and that what the authors assert is asserted by the Holy Spirit (CCC 105, 107).",
       "Apparent errors and contradictions: much depends on the kind of writing. “Truth is set forth and expressed differently in texts which are variously historical, prophetic, poetic, or of other forms of discourse” (Dei Verbum 12). Poetry, parables, round numbers, ancient ways of describing nature, and Gospel accounts that tell the same events differently are not errors in what the author meant to assert. Catholics are free to study genuine difficulties honestly, reading each text according to its literary form and within the whole of Scripture and Tradition (CCC 109–113).",
@@ -150,7 +151,7 @@ export const bibleTopics: Topic[] = [
       ],
       documents: ["dei-verbum", "verbum-domini", "providentissimus-deus"],
     },
-    resources: ["ca-how-to-read-the-bible"],
+    resources: ["ca-how-to-read-the-bible", "video-pitre-biblical-inerrancy", "video-ciy-14-eternal-word"],
     related: ["what-is-the-bible", "how-to-read-the-bible", "divine-revelation", "what-is-sacred-tradition"],
   },
   {
@@ -178,7 +179,7 @@ export const bibleTopics: Topic[] = [
       ],
       documents: ["dei-verbum", "verbum-domini"],
     },
-    resources: ["ca-how-to-read-the-bible", "ascension-bible-in-a-year"],
+    resources: ["ca-how-to-read-the-bible", "ascension-bible-in-a-year", "video-schmitz-pray-bible"],
     related: ["what-is-the-bible", "inspiration-of-scripture", "where-to-start-reading-the-bible", "sola-scriptura"],
   },
   {
@@ -203,7 +204,7 @@ export const bibleTopics: Topic[] = [
       scripture: [{ passage: "Nehemiah 8:1–8", url: bible("nehemiah/8") }],
       documents: ["dei-verbum", "canon-law-teaching"],
     },
-    resources: ["ca-study-bible", "usccb-daily-readings"],
+    resources: ["ca-study-bible", "usccb-daily-readings", "video-akin-which-translation", "video-horn-best-translation"],
     related: ["catholic-bible-books", "where-to-start-reading-the-bible", "what-is-the-bible"],
   },
   {
@@ -235,7 +236,7 @@ export const bibleTopics: Topic[] = [
       ],
       documents: ["dei-verbum", "verbum-domini"],
     },
-    resources: ["ascension-bible-in-a-year", "usccb-daily-readings", "ca-study-bible"],
+    resources: ["ascension-bible-in-a-year", "usccb-daily-readings", "ca-study-bible", "video-schmitz-start-bible"],
     related: ["how-to-read-the-bible", "which-bible-translation", "what-is-the-bible", "mass-first-reading"],
   },
 ];

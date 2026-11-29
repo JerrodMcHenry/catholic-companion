@@ -85,7 +85,7 @@ Readers never see "subjects." They see the existing four pillars and a small set
 | | The Bible (`bible`) | Sacred Scripture |
 | | The Sacraments (`sacraments`) | The Seven Sacraments |
 | | The Mass (`mass`) | The Holy Mass |
-| | Mary and the Saints (`mary-and-the-saints`) | Mary; Saints and Angels |
+| | Mary, Saints & Martyrs (`mary-and-the-saints`; renamed 2026-11-29) | Mary; Saints and Angels; saint and martyr profiles (§4.24) |
 | | Moral Life (`morality`) | Moral Theology; Catholic Social Teaching |
 | | Church History (`history`) | Church History; Fathers and Doctors |
 | | ★ Faith and Reason (`faith-and-reason`) | Philosophy and Natural Theology |
@@ -199,11 +199,14 @@ The Church distinguishes three levels of teaching, set out in the Profession of 
 | `names-of-god` | What do God's names in the Bible mean? | YHWH, I AM, Tetragrammaton | I | P3 | `who-is-god` | |
 
 ### 4.3 Jesus Christ
+
+*2026-11-26: `what-did-jesus-teach` added for the Journey to Catholicism (Stage 2 essential); see `docs/evidence/journey-to-catholicism.md`. Topic count 198.*
 *Learn › What Catholics Believe. Sources: C, D, S, F, H.*
 
 | Slug | Question | Also called | Lvl | Pri | Related | Notes |
 |---|---|---|---|---|---|---|
 | `who-is-jesus` ✓ | Who is Jesus? | Christology | B | P1 | `divinity-of-jesus`, `incarnation` |  |
+| `what-did-jesus-teach` ✓ | What did Jesus teach? | The Kingdom of God, Sermon on the Mount, Beatitudes | B | P2 | `who-is-jesus`, `virtues`, `did-jesus-found-a-church` | Journey to Catholicism Stage 2 essential; added 2026-11-26 after the launch batches (P2 like the Faith & Life additions) |
 | `divinity-of-jesus` ✓ | Is Jesus truly God? | Divinity of Christ, Deity of Christ | B | P1 | `what-is-the-trinity` | D: Islam, Jehovah's Witnesses; built |
 | `did-jesus-exist` ✓ | Did Jesus really exist? | Historical Jesus | B | P1 | `who-wrote-the-gospels` | D: atheism |
 | `incarnation` ✓ | Why did God become man? | Incarnation | B | P1 | `who-is-jesus` |  |
@@ -345,14 +348,16 @@ The Church distinguishes three levels of teaching, set out in the Profession of 
 | `marian-titles` | What do Mary's titles mean? | | B | P3 | `who-is-mary` | |
 
 ### 4.10 Saints and Angels
-*Learn › Mary and the Saints. Sources: C, D, S, F, E.*
+*Learn › Mary, Saints & Martyrs (renamed from Mary and the Saints on 2026-11-29; slug unchanged). Sources: C, D, S, F, E.*
 
 | Slug | Question | Also called | Lvl | Pri | Related | Notes |
 |---|---|---|---|---|---|---|
 | `what-is-a-saint` ✓ | What is a saint? | | B | P1 | `communion-of-saints` | |
 | `praying-to-saints` ✓ | Why do Catholics pray to saints? | Intercession of the saints | B | P1 | `communion-of-saints` | D: Protestantism |
 | `communion-of-saints` | What is the communion of saints? | | B | P2 | `praying-for-the-dead` | |
-| `how-saints-are-made` | How does someone become a saint? | Canonization, beatification | B | P2 | `what-is-a-saint` | |
+| `how-saints-are-made` | How does someone become a saint? | Canonization, beatification | B | P2 | `what-is-a-saint` | Built as `canonization` (2026-11-29, Phase 6B) |
+| `canonization` ✓ | How does someone become a saint? | Beatification; Servant of God, Venerable, Blessed, Saint | B | P2 | `what-is-a-saint` | Phase 6B (2026-11-29); theologian review |
+| `martyrdom` ✓ | What is a martyr, and why does the Church honor martyrs? | Martyrs | B | P2 | `what-is-a-saint` | Phase 6B (2026-11-29); safeguarding and theologian review. Distinct from `persecution-and-martyrs` (history) |
 | `patron-saints` | What are patron saints? | | B | P2 | `choosing-a-confirmation-saint` | |
 | `relics` | What are relics? | | I | P2 | `what-is-a-saint` | D: Protestantism |
 | `statues-and-images` ✓ | Do Catholics worship statues? | Icons, veneration, idolatry | B | P1 | `praying-to-saints` | D: Protestantism, Islam, Judaism |
@@ -367,7 +372,7 @@ The Church distinguishes three levels of teaching, set out in the Profession of 
 | `st-joseph` | Who is St. Joseph? | Patron of the universal Church | B | P2 | `what-is-a-saint` | |
 | `st-peter` | Who was St. Peter? | Simon Peter | B | P2 | `peter-the-rock`, `what-is-the-pope` | |
 | `st-paul` | Who was St. Paul? | Apostle to the Gentiles | B | P2 | `faith-and-works` | |
-| `st-francis-of-assisi` | Who was St. Francis of Assisi? | | B | P3 | `religious-orders` | |
+| `st-francis-of-assisi` | Who was St. Francis of Assisi? | | B | P3 | `religious-orders` | Built as `francis-of-assisi` (2026-11-29, Phase 6B; §4.24) |
 | `st-michael` | Who is St. Michael the Archangel? | Prayer to St. Michael | B | P3 | `angels`, `spiritual-warfare` | D: Jehovah's Witnesses (identify Michael with Jesus) |
 
 ### 4.11 Prayer and Spiritual Life
@@ -396,7 +401,7 @@ The Church distinguishes three levels of teaching, set out in the Profession of 
 | `sacred-heart` | What is devotion to the Sacred Heart? | | B | P3 | | |
 | `why-catholics-fast` | Why do Catholics fast? | Fasting, mortification | B | P2 | `fasting-and-abstinence` | |
 | `virtues` ✓ | What are the virtues? | Theological virtues, cardinal virtues | I | P2 | `what-is-faith` | Approved 2026-11-25 |
-| `universal-call-to-holiness` | Is everyone called to be a saint? | Universal call to holiness | B | P2 | `what-is-a-saint` | |
+| `universal-call-to-holiness` | Is everyone called to be a saint? | Universal call to holiness | B | P2 | `what-is-a-saint` | Covered within `what-is-a-saint` (expanded 2026-11-29, Phase 6B) |
 | `dryness-in-prayer` | What if prayer feels empty? | Spiritual dryness, dark night | I | P3 | `how-to-pray` | Covered within `how-to-pray` (2026-11-25) |
 | `spiritual-direction` | What is spiritual direction? | | I | P3 | `discernment` | |
 | `discernment` ✓ | What is spiritual discernment? | Discernment of spirits | I | P3 | `vocation` | Approved 2026-11-25 (Spiritual Warfare) |
@@ -487,16 +492,16 @@ The Church distinguishes three levels of teaching, set out in the Profession of 
 | Slug | Question | Also called | Lvl | Pri | Related | Notes |
 |---|---|---|---|---|---|---|
 | `who-are-the-church-fathers` ✓ | Who are the Church Fathers? | Patristics | B | P1 | `fathers-on-the-eucharist` | |
-| `doctors-of-the-church` | What is a Doctor of the Church? | | B | P2 | `thomas-aquinas` | |
+| `doctors-of-the-church` ✓ | What is a Doctor of the Church? | | B | P2 | `thomas-aquinas` | Phase 6B (2026-11-29), in Mary, Saints & Martyrs; theologian review |
 | `apostolic-fathers` | Who were the Apostolic Fathers? | Clement, Ignatius, Polycarp | I | P2 | `early-church` | |
 | `didache` | What is the Didache? | Teaching of the Twelve Apostles | I | P3 | `apostolic-fathers` | |
 | `justin-martyr` | Who was St. Justin Martyr? | First Apology | I | P2 | `mass-history` | |
 | `irenaeus` | Who was St. Irenaeus? | Against Heresies | I | P3 | `apostolic-succession` | |
 | `athanasius` | Who was St. Athanasius? | | I | P3 | `council-of-nicaea` | |
-| `augustine` | Who was St. Augustine? | Confessions | B | P2 | `problem-of-evil` | |
+| `augustine` | Who was St. Augustine? | Confessions | B | P2 | `problem-of-evil` | Built as `augustine-of-hippo` (2026-11-29, Phase 6B; §4.24) |
 | `jerome` | Who was St. Jerome? | Vulgate | I | P3 | `catholic-bible-books` | |
-| `thomas-aquinas` | Who was St. Thomas Aquinas? | Summa Theologiae | B | P2 | `five-ways` | |
-| `women-doctors-of-the-church` | Who are the women Doctors of the Church? | Teresa of Ávila, Catherine of Siena, Thérèse of Lisieux, Hildegard of Bingen | B | P3 | `doctors-of-the-church` | |
+| `thomas-aquinas` ✓ | Who was St. Thomas Aquinas? | Summa Theologiae | B | P2 | `five-ways` | Built 2026-11-29 (Phase 6B) as a saint profile in Mary, Saints & Martyrs; see §4.24 |
+| `women-doctors-of-the-church` | Who are the women Doctors of the Church? | Teresa of Ávila, Catherine of Siena, Thérèse of Lisieux, Hildegard of Bingen | B | P3 | `doctors-of-the-church` | Introduced within `doctors-of-the-church` (2026-11-29); profiles in §4.24 |
 | `fathers-on-the-eucharist` ✓ | What did the early Christians believe about the Eucharist? | | I | P1 | `real-presence` | Supports D on `real-presence` |
 | `fathers-on-the-papacy` | What did the early Church believe about Peter and Rome? | | A | P2 | `peter-the-rock` | Supports D; R |
 | `where-to-start-with-the-fathers` | Where should I start reading the Church Fathers? | | B | P2 | `who-are-the-church-fathers` | |
@@ -603,7 +608,7 @@ The Church distinguishes three levels of teaching, set out in the Profession of 
 | `supporting-the-church` | Should Catholics tithe? | Stewardship | B | P3 | `precepts-of-the-church` | |
 | `sharing-your-faith` | How do I share my faith? | Evangelization | B | P2 | `evangelization` | |
 | `evangelization` | Why does the Church evangelize? | Mission | I | P3 | `sharing-your-faith` | |
-| `grief-and-faith` | How does the faith help with grief? | Consolation | B | P3 | `catholic-funerals-and-grief` | Pastoral reflection; introductory coverage in `catholic-funerals-and-grief` |
+| `grief-and-faith` | How does the faith help with grief? | Consolation | B | P3 | `catholic-funerals-and-grief` | Pastoral reflection; now covered by `coping-with-grief` (Faith & Life, 2026-11-26) |
 | `returning-after-mortal-sin` ✓ | I've committed a mortal sin. Can I still go to Mass? | | B | P1 | `how-to-go-to-confession`, `mortal-and-venial-sin` | R; pastoral |
 | `doubts-about-faith` | Is it wrong to have doubts about my faith? | Doubt and unbelief | B | P2 | `what-is-faith`, `faith-and-reason` | Covered within `what-is-faith` (2026-11-25) |
 | `cremation` | Can Catholics be cremated? | Ad resurgendum cum Christo | B | P2 | `catholic-funerals-and-grief`, `resurrection-of-the-body` | Covered within `catholic-funerals-and-grief` (2026-11-25) |
@@ -614,6 +619,55 @@ The Church distinguishes three levels of teaching, set out in the Profession of 
 See [§6](#6-comparative-religion-curriculum) (31 tradition entries and 6 comparison questions) and [§7](#7-apologetics-curriculum) (debate sections and 27 apologetics-only questions).
 
 ---
+
+### 4.23 Faith & Life (added 2026-11-26, Phase 2)
+
+Approved Faith & Life topics in the new `faith-and-life` category (pillar `life`). Phase 3 topics (gratitude, unanswered prayer, raising children in faith, vocation) were added on 2026-11-26. All require qualified pastoral review before public release; see `docs/faith-and-life-plan.md` and `docs/evidence/faith-and-life-phase-2.md`.
+
+| Slug | Question | Also called | Lvl | Pri | Related | Notes |
+|---|---|---|---|---|---|---|
+| `coping-with-grief` ✓ | How do I cope with losing someone I love? | Grief, bereavement, mourning | B | P2 | `catholic-funerals-and-grief` | Faith & Life Phase 2; supersedes the planned `grief-and-faith` |
+| `are-my-feelings-sinful` ✓ | Are my feelings sinful? | Passions, emotions | B | P2 | `temptation` | Faith & Life Phase 2 |
+| `trusting-god-when-anxious` ✓ | How can I trust God when I'm anxious or afraid? | Anxiety, worry, providence | B | P2 | `how-to-pray` | Faith & Life Phase 2; clinical review |
+| `forgiving-someone-who-hurt-you` ✓ | How do I forgive someone who hurt me? | Forgiveness, resentment | B | P2 | `capital-sins` | Faith & Life Phase 2; safeguarding review |
+| `money-worries-and-job-loss` ✓ | How do I trust God when money is tight or I've lost my job? | Financial hardship, unemployment | B | P2 | `human-life-dignity` | Faith & Life Phase 2 |
+| `money-success-and-generosity` ✓ | What does God want me to do with money and success? | Stewardship, wealth | B | P2 | `what-is-catholic-social-teaching` | Faith & Life Phase 2 |
+| `coping-with-loneliness` ✓ | What can I do when I feel alone? | Loneliness, isolation | B | P2 | `does-god-still-love-me` | Faith & Life Phase 2; clinical review |
+| `does-god-still-love-me` ✓ | Does God still love me? | God's mercy, shame | B | P2 | `confession` | Faith & Life Phase 2 |
+| `thanking-god-for-blessings` ✓ | How can I thank God for the blessings in my life? | Gratitude, thanksgiving | B | P2 | `money-success-and-generosity` | Faith & Life Phase 3 |
+| `unanswered-prayer` ✓ | Why doesn't God answer my prayers? | Disappointment with God | B | P2 | `how-to-pray` | Faith & Life Phase 3 |
+| `raising-children-in-faith` ✓ | How can I raise my children in the Catholic faith? | Parenting, domestic church | B | P2 | `infant-baptism` | Faith & Life Phase 3; safeguarding note |
+| `discovering-your-vocation` ✓ | How do I discover what God is calling me to do? | Vocation, calling | B | P2 | `discernment` | Faith & Life Phase 3 |
+
+### 4.24 Saint and martyr profiles (added 2026-11-29, Phase 6B)
+
+Profiles in Mary, Saints & Martyrs (`mary-and-the-saints`), each a topic with a fact panel; shared profiles give each named person a section with its own anchor. Not part of the frozen 198-topic multimedia baseline (`docs/evidence/curriculum-baseline.json`); reported separately. All need the reviews in `docs/saints-and-martyrs-plan.md` §7.5 before public release. Collections are listed in `content/saints.ts`. Verification: `docs/evidence/saints.md`.
+
+| Slug | Question | Also called | Lvl | Pri | Related | Notes |
+|---|---|---|---|---|---|---|
+| `carlo-acutis` ✓ | Who was St. Carlo Acutis? | Carlo Acutis | B | P2 | `pier-giorgio-frassati` | Saint; Young Saints & Martyrs, Modern Saints |
+| `dominic-savio` ✓ | Who was St. Dominic Savio? | Domenico Savio, Dominic Savio | B | P2 | `carlo-acutis` | Saint; Young Saints & Martyrs, Saints Throughout History |
+| `francisco-and-jacinta-marto` ✓ | Who were Sts. Francisco and Jacinta Marto? | The children of Fátima, Shepherd children of Fátima | B | P2 | `who-is-mary` | Saint; Young Saints & Martyrs, The Blessed Virgin Mary, Modern Saints; sections: St. Francisco Marto; St. Jacinta Marto |
+| `chiara-badano` ✓ | Who was Bl. Chiara Badano? | Chiara Luce Badano, Chiara Luce, Blessed Chiara Badano | B | P2 | `carlo-acutis` | Blessed; Young Saints & Martyrs, Modern Saints |
+| `stanislaus-kostka` ✓ | Who was St. Stanislaus Kostka? | Stanisław Kostka, Stanislas Kostka | B | P2 | `discovering-your-vocation` | Saint; Young Saints & Martyrs, Saints Throughout History |
+| `therese-of-lisieux` ✓ | Who was St. Thérèse of Lisieux? | The Little Flower, Thérèse of the Child Jesus and the Holy Face, Therese of Lisieux | B | P2 | `doctors-of-the-church` | Saint; Doctor 1997; Young Saints & Martyrs, Doctors of the Church, Modern Saints |
+| `pier-giorgio-frassati` ✓ | Who was St. Pier Giorgio Frassati? | Pier Giorgio Frassati, Man of the Beatitudes | B | P2 | `carlo-acutis` | Saint; Young Saints & Martyrs, Modern Saints |
+| `bernadette-soubirous` ✓ | Who was St. Bernadette Soubirous? | Bernadette of Lourdes, Marie-Bernarde Soubirous | B | P2 | `immaculate-conception` | Saint; Young Saints & Martyrs, The Blessed Virgin Mary, Saints Throughout History |
+| `jose-sanchez-del-rio` ✓ | Who was St. José Sánchez del Río? | José Luis Sánchez del Río, Joselito, Jose Sanchez del Rio | B | P2 | `martyrdom` | Saint; martyr; Young Saints & Martyrs, Christian Martyrs |
+| `pedro-calungsod` ✓ | Who was St. Pedro Calungsod? | Peter Calungsod, Pedro Calonsor | B | P2 | `martyrdom` | Saint; martyr; Young Saints & Martyrs, Christian Martyrs |
+| `uganda-martyrs` ✓ | Who were the Uganda Martyrs? | Sts. Charles Lwanga, Kizito and Companions, Martyrs of Uganda, Namugongo martyrs | B | P2 | `martyrdom` | Saint; martyr; Young Saints & Martyrs, Christian Martyrs; sections: St. Charles Lwanga; St. Kizito |
+| `korean-martyrs` ✓ | Who were the Korean Martyrs? | Sts. Andrew Kim Taegon, Paul Chong Hasang and Companions, Martyrs of Korea, 103 Korean Martyrs | B | P2 | `martyrdom` | Saint; martyr; Young Saints & Martyrs, Christian Martyrs; sections: St. Andrew Kim Taegon; St. Peter Yu Tae-chol |
+| `stephen-first-martyr` ✓ | Who was St. Stephen, the first martyr? | St. Stephen the Protomartyr, Stephen the Deacon | B | P2 | `martyrdom` | Saint; martyr; Christian Martyrs |
+| `polycarp-of-smyrna` ✓ | Who was St. Polycarp? | Polycarp of Smyrna | B | P2 | `martyrdom` | Saint; martyr; Christian Martyrs |
+| `perpetua-and-felicity` ✓ | Who were Sts. Perpetua and Felicity? | Perpetua and Felicitas, Martyrs of Carthage | B | P2 | `martyrdom` | Saint; martyr; Christian Martyrs; sections: St. Perpetua; St. Felicity |
+| `thomas-more-and-john-fisher` ✓ | Who were Sts. Thomas More and John Fisher? | Martyrs of the English Reformation | B | P2 | `conscience` | Saint; martyr; Christian Martyrs; sections: St. Thomas More; St. John Fisher |
+| `paul-miki-and-companions` ✓ | Who were St. Paul Miki and Companions, the Martyrs of Japan? | The 26 Martyrs of Japan, Martyrs of Nagasaki, Sts. Paul Miki and Companions | B | P2 | `martyrdom` | Saint; martyr; Christian Martyrs |
+| `maximilian-kolbe` ✓ | Who was St. Maximilian Kolbe? | Maximilian Maria Kolbe, Rajmund Kolbe | B | P2 | `martyrdom` | Saint; martyr; Christian Martyrs, Modern Saints |
+| `augustine-of-hippo` ✓ | Who was St. Augustine of Hippo? | Augustine, St. Augustine | B | P2 | `doctors-of-the-church` | Saint; Doctor 1298; Doctors of the Church, Saints Throughout History |
+| `catherine-of-siena` ✓ | Who was St. Catherine of Siena? | Caterina Benincasa, Catherine Benincasa | B | P2 | `doctors-of-the-church` | Saint; Doctor 1970; Doctors of the Church, Saints Throughout History |
+| `teresa-of-avila` ✓ | Who was St. Teresa of Ávila? | Teresa of Jesus, Teresa de Cepeda y Ahumada, Teresa of Avila | B | P2 | `doctors-of-the-church` | Saint; Doctor 1970; Doctors of the Church, Saints Throughout History |
+| `francis-of-assisi` ✓ | Who was St. Francis of Assisi? | Francesco d'Assisi, Il Poverello | B | P2 | `creation` | Saint; Saints Throughout History |
+| `teresa-of-calcutta` ✓ | Who was St. Teresa of Calcutta? | Mother Teresa, Anjezë Gonxhe Bojaxhiu, Agnes Gonxha Bojaxhiu | B | P2 | `human-life-dignity` | Saint; Modern Saints |
 
 ## 5. The Holy Mass — flagship curriculum
 
@@ -1294,3 +1348,12 @@ The original `docs/mass-curriculum.md` (removed in commit `b71232e`) was recover
 - Narration scripts, audio and scene requirements, playback segments, and the response-practice matrix: these belonged to the abandoned simulation.
 - The licensing plan for reproducing official texts: the new approach links to official texts instead (§5.8).
 - Spanish-language planning (English only for V1).
+
+## Note (2026-11-26, Batch 8)
+
+The curriculum is unchanged at 185 topics. A future Faith & Life experience has been approved as a direction only; its content map and recommended categories are in `docs/faith-and-life-plan.md`. Verification status by topic is in `docs/evidence/batch-8.md`.
+
+## Note (2026-11-26, Faith & Life Phase 3 and next milestone)
+
+The curriculum now has 197 topics: the original 185 plus twelve Faith & Life topics (§4.23). The next approved milestone is Journey to Catholicism & OCIA Companion, recorded in `docs/journey-to-catholicism-plan.md`; it reuses existing pathways and topics and is not yet implemented.
+

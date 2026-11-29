@@ -13,7 +13,7 @@ export type DirectoryItem = { resource: Resource; subjects: string[] };
 
 const control =
   "min-h-12 w-full rounded-xl border-2 border-line bg-card px-4 text-base text-ink focus:border-gold-ink focus:outline-none";
-const label = "mb-1.5 block text-[0.9375rem] font-medium text-ink";
+const label = "mb-1.5 block text-base font-medium text-ink";
 
 // Results are shown a page at a time so the list stays short on phones.
 const PAGE = 24;

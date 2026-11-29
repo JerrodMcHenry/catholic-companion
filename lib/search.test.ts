@@ -93,3 +93,15 @@ test("a leading article does not prevent an exact title match", () => {
   assert.equal(search(titles, "gospel")[0].entry.title, "Why is the Gospel treated differently from the other readings?");
   assert.equal(search(titles, "gospel acclamation")[0].entry.title, "Why do Catholics stand and sing Alleluia?");
 });
+
+test("an -ing form finds its base word, but short words are untouched", () => {
+  const idx = buildIndex([
+    entry("How to report abuse", [["child protection", WEIGHT.keyword]]),
+    entry("How do I pray?", [["prayer", WEIGHT.keyword]]),
+    entry("The King of kings", []),
+  ]);
+  assert.equal(search(idx, "abusing")[0]?.entry.title, "How to report abuse");
+  assert.equal(search(idx, "praying")[0]?.entry.title, "How do I pray?");
+  assert.equal(search(idx, "king")[0]?.entry.title, "The King of kings");
+  assert.equal(search(idx, "sing").length, 0); // "sing" is not shortened to "s"
+});

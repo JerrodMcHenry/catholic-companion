@@ -1,25 +1,23 @@
 "use client";
 
-// Site navigation: links in the header on wider screens, a bottom tab bar on phones.
+// Site navigation. Five destinations: Home, Discover, Faith & Life, Live the Faith, and Spiritual Warfare.
+// Wide screens show them in the header; narrower screens show a bottom tab bar.
+// Search and Saved are utilities that stay in the header at every width.
 // A client component only because it highlights the current section.
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-type Tab = "home" | "explore" | "search" | "saved";
+export type Section = "home" | "discover" | "life" | "live" | "warfare";
+// Which section each category and topic belongs to, built on the server from the content (see layout).
+export type SectionMap = { categories: Record<string, Section>; topics: Record<string, Section> };
 
-// shortLabel is used in the phone tab bar, where "Learn the Faith" would not fit.
-const tabs: { id: Tab; label: string; shortLabel?: string; href: string; icon: React.ReactNode }[] = [
+const tabs: { id: Section; label: string; short: React.ReactNode; href: string; icon: React.ReactNode }[] = [
+  { id: "home", label: "Home", short: "Home", href: "/", icon: <path d="M3 10.5 12 3l9 7.5M5.5 8.5V21h13V8.5M10 21v-6h4v6" /> },
   {
-    id: "home",
-    label: "Home",
-    href: "/",
-    icon: <path d="M3 10.5 12 3l9 7.5M5.5 8.5V21h13V8.5M10 21v-6h4v6" />,
-  },
-  {
-    id: "explore",
-    label: "Learn the Faith",
-    shortLabel: "Learn",
+    id: "discover",
+    label: "Discover",
+    short: "Discover",
     href: "/explore",
     icon: (
       <>
@@ -29,96 +27,151 @@ const tabs: { id: Tab; label: string; shortLabel?: string; href: string; icon: R
     ),
   },
   {
-    id: "search",
-    label: "Search",
-    href: "/search",
-    icon: (
+    id: "life",
+    label: "Faith & Life",
+    // Visible "Life"; the full name is read out and contains the visible word.
+    short: (
       <>
-        <circle cx="11" cy="11" r="7" />
-        <path d="m20.5 20.5-4.5-4.5" />
+        <span className="sr-only">Faith &amp; </span>Life
       </>
     ),
+    href: "/life",
+    icon: <path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" />,
   },
   {
-    id: "saved",
-    label: "Saved",
-    href: "/saved",
-    icon: <path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" />,
+    id: "live",
+    label: "Live the Faith",
+    // Visible "Practice"; the accessible name keeps the visible word and the destination's full name.
+    short: (
+      <>
+        Practice<span className="sr-only"> (Live the Faith)</span>
+      </>
+    ),
+    href: "/live",
+    icon: <path d="M12 2.5v4M10 4.5h4M6 21V11l6-4.5 6 4.5v10M4 21h16M10 21v-4.5a2 2 0 0 1 4 0V21" />,
+  },
+  {
+    id: "warfare",
+    label: "Spiritual Warfare",
+    short: (
+      <>
+        <span className="sr-only">Spiritual </span>Warfare
+      </>
+    ),
+    href: "/category/spiritual-warfare",
+    icon: <path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6zM12 8v7.5M9.3 10.7h5.4" />,
   },
 ];
 
-function currentTab(pathname: string): Tab {
+const searchIcon = (
+  <>
+    <circle cx="11" cy="11" r="7" />
+    <path d="m20.5 20.5-4.5-4.5" />
+  </>
+);
+const savedIcon = <path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" />;
+
+// The section a page belongs to. Journey to Catholicism (/start) and Educational Paths (/learn) sit inside Discover; Search and Saved belong to none, so no tab is marked.
+function currentSection(pathname: string, map: SectionMap): Section | null {
   if (pathname === "/") return "home";
-  if (pathname.startsWith("/search")) return "search";
-  if (pathname.startsWith("/saved")) return "saved";
-  return "explore"; // Learn the Faith, categories, topics, Start here, resources.
+  const [, first, second] = pathname.split("/");
+  if (first === "explore" || first === "start" || first === "learn" || first === "apologetics" || first === "resources") return "discover";
+  if (first === "live" || first === "find-a-parish") return "live";
+  if (first === "life") return "life";
+  if (first === "category") return map.categories[second] ?? null;
+  if (first === "topic") return map.topics[second] ?? null;
+  return null;
 }
 
-function Icon({ children }: { children: React.ReactNode }) {
+function Icon({ children, className = "size-6" }: { children: React.ReactNode; className?: string }) {
   return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      className="size-6"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
+    <svg aria-hidden="true" viewBox="0 0 24 24" className={`shrink-0 ${className}`} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
       {children}
     </svg>
   );
 }
 
-export function HeaderNav() {
-  const active = currentTab(usePathname());
+const utilities = [
+  { href: "/search", label: "Search", icon: searchIcon },
+  { href: "/saved", label: "Saved", icon: savedIcon },
+];
+
+export function HeaderNav({ map }: { map: SectionMap }) {
+  const pathname = usePathname();
+  const active = currentSection(pathname, map);
   return (
-    <nav aria-label="Main" className="hidden sm:block">
-      <ul className="flex items-center gap-1">
-        {tabs
-          .filter((tab) => tab.id !== "home") // The wordmark already links home.
-          .map((tab) => (
-            <li key={tab.id}>
-              <Link
-                href={tab.href}
-                aria-current={active === tab.id ? "page" : undefined}
-                className={`flex min-h-11 items-center gap-2 rounded-full px-4 font-medium transition-colors hover:bg-tint ${
-                  active === tab.id ? "text-accent" : "text-ink-soft"
-                }`}
-              >
-                <Icon>{tab.icon}</Icon>
-                {tab.label}
-              </Link>
-            </li>
-          ))}
-      </ul>
-    </nav>
+    <div className="flex shrink-0 items-center gap-1">
+      {/* All five destinations as text links, so the row fits on one line from 1024px; icons are used in the mobile tab bar. */}
+      <nav aria-label="Main" className="hidden lg:block">
+        <ul className="flex items-center gap-1">
+          {tabs.map((tab) => {
+              const on = active === tab.id;
+              const warfare = tab.id === "warfare";
+              return (
+                <li key={tab.id}>
+                  <Link
+                    href={tab.href}
+                    aria-current={on ? "page" : undefined}
+                    className={`flex min-h-11 items-center gap-2 rounded-full px-3 font-medium whitespace-nowrap transition-colors xl:px-4 ${
+                      on ? (warfare ? "bg-feature text-ink dark:text-feature-ink" : "bg-tint text-accent") : "text-ink-soft hover:bg-tint hover:text-ink"
+                    }`}
+                  >
+                    {tab.label}
+                  </Link>
+                </li>
+              );
+            })}
+        </ul>
+      </nav>
+      <span aria-hidden="true" className="mx-2 hidden h-6 w-px bg-line lg:block" />
+      {utilities.map((u) => {
+        const on = pathname.startsWith(u.href);
+        return (
+          <Link
+            key={u.href}
+            href={u.href}
+            prefetch={false} // Search and Saved carry the whole index; fetch them only when opened.
+            aria-current={on ? "page" : undefined}
+            className={`flex size-11 items-center justify-center gap-2 rounded-full font-medium transition-colors ${
+              on ? "bg-tint text-accent" : "text-ink-soft hover:bg-tint hover:text-ink"
+            }`}
+          >
+            <Icon className="size-6">{u.icon}</Icon>
+            <span className="sr-only">{u.label}</span>
+          </Link>
+        );
+      })}
+    </div>
   );
 }
 
-export function TabBar() {
-  const active = currentTab(usePathname());
+export function TabBar({ map }: { map: SectionMap }) {
+  const active = currentSection(usePathname(), map);
   return (
-    <nav
-      aria-label="Main"
-      className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-card pb-[env(safe-area-inset-bottom)] sm:hidden"
-    >
-      <ul className="mx-auto grid max-w-md grid-cols-4">
-        {tabs.map((tab) => (
-          <li key={tab.id}>
-            <Link
-              href={tab.href}
-              aria-current={active === tab.id ? "page" : undefined}
-              className={`flex min-h-16 flex-col items-center justify-center gap-1 text-xs ${
-                active === tab.id ? "font-semibold text-accent" : "text-ink-soft"
-              }`}
-            >
-              <Icon>{tab.icon}</Icon>
-              {tab.shortLabel ?? tab.label}
-            </Link>
-          </li>
-        ))}
+    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-card pb-[env(safe-area-inset-bottom)] lg:hidden">
+      <ul className="mx-auto grid max-w-lg grid-cols-5">
+        {tabs.map((tab) => {
+          const on = active === tab.id;
+          const warfare = tab.id === "warfare";
+          return (
+            <li key={tab.id}>
+              <Link
+                href={tab.href}
+                aria-current={on ? "page" : undefined}
+                className={`flex min-h-16 flex-col items-center justify-center gap-1 px-0.5 text-xs ${
+                  on ? (warfare ? "font-semibold text-ink dark:text-feature-ink" : "font-semibold text-accent") : "text-ink-soft"
+                }`}
+              >
+                <span
+                  className={`flex h-7 w-12 items-center justify-center rounded-full ${on ? (warfare ? "bg-feature" : "bg-tint") : ""} ${warfare ? "text-feature-ink" : ""}`}
+                >
+                  <Icon>{tab.icon}</Icon>
+                </span>
+                <span>{tab.short}</span>
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );

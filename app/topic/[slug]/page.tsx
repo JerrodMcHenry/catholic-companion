@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BackLink, CardLink, ResourceList, SectionTitle, TopicList } from "@/components/cards";
+import { CrisisNotice } from "@/components/crisis-notice";
+import { BackLink, CardLink, PdfGuide, MediaList, ResourceList, SectionTitle, TopicList } from "@/components/cards";
 import { DebateSections, Fathers } from "@/components/debate";
 import { SaveButton } from "@/components/save-button";
-import { getCategory, getTopic, massNeighbors, massSections, resourcesFor, topics, topicsFor } from "@/content";
+import { ProfileFacts, ProfileLessons, ProfilePeople, YoungMartyrNote } from "@/components/profile";
+import { Segments } from "@/components/segments";
+import { cite, getCategory, getTopic, massNeighbors, massSections, resourcesFor, topics, topicsFor } from "@/content";
 
 export const dynamicParams = false; // Unknown topics are a 404.
 
@@ -30,48 +33,92 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
   // Debate topics filed under Learn (the sacraments, the Mass, the Bible) go back to their own category.
   const back = topic.debate && category.pillar === "apologetics"
     ? { href: "/apologetics", label: "Common Questions" }
-    : { href: `/category/${category.slug}`, label: category.title };
+    : category.pillar === "life"
+      ? { href: "/life", label: "Faith & Life" } // Faith & Life topics return to the experience they came from.
+      : { href: `/category/${category.slug}`, label: category.title };
   const { catechism = [], scripture = [], documents = [] } = topic.teaching;
+  // A saint's plain name ("Carlo Acutis" for "St. Carlo Acutis") helps search but is not worth showing as another name.
+  const plainName = topic.title.replace(/^(Sts?|Bl|Ven)\. /, "");
+  const alsoKnownAs = (topic.alsoKnownAs ?? []).filter((a) => !topic.profile || a !== plainName);
   const fathers = topic.debate?.fathers;
   const massStep = massNeighbors(topic.slug);
   // Skip related questions already offered as the previous or next part of the Mass.
   const related = topicsFor(topic.related).filter((t) => t !== massStep?.previous && t !== massStep?.next);
+  // Videos and audio get their own Watch & Learn section; everything else stays in Recommended resources.
+  const isMedia = (type: string) => type === "video" || type === "podcast";
+  const media = resourcesFor(topic.resources).filter((r) => isMedia(r.type));
+  const reading = resourcesFor(topic.resources).filter((r) => !isMedia(r.type));
 
   return (
-    <article>
+    <article className="mx-auto max-w-[44rem]">
       <div className="flex items-center justify-between gap-4">
         <BackLink {...back} />
         <SaveButton kind="topic" id={topic.slug} title={topic.question} />
       </div>
-      <h1 className="mt-4 font-serif text-[2.5rem] leading-[1.1] font-semibold text-ink sm:text-5xl">
+      <h1 className="type-h1 mt-4 text-ink">
         {topic.question}
       </h1>
-      {topic.alsoKnownAs && (
+      {alsoKnownAs.length > 0 && (
         <p className="mt-3 text-ink-soft">
-          Also called: <span className="font-medium text-ink">{topic.alsoKnownAs.join(", ")}</span>
+          Also called: <span className="font-medium text-ink">{alsoKnownAs.join(", ")}</span>
         </p>
       )}
 
       <section aria-label="Short answer" className="mt-6">
-        <p className="text-lg leading-relaxed text-ink sm:text-xl">{topic.summary}</p>
+        <p className="text-[1.1875rem] leading-[1.65] text-ink sm:text-xl">
+          <Segments segments={cite(topic.summary)} />
+        </p>
+        {media.length > 0 && (
+          <a href="#watch" className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-card px-4 font-medium text-accent transition-colors hover:border-gold">
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="m10 8.5 5.5 3.5-5.5 3.5z" />
+            </svg>
+            Watch &amp; Learn ({media.length})
+          </a>
+        )}
       </section>
+
+      {topic.profile?.martyr && topic.profile.young && <YoungMartyrNote />}
+      {topic.profile && <ProfileFacts profile={topic.profile} />}
+
+      {topic.guides && (
+        <div className="mt-6 space-y-3">
+          {resourcesFor(topic.guides).map((guide) => (
+            <PdfGuide key={guide.id} resource={guide} />
+          ))}
+        </div>
+      )}
+
+      {topic.support === "crisis" && <CrisisNotice variant="brief" />}
+
+      {topic.slug === "finding-a-parish" && (
+        <div className="mt-6">
+          <CardLink href="/find-a-parish" eyebrow="Find a Parish" title="Find a Catholic church near you" description="Search by your current location, city, or postal code, with a map and directions." />
+        </div>
+      )}
 
       {topic.explanation && (
         <details className="group mt-8 rounded-2xl border border-line bg-card">
-          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 font-medium text-accent">
+          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 font-semibold text-accent hover:bg-tint">
             <span className="group-open:hidden">Learn more</span>
             <span className="hidden group-open:inline">Show less</span>
             <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 shrink-0 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="m6 9 6 6 6-6" />
             </svg>
           </summary>
-          <div className="space-y-4 px-5 pb-6 leading-relaxed text-ink">
-            {topic.explanation.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+          <div className="space-y-5 border-t border-line px-5 pt-5 pb-6 text-lg leading-[1.7] text-ink sm:px-6">
+            {topic.explanation.map((paragraph, i) => (
+              <p key={i}>
+                <Segments segments={cite(paragraph)} />
+              </p>
             ))}
           </div>
         </details>
       )}
+
+      {topic.profile && <ProfilePeople profile={topic.profile} />}
+      {topic.profile && <ProfileLessons profile={topic.profile} />}
 
       {/* The Mass overview is the hub: every part, in the order it happens. */}
       {topic.slug === MASS_HUB && (
@@ -80,7 +127,7 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
           <div className="space-y-8">
             {massSections.map(({ section, topics: parts }) => (
               <div key={section}>
-                <h3 className="mb-3 font-medium text-ink">{section}</h3>
+                <h3 className="mb-3 font-semibold text-ink">{section}</h3>
                 <ol className="space-y-3">
                   {parts.map((part) => (
                     <li key={part.slug}>
@@ -100,7 +147,7 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
           <div className="space-y-6">
             {scripture.length > 0 && (
               <div>
-                <h3 className="mb-3 font-medium text-ink">In Scripture</h3>
+                <h3 className="mb-3 font-semibold text-ink">In Scripture</h3>
                 <ul className="flex flex-wrap gap-2">
                   {scripture.map((ref) => (
                     <li key={ref.passage}>
@@ -116,7 +163,7 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
             {fathers && <Fathers fathers={fathers} />}
             {catechism.length > 0 && (
               <div>
-                <h3 className="mb-3 font-medium text-ink">Catechism of the Catholic Church</h3>
+                <h3 className="mb-3 font-semibold text-ink">Catechism of the Catholic Church</h3>
                 <ul className="flex flex-wrap gap-2">
                   {catechism.map((ref) => (
                     <li key={ref.paragraphs}>
@@ -131,7 +178,7 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
             )}
             {documents.length > 0 && (
               <div>
-                <h3 className="mb-3 font-medium text-ink">Church documents</h3>
+                <h3 className="mb-3 font-semibold text-ink">Church documents</h3>
                 <ResourceList resources={resourcesFor(documents)} />
               </div>
             )}
@@ -139,10 +186,17 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
         </section>
       )}
 
-      {topic.resources && (
+      {media.length > 0 && (
+        <section id="watch" aria-labelledby="watch-title" className="mt-12 scroll-mt-6">
+          <SectionTitle id="watch-title">Watch &amp; Learn</SectionTitle>
+          <MediaList resources={media} />
+        </section>
+      )}
+
+      {reading.length > 0 && (
         <section aria-labelledby="deeper" className="mt-12">
           <SectionTitle id="deeper">Recommended resources</SectionTitle>
-          <ResourceList resources={resourcesFor(topic.resources)} />
+          <ResourceList resources={reading} />
         </section>
       )}
 

@@ -35,7 +35,7 @@ export const sacraments: Topic[] = [
       ],
       documents: ["catechism-vatican", "sacrosanctum-concilium"],
     },
-    resources: ["ca-seven-sacraments"],
+    resources: ["ca-seven-sacraments", "video-ai-seven-sacraments", "video-ti-sacramental-causality"],
     related: ["seven-sacraments", "baptism", "what-is-the-eucharist", "mass-holy-water", "sacramentals"],
   },
   {
@@ -64,7 +64,7 @@ export const sacraments: Topic[] = [
       ],
       documents: ["catechism-vatican", "compendium-ccc"],
     },
-    resources: ["loyola-seven-sacraments", "ca-seven-sacraments"],
+    resources: ["loyola-seven-sacraments", "ca-seven-sacraments", "video-ai-seven-sacraments", "video-ciy-151-seven-sacraments"],
     related: ["what-is-a-sacrament", "baptism", "confirmation", "what-is-the-eucharist", "confession", "anointing-of-the-sick", "bishops-priests-deacons", "marriage-sacrament"],
   },
   {
@@ -80,6 +80,7 @@ export const sacraments: Topic[] = [
       "The rite: the essential sign is immersion in water, or water poured three times over the head, with the invocation of the Trinity (CCC 1239–1240). The word “baptize” comes from the Greek for “plunge”: going down into the water and rising signifies dying and rising with Christ (CCC 1214; Romans 6:3–4). The very early Christian manual called the Didache already allows pouring when there is not enough water for immersion.",
       "What it does: Baptism forgives original sin and all personal sins; it makes the baptized a “new creature,” an adopted child of God, a member of the Church, and a sharer in Christ's priesthood (CCC 1263–1268). Some effects of sin, such as illness, death, and the inclination to sin, remain as a lifelong struggle (CCC 1264).",
       "Scripture: Jesus told Nicodemus that entry into God's kingdom requires being born again of water and the Spirit (John 3:5), and he sent the apostles to baptize all nations (Matthew 28:19). On Pentecost, Peter urged the crowd to repent and to be baptized, each of them, in the name of Jesus Christ so that their sins would be forgiven (Acts 2:38).",
+      "Water and the Spirit: Karlo Broussard argues that Jesus' words to Nicodemus echo Ezekiel 36, where God promises to sprinkle clean water on his people and give them a new heart and his own Spirit, which is why Jesus expects a teacher of Israel to understand him (John 3:10; Ezekiel 36:25–27) [cite:video-broussard-baptism-saves]. Many Protestant interpreters, though not all, read “water” in John 3:5 differently, for example as natural birth or as an image for the Spirit's cleansing. The Church reads it as Baptism (CCC 1215, 1257), as Christians did early on: around 155, Justin Martyr cited Jesus' words about being born again when describing Baptism (First Apology 61).",
       "Who baptizes: ordinarily a bishop, priest, or deacon. In an emergency anyone, even someone not baptized, can baptize by pouring water and saying the Trinitarian words with the intention of doing what the Church does (CCC 1256, 1284).",
       "Is it necessary? The Church teaches that Baptism is necessary for salvation for those who have heard the Gospel and could ask for it, and it knows no other sure means. But “God has bound salvation to the sacrament of Baptism, but he himself is not bound by his sacraments”: those who die for the faith, catechumens who die before Baptism, and others who sincerely seek God without knowing the Church can be saved (CCC 1257–1260). Children who die without Baptism are entrusted to God's mercy, with hope (CCC 1261).",
       "Other Christians: Baptism with water in the name of the Trinity is recognized by the Catholic Church wherever it is validly given, and it unites all the baptized in a real, though imperfect, communion (CCC 1271).",
@@ -109,7 +110,7 @@ export const sacraments: Topic[] = [
       ],
       documents: ["canon-law-sacraments"],
     },
-    resources: ["didache", "ca-baptism-symbol-broussard", "video-broussard-baptism-saves"],
+    resources: ["video-cc-baptism", "didache", "ca-baptism-symbol-broussard", "video-broussard-baptism-saves", "justin-first-apology", "video-broussard-immersion"],
     related: ["infant-baptism", "confirmation", "seven-sacraments", "mass-holy-water", "how-to-become-catholic", "what-is-ocia"],
   },
   {
@@ -143,8 +144,8 @@ export const sacraments: Topic[] = [
       ],
       documents: ["pastoralis-actio", "canon-law-sacraments"],
     },
-    resources: ["ca-early-infant-baptism", "cyprian-letter-fidus"],
-    related: ["baptism", "confirmation", "catechumen-or-candidate", "are-catholics-christians"],
+    resources: ["ca-early-infant-baptism", "cyprian-letter-fidus", "video-schmitz-infant-baptism", "video-staples-infant-baptism"],
+    related: ["baptism", "confirmation", "catechumen-or-candidate", "are-catholics-christians", "raising-children-in-faith"],
     debate: {
       catholicPosition: {
         summary:
@@ -224,7 +225,7 @@ export const sacraments: Topic[] = [
       ],
       documents: ["canon-law-eucharist", "canon-law-eucharist"],
     },
-    resources: ["loyola-seven-sacraments", "ca-confirmation-tract", "tertullian-on-baptism", "cyril-mystagogic-3"],
+    resources: ["video-cc-confirmation", "loyola-seven-sacraments", "ca-confirmation-tract", "tertullian-on-baptism", "cyril-mystagogic-3", "video-ascension-confirmation-effects"],
     related: ["who-is-the-holy-spirit", "baptism", "seven-sacraments", "how-to-become-catholic"],
   },
   {
@@ -257,8 +258,8 @@ export const sacraments: Topic[] = [
       ],
       documents: ["sacrosanctum-concilium", "ecclesia-de-eucharistia", "usccb-real-presence"],
     },
-    resources: ["ca-christ-in-the-eucharist", "video-barron-real-presence"],
-    related: ["real-presence", "mass-as-sacrifice", "who-can-receive-communion", "what-happens-at-mass", "mass-communion"],
+    resources: ["video-cc-eucharist-101", "ca-christ-in-the-eucharist", "video-barron-real-presence", "video-pitre-passover-last-supper", "video-pitre-john-6"],
+    related: ["real-presence", "mass-as-sacrifice", "who-can-receive-communion", "what-happens-at-mass", "mass-communion", "thanking-god-for-blessings"],
   },
   {
     slug: "real-presence",
@@ -285,11 +286,14 @@ export const sacraments: Topic[] = [
     summary:
       "Catholics believe that in the Eucharist the bread and wine truly become the Body and Blood of Jesus Christ, not merely a symbol of him. Although they still look and taste like bread and wine, Christ himself is present, whole and entire: body, blood, soul, and divinity. This is why the Church calls the Eucharist “the source and summit of the Christian life.”",
     explanation: [
-      "Jesus is present to his Church in many ways: in Scripture, in prayer, in the poor, and in all the sacraments. But the Church teaches that he is present “most especially” in the Eucharist. This presence is called “real” not because the others are unreal, but because it is presence in the fullest sense: Christ is “truly, really, and substantially” present.",
+      "Jesus is present to his Church in many ways: in Scripture, in prayer, in the poor, and in all the sacraments. But the Church teaches that he is present “most especially” in the Eucharist (CCC 1373). This presence is called “real” not because the others are unreal, but because it is presence in the fullest sense: Christ is “truly, really, and substantially” present.",
       "The Council of Trent named this change transubstantiation. At the consecration, the whole substance of the bread and wine becomes the substance of Christ’s Body and Blood, while the appearances of bread and wine remain. Christ stays present as long as those appearances remain, and he is wholly present in every part.",
       "Catholics root this belief in the words of Jesus, who called himself the living bread come down from heaven and said that the bread he would give is his own flesh, given for the life of the world (John 6:51), and in his words at the Last Supper, when he called the bread his body given for his disciples (1 Corinthians 11:24). St. Paul warns that anyone who eats without recognizing the body of the Lord brings judgment on himself (1 Corinthians 11:29).",
       "Because Christ is present, Catholics genuflect toward the tabernacle, where the Eucharist is kept, spend time in prayer before it in adoration, and prepare carefully before receiving Communion.",
       "The blood of the covenant: at Sinai, Moses sealed God's covenant with sacrificial blood, sprinkling the people and calling it the blood of the covenant the Lord had made with them (Exodus 24:8). At the Last Supper, Jesus echoes those words over the cup, calling it his blood of the covenant, poured out for many (Mark 14:24).",
+      "The Jewish roots: Brant Pitre points out that the Passover was not complete when the lamb was killed; the people had to eat it (Exodus 12:8), and Paul calls Christ the Passover lamb who has been sacrificed (1 Corinthians 5:7). Pitre also notes the Jewish hope that the Messiah would bring back the manna, and argues that, to Jewish Christians, if the old manna was miraculous bread from heaven, the bread Jesus promises in its place cannot be a mere symbol, or the old would be greater than the new (John 6:49–51) [cite:pitre-jewish-roots-mass].",
+      "John 6 in context: many Protestant interpreters read the Bread of Life discourse as a call to believe, noting that Jesus first says that whoever comes to him will never hunger and whoever believes in him will never thirst (John 6:35). Catholics read the second half (John 6:51–58) as moving from believing in him to eating his flesh and drinking his blood, words his hearers took literally and which led many disciples to leave him (John 6:52, 66). Paul calls the cup a sharing in Christ's blood and the bread a sharing in his body (1 Corinthians 10:16).",
+      "The belief and the word: the conviction that the Eucharist is Christ's body and blood is attested from the early second century (see “What did the early Christians believe about the Eucharist?”). The technical term came later. The Fourth Lateran Council (1215) already used it, teaching that the bread is transubstantiated into the body by divine power, and the Council of Trent (1551) declared the change “suitably and properly called Transubstantiation” (Session 13, ch. 4; compare CCC 1376). The word names what changes, the substance, while the appearances of bread and wine remain (CCC 1374, 1376). Trent defined this solemnly, condemning anyone who denies the conversion of the whole substance of the bread and wine (Session 13, canon 2).",
     ],
     teaching: {
       catechism: [
@@ -306,7 +310,7 @@ export const sacraments: Topic[] = [
       ],
       documents: ["usccb-real-presence", "ecclesia-de-eucharistia"],
     },
-    resources: ["ca-christ-in-the-eucharist", "video-barron-real-presence"],
+    resources: ["video-cc-real-presence", "video-bith-real-presence", "ca-christ-in-the-eucharist", "video-barron-real-presence", "pitre-jewish-roots-mass", "video-barron-really-truly-present", "video-akin-john-6-63", "video-godsplaining-eucharist-doctrine", "video-pitre-john-6"],
     related: ["what-is-the-eucharist", "mass-as-sacrifice", "mass-consecration", "what-happens-at-mass", "how-to-become-catholic"],
     debate: {
       catholicPosition: {
@@ -376,6 +380,7 @@ export const sacraments: Topic[] = [
       "A memorial that makes present: in the Bible, a memorial is more than remembering. When Israel celebrated the Passover, the events of the Exodus became present to each generation. In the same way, when the Church does what Jesus commanded at the Last Supper, celebrating it in his memory (Luke 22:19), his Passover becomes present (CCC 1362–1364). The words of institution are themselves sacrificial: Jesus speaks of his Body given for his disciples and his Blood poured out for them (Luke 22:19–20; CCC 1365).",
       "The Church's offering: because the Church is Christ's Body, she is united with her Head's offering. The faithful offer their praise, sufferings, prayer, and work with Christ (CCC 1368), and the sacrifice is offered for the living and the dead (CCC 1371). This is why the Mass can be offered for an intention.",
       "Early witness: the prophet Malachi foretold that among the nations, in every place, incense and a pure offering would be brought to God's name (Malachi 1:11). The Didache, a very early Christian manual, applies that verse to the Sunday Eucharist, telling Christians to confess their sins “that your sacrifice may be pure” (Didache 14).",
+      "What made Calvary a sacrifice? Scott Hahn notes that to a first-century observer the crucifixion would have looked like a Roman execution, carried out outside the city, with no altar and no priest. At the Last Supper Jesus gave his body and called the cup the blood of the covenant, echoing Moses at Sinai (Exodus 24:8); for Hahn, this self-offering in the upper room shows that his death was not merely an execution but a sacrifice. He also notes that Paul compares the Lord's Supper with the sacrifices of the Temple and of pagan altars, each of which brings about a communion (1 Corinthians 10:16–21) [cite:hahn-eucharist-new-testament]. At the Supper Jesus gave “the supreme expression of his free offering of himself” and, “while still free,” made it the memorial of his voluntary offering to the Father (CCC 610). That offering is the same one he carried out by his death on the Cross for our salvation. The Mass makes that one sacrifice present, without repeating it (CCC 1366–1367).",
       "Where Christians differ: Protestant traditions reject the sacrifice of the Mass, but not all for the same reasons, and they understand Christ's presence in the Eucharist in different ways. Their views, with sources, and the Catholic responses are set out below.",
       "A witness from the Reformation: in 1520 Martin Luther, who rejected the idea, admitted that “there is today no more generally accepted and firmly believed opinion in the Church than this — that the mass is a good work and a sacrifice” (The Babylonian Captivity of the Church). This shows what was believed in his day; the evidence for earlier centuries comes from sources such as the Didache and the Fathers.",
     ],
@@ -397,7 +402,7 @@ export const sacraments: Topic[] = [
       ],
       documents: ["ecclesia-de-eucharistia", "trent-session-22", "sacrosanctum-concilium"],
     },
-    resources: ["stpaul-re-presentation-of-calvary", "ca-early-church-sacrifice", "didache", "luther-babylonian-captivity"],
+    resources: ["stpaul-re-presentation-of-calvary", "ca-early-church-sacrifice", "didache", "luther-babylonian-captivity", "hahn-eucharist-new-testament", "video-barron-sacrifice-covenant-banquet", "video-broussard-re-crucify", "video-pitre-passover-last-supper"],
     related: ["why-did-jesus-die", "mass-eucharistic-prayer", "real-presence", "mass-in-scripture", "mass-prayer-over-the-offerings"],
     debate: {
       catholicPosition: {
@@ -456,8 +461,8 @@ export const sacraments: Topic[] = [
       "Eucharistic Adoration is prayer before Jesus truly present in the Blessed Sacrament, either reserved in the tabernacle or displayed on the altar in a vessel called a monstrance. Because Catholics believe the consecrated Host is Christ himself, they worship him there as they would worship him in person. Anyone may come and pray quietly, including people who are not Catholic.",
     explanation: [
       "Why Catholics adore the Eucharist: Catholics believe that in the Eucharist Jesus Christ is truly present (see The Real Presence). If that is true, worship is the fitting response: “Because Christ himself is present in the sacrament of the altar, he is to be honored with the worship of adoration” (CCC 1418). St. Augustine wrote that “no one eats that flesh without first adoring it” (quoted in Sacramentum Caritatis 66).",
-      "In Scripture: those who met the risen Jesus fell down and worshiped him (Matthew 28:9), and Thomas confessed him as his Lord and his God (John 20:28). In Gethsemane Jesus asked his disciples why they could not stay awake with him even for an hour (Matthew 26:40), a scene often recalled in the custom of a “holy hour.” Adoration of the Eucharist rests on Jesus' promise that the bread he would give is his own flesh, given for the life of the world (John 6:51), and on his words at the Last Supper.",
-      "How it developed: the Eucharist was first reserved so that it could be brought to the sick and to those absent from Mass; as faith in the Real Presence deepened, the Church came to value silent adoration before the tabernacle (CCC 1379). The Church “has always offered and still offers to the sacrament of the Eucharist the cult of adoration, not only during Mass, but also outside of it,” including exposition and processions (CCC 1378). In 1264 Pope Urban IV extended the feast of Corpus Christi to the whole Church (bull Transiturus).",
+      "In Scripture: those who met the risen Jesus fell down and worshiped him (Matthew 28:9), and Thomas confessed him as his Lord and his God (John 20:28). In Gethsemane Jesus asked his disciples why they could not stay awake with him even for an hour (Matthew 26:40), a scene often recalled in the custom of a “holy hour.” Adoration of the Eucharist rests on Jesus' promise that the bread he would give is his own flesh, given so that the world may live (John 6:51), and on his words at the Last Supper.",
+      "How it developed: the Eucharist was first reserved so that it could be brought to the sick and to those absent from Mass; as faith in the Real Presence deepened, the Church came to value silent adoration before the tabernacle (CCC 1379). The Church “has always offered and still offers to the sacrament of the Eucharist the cult of adoration, not only during Mass, but also outside of it,” including exposition and processions (CCC 1378). Adoration does not replace the Mass; it flows from it: “The act of adoration outside Mass prolongs and intensifies all that takes place during the liturgical celebration itself” (Sacramentum Caritatis 66). In 1264 Pope Urban IV extended the feast of Corpus Christi to the whole Church (bull Transiturus).",
       "What to expect: you can pray before the tabernacle whenever a church is open. During exposition, a consecrated Host is placed in a monstrance on the altar, usually with candles. Some parishes close exposition with Benediction, in which hymns are sung and the priest or deacon blesses the kneeling people with the Blessed Sacrament, making the sign of the cross with the monstrance. Catholics usually kneel or genuflect; if you are not Catholic or cannot kneel, sitting quietly or a respectful bow is fine. Most of the time is spent in silence.",
       "How to pray: there is no required method. You can sit in silence, speak to Jesus in your own words, read a Gospel passage such as John 6, pray the Rosary or other prayers, or bring your worries and thanks. Pope John Paul II wrote, “It is pleasant to spend time with him, to lie close to his breast like the Beloved Disciple (cf. Jn 13:25) and to feel the infinite love present in his heart” (Ecclesia de Eucharistia 25). The Catechism adds: “Jesus awaits us in this sacrament of love” (CCC 1380).",
       "If you are not Catholic: you are welcome. Nothing is required except respect and quiet, and many people exploring Catholicism find adoration a natural place to begin praying. Receiving Communion is different; see Who can receive Communion?",
@@ -475,8 +480,8 @@ export const sacraments: Topic[] = [
       ],
       documents: ["ecclesia-de-eucharistia", "sacramentum-caritatis"],
     },
-    resources: ["ce-benediction", "ce-corpus-christi"],
-    related: ["real-presence", "what-is-the-eucharist", "how-to-pray", "mass-genuflection", "who-can-receive-communion"],
+    resources: ["ce-benediction", "ce-corpus-christi", "video-johnson-adoration", "video-ames-holy-hour"],
+    related: ["real-presence", "what-is-the-eucharist", "how-to-pray", "mass-genuflection", "who-can-receive-communion", "carlo-acutis"],
   },
   {
     slug: "who-can-receive-communion",
@@ -507,7 +512,7 @@ export const sacraments: Topic[] = [
       ],
       documents: ["usccb-communion-guidelines", "canon-law-eucharist", "canon-law-sacraments", "unitatis-redintegratio"],
     },
-    resources: ["ec-disposed-to-receive"],
+    resources: ["ec-disposed-to-receive", "video-schmitz-non-catholics-communion"],
     related: ["how-to-receive-communion", "non-catholics-at-mass", "mortal-and-venial-sin", "confession", "what-is-the-eucharist"],
     debate: {
       catholicPosition: {
@@ -565,8 +570,8 @@ export const sacraments: Topic[] = [
       "What it does: it restores us to God's grace and friendship, reconciles us with the Church, takes away the eternal punishment of mortal sin, and brings peace of conscience and strength for the Christian struggle (CCC 1468–1470, 1496).",
       "How often: Catholics must confess any serious sins at least once a year (CCC 1457; canon 989), and anyone conscious of mortal sin should go before receiving Communion. Confessing everyday faults is not strictly required but is strongly recommended, because it helps us grow (CCC 1458).",
       "The seal: a priest may never reveal, for any reason, what is told to him in confession (CCC 1467; canon 983).",
-      "When you keep falling into the same sin: the struggle does not mean you are not a real Christian. Baptism takes away sin but not the inclination to sin, which “remains in the baptized” for the struggle of Christian life (CCC 1426). Proverbs says that the righteous may fall seven times and still get up again (Proverbs 24:16), and Jesus told Peter to forgive not seven times but seventy-seven times (Matthew 18:22): God's mercy is not exhausted by repeated failure. Keep going to Confession; the Church recommends confessing even everyday faults, because it helps us “form our conscience, fight against evil tendencies, let ourselves be healed by Christ and progress in the life of the Spirit” (CCC 1458).",
-      "Growing in virtue: virtues grow “by deliberate acts and by a perseverance ever-renewed in repeated efforts” and are purified and raised by grace (CCC 1810). In practice: pray daily, avoid situations you know lead you into sin, replace bad habits with good ones, and ask for help. Paul assures believers that God is faithful and will not allow them to be tested beyond what they can bear (1 Corinthians 10:13). Responsibility can be lessened by habit, fear, and other factors (CCC 1735), so general guidance like this is not a judgment about your guilt; your confessor can help with your own situation. If worry about sin becomes constant and distressing (scrupulosity), tell your confessor and follow his guidance.",
+      "When you keep falling into the same sin: the struggle does not mean you are not a real Christian. Baptism takes away sin but not the inclination to sin, which “remains in the baptized” for the struggle of Christian life (CCC 1426). Proverbs says that the righteous may fall seven times and still get up again (Proverbs 24:16), and Jesus told Peter to forgive not seven times but seventy-seven times (Matthew 18:22): God's mercy is not exhausted by repeated failure. Keep going to Confession. Fr. Mike Schmitz tells someone who keeps confessing the same sins, “Do not avoid Confession simply because you aren’t perfect,” and suggests naming sins plainly (“I am guilty of…”) rather than describing what you are “working on” [cite:schmitz-unbreakable-habit]. He is clear that sins confessed less precisely are still forgiven; naming them plainly simply helps us change. The Church recommends confessing even everyday faults, because it helps us “form our conscience, fight against evil tendencies, let ourselves be healed by Christ and progress in the life of the Spirit” (CCC 1458).",
+      "Growing in virtue: virtues grow “by deliberate acts and by a perseverance ever-renewed in repeated efforts” and are purified and raised by grace (CCC 1810). St. Francis de Sales warned against being “angry because they have been angry”; what we need instead is “a quiet, steady, firm displeasure at our own faults,” and he suggests speaking to oneself gently after a fall: “Poor heart! so soon fallen again into the snare! Well now, rise up again bravely” (Introduction to the Devout Life, Part III, ch. 9). In practice: pray daily, avoid situations you know lead you into sin, replace bad habits with good ones, and ask for help. Paul assures believers that God is faithful and will not allow them to be tested beyond what they can bear (1 Corinthians 10:13). Responsibility can be lessened by habit, fear, and other factors (CCC 1735), so general guidance like this is not a judgment about your guilt; your confessor can help with your own situation. If worry about sin becomes constant and distressing (scrupulosity), tell your confessor and follow his guidance.",
     ],
     teaching: {
       catechism: [
@@ -591,8 +596,8 @@ export const sacraments: Topic[] = [
       ],
       documents: ["canon-law-penance", "reconciliatio-et-paenitentia"],
     },
-    resources: ["video-ascension-need-confession", "ascension-how-to-go-to-confession"],
-    related: ["how-to-go-to-confession", "why-confess-to-a-priest", "mortal-and-venial-sin", "returning-to-the-church", "anointing-of-the-sick", "temptation"],
+    resources: ["video-cc-reconciliation", "video-ascension-need-confession", "ascension-how-to-go-to-confession", "schmitz-unbreakable-habit", "desales-introduction-devout-life"],
+    related: ["how-to-go-to-confession", "why-confess-to-a-priest", "mortal-and-venial-sin", "returning-to-the-church", "anointing-of-the-sick", "temptation", "does-god-still-love-me"],
   },
   {
     slug: "why-confess-to-a-priest",
@@ -606,6 +611,7 @@ export const sacraments: Topic[] = [
     explanation: [
       "Only God forgives sins: the Catechism says so plainly (CCC 1441). When Jesus forgave the paralytic, his critics objected that only God can forgive sins (Mark 2:7), and Jesus healed the man to show that the Son of Man has authority on earth to forgive sins (Mark 2:10). The crowds then praised God for giving such authority to human beings (Matthew 9:8).",
       "Christ shared the power: on Easter evening Jesus breathed on the apostles, gave them the Holy Spirit, and told them that the sins they forgave would be forgiven and the sins they retained would be retained (John 20:22–23). To forgive or retain, the apostles had to know which sins were being confessed. Jesus also gave Peter, and then all the apostles, the power to bind and to loose (Matthew 16:19; 18:18; CCC 1444–1445). St. Paul calls this the ministry of reconciliation (2 Corinthians 5:18).",
+      "Christ's sacrifice still at work: Tim Staples points out that John writes of the blood of Jesus continuing to cleanse those who walk in the light, and that if we confess our sins God is faithful to forgive us (1 John 1:7–9), and that Paul says God entrusted to them the ministry of reconciliation (2 Corinthians 5:18). For Staples, the priest's ministry depends entirely on Christ's once-for-all sacrifice and on Christ, the one mediator, who chose to forgive through those he sent [cite:video-staples-why-confess].",
       "Handed on: bishops, as successors of the apostles, and priests, as their co-workers, exercise this ministry by virtue of Holy Orders (CCC 1461–1462). The priest is “not the master of God's forgiveness, but its servant” (CCC 1466).",
       "Sin is never only private: sin wounds the Church as well as offending God, so forgiveness includes reconciliation with the Church, which the priest represents (CCC 1440, 1443–1445). The early Christians confessed their sins in the assembly (James 5:16; Didache 4); the form of the sacrament has changed over the centuries, but its basic structure has not (CCC 1447–1448).",
       "Can't I confess directly to God? Yes, and Catholics should, every day. Perfect contrition, sorrow out of love for God, already obtains forgiveness even of mortal sins when it includes the resolution to go to Confession as soon as possible (CCC 1452). The sacrament does not compete with private prayer; it is the ordinary way Christ gives for grave sins (CCC 1484; canon 960).",
@@ -693,12 +699,12 @@ export const sacraments: Topic[] = [
     summary:
       "Prepare by asking the Holy Spirit's help and examining your conscience. In the confessional, the priest greets you; you make the Sign of the Cross, say how long it has been since your last confession, and tell him your sins, especially any serious ones. He may offer advice and gives you a penance. You express sorrow, often with an Act of Contrition, and the priest gives absolution. Afterward, do your penance.",
     explanation: [
-      "Before: pray, then examine your conscience in the light of God's word, for example the Ten Commandments, the Beatitudes, and the moral teaching of the apostles (CCC 1454). The U.S. bishops publish examinations for children, young adults, single people, and married people.",
-      "Sorrow: true contrition is sorrow for sin with the resolution not to sin again. It is best when it comes from love of God, but sorrow from fear of sin's consequences is also a gift that disposes you to be forgiven in the sacrament (CCC 1451–1453).",
-      "Telling your sins: confess all mortal sins you are aware of after a careful examination, with their kind and how many times (canon 988; CCC 1456). Confessing venial sins is recommended (canon 988 §2). If you honestly forget a sin, it is forgiven with the rest; mention it next time if it was serious. You may usually choose to kneel behind a screen or sit face to face.",
+      "Before: pray, then examine your conscience in the light of God's word, for example the Ten Commandments, the Beatitudes, and the moral teaching of the apostles (CCC 1454). The U.S. bishops publish examinations for children, young adults, single people, and married people. Examine your conscience calmly, not anxiously; if it leaves you fearful or stuck, or you think you may struggle with scrupulosity, tell the priest, who can suggest a simpler approach (see “What is Confession?”).",
+      "Sorrow: true contrition is sorrow for sin with the resolution not to sin again. It is best when it comes from love of God, but sorrow from fear of sin's consequences is also a gift that disposes you to be forgiven in the sacrament (CCC 1451–1453). Contrition is “sorrow of the soul and detestation for the sin committed, together with the resolution not to sin again” (CCC 1451); feelings of sorrow are good, but they are not the same thing. Fr. Mike Schmitz distinguishes regret, a feeling, from repentance, a decision to turn back to God; he says that feeling bad is not even a necessary step, and that “the main thing we bring to Confession is an intention to turn to God and away from sin” [cite:schmitz-do-we-need-confession].",
+      "Telling your sins: confess all mortal sins you are aware of after a careful examination, with their kind and how many times (canon 988; CCC 1456). Confessing venial sins is recommended (canon 988 §2). If you honestly forget a sin, it is forgiven with the rest; mention it next time if it was serious. Knowingly holding back a mortal sin is different: those who do so, the Church says, “place nothing before the divine goodness for remission” (CCC 1456). If that has happened, tell the priest next time, including that you held it back before, and he will help you put it right. You may usually choose to kneel behind a screen or sit face to face.",
       "The order of the rite: the priest's greeting, perhaps a short reading from Scripture, your confession, the priest's counsel and penance, your prayer of sorrow, and absolution, followed by thanksgiving (CCC 1480). In absolution the priest says, in part, “I absolve you from your sins in the name of the Father, and of the Son, and of the Holy Spirit” (CCC 1449).",
       "The penance: usually prayers or an act of charity. It helps repair the harm sin has done and unites you with Christ, who alone expiated our sins (CCC 1459–1460). If you have harmed someone, you should also do what you can to make it right.",
-      "Nervous? Priests hear confessions every week and are bound by an absolute seal of secrecy (CCC 1467). If it has been a long time or you don't remember what to say, simply tell the priest, and he will help you. The father of the prodigal son saw him coming from far away and ran to meet him (Luke 15:20).",
+      "Nervous? Priests hear confessions every week and are bound by an absolute seal of secrecy (CCC 1467). If it has been a long time or you don't remember what to say, simply tell the priest, and he will help you. The father of the prodigal son saw him coming from far away and ran to meet him (Luke 15:20). Fr. Mike Schmitz writes that going to Confession “is a sign that you haven't given up on Jesus,” and that, as a priest, he rarely, if ever, remembers the sins he hears [cite:schmitz-inside-the-confessional].",
     ],
     teaching: {
       catechism: [
@@ -714,7 +720,7 @@ export const sacraments: Topic[] = [
       ],
       documents: ["usccb-examinations-of-conscience", "canon-law-penance"],
     },
-    resources: ["ascension-how-to-go-to-confession", "video-ascension-need-confession"],
+    resources: ["ascension-how-to-go-to-confession", "video-ascension-need-confession", "schmitz-do-we-need-confession", "schmitz-inside-the-confessional", "video-ascension-how-to-go-to-confession"],
     related: ["confession", "mortal-and-venial-sin", "why-confess-to-a-priest", "how-to-receive-communion"],
   },
   {
@@ -790,8 +796,8 @@ export const sacraments: Topic[] = [
       ],
       documents: ["sacram-unctionem-infirmorum", "canon-law-orders-marriage"],
     },
-    resources: ["usccb-anointing-of-the-sick", "ca-anointing-of-the-sick"],
-    related: ["seven-sacraments", "confession", "what-is-the-eucharist", "catholic-funerals-and-grief", "what-happens-when-we-die"],
+    resources: ["video-cc-anointing", "usccb-anointing-of-the-sick", "ca-anointing-of-the-sick", "video-ciy-207-anointing", "video-ti-anointing"],
+    related: ["seven-sacraments", "confession", "what-is-the-eucharist", "catholic-funerals-and-grief", "what-happens-when-we-die", "chiara-badano"],
   },
   {
     slug: "marriage-sacrament",
@@ -808,6 +814,7 @@ export const sacraments: Topic[] = [
       "A sacrament between the baptized: the marriage covenant “between baptized persons has been raised by Christ the Lord to the dignity of a sacrament” (CCC 1601; canon 1055). For the baptized, a valid marriage is by that very fact a sacrament (canon 1055 §2).",
       "Who confers it: in the Latin Church the spouses are the ministers of the sacrament, giving it to each other by their free consent before the Church; the priest or deacon receives their consent in the Church's name, with two witnesses (CCC 1623, 1626; canon 1108). In the Eastern Churches, the priest or bishop is the minister and crowns the couple (CCC 1623).",
       "Its marks: unity, indissolubility, and openness to children are essential to marriage (CCC 1644–1652, 1664; canon 1056). A marriage between baptized persons that has been consummated can be dissolved by no human power (CCC 1640; canon 1141).",
+      "Love's own language: Archbishop Fulton Sheen observed that love itself speaks in terms of permanence: “In the language of love there are only two thoughts: you alone and always.” He also noted that “it is not love which makes them marry, but consent”: love makes a couple want to marry, but it is their vow that binds them [cite:sheen-moral-universe]. The Church teaches the same: the spouses' exchange of consent is what “makes the marriage” (CCC 1626). This does not make love unimportant. Feelings come and go, but consent is a free, lasting gift of self; married love, which involves the whole person, feelings and will alike (CCC 1643), is what that promise commits to and what the sacrament's grace is given to perfect (CCC 1641).",
       "Its grace: the sacrament strengthens the spouses to love each other faithfully, to grow in holiness together, and to welcome and raise their children (CCC 1641–1642, 1661).",
       "Why can't the Church allow divorce and remarriage? Jesus himself taught that a man who divorces his wife and marries another commits adultery against her (Mark 10:11), and he said Moses had permitted divorce because of the people's hardness of heart (Matthew 19:8). The Church therefore holds that a valid, consummated marriage between baptized persons “can never be dissolved,” and that “the Church does not have the power to contravene this disposition of divine wisdom” (CCC 1640). When a marriage was never valid, a Church tribunal can declare its nullity; see What if I've been married before?",
       "An early witness: around 110, St. Ignatius of Antioch wrote that “it becomes both men and women who marry, to form their union with the approval of the bishop, that their marriage may be according to God” (Letter to Polycarp 5).",
@@ -831,7 +838,7 @@ export const sacraments: Topic[] = [
       ],
       documents: ["canon-law-orders-marriage", "gaudium-et-spes", "familiaris-consortio"],
     },
-    resources: ["fym-marriage-as-sacrament", "ignatius-to-polycarp"],
-    related: ["seven-sacraments", "what-is-a-sacrament", "married-before-ocia"],
+    resources: ["video-cc-marriage", "fym-marriage-as-sacrament", "ignatius-to-polycarp", "sheen-moral-universe", "video-ascension-marriage-covenant"],
+    related: ["seven-sacraments", "what-is-a-sacrament", "married-before-ocia", "raising-children-in-faith", "discovering-your-vocation"],
   },
 ];

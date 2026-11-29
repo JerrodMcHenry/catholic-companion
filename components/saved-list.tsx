@@ -62,10 +62,16 @@ export function SavedList({ items }: { items: Record<string, SavedItem> }) {
           </p>
           <ul className="mt-4 space-y-3">
             <li>
-              <CardLink href="/start" title="New to Catholicism? Start here" />
+              <CardLink href="/start" title="New to Catholicism? Begin the Journey to Catholicism" />
             </li>
             <li>
-              <CardLink href="/explore" title="Learn the Faith" />
+              <CardLink href="/explore" title="Discover the Faith" />
+            </li>
+            <li>
+              <CardLink href="/live" title="Live the Catholic Faith" />
+            </li>
+            <li>
+              <CardLink href="/category/spiritual-warfare" title="Spiritual Warfare" />
             </li>
           </ul>
         </div>
@@ -76,7 +82,7 @@ export function SavedList({ items }: { items: Record<string, SavedItem> }) {
         if (!saved.length) return null;
         return (
           <section key={kind} aria-labelledby={`saved-${kind}`} className="mt-10">
-            <h2 id={`saved-${kind}`} className="mb-4 font-serif text-3xl font-semibold">
+            <h2 id={`saved-${kind}`} className="type-h2 mb-4 text-ink">
               {title}
             </h2>
             <ul className="space-y-3">
@@ -121,7 +127,7 @@ export function SavedList({ items }: { items: Record<string, SavedItem> }) {
         </p>
       )}
 
-      <p className="mt-10 text-sm text-ink-soft">Saved items are kept only in this browser, on this device.</p>
+      <p className="mt-10 text-base text-ink-soft">Saved items are kept only in this browser, on this device.</p>
     </>
   );
 }

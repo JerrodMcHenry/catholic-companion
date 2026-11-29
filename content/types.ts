@@ -2,7 +2,7 @@
 
 // The sections of Learn the Faith (route /explore). "apologetics" is the internal id of Common Questions
 // & Objections (its route is /apologetics); "resources" is linked from the page rather than shown as a section.
-export type PillarId = "discover" | "scripture" | "apologetics" | "becoming" | "mass" | "sacraments" | "live" | "spiritual-warfare" | "deeper" | "resources";
+export type PillarId = "discover" | "scripture" | "apologetics" | "becoming" | "mass" | "sacraments" | "live" | "life" | "spiritual-warfare" | "deeper" | "resources";
 
 export type Pillar = {
   id: PillarId;
@@ -21,7 +21,7 @@ export type Category = {
 // "document" is an official Catholic Church document; "source" is a primary source
 // from another tradition, used to state that tradition's views in its own words;
 // "directory" is a searchable listing, such as parish and Mass times.
-export type ResourceType = "document" | "source" | "article" | "video" | "podcast" | "book" | "course" | "directory";
+export type ResourceType = "document" | "source" | "article" | "video" | "podcast" | "book" | "course" | "directory" | "guide";
 
 // Kept here, beside the type and away from the content data, so browser code can use
 // it without pulling the whole content registry into the JavaScript bundle.
@@ -34,12 +34,13 @@ export const resourceTypeLabel: Record<ResourceType, string> = {
   book: "Book",
   course: "Course",
   directory: "Directory",
+  guide: "Printable guide",
 };
 
 // The small label shown above a resource: its type, publisher, year, and any cost or sign-up.
 export function resourceLabel(r: Resource) {
   const access = r.access === "paid" ? " · Paid" : r.access === "registration" ? " · Free with sign-up" : "";
-  return `${resourceTypeLabel[r.type]} · ${r.source}${r.year ? ` · ${r.year}` : ""}${access}`;
+  return `${resourceTypeLabel[r.type]} · ${r.presenter ? `${r.presenter} · ` : ""}${r.source}${r.year ? ` · ${r.year}` : ""}${access}`;
 }
 
 // One entry in the shared registry. Topics refer to resources by id.
@@ -52,6 +53,27 @@ export type Resource = {
   url: string;
   note?: string; // One line on what it is or why it is recommended.
   access?: "paid" | "registration"; // Omitted when the resource is free to read or watch.
+  // Video and audio only (shown in Watch & Learn on topic pages):
+  presenter?: string; // Who speaks, when verified from the publisher's own page or description.
+  duration?: string; // "9 min", from the platform's own listing.
+  review?: MediaReview; // How much of the recording's content has actually been reviewed.
+  segment?: string; // When only part is recommended: "From 12:30 to 20:05" (the URL carries the start time).
+  // Printable guides only: the file format and page count, from the publisher's file itself.
+  format?: "PDF";
+  pages?: number;
+};
+
+// How much of a recording has been reviewed. "supplementary": source, title, presenter, and relevance verified
+// from the publisher's listing, content not reviewed. "transcript": the publisher's full transcript was read.
+// "content": watched or listened to in full by a named human reviewer. "segment": only the stated segment reviewed.
+// Details of each review live in docs/evidence/. None of these is a statement of Church approval.
+export type MediaReview = "supplementary" | "transcript" | "content" | "segment";
+
+export const mediaReviewLabel: Record<MediaReview, string> = {
+  supplementary: "Supplementary · content not yet reviewed",
+  transcript: "Transcript reviewed",
+  content: "Content reviewed",
+  segment: "Reviewed segment",
 };
 
 export type Topic = {
@@ -69,8 +91,49 @@ export type Topic = {
     documents?: string[]; // Resource ids of official Church documents.
   };
   resources?: string[]; // Resource ids, best first.
+  guides?: string[]; // Printable guides (type "guide") shown near the top of the page, such as the Mass responses.
   related?: string[]; // Topic slugs.
   debate?: Debate; // Apologetics topics only.
+  support?: "crisis"; // Shows always-visible crisis guidance under the short answer (topics where people in pain often land).
+  profile?: Profile; // Saint and martyr profiles only (Mary, Saints & Martyrs). See docs/saints-and-martyrs-plan.md.
+};
+
+// The Church's titles on the way to canonization, in order. Only a verified title is ever shown.
+export type SaintStatus = "Saint" | "Blessed" | "Venerable" | "Servant of God";
+export const statusAbbreviation: Record<SaintStatus, string> = { Saint: "St.", Blessed: "Bl.", Venerable: "Ven.", "Servant of God": "Servant of God" };
+
+// A saint's profile: the facts shown in a short panel at the top of the page. Everything is verified
+// against the Dicastery for the Causes of Saints, the Vatican, or the primary sources listed in
+// docs/evidence/saints.md; anything uncertain says so in its own words ("about 13", "c. 155").
+export type Profile = {
+  status: SaintStatus; // For a shared profile, the title all of them hold.
+  lived: string; // "1991–2006"; "c. 69–155"; "Died 203"
+  ageAtDeath?: string; // Young saints only: "15"; "about 13 (sources differ)"
+  region: string;
+  era: string; // "Early Church", "Middle Ages", "Reformation era", "Modern"
+  vocation: string;
+  martyr?: boolean;
+  doctor?: string; // Year proclaimed a Doctor of the Church.
+  young?: boolean; // Belongs in Young Saints & Martyrs: holiness as a child, teenager or young adult.
+  feast: string; // "October 12"
+  honored: string; // How the Church recognized them: "Canonized 7 September 2025 by Pope Leo XIV"
+  patronage?: string; // Only patronages the Church has declared.
+  history: string; // What is documented history, what is tradition, what is uncertain.
+  lessons: string[]; // What their example teaches, and how to live it today. Shown openly, not under Learn more.
+  words?: { text: string; source: string }[]; // Authenticated words only, each traced to a primary or official source.
+  people?: ProfilePerson[]; // Shared profiles: each person named in the title gets a section with its own anchor.
+};
+
+// One line for lists: "Saint · 1991–2006 · Italy".
+export const profileLine = (p: Profile) =>
+  [p.status === "Saint" && p.people ? "Saints" : p.status, p.lived, p.region].join(" · ");
+
+export type ProfilePerson = {
+  id: string; // Anchor on the profile page, used by search: /topic/uganda-martyrs#kizito
+  name: string; // "St. Kizito"
+  alsoKnownAs?: string[]; // Other names and spellings, for search.
+  facts: string; // One line: "Died 1886, aged about 13 · Royal page"
+  story: string[];
 };
 
 // Apologetics: one debate topic can hold several opposing perspectives,

@@ -33,7 +33,7 @@ export const churchYear: Topic[] = [
       ],
       documents: ["universal-norms-liturgical-year", "sacrosanctum-concilium"],
     },
-    resources: ["usccb-liturgical-year"],
+    resources: ["usccb-liturgical-year", "video-cc-liturgical-year", "video-marian-liturgical-calendar", "video-cc-feast-days"],
     related: ["advent", "lent", "holy-week", "holy-days-of-obligation"],
   },
   {
@@ -49,7 +49,7 @@ export const churchYear: Topic[] = [
       "Two comings: “Advent has a twofold character: as a season to prepare for Christmas when Christ's first coming to us is remembered; as a season when that remembrance directs the mind and heart to await Christ's Second Coming at the end of time. Advent is thus a period for devout and joyful expectation” (Universal Norms on the Liturgical Year 39).",
       "When: Advent begins with the Sunday falling on or closest to November 30 and ends before Christmas; the days from December 17 to 24 prepare more directly for the Lord's birth (Universal Norms 40–41).",
       "Israel's hope renewed: “by sharing in the long preparation for the Saviour's first coming, the faithful renew their ardent desire for his second coming” (CCC 524). The Advent readings call us to be alert and ready (Luke 21:34–36).",
-      "In church: the priest wears violet, and rose may be worn on the Third Sunday (Gaudete Sunday). The U.S. bishops note that Advent “includes an element of penance” in preparing our hearts for the joy of Christmas, and the “O” Antiphons are sung from December 17 to 24.",
+      "In church: the priest wears violet, and rose may be worn on the Third Sunday (Gaudete Sunday). The U.S. bishops note that Advent “includes an element of penance” in preparing our hearts for the joy of Christmas. The “O” Antiphons are sung from December 17 to 23.",
       "Customs, not requirements: the Advent wreath, whose four candles mark the Sundays until Christmas, is a widespread home custom “especially in the Germanic countries and in North America” (Directory on Popular Piety 98). Other places keep customs such as the posadas (Directory 99). The Immaculate Conception (December 8) falls during Advent and is a holy day of obligation in the United States.",
     ],
     teaching: {
@@ -65,7 +65,7 @@ export const churchYear: Topic[] = [
       ],
       documents: ["universal-norms-liturgical-year", "directory-popular-piety"],
     },
-    resources: ["usccb-advent"],
+    resources: ["usccb-advent", "video-ascension-meaning-advent", "video-barron-dimensions-advent"],
     related: ["liturgical-year", "incarnation", "immaculate-conception", "holy-days-of-obligation"],
   },
   {
@@ -82,7 +82,7 @@ export const churchYear: Topic[] = [
       "With Jesus in the desert: “By the solemn forty days of Lent the Church unites herself each year to the mystery of Jesus in the desert” (CCC 540; Matthew 4:1–11).",
       "For catechumens and the baptized: Lent prepares “catechumens, through the several stages of Christian initiation; the faithful, through reminders of their own baptism and through penitential practices” (Universal Norms 27). See “What are the stages of OCIA?”",
       "Prayer, fasting, almsgiving: Scripture and the Fathers stress these three forms of penance, “which express conversion in relation to oneself, to God, and to others” (CCC 1434; Matthew 6:1–18). But Jesus' call “does not aim first at outward works … but at the conversion of the heart” (CCC 1430).",
-      "What is required: Ash Wednesday and Good Friday are days of fasting and abstinence, and the Fridays of Lent are days of abstinence; see “What are the rules for fasting and abstinence?” Giving something up, the Stations of the Cross, and other Lenten devotions are voluntary practices, not universal requirements.",
+      "What is required: in the United States, Ash Wednesday and Good Friday are days of fasting and abstinence, and the Fridays of Lent are days of abstinence; see “What are the rules for fasting and abstinence?” Giving something up, the Stations of the Cross, and other Lenten devotions are voluntary practices, not universal requirements.",
       "In church: the Alleluia is not sung from the beginning of Lent until the Easter Vigil (Universal Norms 28).",
     ],
     teaching: {
@@ -98,7 +98,7 @@ export const churchYear: Topic[] = [
       ],
       documents: ["universal-norms-liturgical-year"],
     },
-    resources: ["usccb-lent", "usccb-fast-abstinence"],
+    resources: ["usccb-lent", "usccb-fast-abstinence", "video-cc-lent"],
     related: ["ash-wednesday", "fasting-and-abstinence", "holy-week", "how-to-go-to-confession"],
   },
   {
@@ -130,7 +130,7 @@ export const churchYear: Topic[] = [
       ],
       documents: ["directory-popular-piety", "universal-norms-liturgical-year"],
     },
-    resources: ["usccb-why-ashes", "usccb-fast-abstinence"],
+    resources: ["usccb-why-ashes", "usccb-fast-abstinence", "video-cc-ash-wednesday", "video-wichita-ashes"],
     related: ["lent", "fasting-and-abstinence", "holy-days-of-obligation", "how-to-go-to-confession"],
   },
   {
@@ -162,7 +162,7 @@ export const churchYear: Topic[] = [
       ],
       documents: ["paschale-solemnitatis", "universal-norms-liturgical-year"],
     },
-    resources: [],
+    resources: ["video-cc-holy-week", "video-wichita-triduum", "video-formed-holy-week", "video-cc-good-friday"],
     related: ["easter-vigil", "why-did-jesus-die", "resurrection", "what-is-the-eucharist"],
   },
   {
@@ -194,7 +194,7 @@ export const churchYear: Topic[] = [
       ],
       documents: ["paschale-solemnitatis", "universal-norms-liturgical-year"],
     },
-    resources: ["usccb-ocia"],
+    resources: ["usccb-ocia", "video-usccb-easter-vigil", "video-springfield-easter-vigil"],
     related: ["holy-week", "how-to-become-catholic", "after-becoming-catholic", "resurrection"],
   },
   {
@@ -224,7 +224,7 @@ export const churchYear: Topic[] = [
       ],
       documents: ["canon-law-sunday", "usccb-holy-days"],
     },
-    resources: [],
+    resources: ["video-gopher-holy-days"],
     related: ["why-go-to-mass-on-sunday", "liturgical-year", "immaculate-conception", "mother-of-god"],
   },
 ];

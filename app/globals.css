@@ -1,36 +1,127 @@
 @import "tailwindcss";
 
-/* Colors are semantic tokens so the dark theme only has to swap values. */
+/* Colors are semantic tokens so the dark theme only has to swap values.
+   Readability first (2026-11-27): near-black or near-white reading text on neutral, slightly warm surfaces;
+   Marian blue for links, icons and selected states; soft yellow only for featured items and highlights.
+   Contrast ratios are recorded in docs/design-system.md. */
 @theme {
-  --color-page: #fbf7ef; /* ivory */
-  --color-card: #fffdf8;
-  --color-tint: #f3ebdd; /* cream */
-  --color-line: #e5d9c5;
-  --color-ink: #2e2622;
-  --color-ink-soft: #5c5047;
-  --color-accent: #7a2e3a; /* burgundy */
-  --color-accent-strong: #5e2029;
-  --color-on-accent: #fbf7ef;
-  --color-gold: #b08d57; /* decorative only: too light for text */
-  --color-gold-ink: #7d5f2f;
+  --color-page: #fafaf9; /* warm off-white */
+  --color-card: #ffffff;
+  --color-tint: #f4f3f0; /* warm neutral: hover and quiet panels */
+  --color-line: #e2e0db;
+  --color-ink: #171a20; /* reading text */
+  --color-ink-soft: #48515d; /* secondary text */
+  --color-accent: #2b5679; /* Marian blue: links, icons, buttons */
+  --color-accent-strong: #1f4462;
+  --color-on-accent: #ffffff;
+  --color-gold: #9db8d1; /* historical name: decorative Marian blue (borders on hover) */
+  --color-gold-ink: #2b5679; /* historical name: small labels and chevrons */
+  --color-heading: #171a20;
+  --color-well: #ebf2f8; /* faint Marian blue behind icons */
+  --color-feature: #fff3c4; /* soft yellow featured surface */
+  --color-feature-line: #ecd98a;
+  --color-feature-ink: #2b5679; /* icons and chevrons on the yellow surface */
+  --color-feature-well: #fffaea;
+  --color-feature-button: #ffe27a;
+  --color-feature-button-hover: #ffd94f;
+  --color-on-feature-button: #171a20;
 
-  --font-serif: var(--font-cormorant);
   --font-sans: var(--font-inter);
+  --font-display: var(--font-cormorant), Georgia, serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-page: #1a1613;
-    --color-card: #231e1a;
-    --color-tint: #2c2520;
-    --color-line: #3d342d;
-    --color-ink: #f3ebdd;
-    --color-ink-soft: #cbbfb0;
-    --color-accent: #e8a3ad;
-    --color-accent-strong: #f3c2c9;
-    --color-on-accent: #1a1613;
-    --color-gold: #a88a5c;
-    --color-gold-ink: #d9bc87;
+    --color-page: #121417;
+    --color-card: #1c2128;
+    --color-tint: #232a32;
+    --color-line: #313a45;
+    --color-ink: #f5f5f5;
+    --color-ink-soft: #bfc7d1;
+    --color-accent: #a9cbe8; /* Marian blue */
+    --color-accent-strong: #c9def0;
+    --color-on-accent: #121417;
+    --color-gold: #4c6a88;
+    --color-gold-ink: #a9cbe8;
+    --color-heading: #f5f5f5;
+    --color-well: #24303d;
+    --color-feature: #27241a; /* subdued warm surface */
+    --color-feature-line: #4d4730;
+    --color-feature-ink: #fff0b3; /* soft yellow for icons and small accents only */
+    --color-feature-well: #36311f;
+    --color-feature-button: #fff0b3;
+    --color-feature-button-hover: #ffe68a;
+    --color-on-feature-button: #121417;
+  }
+}
+
+/* Type scale. Cormorant Garamond (600–700) for the wordmark, page titles, major section headings, the homepage
+   message and featured Scripture; Inter for everything people read at length or operate. */
+@utility type-display {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+  @media (width >= 40rem) {
+    font-size: 4rem;
+  }
+}
+@utility type-h1 {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+  @media (width >= 40rem) {
+    font-size: 3rem;
+  }
+}
+@utility type-h2 {
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  line-height: 1.15;
+  font-weight: 700;
+  text-wrap: balance;
+  @media (width >= 40rem) {
+    font-size: 2.25rem;
+  }
+}
+@utility type-h3 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+@utility type-wordmark {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.1;
+  font-weight: 700;
+  @media (width >= 360px) {
+    font-size: 1.625rem;
+  }
+}
+@utility type-scripture {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.3;
+  font-weight: 600;
+  text-wrap: balance;
+  @media (width >= 40rem) {
+    font-size: 1.75rem;
+  }
+}
+@utility type-lead {
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  line-height: 1.3;
+  font-weight: 600;
+  text-wrap: balance;
+  @media (width >= 40rem) {
+    font-size: 1.875rem;
   }
 }
 
@@ -56,4 +147,72 @@ input[type="search"]::-webkit-search-cancel-button {
 /* Remove the default disclosure triangle; components draw their own. */
 summary::-webkit-details-marker {
   display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Find a Parish map (components/parish-map.tsx). Numbered markers match the numbered list. */
+.parish-marker {
+  display: flex;
+  width: 2rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 2px solid var(--color-card);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font: 700 0.9375rem/1 var(--font-sans);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+  cursor: pointer;
+}
+.parish-marker.is-selected {
+  width: 2.5rem;
+  height: 2.5rem;
+  background: var(--color-feature-button);
+  color: var(--color-on-feature-button);
+  border-color: var(--color-accent);
+  z-index: 2;
+}
+.parish-you {
+  display: block;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 9999px;
+  border: 3px solid #fff;
+  background: #2563eb;
+  box-shadow: 0 0 0 6px rgb(37 99 235 / 0.25);
+}
+.parish-map .maplibregl-ctrl-attrib {
+  font: 0.8125rem/1.4 var(--font-sans);
+  background: color-mix(in srgb, var(--color-card) 88%, transparent);
+  color: var(--color-ink-soft);
+}
+.parish-map .maplibregl-ctrl-attrib a {
+  color: var(--color-ink);
+}
+.parish-map .maplibregl-ctrl-group button {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+.parish-map .maplibregl-cooperative-gesture-screen {
+  font-family: var(--font-sans);
+}
+.parish-map .maplibregl-ctrl-group {
+  background: var(--color-card);
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+.parish-map .maplibregl-ctrl-group button + button {
+  border-top-color: var(--color-line);
+}
+@media (prefers-color-scheme: dark) {
+  .parish-map .maplibregl-ctrl-icon {
+    filter: invert(1);
+  }
 }

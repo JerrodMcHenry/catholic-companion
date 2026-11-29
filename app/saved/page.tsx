@@ -8,12 +8,12 @@ export const metadata: Metadata = { title: "Saved" };
 // saved is read from this browser by the list.
 export default function SavedPage() {
   return (
-    <>
-      <h1 tabIndex={-1} className="font-serif text-5xl font-semibold text-ink focus:outline-none">
+    <div className="mx-auto max-w-3xl">
+      <h1 tabIndex={-1} className="type-h1 text-ink focus:outline-none">
         Saved
       </h1>
       <p className="mt-3 leading-relaxed text-ink-soft">Topics, traditions, and resources you have saved.</p>
       <SavedList items={savableItems()} />
-    </>
+    </div>
   );
 }

@@ -33,13 +33,15 @@ export const becomingCatholic: Topic[] = [
       "The Church has welcomed new members this way since the time of the apostles: through a journey in stages that includes hearing the Gospel, turning toward God, professing the faith, Baptism, the gift of the Holy Spirit, and receiving the Eucharist.",
       "If you have never been baptized, you become a catechumen. After a time of inquiry, a period of formation, and a final preparation during Lent, you receive Baptism, Confirmation, and the Eucharist together, normally at the Easter Vigil.",
       "If you are already a baptized Christian, you are not baptized again: the Church recognizes Baptism celebrated in other Christian communities. Instead you prepare to be received into full communion, usually by making a profession of faith and receiving Confirmation and your first Communion. Your preparation takes into account what you already know and practice.",
-      "Along the way, a sponsor or godparent, a practicing Catholic, walks with you. Every parish and every person is different, so your parish will help you discern the preparation that is right for you.",
+      "Sponsors and godparents: along the way, a practicing Catholic walks with you. Church law asks that, as far as possible, someone being baptized have a sponsor (a godparent) who assists an adult in Christian initiation and helps the newly baptized live a Christian life (canon 872); there may be one sponsor, or two, one man and one woman (canon 873). Among other requirements, a sponsor is generally to be at least sixteen (unless the bishop sets another age or an exception is made), a Catholic who has been confirmed and has received the Eucharist and who leads a life of faith, not under a canonical penalty, and not the person's own parent; a baptized member of a non-Catholic ecclesial community may take part only as a witness alongside a Catholic sponsor (canon 874). Confirmation also has a sponsor, who must meet the same requirements, ideally the same person who was godparent at Baptism (canons 892–893; CCC 1311). The Catechism calls this role “a truly ecclesial function” (CCC 1255). In everyday use, “godparent” usually refers to Baptism and “sponsor” to Confirmation or to accompanying someone through OCIA, though the Code of Canon Law uses one word for both. Whether someone you have in mind can serve is for your parish to confirm.",
+      "Every parish and every person is different, so your parish will help you discern the preparation that is right for you.",
     ],
     teaching: {
       catechism: [
         { paragraphs: "1229–1233", url: ccc("__P3J") },
-        { paragraphs: "1247–1249", url: ccc("__P3K") },
+        { paragraphs: "1247–1249, 1255", url: ccc("__P3K") },
         { paragraphs: "1271", url: ccc("__P3N") },
+        { paragraphs: "1311", url: ccc("__P3T") },
       ],
       scripture: [
         { passage: "Matthew 28:19–20", url: bible("matthew/28") },
@@ -47,7 +49,7 @@ export const becomingCatholic: Topic[] = [
       ],
       documents: ["usccb-ocia"],
     },
-    resources: ["ca-ocia-guide", "video-where-do-i-start", "ascension-become-catholic"],
+    resources: ["ca-ocia-guide", "video-schmitz-why-be-catholic-rules", "video-where-do-i-start", "ascension-become-catholic", "video-cc-become-catholic-faq", "video-springfield-confirmation-sponsor"],
     related: ["what-is-ocia", "catechumen-or-candidate", "finding-a-parish", "what-happens-at-mass", "returning-to-the-church"],
   },
   {
@@ -56,13 +58,13 @@ export const becomingCatholic: Topic[] = [
     question: "What is OCIA?",
     alsoKnownAs: ["RCIA", "Order of Christian Initiation of Adults", "Rite of Christian Initiation of Adults", "Inquiry classes"],
     category: "becoming-catholic",
-    keywords: ["OCIA", "RCIA", "what does OCIA stand for", "why the name changed", "classes to become Catholic", "how long is OCIA", "inquiry", "convert classes", "adult baptism", "do I have to commit", "cost of OCIA"],
+    keywords: ["OCIA", "RCIA", "what does OCIA stand for", "why the name changed", "classes to become Catholic", "how long is OCIA", "inquiry", "convert classes", "adult baptism", "do I have to commit", "cost of OCIA", "older child baptism", "child baptized at age of reason", "OCIA for children"],
     summary:
       "OCIA, the Order of Christian Initiation of Adults, is the Church's way of welcoming adults into the Catholic faith. It is not just a class but a journey of learning, prayer, and life in a parish community, marked by liturgical rites and leading to the sacraments of Baptism, Confirmation, and the Eucharist. It was long known in English as RCIA; the new name comes from the current English translation of the ritual book.",
     explanation: [
       "Ancient roots: “From the time of the apostles, becoming a Christian has been accomplished by a journey and initiation in several stages” (CCC 1229). The Second Vatican Council restored the adult catechumenate, “comprising several distinct steps,” for the Latin Church (CCC 1232). OCIA is that restored path.",
       "More than information: the catechumenate aims to bring conversion and faith to maturity, “a formation in the whole Christian life,” including prayer, the liturgy, and charity (CCC 1248). The U.S. bishops' statutes say formation should follow the liturgical year, be rooted in Scripture and Catholic teaching, and include works of service and charity (National Statutes, Norm 6).",
-      "Who it is for: mainly adults who have never been baptized. Baptized Christians from other churches, and Catholics who were baptized but never confirmed or given First Communion, are often prepared alongside them, but their path is different; see “What's the difference between a catechumen and a candidate?”",
+      "Who it is for: mainly adults who have never been baptized. Baptized Christians from other churches, and Catholics who were baptized but never confirmed or given First Communion, are often prepared alongside them, but their path is different; see “What's the difference between a catechumen and a candidate?” Unbaptized children who have reached the age of reason (presumed at seven, canon 97) are not baptized as infants are: Church law applies the rules for adult Baptism to them (canon 852). They receive preparation suited to their age and, as adults do, normally receive Confirmation and the Eucharist when they are baptized (canon 866). Parishes organize this preparation in different ways; ask yours.",
       "How long: there is no single length for everyone. For the unbaptized, the U.S. norm is that the catechumenate itself last at least from one Easter Time to the next (National Statutes, Norm 4), usually after a period of inquiry. Baptized candidates' preparation is adapted to what they already know and live.",
       "Getting started: contact a parish. Early on, a priest, deacon, or OCIA leader will meet with you individually to hear your story and discuss anything, such as a previous marriage, that could affect your path (National Statutes, Norm 2). Asking questions does not commit you to becoming Catholic.",
     ],
@@ -77,7 +79,7 @@ export const becomingCatholic: Topic[] = [
       ],
       documents: ["usccb-nscia", "canon-law-catechumens", "usccb-ocia"],
     },
-    resources: ["ca-ocia-guide", "ascension-become-catholic"],
+    resources: ["ca-ocia-guide", "ascension-become-catholic", "video-where-do-i-start", "video-bith-how-become-catholic", "video-cc-become-catholic-older-child"],
     related: ["stages-of-ocia", "catechumen-or-candidate", "how-to-become-catholic", "finding-a-parish"],
   },
   {
@@ -106,7 +108,7 @@ export const becomingCatholic: Topic[] = [
       scripture: [{ passage: "Acts 2:37–42", url: bible("acts/2") }],
       documents: ["usccb-nscia", "canon-law-catechumens", "canon-law-sacraments"],
     },
-    resources: ["ascension-become-catholic", "ca-ocia-guide"],
+    resources: ["ascension-become-catholic", "ca-ocia-guide", "video-cc-become-catholic-unbaptized", "video-san-antonio-scrutinies"],
     related: ["what-is-ocia", "catechumen-or-candidate", "baptism", "confirmation"],
   },
   {
@@ -135,8 +137,8 @@ export const becomingCatholic: Topic[] = [
       scripture: [{ passage: "Ephesians 4:4–6", url: bible("ephesians/4") }],
       documents: ["usccb-nscia", "canon-law-catechumens", "canon-law-sacraments"],
     },
-    resources: ["ca-ocia-guide", "ascension-become-catholic"],
-    related: ["already-baptized", "stages-of-ocia", "what-is-ocia", "baptism"],
+    resources: ["ca-ocia-guide", "ascension-become-catholic", "video-helena-catechumens-candidates", "video-cc-become-catholic-unbaptized", "video-cc-become-catholic-already-baptized"],
+    related: ["already-baptized", "stages-of-ocia", "what-is-ocia", "baptism", "perpetua-and-felicity"],
   },
   {
     slug: "already-baptized",
@@ -167,7 +169,7 @@ export const becomingCatholic: Topic[] = [
       ],
       documents: ["unitatis-redintegratio", "usccb-nscia", "canon-law-sacraments"],
     },
-    resources: ["ca-ocia-guide", "ascension-become-catholic"],
+    resources: ["ca-ocia-guide", "ascension-become-catholic", "video-cc-become-catholic-already-baptized", "video-akin-baptized-twice"],
     related: ["catechumen-or-candidate", "are-catholics-christians", "sola-scriptura", "who-can-receive-communion"],
   },
   {
@@ -235,7 +237,7 @@ export const becomingCatholic: Topic[] = [
       ],
       documents: [],
     },
-    resources: ["chn-marital-struggles", "ca-spouse-family-not-catholic"],
+    resources: ["chn-marital-struggles", "ca-spouse-family-not-catholic", "ca-sharing-faith-with-parents", "video-cal-tell-parents", "video-fradd-converts-families"],
     related: ["how-to-become-catholic", "what-is-ocia", "married-before-ocia", "are-catholics-christians", "catholic-and-protestant-differences"],
   },
   {
@@ -280,10 +282,10 @@ export const becomingCatholic: Topic[] = [
       "You are welcome home, and coming back is simpler than many people expect. If you were baptized Catholic, you are still Catholic; there is no class to retake. You can come back to Sunday Mass right away. Before receiving Holy Communion again, the usual step is to go to Confession, telling the priest how long it has been. If something more is involved, such as a marriage outside the Church, talk with a priest, who will help you take the next steps.",
     explanation: [
       "Still a member: Baptism marks a person permanently (CCC 1272). Returning is a homecoming, not a new initiation. The Church calls this ongoing turning back to God “second conversion,” which is a task for every Christian (CCC 1428).",
-      "Confession: Christ gave the sacrament of Penance especially for those who, after Baptism, have fallen into grave sin and lost the grace of Baptism (CCC 1446). Deliberately missing Sunday Mass is itself grave matter (CCC 2181). In Confession, tell the priest roughly how long it has been and ask for help; he will guide you (see “How do I go to Confession?”).",
+      "Confession: Christ gave the sacrament of Penance especially for those who, after Baptism, have fallen into grave sin and lost the grace of Baptism (CCC 1446). Deliberately missing Sunday Mass is itself grave matter (CCC 2181); the priest will help you with this too. In Confession, tell the priest roughly how long it has been and ask for help; he will guide you (see “How do I go to Confession?”).",
       "Coming to Mass and receiving Communion are different steps. Everyone is welcome at Mass, so start coming now, even before Confession. Receiving Communion waits until after Confession if you are aware of serious sin (CCC 1385); until then, stay in the pew and pray, as many people do for many reasons. After Confession, you can receive again.",
       "Particular situations: if you married outside the Church, never received Confirmation, or have other questions, a priest can explain what to do, including whether a marriage can be recognized by the Church or needs a tribunal's help (CCC 1650–1651).",
-      "The father's welcome: Jesus' parable of the prodigal son describes the whole journey of conversion: leaving home, realizing what has been lost, the journey back, and the father who sees his son from far away and runs out to meet him (Luke 15:20; CCC 1439).",
+      "The father's welcome: Jesus' parable of the prodigal son describes the whole journey of conversion: leaving home, realizing what has been lost, the journey back, and the father who sees his son from far away and runs out to meet him (Luke 15:20; CCC 1439). St. Augustine, looking back on his conversion, wrote to God: “You were with me, but I was not with You… You called, and cried aloud, and forced open my deafness” (Confessions X.27).",
       "Many people return with questions or wounds, including hurt caused by others in the Church. Bringing those honestly to a priest or to God in prayer is part of the journey home.",
     ],
     teaching: {
@@ -301,8 +303,8 @@ export const becomingCatholic: Topic[] = [
       ],
       documents: ["canon-law-penance"],
     },
-    resources: ["relevant-radio-return", "catholics-come-home"],
-    related: ["how-to-go-to-confession", "returning-after-mortal-sin", "confession", "finding-a-parish", "married-before-ocia"],
+    resources: ["relevant-radio-return", "catholics-come-home", "augustine-confessions-10", "video-mercedarian-coming-back", "video-cc-become-catholic-faq", "video-schmitz-journey-back"],
+    related: ["how-to-go-to-confession", "returning-after-mortal-sin", "confession", "finding-a-parish", "married-before-ocia", "does-god-still-love-me", "augustine-of-hippo"],
   },
   {
     slug: "after-becoming-catholic",
@@ -310,7 +312,7 @@ export const becomingCatholic: Topic[] = [
     question: "What happens after I become Catholic?",
     alsoKnownAs: ["Mystagogy"],
     category: "becoming-catholic",
-    keywords: ["after OCIA", "after becoming Catholic", "mystagogy", "neophyte", "new Catholic", "what next after Easter Vigil", "precepts of the Church", "Catholic obligations", "growing in faith", "spiritual direction", "parish life", "too many rules", "precepts of the Church", "Catholic rules"],
+    keywords: ["after OCIA", "after becoming Catholic", "mystagogy", "neophyte", "new Catholic", "what next after Easter Vigil", "precepts of the Church", "Catholic obligations", "growing in faith", "spiritual direction", "parish life", "too many rules", "Catholic rules", "just became Catholic", "recently became Catholic", "newly received Catholic", "I was just received into the Church"],
     summary:
       "Becoming Catholic is a beginning, not a graduation. After the sacraments of initiation comes mystagogy, a time of reflecting on the sacraments and growing into parish life, and then a lifetime of formation. The Church asks a few things of every Catholic, such as Sunday Mass and yearly Confession, and recommends much more: daily prayer, Scripture, learning, service, and good guidance.",
     explanation: [
@@ -340,7 +342,7 @@ export const becomingCatholic: Topic[] = [
       ],
       documents: ["usccb-nscia"],
     },
-    resources: ["usccb-ocia"],
+    resources: ["usccb-ocia", "ca-focus-first-year-catholic", "video-schmitz-why-be-catholic-rules", "video-schmitz-master-basics"],
     related: ["stages-of-ocia", "why-go-to-mass-on-sunday", "how-to-pray", "finding-a-parish", "how-to-go-to-confession"],
   },
 ];

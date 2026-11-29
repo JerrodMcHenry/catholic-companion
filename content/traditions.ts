@@ -22,7 +22,7 @@ export const traditions: Tradition[] = [
       "The role of Mary and the saints",
     ],
     sources: ["westminster-confession", "formula-of-concord"],
-    resources: ["unitatis-redintegratio", "ca-scripture-and-tradition"],
+    resources: ["unitatis-redintegratio", "ca-scripture-and-tradition", "ca-horn-four-things-protestants", "video-schmitz-why-be-catholic", "video-schmitz-all-churches-same"],
     related: ["catholic-and-protestant-differences", "real-presence"],
   },
   { slug: "baptist", name: "Baptist", group: "christian", parent: "protestantism" },
@@ -50,7 +50,7 @@ export const traditions: Tradition[] = [
       "Mary and the saints",
     ],
     sources: ["nae-what-is-an-evangelical", "nae-statement-of-faith", "lausanne-covenant", "baptist-faith-message"],
-    resources: ["unitatis-redintegratio", "ca-are-catholics-christian", "ca-assurance-of-salvation", "ca-scripture-and-tradition"],
+    resources: ["unitatis-redintegratio", "ca-are-catholics-christian", "ca-assurance-of-salvation", "ca-scripture-and-tradition", "video-schmitz-straight-to-jesus", "video-akin-have-you-been-saved", "ca-broussard-once-saved"],
     related: ["catholic-and-protestant-differences", "did-jesus-found-a-church", "faith-and-works", "how-are-we-saved", "infant-baptism", "real-presence"],
   },
   {
@@ -73,7 +73,7 @@ export const traditions: Tradition[] = [
       "Some disciplines, such as the ordination of married men as priests (also the practice of the Eastern Catholic Churches)",
     ],
     sources: ["oca-orthodox-faith", "oca-holy-tradition", "oca-icons", "oca-great-schism", "oca-qa-pope-unity", "mospat-primacy-2013", "first-without-equals", "encyclical-eastern-patriarchs"],
-    resources: ["unitatis-redintegratio", "orientale-lumen", "orientalium-ecclesiarum", "common-declaration-1965", "ravenna-document", "ut-unum-sint"],
+    resources: ["unitatis-redintegratio", "orientale-lumen", "orientalium-ecclesiarum", "common-declaration-1965", "ravenna-document", "ut-unum-sint", "ca-horn-dozier-orthodoxy"],
     related: ["catholic-and-orthodox-differences", "what-is-sacred-tradition", "seven-sacraments", "real-presence", "mother-of-god"],
   },
   { slug: "oriental-orthodoxy", name: "Oriental Orthodoxy", group: "christian" },
@@ -99,7 +99,7 @@ export const traditions: Tradition[] = [
       "Baptism: not recognized as valid by the Catholic Church (2001)",
     ],
     sources: ["lds-articles-of-faith", "lds-restoration", "lds-apostasy", "lds-book-of-mormon", "lds-godhead", "lds-priesthood", "lds-eternal-life", "lds-mormons-christian"],
-    resources: ["cdf-lds-baptism", "cdf-lds-baptism-ladaria"],
+    resources: ["cdf-lds-baptism", "cdf-lds-baptism-ladaria", "ca-horn-heschmeyer-fair-mormonism"],
     related: ["what-is-the-trinity", "early-church", "apostolic-succession", "catholic-bible-books"],
   },
   {
@@ -143,7 +143,7 @@ export const traditions: Tradition[] = [
       "Scripture: the Hebrew Bible read with the rabbinic tradition, or the Old Testament read with the New",
     ],
     sources: ["mjl-shema", "chabad-thirteen-principles", "mjl-jewish-messianism", "mjl-jews-and-jesus", "mjl-orthodox-judaism", "mjl-conservative-judaism", "mjl-reform-judaism"],
-    resources: ["nostra-aetate", "gifts-and-calling"],
+    resources: ["nostra-aetate", "gifts-and-calling", "video-ciy-118-non-christians", "video-pitre-jewish-roots-eucharist"],
     related: ["who-is-jesus", "what-is-the-trinity", "what-is-the-bible", "catholic-bible-books", "mass-in-scripture", "salvation-of-non-christians"],
   },
   {
@@ -163,7 +163,7 @@ export const traditions: Tradition[] = [
       "Revelation: the Qur’an as God’s final word, or Jesus Christ as God’s definitive Word",
     ],
     sources: ["quran-4-171", "quran-112"],
-    resources: ["nostra-aetate"],
+    resources: ["nostra-aetate", "ca-broussard-muslims-same-god", "video-ciy-118-non-christians"],
     related: ["catholics-and-muslims"],
   },
   { slug: "hinduism", name: "Hinduism", group: "religion", sources: ["haf-hinduism-basics"] }, // Page after launch; sources used in launch topics.
@@ -188,7 +188,7 @@ export const traditions: Tradition[] = [
       "Whether there is life after death",
     ],
     sources: ["sep-atheism-agnosticism", "sep-problem-of-evil"],
-    resources: ["gaudium-et-spes"],
+    resources: ["gaudium-et-spes", "video-barron-why-believe-in-god"],
   },
   {
     slug: "agnosticism",
@@ -205,7 +205,7 @@ export const traditions: Tradition[] = [
       "What to make of suffering and of God’s seeming silence",
     ],
     sources: ["sep-atheism-agnosticism"],
-    resources: ["gaudium-et-spes"],
+    resources: ["gaudium-et-spes", "video-barron-faith-is-isnt", "video-barron-struggle-believe", "video-schmitz-question-faith"],
   },
   { slug: "other-worldviews", name: "Other worldviews", group: "worldview" },
 ];

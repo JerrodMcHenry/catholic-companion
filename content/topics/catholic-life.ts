@@ -68,7 +68,7 @@ export const catholicLife: Topic[] = [
       ],
       documents: ["canon-law-sunday", "paenitemini", "usccb-penance-abstinence"],
     },
-    resources: ["usccb-fast-abstinence"],
+    resources: ["usccb-fast-abstinence", "video-schmitz-reasons-fasting"],
     related: ["lent", "ash-wednesday", "holy-week", "how-to-go-to-confession"],
   },
   {
@@ -76,8 +76,9 @@ export const catholicLife: Topic[] = [
     title: "Death, Funerals, and Grief",
     question: "What do Catholics do when someone dies?",
     alsoKnownAs: ["Catholic funeral", "Funeral Mass", "Christian burial", "Order of Christian Funerals"],
+    support: "crisis",
     category: "catholic-life",
-    keywords: ["funeral", "funeral Mass", "death", "dying", "grief", "grieving", "mourning", "loss of a loved one", "burial", "cremation", "ashes", "cemetery", "wake", "praying for the dead", "All Souls", "Mass for the dead", "bereavement", "what to do when someone dies", "suicide", "someone died", "loved one died", "death in the family", "died"],
+    keywords: ["funeral", "funeral Mass", "death", "dying", "grief", "grieving", "mourning", "loss of a loved one", "my mother died", "my father died", "someone I love died", "burial", "cremation", "ashes", "cemetery", "wake", "praying for the dead", "All Souls", "Mass for the dead", "bereavement", "what to do when someone dies", "suicide", "someone died", "loved one died", "death in the family", "died"],
     summary:
       "Catholics face death with sorrow and with hope: Christ has risen, and those who die in him will rise with him. When someone dies, the Church prays for them, celebrates a funeral that commends them to God's mercy, and comforts those who mourn. Contact the parish as soon as you can, ideally before the funeral arrangements are fixed. The Church prays for the dead with hope, but it does not pronounce on the eternal destiny of any particular person.",
     explanation: [
@@ -111,6 +112,6 @@ export const catholicLife: Topic[] = [
       documents: ["ad-resurgendum-cum-christo", "canon-law-funerals", "ddf-note-on-ashes-2023"],
     },
     resources: ["usccb-bereavement-and-funerals", "augustine-confessions-9"],
-    related: ["what-happens-when-we-die", "purgatory", "heaven", "anointing-of-the-sick", "resurrection"],
+    related: ["what-happens-when-we-die", "purgatory", "heaven", "anointing-of-the-sick", "resurrection", "coping-with-grief"],
   },
 ];

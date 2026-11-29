@@ -15,7 +15,7 @@ export const prayerTopics: Topic[] = [
       "Prayer is turning our minds and hearts to God: speaking with him, listening to him, and asking him for what we need. Catholics believe God takes the first step, so prayer is above all a relationship with the Father, through Jesus Christ, in the Holy Spirit. It can be spoken or silent, with others or alone, in set words or our own.",
     explanation: [
       "A classic definition: “Prayer is the raising of one's mind and heart to God or the requesting of good things from God” (St. John Damascene, quoted in CCC 2559).",
-      "A relationship: “prayer is the living relationship of the children of God with their Father who is good beyond measure, with his Son Jesus Christ and with the Holy Spirit” (CCC 2565). God seeks us first; in the Catechism's words, “prayer is the encounter of God's thirst with ours” (CCC 2560).",
+      "A relationship: “prayer is the living relationship of the children of God with their Father who is good beyond measure, with his Son Jesus Christ and with the Holy Spirit” (CCC 2565). God seeks us first; in the Catechism's words, “prayer is the encounter of God's thirst with ours” (CCC 2560). St. Thérèse of Lisieux described it simply: “For me, prayer is a surge of the heart; it is a simple look turned toward heaven, it is a cry of recognition and of love, embracing both trial and joy” (CCC 2558).",
       "Forms of prayer: the Church names five basic forms: blessing (or adoration), petition, intercession for others, thanksgiving, and praise (CCC 2644).",
       "Expressions of prayer: the tradition knows three: vocal prayer, meditation, and contemplative prayer, which all share “the recollection of the heart” (CCC 2721). St. Teresa of Ávila called contemplative prayer “a close sharing between friends” (CCC 2709).",
       "Prayer with the Church: the Church invites the faithful to regular rhythms of prayer: daily prayers, the Liturgy of the Hours, the Sunday Eucharist, and the feasts of the liturgical year (CCC 2698, 2720). The Mass is the Church's greatest prayer, and personal prayer prepares for it and flows from it.",
@@ -37,27 +37,29 @@ export const prayerTopics: Topic[] = [
       ],
       documents: ["compendium-ccc"],
     },
-    resources: [],
-    related: ["how-to-pray", "our-father", "basic-catholic-prayers", "praying-directly-to-god"],
+    resources: ["therese-story-of-a-soul", "teresa-way-of-perfection", "benedict-rule", "video-barron-on-prayer", "video-cc-prayer", "video-schmitz-liturgy-of-hours"],
+    related: ["how-to-pray", "our-father", "basic-catholic-prayers", "praying-directly-to-god", "thanking-god-for-blessings", "unanswered-prayer"],
   },
   {
     slug: "how-to-pray",
     title: "How to Start Praying",
     question: "How do I pray?",
     alsoKnownAs: ["How to pray"],
+    support: "crisis",
     category: "prayer",
     keywords: ["how to pray", "start praying", "beginner prayer", "daily prayer", "morning prayer", "prayer routine", "distractions in prayer", "dryness in prayer", "lectio divina", "praying with Scripture", "how do I pray", "how to start praying", "learn to pray", "spiritual dryness", "prayer feels empty", "prayer feels dry", "God feels distant", "dark night", "has God abandoned me", "feel abandoned by God", "God is silent", "begin praying"],
     summary:
       "Start simply and regularly. Set aside a few minutes at a fixed time, put yourself in God's presence, speak to him honestly, and listen, especially through Scripture. Use the Church's prayers when your own words run out. Distractions and dry spells are normal; the Catechism calls prayer both a gift and a “battle.” No single method is required of every Catholic.",
     explanation: [
-      "A regular time: the Church's tradition proposes daily rhythms such as morning and evening prayer and grace before and after meals (CCC 2698). Jesus told his disciples to go into a private room, shut the door, and pray to their Father in secret (Matthew 6:6).",
+      "A regular time: the Church's tradition proposes daily rhythms such as morning and evening prayer and grace before and after meals (CCC 2698). Jesus told his disciples to go into an inner room, close the door, and pray to the Father where no one else sees (Matthew 6:6).",
       "A simple pattern (practical advice, not a rule): quiet yourself and remember that God is present; thank him; tell him honestly what is on your mind; read a short passage of Scripture slowly and ask what it says to you; end with the Our Father. Praying with Scripture this way is called lectio divina (CCC 2708).",
       "Borrowed words: when your own words run out, the Psalms and the Church's common prayers can carry you; see “What prayers do Catholics know by heart?”",
-      "Distractions: “To set about hunting down distractions would be to fall into their trap, when all that is necessary is to turn back to our heart” (CCC 2729). Dryness, when prayer feels empty, is also part of the journey (CCC 2731).",
-      "No technique guarantees results: prayer “is both a gift of grace and a determined response on our part” (CCC 2725). “There are as many paths of prayer as there are persons who pray,” and the same Spirit acts in all (CCC 2672).",
-      "Prayer and health: prayer is not a substitute for medical or mental health care. If you are struggling with persistent sadness, anxiety, or scrupulosity, speak with a doctor or counselor as well as a priest.",
-      "When prayer feels dry: sometimes prayer brings no feeling at all. The Catechism calls this dryness and describes it as “the moment of sheer faith clinging faithfully to Jesus in his agony and in his tomb” (CCC 2731). Saints such as St. John of the Cross wrote about long seasons of dryness and did not treat them as failure. Keep a simple, regular time of prayer; faithfulness matters more than feelings. Dryness sometimes has a cause that calls for conversion (CCC 2731), and sometimes it is simply part of growing. A priest or spiritual director can help you tell the difference.",
+      "Distractions: “To set about hunting down distractions would be to fall into their trap, when all that is necessary is to turn back to our heart” (CCC 2729). St. Thérèse of Lisieux admitted that she often fell asleep during meditation and her thanksgiving after Communion; instead of being distressed, she reflected that “little children are equally dear to their parents whether they are asleep or awake” (Story of a Soul, ch. 8, T. N. Taylor translation).",
+      "No technique guarantees results: prayer “is both a gift of grace and a determined response on our part” (CCC 2725). “There are as many paths of prayer as there are persons who pray,” and the same Spirit acts in all (CCC 2672). Fr. Mike Schmitz advises choosing one way to pray and staying with it for a season: “You do not have to pray in a certain way; you just need to pray” [cite:schmitz-prayer-feels-like-work].",
+      "Prayer and health: prayer is not a substitute for medical or mental health care. If you are struggling with persistent sadness, anxiety, or scrupulosity, speak with a doctor or counselor as well as a priest. If you are thinking about suicide or self-harm, please reach out now: in the United States call or text 988; elsewhere, contact your local crisis line or emergency number.",
+      "When prayer feels dry: sometimes prayer brings no feeling at all. The Catechism calls this dryness and describes it as “the moment of sheer faith clinging faithfully to Jesus in his agony and in his tomb” (CCC 2731). Saints such as St. John of the Cross wrote about long seasons of dryness and did not treat them as failure. Keep a simple, regular time of prayer; faithfulness matters more than feelings. St. Francis de Sales advised, “do not be disturbed at your dryness, however great it be,” comparing the person who prays to a courtier who comes to court with no hope of a word from the king, only to pay homage and be seen by him (Introduction to the Devout Life, Part II, ch. 9). Dryness sometimes has a cause that calls for conversion (CCC 2731), and sometimes it is simply part of growing. A priest or spiritual director can help you tell the difference.",
     ],
+    guides: ["guide-usccb-lectio-divina"],
     teaching: {
       catechism: [
         { paragraphs: "2672", url: ccc("__P9F") },
@@ -73,8 +75,8 @@ export const prayerTopics: Topic[] = [
       ],
       documents: ["compendium-ccc"],
     },
-    resources: ["usccb-daily-readings"],
-    related: ["what-is-prayer", "basic-catholic-prayers", "how-to-read-the-bible", "the-rosary", "daily-spiritual-life"],
+    resources: ["usccb-daily-readings", "schmitz-prayer-feels-like-work", "video-schmitz-prayer-beginners", "video-schmitz-distracted-prayer", "video-schmitz-dryness-prayer", "desales-introduction-devout-life", "therese-story-of-a-soul", "john-cross-dark-night", "video-ascension-lectio-divina"],
+    related: ["what-is-prayer", "basic-catholic-prayers", "how-to-read-the-bible", "the-rosary", "daily-spiritual-life", "trusting-god-when-anxious", "unanswered-prayer", "teresa-of-avila", "therese-of-lisieux"],
   },
   {
     slug: "basic-catholic-prayers",
@@ -82,13 +84,15 @@ export const prayerTopics: Topic[] = [
     question: "What prayers do Catholics know by heart?",
     alsoKnownAs: ["Common prayers", "Traditional prayers"],
     category: "prayer",
-    keywords: ["Catholic prayers", "common prayers", "basic prayers", "prayers to memorize", "Glory Be", "Apostles' Creed", "Act of Contrition", "Angelus", "Memorare", "grace before meals", "Hail Holy Queen"],
+    keywords: ["Catholic prayers", "common prayers", "basic prayers", "prayers to memorize", "Glory Be", "Apostles' Creed", "Act of Contrition", "Angelus", "Memorare", "grace before meals", "Hail Holy Queen", "act of contrition", "prayer to the Holy Spirit", "Come Holy Spirit", "Veni Creator"],
     summary:
       "Most Catholics know a handful of prayers by heart: the Sign of the Cross, the Our Father, the Hail Mary, and the Glory Be, and often the Apostles' Creed, an Act of Contrition, and grace before meals. They are a shared language of faith, used at Mass, in the Rosary, and in daily life. The Vatican's Compendium of the Catechism gives their official English and Latin texts.",
     explanation: [
       "The core prayers: the Sign of the Cross, the Our Father (taught by Jesus himself), the Hail Mary, and the Glory Be: “Glory be to the Father and to the Son and to the Holy Spirit, as it was in the beginning is now, and ever shall be world without end. Amen.” Each of the first three has its own page.",
       "Others widely known: the Apostles' Creed (a summary of the faith; see “What is the Creed?”), an Act of Contrition (said in Confession; several approved versions exist), grace before meals, the Angel of God, the Angelus, the Hail, Holy Queen, the Memorare, and Come, Holy Spirit.",
       "Official texts: Appendix A of the Compendium of the Catechism of the Catholic Church gives the common prayers in English and Latin. Wording can vary slightly between countries and translations.",
+      "An Act of Contrition: a prayer of sorrow said in Confession and at other times. The Compendium gives this traditional form: “O my God, I am heartily sorry for having offended Thee, and I detest all my sins because of thy just punishments, but most of all because they offend Thee, my God, who art all good and deserving of all my love. I firmly resolve with the help of Thy grace to sin no more and to avoid the near occasion of sin. Amen.” Other approved forms are used in the Rite of Penance, and the priest will help you in Confession if you do not know one by heart (see “How do I go to Confession?”).",
+      "A prayer to the Holy Spirit: the Church invites us to call on the Spirit “on every occasion” with the simple words “Come, Holy Spirit!” (Compendium 561). The Compendium also gives the ancient hymn Veni Creator (“Come, Creator Spirit”), which begins: “Come, Holy Spirit, Creator come, From your bright heavenly throne! Come, take possession of our souls, And make them all your own.” Prayed on your own, these are devotional prayers: you can use them freely, before prayer, study, or a decision (the Veni Creator is also sung in the Church's liturgy, for example at Pentecost). Prayers said at Mass, like the Creed and the responses, follow the approved liturgical texts (see “What does the congregation say at Mass?”).",
       "Why learn them by heart: set prayers unite Catholics across places and generations, and they are ready when our own words fail. The Catechism notes that Jesus himself taught a vocal prayer, the Our Father (CCC 2701).",
       "Words and heart: “Whether or not our prayer is heard depends not on the number of words, but on the fervor of our souls” (St. John Chrysostom, quoted in CCC 2700). See also “How do I start praying?”",
     ],
@@ -105,7 +109,7 @@ export const prayerTopics: Topic[] = [
       ],
       documents: ["compendium-ccc"],
     },
-    resources: [],
+    resources: ["video-ascension-angelus", "video-ascension-pray-divine-mercy"],
     related: ["our-father", "hail-mary", "sign-of-the-cross", "how-to-pray"],
   },
   {
@@ -140,7 +144,7 @@ export const prayerTopics: Topic[] = [
       ],
       documents: ["compendium-ccc"],
     },
-    resources: ["ec-lords-prayer"],
+    resources: ["ec-lords-prayer", "video-ascension-our-father", "video-barron-lords-prayer", "video-pitre-lead-us-not"],
     related: ["mass-lords-prayer", "what-is-prayer", "basic-catholic-prayers", "hail-mary", "spiritual-warfare"],
   },
   {
@@ -170,7 +174,7 @@ export const prayerTopics: Topic[] = [
       ],
       documents: ["rosarium-virginis-mariae", "compendium-ccc"],
     },
-    resources: ["usccb-rosary"],
+    resources: ["usccb-rosary", "video-ascension-repeat-hail-mary", "video-johnson-hail-mary-bible"],
     related: ["the-rosary", "why-honor-mary", "praying-to-saints", "mother-of-god"],
   },
   {
@@ -202,7 +206,7 @@ export const prayerTopics: Topic[] = [
       ],
       documents: [],
     },
-    resources: ["tertullian-de-corona"],
+    resources: ["tertullian-de-corona", "video-cc-sign-of-cross"],
     related: ["mass-sign-of-the-cross", "what-is-the-trinity", "mass-holy-water", "basic-catholic-prayers"],
   },
   {
@@ -218,10 +222,10 @@ export const prayerTopics: Topic[] = [
       "How to pray it (as the U.S. bishops describe it): make the Sign of the Cross; holding the crucifix, say the Apostles' Creed; then one Our Father, three Hail Marys, and the Glory Be. For each of five decades, announce a mystery (perhaps with a short Scripture reading), say the Our Father, ten Hail Marys while meditating on the mystery, and the Glory Be. Many end with the Hail, Holy Queen and a closing prayer.",
       "The mysteries: Joyful (the Annunciation, Visitation, Nativity, Presentation, and Finding in the Temple); Sorrowful (the Agony in the Garden, Scourging, Crowning with Thorns, Carrying of the Cross, and Crucifixion); Glorious (the Resurrection, Ascension, Descent of the Holy Spirit, Assumption, and Coronation of Mary); and Luminous (the Baptism of Jesus, the Wedding at Cana, the Proclamation of the Kingdom, the Transfiguration, and the Institution of the Eucharist). St. John Paul II proposed the Luminous mysteries in 2002, “left to the freedom of individuals and communities” (Rosarium Virginis Mariae 19, 21).",
       "Which day: he suggested Joyful on Monday and Saturday, Sorrowful on Tuesday and Friday, Glorious on Wednesday and Sunday, and Luminous on Thursday, adding that this “is not intended to limit a rightful freedom in personal and community prayer” (Rosarium Virginis Mariae 38).",
-      "Contemplation, not mere repetition: the Rosary is “essentially a contemplative prayer” (Directory on Popular Piety 197); “Christian prayer tries above all to meditate on the mysteries of Christ, as in lectio divina or the rosary” (CCC 2708). It grew up in medieval Western piety (CCC 2678).",
-      "Local customs: some add the prayer associated with Fatima after each decade, and closing prayers vary by local custom (Rosarium Virginis Mariae 35). The Church also esteems other approved Marian prayers and chaplets (Directory on Popular Piety 202).",
+      "Contemplation, not mere repetition: the Rosary is “essentially a contemplative prayer” (Directory on Popular Piety 197); “Christian prayer tries above all to meditate on the mysteries of Christ, as in lectio divina or the rosary” (CCC 2708). It grew up in medieval Western piety (CCC 2678). St. John Paul II wrote, “With the Rosary, the Christian people sits at the school of Mary and is led to contemplate the beauty on the face of Christ and to experience the depths of his love” (Rosarium Virginis Mariae 1).",
+      "Local customs: some add the prayer associated with Fatima after each decade, and closing prayers vary by local custom (on the closing prayers, Rosarium Virginis Mariae 35). The Church also esteems other approved Marian prayers and chaplets (Directory on Popular Piety 202).",
       "Devotions like this are recommended, not required: the Church calls such pious exercises optional, while warning against undervaluing them (Directory on Popular Piety 12).",
-      "Doesn't Jesus forbid repetitive prayer? Jesus warned against piling up empty words in prayer, as the pagans do, thinking they will be heard because they say so much (Matthew 6:7). His warning concerns trying to win God over by the number of words. Scripture also shows prayer that repeats: in Gethsemane Jesus prayed a third time using the same words (Matthew 26:44), and in heaven the living creatures cry day and night that God is holy, holy, holy (Revelation 4:8). The Catechism teaches that when a prayer is “repeated often by a humbly attentive heart, the prayer is not lost by heaping up empty phrases” (CCC 2668).",
+      "Doesn't Jesus forbid repetitive prayer? Jesus warned against piling up empty words in prayer, as the pagans do, thinking they will be heard because they say so much (Matthew 6:7). His warning concerns trying to win God over by the number of words. Tim Staples notes that in the next verses Jesus gives the disciples a prayer to say, the Our Father (Matthew 6:9–13), and that Psalm 136 repeats its refrain about God's enduring love in every one of its twenty-six verses [cite:ca-rosary-vain-repetition-staples]. Translations render the Greek verb in Matthew 6:7 as “babble,” “heap up empty phrases,” or “vain repetitions.” Scripture also shows prayer that repeats: in Gethsemane Jesus prayed a third time using the same words (Matthew 26:44), and in heaven the living creatures cry day and night that God is holy, holy, holy (Revelation 4:8). The Catechism teaches that when a prayer is “repeated often by a humbly attentive heart, the prayer is not lost by heaping up empty phrases” (CCC 2668).",
     ],
     teaching: {
       catechism: [
@@ -237,7 +241,7 @@ export const prayerTopics: Topic[] = [
       ],
       documents: ["rosarium-virginis-mariae", "directory-popular-piety"],
     },
-    resources: ["usccb-rosary", "ca-how-to-pray-the-rosary", "ca-rosary-vain-repetition-staples"],
+    resources: ["usccb-rosary", "ca-how-to-pray-the-rosary", "ca-rosary-vain-repetition-staples", "video-cc-rosary", "video-barron-how-to-pray-rosary", "video-ascension-pray-rosary", "video-ascension-repetition-prayer", "video-akin-rosary-vain-repetition"],
     related: ["hail-mary", "our-father", "why-honor-mary", "who-is-mary"],
   },
 ];

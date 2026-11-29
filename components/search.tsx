@@ -6,6 +6,8 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { CardLink } from "@/components/cards";
+import { CrisisNotice } from "@/components/crisis-notice";
+import { crisisResults, isCrisisQuery } from "@/lib/crisis";
 import { buildIndex, search, type SearchEntry, type SearchKind, type SearchResult } from "@/lib/search";
 
 const groupTitles: Record<SearchKind, string> = {
@@ -59,8 +61,10 @@ export function Search({ entries }: { entries: SearchEntry[] }) {
   const input = useRef<HTMLInputElement>(null);
   const index = useMemo(() => buildIndex(entries), [entries]);
   const deferred = useDeferredValue(query); // Keeps typing smooth while results update.
-  const results = useMemo(() => search(index, deferred), [index, deferred]);
   const hasQuery = deferred.trim().length > 0;
+  const crisis = hasQuery && isCrisisQuery(deferred);
+  // Under crisis guidance only suitable pages are listed (lib/crisis.ts: crisisResults); otherwise all results.
+  const results = useMemo(() => crisisResults(deferred, search(index, deferred)), [index, deferred]);
 
   // Keep the URL shareable, and restore the query when returning with Back. Updated after
   // a short pause, because browsers throttle pages that rewrite the URL on every keystroke.
@@ -115,12 +119,14 @@ export function Search({ entries }: { entries: SearchEntry[] }) {
         )}
       </form>
 
+      {crisis && <CrisisNotice variant="full" />}
+
       <p role="status" className="mt-4 min-h-6 text-ink-soft">
         {hasQuery && results.length > 0 && `${results.length} ${results.length === 1 ? "result" : "results"}`}
-        {hasQuery && results.length === 0 && <span className="sr-only">No results</span>}
+        {hasQuery && results.length === 0 && !crisis && <span className="sr-only">No results</span>}
       </p>
 
-      {hasQuery && results.length === 0 && (
+      {hasQuery && results.length === 0 && !crisis && (
         <div className="mt-2 rounded-2xl bg-tint px-5 py-5 leading-relaxed">
           <p className="font-medium">No results for “{deferred.trim()}”.</p>
           <p className="mt-1 text-ink-soft">
@@ -133,7 +139,7 @@ export function Search({ entries }: { entries: SearchEntry[] }) {
       {hasQuery &&
         group(results).map(([kind, items]) => (
           <section key={kind} aria-labelledby={`results-${kind}`} className="mt-8">
-            <h2 id={`results-${kind}`} className="mb-3 font-serif text-2xl font-semibold">
+            <h2 id={`results-${kind}`} className="type-h3 mb-3 text-ink">
               {groupTitles[kind]}
             </h2>
             <ul className="space-y-3">
@@ -152,9 +158,21 @@ export function Search({ entries }: { entries: SearchEntry[] }) {
           </section>
         ))}
 
-      {(!hasQuery || results.length === 0) && (
+      {/* Always reachable, even when a search is not recognized as a crisis. */}
+      {hasQuery && !crisis && (
+        <p className="mt-10 text-base text-ink-soft">
+          Need urgent help? In the United States, call or text{" "}
+          <a href="tel:988" className="font-medium text-accent underline underline-offset-2">988</a>; elsewhere, visit{" "}
+          <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer" className="font-medium text-accent underline underline-offset-2">
+            findahelpline.com
+          </a>
+          .
+        </p>
+      )}
+
+      {(!hasQuery || (results.length === 0 && !crisis)) && (
         <section aria-labelledby="try" className="mt-8">
-          <h2 id="try" className="mb-3 font-serif text-2xl font-semibold">
+          <h2 id="try" className="type-h3 mb-3 text-ink">
             Try searching for
           </h2>
           <ul className="flex flex-wrap gap-2">

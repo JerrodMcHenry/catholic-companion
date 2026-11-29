@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { SaveButton } from "@/components/save-button";
-import { resourceLabel, type Resource, type Topic } from "@/content/types";
+import { mediaReviewLabel, profileLine, resourceLabel, resourceTypeLabel, type Resource, type Topic } from "@/content/types";
 
 const card =
-  "flex min-h-16 items-center gap-4 rounded-2xl border border-line bg-card px-5 py-4 transition-colors hover:border-gold";
+  "flex min-h-14 items-center gap-3 rounded-xl border border-line bg-card px-4 py-3 transition-colors hover:border-gold hover:bg-tint sm:gap-4 sm:px-5";
 
 const icon = { "aria-hidden": true, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
@@ -15,18 +15,26 @@ type CardLinkProps = {
   description?: string;
   eyebrow?: string; // Small label above the title: what kind of thing this is.
   external?: boolean; // External links open in a new tab so the reader keeps their place.
+  icon?: React.ReactNode; // Optional line-icon paths (24×24), drawn in the accent color before the title.
 };
 
 // A link drawn as a card. Used for topics, categories, resources, and search results.
-export function CardLink({ href, title, description, eyebrow, external }: CardLinkProps) {
+export function CardLink({ href, title, description, eyebrow, external, icon: glyph }: CardLinkProps) {
   const body = (
     <>
+      {glyph && (
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-well text-accent">
+          <svg {...icon} strokeWidth={1.7} className="size-6">
+            {glyph}
+          </svg>
+        </span>
+      )}
       <span className="flex-1">
         {eyebrow && (
-          <span className="mb-1 block text-xs font-semibold tracking-wider text-gold-ink uppercase">{eyebrow}</span>
+          <span className="mb-1 block text-[0.8125rem] font-semibold tracking-wide text-gold-ink uppercase">{eyebrow}</span>
         )}
         <span className="block font-medium text-ink">{title}</span>
-        {description && <span className="mt-1 block text-[0.9375rem] leading-snug text-ink-soft">{description}</span>}
+        {description && <span className="mt-0.5 block text-base leading-snug text-ink-soft">{description}</span>}
         {external && <span className="sr-only">(opens in a new tab)</span>}
       </span>
       {external ? (
@@ -56,7 +64,7 @@ export function TopicList({ topics }: { topics: Topic[] }) {
     <ul className="space-y-3">
       {topics.map((topic) => (
         <li key={topic.slug}>
-          <CardLink href={`/topic/${topic.slug}`} title={topic.question} />
+          <CardLink href={`/topic/${topic.slug}`} title={topic.question} eyebrow={topic.profile && profileLine(topic.profile)} />
         </li>
       ))}
     </ul>
@@ -84,6 +92,84 @@ export function ResourceList({ resources }: { resources: Resource[] }) {
   );
 }
 
+// Watch & Learn: videos and audio, with who presents them, where they are published, how long they run,
+// and how much of their content has been reviewed. Links go to the original recording; nothing is embedded.
+// compact: inside a narrow panel (the homepage answers), the decorative play icon is hidden on phones to give the text room.
+export function MediaList({ resources, compact = false }: { resources: Resource[]; compact?: boolean }) {
+  return (
+    <ul className="space-y-3">
+      {resources.map((r) => (
+        <li key={r.id} className="flex gap-2">
+          <a href={r.url} target="_blank" rel="noopener noreferrer" className={`${card} min-w-0 flex-1`}>
+            <span className={`${compact ? "hidden sm:flex" : "flex"} size-10 shrink-0 items-center justify-center rounded-lg bg-well text-accent`}>
+              <svg {...icon} strokeWidth={1.7} className="size-6">
+                {r.type === "podcast" ? (
+                  <path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1zm16 0h-3v6h2a1 1 0 0 0 1-1z" />
+                ) : (
+                  <>
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="m10 8.5 5.5 3.5-5.5 3.5z" />
+                  </>
+                )}
+              </svg>
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="mb-1 block text-[0.8125rem] font-semibold tracking-wide text-gold-ink uppercase">
+                {[resourceTypeLabel[r.type], r.presenter, r.source !== r.presenter && r.source, r.duration].filter(Boolean).join(" · ")}
+              </span>
+              <span className="block font-medium text-ink">{r.title}</span>
+              {r.note && <span className="mt-0.5 block text-base leading-snug text-ink-soft">{r.note}</span>}
+              {r.review && (
+                <span className="mt-1.5 block text-base text-ink-soft">
+                  {mediaReviewLabel[r.review]}
+                  {r.segment && `: ${r.segment}`}
+                </span>
+              )}
+              <span className="sr-only">(opens in a new tab)</span>
+            </span>
+            <svg {...icon} className="size-5 shrink-0 text-gold-ink">
+              <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+            </svg>
+          </a>
+          <SaveButton kind="resource" id={r.id} title={r.title} compact />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// A printable guide (such as the Mass responses): a prominent card with a document icon, the format and page count,
+// the publisher, a short purpose, and a clear "Open PDF guide" action. It links to the publisher's own file.
+export function PdfGuide({ resource: r }: { resource: Resource }) {
+  return (
+    <div className="flex gap-2">
+      <a href={r.url} target="_blank" rel="noopener noreferrer" className="flex min-w-0 flex-1 flex-col gap-3 rounded-2xl border border-feature-line bg-feature p-4 transition-colors hover:bg-feature-well sm:flex-row sm:items-center sm:gap-4 sm:p-5">
+        <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-feature-well text-feature-ink">
+          <svg {...icon} strokeWidth={1.7} className="size-7">
+            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+            <path d="M14 3v5h5M9 13h6M9 17h6" />
+          </svg>
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="mb-1 block text-[0.8125rem] font-semibold tracking-wide text-feature-ink uppercase">
+            {[r.format, r.pages && `${r.pages} pages`, r.source].filter(Boolean).join(" · ")}
+          </span>
+          <span className="block text-lg leading-snug font-semibold text-ink">{r.title}</span>
+          {r.note && <span className="mt-1 block text-base leading-snug text-ink-soft">{r.note}</span>}
+        </span>
+        <span className="inline-flex min-h-11 shrink-0 items-center gap-2 self-start rounded-full bg-accent px-4 font-medium text-on-accent sm:self-center">
+          Open PDF guide
+          <svg {...icon} className="size-4">
+            <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+          </svg>
+          <span className="sr-only">(opens the PDF in a new tab)</span>
+        </span>
+      </a>
+      <SaveButton kind="resource" id={r.id} title={r.title} compact />
+    </div>
+  );
+}
+
 export function BackLink({ href, label }: { href: string; label: string }) {
   return (
     <Link
@@ -101,8 +187,65 @@ export function BackLink({ href, label }: { href: string; label: string }) {
 // Section heading used inside pages.
 export function SectionTitle({ id, children }: { id?: string; children: React.ReactNode }) {
   return (
-    <h2 id={id} className="mb-4 font-serif text-3xl font-semibold text-ink">
+    <h2 id={id} className="type-h2 mb-4 text-ink">
       {children}
     </h2>
+  );
+}
+
+type GuideCardProps = {
+  href: string;
+  title: string;
+  description?: string;
+  icon: React.ReactNode; // Line-icon paths (24×24).
+  links?: { href: string; label: string }[]; // A few direct links to the most-needed topics in this area.
+  feature?: boolean; // Soft-yellow Spiritual Warfare styling.
+  level?: 2 | 3;
+};
+
+// A destination card for the landing pages: an icon, a title and short description that link to the area,
+// and optional quick links below it so the most-needed topics are one step away.
+export function GuideCard({ href, title, description, icon: glyph, links, feature, level = 3 }: GuideCardProps) {
+  const Heading = `h${level}` as const;
+  return (
+    <div className={`flex h-full flex-col rounded-2xl border ${feature ? "border-feature-line bg-feature" : "border-line bg-card"}`}>
+      <Link
+        href={href}
+        className={`flex flex-1 items-center gap-3 p-4 transition-colors sm:gap-4 ${links?.length ? "rounded-t-2xl" : "rounded-2xl"} ${
+          feature ? "hover:bg-feature-well" : "hover:bg-tint"
+        }`}
+      >
+        <span
+          className={`flex size-10 shrink-0 items-center justify-center rounded-lg ${feature ? "bg-feature-well text-feature-ink" : "bg-well text-accent"}`}
+        >
+          <svg {...icon} strokeWidth={1.7} className="size-6">
+            {glyph}
+          </svg>
+        </span>
+        <div className="flex-1">
+          <Heading className="text-lg leading-snug font-semibold text-ink">{title}</Heading>
+          {description && <p className="mt-0.5 text-base leading-snug text-ink-soft">{description}</p>}
+        </div>
+        <svg {...icon} className={`size-5 shrink-0 ${feature ? "text-feature-ink" : "text-gold-ink"}`}>
+          <path d="m9 6 6 6-6 6" />
+        </svg>
+      </Link>
+      {links && links.length > 0 && (
+        <ul className={`flex flex-wrap gap-2 border-t px-4 pt-3 pb-4 ${feature ? "border-feature-line" : "border-line"}`}>
+          {links.map((l) => (
+            <li key={l.href}>
+              <Link
+                href={l.href}
+                className={`inline-flex min-h-11 items-center rounded-full border bg-page px-3.5 text-base font-medium transition-colors ${
+                  feature ? "border-feature-line text-accent hover:border-accent" : "border-line text-accent hover:border-gold"
+                }`}
+              >
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }

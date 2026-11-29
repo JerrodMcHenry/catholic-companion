@@ -14,7 +14,7 @@ const authorityLabel: Record<Authority, string> = {
 };
 
 function AuthorityNote({ authority }: { authority: Authority }) {
-  return <p className="mt-3 text-sm font-medium text-gold-ink">{authorityLabel[authority]}</p>;
+  return <p className="mt-3 text-[0.9375rem] font-medium text-gold-ink">{authorityLabel[authority]}</p>;
 }
 
 const externalLink = "font-medium text-accent underline decoration-line underline-offset-4 hover:decoration-accent";
@@ -32,7 +32,7 @@ export function DebateSections({ debate }: { debate: Debate }) {
     <section aria-labelledby="objections" className="mt-12">
       <details className="group rounded-2xl border border-line bg-card">
         <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-4">
-          <span id="objections" className="font-serif text-2xl font-semibold text-ink">
+          <span id="objections" className="type-h3 text-ink">
             Common objections and Catholic responses
           </span>
           {chevron}
@@ -47,7 +47,7 @@ export function DebateSections({ debate }: { debate: Debate }) {
             const tradition = getTradition(p.tradition)!;
             return (
               <div key={p.tradition}>
-                <h3 className="-my-1 font-serif text-xl font-semibold">
+                <h3 className="-my-1 text-lg font-semibold text-ink">
                   <Link href={`/apologetics/${tradition.slug}`} className="inline-flex min-h-11 items-center text-accent hover:underline">
                     {tradition.name}
                   </Link>
@@ -73,7 +73,7 @@ export function DebateSections({ debate }: { debate: Debate }) {
                     </li>
                   ))}
                 </ul>
-                <h4 className="mt-4 text-sm font-semibold tracking-wider text-gold-ink uppercase">In their own words</h4>
+                <h4 className="mt-4 text-[0.8125rem] font-semibold tracking-wide text-gold-ink uppercase">In their own words</h4>
                 <ul className="mt-1 space-y-1">
                   {resourcesFor(p.sources).map((r) => (
                     <li key={r.id}>
@@ -102,11 +102,11 @@ export function Fathers({ fathers }: { fathers: NonNullable<Debate["fathers"]> }
         {fathers.map((f) => (
           <li key={f.url} className="rounded-2xl border border-line px-5 py-4">
             <p className="font-medium">{f.name}</p>
-            <a href={f.url} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center text-[0.9375rem] ${externalLink}`}>
+            <a href={f.url} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center text-base ${externalLink}`}>
               {f.work}
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
-            <p className="text-[0.9375rem] leading-snug text-ink-soft">{f.note}</p>
+            <p className="text-base leading-snug text-ink-soft">{f.note}</p>
           </li>
         ))}
       </ul>

@@ -16,9 +16,10 @@ export const creationTopics: Topic[] = [
     explanation: [
       "Out of love, not need: God created all things “not to increase his glory, but to show it forth and to communicate it” (St. Bonaventure, quoted in CCC 293). The world is not the product of necessity or chance; it comes from God's free will to share his being, wisdom, and goodness (CCC 295).",
       "To know and love God: the human person is the only visible creature “able to know and love his creator” and “the only creature on earth that God has willed for himself” (CCC 356). In the Catechism's words, “God put us in the world to know, to love, and to serve him, and so to come to paradise” (CCC 1721).",
+      "Free, so that we can love: God created us free, so that we might “of [our] own accord seek [our] Creator” (CCC 1730). In The Moral Universe (1936), Archbishop Fulton Sheen asked why God made a world in which we can fail. He answered that God could have made a world in which everything acts by necessity, the way fire is hot and ice is cold, but chose instead to make free persons, so that character and virtue could grow and their allegiance to him could be freely given, even though that same freedom makes refusal possible. In his words, “It is only the man who has the possibility of saying ‘no’ who can have so much charm in his heart when he says ‘yes’” [cite:sheen-moral-universe].",
       "A restless heart: “The desire for God is written in the human heart, because man is created by God and for God” (CCC 27). St. Augustine prayed, “You have made us for Yourself, and our hearts are restless until they rest in You” (Confessions 1.1).",
-      "Dignity: because we are made in God's image, each person “is not just something, but someone,” capable of knowing himself, giving himself freely, and entering into communion with others and with God (CCC 357).",
-      "Fulfillment: the purpose of life is fully revealed in Jesus Christ, who calls us to share the life of the Trinity forever (CCC 1721). See “What is heaven?”",
+      "Dignity: because we are made in God's image, each person “is not just something, but someone,” capable of knowing himself, giving himself freely, and entering into communion with others and with God (CCC 357). Writing in 1941, when dictatorships were denying human rights, Sheen put it simply: “Each person has a value because God made him, not because the State recognizes him” [cite:sheen-declaration-of-dependence].",
+      "Fulfillment: the purpose of life is fully revealed in Jesus Christ, who calls us to share the life of the Trinity forever (CCC 1721). Fr. Mike Schmitz draws out what this means for each person: God knows why you are alive, and “God loves you better than you love yourself,” so the life you were made for is the one God wants for you, and you can trust him [cite:schmitz-purpose-in-life]. See “What is heaven?”",
     ],
     teaching: {
       catechism: [
@@ -26,6 +27,7 @@ export const creationTopics: Topic[] = [
         { paragraphs: "293–295", url: ccc("__P19") },
         { paragraphs: "356–357", url: ccc("__P1B") },
         { paragraphs: "1721", url: ccc("__P5K") },
+        { paragraphs: "1730", url: ccc("__P5M") },
       ],
       scripture: [
         { passage: "Genesis 1:26–31", url: bible("genesis/1") },
@@ -34,8 +36,8 @@ export const creationTopics: Topic[] = [
       ],
       documents: ["gaudium-et-spes"],
     },
-    resources: [],
-    related: ["who-is-god", "creation", "heaven", "what-is-grace"],
+    resources: ["sheen-moral-universe", "sheen-declaration-of-dependence", "schmitz-purpose-in-life", "barron-argument-from-desire", "video-ascension-whats-the-point", "video-barron-meaningful-life", "video-ciy-1-know-and-love-god"],
+    related: ["who-is-god", "creation", "heaven", "what-is-grace", "discovering-your-vocation"],
   },
   {
     slug: "creation",
@@ -66,8 +68,8 @@ export const creationTopics: Topic[] = [
       ],
       documents: ["vatican-i-dei-filius"],
     },
-    resources: ["nasa-universe"],
-    related: ["why-did-god-create-us", "creation-and-evolution", "faith-and-science", "who-is-god"],
+    resources: ["nasa-universe", "video-barron-misreading-genesis", "video-ti-genesis-creation-accounts", "video-ti-creation-isnt"],
+    related: ["why-did-god-create-us", "creation-and-evolution", "faith-and-science", "who-is-god", "francis-of-assisi"],
   },
   {
     slug: "original-sin",
@@ -108,7 +110,7 @@ export const creationTopics: Topic[] = [
       ],
       documents: ["humani-generis", "trent-session-5"],
     },
-    resources: ["irenaeus-against-heresies-3-18", "ca-catholics-right-original-sin"],
+    resources: ["irenaeus-against-heresies-3-18", "ca-catholics-right-original-sin", "video-broussard-born-sinners", "video-ti-original-sin", "video-ti-adam-and-eve", "video-ciy-56-first-sin"],
     related: ["baptism", "creation-and-evolution", "immaculate-conception", "why-did-jesus-die"],
   },
 ];

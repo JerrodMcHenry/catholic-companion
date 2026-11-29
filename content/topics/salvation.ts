@@ -19,12 +19,15 @@ export const salvation: Topic[] = [
       "More than a verdict: the Church teaches that justification “is not only the remission of sins, but also the sanctification and renewal of the interior man” (CCC 1989). God forgives us and also makes us new, pouring faith, hope, and charity into our hearts (CCC 1991).",
       "A response of love: God's free initiative calls for our free response (CCC 2002). Faith expresses itself through love (Galatians 5:6), and with grace we work out our salvation, knowing that it is God who works in us both the desire and the doing (Philippians 2:12–13). How faith and works relate is explained in “Are we saved by faith or by works?”",
       "Can salvation be lost? Catholics believe grave sin can destroy the life of grace, which is restored through repentance and the sacrament of Penance (CCC 1446, 1861). Scripture warns that believers can fall away: Paul disciplines himself so that, after preaching to others, he himself will not be disqualified (1 Corinthians 9:27), and Hebrews speaks of people who fall away after sharing in the Holy Spirit (Hebrews 6:4–6). Catholics therefore hope with confidence in God's mercy for the grace of final perseverance (CCC 2016).",
+      "Where Protestants differ among themselves: Jimmy Akin notes that most Christians have held that salvation can be lost, and that “eternal security” today takes two forms: the Calvinist “perseverance of the saints,” in which God keeps true believers from falling away, and the “once saved, always saved” view held by some Baptists and evangelicals [cite:ca-eternal-security-akin]. The Westminster Confession teaches that those God has effectually called “can neither totally nor finally fall away from the state of grace” (17.1), and the Baptist Faith and Message that true believers “will never fall away from the state of grace” (Article V). Other Protestants agree with Catholics that grace can be lost: the Augsburg Confession rejects the view of those “who deny that those once justified can lose the Holy Ghost” (Article XII), and the Methodist Articles of Religion say that “we may depart from grace given” (Article XII).",
+      "Reading the key passages: Jesus says that no one will snatch his sheep out of his hand (John 10:27–29). Akin points out that Jesus describes sheep who keep hearing his voice and following him, and that sheep can be lost not only to thieves but by straying, which the passage does not rule out [cite:ca-eternal-security-akin]. Jesus also warns that whoever does not abide in him is cast off like a dead branch, and he tells his disciples to abide in his love by keeping his commandments (John 15:6, 10). Hebrews warns those who have shared in the Holy Spirit (Hebrews 6:4–6), and those made holy by the blood of the covenant (Hebrews 10:26–29), against falling away. Reformed interpreters often read these warnings as the means God uses to keep believers, or as describing people who were never truly regenerate; Catholics read them as real warnings to real believers.",
+      "Confidence without presumption: Scripture speaks of salvation as past, present, and future: we were saved in hope (Romans 8:24), are being saved (1 Corinthians 1:18), and will be saved (Romans 5:9–10). The Council of Trent taught that no one should promise himself perseverance “with an absolute certainty,” yet all should place “a most firm hope in God's help,” because God, who began the good work, will bring it to completion unless we fail his grace (Session 6, ch. 13). We “cannot therefore rely on our feelings or our works to conclude that we are justified and saved,” yet reflecting on God's blessings in our lives “offers us a guarantee that grace is at work in us” (CCC 2005). What the Church teaches, then, is not anxiety but hope: a firm trust in Christ, who saves us, joined to the humility that keeps us close to him.",
     ],
     teaching: {
       catechism: [
         { paragraphs: "161", url: ccc("__PX") },
         { paragraphs: "1987–1993", url: ccc("__P6Y") },
-        { paragraphs: "1996–2003", url: ccc("__P6Z") },
+        { paragraphs: "1996–2005", url: ccc("__P6Z") },
         { paragraphs: "2010", url: ccc("__P70") },
         { paragraphs: "2016", url: ccc("__P71") },
       ],
@@ -35,10 +38,13 @@ export const salvation: Topic[] = [
         { passage: "Philippians 2:12–13", url: bible("philippians/2") },
         { passage: "1 Corinthians 9:24–27", url: bible("1corinthians/9") },
         { passage: "Hebrews 6:4–6", url: bible("hebrews/6") },
+        { passage: "John 10:27–30", url: bible("john/10") },
+        { passage: "John 15:1–10", url: bible("john/15") },
+        { passage: "Hebrews 10:26–39", url: bible("hebrews/10") },
       ],
       documents: ["trent-session-6", "joint-declaration-justification"],
     },
-    resources: ["ca-grace", "ca-assurance-of-salvation", "ca-eternal-security-akin"],
+    resources: ["ca-grace", "ca-assurance-of-salvation", "ca-eternal-security-akin", "methodist-articles-of-religion", "video-schmitz-faith-vs-works", "video-akin-have-you-been-saved", "ca-broussard-once-saved"],
     related: ["what-is-grace", "faith-and-works", "baptism", "why-did-jesus-die", "salvation-of-non-christians"],
   },
   {
@@ -69,8 +75,8 @@ export const salvation: Topic[] = [
       ],
       documents: ["trent-session-6"],
     },
-    resources: ["ca-grace"],
-    related: ["how-are-we-saved", "faith-and-works", "what-is-a-sacrament", "mortal-and-venial-sin"],
+    resources: ["ca-grace", "video-ciy-262-grace", "video-ti-grace-justification"],
+    related: ["how-are-we-saved", "faith-and-works", "what-is-a-sacrament", "mortal-and-venial-sin", "augustine-of-hippo"],
   },
   {
     slug: "faith-and-works",
@@ -84,6 +90,8 @@ export const salvation: Topic[] = [
     explanation: [
       "Not by works: the Council of Trent taught that we are justified freely, because “none of those things which precede justification, whether faith or works, merit the grace itself of justification” (Session 6, ch. 8). Paul says a person is justified by faith apart from works of the Mosaic law (Romans 3:28) and that salvation does not come from our works, so that no one can boast (Ephesians 2:9).",
       "Faith working through love: the same Paul says what counts is faith expressing itself in love (Galatians 5:6), and James writes that a person is justified by works and not by faith alone (James 2:24). Catholics read these together: the faith that saves is a living faith that bears fruit.",
+      "Paul and James: Jimmy Akin points out that the Council of Trent quotes James 2:24 not for how a person first comes to God but for how the justified grow in righteousness, “faith co-operating with good works” (Session 6, ch. 10), and that neither Trent's decree nor the Catechism's section on justification sums up Catholic teaching as “faith and works”; told without that explanation, the slogan suggests that Catholics think they must earn forgiveness, which the Church denies [cite:akin-faith-and-works]. Paul and James both appeal to Abraham (Romans 4:1–5; James 2:21–23): Paul to show that God's acceptance cannot be earned, James to show that genuine faith acts.",
+      "What Trent condemned: its canon on faith alone rejects the view that “nothing else is required to co-operate” in obtaining justification, and that a person need not be “prepared and disposed by the movement of his own will” (Session 6, canon 9). That preparation is itself moved by God: Trent teaches that it begins from God's prevenient grace, “without any merits existing on their parts” (Session 6, ch. 5). Trent rejects “faith alone” in this sense, not every use of the phrase [cite:akin-faith-and-works]. It also rejects the view that a person “once justified can sin no more, nor lose grace” (canon 23). Catholics and Protestants have narrowed some disagreements since then, as the Joint Declaration shows, but differences remain over justification, merit, and assurance.",
       "Growth and merit: once justified, the faithful grow in grace through faith “co-operating with good works” (Trent, Session 6, ch. 10). Any merit belongs first to God's grace (CCC 2008–2011).",
       "Common ground: the Catholic Church and the Lutheran World Federation declared “a consensus in basic truths of the doctrine of justification” (Joint Declaration 40), confessing together that “by grace alone, in faith in Christ's saving work and not because of any merit on our part, we are accepted by God” (15). They also noted remaining differences of emphasis, such as how Lutherans speak of faith alone and Catholics of the renewal of the person (Joint Declaration 25–27). The Declaration concerns Lutherans and Catholics; other Protestant churches are not parties to it.",
       "An early witness: around 96, St. Clement of Rome wrote that Christians “are not justified by ourselves, nor by our own wisdom, or understanding, or godliness, or works which we have wrought in holiness of heart; but by that faith through which, from the beginning, Almighty God has justified all men” (1 Clement 32). In the next breath he asks whether we should therefore “become slothful in well-doing, and cease from the practice of love,” and answers: “God forbid,” urging Christians to “hasten with all energy and readiness of mind to perform every good work” (1 Clement 33). Catholics and Protestants both appeal to Clement; his letter shows the earliest Church holding together justification as God's gift and the call to good works done in love.",
@@ -101,7 +109,7 @@ export const salvation: Topic[] = [
       ],
       documents: ["joint-declaration-justification", "trent-session-6"],
     },
-    resources: ["ca-grace", "ca-assurance-of-salvation", "clement-1-corinthians"],
+    resources: ["ca-grace", "ca-assurance-of-salvation", "akin-faith-and-works", "clement-1-corinthians", "video-barron-faith-alone", "video-ciy-261-justification"],
     related: ["how-are-we-saved", "what-is-grace", "catholic-and-protestant-differences", "sola-scriptura"],
     debate: {
       catholicPosition: {
@@ -147,7 +155,7 @@ export const salvation: Topic[] = [
     question: "What happens when we die?",
     alsoKnownAs: ["Particular judgment", "Last things", "Death"],
     category: "beliefs",
-    keywords: ["what happens when you die", "after death", "particular judgment", "judgment", "soul", "last things", "four last things", "resurrection of the body", "Last Judgment", "reincarnation", "near death"],
+    keywords: ["what happens when you die", "after death", "particular judgment", "judgment", "soul", "last things", "four last things", "resurrection of the body", "Last Judgment", "reincarnation", "near death", "afraid of dying", "fear of death", "scared of dying"],
     summary:
       "At death the soul is separated from the body and meets Christ in the particular judgment. Those who die in God's grace go to heaven, either immediately or after a final purification (purgatory); those who die in unrepented mortal sin, freely refusing God's love, are separated from him in hell. At the end of time Christ will return, the dead will rise, and the Last Judgment will take place.",
     explanation: [
@@ -156,11 +164,14 @@ export const salvation: Topic[] = [
       "Three possible destinies: heaven, “through a purification or immediately,” or everlasting separation from God (CCC 1022). See “What is heaven?”, “What is purgatory?”, and “Is hell real?”",
       "Christian hope: for those who die in Christ, death is a sharing in his death so that they can share his Resurrection (CCC 1006, 1010). Jesus promised the repentant thief that he would be with him in Paradise that very day (Luke 23:43).",
       "The end of time: our souls will be reunited with our bodies on the day of resurrection (CCC 1005), and Christ will come in glory to judge the living and the dead. Christians do not believe in reincarnation: we live one earthly life (Hebrews 9:27).",
+      "The resurrection of the body: in death the body decays and the soul goes to meet God, “while awaiting its reunion with its glorified body” (CCC 997). We will rise with our own bodies, but transformed, as Christ's risen body was both truly his and no longer subject to death (CCC 999). Paul compares it to a seed that is sown perishable and raised imperishable (1 Corinthians 15:42–44).",
+      "If you are afraid of dying: fear of death is human; Jesus himself was distressed in Gethsemane (Matthew 26:37–38). “Because of Christ, Christian death has a positive meaning” (CCC 1010), and Paul was convinced that neither death nor life can separate us from God's love in Christ (Romans 8:38–39). Bringing the fear to God in prayer, talking with a priest, and, when the time comes, receiving the sacraments for the sick and dying all help. See also “How do I cope with losing someone I love?”",
     ],
     teaching: {
       catechism: [
         { paragraphs: "1005–1007, 1010", url: ccc("__P2I") },
         { paragraphs: "1021–1022", url: ccc("__P2L") },
+        { paragraphs: "997–999", url: ccc("__P2H") },
       ],
       scripture: [
         { passage: "Hebrews 9:27–28", url: bible("hebrews/9") },
@@ -171,7 +182,7 @@ export const salvation: Topic[] = [
       documents: ["spe-salvi"],
     },
     resources: ["ca-particular-final-judgment"],
-    related: ["heaven", "purgatory", "hell", "resurrection", "catholic-funerals-and-grief"],
+    related: ["heaven", "purgatory", "hell", "resurrection", "catholic-funerals-and-grief", "coping-with-grief"],
   },
   {
     slug: "heaven",
@@ -188,11 +199,13 @@ export const salvation: Topic[] = [
       "Being with Christ: to live in heaven is “to be with Christ”; the blessed do not lose their identity but find their true selves (CCC 1025). Christ “opened” heaven to us by his death and Resurrection (CCC 1026).",
       "Beyond words: Scripture speaks of heaven in images, life, light, peace, a wedding feast, the Father's house, the heavenly Jerusalem, because it is “beyond all understanding and description” (CCC 1027). Paul says that no eye has seen and no ear has heard what God has prepared for those who love him (1 Corinthians 2:9).",
       "Not idle: the blessed “continue joyfully to fulfill God's will” and reign with Christ (CCC 1029); at the end, God will make all things new (Revelation 21:1–5).",
+      "Those we love: because heaven is communion with God and “all the blessed,” Christians hope to be with those they love who die in Christ. A Byzantine funeral prayer quoted in the Catechism speaks of “a communion and a reunion,” because “we will find one another again in the same place” (CCC 1690). This hope rests on God's mercy; apart from the saints it has canonized, the Church does not declare that a particular person is in heaven, and it keeps praying for those who have died (see “How do I cope with losing someone I love?”).",
       "An early witness: St. Augustine ended The City of God with this picture of eternal life: “There we shall rest and see, see and love, love and praise. This is what shall be in the end without end” (City of God 22.30).",
     ],
     teaching: {
       catechism: [
         { paragraphs: "1023–1029", url: ccc("__P2M") },
+        { paragraphs: "1690", url: ccc("__P5C") },
       ],
       scripture: [
         { passage: "1 Corinthians 13:12", url: bible("1corinthians/13") },
@@ -203,7 +216,7 @@ export const salvation: Topic[] = [
       documents: ["spe-salvi"],
     },
     resources: ["ca-heaven-akin", "augustine-city-of-god-22"],
-    related: ["what-happens-when-we-die", "purgatory", "what-is-a-saint", "resurrection"],
+    related: ["what-happens-when-we-die", "purgatory", "what-is-a-saint", "resurrection", "coping-with-grief"],
   },
   {
     slug: "hell",
@@ -216,7 +229,7 @@ export const salvation: Topic[] = [
       "Yes. The Catholic Church teaches that hell exists and is eternal. It is the state of definitive self-exclusion from communion with God, chosen by those who freely refuse his love to the end by dying in unrepented mortal sin. Its chief pain is separation from God, for whom we were made. God predestines no one to hell, and the Church prays for the salvation of all.",
     explanation: [
       "Jesus' warnings: Jesus speaks often of Gehenna and “the unquenchable fire” (CCC 1034) and of the judgment at which the wicked go away to eternal punishment and the righteous to eternal life (Matthew 25:46).",
-      "Self-exclusion: “We cannot be united with God unless we freely choose to love him.” To die in mortal sin without repenting and accepting God's merciful love means remaining separated from him by our own free choice; this “state of definitive self-exclusion from communion with God and the blessed is called ‘hell’” (CCC 1033).",
+      "Self-exclusion: “We cannot be united with God unless we freely choose to love him.” To die in mortal sin without repenting and accepting God's merciful love means remaining separated from him by our own free choice; this “state of definitive self-exclusion from communion with God and the blessed is called ‘hell’” (CCC 1033). Archbishop Fulton Sheen explained this in terms of love: love seeks to be returned, and Divine Love can forgive any injury or betrayal, but not a final refusal to love in return. “Love forgives everything except one thing, and that is the refusal to love” [cite:sheen-moral-universe].",
       "What the Church affirms: the existence of hell and its eternity; “the chief punishment of hell is eternal separation from God” (CCC 1035).",
       "Not God's wish: “God predestines no one to go to hell”; it requires a willful turning away from God and persistence in it until the end (CCC 1037). Peter writes that the Lord does not want anyone to perish, but wants all to come to repentance (2 Peter 3:9).",
       "A call to conversion: the teaching on hell is above all “a call to the responsibility incumbent upon man to make use of his freedom” and “an urgent call to conversion” (CCC 1036). Jehovah's Witnesses understand hell differently; their view and the Catholic responses are set out below.",
@@ -231,7 +244,7 @@ export const salvation: Topic[] = [
       ],
       documents: ["spe-salvi"],
     },
-    resources: ["ncr-brugger-hell"],
+    resources: ["ncr-brugger-hell", "sheen-moral-universe"],
     related: ["what-happens-when-we-die", "mortal-and-venial-sin", "heaven", "problem-of-evil"],
     debate: {
       catholicPosition: {
@@ -287,12 +300,13 @@ export const salvation: Topic[] = [
     summary:
       "Purgatory is the final purification of those who die in God's grace and friendship but are not yet perfectly purified. They are assured of heaven, and are made ready for the holiness needed to see God. It is not a second chance or a place of punishment like hell. The Church prays for those being purified, especially at Mass.",
     explanation: [
-      "What the Church teaches: “All who die in God's grace and friendship, but still imperfectly purified, are indeed assured of their eternal salvation; but after death they undergo purification, so as to achieve the holiness necessary to enter the joy of heaven” (CCC 1030). This is “entirely different from the punishment of the damned” (CCC 1031). The Councils of Florence and Trent formulated the doctrine (CCC 1031; Trent, Session 25).",
+      "What the Church teaches: “All who die in God's grace and friendship, but still imperfectly purified, are indeed assured of their eternal salvation; but after death they undergo purification, so as to achieve the holiness necessary to enter the joy of heaven” (CCC 1030). This is “entirely different from the punishment of the damned” (CCC 1031). The Councils of Florence and Trent formulated the doctrine (CCC 1031; Trent, Session 25). It is not a second chance: only those who die in God's grace are purified.",
+      "Why it exists: Archbishop Fulton Sheen summed it up this way: “love without suffering is heaven; suffering without love is hell; and suffering with love is purgatory.” He grounded it in God's perfect purity, since no impurity can enter the heavenly city (Revelation 21:27), and called it a creation of God's mercy, which also lets the love of those left behind reach the dead through their prayers [cite:sheen-moral-universe]. Fr. Mike Schmitz explains its purpose: the goal of life is to love God for his own sake, “the Giver more than His gifts,” and if that purification of love is not finished in this life, it is completed before we see him: “Getting your heart ready to truly love is the purpose of this life…and Purgatory” [cite:schmitz-why-purgatory].",
       "Praying for the dead: the doctrine is tied to the ancient practice of praying for the dead, already found in Scripture: Judas Maccabeus offered a sacrifice of atonement for the dead so that they might be freed from their sin (2 Maccabees 12:46; CCC 1032). The Church offers prayer, the Eucharist, almsgiving, and penance for them (CCC 1032). Around 200, Tertullian wrote that Christians “make offerings for the dead as birthday honours” on the anniversaries of their deaths (De Corona 3), and around 350 Cyril of Jerusalem explained that the Church prays for the departed, “believing that it will be a very great benefit to the souls” (Mystagogical Lecture 5.9).",
-      "Scripture: Catholics also point to Paul's words that on the day of judgment a person's work will be tested by fire, and that the person will be saved, but only as one passing through fire (1 Corinthians 3:15), and to the teaching that nothing unclean enters the heavenly city (Revelation 21:27).",
+      "Scripture: Catholics also point to Paul's words that on the day of judgment a person's work will be tested by fire, and that the person will come through, but as if through flames (1 Corinthians 3:15), and to the teaching that no impurity can enter the heavenly city (Revelation 21:27) and that holiness is needed to see the Lord (Hebrews 12:14). These texts point toward purification rather than prove it: Protestant interpreters usually read 1 Corinthians 3 as the testing of Christian workers' labor at the final judgment, and the Church cites it together with other texts and the practice of prayer for the dead (CCC 1031–1032).",
       "Doctrine and imagery: the doctrine itself is the reality of purification after death and the value of prayer for the dead. How it happens is not defined. The tradition speaks of a “cleansing fire” (CCC 1031); Pope Benedict XVI noted that some recent theologians understand that fire as Christ himself, whose loving gaze burns away all that is false and heals us (Spe Salvi 47). That is a theological opinion, not a defined teaching.",
       "Other Christians: many Protestants reject purgatory, and Orthodox Christians pray for the departed while not accepting the Western doctrine as it is formulated. Their views and the Catholic responses are set out below.",
-      "Can Catholics buy forgiveness with indulgences? No. Sins are forgiven through repentance and, for grave sins, the sacrament of Confession. An indulgence applies only to sins “whose guilt has already been forgiven”: it remits the “temporal punishment” due to sin, which the Church understands not as “vengeance inflicted by God from without” but as the purification of an unhealthy attachment (CCC 1471–1472). The sale of indulgences was a real abuse in the late Middle Ages and helped spark the Reformation; the Council of Trent ordered that “all evil gains for the obtaining thereof … be wholly abolished” (Session 25). See “What was the Protestant Reformation?”",
+      "Can Catholics buy forgiveness with indulgences? No. Sins are forgiven through repentance and, for grave sins, the sacrament of Confession. An indulgence applies only to sins “whose guilt has already been forgiven”: it remits the “temporal punishment” due to sin, which the Church understands not as “vengeance inflicted by God from without” but as the purification of an unhealthy attachment (CCC 1471–1472). Jimmy Akin compares temporal punishment to parents who forgive a child but still let some consequences stand, and who may lighten them when the child is truly sorry and works to make amends; through the power of the keys, the Church attaches such relief to prayers and good works that help us grow in holiness [cite:video-akin-indulgences]. The sale of indulgences was a real abuse in the late Middle Ages and helped spark the Reformation; the Council of Trent ordered that “all evil gains for the obtaining thereof … be wholly abolished” (Session 25). See “What was the Protestant Reformation?”",
     ],
     teaching: {
       catechism: [
@@ -308,7 +322,7 @@ export const salvation: Topic[] = [
       ],
       documents: ["trent-session-25", "spe-salvi"],
     },
-    resources: ["ca-purgatory", "ascension-purgatory", "westminster-confession", "tertullian-de-corona", "cyril-catechetical-lecture-23", "ca-primer-indulgences", "video-akin-indulgences"],
+    resources: ["ca-purgatory", "ascension-purgatory", "westminster-confession", "tertullian-de-corona", "cyril-catechetical-lecture-23", "ca-primer-indulgences", "video-akin-indulgences", "schmitz-why-purgatory", "sheen-moral-universe", "video-ascension-what-is-purgatory", "video-bith-made-up-purgatory", "video-pitre-purgatory-bible", "video-akin-christ-paid-indulgences"],
     related: ["what-happens-when-we-die", "heaven", "mass-intercessions", "catholic-bible-books", "catholic-funerals-and-grief"],
     debate: {
       catholicPosition: {
@@ -327,7 +341,7 @@ export const salvation: Topic[] = [
             {
               claim: "Purgatory denies that Christ's sacrifice is sufficient.",
               response:
-                "Catholics believe Christ's sacrifice alone saves. Those being purified are already saved (CCC 1030); purification completes Christ's work in them rather than adding a payment to it. Paul speaks of a person whose work is tested on the day of judgment and who is saved, but only as one passing through fire (1 Corinthians 3:15).",
+                "Catholics believe Christ's sacrifice alone saves. Those being purified are already saved (CCC 1030); purification completes Christ's work in them rather than adding a payment to it. Paul speaks of a person whose work is tested on the day of judgment and who comes through, but as if through flames (1 Corinthians 3:15).",
               authority: "doctrine",
             },
             {
@@ -401,7 +415,7 @@ export const salvation: Topic[] = [
       ],
       documents: ["lumen-gentium", "dominus-iesus", "nostra-aetate"],
     },
-    resources: ["ca-salvation-outside-church"],
+    resources: ["ca-salvation-outside-church", "video-schmitz-heaven-only-catholics", "video-ciy-118-non-christians"],
     related: ["how-are-we-saved", "baptism", "what-is-the-church", "heaven"],
     debate: {
       catholicPosition: {

@@ -1,4 +1,5 @@
-// Learn › Mary and the Saints.
+// Learn › Mary, Saints & Martyrs: the Marian topics and the foundational teaching on the saints.
+// Saint and martyr profiles are in ./saints.ts.
 
 import type { Topic } from "../types";
 import { bible, ccc } from "./refs";
@@ -19,6 +20,8 @@ export const maryAndSaints: Topic[] = [
       "What the Church teaches about her: she is truly the Mother of God (CCC 495); she was preserved from original sin from her conception (the Immaculate Conception, CCC 491); she remained a virgin, and the liturgy calls her “Ever-virgin” (CCC 499); and at the end of her earthly life she was taken up body and soul into heavenly glory (the Assumption, defined in 1950; CCC 966).",
       "Model and mother: Mary is the Church's “model of faith and charity” (CCC 967) and “a mother to us in the order of grace” (CCC 968). Her role “in no way obscures or diminishes” Christ's unique mediation (CCC 970). How Catholics honor her is explained in “Do Catholics worship Mary?”",
       "Did Mary have other children? In Mark's Gospel, Jesus' neighbors name James, Joses, Judas, and Simon as his brothers and mention his sisters (Mark 6:3). The Church teaches that Mary remained a virgin (CCC 499) and reads these passages as referring to Jesus' relatives: James and Joseph are elsewhere called sons of another Mary, whom Matthew distinguishes from the mother of Jesus (Matthew 27:56; 28:1), and the Catechism explains that they are “close relations of Jesus, according to an Old Testament expression” (CCC 500; compare Genesis 13:8). The passages themselves do not settle the question; this is how the Church has understood them. In the fourth century Helvidius argued, citing Tertullian, that Mary had later children; St. Jerome answered him, while Damasus was pope, that the “brethren” were kinsmen (Against Helvidius). Matthew 1:25 says that Joseph did not have relations with Mary until she gave birth; but the Greek word for “until” (heōs) describes what happened up to a point without implying what happened afterward, as the NABRE's own note on the verse points out. At the cross Jesus entrusted his mother to the beloved disciple (John 19:26–27), which Catholics find hard to explain if she had other sons, though this is an inference rather than a proof.",
+      "Two early explanations: Christians who held that Mary remained a virgin did not all explain the “brothers” the same way. Around 250, Origen reported that some, following the Gospel of Peter or the Book of James, held that they were Joseph's sons by an earlier wife (Commentary on Matthew 10.17); St. Jerome, about 383, argued that they were cousins or other kinsmen. Jimmy Akin notes that the Protoevangelium of James, from around the middle of the second century, is the earliest record of the stepbrother view. He finds some support for the cousin view in the fact that Aramaic has no word for “cousin,” but calls the suggestion that “brother” and “sister” were used to mean cousin “somewhat speculative” [cite:akin-fathers-perpetual-virginity]. The Church teaches that Mary remained a virgin (CCC 499–500); it has not defined which explanation of the “brothers” is correct.",
+      "The Assumption: in 1950 Pope Pius XII defined that Mary, “having completed the course of her earthly life, was assumed body and soul into heavenly glory” (Munificentissimus Deus 44; compare CCC 966). The definition leaves open whether her earthly life ended in death; a Byzantine hymn quoted in the Catechism speaks of her “Dormition,” her falling asleep (CCC 966). Scripture does not narrate the Assumption. Pius XII held that the case for it rests ultimately on Scripture (Munificentissimus Deus 38), while acknowledging that theologians and preachers had been “rather free” in applying particular texts to it (Munificentissimus Deus 26). He rested the definition chiefly on the Church's shared belief and teaching (Munificentissimus Deus 12) and saw it as the completion of Christ's victory over sin and death, in which Mary, the new Eve, shares (Munificentissimus Deus 39). The early record should be stated honestly. Late in the fourth century St. Epiphanius wrote that he could find no authoritative tradition about how Mary's life ended: “I am not saying that she remained immortal. But neither am I saying that she died” (Panarion 78.11.4, trans. Frank Williams, as quoted by Stephen Shoemaker). Shoemaker, a historian of these traditions, finds the first four centuries largely silent on the subject, with what little evidence there is suggesting that Mary died, and shows that narratives and feasts of her Dormition and Assumption entered the mainstream of the Church in the late fifth and sixth centuries, though he argues that the traditions existed in some form before then (Ancient Traditions of the Virgin Mary's Dormition and Assumption, 2002). Catholics believe it as part of the faith handed down, not as something proven from early documents. The Church calls it “a singular participation in her Son's Resurrection and an anticipation of the resurrection of other Christians” (CCC 966).",
     ],
     teaching: {
       catechism: [
@@ -33,7 +36,7 @@ export const maryAndSaints: Topic[] = [
       ],
       documents: ["lumen-gentium", "munificentissimus-deus"],
     },
-    resources: ["ca-mother-of-god-early", "ca-immaculate-conception-assumption", "jerome-against-helvidius", "ca-brethren-of-the-lord"],
+    resources: ["ca-mother-of-god-early", "ca-immaculate-conception-assumption", "jerome-against-helvidius", "ca-brethren-of-the-lord", "akin-fathers-perpetual-virginity", "akin-jesus-brothers", "origen-commentary-matthew-10", "ce-assumption", "video-barron-why-mary-matters", "video-ciy-71-marys-virginity", "video-akin-jesus-brothers", "video-akin-assumption-early-belief", "shoemaker-dormition"],
     related: ["why-honor-mary", "mother-of-god", "immaculate-conception", "incarnation"],
   },
   {
@@ -48,8 +51,9 @@ export const maryAndSaints: Topic[] = [
     explanation: [
       "Honor, not adoration: the Church's devotion to Mary “differs essentially from the adoration which is given to the incarnate Word and equally to the Father and the Holy Spirit, and greatly fosters this adoration” (CCC 971). Traditional theology calls the worship due to God alone latria, the honor shown to the saints dulia, and the greater honor shown to Mary hyperdulia, which remains essentially different from the worship of God.",
       "Why honor her: Mary herself foretold that every generation would call her blessed (Luke 1:48). Elizabeth, filled with the Holy Spirit, called her the most blessed of women (Luke 1:41–42). Honoring the mother is a way of honoring the Son.",
-      "Praying with Mary: when Catholics pray the Hail Mary, they repeat the angel's and Elizabeth's words and ask Mary to pray for them. Such prayer asks for her intercession; it does not treat her as a source of grace apart from Christ. Her role “depends entirely” on Christ's mediation and “draws all its power from it” (CCC 970).",
+      "Praying with Mary: when Catholics pray the Hail Mary, they repeat the angel's and Elizabeth's words and ask Mary to pray for them. Such prayer asks for her intercession; it does not treat her as a source of grace apart from Christ. Her role “depends entirely” on Christ's mediation and “draws all its power from it” (CCC 970), and it does not get in the way of anyone's direct union with Christ but fosters it (Lumen Gentium 60). The Second Vatican Council asked theologians and preachers to avoid “all gross exaggerations” about Mary as well as “petty narrow-mindedness,” and to show how her privileges “always look to Christ, the source of all truth, sanctity and piety” (Lumen Gentium 67). Marian devotion does not replace the Mass and the sacraments, Scripture, or prayer to God.",
       "She points to Jesus: in the traditional image, Mary “shows the way” (hodigitria) and is herself the sign of the way to her Son (CCC 2674). Her words at Cana sum up all Marian devotion: do whatever Jesus tells you (John 2:5).",
+      "Queen of Heaven: the title rests on her Son's kingship. In the kingdom of David the king's mother held an honored place: when Bathsheba came to King Solomon, he rose to meet her, bowed, and had a throne set for her at his right hand (1 Kings 2:19), though he then refused the request she brought (1 Kings 2:20–24). Catholics read Mary's queenship in the light of this office and of the crowned woman of Revelation 12:1, whom Catholics read as Mary as well as Israel and the Church; the New Testament does not call her queen in so many words. Pope Pius XII taught that “in the full and strict meaning of the term, only Jesus Christ, the God-Man, is King,” and that Mary shares in his royal dignity “in a limited and analogous way” (Ad Caeli Reginam 39). Some object that Jeremiah condemned the people for making cakes for “the queen of heaven” (Jeremiah 7:18; 44:17–19). Tim Staples answers that Jeremiah condemns the worship of a pagan goddess, a figure unrelated to Mary; that what the prophet condemns is offering sacrifice, which Catholics offer to God alone; and that a counterfeit queen does not rule out a true one [cite:staples-queen-of-heaven].",
       "Other Christians: many Protestants honor Mary as a model of faith but reject prayers addressed to her. Their views and the Catholic responses are set out below.",
     ],
     teaching: {
@@ -60,10 +64,13 @@ export const maryAndSaints: Topic[] = [
       scripture: [
         { passage: "Luke 1:39–56", url: bible("luke/1") },
         { passage: "John 2:1–11", url: bible("john/2") },
+        { passage: "1 Kings 2:13–25", url: bible("1kings/2") },
+        { passage: "Revelation 12:1–6", url: bible("revelation/12") },
+        { passage: "Jeremiah 7:16–20", url: bible("jeremiah/7") },
       ],
-      documents: ["lumen-gentium"],
+      documents: ["lumen-gentium", "ad-caeli-reginam"],
     },
-    resources: ["ca-saint-worship", "ca-mother-of-god-early", "westminster-confession", "spc-mother-and-queen"],
+    resources: ["ca-saint-worship", "ca-mother-of-god-early", "staples-queen-of-heaven", "westminster-confession", "spc-mother-and-queen", "video-ciy-133-devotion-to-mary", "video-pitre-queen-mother", "video-barron-queenship-of-mary", "video-broussard-worship-mary"],
     related: ["who-is-mary", "praying-to-saints", "praying-directly-to-god", "statues-and-images"],
     debate: {
       catholicPosition: {
@@ -124,6 +131,8 @@ export const maryAndSaints: Topic[] = [
       "A title about Jesus: Elizabeth greets Mary as the mother of her Lord (Luke 1:43). The one Mary conceived “was none other than the Father's eternal Son, the second person of the Holy Trinity. Hence the Church confesses that Mary is truly ‘Mother of God’ (Theotokos)” (CCC 495).",
       "Not the source of God: the Church does not say Mary existed before God or gave him his divine nature. As St. Cyril of Alexandria wrote in a letter read at the Council of Ephesus, she is called mother of God “not as though the nature of the Word or his godhead received the origin of their being from the holy virgin,” but because the Word was united to the flesh born of her.",
       "Why it was defined: the Nestorian teaching regarded Christ as a human person joined to the divine Son. Opposing it, the Council of Ephesus (431) confessed that Christ's humanity has no other subject than the divine person of the Son, and so proclaimed that Mary truly became the Mother of God (CCC 466). Paul writes that God sent his Son, born of a woman (Galatians 4:4).",
+      "Mothers bear persons: Trent Horn puts a question to those who say Mary bore only Jesus' human nature or body: where was God the Son while Mary was pregnant? Women do not carry and give birth to natures or mere bodies; they carry and give birth to persons, and the person in Mary's womb was the eternal Son. Horn adds that the title does not mean Mary produced the Son's divine nature, or even his human soul, which God creates directly [cite:horn-mother-of-god-rebutted].",
+      "Before Ephesus: the idea is older than the council. Around 110, St. Ignatius of Antioch wrote that “our God, Jesus Christ” was conceived in the womb by Mary (Ephesians 18). The earliest undisputed use of the title comes in the early fourth century, when Bishop Alexander of Alexandria, writing against Arius, spoke of “Mary Mother of God” (Epistles on Arianism 1.12). Ephesus did not invent the title; it defended it.",
     ],
     teaching: {
       catechism: [
@@ -138,7 +147,7 @@ export const maryAndSaints: Topic[] = [
       ],
       documents: ["council-of-ephesus", "lumen-gentium"],
     },
-    resources: ["ca-mother-of-god-early", "spc-why-mother-of-god"],
+    resources: ["ca-mother-of-god-early", "spc-why-mother-of-god", "horn-mother-of-god-rebutted", "ignatius-ephesians", "alexander-epistles-arianism"],
     related: ["who-is-mary", "divinity-of-jesus", "incarnation", "why-honor-mary"],
     debate: {
       catholicPosition: {
@@ -202,6 +211,7 @@ export const maryAndSaints: Topic[] = [
       "The New Eve: after the fall, God promises lasting hostility between the serpent and the woman, and between their offspring (Genesis 3:15). Around 155, Justin Martyr contrasted Eve, who “having conceived the word of the serpent, brought forth disobedience and death,” with Mary, who “received faith and joy” at the Annunciation (Dialogue with Trypho 100). About 180, Irenaeus wrote that “the knot of Eve’s disobedience was loosed by the obedience of Mary” (Against Heresies 3.22.4; CCC 494). Many Fathers and Doctors of the Church see Mary as the “woman” of Genesis 3:15, “the ‘new Eve’” (CCC 411).",
       "The Ark of the Covenant: Luke’s account of the Visitation echoes the ark’s journey in 2 Samuel 6. David set out to bring the ark up to Jerusalem (2 Samuel 6:2), and Mary set out in haste for the hill country of Judah (Luke 1:39). David asks how the ark of the Lord could come to him (2 Samuel 6:9), and Elizabeth asks how it is that the mother of her Lord should come to her (Luke 1:43). David danced before the Lord (2 Samuel 6:16), and the unborn John leaped for joy in Elizabeth's womb (Luke 1:41, 44). The ark stayed in the house of Obed-edom for three months (2 Samuel 6:11), and Mary stayed with Elizabeth for about three months (Luke 1:56). Luke's verb for Elizabeth's loud cry, anaphōneō, appears nowhere else in the New Testament; in the Greek Old Testament it is used for the Levites' music and praise before the ark (1 Chronicles 15:28; 16:4–5; 2 Chronicles 5:13), and also for worship at the tabernacle in Gibeon (1 Chronicles 16:42). It was also an ordinary Greek word, so this echo is suggestive, not conclusive. The Church calls Mary “the ark of the covenant, the place where the glory of the Lord dwells” (CCC 2676).",
       "What typology shows, and what it does not: these parallels are interpretations. Luke does not state them outright, and they do not by themselves prove the Immaculate Conception. They show how Christians have read Mary’s unique holiness in the light of the Old Testament; the dogma itself rests on the Church’s definition (Ineffabilis Deus), read together with Scripture and Tradition.",
+      "A debated doctrine that developed: belief in Mary's freedom from original sin was not held in the same way by everyone, and in the medieval West it was openly debated. Leading theologians, including St. Bernard, St. Bonaventure, and St. Thomas Aquinas, did not accept it in the form later defined (Catholic Encyclopedia, “Immaculate Conception,” 1910, which notes that the word “conception” was then used in different senses). In the Summa, Aquinas held that Mary contracted original sin and was cleansed of it before her birth, because otherwise, he reasoned, she would not have needed redemption by Christ, the Savior of all (Summa Theologiae III, q. 27, a. 2), though the Catholic Encyclopedia notes that in his earlier commentary on the Sentences he had spoken in favor of it. The Franciscan John Duns Scotus (d. 1308) answered that being preserved from sin is the most perfect form of redemption, not an exception to it (as summarized in the Catholic Encyclopedia, “Immaculate Conception”). The 1854 definition reflects that answer: Mary was preserved “in view of the merits of Jesus Christ” (Ineffabilis Deus), and the Second Vatican Council calls her “redeemed, in a more exalted fashion” (CCC 492). Catholics see here a doctrine that the Church came to understand more fully; Protestant and Orthodox critics point to the lack of early consensus. What the Church teaches today is clear: the Immaculate Conception is a dogma, revealed by God, that Catholics are to believe (CCC 491).",
     ],
     teaching: {
       catechism: [
@@ -218,8 +228,8 @@ export const maryAndSaints: Topic[] = [
       ],
       documents: ["ineffabilis-deus", "lumen-gentium"],
     },
-    resources: ["ca-immaculate-conception-assumption", "justin-dialogue-trypho-100", "irenaeus-against-heresies-3-22"],
-    related: ["who-is-mary", "mother-of-god", "baptism", "papal-infallibility"],
+    resources: ["ca-immaculate-conception-assumption", "justin-dialogue-trypho-100", "irenaeus-against-heresies-3-22", "aquinas-summa-iii-q27", "ce-immaculate-conception", "video-pitre-new-eve-immaculate-conception", "video-schmitz-immaculate-conception"],
+    related: ["who-is-mary", "mother-of-god", "baptism", "papal-infallibility", "bernadette-soubirous"],
     debate: {
       catholicPosition: {
         summary:
@@ -290,7 +300,7 @@ export const maryAndSaints: Topic[] = [
     question: "What is a saint?",
     alsoKnownAs: ["Canonization", "Communion of saints", "Holy men and women"],
     category: "mary-and-the-saints",
-    keywords: ["saint", "what is a saint", "canonization", "how does someone become a saint", "communion of saints", "patron saint", "feast day", "blessed", "venerable", "are all Christians saints", "holiness"],
+    keywords: ["saint", "saints", "what is a saint", "communion of saints", "patron saint", "feast day", "are all Christians saints", "holiness", "universal call to holiness", "can anyone be a saint", "can I be a saint", "saints next door", "All Saints"],
     summary:
       "A saint is someone who is with God in heaven. In a broad sense the New Testament calls all believers “saints” (holy ones), and every Christian is called to holiness. When the Church canonizes someone, it solemnly declares that this person lived a life of heroic virtue and is now in heaven, and proposes them as a model and an intercessor.",
     explanation: [
@@ -298,21 +308,115 @@ export const maryAndSaints: Topic[] = [
       "Canonized saints: “By canonizing some of the faithful, i.e., by solemnly proclaiming that they practiced heroic virtue and lived in fidelity to God's grace,” the Church recognizes the Spirit's work and proposes them “as models and intercessors” (CCC 828). Canonization does not make someone a saint; it recognizes what God has done.",
       "Three states of the Church: some disciples are pilgrims on earth, some have died and are being purified, and others are in glory with God; all share one charity (CCC 954). The union between us and those who have died in Christ “is in no way interrupted” (CCC 955).",
       "Why they matter: the saints show that holiness is possible in every time and state of life, and they surround us like a great crowd of witnesses (Hebrews 12:1). Catholics also ask their prayers; see “Why do Catholics pray to saints?”",
+      "Everyone is called to holiness: “All Christians in any state or walk of life are called to the fullness of Christian life and to the perfection of charity” (CCC 2013, quoting Lumen Gentium 40). Holiness is not only for priests and religious sisters, or for people with dramatic stories. It is growing in love of God and neighbor, by his grace, in the life you actually have: as a student, a parent, a worker, a friend, someone who is ill, a child.",
+      "The saints next door: Pope Francis wrote about “the saints next door”, the parents raising their children with love, the people working hard to support their families, the sick, and elderly religious who never lose their smile: a holiness found in patience and daily perseverance (Gaudete et Exsultate 7). Most saints will never be canonized. Every Christian who dies in God's friendship and reaches heaven is a saint, and the Church honors them all on All Saints' Day, November 1.",
+      "Holiness at any age: the Church has recognized the holiness of children and teenagers, among them St. Carlo Acutis (died at 15), St. Dominic Savio (14), and Sts. Francisco and Jacinta Marto (10 and 9). Most of them were not martyrs. They loved Jesus at school, with their friends and family, in prayer, and in illness. See the collection Young Saints & Martyrs.",
+      "Titles on the way to canonization: Servant of God (a cause has opened), Venerable (the Church has recognized heroic virtue, martyrdom, or the offering of one's life), Blessed (beatified), and Saint (canonized). See “How does someone become a saint?”",
     ],
     teaching: {
       catechism: [
         { paragraphs: "828", url: ccc("__P29") },
         { paragraphs: "946–948, 954–959", url: ccc("__P2B") },
+        { paragraphs: "2013", url: ccc("__P71") },
       ],
       scripture: [
         { passage: "Philippians 1:1", url: bible("philippians/1") },
+        { passage: "Matthew 5:48", url: bible("matthew/5") },
         { passage: "Hebrews 12:1–2", url: bible("hebrews/12") },
         { passage: "Revelation 7:9–17", url: bible("revelation/7") },
       ],
+      documents: ["lumen-gentium", "gaudete-et-exsultate"],
+    },
+    resources: ["ca-saint-worship", "video-ascension-who-are-saints", "video-schmitz-canonization"],
+    related: ["canonization", "martyrdom", "doctors-of-the-church", "carlo-acutis", "praying-to-saints", "statues-and-images", "heaven", "why-honor-mary"],
+  },
+  {
+    slug: "canonization",
+    title: "Canonization",
+    question: "How does someone become a saint?",
+    alsoKnownAs: ["Beatification", "Servant of God, Venerable, Blessed, Saint", "Cause for canonization"],
+    category: "mary-and-the-saints",
+    keywords: ["canonization", "canonized", "canonize", "beatification", "beatified", "how does someone become a saint", "how are saints made", "how do you become a saint", "Servant of God", "Venerable", "Blessed", "sainthood", "cause for sainthood", "process of canonization", "miracle for canonization", "heroic virtue", "offering of life", "Dicastery for the Causes of Saints"],
+    summary:
+      "The Church does not make saints; God does. Canonization is the Church's solemn declaration that someone is with God in heaven and may be honored by the whole Church. The usual path has four titles: Servant of God, when a cause opens; Venerable, when the Church recognizes heroic virtue, martyrdom, or the offering of one's life; Blessed, at beatification; and Saint, at canonization.",
+    explanation: [
+      "Where it begins: a cause starts with a reputation for holiness among the people who knew the person. Usually no sooner than five years after their death, the bishop of the place where they died can open an inquiry, gathering their writings and the testimony of witnesses. From then on the person is called a Servant of God (Divinus Perfectionis Magister).",
+      "Three paths the Church examines: heroic virtue, meaning faith, hope and love lived to an exceptional degree over a lifetime; martyrdom, being killed out of hatred for the faith; and, since 2017, the offering of life: freely accepting a certain and early death out of love for others (Maiorem hac dilectionem).",
+      "Venerable: the Dicastery for the Causes of Saints in Rome studies the evidence. If it is convincing, the Pope approves a decree, and the person is called Venerable.",
+      "Blessed: beatification normally requires a miracle obtained through the person's prayers after their death, examined by doctors and by theologians. A martyr can be beatified without one. A Blessed may be honored publicly in particular places, such as their diocese or religious community, but not yet throughout the whole Church.",
+      "Saint: canonization requires a further miracle recognized after beatification. In it the Pope declares, definitively and solemnly, that this person may be honored publicly by the whole Church. Canonization does not make anyone holy or bring them to heaven: the Church recognizes what God's grace has already done, and proposes the saint “as models and intercessors” (CCC 828).",
+      "The early saints: St. Stephen, St. Polycarp, Sts. Perpetua and Felicity and many others were honored by the local churches from the time of their deaths, long before a formal process existed. The process has developed over centuries; its current rules come from John Paul II's apostolic constitution Divinus Perfectionis Magister (1983).",
+      "The titles in this app: St. (Saint) or Sts. (Saints), Bl. (Blessed), and Ven. (Venerable). Each profile gives the title the Church has actually given, with its date. Bl. Chiara Badano, for example, has been beatified but not canonized, so she is called Blessed.",
+    ],
+    teaching: {
+      catechism: [{ paragraphs: "828", url: ccc("__P29") }],
+      scripture: [
+        { passage: "Hebrews 12:1", url: bible("hebrews/12") },
+        { passage: "Revelation 7:9–10", url: bible("revelation/7") },
+      ],
+      documents: ["divinus-perfectionis-magister", "maiorem-hac-dilectionem"],
+    },
+    resources: ["dicastery-path-to-holiness", "video-schmitz-canonization", "video-ewtn-canonization-process"],
+    related: ["what-is-a-saint", "martyrdom", "chiara-badano", "carlo-acutis", "praying-to-saints"],
+  },
+  {
+    slug: "martyrdom",
+    title: "Martyrdom",
+    question: "What is a martyr, and why does the Church honor martyrs?",
+    alsoKnownAs: ["Martyrs", "Witness unto death"],
+    category: "mary-and-the-saints",
+    keywords: ["martyr", "martyrs", "martyrdom", "what is a martyr", "why honor martyrs", "Christian martyrs", "persecution", "persecuted Christians", "martyred for the faith", "killed for being Christian", "blood of the martyrs", "witness", "in odium fidei"],
+    summary:
+      "A martyr is a Christian who is killed because of their faith in Christ, and who accepts death rather than deny him. The word means “witness”. Martyrdom is “the supreme witness given to the truth of the faith” (CCC 2473). The Church honors martyrs because they loved Christ more than their own lives, and because many, like Jesus, forgave the people who killed them.",
+    explanation: [
+      "The word: “martyr” comes from the Greek word for a witness. Jesus told his disciples they would be his witnesses to the ends of the earth (Acts 1:8), and warned them that, as he had been persecuted, they would be too (John 15:20). The first Christian martyr was St. Stephen, who prayed that God would not hold the sin against the people stoning him (Acts 7:59–60).",
+      "What makes a martyr: the Church recognizes as martyrs those who were killed out of hatred for the faith and who accepted death freely, with love. A martyr does not seek death, does not take revenge, and does not harm anyone. Someone who kills other people in the name of religion is never a martyr.",
+      "Why the Church honors them: the Second Vatican Council calls martyrdom “an exceptional gift and … the fullest proof of love”, in which a disciple becomes like the Master who freely accepted death for the world (Lumen Gentium 42). From the beginning, Christians kept the records of their martyrs, which the Catechism calls “the archives of truth written in letters of blood” (CCC 2474), and gathered each year on the anniversary of their deaths. In the liturgy, the Church still keeps their memorials (CCC 1173).",
+      "In every century: martyrs have died on every continent, among them the Martyrs of Japan (1597), the Korean Martyrs (1839–1867), the Uganda Martyrs (1885–1887), and St. Maximilian Kolbe at Auschwitz (1941). Some Anglicans died for Christ beside the Catholic martyrs of Uganda. Christians in many countries are persecuted for their faith today.",
+      "Young martyrs: some martyrs were very young. Their courage was about loving Jesus and refusing to do what was wrong, never about putting up with being hurt. God never wants a child to stay where they are in danger in order to prove their faith; telling a trusted adult when someone is hurting you is right and good. For nearly everyone, including nearly all young saints, holiness is lived in ordinary days, not in martyrdom.",
+      "Witness in everyday life: most Christians will never be asked to die for their faith. All are asked to witness to Christ by how they live, and not to be ashamed of him (CCC 2471–2472): telling the truth, forgiving, standing up for people who are treated unjustly, and being honest about their faith with kindness.",
+    ],
+    teaching: {
+      catechism: [
+        { paragraphs: "2471–2474", url: ccc("__P8J") },
+        { paragraphs: "1173", url: ccc("__P39") },
+      ],
+      scripture: [
+        { passage: "Acts 7:54–60", url: bible("acts/7") },
+        { passage: "Matthew 5:10–12", url: bible("matthew/5") },
+        { passage: "John 15:18–20", url: bible("john/15") },
+      ],
       documents: ["lumen-gentium"],
     },
-    resources: ["ca-saint-worship"],
-    related: ["praying-to-saints", "statues-and-images", "heaven", "why-honor-mary"],
+    resources: ["martyrdom-of-polycarp", "passion-perpetua-felicity", "ignatius-romans", "b16-audience-stephen"],
+    related: ["stephen-first-martyr", "polycarp-of-smyrna", "perpetua-and-felicity", "maximilian-kolbe", "canonization", "what-is-a-saint"],
+  },
+  {
+    slug: "doctors-of-the-church",
+    title: "Doctors of the Church",
+    question: "What is a Doctor of the Church?",
+    alsoKnownAs: ["Doctor of the Church", "Doctors of the Universal Church"],
+    category: "mary-and-the-saints",
+    keywords: ["Doctor of the Church", "Doctors of the Church", "doctors", "teachers of the Church", "great teachers", "38 doctors", "women Doctors of the Church", "Newman Doctor of the Church", "Irenaeus Doctor"],
+    summary:
+      "A Doctor of the Church is a saint whom the Church has formally recognized as an outstanding teacher of the faith, whose writings help the whole Church. “Doctor” here means teacher (from the Latin for “to teach”), not a physician. There are 38, from St. Irenaeus in the second century to St. John Henry Newman, proclaimed a Doctor on 1 November 2025.",
+    explanation: [
+      "Three conditions: the Church has traditionally required eminent teaching, outstanding holiness of life, and a formal declaration by the Pope or a general council. Being a saint, or a great writer, is not enough by itself: St. Francis of Assisi and St. Teresa of Calcutta are among the best-loved saints, but neither is a Doctor of the Church.",
+      "How the list grew: in 1298 Pope Boniface VIII honored the four great teachers of the Western Church, Sts. Ambrose, Augustine, Jerome and Gregory the Great. In the 1560s Pope Pius V added St. Thomas Aquinas and four great teachers of the East: Sts. Athanasius, Basil, Gregory of Nazianzus and John Chrysostom. Others have been added ever since.",
+      "Women Doctors: in 1970 Pope Paul VI proclaimed the first women Doctors, St. Teresa of Ávila and St. Catherine of Siena. St. John Paul II proclaimed St. Thérèse of Lisieux in 1997, and Benedict XVI proclaimed St. Hildegard of Bingen in 2012. Thérèse, who died at 24, had no formal theological training; John Paul II wrote that she was taught by Christ, whom she called “the Doctor of Doctors” (Divini Amoris Scientia 7).",
+      "The newest Doctors: St. John of Ávila and St. Hildegard of Bingen (2012), St. Gregory of Narek (2015), St. Irenaeus of Lyon (2022), and St. John Henry Newman, proclaimed by Pope Leo XIV on All Saints' Day 2025.",
+      "Not only scholars: the Doctors include bishops and monks, a Dominican laywoman who learned to write only as an adult (Catherine), and a young Carmelite nun who wrote down her memories because her superiors asked her to (Thérèse). Their teaching lasts because it comes from prayer and from love of Christ.",
+      "Doctors and Fathers: the Fathers of the Church are the great Christian writers of the early centuries; some of them, such as Augustine and Athanasius, are also Doctors. A Doctor can come from any century. See “Who are the Church Fathers?”",
+    ],
+    teaching: {
+      scripture: [
+        { passage: "Daniel 12:3", url: bible("daniel/12") },
+        { passage: "Matthew 5:19", url: bible("matthew/5") },
+      ],
+      documents: ["divini-amoris-scientia", "homily-leo-xiv-newman-doctor"],
+    },
+    resources: ["ce-doctors-of-the-church", "video-barron-doctors-of-the-church"],
+    related: ["augustine-of-hippo", "thomas-aquinas", "catherine-of-siena", "teresa-of-avila", "therese-of-lisieux", "who-are-the-church-fathers", "what-is-a-saint"],
   },
   {
     slug: "praying-to-saints",
@@ -345,8 +449,8 @@ export const maryAndSaints: Topic[] = [
       ],
       documents: ["lumen-gentium", "trent-session-25"],
     },
-    resources: ["ca-praying-to-the-saints", "spc-one-mediator", "cyril-catechetical-lecture-23"],
-    related: ["praying-directly-to-god", "what-is-a-saint", "why-honor-mary"],
+    resources: ["ca-praying-to-the-saints", "spc-one-mediator", "cyril-catechetical-lecture-23", "video-ascension-why-pray-to-saints", "video-schmitz-worship-saints", "video-ascension-novena"],
+    related: ["praying-directly-to-god", "what-is-a-saint", "why-honor-mary", "canonization"],
     debate: {
       catholicPosition: {
         summary:
@@ -424,7 +528,7 @@ export const maryAndSaints: Topic[] = [
       ],
       documents: ["nicaea-ii", "trent-session-25"],
     },
-    resources: ["ca-worship-statues", "ca-saint-worship"],
+    resources: ["ca-worship-statues", "ca-saint-worship", "video-heschmeyer-kneeling-statues", "video-schmitz-worship-saints"],
     related: ["why-honor-mary", "what-is-a-saint", "incarnation", "praying-to-saints"],
     debate: {
       catholicPosition: {

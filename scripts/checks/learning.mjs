@@ -1,0 +1,95 @@
+// Educational Paths (E1) checks: every Foundations link resolves; the old /start#stage-1 … #stage-8 anchors still
+// exist and lead somewhere real; Journey to Catholicism keeps its practical sections and anchors; the Discover card
+// is in place; search finds the paths; Advanced Studies links no unfinished lesson. Run after `npm run build`:
+// npm run check:learning
+import { existsSync, readFileSync } from "node:fs";
+const R = new URL("../../", import.meta.url).pathname.replace(/\/$/, "");
+const C = await import(`${R}/content/index.ts`);
+const { foundationsUnits, legacyStages } = await import(`${R}/content/learning.ts`);
+const { studiesSubjects } = await import(`${R}/content/studies.ts`);
+const { searchEntries } = await import(`${R}/content/search-entries.ts`);
+const { buildIndex, search } = await import(`${R}/lib/search.ts`);
+let pass = 0, fail = 0;
+const ok = (cond, msg) => { if (cond) pass++; else { fail++; console.log(`✗ ${msg}`); } };
+const APP = `${R}/.next/server/app`;
+const built = existsSync(APP);
+const page = (path) => {
+  const f = `${APP}${path === "/" ? "/index" : path}.html`;
+  return existsSync(f) ? readFileSync(f, "utf8") : null;
+};
+// An internal href resolves if its page was built and, for an anchor, the page has that id.
+const resolves = (href) => {
+  const [path, hash] = href.split("#");
+  const html = page(path);
+  return Boolean(html) && (!hash || html.includes(`id="${hash}"`));
+};
+
+// 1. Foundations content: existing topics only, 10 numbered units plus the on-page unit 0, questions woven in.
+ok(foundationsUnits.length === 10, `Foundations has ${foundationsUnits.length} numbered units (expected 10, plus unit 0 on the page)`);
+for (const u of foundationsUnits) for (const s of [...u.essential, ...u.deeper, ...u.questions]) ok(Boolean(C.getTopic(s)), `${u.id}: topic ${s} exists`);
+ok(foundationsUnits.filter((u) => u.questions.length).length >= 5, "common questions are woven into the units");
+// Topics from the old /start stages that are not practical OCIA material must stay in Foundations (E1 closeout).
+const inFoundations = new Set(foundationsUnits.flatMap((u) => [...u.essential, ...u.deeper, ...u.questions]));
+for (const s of ["fathers-on-the-eucharist", "lent", "mass-etiquette", "mortal-and-venial-sin", "raising-children-in-faith", "sacramentals", "spiritual-warfare", "temptation"]) ok(inFoundations.has(s), `former Journey topic ${s} is still in Foundations`);
+for (const u of foundationsUnits) for (const r of u.readAlongside) ok(/^https:\/\/(www\.vatican\.va\/archive\/ENG0015\/__P[0-9A-Z]+\.HTM|bible\.usccb\.org\/bible\/[a-z0-9]+\/\d+)$/.test(r.href), `${u.id}: read-alongside link ${r.href} has the expected form`);
+
+if (built) {
+  const f = page("/learn/foundations");
+  ok(Boolean(f), "built /learn/foundations");
+  for (const u of foundationsUnits) {
+    ok(f.includes(`id="${u.id}"`), `/learn/foundations has #${u.id}`);
+    for (const s of [...u.essential, ...u.deeper, ...u.questions]) ok(f.includes(`href="/topic/${s}"`) && resolves(`/topic/${s}`), `${u.id} links /topic/${s}`);
+    for (const n of u.next ?? []) ok(f.includes(`href="${n.href}"`) && resolves(n.href), `${u.id} links ${n.href}`);
+  }
+  ok(f.includes('href="/learn/studies"') && f.includes('href="/start"'), "Foundations links Advanced Studies and the practical Journey");
+
+  // 2. Legacy /start anchors, and the practical Journey kept intact.
+  const st = page("/start");
+  for (const s of legacyStages) {
+    ok(st.includes(`id="${s.id}"`), `/start keeps #${s.id}`);
+    ok(st.includes(`href="${s.href}"`) && resolves(s.href), `/start#${s.id} leads to ${s.href}`);
+  }
+  for (const id of ["curious", "considering", "ocia", "becoming", "new-catholic"]) ok(st.includes(`id="${id}"`), `/start keeps #${id}`);
+  ok(st.includes("OCIA companion") && st.includes("Questions to bring to your priest or catechist") && st.includes("After you’re received"), "/start keeps the OCIA companion and after-reception sections");
+  ok(st.includes('href="/learn/foundations"'), "/start links Foundations");
+  ok(!/Eight stages, each with a few essential questions/.test(st), "/start no longer repeats the learning sequence");
+
+  // 3. Discover: the Educational Paths card sits directly below Journey to Catholicism.
+  const d = page("/explore");
+  const order = ["Journey to Catholicism", "Educational Paths", "What Catholics Believe"].map((t) => d.indexOf(`>${t}<`));
+  ok(order.every((i) => i > 0) && order[0] < order[1] && order[1] < order[2], "Discover: Educational Paths is between Journey to Catholicism and What Catholics Believe");
+  for (const h of ["/learn", "/learn/foundations", "/learn/studies"]) ok(d.includes(`href="${h}"`) && resolves(h), `Discover links ${h}`);
+
+  // 4. Advanced Studies: the framework only, with no link to an unfinished subject or lesson.
+  const a = page("/learn/studies");
+  ok(Boolean(a), "built /learn/studies");
+  for (const x of studiesSubjects) ok(a.includes(x.title.replace(/&/g, "&amp;")), `/learn/studies lists ${x.title}`);
+  ok(!/href="\/learn\/studies\//.test(a), "no unfinished subject or lesson is linked");
+  ok(studiesSubjects.every((x) => x.status === "in-preparation"), "every subject is marked in preparation");
+  ok(/In preparation/.test(a) && /not a degree/.test(a), "/learn/studies says it is in preparation and is not a degree");
+  ok(Boolean(page("/learn")), "built /learn");
+
+  // 5. Nothing lost: every topic page is still built.
+  ok(C.topics.every((t) => page(`/topic/${t.slug}`)), `all ${C.topics.length} topic pages built`);
+}
+
+// 6. Search: the paths are findable without displacing existing answers.
+const idx = buildIndex(searchEntries());
+const first = (q) => search(idx, q)[0]?.entry.href;
+const inTop = (q, href, n = 3) => search(idx, q).slice(0, n).some((r) => r.entry.href === href);
+for (const [q, href] of [
+  ["Foundations of the Catholic Faith", "/learn/foundations"],
+  ["Catholicism 101", "/learn/foundations"],
+  ["Advanced Catholic Studies", "/learn/studies"],
+  ["educational paths", "/learn"],
+  ["Journey to Catholicism", "/start"],
+  ["OCIA companion", "/start"],
+  ["how to become Catholic", "/topic/how-to-become-catholic"],
+  ["who is God", "/topic/who-is-god"],
+  ["Mary, Saints & Martyrs", "/category/mary-and-the-saints"],
+]) ok(first(q) === href, `search "${q}" → ${href} first (got ${first(q)})`);
+ok(inTop("study theology", "/learn/studies"), 'search "study theology" finds Advanced Catholic Studies in the top 3');
+ok(inTop("Discovering God", "/learn/foundations#unit-1"), 'search "Discovering God" finds Foundations unit 1 in the top 3');
+
+console.log(`${pass}/${pass + fail} learning checks passed`);
+if (fail) process.exit(1);

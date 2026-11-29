@@ -8,15 +8,22 @@ import {
   getCategory,
   getTradition,
   hasPage,
+  lifeGroups,
   pillars,
   resources,
   resourceLabel,
   resourcesFor,
   resourceTypeLabel,
+  SAINTS_CATEGORY,
+  saintCollections,
   topics,
   topicsIn,
   traditions,
 } from "./index";
+import { ociaGroups } from "./journey";
+import { foundationsUnits } from "./learning";
+import { studiesSubjects } from "./studies";
+import type { Topic } from "./types";
 
 const firstSentence = (text = "") => text.match(/^.*?[.?!](\s|$)/)?.[0].trim() ?? text;
 
@@ -31,6 +38,23 @@ function expandParagraphs(paragraphs: string) {
     .join(" ");
 }
 
+// Saint profiles: their facts as everyday search words ("young", "teenager", "martyr", "Doctor of the Church").
+function profileWords(t: Topic) {
+  const p = t.profile;
+  if (!p) return "";
+  return [
+    p.status === "Saint" ? "saint" : p.status,
+    p.region,
+    p.era,
+    p.vocation,
+    p.feast,
+    p.martyr ? "martyr martyrs martyrdom" : "",
+    p.doctor ? "Doctor of the Church" : "",
+    p.young ? "young saint saints teens teenagers youth young people" : "", // never "kids" or "children": see content/saints.ts
+    p.patronage ?? "",
+  ].join(" ");
+}
+
 const groupLabel = { christian: "Christian tradition", religion: "Religion", worldview: "Worldview" };
 
 export function searchEntries(): SearchEntry[] {
@@ -38,6 +62,9 @@ export function searchEntries(): SearchEntry[] {
   // The common arguments a topic answers, so searching an objection finds its answer.
   const claimsFor = new Map<string, string[]>();
   for (const { claim, slug } of commonArguments.flatMap((g) => g.items)) claimsFor.set(slug, [...(claimsFor.get(slug) ?? []), claim]);
+  // Faith & Life prompts ("Someone I love has died") are everyday wording for the topic they open.
+  const promptsFor = new Map<string, string[]>();
+  for (const { prompt, slug } of lifeGroups.flatMap((g) => g.prompts)) promptsFor.set(slug, [...(promptsFor.get(slug) ?? []), prompt]);
 
   for (const t of topics) {
     const perspectives = t.debate?.perspectives ?? [];
@@ -57,19 +84,64 @@ export function searchEntries(): SearchEntry[] {
         [(t.alsoKnownAs ?? []).join(" "), WEIGHT.alias],
         [t.keywords.join(" "), WEIGHT.keyword],
         [(claimsFor.get(t.slug) ?? []).join(" "), WEIGHT.keyword],
+        [(promptsFor.get(t.slug) ?? []).join(" "), WEIGHT.keyword],
         [t.debate ? `${getCategory(t.category)!.title} common questions objections apologetics` : getCategory(t.category)!.title, WEIGHT.context],
         [traditionNames.join(" "), WEIGHT.context],
         [(t.teaching.scripture ?? []).map((s) => s.passage).join(" "), WEIGHT.context],
         [`Catechism CCC ${(t.teaching.catechism ?? []).map((c) => expandParagraphs(c.paragraphs)).join(" ")}`, WEIGHT.context],
+        [profileWords(t), WEIGHT.context],
         [t.summary, WEIGHT.summary],
         [resourcesFor(t.teaching.documents).map((r) => r.title).join(" "), WEIGHT.summary],
         [
           [
             ...(t.explanation ?? []),
+            ...(t.profile ? [...t.profile.lessons, ...(t.profile.people ?? []).flatMap((x) => x.story)] : []),
             ...perspectives.flatMap((p) => [p.position, ...p.arguments.flatMap((a) => [a.claim, a.response])]),
-          ].join(" "),
+          ]
+            .join(" ")
+            .replace(/\[cite:[a-z0-9-]+\]/g, ""), // Citation markers are links, not searchable words.
           WEIGHT.detail,
         ],
+      ],
+    });
+  }
+
+  // Each person in a shared profile is found by name and leads to their own section of the page,
+  // so "Kizito" or "Jacinta" opens the Uganda Martyrs or Fátima page at that person's story.
+  for (const t of topics) {
+    for (const person of t.profile?.people ?? []) {
+      entries.push({
+        kind: "topic",
+        title: person.name,
+        href: `/topic/${t.slug}#${person.id}`,
+        label: `${getCategory(t.category)!.title} · ${t.title}`,
+        description: firstSentence(person.story[0]),
+        fields: [
+          [person.name, WEIGHT.title],
+          [person.name.replace(/^(Sts?|Bl|Ven)\. /, ""), WEIGHT.alias], // "Jacinta Marto" matches exactly.
+          ...(person.alsoKnownAs ?? []).map((a): [string, number] => [a, WEIGHT.alias]),
+          [`${t.title} ${person.facts}`, WEIGHT.context],
+          [profileWords(t), WEIGHT.context],
+          // The section text itself is indexed once, on the profile; here only its first sentence (the description).
+        ],
+      });
+    }
+  }
+
+  // Mary, Saints & Martyrs collections: "young saints" or "modern saints" opens that section of the category page.
+  // A collection's title is matched as a keyword and its own search phrases as alternative names, so a topic with
+  // the same name ("Doctors of the Church", "Who is Mary?") stays first.
+  for (const c of saintCollections) {
+    entries.push({
+      kind: "category",
+      title: c.title,
+      href: `/category/${SAINTS_CATEGORY}#${c.id}`,
+      label: `${getCategory(SAINTS_CATEGORY)!.title} · Collection`,
+      description: c.tagline ?? firstSentence(c.intro),
+      fields: [
+        [c.title, WEIGHT.keyword],
+        [(c.search ?? []).join("; "), WEIGHT.alias],
+        // The intro is not indexed: it speaks of someone hurting you, and danger searches must not land here.
       ],
     });
   }
@@ -93,8 +165,110 @@ export function searchEntries(): SearchEntry[] {
     });
   }
 
-  for (const p of pillars) {
-    const href = p.id === "apologetics" ? "/apologetics" : p.id === "resources" ? "/resources" : `/explore#${p.id}`;
+  // Find a Parish: "near me" intent leads to the finder; "how do I find a parish" still reaches its topic by title.
+  entries.push({
+    kind: "category",
+    title: "Find a Parish",
+    href: "/find-a-parish",
+    label: "Tool",
+    description: "Find a Catholic church near you, with a map and directions.",
+    fields: [
+      ["Find a Parish", WEIGHT.title],
+      ["parish near me; Catholic church near me; churches near me; Mass near me; nearest Catholic church; local parish; find a church; find a Catholic church; church finder; parish finder; Catholic church map", WEIGHT.alias],
+      ["map directions nearby location city postal code ZIP", WEIGHT.summary],
+    ],
+  });
+
+  // Journey to Catholicism: broad "where do I start" and conversion wording leads here; a specific question
+  // ("What is OCIA?") still reaches its own topic first, because topics match it by title.
+  entries.push({
+    kind: "category",
+    title: "Journey to Catholicism",
+    href: "/start",
+    label: "Guide",
+    description: "Becoming Catholic, OCIA and life after reception, with a path to learn the faith step by step.",
+    fields: [
+      ["Journey to Catholicism", WEIGHT.title],
+      [
+        "where to start learning about Catholicism; where do I begin; interested in Catholicism; curious about Catholicism; considering becoming Catholic; thinking about converting; converting to Catholicism; Catholic conversion; convert to Catholicism; Protestant interested in Catholicism; learn about the Catholic faith; Catholicism for beginners; OCIA study guide; RCIA study guide; what to learn before OCIA; OCIA companion",
+        WEIGHT.alias,
+      ],
+      [`${ociaGroups.map((g) => g.title).join(" ")} becoming Catholic OCIA sponsors godparents after you're received`, WEIGHT.summary],
+    ],
+  });
+
+  // Educational Paths (/learn): the hub, Foundations and its units, and Advanced Catholic Studies. Unit and subject
+  // names are matched as keywords, so a topic or category with the same name stays first.
+  entries.push({
+    kind: "category",
+    title: "Educational Paths",
+    href: "/learn",
+    label: "Learn",
+    description: "Learn the Catholic faith step by step, from the basics to university-level study. Free, self-paced, no tests.",
+    fields: [
+      ["Educational Paths", WEIGHT.title],
+      ["Catholic education; study the Catholic faith; free Catholic courses; Catholic curriculum; learning path; self-paced Catholic study", WEIGHT.alias],
+    ],
+  });
+  entries.push({
+    kind: "category",
+    title: "Foundations of the Catholic Faith",
+    href: "/learn/foundations",
+    label: "Learn",
+    description: "A guided sequence through the essentials of the Catholic faith, for anyone, in eleven units.",
+    fields: [
+      ["Foundations of the Catholic Faith", WEIGHT.title],
+      ["Catholicism 101; Catholic basics; basics of Catholicism; learn the faith step by step; beginner's guide to the Catholic faith; Catholic faith course", WEIGHT.alias],
+      [foundationsUnits.map((u) => u.title).join(" "), WEIGHT.context],
+    ],
+  });
+  foundationsUnits.forEach((u, i) => {
+    entries.push({
+      kind: "category",
+      title: `Foundations ${i + 1}: ${u.title}`,
+      href: `/learn/foundations#${u.id}`,
+      label: "Foundations of the Catholic Faith",
+      description: u.description,
+      fields: [
+        [`Foundations unit ${i + 1} ${u.title}`, WEIGHT.keyword],
+        [u.description, WEIGHT.summary],
+      ],
+    });
+  });
+  entries.push({
+    kind: "category",
+    title: "Advanced Catholic Studies",
+    href: "/learn/studies",
+    label: "Learn",
+    description: "A free, self-paced curriculum in Catholic philosophy and theology, from college to graduate level. In preparation.",
+    fields: [
+      ["Advanced Catholic Studies", WEIGHT.title],
+      ["study theology; Catholic theology course; Catholic philosophy course; theology curriculum; theology reading list; graduate theology", WEIGHT.alias],
+      [studiesSubjects.map((x) => x.title).join("; "), WEIGHT.keyword],
+    ],
+  });
+
+  entries.push({
+    kind: "category",
+    title: "Faith & Life",
+    href: "/life",
+    label: "Section",
+    description: "Hope and guidance for what you are going through, from grief to work, family, and purpose.",
+    fields: [
+      ["Faith & Life", WEIGHT.title],
+      [lifeGroups.map((g) => g.title).join(" "), WEIGHT.alias],
+      ["hope guidance hardship blessings life struggles", WEIGHT.summary],
+    ],
+  });
+
+  for (const p of pillars.filter((p) => p.id !== "life")) { // Faith & Life has its own entry above.
+    // Each section leads to the destination that now holds it (see docs/navigation-architecture.md).
+    const href =
+      p.id === "apologetics" ? "/apologetics"
+      : p.id === "resources" ? "/resources"
+      : p.id === "spiritual-warfare" ? "/category/spiritual-warfare"
+      : ["becoming", "mass", "sacraments", "live"].includes(p.id) ? "/live"
+      : "/explore";
     entries.push({
       kind: "category",
       title: p.subtitle ? `${p.title}: ${p.subtitle}` : p.title,
@@ -135,6 +309,7 @@ export function searchEntries(): SearchEntry[] {
       fields: [
         [r.title, WEIGHT.resourceTitle],
         [r.source, WEIGHT.keyword],
+        [r.presenter ?? "", WEIGHT.keyword],
         [resourceTypeLabel[r.type], WEIGHT.context],
         [r.note ?? "", WEIGHT.summary],
       ],
@@ -142,5 +317,25 @@ export function searchEntries(): SearchEntry[] {
   }
 
   // Drop empty fields so the index carries only text that can match.
-  return entries.map((e) => ({ ...e, fields: e.fields.filter(([text]) => text.trim()) }));
+  // Crisis behavior (lib/crisis.ts): martyr and saint pages, the saints collections and spiritual warfare are never
+  // listed under crisis guidance; grief pages are held back for abuse searches; pages with abuse-reporting guidance first.
+  const avoid = new Set([
+    ...topics.filter((t) => t.profile || t.slug === "martyrdom" || t.category === "spiritual-warfare").map((t) => `/topic/${t.slug}`),
+    `/category/${SAINTS_CATEGORY}`,
+    "/category/spiritual-warfare",
+  ]);
+  const grief = new Set(["coping-with-grief", "catholic-funerals-and-grief", "what-happens-when-we-die"].map((s) => `/topic/${s}`));
+  const abuseHelp = new Set(["what-is-the-church", "raising-children-in-faith"].map((s) => `/topic/${s}`));
+  const safetyOf = (href: string): SearchEntry["safety"] => {
+    const base = href.split("#")[0];
+    if (avoid.has(base)) return "avoid-in-crisis";
+    if (grief.has(base)) return "grief";
+    if (abuseHelp.has(base)) return "abuse-help";
+    if (base === "/topic/forgiving-someone-who-hurt-you") return "partner-abuse";
+    return undefined;
+  };
+  return entries.map((e) => {
+    const safety = safetyOf(e.href); // Set only where needed, to keep the search data small.
+    return { ...e, ...(safety && { safety }), fields: e.fields.filter(([text]) => text.trim()) };
+  });
 }

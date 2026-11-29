@@ -11,7 +11,7 @@ export const church: Topic[] = [
     question: "What is the Church?",
     alsoKnownAs: ["Body of Christ", "People of God", "Ecclesia"],
     category: "church",
-    keywords: ["Church", "what is the church", "Body of Christ", "People of God", "ecclesia", "Catholic Church", "community of believers", "Church scandals", "abuse crisis", "corruption in the Church", "sinful Church", "abuse crisis", "sexual abuse", "report abuse", "survivors", "victims", "cover-up", "accountability", "personal relationship with Jesus", "do I need a church", "Jesus yes church no"],
+    keywords: ["Church", "what is the church", "Body of Christ", "People of God", "ecclesia", "Catholic Church", "community of believers", "Church scandals", "abuse crisis", "corruption in the Church", "sinful Church", "abuse crisis", "sexual abuse", "report abuse", "survivors", "victims", "cover-up", "accountability", "personal relationship with Jesus", "do I need a church", "Jesus yes church no", "child abuse", "report child abuse", "someone abused my child", "someone is abusing my child", "my child is being abused", "my child was abused"],
     summary:
       "The word “church” means an assembly of people called together; for Christians it is the people God gathers in Christ throughout the world. The Church is at once the liturgical assembly, the local community, and the worldwide family of believers. Catholics believe the Church is the People of God and the Body of Christ, with Christ as its head.",
     explanation: [
@@ -20,8 +20,8 @@ export const church: Topic[] = [
       "St. Paul calls the Church the Body of Christ, telling believers that together they are Christ's body (1 Corinthians 12:27). Christ is its head, and the Church is united to him and draws its life from him, above all in the Eucharist.",
       "Catholics believe Christ founded the Church on the apostles, with Peter at their head, and that it continues in the bishops in communion with the pope. The related questions explain this further.",
       "The abuse crisis: children and vulnerable adults were sexually abused by Catholic clergy, religious, and others serving the Church, and their suffering was for a long time “ignored, kept quiet or silenced,” as Pope Francis wrote. Some Church leaders failed to act, and some covered up crimes. The harm to survivors and their families is grave and lasting. In 2018 the pope wrote: “With shame and repentance, we acknowledge as an ecclesial community that we were not where we should have been, that we did not act in a timely manner, realizing the magnitude and the gravity of the damage done to so many lives. We showed no care for the little ones; we abandoned them” (Letter to the People of God, 1). He named clericalism, an abuse of authority, as one of the conditions that allowed these evils to continue.",
-      "Accountability and repentance: the same letter calls for “zero tolerance” and for “making all those who perpetrate or cover up these crimes accountable,” and it admits, “We have delayed in applying these actions and sanctions.” Since 2019 Church law has required clergy and religious to report abuse, and any attempt by bishops or superiors to “interfere with or avoid” investigations (Vos estis lux mundi, arts. 1, 3). Reforms do not undo harm, and questions about whether they are fully carried out deserve to be taken seriously, not dismissed.",
-      "If you have been harmed: the U.S. bishops' reporting page begins, “If you suffered abuse, it was not your fault.” If someone is in immediate danger or a minor is being abused now, contact emergency services (911 in the United States). In the United States you can report abuse to law enforcement and to your diocese's victim assistance coordinator, who can help you make a complaint, meet with the bishop or his representative, and find support; abuse by a bishop, or a bishop's mishandling of abuse allegations, can be reported to the Catholic Bishop Abuse Reporting Service (reportbishopabuse.org, 1-800-276-1562). Elsewhere, contact the police and your diocese: Church law requires every diocese to have “public, stable and easily accessible systems for submission of reports” (Vos estis lux mundi, art. 2). The U.S. links are under Recommended resources below.",
+      "Accountability and repentance: the same letter calls for “zero tolerance” and for “making all those who perpetrate or cover up these crimes accountable,” and it admits, “We have delayed in applying these actions and sanctions.” Since 2019, Church law has required clergy and religious to report abuse (except what a priest learns in the internal forum, such as Confession), including any attempt by bishops, heads of religious orders, or other Church leaders to “interfere with or avoid” investigations; in 2023 the trial norms of 2019 were replaced by a revised, lasting text (Vos estis lux mundi, 2023 version, arts. 1, 3). The same law requires care for those harmed and leaves civil reporting laws in force (arts. 5, 20). Reforms do not undo harm, and questions about whether they are fully carried out deserve to be taken seriously, not dismissed.",
+      "If you have been harmed: the U.S. bishops' reporting page begins, “If you suffered abuse, it was not your fault.” If someone is in immediate danger or a minor is being abused now, contact emergency services (911 in the United States). In the United States you can report abuse to law enforcement and to your diocese's victim assistance coordinator, who can help you make a complaint, meet with the bishop or his representative, and find support; abuse by a bishop, or a bishop's mishandling of abuse allegations, can be reported to the Catholic Bishop Abuse Reporting Service (reportbishopabuse.org, 1-800-276-1562). Elsewhere, contact the police and your diocese: Church law requires dioceses, individually or together, to provide “institutions or offices that are easily accessible to the public for the submission of reports” (Vos estis lux mundi, 2023 version, art. 2). The U.S. links are under Recommended resources below.",
       "The Church's claims and its members' conduct: the Church does not claim that its members or ministers are sinless: “All members of the Church, including her ministers, must acknowledge that they are sinners,” and the Church is “at once holy and always in need of purification” (CCC 827). Catholics believe that what Christ gives the Church, the Gospel and the sacraments, remains his gift even when those who serve it fail. That belief is no excuse for abuse or for protecting abusers. Jesus' own warning is severe: it would be better for someone to be thrown into the sea with a heavy millstone around his neck than to lead one of these little ones who believe in him into sin (Matthew 18:6).",
       "A personal relationship and the Church: faith is deeply personal; each of us must respond to Christ. But it is never private. “No one can have God as Father who does not have the Church as Mother” (CCC 181, quoting St. Cyprian). The apostles proclaimed Christ so that their hearers might share their fellowship, a fellowship with the Father and with his Son Jesus Christ (1 John 1:3), and the first believers gave themselves to the apostles' teaching, to life in common, to the breaking of the bread, and to the prayers (Acts 2:42). Catholics believe the Church is where Christ gives himself personally, above all in the sacraments.",
     ],
@@ -42,7 +42,7 @@ export const church: Topic[] = [
       ],
       documents: ["lumen-gentium", "vos-estis-lux-mundi", "letter-to-the-people-of-god"],
     },
-    resources: ["usccb-how-to-report-abuse", "usccb-victim-assistance", "catholic-bishop-abuse-reporting", "catholicculture-church-not-christ", "loyola-jesus-head-of-the-church"],
+    resources: ["usccb-how-to-report-abuse", "usccb-victim-assistance", "catholic-bishop-abuse-reporting", "catholicculture-church-not-christ", "loyola-jesus-head-of-the-church", "video-schmitz-straight-to-jesus", "video-ciy-107-origin-church"],
     related: ["did-jesus-found-a-church", "what-is-the-pope", "bishops-priests-deacons", "what-is-sacred-tradition", "what-does-catholic-mean"],
   },
   {
@@ -55,10 +55,13 @@ export const church: Topic[] = [
     summary:
       "Sacred Tradition is the living handing on of the Gospel that comes from the apostles, through the Church, by the power of the Holy Spirit. The apostles passed on what they received from Christ both by preaching and example and in writing, in the Scriptures. Catholics believe Scripture and Tradition flow from the same divine source and together form one deposit of God's word, entrusted to the Church.",
     explanation: [
-      "Christ commanded the apostles to preach the Gospel. They handed it on in two ways: by word of mouth, example, and the institutions they established, and in writing. To keep the Gospel whole and alive, they left bishops as their successors.",
-      "This living transmission is called Tradition. The first Christians did not yet have a written New Testament, and the New Testament itself shows the process: St. Paul tells believers to keep hold of the traditions he handed on, whether by word or by letter (2 Thessalonians 2:15).",
-      "Apostolic Tradition is different from the many theological, liturgical, and devotional traditions that grow up in local churches. Those customs can be kept, changed, or set aside under the Church's guidance; the Tradition that comes from the apostles cannot.",
+      "Christ commanded the apostles to preach the Gospel. They handed it on in two ways: by word of mouth, example, and the institutions they established, and in writing (CCC 75–76). To keep the Gospel whole and alive, they left bishops as their successors (CCC 77).",
+      "This living transmission is called Tradition. The first Christians did not yet have a written New Testament, and the New Testament itself shows the process (CCC 83). St. Paul praises the Corinthians for keeping the traditions he passed on to them (1 Corinthians 11:2), tells the Thessalonians to keep hold of the traditions he taught them, whether by word or by letter (2 Thessalonians 2:15), and tells Timothy to pass on what he heard from Paul to trustworthy people who can teach others (2 Timothy 2:2). John's Gospel itself says that Jesus did much that is not written in it (John 20:30; 21:25).",
+      "One source, two ways of handing it on: Scripture and Tradition, “flowing out from the same divine well-spring, come together in some fashion to form one thing” (CCC 80). So the Church “does not derive her certainty about all revealed truths from the holy Scriptures alone” (CCC 82). Tradition does not add a second gospel; it hands on the same word of God that Scripture puts in writing (CCC 81).",
+      "Early witnesses: around 180, St. Irenaeus asked what Christians would do if the apostles had left no writings, and answered that they would follow the tradition the apostles handed down to those to whom they entrusted the churches (Against Heresies 3.4.1). Around 375, St. Basil the Great wrote that some of the Church's beliefs and practices come from written teaching and others from the unwritten tradition of the apostles, giving as examples signing with the cross and facing east to pray, and that both “have the same force” (On the Holy Spirit 27.66).",
+      "Apostolic Tradition is different from the many theological, liturgical, and devotional traditions that grow up in local churches. Those customs can be kept, changed, or set aside under the Church's guidance; the Tradition that comes from the apostles cannot (CCC 83).",
       "The Church's teaching office does not stand above Scripture and Tradition. It “is not above the word of God, but serves it” (Dei Verbum 10).",
+      "Where other Christians differ: Protestants agree that the apostles taught by word of mouth, and that Paul's “traditions” were authoritative. Many hold that whatever the apostles taught that is needed for salvation was later written down, so that Scripture is now the only infallible rule, by which Church traditions are tested. Catholics answer that the New Testament never says its own writings replace the apostolic tradition, and that the Church needed that tradition to recognize which books belong in the New Testament. Orthodox Christians, like Catholics, receive Scripture within Holy Tradition. See “Is the Bible the only authority?”",
     ],
     teaching: {
       catechism: [
@@ -69,10 +72,11 @@ export const church: Topic[] = [
         { passage: "2 Thessalonians 2:15", url: bible("2thessalonians/2") },
         { passage: "1 Corinthians 11:2", url: bible("1corinthians/11") },
         { passage: "2 Timothy 2:2", url: bible("2timothy/2") },
+        { passage: "John 20:30–31", url: bible("john/20") },
       ],
       documents: ["dei-verbum"],
     },
-    resources: ["ca-scripture-and-tradition"],
+    resources: ["ca-scripture-and-tradition", "irenaeus-against-heresies-3-4", "basil-on-the-holy-spirit", "video-ascension-scripture-and-tradition", "video-ciy-scripture-tradition-cavins"],
     related: ["sola-scriptura", "what-is-the-bible", "divine-revelation", "what-is-dogma"],
   },
   {
@@ -86,9 +90,9 @@ export const church: Topic[] = [
       "The pope is the Bishop of Rome and the successor of St. Peter, whom Jesus made the “rock” of his Church. He is the visible source and foundation of unity for the bishops and for all the faithful. The Church teaches that he has full, supreme, and universal authority to shepherd the whole Church, which he exercises together with the bishops in communion with him.",
     explanation: [
       "Jesus gave Simon the name Peter, meaning “rock,” and said that on this rock he would build his Church (Matthew 16:18). He gave Peter the keys of the kingdom, asked him to strengthen his brothers (Luke 22:32), and after the Resurrection commissioned him to feed his sheep (John 21:17).",
-      "Catholics believe Peter's role continues in his successors as Bishop of Rome. Just as Peter and the other apostles formed one college, the pope and the bishops form one college today.",
-      "When the pope, as supreme teacher of all the faithful, proclaims by a definitive act a doctrine of faith or morals, the Church teaches that he does so infallibly. Infallibility concerns this kind of definitive teaching; it does not mean the pope is sinless or that everything he says is infallible.",
-      "How Scripture and the early Church support the papacy, and how Orthodox and Protestant Christians see it, are covered in Apologetics.",
+      "Catholics believe Peter's role continues in his successors as Bishop of Rome. Just as Peter and the other apostles formed one college, the pope and the bishops form one college today (CCC 880). The pope is “the perpetual and visible source and foundation of the unity” of the bishops and of all the faithful (CCC 882).",
+      "When the pope, as supreme pastor and teacher of all the faithful, proclaims by a definitive act a doctrine of faith or morals, the Church teaches that he does so infallibly (CCC 891). Infallibility concerns this kind of definitive teaching; it does not mean the pope is sinless or that everything he says is infallible.",
+      "How Scripture and the early Church support the papacy, and how Orthodox and Protestant Christians see it, are covered in “Did Jesus make Peter the leader of the apostles?” and “What is papal infallibility?”",
     ],
     teaching: {
       catechism: [{ paragraphs: "880–882, 891", url: ccc("__P2A") }],
@@ -99,7 +103,7 @@ export const church: Topic[] = [
       ],
       documents: ["lumen-gentium"],
     },
-    resources: ["ca-what-catholics-believe-about-the-pope"],
+    resources: ["ca-what-catholics-believe-about-the-pope", "video-hahn-pope-in-bible", "video-barron-church-built-on-rock"],
     related: ["peter-the-rock", "papal-infallibility", "what-is-the-church", "bishops-priests-deacons"],
   },
   {
@@ -114,9 +118,9 @@ export const church: Topic[] = [
     explanation: [
       "The New Testament already shows the apostles appointing leaders: seven men chosen to serve in Jerusalem (Acts 6:1–6), presbyters appointed in every church (Acts 14:23; Titus 1:5), and instructions for bishops and deacons (1 Timothy 3).",
       "Early in the second century, St. Ignatius of Antioch told the churches he addressed to follow the bishop, the presbytery, and the deacons, an early witness to this threefold ministry.",
-      "Bishops receive the fullness of the sacrament. Priests share in their ministry, above all in celebrating the Eucharist. Deacons are ordained “not unto the priesthood, but unto the ministry.”",
+      "Bishops receive the fullness of the sacrament. Priests share in their ministry, above all in celebrating the Eucharist. Deacons are ordained “not unto the priesthood, but unto the ministry” (CCC 1569).",
       "In the Latin Church, ordained ministers other than permanent deacons are normally chosen from among men who live a celibate life. Since the Second Vatican Council, the Latin Church has restored the permanent diaconate, which married men may receive; the Eastern Churches had always kept it.",
-      "Why call priests “Father”? Jesus told his disciples not to call anyone on earth their father, because they have one Father, who is in heaven (Matthew 23:9). He said it while warning religious leaders against seeking honor, and in the same passage he says not to be called “Rabbi” or teacher (Matthew 23:8). Yet the New Testament uses “father” for spiritual leaders: St. Paul tells the Corinthians that he became their father in Christ Jesus through the Gospel (1 Corinthians 4:15), and St. John addresses some of his readers as fathers (1 John 2:13). Catholics read Jesus’ words as a warning against pride rather than a ban on the word; calling a priest “Father” is a custom that expresses spiritual fatherhood. In one of his parables, Jesus has the rich man address Abraham as his father (Luke 16:24).",
+      "Why call priests “Father”? Jesus told his disciples not to call anyone on earth their father, because they have one Father, who is in heaven (Matthew 23:9). He said it while warning religious leaders against seeking honor, and in the same passage he says not to be called “Rabbi” or teacher (Matthew 23:8). Yet the New Testament uses “father” for spiritual leaders: St. Paul tells the Corinthians that he became their father in Christ Jesus through the Gospel (1 Corinthians 4:15), and St. John addresses some of his readers as fathers (1 John 2:13). Some Christians take Jesus' words literally and avoid the title out of reverence. Catholics read them as a warning against pride rather than a ban on the word: a Catholic Answers tract points out that the same passage appears to forbid the title “teacher,” which Paul uses freely (Ephesians 4:11), and argues that Jesus was “warning people against inaccurately attributing fatherhood—or a particular kind or degree of fatherhood—to those who do not have it” [cite:ca-call-no-man-father]; calling a priest “Father” is a custom that expresses spiritual fatherhood. In one of his parables, Jesus has the rich man address Abraham as his father (Luke 16:24).",
       "The sacrament of Holy Orders: Holy Orders is “the sacrament through which the mission entrusted by Christ to his apostles continues to be exercised in the Church until the end of time” (CCC 1536). It has three degrees: bishop, priest (presbyter), and deacon.",
       "Old Testament priesthood: all Israel was called a priestly kingdom (Exodus 19:6), yet God set apart the tribe of Levi and the sons of Aaron to offer sacrifice on the people's behalf (CCC 1539). Christians have long seen a figure of Christ in Melchizedek, priest of God Most High, who brought out bread and wine (Genesis 14:18), and in the psalm addressed to the Messiah, which calls him a priest forever after the order of Melchizedek (Psalm 110:4; Hebrews 5:5–6; CCC 1544).",
       "One priest, Christ: the Letter to the Hebrews teaches that Christ offered himself once and for all (Hebrews 7:27). The Church agrees: “Only Christ is the true priest, the others being only his ministers” (CCC 1545). The ministerial priesthood does not add to Christ's priesthood or repeat his sacrifice; it makes his one priesthood present, as the Mass makes his one sacrifice present (CCC 1545).",
@@ -153,8 +157,8 @@ export const church: Topic[] = [
       ],
       documents: ["lumen-gentium", "ordinatio-sacerdotalis"],
     },
-    resources: ["ca-bishop-priest-deacon", "ca-call-no-man-father", "clement-1-corinthians", "ignatius-smyrnaeans", "ca-biblical-blueprint-priesthood"],
-    related: ["apostolic-succession", "what-is-the-pope", "what-is-the-church", "what-is-sacred-tradition"],
+    resources: ["video-cc-holy-orders", "ca-bishop-priest-deacon", "ca-call-no-man-father", "clement-1-corinthians", "ignatius-smyrnaeans", "ca-biblical-blueprint-priesthood", "video-pitre-priesthood-biblical", "video-schmitz-call-priests-father", "video-pitre-call-no-man-father", "video-bith-sacrament-orders"],
+    related: ["apostolic-succession", "what-is-the-pope", "what-is-the-church", "what-is-sacred-tradition", "discovering-your-vocation", "stephen-first-martyr"],
   },
   {
     slug: "what-is-the-magisterium",
@@ -185,7 +189,7 @@ export const church: Topic[] = [
       ],
       documents: ["dei-verbum", "lumen-gentium", "professio-fidei"],
     },
-    resources: ["ca-infallible-teachings", "ca-dogma"],
+    resources: ["ca-infallible-teachings", "ca-dogma", "ca-who-decides-what-catholics-believe", "ca-know-gods-truth-without-church"],
     related: ["what-is-dogma", "papal-infallibility", "sola-scriptura", "what-is-sacred-tradition", "apostolic-succession"],
   },
   {
@@ -216,7 +220,7 @@ export const church: Topic[] = [
       ],
       documents: ["unitatis-redintegratio", "joint-declaration-justification", "ut-unum-sint"],
     },
-    resources: ["ca-are-catholics-christian", "westminster-confession"],
+    resources: ["ca-are-catholics-christian", "westminster-confession", "video-schmitz-all-churches-same", "video-schmitz-why-be-catholic"],
     related: ["are-catholics-christians", "sola-scriptura", "already-baptized", "catholic-and-orthodox-differences", "did-jesus-found-a-church"],
   },
   {
@@ -227,12 +231,13 @@ export const church: Topic[] = [
     category: "church",
     keywords: ["Catholic vs Orthodox", "difference between Catholic and Orthodox", "Eastern Orthodox", "Orthodox Church", "Great Schism", "1054", "filioque", "papal primacy", "Patriarch", "Ecumenical Patriarch", "Eastern Catholic", "can Orthodox receive communion", "reunion"],
     summary:
-      "Catholics and Orthodox Christians share nearly everything: the apostolic faith, the creeds and the early councils, apostolic succession, all seven sacraments, and devotion to Mary and the saints. The Catholic Church says their communion “lacks little” to be complete. The main differences concern the role of the bishop of Rome, the filioque in the Creed, and certain later doctrinal definitions. Their separation is usually dated to 1054.",
+      "Catholics and Orthodox Christians share nearly everything: the apostolic faith, the creeds and the early councils, apostolic succession, all seven sacraments, and devotion to Mary and the saints. The Catholic Church says their communion “lacks little” to be complete. The main differences concern the role of the bishop of Rome, the filioque (“and the Son”) in the Creed, and certain later doctrinal definitions. Their separation is usually dated to 1054.",
     explanation: [
       "So much in common: the Orthodox Churches “possess true sacraments, above all - by apostolic succession - the priesthood and the Eucharist” (CCC 1399), and the communion between Catholics and Orthodox “is so profound that it lacks little to attain the fullness that would permit a common celebration of the Lord's Eucharist” (CCC 838). Catholic ministers may give the sacraments to Orthodox Christians who ask on their own and are properly disposed (canon 844 §3).",
       "The papacy: both sides agree that in the first millennium Rome held first place among the churches; they disagree on how to interpret the bishop of Rome's prerogatives then, and on how universal primacy should be understood and exercised today (Ravenna Document 41, 43, 45). See “Did Jesus make Peter the leader of the apostles?” and “What is papal infallibility?”",
       "The filioque: the Western Church added that the Spirit proceeds from the Father “and the Son” (filioque) to the Creed of 381, which remains a point of disagreement. The Catechism presents the Eastern and Western formulations as complementary when rightly understood: the East confesses that the Spirit comes from the Father through the Son (CCC 247–248).",
       "Other questions: how the Western councils' later teaching on the papacy should be understood is, in the joint commission's words, a crucial question for the dialogue (Ravenna Document 45), and the two traditions also discuss other teachings defined in the West after the separation. Some differences are matters of discipline rather than doctrine: in the East, married men may be ordained priests, while bishops are chosen from among celibates (CCC 1580). The Eastern Catholic Churches share these Eastern traditions while in full communion with Rome (Orientalium Ecclesiarum).",
+      "Why some choose the Catholic Church: Jimmy Akin, who weighed Orthodoxy while leaving evangelicalism, found that many differences were more a matter of words than substance; Orthodox Christians, for example, pray for the departed and acknowledge purification after death without using the word “purgatory.” A major concern for him was teaching authority: if Christ's Church is visible, it needs a functioning way to settle new controversies, and he judged that the Orthodox, lacking a universally recognized head, have had no practical way to call an ecumenical council for many centuries. He found decisive that many Orthodox acknowledge that Jesus gave Peter a form of primacy and that the bishop of Rome is in a special sense Peter's successor [cite:ca-why-not-orthodox-akin]. Orthodox Christians answer that the Church, “gathered together in Council under the inspiration of the Holy Spirit,” is guided in making correct decisions (Orthodox Church in America), not one bishop; see “What is papal infallibility?”",
       "Toward reconciliation: in 1965 Pope Paul VI and Ecumenical Patriarch Athenagoras I regretted the mutual excommunications of 1054 and committed them “to oblivion,” and the two Churches continue official theological dialogue.",
     ],
     teaching: {
@@ -248,7 +253,7 @@ export const church: Topic[] = [
       ],
       documents: ["unitatis-redintegratio", "orientalium-ecclesiarum", "common-declaration-1965", "ravenna-document", "ut-unum-sint", "canon-law-sacraments"],
     },
-    resources: ["ca-what-catholics-believe-about-the-pope", "ca-why-not-orthodox-akin"],
+    resources: ["ca-what-catholics-believe-about-the-pope", "ca-why-not-orthodox-akin", "oca-qa-infallibility", "ca-horn-dozier-orthodoxy"],
     related: ["catholic-and-protestant-differences", "peter-the-rock", "papal-infallibility", "who-can-receive-communion", "what-is-the-trinity"],
   },
   {
@@ -277,7 +282,7 @@ export const church: Topic[] = [
       ],
       documents: ["nostra-aetate", "lumen-gentium"],
     },
-    resources: ["quran-112", "quran-4-171"],
+    resources: ["quran-112", "quran-4-171", "ca-broussard-muslims-same-god"],
     related: ["muhammad-and-the-quran", "divinity-of-jesus", "trinity-in-scripture", "was-jesus-crucified", "salvation-of-non-christians"],
   },
   {
@@ -308,7 +313,7 @@ export const church: Topic[] = [
       ],
       documents: ["nostra-aetate", "dominus-iesus"],
     },
-    resources: ["haf-hinduism-basics", "ati-dhammacakka", "ati-god-idea", "lionsroar-branches", "sikhnet-what-is-sikhism", "sgpc-main-principles"],
+    resources: ["haf-hinduism-basics", "ati-dhammacakka", "ati-god-idea", "lionsroar-branches", "sikhnet-what-is-sikhism", "sgpc-main-principles", "video-schmitz-christianity-different", "video-ciy-118-non-christians"],
     related: ["salvation-of-non-christians", "catholics-and-muslims", "who-is-jesus", "what-is-the-church"],
     debate: {
       catholicPosition: {

@@ -20,9 +20,9 @@ export default function ResourcesPage() {
   const formats = formatOrder.filter((f) => resources.some((r) => r.type === f));
 
   return (
-    <>
-      <BackLink href="/explore" label="Learn the Faith" />
-      <h1 className="mt-4 font-serif text-5xl font-semibold text-ink">Resources</h1>
+    <div className="mx-auto max-w-3xl">
+      <BackLink href="/explore" label="Discover" />
+      <h1 className="type-h1 mt-4 text-ink">Resources</h1>
       <p className="mt-3 leading-relaxed text-ink-soft">
         Trusted sources, each linked directly to the original. Narrow the list by subject or format, or
         search by title or publisher.
@@ -30,6 +30,6 @@ export default function ResourcesPage() {
       <div className="mt-8">
         <ResourceDirectory items={items} subjects={subjects} formats={formats} />
       </div>
-    </>
+    </div>
   );
 }

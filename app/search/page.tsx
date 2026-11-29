@@ -10,11 +10,11 @@ export const metadata: Metadata = { title: "Search" };
 // boundary, which is what keeps the rest of the page prerendered.
 export default function SearchPage() {
   return (
-    <>
-      <h1 className="font-serif text-5xl font-semibold text-ink">Search</h1>
+    <div className="mx-auto max-w-3xl">
+      <h1 className="type-h1 text-ink">Search</h1>
       <Suspense fallback={<SearchFallback />}>
         <Search entries={searchEntries()} />
       </Suspense>
-    </>
+    </div>
   );
 }

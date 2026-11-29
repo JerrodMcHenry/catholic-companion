@@ -82,7 +82,7 @@ export const massParts: Topic[] = [
       scripture: [{ passage: "1 Corinthians 11:27–29", url: bible("1corinthians/11") }],
       documents: ["girm", "canon-law-eucharist"],
     },
-    resources: ["catholicculture-gestures-of-worship"],
+    resources: ["catholicculture-gestures-of-worship", "video-ascension-before-mass"],
     related: ["mass-etiquette", "how-to-receive-communion", "first-time-at-mass"],
   },
   {
@@ -107,7 +107,7 @@ export const massParts: Topic[] = [
       ],
       scripture: [{ passage: "Romans 6:3–4", url: bible("romans/6") }],
     },
-    resources: ["catholicculture-gestures-of-worship"],
+    resources: ["catholicculture-gestures-of-worship", "video-marian-holy-water", "video-veym-entering-church"],
     related: ["mass-sign-of-the-cross", "mass-penitential-act", "mass-gestures"],
   },
   {
@@ -130,7 +130,7 @@ export const massParts: Topic[] = [
       scripture: [{ passage: "Philippians 2:10", url: bible("philippians/2") }],
       documents: ["girm"],
     },
-    resources: ["catholicculture-gestures-of-worship", "ncr-catholic-calisthenics"],
+    resources: ["catholicculture-gestures-of-worship", "ncr-catholic-calisthenics", "video-schmitz-genuflect", "video-houma-genuflect"],
     related: ["real-presence", "mass-gestures", "mass-quiet-prayer"],
   },
   {
@@ -152,7 +152,7 @@ export const massParts: Topic[] = [
       scripture: [{ passage: "Habakkuk 2:20", url: bible("habakkuk/2") }],
       documents: ["girm"],
     },
-    resources: ["catholicculture-gestures-of-worship"],
+    resources: ["catholicculture-gestures-of-worship", "video-ascension-before-mass"],
     related: ["mass-arriving", "mass-etiquette", "mass-genuflection"],
   },
 
@@ -180,7 +180,7 @@ export const massParts: Topic[] = [
       scripture: [{ passage: "Psalm 122", url: bible("psalms/122") }],
       documents: ["girm"],
     },
-    resources: ["usccb-introductory-rites"],
+    resources: ["usccb-introductory-rites", "video-veym-entrance-procession", "video-veym-entrance-song"],
     related: ["what-happens-at-mass", "mass-sign-of-the-cross", "mass-postures"],
   },
   {
@@ -212,7 +212,7 @@ export const massParts: Topic[] = [
       ],
       documents: ["girm"],
     },
-    resources: ["ec-altar-kiss", "usccb-introductory-rites"],
+    resources: ["ec-altar-kiss", "usccb-introductory-rites", "video-fessio-kiss-altar"],
     related: ["mass-entrance", "mass-recessional", "mass-gestures", "mass-preparation-of-the-gifts"],
   },
   {
@@ -238,7 +238,7 @@ export const massParts: Topic[] = [
       scripture: [{ passage: "Matthew 28:19", url: bible("matthew/28") }],
       documents: ["girm"],
     },
-    resources: ["usccb-introductory-rites"],
+    resources: ["usccb-introductory-rites", "video-cc-sign-of-cross"],
     related: ["what-is-the-trinity", "mass-greeting", "mass-gestures"],
   },
   {
@@ -265,7 +265,7 @@ export const massParts: Topic[] = [
       ],
       documents: ["girm"],
     },
-    resources: ["usccb-introductory-rites", "liturgy-office-order-of-mass"],
+    resources: ["usccb-introductory-rites", "liturgy-office-order-of-mass", "video-brisbane-mass-greeting"],
     related: ["mass-responses", "mass-penitential-act", "mass-sign-of-the-cross"],
   },
   {
@@ -291,7 +291,7 @@ export const massParts: Topic[] = [
       ],
       documents: ["girm"],
     },
-    resources: ["liturgy-office-order-of-mass", "ewtn-breast-beating-confiteor"],
+    resources: ["liturgy-office-order-of-mass", "ewtn-breast-beating-confiteor", "video-brisbane-mass-penitential-gloria"],
     related: ["mass-kyrie", "mass-gestures", "mass-holy-water"],
   },
   {
@@ -313,7 +313,7 @@ export const massParts: Topic[] = [
       scripture: [{ passage: "Matthew 20:29–34", url: bible("matthew/20") }],
       documents: ["girm"],
     },
-    resources: ["liturgy-office-order-of-mass", "usccb-introductory-rites"],
+    resources: ["liturgy-office-order-of-mass", "usccb-introductory-rites", "video-fessio-kyrie"],
     related: ["mass-penitential-act", "mass-gloria", "mass-responses"],
   },
   {
@@ -336,7 +336,7 @@ export const massParts: Topic[] = [
       scripture: [{ passage: "Luke 2:13–14", url: bible("luke/2") }],
       documents: ["girm"],
     },
-    resources: ["liturgy-office-order-of-mass", "usccb-introductory-rites"],
+    resources: ["liturgy-office-order-of-mass", "usccb-introductory-rites", "video-brisbane-mass-penitential-gloria", "video-fessio-gloria"],
     related: ["mass-kyrie", "mass-collect", "mass-responses"],
   },
   {
@@ -358,7 +358,7 @@ export const massParts: Topic[] = [
       catechism: [{ paragraphs: "2664", url: ccc("__P9F") }],
       documents: ["girm"],
     },
-    resources: ["usccb-introductory-rites"],
+    resources: ["usccb-introductory-rites", "video-brisbane-mass-opening-prayer", "video-fessio-collect"],
     related: ["mass-gloria", "mass-first-reading", "mass-postures"],
   },
 
@@ -388,7 +388,7 @@ export const massParts: Topic[] = [
       scripture: [{ passage: "Nehemiah 8:1–8", url: bible("nehemiah/8") }],
       documents: ["girm"],
     },
-    resources: ["usccb-liturgy-of-the-word", "usccb-daily-readings", "lectionary-overview"],
+    resources: ["usccb-liturgy-of-the-word", "usccb-daily-readings", "lectionary-overview", "video-brisbane-mass-readings", "video-fessio-first-reading-gospel"],
     related: ["mass-responsorial-psalm", "mass-in-scripture", "what-happens-at-mass"],
   },
   {
@@ -411,7 +411,7 @@ export const massParts: Topic[] = [
       scripture: [{ passage: "Colossians 3:16", url: bible("colossians/3") }],
       documents: ["girm"],
     },
-    resources: ["usccb-liturgy-of-the-word", "usccb-daily-readings"],
+    resources: ["usccb-liturgy-of-the-word", "usccb-daily-readings", "video-fessio-responsorial-psalm"],
     related: ["mass-first-reading", "mass-second-reading", "mass-responses"],
   },
   {
@@ -436,7 +436,7 @@ export const massParts: Topic[] = [
       ],
       documents: ["girm"],
     },
-    resources: ["usccb-liturgy-of-the-word", "lectionary-overview"],
+    resources: ["usccb-liturgy-of-the-word", "lectionary-overview", "video-brisbane-mass-readings"],
     related: ["mass-responsorial-psalm", "mass-gospel-acclamation", "mass-first-reading"],
   },
   {
@@ -459,7 +459,7 @@ export const massParts: Topic[] = [
       scripture: [{ passage: "Revelation 19:1–6", url: bible("revelation/19") }],
       documents: ["girm"],
     },
-    resources: ["usccb-liturgy-of-the-word", "lectionary-overview"],
+    resources: ["usccb-liturgy-of-the-word", "lectionary-overview", "video-veym-alleluia"],
     related: ["mass-gospel", "mass-postures", "mass-second-reading"],
   },
   {
@@ -486,7 +486,7 @@ export const massParts: Topic[] = [
       scripture: [{ passage: "Luke 4:16–21", url: bible("luke/4") }],
       documents: ["girm"],
     },
-    resources: ["ewtn-gestures-at-the-gospel", "usccb-daily-readings"],
+    resources: ["ewtn-gestures-at-the-gospel", "usccb-daily-readings", "video-brisbane-mass-readings", "video-fessio-first-reading-gospel"],
     related: ["mass-homily", "mass-gestures", "mass-gospel-acclamation"],
   },
   {
@@ -512,7 +512,7 @@ export const massParts: Topic[] = [
       ],
       documents: ["girm", "homiletic-directory", "usccb-nscia"],
     },
-    resources: ["ec-homily", "ec-engage-homily"],
+    resources: ["ec-homily", "ec-engage-homily", "video-brisbane-mass-homily", "video-bith-homily-creed-intercessions"],
     related: ["mass-gospel", "mass-creed", "how-to-become-catholic", "bishops-priests-deacons"],
   },
   {
@@ -539,7 +539,7 @@ export const massParts: Topic[] = [
       scripture: [{ passage: "Romans 10:9–10", url: bible("romans/10") }],
       documents: ["girm"],
     },
-    resources: ["liturgy-office-order-of-mass", "wof-i-believe"],
+    resources: ["liturgy-office-order-of-mass", "wof-i-believe", "video-brisbane-mass-creed", "video-bith-homily-creed-intercessions"],
     related: ["what-is-the-creed", "mass-universal-prayer", "mass-gestures"],
   },
   {
@@ -565,7 +565,7 @@ export const massParts: Topic[] = [
       scripture: [{ passage: "1 Timothy 2:1–4", url: bible("1timothy/2") }],
       documents: ["girm"],
     },
-    resources: ["usccb-liturgy-of-the-word"],
+    resources: ["usccb-liturgy-of-the-word", "video-brisbane-mass-prayers-faithful", "video-bith-homily-creed-intercessions"],
     related: ["mass-creed", "what-happens-at-mass", "mass-responses"],
   },
 
@@ -594,7 +594,7 @@ export const massParts: Topic[] = [
       ],
       documents: ["girm"],
     },
-    resources: ["usccb-liturgy-of-the-eucharist", "ec-collection-and-procession"],
+    resources: ["usccb-liturgy-of-the-eucharist", "ec-collection-and-procession", "video-brisbane-mass-offertory", "video-bith-preparation-gifts", "video-fessio-offertory-prayers"],
     related: ["mass-in-scripture", "mass-postures", "what-happens-at-mass"],
   },
   {
@@ -617,7 +617,7 @@ export const massParts: Topic[] = [
       scripture: [{ passage: "Romans 12:1", url: bible("romans/12") }],
       documents: ["girm", "sacrosanctum-concilium"],
     },
-    resources: ["ec-prayer-over-the-offerings", "liturgy-office-order-of-mass"],
+    resources: ["ec-prayer-over-the-offerings", "liturgy-office-order-of-mass", "video-veym-prayer-over-offerings"],
     related: ["mass-eucharistic-prayer", "mass-preparation-of-the-gifts", "mass-responses"],
   },
   {
@@ -640,7 +640,7 @@ export const massParts: Topic[] = [
       scripture: [{ passage: "Lamentations 3:41", url: bible("lamentations/3") }],
       documents: ["girm"],
     },
-    resources: ["ec-the-preface", "liturgy-office-order-of-mass"],
+    resources: ["ec-the-preface", "liturgy-office-order-of-mass", "video-veym-preface-dialogue"],
     related: ["mass-sanctus", "mass-eucharistic-prayer", "mass-responses"],
   },
   {
@@ -667,7 +667,7 @@ export const massParts: Topic[] = [
       ],
       documents: ["girm"],
     },
-    resources: ["ec-preface-as-thanksgiving", "usccb-liturgy-of-the-eucharist"],
+    resources: ["ec-preface-as-thanksgiving", "usccb-liturgy-of-the-eucharist", "video-brisbane-mass-preface", "video-fessio-preface"],
     related: ["mass-preface-dialogue", "mass-sanctus", "mass-eucharistic-prayer"],
   },
   {
@@ -694,7 +694,7 @@ export const massParts: Topic[] = [
       ],
       documents: ["girm"],
     },
-    resources: ["ec-sanctus", "ewtn-sanctus", "book-lambs-supper"],
+    resources: ["ec-sanctus", "ewtn-sanctus", "book-lambs-supper", "video-veym-sanctus"],
     related: ["mass-preface-dialogue", "mass-eucharistic-prayer", "mass-postures"],
   },
   {
@@ -726,7 +726,7 @@ export const massParts: Topic[] = [
       ],
       documents: ["girm", "ecclesia-de-eucharistia"],
     },
-    resources: ["ec-the-eucharistic-prayer", "clj-roman-canon", "stpaul-re-presentation-of-calvary"],
+    resources: ["ec-the-eucharistic-prayer", "clj-roman-canon", "stpaul-re-presentation-of-calvary", "video-brisbane-mass-eucharistic-prayer-1", "video-brisbane-mass-eucharistic-prayer-2", "video-bith-eucharistic-prayer-communion"],
     related: ["mass-consecration", "mass-as-sacrifice", "real-presence", "mass-in-scripture"],
   },
   {
@@ -757,7 +757,7 @@ export const massParts: Topic[] = [
       ],
       documents: ["girm"],
     },
-    resources: ["ec-epiclesis", "usccb-liturgy-of-the-eucharist"],
+    resources: ["ec-epiclesis", "usccb-liturgy-of-the-eucharist", "video-ciy-150-epiclesis"],
     related: ["mass-eucharistic-prayer", "mass-consecration", "who-is-the-holy-spirit"],
   },
   {
@@ -789,7 +789,7 @@ export const massParts: Topic[] = [
       ],
       documents: ["girm", "usccb-real-presence", "mysterium-fidei"],
     },
-    resources: ["ec-transubstantiation", "video-barron-real-presence", "stpaul-re-presentation-of-calvary"],
+    resources: ["ec-transubstantiation", "video-barron-real-presence", "stpaul-re-presentation-of-calvary", "video-fessio-consecration"],
     related: ["real-presence", "mass-eucharistic-prayer", "mass-mystery-of-faith", "mass-genuflection"],
   },
   {
@@ -812,7 +812,7 @@ export const massParts: Topic[] = [
       scripture: [{ passage: "1 Corinthians 11:26", url: bible("1corinthians/11") }],
       documents: ["girm"],
     },
-    resources: ["ec-anamnesis", "liturgy-office-order-of-mass"],
+    resources: ["ec-anamnesis", "liturgy-office-order-of-mass", "video-veym-memorial-acclamation"],
     related: ["mass-consecration", "mass-great-amen", "mass-responses"],
   },
   {
@@ -845,7 +845,7 @@ export const massParts: Topic[] = [
       ],
       documents: ["girm"],
     },
-    resources: ["ec-offering", "ec-intercessions", "clj-roman-canon"],
+    resources: ["ec-offering", "ec-intercessions", "clj-roman-canon", "video-veym-offering-intercession"],
     related: ["mass-eucharistic-prayer", "mass-great-amen", "mass-as-sacrifice", "mass-universal-prayer"],
   },
   {
@@ -871,7 +871,7 @@ export const massParts: Topic[] = [
       ],
       documents: ["girm"],
     },
-    resources: ["ec-great-amen"],
+    resources: ["ec-great-amen", "video-bryan-great-amen"],
     related: ["mass-eucharistic-prayer", "mass-lords-prayer", "mass-responses"],
   },
 
@@ -899,7 +899,7 @@ export const massParts: Topic[] = [
       scripture: [{ passage: "Matthew 6:9–13", url: bible("matthew/6") }],
       documents: ["girm"],
     },
-    resources: ["ec-lords-prayer", "liturgy-office-order-of-mass"],
+    resources: ["ec-lords-prayer", "liturgy-office-order-of-mass", "video-brisbane-mass-lords-prayer"],
     related: ["mass-sign-of-peace", "mass-great-amen", "mass-gestures"],
   },
   {
@@ -925,7 +925,7 @@ export const massParts: Topic[] = [
       ],
       documents: ["girm"],
     },
-    resources: ["ec-rite-of-peace"],
+    resources: ["ec-rite-of-peace", "video-brisbane-mass-rite-of-peace"],
     related: ["mass-lamb-of-god", "mass-lords-prayer", "mass-etiquette"],
   },
   {
@@ -952,7 +952,7 @@ export const massParts: Topic[] = [
       ],
       documents: ["girm"],
     },
-    resources: ["ec-lamb-of-god", "liturgy-office-order-of-mass"],
+    resources: ["ec-lamb-of-god", "liturgy-office-order-of-mass", "video-brisbane-mass-fraction"],
     related: ["mass-invitation-to-communion", "mass-in-scripture", "mass-postures"],
   },
   {
@@ -979,7 +979,7 @@ export const massParts: Topic[] = [
       ],
       documents: ["girm"],
     },
-    resources: ["ascension-lord-i-am-not-worthy", "ec-showing-the-host"],
+    resources: ["ascension-lord-i-am-not-worthy", "ec-showing-the-host", "video-veym-invitation-eucharist"],
     related: ["mass-communion", "mass-lamb-of-god", "how-to-receive-communion"],
   },
   {
@@ -1010,7 +1010,7 @@ export const massParts: Topic[] = [
       ],
       documents: ["girm", "ecclesia-de-eucharistia", "redemptionis-sacramentum"],
     },
-    resources: ["ec-holy-communion", "video-dominicast-communion"],
+    resources: ["ec-holy-communion", "video-brisbane-mass-communion", "video-bith-eucharistic-prayer-communion"],
     related: ["how-to-receive-communion", "who-can-receive-communion", "real-presence", "what-is-the-eucharist"],
   },
   {
@@ -1040,7 +1040,7 @@ export const massParts: Topic[] = [
       ],
       documents: ["girm"],
     },
-    resources: ["ec-private-silent-prayer", "ec-purification-of-vessels"],
+    resources: ["ec-private-silent-prayer", "ec-purification-of-vessels", "video-veym-silence-after-communion"],
     related: ["mass-communion", "mass-postures", "mass-prayer-after-communion"],
   },
   {
@@ -1063,7 +1063,7 @@ export const massParts: Topic[] = [
       scripture: [{ passage: "John 6:54", url: bible("john/6") }],
       documents: ["girm"],
     },
-    resources: ["ec-prayer-after-communion", "liturgy-office-order-of-mass"],
+    resources: ["ec-prayer-after-communion", "liturgy-office-order-of-mass", "video-veym-prayer-after-communion"],
     related: ["mass-thanksgiving-after-communion", "mass-final-blessing", "mass-collect"],
   },
 
@@ -1091,7 +1091,7 @@ export const massParts: Topic[] = [
       ],
       documents: ["girm"],
     },
-    resources: ["usccb-concluding-rites", "ec-concluding-rites"],
+    resources: ["usccb-concluding-rites", "ec-concluding-rites", "video-brisbane-mass-concluding-rites"],
     related: ["mass-dismissal", "mass-sign-of-the-cross", "mass-communion"],
   },
   {
@@ -1117,7 +1117,7 @@ export const massParts: Topic[] = [
       ],
       documents: ["girm", "sacramentum-caritatis"],
     },
-    resources: ["ec-dismissal", "usccb-concluding-rites", "liturgy-office-order-of-mass"],
+    resources: ["ec-dismissal", "usccb-concluding-rites", "liturgy-office-order-of-mass", "video-brisbane-mass-concluding-rites", "video-fessio-why-mass"],
     related: ["what-happens-at-mass", "mass-final-blessing", "why-go-to-mass-on-sunday"],
   },
   {
@@ -1147,7 +1147,7 @@ export const massParts: Topic[] = [
       ],
       documents: ["girm", "canon-law-eucharist"],
     },
-    resources: ["ec-recessional", "ec-personal-thanksgiving", "usccb-concluding-rites"],
+    resources: ["ec-recessional", "ec-personal-thanksgiving", "usccb-concluding-rites", "video-veym-dismissal-exit"],
     related: ["mass-dismissal", "mass-genuflection", "mass-reverence-to-the-altar", "mass-etiquette"],
   },
 ];

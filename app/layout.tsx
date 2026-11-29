@@ -1,13 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Cormorant_Garamond, Inter } from "next/font/google";
-import { HeaderNav, TabBar } from "@/components/nav";
+import { HeaderNav, TabBar, type Section, type SectionMap } from "@/components/nav";
+import { categories, topics, type PillarId } from "@/content";
 import "./globals.css";
 
+// Display face for the wordmark, page titles, major headings and featured Scripture (600 and 700 only, so strokes stay sturdy).
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
-  weight: ["500", "600"],
+  weight: ["600", "700"],
 });
 
 const inter = Inter({
@@ -19,20 +21,43 @@ export const metadata: Metadata = {
   title: { default: "Catholic Companion", template: "%s · Catholic Companion" },
   description:
     "Discover God's love, understand the truth, and live the Catholic faith: clear answers, trusted sources, and practical guidance for anyone curious about Catholicism, becoming Catholic, or newly Catholic.",
+  // Other sites receive only this site's origin, never the page or a search query (for example /search?q=…).
+  referrer: "strict-origin-when-cross-origin",
 };
 
 export const viewport: Viewport = {
   viewportFit: "cover", // Lets the tab bar pad itself clear of the iPhone home indicator.
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbf7ef" },
-    { media: "(prefers-color-scheme: dark)", color: "#1a1613" },
+    { media: "(prefers-color-scheme: light)", color: "#fafaf9" },
+    { media: "(prefers-color-scheme: dark)", color: "#121417" },
   ],
+};
+
+// Which primary destination each learning area belongs to, for the navigation's active state.
+// A topic belongs to the section of its own category, even when other sections also link to it.
+const sectionOfPillar: Record<PillarId, Section> = {
+  discover: "discover",
+  scripture: "discover",
+  apologetics: "discover",
+  deeper: "discover",
+  resources: "discover",
+  becoming: "live",
+  mass: "live",
+  sacraments: "live",
+  live: "live",
+  life: "life",
+  "spiritual-warfare": "warfare",
+};
+const categorySection = Object.fromEntries(categories.map((c) => [c.slug, sectionOfPillar[c.pillar]]));
+const sections: SectionMap = {
+  categories: categorySection,
+  topics: Object.fromEntries(topics.map((t) => [t.slug, categorySection[t.category]])),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${cormorant.variable} ${inter.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col font-sans text-[1.0625rem]">
+      <body className="flex min-h-full flex-col font-sans text-[1.0625rem] sm:text-lg">
         <a
           href="#main"
           className="sr-only rounded bg-card px-4 py-2 focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-20"
@@ -40,26 +65,31 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <header className="border-b border-line">
-          <div className="mx-auto flex min-h-16 max-w-3xl items-center justify-between px-4 sm:px-6">
+          <div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-x-2 px-4 sm:px-6">
             <Link
               href="/"
-              className="flex min-h-11 items-center gap-2 rounded font-serif text-2xl font-semibold text-accent"
+              className="type-wordmark flex min-h-11 items-center gap-2 rounded text-ink"
             >
-              <span aria-hidden="true" className="text-gold">
+              <span aria-hidden="true" className="text-accent">
                 ✠
               </span>
               Catholic Companion
             </Link>
-            <HeaderNav />
+            <HeaderNav map={sections} />
           </div>
         </header>
-        <main id="main" className="mx-auto w-full max-w-3xl flex-1 px-4 pt-8 sm:px-6 sm:pt-12">
+        {/* The home page uses the full width; every other page sets its own 48rem reading column. */}
+        <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 pt-8 sm:px-6 sm:pt-12">
           {children}
         </main>
-        <footer className="mx-auto w-full max-w-3xl px-4 pt-12 pb-28 text-center sm:px-6 sm:pb-12">
-          <p lang="la" className="font-serif text-lg text-ink">Ad Majorem Dei Gloriam</p>
-          <p className="text-[0.9375rem] text-ink-soft">For the greater glory of God.</p>
-          <div className="mx-auto mt-6 max-w-xl space-y-2 text-xs leading-relaxed text-ink-soft">
+        <footer className="mx-auto w-full max-w-3xl px-4 pt-12 pb-28 text-center sm:px-6 lg:pb-12">
+          <span aria-hidden="true" className="text-2xl text-accent">
+            ✠
+          </span>
+          <p lang="la" className="type-h3 text-ink">Ad Majorem Dei Gloriam</p>
+          <p className="text-base text-ink-soft">For the greater glory of God.</p>
+          <div className="mx-auto mt-8 max-w-xl space-y-2 border-t border-line pt-6 text-sm leading-relaxed text-ink-soft">
+            <p className="font-semibold tracking-wider text-ink-soft uppercase">Sources and copyright</p>
             <p>
               Scripture passages are explained in our own words; Scripture links lead to the New American Bible, Revised Edition on the
               USCCB website. The verse on the home page is quoted from the Douay-Rheims Bible (Challoner revision), which is in the public
@@ -77,7 +107,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </p>
           </div>
         </footer>
-        <TabBar />
+        <TabBar map={sections} />
       </body>
     </html>
   );

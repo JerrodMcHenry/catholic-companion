@@ -32,9 +32,11 @@ export const apologeticsTopics: Topic[] = [
       "Many Protestants hold that Scripture alone is the final, infallible authority for Christian faith. Catholics also receive the Bible as the inspired word of God, but believe God’s revelation is handed on in two ways, through Sacred Scripture and Sacred Tradition, and that the Church’s teaching office serves both by interpreting them faithfully.",
     explanation: [
       "Common ground: Catholics agree that Scripture is inspired by God and without error in what it teaches for our salvation. The disagreement is whether Scripture is the only infallible rule of faith, or whether God also hands on his revelation through Sacred Tradition, interpreted by the Church’s teaching office (CCC 80–83).",
-      "The canon question: the Bible has no inspired table of contents. For a time Christians disagreed about some books: around 325, Eusebius listed James, Jude, 2 Peter, and 2 and 3 John among the “disputed writings, which are nevertheless recognized by many” (Church History 3.25). The Church teaches that “it was by the apostolic Tradition that the Church discerned which writings are to be included in the list of the sacred books” (CCC 120). Many Protestants answer that the Church recognized the canon rather than creating it, or that the books authenticate themselves; Catholics reply that recognizing which books are Scripture still depends on a trustworthy witness outside Scripture itself.",
+      "The canon question: the Bible has no inspired table of contents. For a time Christians disagreed about some books: around 325, Eusebius listed James, Jude, 2 Peter, and 2 and 3 John among the “disputed writings, which are nevertheless recognized by many” (Church History 3.25). The Church teaches that “it was by the apostolic Tradition that the Church discerned which writings are to be included in the list of the sacred books” (CCC 120). Many Protestants answer that the Church recognized the canon rather than creating it, or that the books authenticate themselves; Catholics reply that recognizing which books are Scripture still depends on a trustworthy witness outside Scripture itself. They do not claim that the Bible gets its authority from the Church: its books “have God as their author” (Dei Verbum 11); the question is how we know which books those are.",
       "Faith before the New Testament was complete: the first Christians lived by the apostles’ preaching before the New Testament was finished or collected (CCC 83). Around 180, Irenaeus noted that whole peoples believed in Christ “without paper or ink, … carefully preserving the ancient tradition” (Against Heresies 3.4.2).",
       "The Church’s role: Paul calls the Church of the living God the pillar and bulwark of the truth (1 Timothy 3:15), and he tells the Thessalonians to hold on to the traditions they received from the apostles, whether by spoken word or by letter (2 Thessalonians 2:15). The Church teaches that its teaching office “is not above the word of God, but serves it” (Dei Verbum 10).",
+      "Reading 2 Timothy 3 in context: this is the passage most often cited for Scripture alone. Joe Heschmeyer points out that Paul calls Scripture useful (“profitable,” in older translations) for teaching and correction, which is not the same as calling it the only thing needed, and that the Scriptures Timothy had known since childhood were the Old Testament (2 Timothy 3:15–17). If the passage meant that those Scriptures were sufficient by themselves, it would prove too much, since Paul was at that moment writing new Scripture [cite:heschmeyer-seven-verses-sola-scriptura].",
+      "The Bereans: Luke praises the Jews of Beroea for receiving Paul's message eagerly and searching the Scriptures every day to see whether it was true (Acts 17:11). Protestants see here a model of testing all teaching by Scripture. Heschmeyer agrees that it is good to check whether a teaching has biblical support, but notes that what the Bereans then accepted, that Jesus of Nazareth is the Messiah and has risen, was new apostolic preaching that their Scriptures could support but did not contain. His distinction: a teaching that contradicts Scripture must be rejected, but a teaching that is simply not written in it is not thereby false [cite:heschmeyer-seven-verses-sola-scriptura].",
     ],
     teaching: {
       catechism: [
@@ -51,7 +53,7 @@ export const apologeticsTopics: Topic[] = [
       ],
       documents: ["dei-verbum"],
     },
-    resources: ["ca-scripture-and-tradition", "video-akin-white-sola-scriptura", "eusebius-church-history-3", "irenaeus-against-heresies-3-4"],
+    resources: ["ca-scripture-and-tradition", "heschmeyer-seven-verses-sola-scriptura", "eusebius-church-history-3", "irenaeus-against-heresies-3-4"],
     related: ["catholic-bible-books", "what-is-sacred-tradition", "how-to-read-the-bible"],
     debate: {
       perspectives: [
@@ -66,7 +68,7 @@ export const apologeticsTopics: Topic[] = [
               claim:
                 "Scripture is inspired by God and equips believers for every good work (2 Timothy 3:16–17). If it fully equips us, nothing else is needed.",
               response:
-                "Catholics fully agree that Scripture is inspired and profitable. But the passage says Scripture equips us; it does not say Scripture is the only authority. In the same letter, Paul tells Timothy to entrust what he heard from Paul to faithful people who will teach others (2 Timothy 2:2). And when Paul wrote, the New Testament had not yet been gathered into one collection.",
+                "Catholics fully agree that Scripture is inspired and profitable. But the passage says Scripture equips us; it does not say Scripture is the only authority. In the same letter, Paul tells Timothy to pass on what he heard from Paul to trustworthy people who can teach others (2 Timothy 2:2). And when Paul wrote, the New Testament had not yet been gathered into one collection.",
               authority: "apologetic-argument",
             },
             {
@@ -138,6 +140,7 @@ export const apologeticsTopics: Topic[] = [
     explanation: [
       "A cumulative case: no single verse settles the question. The evidence works together: Jesus’ own words, the New Testament’s use of Old Testament passages about the LORD, and the worship of Jesus by the earliest Christians.",
       "Jesus’ claim at his trial: when the high priest asked, “Are you the Messiah, the son of the Blessed One?” Jesus answered that he was, and added that they would see the Son of Man seated at the right hand of the Power and coming with the clouds of heaven (Mark 14:61–62). He was drawing on Daniel's vision of a figure like a son of man who comes with the clouds of heaven and is given a kingdom and dominion that will never end (Daniel 7:13–14). The high priest called this blasphemy (Mark 14:63–64). Catholic and many other interpreters read it as a claim to share God’s own authority; skeptics such as Bart Ehrman read the scene differently.",
+      "Not only in John: some skeptics argue that Jesus claims divinity only in John's Gospel. Karlo Broussard answers from Mark, usually considered the earliest Gospel. When Jesus forgives a paralyzed man's sins, the scribes object that only God can forgive sins, and Jesus heals the man to show that the Son of Man has that authority (Mark 2:5–12). When he walks on the sea, he means to “pass by” the disciples, language Scripture uses when God passes by Moses and Elijah (Mark 6:48; Exodus 33:19–22; 1 Kings 19:11), and he says “ego eimi,” which can mean simply “It is I” but in this setting of power over wind and sea echoes the divine name (Mark 6:50) [cite:ca-divinity-mark-broussard]. These are readings of the text; scholars who doubt Jesus' divine claims interpret the scenes differently.",
       "Old Testament passages about the LORD applied to Jesus: in Isaiah, God declares that he is the first and the last and that there is no God besides him (Isaiah 44:6), and in Revelation the risen Jesus calls himself the first and the last (Revelation 1:17). Joel promises deliverance to everyone who calls on the name of the LORD (Joel 3:5; 2:32 in some Bibles), and Paul applies this to confessing that Jesus is Lord (Romans 10:9–13). In Isaiah, God swears that every knee will bow before him (Isaiah 45:23), and Paul writes that every knee will bow at the name of Jesus (Philippians 2:10–11). After quoting Isaiah's vision of the Lord's glory, John explains that Isaiah said this because he had seen Jesus' glory and was speaking of him (John 12:41). These applications are made by the New Testament writers themselves.",
       "The earliest worship: Paul preserves an Aramaic prayer in a Greek letter, “Marana tha,” “Our Lord, come!” (1 Corinthians 16:22); scholars commonly see it as a phrase from the earliest Christian worship, addressed to Jesus. Around 110, Ignatius of Antioch called Christ “Jesus Christ, our God” (Letter to the Ephesians, greeting). An outsider confirms the practice: around 112, the Roman governor Pliny the Younger reported to the emperor Trajan that Christians met before dawn to “sing responsively a hymn to Christ as to a god” (Letters 10.96).",
       "Follow-up questions: Jesus also said the Father is greater than he (John 14:28) and that the Son does not know the day or hour (Mark 13:32). The Church reads such passages in light of Christ’s two natures. As man, he had true human knowledge that could grow (CCC 472) and a human will that obeyed the Father (CCC 475). St. Augustine explained “the Father is greater than I” as spoken of “the form of a servant, to whom in the form of God the Son is equal” (On the Trinity 1.8.15). Of the day and the hour, the Catechism says that “what he admitted to not knowing in this area, he elsewhere declared himself not sent to reveal” (CCC 474). The responses to Muslim and Jehovah’s Witness readings are under “Common objections and Catholic responses” below.",
@@ -164,7 +167,7 @@ export const apologeticsTopics: Topic[] = [
       ],
       documents: ["dominus-iesus"],
     },
-    resources: ["ca-jesus-is-god", "ca-god-of-the-jws", "ca-divinity-mark-broussard", "podcast-akin-trial-son-of-man", "pliny-letters-10-96", "augustine-on-the-trinity-1"],
+    resources: ["ca-jesus-is-god", "ca-god-of-the-jws", "ca-divinity-mark-broussard", "video-pitre-did-jesus-claim-god", "podcast-akin-trial-son-of-man", "pliny-letters-10-96", "augustine-on-the-trinity-1"],
     related: ["sola-scriptura", "real-presence"],
     debate: {
       perspectives: [
@@ -244,6 +247,7 @@ export const apologeticsTopics: Topic[] = [
     title: "The Problem of Evil",
     question: "Why does God allow suffering?",
     alsoKnownAs: ["Problem of evil", "Theodicy"],
+    support: "crisis",
     category: "objections",
     keywords: [
       "suffering",
@@ -258,20 +262,20 @@ export const apologeticsTopics: Topic[] = [
       "agnostic",
       "Job",
       "God is silent",
-      "suffering", "why does God allow suffering", "why does God allow evil", "natural disasters", "innocent suffering", "Job",
+      "suffering", "why does God allow suffering", "why does God allow evil", "innocent suffering", "is God punishing me", "why is God punishing me", "why me", "going through a hard time", "I feel hopeless", "I want to die", "suicidal", "thoughts of suicide", "self-harm",
     ],
     summary:
       "If God is all-good and all-powerful, why is there so much suffering? Many atheists see this as strong evidence against God, and many agnostics find it a serious reason for doubt. The Church does not offer a quick answer. It teaches that God is never the cause of moral evil, that he permits evil out of respect for human freedom and can bring good even from it, and that the deepest answer is Christ’s own suffering, death, and resurrection.",
     explanation: [
       "Two kinds of question: the problem of evil can be raised as a philosophical argument, or cried out in the middle of suffering. Most of this page addresses the first; if you are suffering now, the last paragraph is for you. The Church does not pretend the question is easy: “no quick answer will suffice. Only Christian faith as a whole constitutes the answer to this question” (CCC 309).",
       "The argument in two forms: the logical form claims that an all-good, all-powerful God and the existence of evil are contradictory. The evidential form grants that God might have reasons to permit some evil, but argues that the amount and kind of suffering we see, especially of children and of animals, make God's existence unlikely. Christian thinkers answer the logical form by noting that there would be a contradiction only if God could have no good reason for permitting evil. The evidential form is weightier and remains seriously debated; the responses below do not claim to settle every case.",
-      "Moral evil and freedom: much suffering comes from human choices. God made angels and human beings free, able to love and therefore able to refuse. “God is in no way, directly or indirectly, the cause of moral evil. He permits it, however, because he respects the freedom of his creatures and, mysteriously, knows how to derive good from it” (CCC 311). Permitting is not causing: God does not will the sin, but he does not override the freedom that makes love possible.",
+      "Moral evil and freedom: much suffering comes from human choices. God made angels and human beings free, able to love and therefore able to refuse. “God is in no way, directly or indirectly, the cause of moral evil. He permits it, however, because he respects the freedom of his creatures and, mysteriously, knows how to derive good from it” (CCC 311). Permitting is not causing: God does not will the sin, but he does not override the freedom that makes love possible. Fr. Mike Schmitz adds that God's knowing in advance what someone will do does not make God the cause of it (“Knowledge does not equal causality”), and that in making us free and in his image, God made us capable of great good and great evil alike: “The very thing that makes a Mother Teresa possible is what makes a Joseph Stalin possible” [cite:schmitz-why-god-allows-evil].",
       "Natural suffering: disease, disaster, and death are harder to explain. The Catechism teaches that God freely willed a world “in a state of journeying” toward its perfection, which includes “both constructive and destructive forces of nature” (CCC 310), and it links suffering and death to the disorder that entered with the first sin (CCC 400, 1521). It does not claim that each illness or disaster has a reason we can name, and Jesus rejected the idea that suffering always points to the sufferer's own sin (John 9:1–3; Luke 13:1–5).",
       "Providence: St. Augustine wrote that God, “being Himself supremely good, would never permit the existence of anything evil among His works, if He were not so omnipotent and good that He can bring good even out of evil” (Enchiridion 11), and St. Thomas Aquinas cited these words in answering this very objection to God's existence (Summa Theologiae I, q. 2, a. 3). Scripture shows the pattern in Joseph's words to the brothers who sold him: they intended evil, but God intended it for good (Genesis 50:20). Yet “the ways of his providence are often unknown to us” (CCC 314): Christians do not claim to see the reason for each evil.",
-      "The Book of Job: Job's friends insist that his suffering must be punishment for sin; God rejects their answer (Job 42:7). God answers Job not with an explanation but with a vision of creation's vastness, asking where Job was when God laid the foundations of the earth (Job 38:4). Pope John Paul II wrote that Job shows the meaning of suffering is not to be “unreservedly linked to the moral order, based on justice alone” (Salvifici Doloris 11).",
-      "God's answer in Christ: Christianity does not offer a God who watches suffering from a distance. In Jesus, God enters it: he wept, was betrayed, tortured, and crucified, and from the cross he prayed the opening of Psalm 22, asking why God had forsaken him (Mark 15:34). The greatest evil ever committed, the killing of God's Son, became the means of our redemption (CCC 312). His resurrection is the promise that evil will not have the last word: God will wipe away every tear (Revelation 21:4). Suffering joined to Christ can share in his saving work (Colossians 1:24; CCC 1521).",
-      "Hope and the limits of knowledge: Paul judges that the sufferings of this present time are not worth comparing with the glory that will be revealed in us (Romans 8:18). The Church teaches that God would not permit an evil without bringing a good from it, “by ways that we shall fully know only in eternal life” (CCC 324). Skeptics reply that appealing to mystery evades the question. Christians answer that finite minds should expect not to see all the purposes of an infinite God (“my thoughts are not your thoughts,” Isaiah 55:8), and that the Cross shows God's love even where his reasons are hidden.",
-      "If you are suffering now: arguments are not what most people need in grief or pain. Scripture gives words for lament and protest (Psalms 13 and 22). Your suffering is not necessarily a sign of personal sin. Pray as you can, stay close to people who care for you, receive the sacraments, and talk with a priest; see also the Anointing of the Sick and Death, Funerals, and Grief. Pope John Paul II admitted that suffering “always remains a mystery: we are conscious of the insufficiency and inadequacy of our explanations” (Salvifici Doloris 13).",
+      "The Book of Job: Job's friends insist that his suffering must be punishment for sin; God rejects their answer (Job 42:7). God answers Job not with an explanation but with a vision of creation's vastness, asking where Job was when God laid the foundations of the earth (Job 38:4). Pope John Paul II wrote that Job shows the meaning of suffering is not to be “unreservedly linked to the moral order, based on justice alone” (Salvifici Doloris 11). Bishop Robert Barron argues that the biblical authors never treated suffering as proof against a loving God: Noah, Abraham, Moses, David, Jeremiah, and Israel itself are all loved by God and all suffer, and God hands over his own Son to the Cross. Scripture offers partial explanations, sometimes discipline for sin (though Job shows that this is not the whole story), sometimes purification, sometimes goods that can be reached only in this way, but it also admits that we usually cannot see how a particular suffering fits God's purposes, and its people bring their laments and complaints to God himself. He adds that none of this is meant to make light of real suffering [cite:barron-should-suffering-shake-our-faith].",
+      "God's answer in Christ: Christianity does not offer a God who watches suffering from a distance. In Jesus, God enters it: he wept, was betrayed, tortured, and crucified, and from the cross he prayed the opening of Psalm 22, asking why God had forsaken him (Mark 15:34). The Catechism explains that Jesus, always united to the Father in love and never rejected as if he himself had sinned, took on our state of estrangement through sin, so that he could pray these words in our name (CCC 603). Meditating on this cry, Archbishop Fulton Sheen wrote that here God asked a “why” of God, and he prayed: “No longer can men say that God does not know what a heart suffers in abandonment, for now Thou art abandoned” [cite:sheen-seven-last-words]. From the greatest moral evil ever committed, the rejection and murder of God's Son, caused by the sins of all, God brought the greatest good, our redemption; yet evil never becomes good (CCC 312). His resurrection is the promise that evil will not have the last word: God will wipe away every tear (Revelation 21:4). Suffering joined to Christ can share in his saving work (Colossians 1:24; CCC 1521).",
+      "Hope and the limits of knowledge: Paul judges that the sufferings of this present time are not worth comparing with the glory that will be revealed in us (Romans 8:18). The Church teaches that God would not permit an evil without bringing a good from it, “by ways that we shall fully know only in eternal life” (CCC 324). Skeptics reply that appealing to mystery evades the question. Christians answer that finite minds should expect not to see all the purposes of an infinite God (God says through Isaiah that his ways and thoughts are far above ours, Isaiah 55:8–9), and that the Cross shows God's love even where his reasons are hidden.",
+      "If you are suffering now: arguments are not what most people need in grief or pain. Scripture gives words for lament and protest (Psalms 13 and 22). Suffering is not, in itself, a sign of personal sin; Jesus said so of the man born blind (John 9:1–3). Pray as you can, stay close to people who care for you, receive the sacraments, and talk with a priest, and with a doctor or counselor when pain weighs heavily; see also the Anointing of the Sick and Death, Funerals, and Grief. Pope John Paul II admitted that suffering “always remains a mystery: we are conscious of the insufficiency and inadequacy of our explanations” (Salvifici Doloris 13). If your pain brings thoughts of suicide or self-harm, please reach out now: in the United States, call or text 988 (the 988 Suicide & Crisis Lifeline); elsewhere, contact your local crisis line or emergency number. You are not alone, and asking for help is not a failure of faith.",
     ],
     teaching: {
       catechism: [
@@ -291,8 +295,8 @@ export const apologeticsTopics: Topic[] = [
       ],
       documents: ["salvifici-doloris", "salvifici-doloris"],
     },
-    resources: ["ca-problem-of-evil", "video-barron-oconnor-evil", "augustine-enchiridion", "aquinas-summa-i-q2", "ca-horn-horrible-suffering"],
-    related: ["divinity-of-jesus", "satan-and-demons"],
+    resources: ["ca-problem-of-evil", "augustine-enchiridion", "aquinas-summa-i-q2", "ca-horn-horrible-suffering", "barron-should-suffering-shake-our-faith", "sheen-seven-last-words", "schmitz-why-god-allows-evil"],
+    related: ["divinity-of-jesus", "satan-and-demons", "coping-with-grief", "unanswered-prayer"],
     debate: {
       perspectives: [
         {
@@ -381,7 +385,7 @@ export const apologeticsTopics: Topic[] = [
       ],
       documents: ["lumen-gentium", "unitatis-redintegratio"],
     },
-    resources: ["ca-what-catholics-believe-about-the-pope", "catholicculture-church-not-christ"],
+    resources: ["ca-what-catholics-believe-about-the-pope", "catholicculture-church-not-christ", "video-schmitz-why-be-catholic"],
     related: ["what-is-the-church", "peter-the-rock", "apostolic-succession", "catholic-and-protestant-differences"],
     debate: {
       catholicPosition: {
@@ -419,18 +423,18 @@ export const apologeticsTopics: Topic[] = [
     slug: "peter-the-rock",
     title: "Peter the Rock",
     question: "Did Jesus make Peter the leader of the apostles?",
-    alsoKnownAs: ["Petrine primacy", "Matthew 16:18", "Papacy in Scripture", "Keys of the kingdom", "Papal primacy"],
+    alsoKnownAs: ["Petrine primacy", "Matthew 16:18", "Papacy in Scripture", "The pope in the Bible", "Keys of the kingdom", "Papal primacy"],
     category: "church",
     keywords: ["Peter the rock", "you are Peter", "upon this rock", "keys of the kingdom", "Isaiah 22", "feed my sheep", "Petros petra", "first pope", "primacy of Peter", "is the pope in the Bible", "Cephas", "strengthen your brothers"],
     summary:
       "Catholics believe Jesus made Peter the visible head of the apostles and the rock on which he built his Church, giving him the keys of the kingdom and the charge to strengthen his brothers and feed Christ's sheep. They believe this office continues in Peter's successors, the bishops of Rome. Protestants generally read the “rock” as Peter's confession of faith or Christ himself and see no continuing office; the Orthodox honor Peter's primacy but understand Rome's role differently.",
     explanation: [
       "The key passages: Jesus renames Simon “Peter” (rock) and says that on this rock he will build his Church (Matthew 16:18). He gives him the keys of the kingdom of heaven and the power to bind and loose (Matthew 16:19). At the Last Supper he prays that Peter's faith may not fail and tells him, once he has turned back, to strengthen his brothers (Luke 22:32). After the Resurrection he asks Peter three times whether he loves him, and three times commissions him to feed his sheep (John 21:15–17).",
-      "The keys: Catholics read the keys in light of Isaiah 22, where the king's steward is given the key of the house of David and authority over the household, an office passed from one holder to the next (Isaiah 22:20–22). The Catechism says the keys designate “authority to govern the house of God, which is the Church” (CCC 553).",
-      "Peter among the apostles: Peter is named first in the lists of apostles, speaks for them, preaches first at Pentecost, and leads the decision to welcome Gentiles (Acts 2; 10; 15:7). Christ “made Simon alone… the ‘rock’ of his Church” and the office of binding and loosing was also given to the college of apostles united to its head (CCC 881).",
+      "The keys: Catholics read the keys in light of Isaiah 22, where the king's steward is given the key of the house of David and authority over the household (Isaiah 22:20–22). The Catechism says the keys designate “authority to govern the house of God, which is the Church” (CCC 553), and notes that Peter is the only one to whom Jesus specifically entrusted them. Jimmy Akin adds that Isaiah 22:15–25 is a succession passage: the steward Shebna is removed and Eliakim takes his place, so the office outlasts any one holder, as it did for as long as David's line had kings. He cites the evangelical scholar F. F. Bruce, who wrote that “in the new community that Jesus was about to build, Peter would be, so to speak, chief steward” [cite:akin-continuing-papacy].",
+      "What is explicit and what is inferred: that Jesus renamed Simon, promised to build his Church on the rock, and gave Peter the keys is in the text. Reading the keys against Isaiah 22 is an interpretation of the Old Testament background, since Matthew does not quote Isaiah. That the office continues in the bishops of Rome is a further conclusion that Catholics draw from Scripture and early Church history together. Protestants note that Revelation 3:7 applies the “key of David” to Christ himself; Catholics answer that the king owns the keys and can entrust them to his steward without giving up his own authority [cite:ca-keys-of-david].",
+      "Peter among the apostles: Peter is named first in every list of the apostles, and Matthew says explicitly that the first was Simon, called Peter (Matthew 10:2). He speaks for the Twelve (Matthew 16:16; John 6:68), preaches first at Pentecost (Acts 2), and is sent to the first Gentile household and orders them baptized (Acts 10). At the council in Jerusalem he speaks decisively for receiving Gentiles without circumcision (Acts 15:7–11), and James then proposes the council's decision (Acts 15:13–21). Christ “made Simon alone… the ‘rock’ of his Church,” and the office of binding and loosing was also given to the college of apostles united to its head (CCC 881).",
       "Successors: Catholics believe this office, like the apostles' office of shepherding, is permanent and continues in the bishop of Rome, “the perpetual and visible source and foundation of the unity both of the bishops and of the whole company of the faithful” (CCC 882). The First Vatican Council defined this primacy as a dogma in 1870 (Pastor Aeternus).",
       "The Orthodox view: Orthodox Christians honor Peter and agree that Rome held first place among the churches in the first millennium, but understand that primacy differently; their view and the Catholic responses are set out below. St. John Paul II invited other Christians into a “patient and fraternal dialogue” on how the primacy is exercised (Ut Unum Sint 95–96).",
-      "First among the Twelve: Peter is always named first in the lists of the apostles, and Matthew says explicitly that the first was Simon, called Peter (Matthew 10:2).",
     ],
     teaching: {
       catechism: [
@@ -443,12 +447,14 @@ export const apologeticsTopics: Topic[] = [
         { passage: "Isaiah 22:15–25", url: bible("isaiah/22") },
         { passage: "Luke 22:31–32", url: bible("luke/22") },
         { passage: "John 21:15–17", url: bible("john/21") },
+        { passage: "Acts 15:1–21", url: bible("acts/15") },
+        { passage: "Revelation 3:7", url: bible("revelation/3") },
         { passage: "John 1:42", url: bible("john/1") },
         { passage: "Matthew 10:1–4", url: bible("matthew/10") },
       ],
       documents: ["lumen-gentium", "vatican-i-pastor-aeternus", "ut-unum-sint", "ravenna-document"],
     },
-    resources: ["ca-peter-and-the-papacy", "ca-what-catholics-believe-about-the-pope"],
+    resources: ["ca-peter-and-the-papacy", "ca-what-catholics-believe-about-the-pope", "akin-continuing-papacy", "ca-keys-of-david", "ignatius-romans", "video-pitre-papacy-keys", "video-ray-peter-rock-keys-chair"],
     related: ["what-is-the-pope", "papal-infallibility", "apostolic-succession", "catholic-and-orthodox-differences"],
     debate: {
       catholicPosition: {
@@ -512,8 +518,14 @@ export const apologeticsTopics: Topic[] = [
         {
           name: "St. Irenaeus of Lyons",
           work: "Against Heresies, Book 3, Chapter 3 (c. 180)",
-          note: "Lists the bishops of Rome in succession from the apostles Peter and Paul as a witness to apostolic teaching.",
+          note: "Lists the bishops of Rome in succession from the apostles Peter and Paul as a witness to apostolic teaching, and says that every Church must agree with the church of Rome “on account of its preeminent authority.” The passage survives only in Latin (potiorem principalitatem), and scholars debate what kind of authority the phrase means.",
           url: "https://www.newadvent.org/fathers/0103303.htm",
+        },
+        {
+          name: "St. Ignatius of Antioch",
+          work: "Letter to the Romans, greeting (about 110)",
+          note: "Greets the church of Rome as the one that “presides in the place of the region of the Romans” and “presides over love.” Ignatius does not mention a bishop of Rome; whether the phrase implies a primacy among the churches is debated.",
+          url: "https://www.newadvent.org/fathers/0107.htm",
         },
         {
           name: "St. Cyprian of Carthage",
@@ -528,7 +540,7 @@ export const apologeticsTopics: Topic[] = [
     slug: "papal-infallibility",
     title: "Papal Infallibility",
     question: "What is papal infallibility?",
-    alsoKnownAs: ["Ex cathedra", "Infallibility", "Pastor Aeternus"],
+    alsoKnownAs: ["Ex cathedra", "Infallibility", "Infallible papal teaching", "Pastor Aeternus"],
     category: "church",
     keywords: ["papal infallibility", "is the pope infallible", "can the pope make mistakes", "ex cathedra", "infallible", "does the pope sin", "First Vatican Council", "Vatican I", "how many infallible statements", "Immaculate Conception", "Assumption"],
     summary:
@@ -554,7 +566,7 @@ export const apologeticsTopics: Topic[] = [
       ],
       documents: ["vatican-i-pastor-aeternus", "lumen-gentium", "professio-fidei"],
     },
-    resources: ["ca-infallible-teachings", "ca-peter-and-the-papacy"],
+    resources: ["ca-infallible-teachings", "ca-peter-and-the-papacy", "video-akin-infallibility-scripture", "video-bith-pope-infallible", "video-hahn-infallibility"],
     related: ["what-is-the-magisterium", "what-is-dogma", "what-is-the-pope", "peter-the-rock"],
     debate: {
       catholicPosition: {
@@ -620,7 +632,7 @@ export const apologeticsTopics: Topic[] = [
     summary:
       "Apostolic succession is the handing on of the apostles' mission and authority, through the laying on of hands, to the bishops who succeed them. Catholics believe it links today's bishops to the apostles in an unbroken line, so that the Church keeps the apostles' teaching, sacraments, and pastoral care until Christ returns. Many Protestants understand apostolic succession as faithfulness to the apostles' teaching rather than an unbroken line of bishops.",
     explanation: [
-      "In the New Testament: the apostles appointed others to share and continue their work. When Judas died, they chose Matthias to take his office (Acts 1:20–26). Paul laid hands on Timothy, told him to entrust what he had heard to faithful people who could teach others, and told Titus to appoint presbyters in every town (2 Timothy 1:6; 2:2; Titus 1:5).",
+      "In the New Testament: the apostles appointed others to share and continue their work. When Judas died, they chose Matthias to take his office (Acts 1:20–26). Paul laid hands on Timothy, told him to pass on what he had heard to trustworthy people able to teach others, and told Titus to appoint presbyters in every town (2 Timothy 1:6; 2:2; Titus 1:5).",
       "Why it matters: part of the apostles' office could not be passed on, being the chosen witnesses of the Resurrection, but part was permanent: their mission to teach, sanctify, and shepherd (CCC 860). So “the apostles left bishops as their successors,” so that the Gospel would be preserved “in a continuous line of succession until the end of time” (CCC 77, 861–862).",
       "Early witnesses: around the year 96, St. Clement of Rome wrote that the apostles appointed bishops and deacons and gave instructions that when these died, “other approved men should succeed them in their ministry” (1 Clement 42, 44). Around 180, St. Irenaeus answered false teachers by pointing to the succession of bishops in the churches founded by the apostles (Against Heresies 3.3).",
       "Succession and teaching go together: succession is not a guarantee of personal holiness, nor a mere list of names. It serves the faithful handing on of the apostles' teaching and sacraments (CCC 857). The Catholic Church recognizes valid apostolic succession, and so true sacraments, in the Orthodox Churches (CCC 838, 1399).",
@@ -640,7 +652,7 @@ export const apologeticsTopics: Topic[] = [
       ],
       documents: ["lumen-gentium", "dei-verbum"],
     },
-    resources: ["ca-early-apostolic-succession", "ca-bishop-priest-deacon", "tertullian-prescription"],
+    resources: ["ca-early-apostolic-succession", "ca-bishop-priest-deacon", "tertullian-prescription", "video-pitre-apostolic-succession-acts-14", "video-staples-apostolic-succession"],
     related: ["bishops-priests-deacons", "peter-the-rock", "did-jesus-found-a-church", "what-is-the-magisterium"],
     debate: {
       catholicPosition: {
@@ -719,7 +731,7 @@ export const apologeticsTopics: Topic[] = [
       ],
       documents: ["lumen-gentium"],
     },
-    resources: ["ca-praying-to-the-saints", "spc-one-mediator"],
+    resources: ["ca-praying-to-the-saints", "spc-one-mediator", "video-horn-intercession-objections", "video-akin-one-mediator"],
     related: ["catholic-and-protestant-differences", "sola-scriptura", "who-is-jesus"],
     debate: {
       catholicPosition: {
@@ -744,7 +756,7 @@ export const apologeticsTopics: Topic[] = [
             {
               claim: "Scripture forbids contacting the dead, and nothing shows that the dead can hear our prayers.",
               response:
-                "Catholics agree with Scripture's ban on necromancy, the attempt to summon or consult the dead. Asking a saint for prayer is a request to someone alive in Christ, not an attempt to obtain hidden knowledge. Catholics point to Revelation 5:8 and Hebrews 12:1 as signs that those in heaven are aware of and join in the prayers of the Church on earth.",
+                "Catholics agree with Scripture's ban on necromancy, the attempt to summon or consult the dead. Asking a saint for prayer is a request to someone alive in Christ, not an attempt to obtain hidden knowledge. Catholics point to Revelation 5:8 and Hebrews 12:1 as signs that those in heaven are aware of and join in the prayers of the Church on earth. These texts suggest rather than prove it: many Protestant interpreters read the “witnesses” of Hebrews 12:1 as those who bore witness by their faith (Hebrews 11), not as onlookers, and Revelation 5:8 shows the elders holding bowls of incense that are the prayers of God's people, without saying the prayers were addressed to them; interpreters also differ on whether the elders represent departed believers.",
               authority: "apologetic-argument",
             },
           ],
@@ -763,7 +775,7 @@ export const apologeticsTopics: Topic[] = [
     summary:
       "Muslims believe that Muhammad is the final prophet of God and that the Qur'an is God's own speech, revealed to him in Arabic in the seventh century. The Catholic Church regards Muslims with esteem and honors what is true in their faith, but it does not accept Muhammad as a prophet who brings new public revelation, or the Qur'an as the word of God, because Catholics believe that God's revelation is complete in Jesus Christ.",
     explanation: [
-      "Muhammad in Islam: the Qur'an calls him “the Messenger of Allah and the seal of the prophets” (Qur'an 33:40). Muslims understand him as the final prophet sent by God, and Muslim teachers present his message as continuous with that of earlier prophets on the oneness of God.",
+      "Muhammad in Islam: the Qur'an calls him “the Messenger of Allah, and the Seal of the Prophets” (Qur'an 33:40, Yusuf Ali translation). Muslims understand him as the final prophet sent by God, and Muslim teachers present his message as continuous with that of earlier prophets on the oneness of God.",
       "The Qur'an in Islam: Muslims hold that the Qur'an, revealed to Muhammad and recited in Arabic, is God's own word. As the Yaqeen Institute puts it, the Qur'an “presents itself as the literal speech of God” and asserts that nothing like it will ever be produced.",
       "Different Muslim traditions: Sunni and Shia Muslims agree that Muhammad is the final prophet. Shia Muslims also hold that God designated Imams to succeed him in leading the community, a teaching called the Imamate, which is “one of the points of difference between Shi'a and Sunnis” (WikiShia).",
       "Faith, history, and theology: these are Islamic religious beliefs. Historians study the origins of Islam and of the Qur'an with their own methods, and Catholic theology reaches its own conclusions; the three are distinct.",

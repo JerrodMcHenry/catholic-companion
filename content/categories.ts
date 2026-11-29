@@ -8,6 +8,7 @@ export const pillars: Pillar[] = [
   { id: "mass", title: "Understanding the Mass", description: "What happens at Mass, what to say and do, and what each part means." },
   { id: "sacraments", title: "The Sacraments", description: "All seven sacraments, including how to go to Confession." },
   { id: "live", title: "Living the Catholic Faith", description: "Prayer, virtue and holiness, the moral life, the Church year, and everyday practice." },
+  { id: "life", title: "Faith & Life", description: "Hope and guidance for what you are going through: grief, emotions, fear, hardship, money and work, loneliness, forgiveness, and God's love." },
   { id: "spiritual-warfare", title: "Spiritual Warfare", description: "Christ's victory over evil, angels, temptation, the capital sins, discernment, and spiritual protection." },
   { id: "deeper", title: "Go Deeper", description: "Church history, faith and reason, and other Christian traditions and religions." },
   { id: "resources", title: "Trusted Resources", description: "Scripture, Church documents, the Fathers, books, articles, and videos." },
@@ -53,8 +54,8 @@ export const categories: Category[] = [
   {
     slug: "mary-and-the-saints",
     pillar: "discover",
-    title: "Mary and the Saints",
-    description: "Who they are, and why Catholics honor them.",
+    title: "Mary, Saints & Martyrs",
+    description: "The Mother of Jesus, and the men, women and children whose lives were changed by him. Holiness is possible at any age.",
   },
   {
     slug: "faith-and-reason",
@@ -103,6 +104,12 @@ export const categories: Category[] = [
     pillar: "live",
     title: "Moral Life",
     description: "How Catholics understand right and wrong, and living well.",
+  },
+  {
+    slug: "faith-and-life",
+    pillar: "life",
+    title: "Faith & Life",
+    description: "Answers for what you are living through: grief, feelings, fear, forgiveness, money and work, loneliness, and God's love for you.",
   },
   {
     slug: "spiritual-warfare",
