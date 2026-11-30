@@ -125,3 +125,8 @@ Each tester gets 4–6 tasks matched to their group. Note the time taken, where 
 - No unresolved safety reports.
 - A written beta summary added to `docs/release-readiness.md`.
 - Beta completion does **not** make the app ready for public release; the P0 reviews and permissions still apply.
+
+
+## Addendum: F3A testing plan (2026-11-30)
+
+The F3A audit adds participant groups and tasks: newcomers, Protestants, OCIA participants, practicing Catholics, older adults, VoiceOver, TalkBack, low vision and extended reading. Each has a pass criterion. See `docs/evidence/f3a-usability-audit.md` §7. Safety tasks remain reviewer-led only.

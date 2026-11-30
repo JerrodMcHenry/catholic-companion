@@ -113,6 +113,8 @@ Evidence: `docs/evidence/dl9-integration.md`.
 
 **F2 status (2026-11-30):** completed and awaiting the owner's approval. Search index delivery, Today's island code and the shared calendar hooks were optimized, and the parish cells were kept at 0.5° by the owner's decision. Static export: 14,420 files, 161.4 MB. Details: `docs/f2-performance-proposal.md` §6.
 
+**F3A status (2026-11-30):** the usability, navigation and accessibility audit is complete and awaiting the owner's approval of the F3B scope (`docs/evidence/f3a-usability-audit.md`). It adds one search-safety item for the clinical reviewer: a visible crisis line for searches that mention suicide (audit P0-1, with P0-2). No application change was made in F3A.
+
 **Remaining roadmap** (none started):
 
 | Milestone | Scope | Main inputs |
