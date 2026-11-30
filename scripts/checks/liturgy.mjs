@@ -151,16 +151,29 @@ const EDGE = [
 ];
 for (const [iso, id] of EDGE) ok(day(iso)?.celebration.id === id, `${iso}: ${day(iso)?.celebration.id}, expected ${id}`);
 ok(day("2027-04-05").transferredFrom === "2027-03-25" && day("2028-03-20").transferredFrom === "2028-03-19", "transferred solemnities record their own date");
-ok(day("2027-12-12").omitted?.includes("our-lady-of-guadalupe") && day("2027-12-26").omitted?.includes("stephen"), "displaced celebrations are recorded as omitted");
+ok(day("2027-12-12").omitted?.some((o) => o.id === "our-lady-of-guadalupe") && day("2027-12-26").omitted?.some((o) => o.id === "stephen" && o.rank === "feast"), "displaced celebrations are recorded as omitted, with title and rank");
+ok(Object.values(years).every((f) => f.days.every((d) => (d.omitted ?? []).every((o) => o.title && o.title !== o.id && o.rank))), "every omitted celebration has a title and rank");
 ok(JSON.stringify(day("2026-06-13").optional.map((o) => o.id)) === JSON.stringify(["immaculate-heart", "anthony-of-padua", "bvm-saturday"]), "2026-06-13: Immaculate Heart conflict");
 ok(day("2028-02-29")?.weekdayCycle === "II" && day("2028-02-29").season === "ordinary", "29 February 2028");
 ok(day("2029-04-09").status === "provisional" && day("2028-12-02").status === "matched" && day("2028-12-03").status === "provisional", "coverage boundary at 2 December 2028");
 
 // 6. Payload: calendar data reaches pages only by fetch, one year at a time; nothing imports it.
-const walk = (d) => readdirSync(d).flatMap((n) => (statSync(`${d}/${n}`).isDirectory() ? walk(`${d}/${n}`) : /\.(tsx?|mjs)$/.test(n) ? [`${d}/${n}`] : []));
-for (const f of ["app", "components"].flatMap((d) => walk(`${R}/${d}`))) {
+const walk = (d) => readdirSync(d).flatMap((n) => (statSync(`${d}/${n}`).isDirectory() ? walk(`${d}/${n}`) : /\.(tsx?|mjs|js)$/.test(n) ? [`${d}/${n}`] : []));
+for (const f of ["app", "components"].flatMap((d) => walk(`${R}/${d}`)).filter((x) => !x.endsWith(".js"))) {
   const t = readFileSync(f, "utf8");
-  ok(!/liturgy\/transcribed|public\/liturgy|sanctoral-us|liturgical-calendar/.test(t), `${f.replace(R, "")} imports calendar build data`);
+  // Pages may use lib/liturgical-day.ts; the build-time calculator, sanctoral table and transcription stay out.
+  ok(!/liturgy\/transcribed|sanctoral-us|lib\/liturgical-calendar|from "\.\.?\/.*public\/liturgy/.test(t), `${f.replace(R, "")} imports calendar build data`);
+}
+// The calendar page links only to topics that exist.
+const { topics } = await import(`${R}/content/index.ts`);
+const slugs = new Set(topics.map((x) => x.slug));
+const page = readFileSync(`${R}/components/liturgical-calendar.tsx`, "utf8");
+for (const [, s] of page.matchAll(/"\/topic\/([a-z0-9-]+)"/g)) ok(slugs.has(s), `calendar page links to a missing topic: ${s}`);
+// After a build: no client JavaScript carries the calendar data (it is fetched one year at a time).
+const chunks = `${R}/.next/static/chunks`;
+if (existsSync(chunks)) for (const f of walk(chunks).filter((x) => x.endsWith(".js"))) {
+  const t = readFileSync(f, "utf8");
+  ok(!t.includes("Gregory of Narek") && !t.includes("ascension-thursday\",\"provinces"), `${f.replace(R, "")} bundles calendar data`);
 }
 for (let y = FIRST; y <= LAST; y++) ok(statSync(`${R}/public/liturgy/${y}.json`).size < 300_000, `public/liturgy/${y}.json is over 300 KB`);
 

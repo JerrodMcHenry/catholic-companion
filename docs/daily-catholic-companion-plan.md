@@ -1027,3 +1027,38 @@ No other decision blocks DL1.
 - **U.S. observances:** the Day of Prayer for the Legal Protection of Unborn Children, Independence Day and Thanksgiving Day are marked `observance`, not celebrations of saints.
 
 **Ready for DL1C:** the review page `/liturgical-calendar` can be built directly on `lib/liturgical-day.ts`. Before any public use of calendar pages, review items 4.6 (liturgist) and 10.11 (copyright) must be closed.
+
+---
+
+## 29. DL1C and the full DL1 reconciliation (2026-11-29)
+
+**The page:** `/liturgical-calendar` (`docs/liturgical-calendar.md` §8). **Verification:** `docs/evidence/dl1c-verification.md`. **Review workflow:** `docs/liturgical-calendar.md` §9.
+
+**DL1 against the plan:**
+
+| Requirement (DL0 §26, DL1A, DL1B, DL1C) | Status |
+|---|---|
+| Static-first; no dependency, database, backend, paid or runtime API | Met |
+| Roman Rite, USA; civil 2025–2031 | Met: 2,556 dates |
+| Verified and provisional dates kept apart, at the level of each date | Met: 1,432 matched (2025-01-01 to 2028-12-02); 1,124 provisional; 0 unresolved; unsupported outside 2025–2031 |
+| Authoritative annual data as the source of truth, with independent calculation | Met; 7 explained differences, 0 unexplained |
+| Regional Ascension without location or stored preference, by province names | Met in data and page; diocesan membership and the Military Archdiocese still open |
+| Readings: references and official links only; fallback | Met; per-Mass pages only where verified (Christmas, Pentecost) |
+| Obligation and penance kept separate from rank, general and not individual | Met; 9 December 2030 is shown as not established |
+| Verification labels a public reader can understand, with no claim of review or approval | Met |
+| Annual maintenance procedure with emendation handling and last-known-good files | Met (`docs/liturgical-calendar.md` §5) |
+| A minimal page for review, not in navigation | Met |
+| Mobile-first, accessible, light and dark | Met for automated checks; **human and screen-reader testing deferred** (12.4) |
+| Qualified liturgical review; copyright confirmation | **Not done** (4.6, 10.11). Release blockers |
+| Visual confirmation of the 17 transcription corrections | **Not done** (part of 4.6) |
+| LY2029 calendar | Not yet published; annual procedure applies when it is (expected spring 2027) |
+
+**Deferred, explicitly:**
+- the nine-state shorthand (unconfirmed);
+- Eastern Catholic calendars;
+- diocesan and religious-order celebrations;
+- per-Mass USCCB links beyond Christmas and Pentecost;
+- Ember Days as anything but a tradition;
+- a time-zone change while the page is open (assumed handled, not browser-tested).
+
+**Ready for DL2:** Today with Christ can read a day with `lookupDay(localDateKey())` from `lib/liturgical-day.ts` and reuse the page's presentation rules (status notices, "Expected:" for provisional obligations, the standing notes). DL2 must not show calendar data publicly until 4.6, 10.11 and 12.4 are closed, or the owner decides otherwise.

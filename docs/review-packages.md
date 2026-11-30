@@ -82,7 +82,7 @@ Doctrine, and the labels that separate doctrine from opinion.
 | 4.3 | /topic/holy-days-of-obligation, /topic/fasting-and-abstinence, /topic/liturgical-year, /topic/lent, /topic/advent, /topic/holy-week | Dates, obligations and U.S. norms | Practice changes by country and year | USCCB norms; Universal Norms on the Liturgical Year | Accurate, and clearly marked as U.S.? | P0 | Approve or correct | Not started |
 | 4.4 | Saint profiles (24) | Feast days, and the Martyrology versus the General Roman Calendar | Several dates differ by source (`docs/evidence/saints.md` §2) | Roman Martyrology; General Roman Calendar | Are the feast lines correct? | P1 | Approve or correct | Not started |
 | 4.5 | OCIA rites on /start and /topic/stages-of-ocia | Rite names and rubrics | Ritual accuracy | OCIA ritual book | Correct? | P1 (P1-4) | Approve or correct | Not started |
-| 4.6 | Liturgical calendar data (DL1B): `public/liturgy/2025.json` … `2031.json`; inventory `docs/evidence/dl1b-review-inventory.csv`; rules `lib/liturgical-calendar.ts` | Celebrations, ranks, colours, optional memorials, transfers and omissions, Lectionary numbers and references, regional Ascension, holy days, penance; the 17 transcription corrections (confirm on the PDF pages given); the provisional rules for 2028-12-03 to 2031 | The shared foundation of the Daily Catholic Companion; matched only by an automated comparison | USCCB calendars LY2025–LY2028; Universal Norms; canons 1246–1253; USCCB norms | Are the data and rules correct? Is the presentation of obligations and penance sound, and general enough? Do the standing notes (`lib/liturgical-day.ts`) say enough? | P0 (before /today) | Approve or correct, date by date for the 300 flagged rows; sample the rest | Not started |
+| 4.6 | Liturgical calendar data (DL1B): `public/liturgy/2025.json` … `2031.json`; inventory `docs/evidence/dl1b-review-inventory.csv`; rules `lib/liturgical-calendar.ts` | Celebrations, ranks, colours, optional memorials, transfers and omissions, Lectionary numbers and references, regional Ascension, holy days, penance; the 17 transcription corrections (confirm on the PDF pages given); the provisional rules for 2028-12-03 to 2031 | The shared foundation of the Daily Catholic Companion; matched only by an automated comparison | USCCB calendars LY2025–LY2028; Universal Norms; canons 1246–1253; USCCB norms | Are the data and rules correct? Is the presentation of obligations and penance sound, and general enough? Do the standing notes (`lib/liturgical-day.ts`) say enough? | P0 (before /today) | Approve or correct, date by date for the 300 flagged rows; sample the rest. Workflow: `docs/liturgical-calendar.md` §9; each inventory row links to the date on `/liturgical-calendar` | Not started |
 
 ## 5. Canon law specialist
 
@@ -353,6 +353,7 @@ The question: are they accurate, compassionate and appropriately directive towar
 | 12.1 | Whole site | Assistive-technology testing: VoiceOver (iPhone and Safari) and TalkBack (Android and Chrome), keyboard only, zoom to 200% | Automated checks only so far | `docs/release-readiness.md` P0-5; §20 A–C | Can every task be completed? What blocks? | P0 | Fix blockers | Not started |
 | 12.2 | Home, Discover, Journey, Educational Paths | Guided usability tasks T1–T9 | No user observed yet | P1-5; beta plan | Where do people get lost? | P1 | Log and fix | Not started |
 | 12.3 | `/`, `/explore`, `/start`, `/learn` | Beginner wayfinding (F1 findings F1-06 and F1-07, approved for F3) | Several similarly named entry points | `docs/final-curriculum-reconciliation.md` §4 | Does the F3 design give one clear starting point? | P1 | Approve the F3 design | Not started |
+| 12.4 | `/liturgical-calendar` (DL1C) | The month grid (arrow keys, announcements), the selects, the day details and disclosures, with VoiceOver, TalkBack, keyboard only and real 200% zoom | Automated checks only (axe 0 violations; `docs/evidence/dl1c-verification.md` §3) | WCAG 2.2 AA | Can a screen-reader user find a date and hear its celebration? Is the grid's keyboard model clear? | P0 (before the calendar is linked) | Fix blockers | Not started |
 
 ---
 
@@ -373,7 +374,7 @@ Where the same subject appears in several packages, the overlapping items are re
 | Biblical scholar | 11.11–11.12; 10.4 (with permissions) | P0 |
 | Church historian | 6.1–6.6; 11.14–11.15, 11.17; the Galileo part of 11.41 | P0 |
 | Catholic philosopher | 11.1–11.10; 11.35–11.36; 11.39 (apologetics, with a fundamental theologian); the mind and AI parts of 11.41; 11.45 | P0 / P1 |
-| Sacramental and liturgical specialist | 4.1–4.6; 11.28–11.29; P1-4 | P0 |
+| Sacramental and liturgical specialist | 4.1–4.6 (4.6 workflow: `docs/liturgical-calendar.md` §9); 11.28–11.29; P1-4 | P0 |
 | Eastern Catholic specialist | The Eastern parts of 11.28–11.29 and 11.37 | P0 |
 | Canon lawyer | 5.1–5.5 | P0 |
 | Moral theologian | 11.31; 11.43; 2.11 (with the theologian) | P0 |
@@ -384,7 +385,7 @@ Where the same subject appears in several packages, the overlapping items are re
 | Safeguarding specialist | 8.1–8.7 (including P0-8 and D7); the abuse notices in lessons; the Shoah note (with a Catholic–Jewish relations reader) | P0, P0-beta |
 | Priest experienced in deliverance ministry | 9.1–9.5 | P0 |
 | Copyright and permissions reviewer | 10.1–10.11 and every package 10 addition (E2–E6, F1 closeout) | P0 |
-| Accessibility and usability reviewer | 12.1–12.3 | P0 / P1 |
+| Accessibility and usability reviewer | 12.1–12.4 | P0 / P1 |
 | Multimedia reviewer (priest or catechist) | P0-9; P1-8 (with the clinician and the deliverance priest) | P0 |
 | Academic confirmation of section-reviewed references | 11.10, 11.16, 11.24, 11.34, 11.42 (shared among the academic reviewers by subject) | P1 |
 

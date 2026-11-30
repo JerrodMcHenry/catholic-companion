@@ -1581,3 +1581,30 @@ quiet prayer is documented as a gap.
 - no dependency;
 - JavaScript payload unchanged;
 - export 14,174 files (+7).
+
+## DL1C: liturgical calendar page and DL1 reconciliation (2026-11-29)
+
+**What was built:**
+- `/liturgical-calendar`: one route, not linked from navigation or the homepage, `noindex`, not private;
+- `components/liturgical-calendar.tsx`, with month and year selects and a month grid;
+- the selected day's celebration, rank, colour (in words), season, cycle, optional memorials, transfers and omissions, readings (references, Lectionary numbers, USCCB links), obligation and penance with standing notes, regional Ascension cards, source and status;
+- provisional, unresolved, unsupported and unavailable states.
+
+**Supporting changes:**
+- `lib/liturgical-day.ts` gained data validation, retry after failure and display helpers.
+- The annual files now name omitted celebrations (`{ id, title, rank }`).
+- The review inventory links each date to the page.
+
+**Verification:**
+- 19 representative dates and the error states checked in the browser;
+- axe 0 violations in 20 runs;
+- 62 tests;
+- 33,886 calendar checks;
+- 501 pages;
+- export 14,181 files (+7);
+- JavaScript +27.5 KB, the page's own chunk only;
+- search unchanged.
+
+**Not done:** no human or screen-reader test (12.4) and no liturgical or copyright review (4.6, 10.11).
+
+**Evidence:** `docs/evidence/dl1c-verification.md`; guide `docs/liturgical-calendar.md` §§8–9.

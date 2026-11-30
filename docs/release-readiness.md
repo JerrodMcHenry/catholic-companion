@@ -1538,3 +1538,18 @@ These are the owner-approved limited corrections; record in `docs/final-curricul
 - New: **4.6**, a liturgical specialist reviews the calendar data. P0 before any page shows the calendar publicly.
 - New: **10.11**, a copyright reviewer confirms that compiling the calendar facts is acceptable. P0; the copyright review blocker stays open.
 - The 17 transcription corrections await visual confirmation on the PDF pages (part of 4.6).
+
+## Update: DL1C, calendar page (2026-11-29)
+
+**The page:**
+- `/liturgical-calendar` exists but is not linked from navigation or the homepage, and it asks search engines not to index it (`noindex`).
+- It is **not private**: anyone with the address can open it.
+- Linking it, or showing calendar data anywhere public, waits for review items 4.6 (liturgist), 10.11 (copyright) and the new **12.4** (assistive-technology test of the calendar page, P0 before the calendar is linked).
+
+**Baselines:**
+- 501 pages (500 plus the calendar);
+- 2,308 search entries, with the search payload unchanged;
+- export 14,181 files (70.9% of the Cloudflare limit);
+- JavaScript +27.5 KB, the calendar page only.
+
+**Release blockers:** all earlier blockers stay open, except P0-10 (link availability only).

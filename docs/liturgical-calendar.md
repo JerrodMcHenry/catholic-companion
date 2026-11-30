@@ -1,6 +1,6 @@
-# Liturgical calendar: implementation and maintenance (DL1B, 2026-11-29)
+# Liturgical calendar: implementation and maintenance (DL1B and DL1C, 2026-11-29)
 
-The shared calendar foundation for the Daily Catholic Companion: Roman Rite, dioceses of the United States, civil years 2025–2031. No interface uses it yet; the review page `/liturgical-calendar` comes in DL1C.
+The shared calendar foundation for the Daily Catholic Companion: Roman Rite, dioceses of the United States, civil years 2025–2031. Its interface is the page `/liturgical-calendar` (DL1C, §8). The page is not linked from navigation or the homepage and asks search engines not to index it, but it is not private: anyone with the address can open it.
 
 **What "verified" means here:** a date marked `matched` agrees with the USCCB annual calendar for its year, field by field, in an automated comparison with an independent calculation. That is **technical verification only**. No qualified liturgist has reviewed the data (review item 4.6), and nothing here is an ecclesiastical approval.
 
@@ -54,7 +54,10 @@ The calculator never overrides the transcription. Where both exist, the transcri
 | `scripts/checks/liturgy.mjs` | The permanent regression check (`npm run check:liturgy`, part of `npm run check`) |
 | `lib/liturgical-calendar.test.ts`, `lib/liturgical-day.test.ts` | Unit tests (`npm test`) |
 | `docs/evidence/dl1b-reconciliation.json`, `.md` | Comparison results (generated) and their explanation |
-| `docs/evidence/dl1b-review-inventory.csv` | Generated. One row per verified date, for a qualified reviewer |
+| `docs/evidence/dl1b-review-inventory.csv` | Generated. One row per verified date, for a qualified reviewer, with a link to the date on the calendar page |
+| `app/liturgical-calendar/page.tsx` | DL1C. The page shell (title, introduction, a no-JavaScript fallback); `noindex` while under review |
+| `components/liturgical-calendar.tsx` | DL1C. The calendar in the browser: month grid, month and year selects, the selected day's details |
+| `docs/evidence/dl1c-verification.md` | DL1C browser, accessibility and performance results |
 
 ## 3. Data model (one entry per civil date)
 
@@ -66,7 +69,7 @@ The calculator never overrides the transcription. Where both exist, the transcri
 | `status` | `matched`, `provisional` or `unresolved`. Unsupported dates have no entry | Build |
 | `celebration` | `id` (stable), `title` (as printed), `rank`, `kind` (`celebration` or `observance`), `colors`, `colorChoice` (the colours are alternatives), `usProper` | Transcription; rank from the rules where none is printed |
 | `optional` | Optional memorials (and U.S. observances listed beside a weekday), each with a stable `id` | Transcription |
-| `transferredFrom`, `omitted` | A solemnity moved to this date; celebrations impeded on this date | Rules (UNLY §60); checked through titles |
+| `transferredFrom`, `omitted` | A solemnity moved to this date; celebrations impeded on this date, each `{ id, title, rank }` (DL1C added title and rank so pages can name them) | Rules (UNLY §60); checked through titles |
 | `masses` | One per Mass (`Vigil`, `Night`, `Dawn`, `Day`, `Chrism Mass`, `Easter Vigil`, `Extended Vigil` and others): `lectionary` numbers and `refs` (references only; `null` when not established) | Transcription; calculated numbers only for provisional dates |
 | `obligation` | `mass`: `sunday`, `holy-day`, `none` or `unresolved`; `abrogated` | Rules (cann. 1246–1248; USCCB complementary norm); checked against printed markers and a hand-written fixture |
 | `penance` | `penitentialSeason`, `fridayPenance`, `abstinence` (`required`, `encouraged` or `null`), `fast` | Rules (cann. 1250–1253; USCCB norms; 1966 statement); hand-written fixture. Not printed in the calendars |
@@ -126,7 +129,7 @@ Provisional dates carry calculated Lectionary numbers but no references. Their o
 - `npm run check:liturgy` fails if the committed files differ from a fresh build.
 - No runtime service is involved: the app depends only on its own static files.
 
-## 6. Standing guidance (in `lib/liturgical-day.ts`, to be shown by DL1C)
+## 6. Standing guidance (in `lib/liturgical-day.ts`, shown on the calendar page)
 
 There are standing notes on:
 - obligations (general information, not a ruling; evening anticipation; excusing causes; dispensation by a pastor; Eastern Catholics);
@@ -161,3 +164,69 @@ Further figures:
 - Pages that use it will fetch one year's file, about 20 KB.
 
 F2 (search and export optimisation) is not part of this milestone.
+
+**After DL1C** (static export measured 2026-11-29):
+- 14,181 files (+7: the page's HTML and data files) and 156,870,862 bytes.
+- JavaScript 1,826,275 bytes: +27,494 (9,150 gzip), exactly the calendar page's own chunk; no other page's scripts changed.
+- Search page 477,530 bytes gzip (unchanged); 2,308 entries.
+- The seven annual files total 1,447,259 bytes, 118,915 gzip (the omitted titles added about 19 KB raw).
+- `next build` takes 6.3 s with 501 pages.
+- File use is 70.9% of 20,000.
+
+## 8. The calendar page (DL1C)
+
+**Route and files:** one route, `/liturgical-calendar` (prerendered shell, `app/liturgical-calendar/page.tsx`). The calendar runs in one client component (`components/liturgical-calendar.tsx`) on `lib/liturgical-day.ts`. There are no daily routes, no dependencies and no new design tokens. It uses the site's colours, type and 44 px targets.
+
+**Picking a date:**
+- **Approach.** Native month and year `<select>`s cover every supported year in one step, with a small month grid for choosing a day. A native `<input type="date">` was considered but not used: it shows no liturgical colour, and its pickers differ across browsers.
+- **Default.** The device's local date, following today across midnight: one timer to the next local midnight, re-checked when the page becomes visible.
+- **A chosen date** is kept in the address (`?date=YYYY-MM-DD`), so a refresh or a shared link keeps it. It is never moved by the midnight check. **Today** returns to following today and clears the address.
+- **Grid:**
+  - a table with a column header per weekday, and a button per day;
+  - the button's accessible name is the full date and the celebration ("Friday, March 19, 2027, Saint Joseph…"), marked `aria-pressed` when selected and `aria-current="date"` for today;
+  - one tab stop, with arrow keys, Home, End, PageUp and PageDown;
+  - a polite live region announces the month and the selection.
+- **Colour:** each day has a small colour bar, always explained in words in the day's details and never the only signal.
+- **Loading:** only the year shown (and the selected date's year) is fetched. Each result is stored under its own year, so a slow response can never fill another year's grid.
+- **Invalid data:** a file that is invalid (wrong year, a missing or misordered date, missing fields) counts as unavailable. A failure is not cached, so **Try again** fetches again.
+
+**The selected day shows:**
+- the civil date and a status line ("Matches the official U.S. liturgical calendar"), or the provisional or unresolved notice on the soft-yellow surface;
+- the celebration, in title case from the calendar's capitals;
+- rank with a one-line explanation. No rank is shown for Ash Wednesday and Holy Week, where "weekday" would mislead; All Souls shows "Commemoration";
+- the colour as text with a swatch;
+- season, week and subdivision;
+- the readings cycle;
+- optional memorials;
+- "This year" (transfers, and omitted feasts, solemnities and memorials);
+- Mass readings: one block per Mass, with references and Lectionary numbers. The links go to the USCCB page per Mass for Christmas and Pentecost, otherwise to the date's page, with the readings-calendar fallback;
+- Mass obligation and penance, each with its standing note in a disclosure;
+- links to existing topics: the liturgical year, Advent, Lent, Ash Wednesday, Holy Week, the Easter Vigil, holy days, fasting and abstinence, what happens at Mass;
+- "Source and verification": the USCCB calendar, page and PDF link, and what a match does and does not mean.
+
+**On the two Ascension days:** the celebration, readings and obligation appear in two cards, "Provinces of Boston, Hartford, New York, Omaha and Philadelphia" and "All other ecclesiastical provinces of the United States", followed by the standing note. There is no location, stored preference or state shorthand.
+
+**Provisional and unsupported dates:**
+- Provisional dates say the official calendar is not yet published and that things may change. Their obligations and penance are prefixed "Expected:", their Lectionary numbers are marked "(calculated)", and no references are invented.
+- The transferred Immaculate Conception of 9 December 2030 says the obligation is not established and to ask the parish or diocese.
+- Dates outside 2025–2031 point to the USCCB readings calendar.
+- There are no reminders, tracking or notifications.
+
+## 9. Qualified review workflow (preparation only; nothing here completes a review)
+
+The review items are 4.6 (liturgy) and 10.11 (copyright) in `docs/review-packages.md`.
+
+1. **The complete matched inventory** (1,432 dates).
+   - Open `docs/evidence/dl1b-review-inventory.csv` in a spreadsheet.
+   - Each row has the USCCB calendar and page, the facts as published, an "attention" column and the page address (`/liturgical-calendar?date=…`), so the reviewer can compare the printed page, the data and what readers see side by side.
+   - Record each verdict in a copy of the sheet (reviewer, date, approve or correct, note).
+2. **The 300 flagged rows first:** filter "attention" not empty. Then sample unflagged rows (suggested: two weeks per season per year).
+3. **The 17 extraction corrections** (`content/liturgy/corrections.json`). Open each PDF page given and confirm the corrected value by eye.
+4. **The 7 explained differences** (`content/liturgy/reconciliation.json` and `docs/evidence/dl1b-reconciliation.md` §3). Confirm each explanation.
+5. **Regional Ascension.** Check the 8 dates (2025–2028) on the page and against the calendars' notes. Confirm or supply the provinces' diocesan membership and the Military Archdiocese, which stays open.
+6. **Holy days and obligations.** Check the 20 holy days and 4 abrogations in the fixture (`scripts/checks/liturgy.mjs`), the obligation note, and the unresolved case of 9 December 2030.
+7. **Fasting and abstinence.** Check the 31 required days, the solemnity Fridays and the penance note.
+8. **Provisional dates.** Read the provisional notice on several dates from 3 December 2028 to 2031, including 9 April 2029 and 9 December 2030, and judge whether nothing reads as settled.
+9. **Copyright (10.11).** Look at what the page and `public/liturgy/*.json` contain (titles, references, short phrases) against the interpretation recorded in `docs/permissions-inventory.md`.
+
+Corrections go back through the procedure in §5 (sanctoral table, calculator, corrections or reconciliation), never by editing the published files.

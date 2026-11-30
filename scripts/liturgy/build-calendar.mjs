@@ -46,6 +46,9 @@ const idFor = (title, calc) => (calc && normTitle(calc.title) === normTitle(titl
 const explained = (date, field) => notes.differences.find((n) => (n.dates ?? [n.date]).includes(date) && n.field === field);
 const KIND = (c) => (c.kind === "observance" ? "observance" : "celebration");
 const slimOptional = (o) => ({ id: o.id, title: o.title, colors: o.colors });
+// Omitted celebrations carry their title and rank so pages can name the significant ones.
+const MOVEABLE = { "immaculate-heart": ["The Immaculate Heart of the Blessed Virgin Mary", "memorial"], "mary-mother-of-the-church": ["The Blessed Virgin Mary, Mother of the Church", "memorial"], "day-of-prayer-unborn": ["Day of Prayer for the Legal Protection of Unborn Children", "observance"], "thanksgiving-day": ["Thanksgiving Day", "observance"] };
+const omittedList = (ids) => ids.map((id) => { const e = sanctoral.find((s) => s.id === id); return { id, title: e?.title ?? MOVEABLE[id]?.[0] ?? id, rank: e?.rank ?? MOVEABLE[id]?.[1] ?? null }; });
 
 function fromSource(iso, e, calc, regionCalc) {
   const c = regionCalc ?? calc;
@@ -81,7 +84,7 @@ for (let y = FIRST; y <= LAST; y++) {
         celebration: { id: c.id, title: c.title, rank: c.rank, kind: KIND(c), colors: c.colors, ...(c.colorChoice ? { colorChoice: true } : {}) },
         optional: calc.optional.map(slimOptional),
         ...(calc.transferredFrom ? { transferredFrom: calc.transferredFrom } : {}),
-        ...(calc.omitted.length ? { omitted: calc.omitted } : {}),
+        ...(calc.omitted.length ? { omitted: omittedList(calc.omitted) } : {}),
         masses: calc.masses.map((m) => ({ label: m.label, lectionary: m.lectionary, refs: null })),
         obligation: calc.obligation,
         penance: calc.penance,
@@ -111,7 +114,7 @@ for (let y = FIRST; y <= LAST; y++) {
       celebration: { id: entry.id, title: entry.title, rank: entry.rank, kind: entry.kind, colors: entry.colors, ...(entry.colorChoice ? { colorChoice: true } : {}), ...(entry.usProper ? { usProper: true } : {}) },
       optional: entry.optional,
       ...(calc.transferredFrom ? { transferredFrom: calc.transferredFrom } : {}),
-      ...(calc.omitted.length ? { omitted: calc.omitted } : {}),
+      ...(calc.omitted.length ? { omitted: omittedList(calc.omitted) } : {}),
       masses: entry.masses,
       obligation: calc.obligation,
       penance: calc.penance,
@@ -164,11 +167,11 @@ if (CHECK || process.exitCode) {
     // row deserves attention first. Facts only, as in the annual files.
     const corr = JSON.parse(readFileSync("content/liturgy/corrections.json", "utf8")).corrections;
     const q = (s) => `"${String(s ?? "").replace(/"/g, '""')}"`;
-    const rows = [["date", "weekday", "source", "page", "celebration", "rank", "colors", "optional memorials", "lectionary", "obligation", "penance", "attention"].join(",")];
+    const rows = [["date", "weekday", "source", "page", "celebration", "rank", "colors", "optional memorials", "lectionary", "obligation", "penance", "attention", "page in the app"].join(",")];
     for (const d of Object.values(years).flat().filter((d) => d.status !== "provisional")) {
       const flags = [
         d.transferredFrom && `transferred from ${d.transferredFrom}`,
-        d.omitted?.length && `omitted: ${d.omitted.join(" ")}`,
+        d.omitted?.length && `omitted: ${d.omitted.map((o) => o.id).join(" ")}`,
         d.regional && "regional Ascension",
         d.obligation.mass === "holy-day" || d.obligation.abrogated ? `holy day${d.obligation.abrogated ? " (obligation abrogated)" : ""}` : null,
         d.penance.fast || d.penance.abstinence === "required" ? "fast or abstinence" : null,
@@ -177,7 +180,7 @@ if (CHECK || process.exitCode) {
         report.differences.some((x) => x.date === d.date) && "calculator difference explained",
       ].filter(Boolean);
       const wd = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][new Date(`${d.date}T00:00:00Z`).getUTCDay()];
-      rows.push([d.date, wd, `LY${d.source.liturgicalYear}`, d.source.page, q(d.celebration.title), d.celebration.rank, d.celebration.colors.join("/"), q(d.optional.map((o) => o.title).join("; ")), q(d.masses.map((m) => `${m.label ? `${m.label}: ` : ""}${m.lectionary.join(", ")}`).join(" | ")), d.obligation.mass + (d.obligation.abrogated ? " (abrogated)" : ""), d.penance.fast ? "fast+abstinence" : d.penance.abstinence ?? "", q(flags.join("; "))].join(","));
+      rows.push([d.date, wd, `LY${d.source.liturgicalYear}`, d.source.page, q(d.celebration.title), d.celebration.rank, d.celebration.colors.join("/"), q(d.optional.map((o) => o.title).join("; ")), q(d.masses.map((m) => `${m.label ? `${m.label}: ` : ""}${m.lectionary.join(", ")}`).join(" | ")), d.obligation.mass + (d.obligation.abrogated ? " (abrogated)" : ""), d.penance.fast ? "fast+abstinence" : d.penance.abstinence ?? "", q(flags.join("; ")), `/liturgical-calendar?date=${d.date}`].join(","));
     }
     writeFileSync("docs/evidence/dl1b-review-inventory.csv", `${rows.join("\n")}\n`);
   }

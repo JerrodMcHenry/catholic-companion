@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { clearCalendarCache, isSupported, localDateKey, lookupDay, massReadingsUrl, readingsUrl, type CalendarYear } from "./liturgical-day.ts";
+import { clearCalendarCache, colorText, displayTitle, isSupported, isValidYear, localDateKey, longDate, lookupDay, massReadingsUrl, readingsUrl, type CalendarYear } from "./liturgical-day.ts";
 
 function inZone<T>(tz: string, fn: () => T): T {
   const before = process.env.TZ;
@@ -64,3 +64,34 @@ test("lookup loads only the one year needed and reports missing data", async () 
   assert.equal((await lookupDay("2026-05-14", async () => { throw new Error("offline"); })).state, "unavailable");
   clearCalendarCache();
 });
+
+test("invalid annual data is rejected, and a failed load can be retried", async () => {
+  const good = JSON.parse(readFileSync("public/liturgy/2028.json", "utf8"));
+  assert.equal(isValidYear(good, 2028), true);
+  assert.equal(isValidYear(good, 2027), false, "wrong year");
+  assert.equal(isValidYear({ ...good, days: good.days.slice(1) }, 2028), false, "a missing date");
+  assert.equal(isValidYear({ ...good, days: [good.days[1], good.days[0], ...good.days.slice(2)] }, 2028), false, "dates out of order");
+  assert.equal(isValidYear({ year: 2028, days: [{ date: "2028-01-01" }] }, 2028), false);
+  clearCalendarCache();
+  let calls = 0;
+  const flaky = async () => (++calls === 1 ? { ok: true, json: async () => ({ year: 2028, days: [] }) } : { ok: true, json: async () => good });
+  assert.equal((await lookupDay("2028-02-29", flaky)).state, "unavailable");
+  const second = await lookupDay("2028-02-29", flaky);
+  assert.equal(second.state, "ok", "the failure was not cached");
+  clearCalendarCache();
+});
+
+test("display: printed capitals become title case; subtitles, U.S. notes and BVM are handled", () => {
+  assert.deepEqual(displayTitle("SOLEMNITY OF MARY, THE HOLY MOTHER OF GOD The Octave Day of the Nativity of the Lord"), { title: "Solemnity of Mary, the Holy Mother of God", subtitle: "The Octave Day of the Nativity of the Lord", us: false });
+  assert.equal(displayTitle("SECOND SUNDAY OF EASTER (OR SUNDAY OF DIVINE MERCY)").title, "Second Sunday of Easter (or Sunday of Divine Mercy)");
+  assert.equal(displayTitle("THE NATIVITY OF THE LORD (Christmas)").title, "The Nativity of the Lord (Christmas)");
+  assert.equal(displayTitle("Saint John XXIII, Pope").title, "Saint John XXIII, Pope");
+  assert.deepEqual(displayTitle("USA: Independence Day"), { title: "Independence Day", subtitle: null, us: true });
+  assert.equal(displayTitle("BVM").title, "The Blessed Virgin Mary on Saturday");
+  assert.equal(colorText(["violet", "rose"], true), "Violet or rose");
+  assert.equal(colorText(["green", "white"]), "Green");
+  assert.equal(colorText(["violet", "white", "black"], true), "Violet, white or black");
+  inZone("Pacific/Kiritimati", () => assert.equal(longDate("2028-02-29"), "Tuesday, February 29, 2028")); // UTC+14
+  inZone("Pacific/Pago_Pago", () => assert.equal(longDate("2026-01-01"), "Thursday, January 1, 2026")); // UTC-11
+});
+

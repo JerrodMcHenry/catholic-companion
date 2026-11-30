@@ -30,7 +30,7 @@ export type CalendarDay = {
   celebration: CalendarCelebration;
   optional: { id: string | null; title: string; colors?: string[] }[];
   transferredFrom?: string;
-  omitted?: string[];
+  omitted?: { id: string; title: string; rank: string | null }[];
   masses: Mass[];
   obligation: Obligation;
   penance: Penance;
@@ -76,10 +76,31 @@ export function massReadingsUrl(iso: string, celebrationId: string, label: strin
 const cache = new Map<number, Promise<CalendarYear | null>>();
 type Fetcher = (url: string) => Promise<{ ok: boolean; json(): Promise<unknown> }>;
 
-/** Loads one civil year's file (cached for the page's lifetime). Returns null when the file cannot be loaded. */
+/** A year file is used only if every date of the year is present, in order, with the fields pages rely on. */
+export function isValidYear(data: unknown, year: number): data is CalendarYear {
+  const y = data as CalendarYear | null;
+  if (!y || y.year !== year || !Array.isArray(y.days)) return false;
+  const n = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0 ? 366 : 365;
+  if (y.days.length !== n) return false;
+  const start = Date.UTC(year, 0, 1);
+  return y.days.every((d, i) =>
+    d?.date === new Date(start + i * 86400000).toISOString().slice(0, 10) &&
+    ["matched", "provisional", "unresolved"].includes(d.status) &&
+    typeof d.celebration?.title === "string" && Array.isArray(d.celebration.colors) && Array.isArray(d.masses) && !!d.obligation && !!d.penance);
+}
+
+/**
+ * Loads one civil year's file, cached for the page's lifetime. Returns null when the file cannot be loaded or is
+ * not a valid calendar; a failure is not cached, so trying again fetches again.
+ */
 export function loadYear(year: number, fetcher: Fetcher = (u) => fetch(u)): Promise<CalendarYear | null> {
   if (!cache.has(year)) {
-    cache.set(year, fetcher(`/liturgy/${year}.json`).then(async (r) => (r.ok ? ((await r.json()) as CalendarYear) : null)).catch(() => null));
+    const p = fetcher(`/liturgy/${year}.json`)
+      .then(async (r) => (r.ok ? await r.json() : null))
+      .then((data) => (isValidYear(data, year) ? data : null))
+      .catch(() => null);
+    p.then((v) => { if (!v) cache.delete(year); });
+    cache.set(year, p);
   }
   return cache.get(year)!;
 }
@@ -89,7 +110,7 @@ export const clearCalendarCache = () => cache.clear();
 export async function lookupDay(iso: string, fetcher?: Fetcher): Promise<Lookup> {
   if (!isSupported(iso)) return { state: "unsupported", date: iso };
   const year = await loadYear(Number(iso.slice(0, 4)), fetcher);
-  if (!year) return { state: "unavailable", date: iso, reason: "The calendar file could not be loaded." };
+  if (!year) return { state: "unavailable", date: iso, reason: "The calendar file could not be loaded or was not valid." };
   const day = year.days.find((d) => d.date === iso);
   return day ? { state: "ok", day } : { state: "unavailable", date: iso, reason: "This date is missing from the calendar file." };
 }
@@ -105,3 +126,57 @@ export const NOTES = {
   unresolved: "Part of this day's information is not settled. Check the USCCB calendar or your parish.",
   regional: "The Ascension is kept on Thursday in the ecclesiastical provinces of Boston, Hartford, New York, Omaha and Philadelphia, and on the following Sunday in all other provinces. Your diocese's province decides; this app does not know where you are.",
 } as const;
+
+// ---- Display helpers --------------------------------------------------------------------------------------
+const SMALL = new Set(["a", "an", "and", "as", "at", "by", "for", "in", "of", "on", "or", "the", "to", "within"]);
+const caps = (w: string, i: number) => {
+  const lower = w.toLowerCase();
+  if (i > 0 && SMALL.has(lower.replace(/^\(/, ""))) return lower;
+  if (/^[IVX]+$/.test(w)) return w; // Roman numerals ("John XXIII", "Pss II")
+  return lower.replace(/(^|[-(])(\p{L})/gu, (m, p, c) => p + c.toUpperCase());
+};
+/**
+ * The calendars print Sundays and solemnities in capitals, sometimes followed by a subtitle in ordinary case
+ * ("SOLEMNITY OF MARY, THE HOLY MOTHER OF GOD The Octave Day of the Nativity of the Lord"). Pages show the
+ * capitals in title case and the subtitle separately. "USA:" prefixes become a note; "BVM" is spelled out.
+ */
+export function displayTitle(raw: string): { title: string; subtitle: string | null; us: boolean } {
+  let s = raw.trim();
+  const us = /^USA:\s*/.test(s);
+  s = s.replace(/^USA:\s*/, "");
+  if (s === "BVM") return { title: "The Blessed Virgin Mary on Saturday", subtitle: null, us };
+  const words = s.split(" ");
+  const isCapsWord = (w: string) => /\p{Lu}{2,}/u.test(w) && !/\p{Ll}/u.test(w.replace(/\([^)]*\)/g, ""));
+  if (!isCapsWord(words[0])) return { title: s, subtitle: null, us };
+  let k = 0;
+  while (k < words.length && (isCapsWord(words[k]) || /^[,—–-]+$/.test(words[k]))) k++;
+  const head = words.slice(0, k).map(caps).join(" ");
+  const tail = words.slice(k).join(" ").trim();
+  if (/^\(.*\)$/.test(tail)) return { title: `${head} ${tail}`, subtitle: null, us };
+  return { title: head, subtitle: tail || null, us };
+}
+
+export const COLOR_LABEL: Record<string, string> = { white: "White", red: "Red", green: "Green", violet: "Violet", rose: "Rose", black: "Black" };
+/** "Violet or rose" when the colours are alternatives; the day's own colour otherwise. */
+export function colorText(colors: string[], choice?: boolean): string {
+  const names = (choice ? colors : colors.slice(0, 1)).map((c) => COLOR_LABEL[c] ?? c);
+  return names.length > 1 ? `${[names[0], ...names.slice(1, -1).map((n) => n.toLowerCase())].join(", ")} or ${names.at(-1)!.toLowerCase()}` : names[0];
+}
+
+export const SEASON_LABEL: Record<string, string> = { advent: "Advent", christmas: "Christmas Time", ordinary: "Ordinary Time", lent: "Lent", triduum: "The Paschal Triduum", easter: "Easter Time" };
+export const SUBDIVISION_LABEL: Record<string, string> = { "late-advent": "the last days before Christmas (17–24 December)", "octave-of-christmas": "the Octave of Christmas", "holy-week": "Holy Week", "octave-of-easter": "the Octave of Easter" };
+export const RANK_LABEL: Record<string, { label: string; about: string }> = {
+  solemnity: { label: "Solemnity", about: "the highest rank of celebration" },
+  feast: { label: "Feast", about: "a celebration of the second rank" },
+  memorial: { label: "Memorial", about: "a saint is remembered at Mass and in the Liturgy of the Hours" },
+  optional: { label: "Optional memorial", about: "may be celebrated or omitted" },
+  sunday: { label: "Sunday", about: "the Lord's Day" },
+  weekday: { label: "Weekday", about: "the readings of the season are used" },
+  observance: { label: "U.S. observance", about: "a day of prayer or national observance, not a saint's day" },
+};
+
+/** "Friday, March 19, 2027" for a civil date, independent of the device's time zone. */
+export function longDate(iso: string): string {
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+}
+
