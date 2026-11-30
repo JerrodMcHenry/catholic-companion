@@ -40,3 +40,8 @@ test("prayer collections can be saved; unknown kinds are still ignored", () => {
   const list = parseBookmarks(JSON.stringify([{ kind: "prayer", id: "rosary" }, { kind: "journal", id: "x" }]));
   assert.deepEqual(list, [{ kind: "prayer", id: "rosary" }]);
 });
+
+test("a guide page can be saved as a page, and nothing else about it is stored", () => {
+  const list = parseBookmarks(JSON.stringify([{ kind: "page", id: "examination-of-conscience", note: "my sins" }, { kind: "examination", id: "answers" }]));
+  assert.deepEqual(list, [{ kind: "page", id: "examination-of-conscience" }]);
+});

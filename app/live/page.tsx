@@ -74,7 +74,7 @@ export default function LivePage() {
               title="How to Go to Confession"
               description="What to do and say, step by step, including how to examine your conscience."
               icon={icons.confession}
-              links={[topic("confession", "What is Confession?"), topic("mortal-and-venial-sin", "Mortal & venial sin"), topic("returning-after-mortal-sin", "After serious sin")]}
+              links={[topic("confession", "What is Confession?"), { href: "/examination-of-conscience", label: "Examination of conscience" }, topic("mortal-and-venial-sin", "Mortal & venial sin"), topic("returning-after-mortal-sin", "After serious sin")]}
             />
           </li>
           <li>

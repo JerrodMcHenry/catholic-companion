@@ -276,6 +276,7 @@ export const prayerCollections: PrayerCollection[] = [
           "Keep it short and gentle. If looking back makes you anxious or scrupulous, simply thank God and rest; a confessor can suggest a simpler way.",
         ),
         { kind: "prayers", ids: ["act-of-contrition"] },
+        { kind: "external", links: [{ href: "/examination-of-conscience", label: "Examination of Conscience", note: "A simple daily Examen, how to prepare for Confession, and trusted examinations." }] },
         { kind: "topics", slugs: ["daily-spiritual-life"] },
       ] },
       { id: "sleep", title: "Before sleep", blocks: [{ kind: "prayers", ids: ["night-visit", "night-retiring", "orig-night", "angel-of-god", "hail-holy-queen"] }] },

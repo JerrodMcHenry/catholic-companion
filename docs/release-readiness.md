@@ -1603,3 +1603,11 @@ These are the owner-approved limited corrections; record in `docs/final-curricul
 **Release blockers:** none closed. All remain open, except P0-10 (link availability only).
 
 **F2:** search grew by 15.9 KB gzip.
+
+## Update: DL5 Examination of Conscience (2026-11-30)
+
+**New review items:** 1.10, 2.14, 4.9, 7.8, 8.9, 10.14 and 12.7.
+
+**Children's and teenagers' examinations:** listed with a note, but they need safeguarding review before public recommendation (P0, item 8.9).
+
+**Release blockers:** all remain open, except P0-10 (link availability only).

@@ -869,10 +869,9 @@
    "id": "martha-mary-lazarus",
    "date": "07-29",
    "title": "Saints Martha, Mary and Lazarus",
-   "outcome": "vatican-news",
-   "url": "https://www.vaticannews.va/en/saints/07/29.html",
-   "heading": "Saint Martha, Disciple of the Lord >",
-   "note": "The page names St. Martha; Mary and Lazarus are not named separately."
+   "outcome": "override",
+   "url": "https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2021/02/02/210202c.html",
+   "reason": "Vatican News's 29 July page names St. Martha only. The Congregation for Divine Worship's decree of 26 January 2021 (Holy See Press Office, 2 February 2021) presents Martha, Mary and Lazarus and explains why they are celebrated together; read 2026-11-30 (DL5 preflight)."
   },
   {
    "id": "peter-chrysologus",

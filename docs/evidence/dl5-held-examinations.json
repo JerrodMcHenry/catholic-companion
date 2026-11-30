@@ -1,0 +1,21 @@
+{
+ "note": "DL5 closeout (2026-11-30): examinations for children and teenagers, verified as sources but NOT offered in the application (not in the resource registry, search, Saved or any page) until the safeguarding and pastoral review in docs/review-packages.md item 8.9 is complete.",
+ "held": [
+  {
+   "id": "usccb-examination-young-adults",
+   "title": "What Must I Do? The Sacrament of Reconciliation and Young Adults",
+   "publisher": "USCCB (by Fr. Thomas Weinandy)",
+   "url": "https://www.usccb.org/prayer-and-worship/sacraments-and-sacramentals/penance/sacrament-reconciliation-young-adults-examination-of-conscience",
+   "audience": "Teenagers and young adults (the text addresses teenagers explicitly)",
+   "reviewNote": "Direct questions on sexuality, abortion, drugs and the occult; review for teenage readers"
+  },
+  {
+   "id": "usccb-examination-children",
+   "title": "Let the Children Come: The Sacrament of Reconciliation and Children",
+   "publisher": "USCCB (by Fr. Thomas Weinandy)",
+   "url": "https://www.usccb.org/prayer-and-worship/sacraments-and-sacramentals/penance/sacrament-reconciliation-children-examination-conscience",
+   "audience": "Children, with a parent or catechist",
+   "reviewNote": "Simple questions; nothing asks about harm done to the child; review before recommending to children"
+  }
+ ]
+}

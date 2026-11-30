@@ -6,6 +6,7 @@ import { DebateSections, Fathers } from "@/components/debate";
 import { SaveButton } from "@/components/save-button";
 import { ProfileFacts, ProfileLessons, ProfilePeople, YoungMartyrNote } from "@/components/profile";
 import { Segments } from "@/components/segments";
+import { EXAMINATION_HREF, examinationTopics } from "@/content/examination";
 import { cite, getCategory, getTopic, massNeighbors, massSections, resourcesFor, topics, topicsFor } from "@/content";
 
 export const dynamicParams = false; // Unknown topics are a 404.
@@ -91,6 +92,12 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
       )}
 
       {topic.support === "crisis" && <CrisisNotice variant="brief" />}
+
+      {examinationTopics.linkFrom.includes(topic.slug) && (
+        <div className="mt-6">
+          <CardLink href={EXAMINATION_HREF} eyebrow="Guide" title="Examination of Conscience" description="A short daily Examen, how to prepare for Confession, and trusted examinations for every stage of life." />
+        </div>
+      )}
 
       {topic.slug === "finding-a-parish" && (
         <div className="mt-6">

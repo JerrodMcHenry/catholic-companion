@@ -1676,3 +1676,35 @@ quiet prayer is documented as a gap.
 - Kateri is "the first Indigenous saint from the United States and Canada", not "of North America", which would conflict with Juan Diego.
 - The Martins' memorial dates come from the Dicastery.
 - A *Spe Salvi* sentence is no longer presented as Bakhita's own words.
+
+## DL5: Examination of Conscience (2026-11-30)
+
+**New page:** `/examination-of-conscience`. Its original text is limited to:
+- an explanation of what an examination is;
+- guidance on choosing an examination;
+- a five-step daily Examen (also on Today);
+- pastoral and privacy guidance;
+- scrupulosity guidance.
+
+**Curated:** 8 registry resources, each read in full at the publisher's address. 5 others were considered and not recommended; the reasons are in `docs/evidence/dl5-examination-sources.md`.
+
+**DL4 gap closed:** Sts. Martha, Mary and Lazarus now link to the Holy See's 2021 decree.
+
+**Small fix:** a one-page PDF now reads "1 page", not "1 pages".
+
+**DL5 closeout (2026-11-30):**
+- The forgotten-sin wording now follows CCC 1456 and 1493.
+- The children's and teenagers' examinations are held from the application until review 8.9 (`docs/evidence/dl5-held-examinations.json`).
+
+## DL6A: Liturgical Bible Study research (2026-11-30)
+
+**Research and planning only:** `docs/liturgical-bible-study-plan.md`. No study, route or interface was added.
+
+**Verified resources:**
+- USCCB readings pages with reflection videos;
+- Hahn's *Sunday Bible Reflections*;
+- Word on Fire Sunday sermons, with a caution about reruns;
+- the Vatican News "Lord's Day Reflection";
+- the *Catena Aurea* on isidore.co.
+
+**Not usable:** the Archdiocese of St. Louis Lectio PDFs are gone; the SLU *Sunday Website* is in transition; *The Sacred Page* is inactive; Pitre and Bergsma are paid.

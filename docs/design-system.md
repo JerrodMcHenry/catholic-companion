@@ -173,3 +173,19 @@ The section is an `h3` in *Walking with God* on `/today` (anchor `#saint`). It u
 - **The Lord's days:** one plain sentence.
 
 There is no new colour, icon or image. The homepage card does not change.
+
+
+## Examination of Conscience (DL5, 2026-11-30)
+
+**The page:** one long page with an in-page chip menu.
+
+**Examinations:**
+- PDFs use the existing PDF guide card. Its eyebrow reads "PDF · 1 page · USCCB" and the button reads "Open PDF guide".
+- Web examinations use the standard external card. Its eyebrow reads "Web page · publisher".
+- Each examination group shows "For:" with its audience.
+
+**Daily Examen:** five numbered steps, in cards on the page and as a plain numbered list inside a card on Today ("Look back with God").
+
+**Not used:** form controls of any kind (enforced).
+
+**Saved:** a new "Guides" group for saved pages.

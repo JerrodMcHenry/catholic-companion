@@ -75,6 +75,8 @@ export function savableItems(): Record<string, SavedItem> {
   for (const c of prayerCollections) {
     items[`prayer:${c.slug}`] = { title: c.title, href: `/prayer/${c.slug}`, label: "Prayer Companion", description: c.short };
   }
+  // App pages that can be bookmarked as a whole (the page only; never anything a person thinks or chooses there).
+  items["page:examination-of-conscience"] = { title: "Examination of Conscience", href: "/examination-of-conscience", label: "Guide", description: "A daily Examen, preparing for Confession, and trusted examinations." };
   for (const r of resources) {
     items[`resource:${r.id}`] = {
       title: r.title,

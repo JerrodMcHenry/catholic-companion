@@ -7,6 +7,7 @@ import { celebrationTopics, dailyReflection, reflectionOrder, saintProfiles, sea
 import { getPrayerCollection, prayers } from "@/content/prayers";
 import { PrayerCard } from "@/components/prayer";
 import { quickLink as topic } from "@/components/quick-link";
+import { EXAMINATION_HREF, dailyExamen } from "@/content/examination";
 
 export const metadata: Metadata = {
   title: "Today with Christ",
@@ -126,6 +127,17 @@ export default function TodayPage() {
 
       <Part id="evening" title="Evening with God" intro="End the day with gratitude, and rest in God's mercy.">
         <PrayerCard prayer={prayers[todayPrayer.evening.inline]} />
+        <Sub title="Look back with God">
+          <div className="rounded-2xl border border-line bg-card p-5 sm:p-6">
+            <p className="text-ink-soft">A short Examen, if it helps tonight. On a hard day, simply thank God and rest.</p>
+            <ol className="mt-3 list-decimal space-y-1.5 pl-6 text-ink">
+              {dailyExamen.map((s) => <li key={s.title}><span className="font-semibold">{s.title}.</span> {s.text}</li>)}
+            </ol>
+            <p className="mt-4">
+              <Link href={EXAMINATION_HREF} className="inline-flex min-h-11 items-center font-medium text-accent underline">Examination of Conscience: the Examen and preparing for Confession</Link>
+            </p>
+          </div>
+        </Sub>
         <PrayerLinks slugs={todayPrayer.evening.collections} />
         <Cards slugs={todaySections.evening.topics} />
       </Part>

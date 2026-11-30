@@ -228,6 +228,18 @@ export function searchEntries(): SearchEntry[] {
   });
   entries.push({
     kind: "category",
+    title: "Examination of Conscience",
+    href: "/examination-of-conscience",
+    label: "Guide",
+    description: "A short daily Examen, how to prepare for Confession, and trusted examinations for every stage of life.",
+    fields: [
+      ["Examination of Conscience", WEIGHT.title],
+      ["examination of conscience; examen; daily examen; Ignatian examen; examination of conscience for confession; preparing for confession; prepare for confession; how to prepare for confession; first confession; returning to confession; going back to confession; confession after many years; examination of conscience for adults; examination of conscience for married couples; examination of conscience for parents; examination of conscience for single people; examination of conscience PDF; printable examination of conscience; Ten Commandments examination; scrupulosity; scrupulous; examining my conscience makes me anxious", WEIGHT.alias],
+      ["examen gratitude review the day contrition sorrow penance Act of Contrition mortal sin venial sin temptation intrusive thoughts confessor OCIA", WEIGHT.summary],
+    ],
+  });
+  entries.push({
+    kind: "category",
     title: "Liturgical Calendar",
     href: "/liturgical-calendar",
     label: "Tool",
@@ -422,6 +434,7 @@ export function searchEntries(): SearchEntry[] {
     ...topics.filter((t) => t.profile || t.slug === "martyrdom" || t.category === "spiritual-warfare").map((t) => `/topic/${t.slug}`),
     `/category/${SAINTS_CATEGORY}`,
     "/category/spiritual-warfare",
+    "/examination-of-conscience", // A guide to examining sins is never offered under crisis guidance.
   ]);
   const grief = new Set(["coping-with-grief", "catholic-funerals-and-grief", "what-happens-when-we-die"].map((s) => `/topic/${s}`));
   const abuseHelp = new Set(["what-is-the-church", "raising-children-in-faith"].map((s) => `/topic/${s}`));

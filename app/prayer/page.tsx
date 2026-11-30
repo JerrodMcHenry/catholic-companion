@@ -40,6 +40,10 @@ export default function PrayerPage() {
           </ul>
         </section>
       ))}
+      <section aria-labelledby="g-examination">
+        <SectionTitle id="g-examination">Examine your conscience</SectionTitle>
+        <CardLink href="/examination-of-conscience" title="Examination of Conscience" description="A short daily Examen, how to prepare for Confession, and trusted examinations for every stage of life." />
+      </section>
     </div>
   );
 }

@@ -1214,3 +1214,62 @@ The short biographies, extra reflection entries, month pages and the `/saint-of-
 **Records:** `docs/evidence/dl4-verification.md`, `docs/evidence/saints.md` §8, `docs/evidence/dl4-saint-links.json`.
 
 **Ready for DL5,** pending owner approval.
+
+---
+
+## 34. DL5: Examination of Conscience (2026-11-30, curated scope)
+
+**DL4 closeout:** Sts. Martha, Mary and Lazarus now link to the Holy See's 2021 decree. External saint links: 163 to Vatican News date pages, 18 overrides, 26 to profiles.
+
+**New page:** `/examination-of-conscience`, one page with no new navigation tab. It contains:
+- what an examination is;
+- a five-step daily Examen;
+- preparing for Confession, covering the three conditions for mortal sin and what is not a sin;
+- curated examinations by audience;
+- first Confession and returning;
+- scrupulosity.
+
+**Curated examinations:** 8 new registry resources:
+- 2 PDFs: the USCCB Ten Commandments examination; the Archdiocese of Washington and Diocese of Arlington "The Light Is On" guide.
+- 6 web pages: the USCCB married, single, young-adults and children's examinations; the Catholic Review article on returning; the Jesuits' Examen.
+
+**Reused:** the existing USCCB index, the Act of Contrition, the Confession, sin, OCIA and returning topics, and Fr. Gallagher's Examen talk.
+
+**Excluded, with reasons:** the Little Rock teen guide (it treats self-harm and suicidal thoughts as grave matter for teenagers) and Arlington's fillable checklist.
+
+**Links to the page:**
+- Evening with God on Today: a short Examen and a link.
+- The Prayer Companion: the evening prayers and the hub.
+- Live the Faith.
+- 11 Confession, sin, conscience and OCIA topic pages.
+- Search, where crisis searches never show it.
+- Saved, through a new "page" kind that bookmarks the page only.
+
+**Not changed:** the homepage.
+
+**Privacy:** no fields, checklists or storage, enforced by `check:examination` with 129 checks.
+
+**Records:** `docs/evidence/dl5-examination-sources.md` and `docs/evidence/dl5-verification.md`.
+
+**Ready for DL6A,** pending owner approval.
+
+---
+
+## 35. DL5 closeout and DL6A: Liturgical Bible Study research (2026-11-30)
+
+**DL5 closeout:**
+- **Forgotten sins:** the wording now distinguishes the sin itself, honest forgetting, a forgotten grave sin remembered later, and deliberate concealment (CCC 1456, 1493), with the scrupulosity safeguard.
+- **Youth examinations:** the children's and teenagers' examinations are held from the registry, the page, search and Saved (`docs/evidence/dl5-held-examinations.json`), and `check:examination` enforces this.
+
+**DL6A plan:** `docs/liturgical-bible-study-plan.md`.
+
+**Measured:** 158 distinct Sunday reading sets in 2025–2031; 149 of them fall on dates verified against the USCCB calendars.
+
+**Proposed:**
+- one `/bible-study` hub with "This Sunday" and in-page browsing, keyed by Lectionary number;
+- no per-Sunday routes;
+- **core layer, all free and verified:** USCCB readings, audio and video; NABRE notes; the *Catena Aurea*; the Hahn and Barron listings for the coming Sunday;
+- about 15,000 words of original framing (about 80 per Sunday plus shared seasonal material);
+- three sample studies, documentation only.
+
+Awaiting owner approval.

@@ -150,3 +150,14 @@ What the app reproduces from copyrighted sources, under what terms, and what was
 | Vatican News saint pages, Dicastery for the Causes of Saints records, vatican.va homilies and documents | Holy See | Linked only; no text reproduced | Profile resources and Saint of the day links (`docs/evidence/dl4-saint-links.json`) |
 
 No images were added.
+
+## Update: DL5 Examination of Conscience (2026-11-30)
+
+| Material | Rights holder | Basis | Use |
+|---|---|---|---|
+| USCCB examinations (the Ten Commandments PDF, 2013; the four web examinations by Fr. Thomas Weinandy) | USCCB; the author | Linked only. The PDF permits non-commercial duplication without adaptation; the web pages permit free reproduction by permission of the author. Neither is used, because nothing is copied | Links on `/examination-of-conscience` |
+| *Reconciliation: A Short Guide* (Archdiocese of Washington and Diocese of Arlington, hosted by the USCCB) | The dioceses | Linked only | Link |
+| Catholic Review article (Catholic News Service, 2013); Jesuits' *The Ignatian Examen* | Their publishers | Linked only | Links |
+| Act of Contrition (Baltimore Catechism, 1885/1921) | None (public domain) | Existing DL3 record | Reused |
+
+No text, image or PDF was copied or rehosted.

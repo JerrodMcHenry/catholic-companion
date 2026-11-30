@@ -154,7 +154,7 @@ export function PdfGuide({ resource: r }: { resource: Resource }) {
         </span>
         <span className="min-w-0 flex-1">
           <span className="mb-1 block text-[0.8125rem] font-semibold tracking-wide text-feature-ink uppercase">
-            {[r.format, r.pages && `${r.pages} pages`, r.source].filter(Boolean).join(" · ")}
+            {[r.format, r.pages && `${r.pages} ${r.pages === 1 ? "page" : "pages"}`, r.source].filter(Boolean).join(" · ")}
           </span>
           <span className="block text-lg leading-snug font-semibold text-ink">{r.title}</span>
           {r.note && <span className="mt-1 block text-base leading-snug text-ink-soft">{r.note}</span>}

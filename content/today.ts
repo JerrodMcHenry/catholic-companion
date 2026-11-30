@@ -143,6 +143,8 @@ export const saintLinks: Record<string, { href: string; label: string } | null> 
   "paul-of-the-cross": { href: vn("10/19"), label: VN_LABEL },
   "frances-xavier-cabrini": { href: vn("12/22"), label: VN_LABEL },
   "miguel-pro": { href: ds("miguel-agustin-pro"), label: DS_LABEL },
+  // Vatican News's 29 July page names Martha only; the Holy See's decree of 2021 presents all three (verified 2026-11-30).
+  "martha-mary-lazarus": { href: "https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2021/02/02/210202c.html", label: "the Holy See's 2021 decree on Sts. Martha, Mary and Lazarus" },
 };
 export const vaticanNewsLink = (date: string) => ({ href: vn(`${date.slice(5, 7)}/${date.slice(8, 10)}`), label: VN_LABEL });
 
