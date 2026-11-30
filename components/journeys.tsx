@@ -6,40 +6,18 @@
 // stored or sent.
 
 import Link from "next/link";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { targetSunday } from "@/lib/bible-study";
 import { JOURNEY_TITLES, journeyFor, momentFor, type JourneyId, type MomentKey } from "@/lib/journeys";
-import { NOTES, READINGS_CALENDAR_URL, SEASON_LABEL, displayTitle, loadYear, longDate, type CalendarDay, type CalendarYear } from "@/lib/liturgical-day";
+import { NOTES, READINGS_CALENDAR_URL, SEASON_LABEL, displayTitle, longDate } from "@/lib/liturgical-day";
 import { NewTab, StatusNotice, ext, obligationLine, penanceLine } from "@/components/liturgical-day-parts";
 import { useDay, useToday } from "@/components/today-card";
+import { useCurrentJourney, useYear } from "@/components/calendar-hooks";
 import { regionalTitle } from "@/lib/saint-of-the-day";
 
-const HUB = "/spiritual-journeys";
 const chip = "inline-flex min-h-11 items-center rounded-full border border-line bg-page px-4 font-medium text-accent transition-colors hover:border-gold";
 type Link_ = { href: string; label: string };
 export type MomentData = MomentKey & { title: string; text: string; links: Link_[] };
-
-function useYear(iso: string | null) {
-  const y = iso ? Number(iso.slice(0, 4)) : null;
-  const [state, setState] = useState<{ y: number; data: CalendarYear | null } | null>(null);
-  useEffect(() => {
-    if (!y) return;
-    let live = true;
-    loadYear(y).then((data) => live && setState({ y, data }), () => live && setState({ y, data: null }));
-    return () => { live = false; };
-  }, [y]);
-  return state?.y === y ? state.data : undefined;
-}
-
-/** Today's journey, once the calendar has loaded: null while loading or when the year is not supported. */
-function useCurrentJourney(): { state: "loading" } | { state: "none"; reason: "unsupported" | "unavailable"; retry: () => void } | { state: "ok"; id: JourneyId; day: CalendarDay; year: CalendarYear | null } {
-  const today = useToday();
-  const { lookup, retry } = useDay(today);
-  const year = useYear(today);
-  if (!lookup || year === undefined) return { state: "loading" };
-  if (lookup.state !== "ok") return { state: "none", reason: lookup.state, retry };
-  return { state: "ok", id: journeyFor(lookup.day, year), day: lookup.day, year };
-}
 
 function MomentView({ label, m }: { label: string; m: MomentData }) {
   return (
@@ -135,17 +113,5 @@ export function JourneyPanel({ id, title, theme, children }: { id: JourneyId; ti
       </summary>
       <div className="space-y-6 border-t border-line p-5 sm:p-6">{children}</div>
     </details>
-  );
-}
-
-/** Today: one line naming the season's journey. Renders nothing until the calendar has loaded. */
-export function TodayJourney() {
-  const current = useCurrentJourney();
-  if (current.state !== "ok") return null;
-  const j = JOURNEY_TITLES[current.id];
-  return (
-    <p>
-      <Link href={`${HUB}#journey-${current.id}`} className={chip}>Spiritual journey: {j.title}</Link>
-    </p>
   );
 }

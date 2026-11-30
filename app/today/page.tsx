@@ -6,8 +6,7 @@ import { getTopic, resourcesFor } from "@/content";
 import { celebrationTopics, dailyReflection, reflectionOrder, saintProfiles, seasonTopics, todayHold, todayPrayer, todaySections } from "@/content/today";
 import { getPrayerCollection, prayers } from "@/content/prayers";
 import { PrayerCard } from "@/components/prayer";
-import { TodayNovena } from "@/components/devotions-now";
-import { TodayJourney } from "@/components/journeys";
+import { TodayJourney, TodayNovena } from "@/components/today-seasonal";
 import { quickLink as topic } from "@/components/quick-link";
 import { EXAMINATION_HREF, dailyExamen } from "@/content/examination";
 

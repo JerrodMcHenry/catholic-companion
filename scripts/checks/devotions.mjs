@@ -108,7 +108,7 @@ const code = ["content/devotions.ts", "lib/devotions.ts"].map(read).join("\n");
 ok(!/localStorage|sessionStorage|indexedDB|document\.cookie|navigator\.sendBeacon|fetch\(/.test(code), "no storage or network in the devotions code");
 
 // 5. The hub and its integration
-const hub = read("app/novenas-and-devotions/page.tsx"), island = read("components/devotions-now.tsx");
+const hub = read("app/novenas-and-devotions/page.tsx"), island = ["components/devotions-now.tsx", "components/today-seasonal.tsx", "components/calendar-hooks.ts"].map(read).join("\n"); // F2: Today's chip and the shared hooks moved out
 ok(!/localStorage|sessionStorage|indexedDB|document\.cookie|navigator\.sendBeacon|<textarea|<input|<select|<form|contentEditable/.test(hub + island), "the hub asks for and stores nothing: no fields, forms or storage");
 ok(/kind="page" id="novenas-and-devotions"/.test(hub) && C.savableItems()["page:novenas-and-devotions"]?.href === "/novenas-and-devotions", "Saved bookmarks the hub page only");
 ok(/Nothing on this page is recorded/.test(hub) && /have not yet had theological review/.test(hub), "the page says nothing is recorded and that its explanations await review");

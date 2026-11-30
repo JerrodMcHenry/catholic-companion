@@ -1,37 +1,23 @@
 "use client";
 
-// Novenas and Devotions (DL7): the two small calendar-aware islands. "Now" on the hub shows which novena's nine days
-// include today (and which comes next) and this year's dates; Today shows one line only while a novena is under way.
-// Both read the calendar year file Today already loads (lib/liturgical-day.ts caches it) and lib/devotions.ts. They
-// describe the calendar, not anyone's prayer: nothing is stored, tracked or sent.
+// Novenas and Devotions (DL7): the hub's calendar-aware "Now", which shows which novena's nine days include today
+// (and which comes next) and this year's dates. Today's one-line novena chip is in components/today-seasonal.tsx
+// (F2). It reads the calendar year file (lib/liturgical-day.ts caches it) and lib/devotions.ts. It describes the
+// calendar, not anyone's prayer: nothing is stored, tracked or sent.
 
-import Link from "next/link";
-import { useEffect, useState } from "react";
 import { nextNovena, novenaDates, novenasOn, rangeLabel, type NovenaDates } from "@/lib/devotions";
-import { loadYear, longDate, type CalendarYear } from "@/lib/liturgical-day";
+import { longDate } from "@/lib/liturgical-day";
 import { useToday } from "@/components/today-card";
+import { useYear } from "@/components/calendar-hooks";
 
-const HUB = "/novenas-and-devotions";
 const chip = "inline-flex min-h-11 items-center rounded-full border border-line bg-page px-4 font-medium text-accent transition-colors hover:border-gold";
-
-function useYear(today: string | null) {
-  const [state, setState] = useState<{ year: number; data: CalendarYear | null } | null>(null);
-  const y = today ? Number(today.slice(0, 4)) : null;
-  useEffect(() => {
-    if (!y) return;
-    let live = true;
-    loadYear(y).then((data) => live && setState({ year: y, data }), () => live && setState({ year: y, data: null }));
-    return () => { live = false; };
-  }, [y]);
-  return state && state.year === y ? state : null;
-}
 
 /** The hub's "Now": the novenas under way today, the next one, and this year's dates. */
 export function DevotionsNow() {
   const today = useToday();
   const year = useYear(today);
-  if (!today || !year) return <p role="status" className="text-ink-soft">Looking at the calendar…</p>;
-  if (!year.data) {
+  if (!today || year === undefined) return <p role="status" className="text-ink-soft">Looking at the calendar…</p>;
+  if (!year) {
     return (
       <p className="text-ink">
         The calendar for this year is not available here, so dates are not shown. Each novena below says when it is
@@ -39,9 +25,9 @@ export function DevotionsNow() {
       </p>
     );
   }
-  const now = novenasOn(year.data, today);
-  const next = nextNovena(year.data, today);
-  const all = novenaDates(year.data);
+  const now = novenasOn(year, today);
+  const next = nextNovena(year, today);
+  const all = novenaDates(year);
   return (
     <div className="space-y-4">
       {now.length > 0 ? (
@@ -89,19 +75,5 @@ function DatesTable({ rows }: { rows: NovenaDates[] }) {
         ))}
       </tbody>
     </table>
-  );
-}
-
-/** Today: one line, only while a novena is under way. Renders nothing otherwise. */
-export function TodayNovena() {
-  const today = useToday();
-  const year = useYear(today);
-  if (!today || !year?.data) return null;
-  const now = novenasOn(year.data, today);
-  if (!now.length) return null;
-  return (
-    <ul className="flex flex-wrap gap-2">
-      {now.map((n) => <li key={n.id}><Link href={`${HUB}#novena-${n.id}`} className={chip}>Day {n.day} of the {n.name}</Link></li>)}
-    </ul>
   );
 }

@@ -8,7 +8,29 @@ import { useSearchParams } from "next/navigation";
 import { CardLink } from "@/components/cards";
 import { CrisisNotice } from "@/components/crisis-notice";
 import { crisisResults, isCrisisQuery } from "@/lib/crisis";
-import { buildIndex, search, type SearchEntry, type SearchKind, type SearchResult } from "@/lib/search";
+import { buildIndex, search, type SearchIndex, type SearchKind, type SearchResult } from "@/lib/search";
+import { firstEntries, mergeEntries, type FirstStage, type RestStage } from "@/lib/search-data";
+
+// The index is fetched once per page load: the first stage (the app's own pages), then the rest; the results refine
+// when the rest arrives. Failures are not cached, so "Try again" can succeed.
+let firstP: Promise<FirstStage> | null = null;
+let restP: Promise<RestStage> | null = null;
+const getJson = <T,>(u: string) => fetch(u).then((r) => (r.ok ? (r.json() as Promise<T>) : Promise.reject(new Error(String(r.status)))));
+function useSearchIndex() {
+  const [state, setState] = useState<{ index: SearchIndex | null; complete: boolean; error: boolean; partial?: boolean }>({ index: null, complete: false, error: false });
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    let live = true;
+    firstP ??= getJson<FirstStage>("/search-index.json");
+    firstP.then((f) => {
+      restP ??= getJson<RestStage>("/search-rest.json"); // After the first stage, so the two never compete for bandwidth.
+      if (live) setState((s) => (s.complete ? s : { index: buildIndex(firstEntries(f)), complete: false, error: false }));
+      restP!.then((r) => live && setState({ index: buildIndex(mergeEntries(f, r)), complete: true, error: false }), () => { restP = null; if (live) setState((s) => ({ ...s, complete: true, partial: true })); });
+    }, () => { firstP = null; restP = null; if (live) setState({ index: null, complete: false, error: true }); });
+    return () => { live = false; };
+  }, [attempt]);
+  return { ...state, retry: () => setAttempt((n) => n + 1) };
+}
 
 const groupTitles: Record<SearchKind, string> = {
   topic: "Topics and questions",
@@ -56,7 +78,7 @@ function group(results: SearchResult[]) {
   return [...groups.entries()];
 }
 
-export function Search({ entries }: { entries: SearchEntry[] }) {
+export function Search() {
   const initial = useSearchParams().get("q") ?? "";
   // On slow connections people can type into the static fallback box before this component mounts. That box is
   // still in the page while this first renders, so carry its text over instead of discarding it.
@@ -64,12 +86,13 @@ export function Search({ entries }: { entries: SearchEntry[] }) {
     () => initial || (typeof document === "undefined" ? "" : (document.querySelector<HTMLInputElement>("form[role=search] input#q")?.value ?? "")),
   );
   const input = useRef<HTMLInputElement>(null);
-  const index = useMemo(() => buildIndex(entries), [entries]);
+  const { index, complete, partial, error, retry } = useSearchIndex();
   const deferred = useDeferredValue(query); // Keeps typing smooth while results update.
   const hasQuery = deferred.trim().length > 0;
   const crisis = hasQuery && isCrisisQuery(deferred);
   // Under crisis guidance only suitable pages are listed (lib/crisis.ts: crisisResults); otherwise all results.
-  const results = useMemo(() => crisisResults(deferred, search(index, deferred)), [index, deferred]);
+  const results = useMemo(() => (index ? crisisResults(deferred, search(index, deferred)) : []), [index, deferred]);
+  const waiting = hasQuery && !index;
 
   // Keep the URL shareable, and restore the query when returning with Back. Updated after
   // a short pause, because browsers throttle pages that rewrite the URL on every keystroke.
@@ -127,11 +150,15 @@ export function Search({ entries }: { entries: SearchEntry[] }) {
       {crisis && <CrisisNotice variant="full" />}
 
       <p role="status" className="mt-4 min-h-6 text-ink-soft">
+        {waiting && !error && "Preparing search…"}
+        {hasQuery && error && <>Search could not load. <button type="button" onClick={retry} className="font-medium text-accent underline">Try again</button></>}
         {hasQuery && results.length > 0 && `${results.length} ${results.length === 1 ? "result" : "results"}`}
-        {hasQuery && results.length === 0 && !crisis && <span className="sr-only">No results</span>}
+        {hasQuery && index && !complete && !error && " · more results loading…"}
+        {hasQuery && partial && <> · Some results could not load. <button type="button" onClick={retry} className="font-medium text-accent underline">Try again</button></>}
+        {hasQuery && index && results.length === 0 && !crisis && <span className="sr-only">No results</span>}
       </p>
 
-      {hasQuery && results.length === 0 && !crisis && (
+      {hasQuery && index && results.length === 0 && !crisis && (
         <div className="mt-2 rounded-2xl bg-tint px-5 py-5 leading-relaxed">
           <p className="font-medium">No results for “{deferred.trim()}”.</p>
           <p className="mt-1 text-ink-soft">
@@ -175,7 +202,7 @@ export function Search({ entries }: { entries: SearchEntry[] }) {
         </p>
       )}
 
-      {(!hasQuery || (results.length === 0 && !crisis)) && (
+      {(!hasQuery || (index && results.length === 0 && !crisis)) && (
         <section aria-labelledby="try" className="mt-8">
           <h2 id="try" className="type-h3 mb-3 text-ink">
             Try searching for

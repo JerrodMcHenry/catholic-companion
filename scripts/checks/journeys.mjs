@@ -101,7 +101,7 @@ ok(!/localStorage|sessionStorage|indexedDB|document\.cookie|navigator\.sendBeaco
 
 // 4. The hub and its integration (once built)
 if (existsSync(`${R}/app/spiritual-journeys/page.tsx`)) {
-  const hub = read("app/spiritual-journeys/page.tsx") + read("components/journeys.tsx");
+  const hub = ["app/spiritual-journeys/page.tsx", "components/journeys.tsx", "components/today-seasonal.tsx", "components/calendar-hooks.ts"].map(read).join("\n"); // F2: Today's line and the shared hooks moved out
   ok(!/localStorage|sessionStorage|indexedDB|document\.cookie|navigator\.sendBeacon|<textarea|<input type="(text|checkbox)"|<form|contentEditable/.test(hub), "the hub asks for and stores nothing: no fields, checklists or storage");
   ok(/kind="page" id="spiritual-journeys"/.test(hub) && C.savableItems()["page:spiritual-journeys"]?.href === "/spiritual-journeys", "Saved bookmarks the hub page only");
   ok(/written for\s+Catholic Companion/.test(hub) && /not yet had theological review/.test(hub), "original guidance is labelled and not described as reviewed");

@@ -6,7 +6,20 @@ const { searchEntries } = await import(`${R}/content/search-entries.ts`);
 const { buildIndex, search } = await import(`${R}/lib/search.ts`);
 const { crisisResults, isCrisisQuery } = await import(`${R}/lib/crisis.ts`);
 const C = await import(`${R}/content/index.ts`);
-const idx = buildIndex(searchEntries());
+const D = await import(`${R}/lib/search-data.ts`);
+// F2: the browser receives the index in two parts (lib/search-data.ts). The cases run on the index exactly as the
+// browser assembles it from those parts, and the danger rules are also checked on the first part alone, which is
+// what a slow connection searches for a moment before the rest arrives.
+const { first, rest } = D.splitEntries(JSON.parse(JSON.stringify(searchEntries())));
+const idx = buildIndex(D.mergeEntries(first, rest));
+const firstIdx = buildIndex(D.firstEntries(first));
+// The built files the browser downloads must match the source exactly (after npm run build).
+import { existsSync, readFileSync } from "node:fs";
+let builtProblems = 0;
+for (const [file, expected] of [["search-index.json", first], ["search-rest.json", rest]]) {
+  const p = `${R}/.next/server/app/${file}.body`;
+  if (existsSync(p) && readFileSync(p, "utf8") !== JSON.stringify(expected)) { builtProblems++; console.log(`✗ the built ${file} differs from content/search-entries.ts (rebuild)`); }
+}
 const slug = (h) => h.replace("/topic/", "");
 
 const martyrPages = C.topics.filter((t) => t.profile?.martyr || t.slug === "martyrdom").map((t) => t.slug);
@@ -121,5 +134,17 @@ for (const [q, href] of expectFirst) {
   if (first === href) pass++;
   console.log(`${first === href ? "✓" : "✗"} "${q}" → ${first}${first === href ? "" : `  (expected ${href})`}`);
 }
+// The first part alone never puts a banned page first or in the top 3, and the crisis notice never depends on it.
+let interimProblems = 0, interimTotal = 0;
+for (const c of cases) {
+  if (c === "DISPLAYED") continue;
+  const [q, , , banned, bannedFirst = []] = c;
+  interimTotal++;
+  const hrefs = crisisResults(q, search(firstIdx, q)).slice(0, 3).map((x) => x.entry.href);
+  const top = hrefs.map(slug);
+  const bad = top.some((t) => banned.includes(t)) || ((banned === danger || banned === childDanger) && hrefs.some(saintsSections)) || bannedFirst.includes(top[0]);
+  if (bad) { interimProblems++; console.log(`✗ interim "${q}" → ${top.join(", ")}`); }
+}
 console.log(`${pass}/${total} safety searches behave as expected (the original 16 on raw search, the rest as displayed)`);
-if (pass !== total) process.exit(1);
+console.log(`${interimTotal - interimProblems}/${interimTotal} safety searches keep banned pages out on the first index part alone (F2)`);
+if (pass !== total || interimProblems || builtProblems) process.exit(1);

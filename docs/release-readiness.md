@@ -51,7 +51,7 @@ Automated checks do not establish complete security, accessibility or doctrinal 
 | P1-4 | OCIA ritual and U.S. Missal verification | Liturgist (package 4) | Check against the ritual books | Signed off | Not started |
 | P1-5 | Guided usability sessions | Owner | Beta tasks T1–T9 | Findings logged; blockers fixed | Not started |
 | P1-6 | Upstream OpenStreetMap corrections | Someone with an OSM account | Report known parish errors | Reported | Not started |
-| P1-7 | Search readiness on slow networks | Owner decision, then developer | Choose an option in "Performance" below; brotli hosting alone already helps | Measured improvement, with 303/303 search and the safety suites unchanged | Proposal |
+| P1-7 | Search readiness on slow networks | Owner decision, then developer | Choose an option in "Performance" below; brotli hosting alone already helps | Measured improvement, with 303/303 search and the safety suites unchanged | **Improved in F2 (2026-11-30):** two-stage static index, owner-approved. Results: slow 4G 4.5 → 3.0 s; 3G 9.0 → 6.5 s (simulated). Final results identical; safety 70/70. The owner's targets of under 2 s / 4 s are not met for results; see `docs/f2-performance-proposal.md` §6. Real-device check pending (P0-5) |
 | P1-8 | Held recordings | Packages 1, 7 and 9 | Review the 72 held recordings (64 at Phase 8; 72 since E2) by their stated conditions; restore only those approved | Each decided | Not started |
 | P1-9 | Fairness review by members of other traditions | Package 6.7 | Readers from the traditions concerned | Signed off | Not started |
 
@@ -111,6 +111,8 @@ Evidence: `docs/evidence/dl9-integration.md`.
 - release blockers;
 - changes the owner approves.
 
+**F2 status (2026-11-30):** completed and awaiting the owner's approval. Search index delivery, Today's island code and the shared calendar hooks were optimized, and the parish cells were kept at 0.5° by the owner's decision. Static export: 14,420 files, 161.4 MB. Details: `docs/f2-performance-proposal.md` §6.
+
 **Remaining roadmap** (none started):
 
 | Milestone | Scope | Main inputs |
@@ -133,7 +135,7 @@ Evidence: `docs/evidence/dl9-integration.md`.
 | D5 | Host | Cloudflare Pages Free; GitHub Pages fallback |
 | D6 | Beta scope | `docs/beta-testing-plan.md` |
 | D7 | Domestic-violence and child-abuse hotline numbers | After safeguarding review |
-| D8 | Search-index optimization (P1-7) | See "Performance" |
+| D8 | Search-index optimization (P1-7) | **Decided in F2:** two-stage static index (`docs/f2-performance-proposal.md` §6) |
 | D9 | Apply the lockfile-only `typescript-eslint` update | Yes, in a maintenance pass |
 
 ### Phase 8 safety search closeout
