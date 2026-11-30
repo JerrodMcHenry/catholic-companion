@@ -92,3 +92,25 @@ test("crisis results hide unsuitable pages and put safety guidance first", () =>
   assert.deepEqual(crisisResults("my husband hits me", results).map((x) => x.entry.href), ["/topic/church", "/topic/forgive"]);
   assert.deepEqual(crisisResults("saints for kids", results), results); // ordinary searches are unchanged
 });
+
+// F3B: two levels of support (provisional until clinical review; P0-1 stays open).
+import { supportLevel } from "./crisis.ts";
+
+test("Level 1: any mention of suicide or self-harm, including educational and theological questions, shows the short support line", () => {
+  for (const q of [
+    "suicide", "Suicide", "SUICIDE", "suicide prevention", "is suicide a sin", "catholic funeral after suicide",
+    "what does the church teach about suicide", "suicide in the bible", "self-injury", "self injury",
+    "suïcide", "suicide?", "sucide", "suicde", "suiside"
+  ]) assert.equal(supportLevel(q), "subject", q);
+});
+
+test("Level 2: personal disclosures and danger keep the full crisis notice (never both)", () => {
+  // "self-harm" and "suicidal" in any form were already Level 2 searches before F3B, and stay so.
+  for (const q of ["suicidal thoughts in teenagers", "self-harm", "self harm", "selfharm", "my friend is self-harming", "I want to kill myself", "I'm thinking about suicide", "I've been cutting myself", "i am suicidal", "I want to die", "my husband hits me", "someone is abusing my child", "I'm in danger", "I wish I was dead"])
+    assert.equal(supportLevel(q), "crisis", q);
+});
+
+test("ordinary searches show neither", () => {
+  for (const q of ["grace", "pray", "is god real", "depressed", "my mom just died", "purgatory", "self-control", "selfie", "suite", "the martyrdom of St. Lawrence", "death penalty", "euthanasia", ""])
+    assert.equal(supportLevel(q), null, q);
+});

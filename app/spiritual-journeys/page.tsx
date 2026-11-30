@@ -102,7 +102,7 @@ function JourneyBody({ j }: { j: Journey }) {
 export default function SpiritualJourneysPage() {
   const moments = Object.fromEntries(journeys.map((j) => [j.id, j.moments])) as Record<JourneyId, MomentData[]>;
   return (
-    <div className="mx-auto max-w-5xl space-y-12">
+    <div className="measure mx-auto max-w-5xl space-y-12">
       <header>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <h1 className="type-h1 text-ink">Seasonal Spiritual Journeys</h1>

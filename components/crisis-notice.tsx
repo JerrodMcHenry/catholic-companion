@@ -4,7 +4,20 @@
 
 const link = "font-semibold text-feature-ink underline underline-offset-2";
 
-export function CrisisNotice({ variant }: { variant: "full" | "brief" }) {
+export function CrisisNotice({ variant }: { variant: "full" | "brief" | "subject" }) {
+  // F3B, provisional until clinical review: a short, calm support line for searches that mention suicide or
+  // self-harm without a personal disclosure (lib/crisis.ts: isSensitiveSubject). It does not assume the reader is
+  // in crisis, and it never replaces the full notice.
+  if (variant === "subject") {
+    return (
+      <aside aria-label="Support" className="mt-4 rounded-2xl border border-feature-line bg-feature px-5 py-4 leading-relaxed text-ink">
+        If you or someone you know is struggling with thoughts of suicide or self-harm, support is available. In the
+        United States, call or text <a href="tel:988" className={link}>988</a>. Outside the United States, visit{" "}
+        <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer" className={link}>Find a Helpline</a>. If there
+        is immediate danger, contact local emergency services.
+      </aside>
+    );
+  }
   if (variant === "brief") {
     return (
       <aside aria-label="Support" className="mt-6 rounded-2xl border border-feature-line bg-feature px-5 py-4 leading-relaxed text-ink">

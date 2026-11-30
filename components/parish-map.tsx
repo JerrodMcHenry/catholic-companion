@@ -59,6 +59,12 @@ export default function ParishMap({ churches, center, showCenter, selected, onSe
         made.touchZoomRotate.disableRotation();
         made.addControl(new m.NavigationControl({ showCompass: false }), "top-right");
         made.on("load", () => !cancelled && setReady(true));
+        // F3B: the base map style refers to a few decorative fill patterns (such as "wood-pattern") that its sprite
+        // does not include. Give each a transparent 1×1 image, so the map draws the area plainly instead of logging
+        // an error. Church markers and the data are unaffected.
+        made.setMissingStyleImageResolver((id: string) => {
+          if (made && !made.hasImage(id)) made.addImage(id, { width: 1, height: 1, data: new Uint8Array(4) });
+        });
         made.on("error", (e) => {
           // A missing tile is not a failure; losing the style or WebGL is.
           if (!made?.isStyleLoaded() && !cancelled) onFail();

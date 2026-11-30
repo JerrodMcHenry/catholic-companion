@@ -16,8 +16,8 @@ const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 export default function FoundationsPage() {
   return (
-    <div className="mx-auto max-w-4xl">
-      <BackLink href="/learn" label="Educational Paths" />
+    <div className="measure mx-auto max-w-4xl">
+      <BackLink href="/learn" label="Learn the Faith" />
       <h1 className="type-h1 mt-4 text-ink">Foundations of the Catholic Faith</h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-ink-soft sm:text-lg">
         What Catholics believe, how they worship, pray and live, in ten short units. For anyone: the curious, people of

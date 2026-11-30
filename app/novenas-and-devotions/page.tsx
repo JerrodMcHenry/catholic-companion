@@ -65,6 +65,16 @@ function Sources({ refs }: { refs: { label: string; href: string }[] }) {
   );
 }
 
+/** A native disclosure for the secondary details of a card (F3B). Opens when a link targets something inside it. */
+function More({ label: text, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <details className="group rounded-xl border border-line bg-page">
+      <summary className="flex min-h-11 cursor-pointer items-center px-4 py-2 font-medium text-accent">{text}</summary>
+      <div className="space-y-3 px-4 pt-1 pb-4">{children}</div>
+    </details>
+  );
+}
+
 const PrivateRevelation = () => (
   <p className="rounded-xl border border-line bg-page p-3 text-base text-ink">
     <span className="font-semibold">Approved private revelation.</span> The Church has judged it worthy of belief, but it is not
@@ -74,7 +84,7 @@ const PrivateRevelation = () => (
 
 export default function NovenasAndDevotionsPage() {
   return (
-    <div className="mx-auto max-w-5xl space-y-12">
+    <div className="measure mx-auto max-w-5xl space-y-12">
       <header>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <h1 className="type-h1 text-ink">Novenas and Devotions</h1>
@@ -185,17 +195,20 @@ export default function NovenasAndDevotionsPage() {
             return (
               <article key={n.id} id={`novena-${n.id}`} aria-labelledby={`novena-${n.id}-title`} className="scroll-mt-6 space-y-3 rounded-2xl border border-line bg-card p-5 sm:p-6">
                 <h3 id={`novena-${n.id}-title`} className="type-h3 text-ink">{n.name}</h3>
-                <p className="text-ink">{n.about}</p>
+                {/* F3B: name, purpose, timing and the prayers stay in view; the rest is one tap away. */}
                 <dl className="space-y-2 text-ink">
                   <div><dt className="font-semibold">Why pray it</dt><dd>{n.purpose}</dd></div>
                   <div><dt className="font-semibold">When</dt><dd>{whenLabel(n.id)}. It can also be prayed at any time.</dd></div>
-                  <div><dt className="font-semibold">How to begin</dt><dd>{n.begin}</dd></div>
                 </dl>
                 {n.privateRevelation && <PrivateRevelation />}
                 <Guide r={main} />
-                {more.length > 0 && <ResourceList resources={more} />}
-                <Chips links={n.related} />
-                <Sources refs={n.sources} />
+                <More label={`About this novena and how to begin`}>
+                  <p className="text-ink">{n.about}</p>
+                  <p className="text-ink"><span className="font-semibold">How to begin: </span>{n.begin}</p>
+                  {more.length > 0 && <ResourceList resources={more} />}
+                  <Chips links={n.related} />
+                  <Sources refs={n.sources} />
+                </More>
               </article>
             );
           })}
@@ -208,13 +221,15 @@ export default function NovenasAndDevotionsPage() {
             <article key={d.id} id={`devotion-${d.id}`} aria-labelledby={`devotion-${d.id}-title`} className="scroll-mt-6 space-y-3 rounded-2xl border border-line bg-card p-5">
               <h3 id={`devotion-${d.id}-title`} className="type-h3 text-ink">{d.name}</h3>
               <p className="text-ink">{d.about}</p>
-              <p className="text-ink"><span className="font-semibold">How: </span>{d.practice}</p>
-              {d.liturgy && <p className="text-ink"><span className={label}>In the liturgy</span>{d.liturgy}</p>}
-              {d.custom && <p className="text-ink"><span className={label}>Custom</span>{d.custom}</p>}
               {d.privateRevelation && <PrivateRevelation />}
               <Chips links={d.links} />
-              {d.resources && <ResourceList resources={resourcesFor(d.resources)} />}
-              <Sources refs={d.sources} />
+              <More label="How to practice it, and sources">
+                <p className="text-ink"><span className="font-semibold">How: </span>{d.practice}</p>
+                {d.liturgy && <p className="text-ink"><span className={label}>In the liturgy</span>{d.liturgy}</p>}
+                {d.custom && <p className="text-ink"><span className={label}>Custom</span>{d.custom}</p>}
+                {d.resources && <ResourceList resources={resourcesFor(d.resources)} />}
+                <Sources refs={d.sources} />
+              </More>
             </article>
           ))}
         </div>

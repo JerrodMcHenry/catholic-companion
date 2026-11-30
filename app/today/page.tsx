@@ -46,10 +46,10 @@ function Part({ id, title, intro, children }: { id: string; title: string; intro
     </section>
   );
 }
-function Sub({ title, children }: { title: string; children: React.ReactNode }) {
+function Sub({ title, id, children }: { title: string; id?: string; children: React.ReactNode }) {
   return (
     <div>
-      <h3 className="type-h3 mb-3 text-ink">{title}</h3>
+      <h3 id={id} className="type-h3 mb-3 scroll-mt-6 text-ink">{title}</h3>
       {children}
     </div>
   );
@@ -75,13 +75,21 @@ function Cards({ slugs }: { slugs: string[] }) {
 export default function TodayPage() {
   const [lectioGuide, lectioVideo] = resourcesFor(todaySections.reflection.resources);
   return (
-    <div className="mx-auto max-w-5xl space-y-12">
+    <div className="measure mx-auto max-w-5xl space-y-12">
       <header>
         <h1 className="type-h1 text-ink">Today with Christ</h1>
         <p className="mt-3 max-w-2xl text-ink-soft sm:text-lg">
           Something for your day: the Church&apos;s celebration and readings, and simple ways to pray in the morning,
           through the day and in the evening. Take what helps you; there is nothing to complete.
         </p>
+        {/* F3B: a compact in-page menu, one scrollable row on phones (no script; plain anchors to existing sections). */}
+        <nav aria-label="On this page" className="mt-5">
+          <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+            {[["morning", "Morning"], ["readings", "Scripture"], ["walking", "Through the day"], ["evening", "Evening"], ["study", "Bible study"], ["live", "Sacraments"]].map(([id, label]) => (
+              <li key={id} className="shrink-0"><a href={`#${id}`} className="inline-flex min-h-11 items-center rounded-full border border-line bg-card px-4 font-medium whitespace-nowrap text-accent hover:border-gold">{label}</a></li>
+            ))}
+          </ul>
+        </nav>
       </header>
 
       <section aria-label="Today's celebration" className="rounded-2xl border border-line bg-card p-5 sm:p-6">
@@ -96,7 +104,7 @@ export default function TodayPage() {
             <Cards slugs={todaySections.morning.topics} />
           </div>
         </Sub>
-        <Sub title="Today's Mass readings">
+        <Sub title="Today's Mass readings" id="readings">
           <TodayReadings />
         </Sub>
         <Sub title="Reflecting on the Gospel">

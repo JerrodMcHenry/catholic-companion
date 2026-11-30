@@ -138,10 +138,14 @@ export function ParishFinder() {
     }
   }
 
+  // F3B: when typed place search is not configured (as in production), never suggest it; point to an independent
+  // directory instead (MassTimes, already in the registry as masstimes-directory). Nothing is sent to it from here.
+  const otherwise = geocoderAvailable ? " Search by city or postal code instead." : " You can also find parishes and Mass times at MassTimes.org.";
+
   function locate() {
     if (!("geolocation" in navigator)) {
       setPhase("error");
-      setMessage("This browser cannot share your location. Search by city or postal code instead.");
+      setMessage(`This browser cannot share your location.${otherwise}`);
       input.current?.focus();
       return;
     }
@@ -156,10 +160,10 @@ export function ParishFinder() {
         setPhase("error");
         setMessage(
           err.code === err.PERMISSION_DENIED
-            ? "Location is turned off for this site. Search by city or postal code instead, or allow location in your browser settings."
+            ? `Location is turned off for this site. To search, allow location in your browser settings.${otherwise}`
             : err.code === err.TIMEOUT
-              ? "Finding your location took too long. Try again, or search by city or postal code."
-              : "Your location isn't available right now. Try again, or search by city or postal code.",
+              ? `Finding your location took too long. Try again.${otherwise}`
+              : `Your location isn't available right now. Try again.${otherwise}`,
         );
         setStatus("Location not available.");
         input.current?.focus();
@@ -262,7 +266,11 @@ export function ParishFinder() {
               </form>
             </>
           ) : (
-            <p className="mt-3 text-ink-soft">Searching by city or postal code isn&rsquo;t available on this site yet. Use your current location instead.</p>
+            <p className="mt-3 text-ink-soft">
+              Searching by city or postal code isn&rsquo;t available on this site yet. Use your current location, or find
+              parishes and Mass times at{" "}
+              <a href="https://masstimes.org/" target="_blank" rel="noopener noreferrer" className="font-medium text-accent underline underline-offset-2">MassTimes.org<span className="sr-only"> (opens in a new tab)</span></a>, an independent directory.
+            </p>
           )}
 
           {phase === "choose" && (
@@ -323,7 +331,8 @@ export function ParishFinder() {
 
           {origin.device && origin.accuracyKm !== undefined && origin.accuracyKm > 3 && (
             <p className="mt-3 rounded-xl bg-tint px-4 py-3 text-ink">
-              Your location is approximate (within about {dist(origin.accuracyKm)}). If these churches look far off, search by city or postal code instead.
+              Your location is approximate (within about {dist(origin.accuracyKm)}). If these churches look far off,{" "}
+              {geocoderAvailable ? "search by city or postal code instead." : "try again, or look up Mass times at MassTimes.org."}
             </p>
           )}
 

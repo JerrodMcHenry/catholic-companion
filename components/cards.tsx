@@ -189,7 +189,7 @@ export function BackLink({ href, label }: { href: string; label: string }) {
 // Section heading used inside pages.
 export function SectionTitle({ id, children }: { id?: string; children: React.ReactNode }) {
   return (
-    <h2 id={id} className="type-h2 mb-4 text-ink">
+    <h2 id={id} className="type-h2 mb-4 scroll-mt-6 text-ink">
       {children}
     </h2>
   );

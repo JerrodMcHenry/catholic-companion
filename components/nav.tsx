@@ -72,7 +72,7 @@ const searchIcon = (
 );
 const savedIcon = <path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" />;
 
-// The section a page belongs to. Journey to Catholicism (/start) and Educational Paths (/learn) sit inside Discover; Search and Saved belong to none, so no tab is marked.
+// The section a page belongs to. Journey to Catholicism (/start) and Learn the Faith (/learn) sit inside Discover; Search and Saved belong to none, so no tab is marked.
 function currentSection(pathname: string, map: SectionMap): Section | null {
   if (pathname === "/") return "home";
   const [, first, second] = pathname.split("/");

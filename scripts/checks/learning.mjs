@@ -54,11 +54,20 @@ if (built) {
   ok(st.includes('href="/learn/foundations"'), "/start links Foundations");
   ok(!/Eight stages, each with a few essential questions/.test(st), "/start no longer repeats the learning sequence");
 
-  // 3. Discover: the Educational Paths card sits directly below Journey to Catholicism.
+  // 3. Discover (F3B): one "Start here" for newcomers first, leading to Foundations; then Journey to Catholicism,
+  // Learn the Faith (formerly "Educational Paths") and What Catholics Believe.
   const d = page("/explore");
-  const order = ["Journey to Catholicism", "Educational Paths", "What Catholics Believe"].map((t) => d.indexOf(`>${t}<`));
-  ok(order.every((i) => i > 0) && order[0] < order[1] && order[1] < order[2], "Discover: Educational Paths is between Journey to Catholicism and What Catholics Believe");
+  const order = ["New here? Start here", "Journey to Catholicism", "Learn the Faith", "What Catholics Believe"].map((t) => d.indexOf(`>${t}<`));
+  ok(order.every((i) => i > 0) && order.every((x, i) => i === 0 || order[i - 1] < x), "Discover: Start here, then Journey to Catholicism, Learn the Faith and What Catholics Believe");
+  ok(!/>Educational Paths</.test(d) && /New here\? Start here<\/h2>[\s\S]{0,600}?\/learn\/foundations|href="\/learn\/foundations"[\s\S]{0,900}?New here\? Start here/.test(d), "Discover: the Start here card leads to Foundations, and the old name is gone");
   for (const h of ["/learn", "/learn/foundations", "/learn/studies"]) ok(d.includes(`href="${h}"`) && resolves(h), `Discover links ${h}`);
+  // F1-06 (F3B): the Sunday obligation and Holy Communion topics are part of Foundations, Unit 7.
+  {
+    const { foundationsUnits } = await import(`${R}/content/learning.ts`);
+    const u7 = foundationsUnits.find((u) => u.id === "unit-7");
+    for (const s of ["why-go-to-mass-on-sunday", "who-can-receive-communion", "how-to-receive-communion"]) ok(u7.deeper.includes(s), `Foundations unit 7 includes ${s} (F1-06)`);
+  }
+  ok(/<summary[^>]*>Used the earlier eight-stage Journey\?/.test(st), "/start: the legacy stage map is a disclosure (F3B), with its anchors inside");
 
   // 4. Advanced Studies: published subjects are linked and have pages; subjects in preparation have neither.
   const a = page("/learn/studies");

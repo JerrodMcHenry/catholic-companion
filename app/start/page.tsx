@@ -75,12 +75,13 @@ const icons = {
 export default function JourneyPage() {
   const massGuide = resourcesFor([MASS_RESPONSES_GUIDE])[0];
   return (
-    <div className="mx-auto max-w-4xl">
+    <div className="measure mx-auto max-w-4xl">
       <BackLink href="/explore" label="Discover" />
       <h1 className="type-h1 mt-3 text-ink sm:mt-4">Journey to Catholicism</h1>
       <p className="mt-2 max-w-2xl leading-relaxed text-ink-soft sm:mt-3 sm:text-lg">
-        Considering becoming Catholic, or already in OCIA? Practical steps, a companion for your sessions, and what comes
-        after. To learn the faith itself step by step, start with Foundations. There is nothing to sign up for.
+        Thinking about becoming Catholic, or already preparing in OCIA, the parish preparation for adults? Practical steps,
+        a companion for your sessions, and what comes after. To learn the faith itself step by step, start with
+        Foundations. There is nothing to sign up for.
       </p>
 
       <section aria-labelledby="where-title" className="mt-5 sm:mt-8">
@@ -124,9 +125,10 @@ export default function JourneyPage() {
           icon={icons.ocia}
           feature
         />
-        {/* The eight stages that used to be listed here keep their anchors, so old links still land somewhere useful. */}
-        <div className="mt-3 rounded-2xl border border-line bg-card">
-          <h3 className="px-5 pt-4 font-semibold text-ink">Where the eight Journey stages are now</h3>
+        {/* The eight stages that used to be listed here keep their anchors, so old links still land somewhere useful.
+            F3B: collapsed for new readers; browsers open a disclosure when a link targets an anchor inside it. */}
+        <details className="mt-3 rounded-2xl border border-line bg-card">
+          <summary className="flex min-h-11 cursor-pointer items-center px-5 py-3 font-semibold text-accent">Used the earlier eight-stage Journey? See where each stage is now</summary>
           <ol className="space-y-1 px-3 pt-2 pb-3">
             {legacyStages.map((st, i) => (
               <li key={st.id} id={st.id} className="scroll-mt-6 rounded-xl border border-transparent px-3 py-2 target:border-gold target:bg-tint">
@@ -140,7 +142,7 @@ export default function JourneyPage() {
               </li>
             ))}
           </ol>
-        </div>
+        </details>
       </section>
 
       <section id="considering" aria-labelledby="considering-title" className="mt-12 scroll-mt-6">
@@ -165,7 +167,8 @@ export default function JourneyPage() {
         <span id="becoming" className="block scroll-mt-6" aria-hidden="true" />
         <SectionTitle id="ocia-title">OCIA companion</SectionTitle>
         <p className="-mt-2 mb-5 leading-relaxed text-ink-soft">
-          For reviewing between your OCIA sessions or looking into a question that came up. This guide supplements your
+          OCIA (the Order of Christian Initiation of Adults) is the way a parish prepares adults to become Catholic. This
+          companion is for reviewing between your OCIA sessions or looking into a question that came up. This guide supplements your
           parish’s formation; it does not replace it, and only your parish can help you discern when and how you will be
           received. Schedules differ: not everyone is received at the Easter Vigil, and baptized Christians follow a different
           path from those who have never been baptized.

@@ -115,6 +115,8 @@ Evidence: `docs/evidence/dl9-integration.md`.
 
 **F3A status (2026-11-30):** the usability, navigation and accessibility audit is complete and awaiting the owner's approval of the F3B scope (`docs/evidence/f3a-usability-audit.md`). It adds one search-safety item for the clinical reviewer: a visible crisis line for searches that mention suicide (audit P0-1, with P0-2). No application change was made in F3A.
 
+**F3B status (2026-11-30):** the approved refinements are complete and awaiting the owner's approval (`docs/evidence/f3b-refinements.md`). They cover beginner wayfinding, F1-06, the Today menu, reading width, novena cards, search corrections, the two-level crisis support (provisional, review item 7.12; audit P0-1 stays open), parish messages, the map error, and the F1-13 Scripture link check (`npm run check:scripture`). Export: 14,420 files, 161.6 MB.
+
 **Remaining roadmap** (none started):
 
 | Milestone | Scope | Main inputs |

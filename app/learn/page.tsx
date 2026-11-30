@@ -3,11 +3,11 @@ import Link from "next/link";
 import { BackLink, GuideCard } from "@/components/cards";
 
 export const metadata: Metadata = {
-  title: "Educational Paths",
+  title: "Learn the Faith",
   description: "Learn the Catholic faith step by step, from the basics to university-level study. Free, self-paced, no tests.",
 };
 
-// Educational Paths: the two ways to learn the faith in order. Foundations uses the topics in this app; Advanced
+// Learn the Faith (called "Educational Paths" before F3B; the route /learn is unchanged): the two ways to learn the faith in order. Foundations uses the topics in this app; Advanced
 // Catholic Studies guides learners to the best free and optional resources. No accounts, tests or tracking.
 
 const icons = {
@@ -19,7 +19,7 @@ export default function LearnPage() {
   return (
     <div className="mx-auto max-w-3xl">
       <BackLink href="/explore" label="Discover" />
-      <h1 className="type-h1 mt-4 text-ink">Educational Paths</h1>
+      <h1 className="type-h1 mt-4 text-ink">Learn the Faith</h1>
       <p className="mt-3 leading-relaxed text-ink-soft sm:text-lg">
         Learn the Catholic faith in order, at your own pace. Follow a path from beginning to end, or open any part that interests you.
       </p>

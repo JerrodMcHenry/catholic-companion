@@ -7,7 +7,7 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { CardLink } from "@/components/cards";
 import { CrisisNotice } from "@/components/crisis-notice";
-import { crisisResults, isCrisisQuery } from "@/lib/crisis";
+import { crisisResults, supportLevel } from "@/lib/crisis";
 import { buildIndex, search, type SearchIndex, type SearchKind, type SearchResult } from "@/lib/search";
 import { firstEntries, mergeEntries, type FirstStage, type RestStage } from "@/lib/search-data";
 
@@ -89,7 +89,11 @@ export function Search() {
   const { index, complete, partial, error, retry } = useSearchIndex();
   const deferred = useDeferredValue(query); // Keeps typing smooth while results update.
   const hasQuery = deferred.trim().length > 0;
-  const crisis = hasQuery && isCrisisQuery(deferred);
+  // Support never waits for the index: both levels come from the query alone (lib/crisis.ts). Level 2, the full
+  // notice, for personal crisis or danger; Level 1 (F3B), a short support line, for any mention of suicide or self-harm.
+  const level = hasQuery ? supportLevel(deferred) : null;
+  const crisis = level === "crisis";
+  const subject = level === "subject";
   // Under crisis guidance only suitable pages are listed (lib/crisis.ts: crisisResults); otherwise all results.
   const results = useMemo(() => (index ? crisisResults(deferred, search(index, deferred)) : []), [index, deferred]);
   const waiting = hasQuery && !index;
@@ -148,6 +152,7 @@ export function Search() {
       </form>
 
       {crisis && <CrisisNotice variant="full" />}
+      {subject && <CrisisNotice variant="subject" />}
 
       <p role="status" className="mt-4 min-h-6 text-ink-soft">
         {waiting && !error && "Preparing search…"}
@@ -191,7 +196,7 @@ export function Search() {
         ))}
 
       {/* Always reachable, even when a search is not recognized as a crisis. */}
-      {hasQuery && !crisis && (
+      {hasQuery && !crisis && !subject && (
         <p className="mt-10 text-base text-ink-soft">
           Need urgent help? In the United States, call or text{" "}
           <a href="tel:988" className="font-medium text-accent underline underline-offset-2">988</a>; elsewhere, visit{" "}

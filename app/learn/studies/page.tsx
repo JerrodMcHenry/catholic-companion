@@ -16,7 +16,7 @@ export default function StudiesPage() {
   const position = new Map(studiesOrder.map((n, i) => [n, i + 1]));
   return (
     <div className="mx-auto max-w-3xl">
-      <BackLink href="/learn" label="Educational Paths" />
+      <BackLink href="/learn" label="Learn the Faith" />
       <h1 className="type-h1 mt-4 text-ink">Advanced Catholic Studies</h1>
       <p className="mt-3 leading-relaxed text-ink-soft sm:text-lg">
         A structured guide to Catholic philosophy and theology, from introductory college level to graduate scholarship. Each

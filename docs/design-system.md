@@ -239,3 +239,11 @@ There is no new colour, icon or image. The homepage card does not change.
 - **`GuideCard`:** the text column has `min-w-0 break-words`, so long titles wrap at large text sizes instead of pushing the arrow off-screen.
 - **Calendar day details:** the `dl` uses a container query (`@container` / `@md:grid-cols-…`), so it has two columns only when its own box is at least 28rem wide.
 - **Regional days:** the celebration is named as "A or B, depending on your province" wherever one title is shown.
+
+## F3B refinements (2026-11-30)
+
+- **Start here:** Discover's single highlighted card (feature style) is "New here? Start here" → Foundations. The other cards are plain.
+- **In-page menus:** Today uses the same chip menu as other hubs, in one sideways-scrolling row on phones (`overflow-x-auto`, wrapping from `sm`). `SectionTitle` has `scroll-mt-6`.
+- **Reading measure:** `.measure` on a page root caps `p`, `li`, `dd` and `blockquote` at 70ch.
+- **Secondary detail:** native `<details>` inside cards (rounded, bordered, `min-h-11` summary in accent).
+- **Search support line:** `CrisisNotice variant="subject"` (feature colors, `aside` labelled "Support"), shown above the results.

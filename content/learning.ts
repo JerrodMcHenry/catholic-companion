@@ -98,7 +98,7 @@ export const foundationsUnits: FoundationsUnit[] = [
     title: "The Mass & Sacraments",
     description: "What the sacraments are, what happens at Mass, and how Christ meets us in the Eucharist and Confession.",
     essential: ["what-is-a-sacrament", "seven-sacraments", "what-happens-at-mass", "what-is-the-eucharist", "baptism", "confession"],
-    deeper: ["real-presence", "mass-as-sacrifice", "confirmation", "marriage-sacrament", "anointing-of-the-sick", "bishops-priests-deacons", "fathers-on-the-eucharist", "first-time-at-mass", "mass-etiquette"],
+    deeper: ["real-presence", "mass-as-sacrifice", "confirmation", "marriage-sacrament", "anointing-of-the-sick", "bishops-priests-deacons", "fathers-on-the-eucharist", "first-time-at-mass", "mass-etiquette", "why-go-to-mass-on-sunday", "who-can-receive-communion", "how-to-receive-communion"], // F3B: F1-06
     questions: ["why-confess-to-a-priest", "infant-baptism"],
     readAlongside: [
       { label: "Catechism 1322–1419: the Eucharist", href: ccc("__P3W") },

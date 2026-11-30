@@ -34,7 +34,7 @@ const topics = ["how-to-read-the-bible", "where-to-start-reading-the-bible", "li
 
 export default function BibleStudyPage() {
   return (
-    <div className="mx-auto max-w-5xl space-y-12">
+    <div className="measure mx-auto max-w-5xl space-y-12">
       <header>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <h1 className="type-h1 text-ink">Liturgical Bible Study</h1>

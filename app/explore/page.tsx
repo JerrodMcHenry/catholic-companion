@@ -42,14 +42,25 @@ export default function DiscoverPage() {
         Explore the truth of Catholicism through Scripture, history, reason, and the teachings of the Church.
       </p>
 
+      {/* F3B: one prominent starting point for newcomers (F1-07). The other cards say plainly who they are for. */}
       <div className="mt-6">
+        <GuideCard
+          level={2}
+          href="/learn/foundations"
+          title="New here? Start here"
+          description="Foundations of the Catholic Faith: ten short units on what Catholics believe, and how they worship, pray and live. For anyone, believer or not."
+          icon={icons.learn}
+          feature
+        />
+      </div>
+
+      <div className="mt-3">
         <GuideCard
           level={2}
           href="/start"
           title="Journey to Catholicism"
-          description="Considering becoming Catholic, or in OCIA? Practical steps, an OCIA companion, and what comes after."
+          description="Thinking about becoming Catholic, or already preparing in OCIA (the parish preparation for adults)? Practical steps, a companion for your sessions, and what comes after."
           icon={icons.start}
-          feature
           links={[{ href: "/find-a-parish", label: "Find a parish near you" }]}
         />
       </div>
@@ -58,8 +69,8 @@ export default function DiscoverPage() {
         <GuideCard
           level={2}
           href="/learn"
-          title="Educational Paths"
-          description="Learn the faith step by step, from the basics to university-level study. Free, self-paced, no tests."
+          title="Learn the Faith"
+          description="Two step-by-step paths: Foundations for beginners, and Advanced Catholic Studies for college-level philosophy and theology. Free, self-paced, no tests."
           icon={icons.learn}
           links={[
             { href: "/learn/foundations", label: "Foundations of the Catholic Faith" },

@@ -75,6 +75,28 @@ export function crisisResults<T extends { entry: { kind: string; safety?: string
   return kind === "abuse" ? [...shown.filter((r) => r.entry.safety === "abuse-help"), ...shown.filter((r) => r.entry.safety !== "abuse-help")] : shown;
 }
 
+// Level 1 (F3B, provisional until clinical review): any search that mentions suicide or self-harm, including
+// educational or theological questions ("is suicide a sin", "suicide prevention"). The page then shows a short,
+// calm support line above the results, without assuming the person is in crisis, and without hiding results.
+// Personal disclosures and danger (isCrisisQuery, Level 2) keep the full notice instead; the two never show together.
+const sensitivePatterns: RegExp[] = [
+  /\bsuicid\w*/, // suicide, suicidal, suicides
+  /\b(sucide|suicde|suiside|suicied|suecide|sucicide|suiced|sucidal|suicdal|suisidal)\b/, // common misspellings
+  /\bself[\s-]*(harm\w*|injur\w*|mutilat\w*)/, // self-harm, self harm, selfharm, self-injury
+  /\b(cutting|hurting|harming|killing)\s+(myself|yourself|themselves|oneself)\b/,
+  /\bkms\b|\bunalive\w*/,
+];
+export function isSensitiveSubject(query: string): boolean {
+  const q = query.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, " ").replace(/\bmy self\b/g, "myself").trim();
+  return q.length > 0 && sensitivePatterns.some((p) => p.test(q));
+}
+
+/** Which support the search page shows: the full crisis notice (Level 2), the short support line (Level 1), or none. */
+export function supportLevel(query: string): "crisis" | "subject" | null {
+  if (isCrisisQuery(query)) return "crisis";
+  return isSensitiveSubject(query) ? "subject" : null;
+}
+
 export function isCrisisQuery(query: string): boolean {
   // "my self" is a common spelling of "myself" in distress searches.
   const q = query.toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, " ").replace(/\bmy self\b/g, "myself").trim();

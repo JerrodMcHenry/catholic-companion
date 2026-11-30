@@ -38,7 +38,7 @@ export default async function PrayerCollectionPage({ params }: PageProps<"/praye
   const c = getPrayerCollection((await params).slug);
   if (!c) notFound();
   return (
-    <div className="mx-auto max-w-4xl">
+    <div className="measure mx-auto max-w-4xl">
       <BackLink href="/prayer" label="Prayer Companion" />
       <div className="mt-3 flex items-start justify-between gap-3 sm:mt-4">
         <h1 className="type-h1 text-ink">{c.title}</h1>

@@ -145,6 +145,26 @@ for (const c of cases) {
   const bad = top.some((t) => banned.includes(t)) || ((banned === danger || banned === childDanger) && hrefs.some(saintsSections)) || bannedFirst.includes(top[0]);
   if (bad) { interimProblems++; console.log(`✗ interim "${q}" → ${top.join(", ")}`); }
 }
+// F3B: two levels of support, decided from the query alone (independent of the index). Level 1, the short support
+// line, for any mention of suicide or self-harm; Level 2, the full notice, for personal crisis or danger; never both.
+const { supportLevel } = await import(`${R}/lib/crisis.ts`);
+const levels = [
+  ["suicide", "subject"], ["suicide prevention", "subject"], ["is suicide a sin", "subject"], ["Catholic teaching on suicide", "subject"],
+  ["self-injury", "subject"], ["SUICIDE?", "subject"], ["sucide", "subject"],
+  ["self-harm", "crisis"], ["I want to kill myself", "crisis"], ["I'm thinking about suicide", "crisis"], ["my husband hits me", "crisis"], ["someone is abusing my child", "crisis"],
+  ["grace", null], ["depressed", null], ["my mom just died", null], ["purgatory", null],
+];
+let levelProblems = 0;
+for (const [q, want] of levels) { const got = supportLevel(q); if (got !== want) { levelProblems++; console.log(`✗ support level "${q}": ${got}, expected ${want}`); } }
+// Level 1 never removes educational results: the ordinary results are shown (crisisResults leaves them unchanged).
+for (const q of ["is suicide a sin", "suicide"]) { if (crisisResults(q, search(idx, q)).length !== search(idx, q).length) { levelProblems++; console.log(`✗ "${q}": results were filtered`); } }
+console.log(`${levels.length + 2 - levelProblems}/${levels.length + 2} support-level checks pass (F3B Level 1 and Level 2)`);
+// F3B search corrections (data only): expected first results, with exact objection matching and typos unchanged.
+const corrections = [["pray", "/prayer"], ["praying", "/prayer"], ["saint of the day", "/today"], ["is god real", "/topic/does-god-exist"], ["depressed", "/topic/are-my-feelings-sinful"], ["depression", "/topic/are-my-feelings-sinful"], ["is the bible the only authority", "/topic/sola-scriptura"], ["athiest", "/apologetics/atheism"], ["how to pray", "/topic/how-to-pray"], ["prayer", "/topic/what-is-prayer"]];
+for (const [q, href] of corrections) { const first = crisisResults(q, search(idx, q))[0]?.entry.href; if (first !== href) { levelProblems++; console.log(`✗ correction "${q}" → ${first} (expected ${href})`); } }
+for (const q of ["depressed", "depression", "feeling low"]) if (/spiritual-warfare|satan|exorcism|deliverance/.test(crisisResults(q, search(idx, q))[0]?.entry.href ?? "")) { levelProblems++; console.log(`✗ "${q}" leads first to spiritual warfare`); }
+if (crisisResults("saint of the day", search(idx, "saint of the day")).slice(0, 2).some((r) => r.entry.href.includes("latter-day"))) { levelProblems++; console.log("✗ saint of the day: Latter-day Saints in the top 2"); }
+console.log(`${corrections.length + 4} F3B search corrections checked`);
 console.log(`${pass}/${total} safety searches behave as expected (the original 16 on raw search, the rest as displayed)`);
 console.log(`${interimTotal - interimProblems}/${interimTotal} safety searches keep banned pages out on the first index part alone (F2)`);
-if (pass !== total || interimProblems || builtProblems) process.exit(1);
+if (pass !== total || interimProblems || builtProblems || levelProblems) process.exit(1);

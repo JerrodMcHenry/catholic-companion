@@ -58,6 +58,16 @@ function profileWords(t: Topic) {
 
 const groupLabel = { christian: "Christian tradition", religion: "Religion", worldview: "Worldview" };
 
+/** F3B: targeted search corrections, as [entry, phrases, weight]. See the comment where they are applied. */
+export const searchCorrections: [href: string, phrases: string[], weight: number][] = [
+  ["/prayer", ["Pray", "Praying"], WEIGHT.alias],
+  ["/today", ["Saint of the Day"], WEIGHT.alias],
+  ["/category/mary-and-the-saints", ["Saint of the Day profiles"], WEIGHT.alias],
+  ["/topic/does-god-exist", ["Is God real?"], WEIGHT.alias],
+  ["/topic/are-my-feelings-sinful", ["depressed depression feeling depressed feeling low low mood"], WEIGHT.keyword],
+  ["/topic/does-god-still-love-me", ["depressed depression"], WEIGHT.keyword],
+];
+
 export function searchEntries(): SearchEntry[] {
   const entries: SearchEntry[] = [];
   // The common arguments a topic answers, so searching an objection finds its answer.
@@ -305,17 +315,17 @@ export function searchEntries(): SearchEntry[] {
     ],
   });
 
-  // Educational Paths (/learn): the hub, Foundations and its units, and Advanced Catholic Studies. Unit and subject
+  // Learn the Faith (/learn; "Educational Paths" before F3B): the hub, Foundations and its units, and Advanced Catholic Studies. Unit and subject
   // names are matched as keywords, so a topic or category with the same name stays first.
   entries.push({
     kind: "category",
-    title: "Educational Paths",
+    title: "Learn the Faith",
     href: "/learn",
     label: "Learn",
     description: "Learn the Catholic faith step by step, from the basics to university-level study. Free, self-paced, no tests.",
     fields: [
-      ["Educational Paths", WEIGHT.title],
-      ["Catholic education; study the Catholic faith; free Catholic courses; Catholic curriculum; learning path; self-paced Catholic study", WEIGHT.alias],
+      ["Learn the Faith", WEIGHT.title],
+      ["Educational Paths; Catholic education; study the Catholic faith; free Catholic courses; Catholic curriculum; learning path; self-paced Catholic study", WEIGHT.alias],
     ],
   });
   entries.push({
@@ -461,6 +471,16 @@ export function searchEntries(): SearchEntry[] {
             [r.note ?? "", WEIGHT.summary],
           ],
     });
+  }
+
+  // F3B search corrections (data only; lib/search.ts is unchanged). Each phrase is added to one entry as its own
+  // alternative name, so an exact search earns the existing phrase bonus. Evidence: docs/evidence/f3a-usability-audit.md.
+  // The hardship words point to the Faith & Life topic that names depression as a health matter (not weak faith or
+  // anything spiritual) and recommends a doctor or counselor; they are provisional until clinical review (P0-1, 7.x).
+  for (const [href, aliases, weight] of searchCorrections) {
+    const entry = entries.find((e) => e.href === href);
+    if (!entry) throw new Error(`search correction for missing entry ${href}`);
+    for (const a of aliases) entry.fields.push([a, weight]);
   }
 
   // Drop empty fields so the index carries only text that can match.

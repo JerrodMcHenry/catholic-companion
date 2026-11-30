@@ -216,3 +216,10 @@ summary::-webkit-details-marker {
     filter: invert(1);
   }
 }
+
+/* F3B: a comfortable reading measure (about 65–85 characters per line) for prose on the long reading pages. It caps
+   paragraphs, list items and definitions only, so grids, maps, tables and cards keep their layout; centered text is
+   unaffected because it applies only where the page opts in with the "measure" class. */
+.measure :where(p, li, dd, blockquote) {
+  max-width: 70ch;
+}
