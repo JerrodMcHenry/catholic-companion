@@ -102,7 +102,7 @@ export function TodayCard() {
             Today&apos;s Mass readings<NewTab />
           </a>
         </li>
-        <li><Link href="/today#morning" className={pill}>Morning prayer</Link></li>
+        <li><Link href="/prayer/morning" className={pill}>Morning prayer</Link></li>
         <li><Link href="/liturgical-calendar" className={pill}>Liturgical calendar</Link></li>
       </ul>
       <Link href="/today" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 font-semibold text-on-accent transition-colors hover:bg-accent-strong">

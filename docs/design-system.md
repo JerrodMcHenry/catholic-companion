@@ -141,3 +141,21 @@ The audit script (re-run after the hybrid typography) walks every visible text e
 - Then four Cormorant h2 parts: Morning with God, Walking with God, Evening with God, This Week's Bible Study. Their cards are the existing topic and resource cards.
 - A closing Live the Faith guide card.
 - Provisional and unresolved notices use the soft-yellow feature surface, as on the calendar page.
+
+
+## Prayer Companion (DL3, 2026-11-29)
+
+**Prayer cards:**
+- On `card`, with an Inter 20 px semibold title and an optional "when" line in secondary text.
+- The prayer itself in 19 px Inter at 1.75 line height, with no italics, so it is comfortable to read while praying.
+- ℣ and ℟ in Marian blue, announced as "Leader" and "All".
+- A thin divider, then the source in 15 px secondary text. Original prayers say "Written for Catholic Companion: not a traditional or official text of the Church."
+
+**Collection pages:**
+- Cormorant h1 and h2 section titles, with "On this page" chips (44 px).
+- Steps as a numbered list with Marian-blue numerals.
+- Mysteries and stations as cards with Scripture links; stations from tradition are labelled in words.
+- "About these texts" gives each source once.
+- The crisis notice (soft yellow) appears on Prayer in Every Season of Life.
+- The calendar-aware note sits in a `tint` box.
+- No decorative images and no new tokens.

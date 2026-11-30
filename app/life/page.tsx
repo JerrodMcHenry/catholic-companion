@@ -73,6 +73,12 @@ export default function LifePage() {
         ))}
       </ul>
 
+      <p className="mt-10">
+        <Link href="/prayer/seasons-of-life" className="inline-flex min-h-11 items-center gap-1 font-medium text-accent underline decoration-accent/45 underline-offset-4 hover:decoration-accent">
+          Prayers for every season of life: grief, anxiety, hardship, illness, family and more
+        </Link>
+      </p>
+
       <section aria-labelledby="more-help" className="mt-12">
         <SectionTitle id="more-help">Keep Exploring</SectionTitle>
         <ul className="grid gap-3 md:grid-cols-3">

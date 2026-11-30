@@ -21,6 +21,7 @@ import {
   traditions,
 } from "./index";
 import { ociaGroups } from "./journey";
+import { prayerCollections, prayers } from "./prayers";
 import { foundationsUnits } from "./learning";
 import { lessonSequence, publishedSubjects, studiesSubjects } from "./studies";
 import type { Topic } from "./types";
@@ -178,6 +179,39 @@ export function searchEntries(): SearchEntry[] {
       ["map directions nearby location city postal code ZIP", WEIGHT.summary],
     ],
   });
+
+  // Prayer Companion (DL3): the hub and each collection. A collection is found by its own name, its keywords and the
+  // titles of the prayers it contains; single prayers are not separate entries.
+  entries.push({
+    kind: "category",
+    title: "Prayer Companion",
+    href: "/prayer",
+    label: "Prayer",
+    description: "Learn to pray, and find prayers for every part of the day and every season of life.",
+    fields: [
+      ["Prayer Companion", WEIGHT.title],
+      ["Catholic prayers; prayers; prayer book; how to pray; Catholic prayer; daily prayer; prayer guide", WEIGHT.alias],
+      [prayerCollections.map((c) => c.title).join(" "), WEIGHT.summary],
+    ],
+  });
+  for (const c of prayerCollections) {
+    const titles = [...new Set(c.sections.flatMap((s) => s.blocks.flatMap((b) => (b.kind === "prayers" ? b.ids.map((id) => prayers[id].title) : []))))];
+    entries.push({
+      kind: "category",
+      title: c.title,
+      href: `/prayer/${c.slug}`,
+      label: "Prayer Companion",
+      description: c.short,
+      fields: [
+        [c.title, WEIGHT.title],
+        [c.keywords.join("; "), WEIGHT.alias],
+        [titles.join("; "), WEIGHT.keyword],
+        [c.short, WEIGHT.summary],
+      ],
+      ...(c.slug === "seasons-of-life" ? { safety: "grief" as const } : {}),
+      ...(c.slug === "spiritual-protection" ? { safety: "avoid-in-crisis" as const } : {}),
+    });
+  }
 
   // Today with Christ and the Liturgical Calendar (DL2): one entry each, never one per date.
   entries.push({

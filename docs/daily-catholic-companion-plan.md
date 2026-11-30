@@ -1107,3 +1107,78 @@ No empty pages, disabled cards or "coming soon" notices were added.
 - Review items 4.6, 10.11 and 12.4 (now covering Today and the homepage card) stay open.
 
 **Ready for DL3:** the Prayer Companion can add its morning and evening entries to `content/today.ts`, and its pages to Morning and Evening with God.
+
+---
+
+## 31. DL3: Prayer Companion (2026-11-29, development only)
+
+**Built:** `/prayer` and 14 collections, with 43 prayer entries. **Evidence:** `docs/evidence/dl3-verification.md`. **Permissions:** `docs/evidence/dl3-prayer-permissions.md`.
+
+| Collection | Contents |
+|---|---|
+| Learning to Pray | How to begin; vocal prayer, meditation and contemplation (CCC 2700–2719); distraction, dryness and perseverance; prayer, liturgy and the sacraments |
+| Morning with God | Sign of the Cross; an original morning offering (with the Pope's Daily Offering linked); the acts of faith, hope and love; Come, Holy Spirit; for family; Guardian Angel; Scripture; the official Morning Prayer distinguished |
+| Prayer Through the Day | The Angelus and Regina Caeli, with the season read from the liturgical calendar; grace before and after meals; before work and decisions; short prayers |
+| Evening with God | Thanksgiving; entrusting worries; a short, gentle "look back with God" (not the DL5 examination) with the Act of Contrition; before sleep; Evening and Night Prayer distinguished |
+| Essential Catholic Prayers | Sign of the Cross, Our Father, Hail Mary, Glory Be, Apostles' Creed (traditional; current text linked), Nicene Creed (linked), the four Acts, Memorare, Hail Holy Queen, Come Holy Spirit, Guardian Angel, St Michael (antiphon; Leo XIII's prayer linked), graces |
+| The Holy Rosary | How to pray it; its prayers; the 20 mysteries with Scripture; suggested days, with today's highlighted |
+| The Divine Mercy Chaplet | The devotion, St Faustina, private revelation (CCC 67), how it is prayed in our own words; the Diary's words linked (Marian Fathers) |
+| Praying with Mary | Hail Mary, Memorare, Hail Holy Queen, Sub Tuum, Magnificat, the Angelus and Regina Caeli; veneration distinguished from worship (CCC 971) |
+| Praying with Scripture | Lectio divina step by step (Verbum Domini 87); the Psalms; Gospel meditation |
+| The Eucharist and the Sacraments | Before Mass; Anima Christi; spiritual communion (distinguished from reception); adoration |
+| The Stations of the Cross | History (DPP 131–132); the 14 stations, with Scripture or marked as tradition; Scriptural Stations (USCCB) linked |
+| The Liturgy of the Hours | The hours; how laypeople join; texts linked (USCCB, DivineOffice.org) |
+| Prayer in Every Season of Life | Grief, anxiety, hardship and work, illness, family and parenting, loneliness, forgiveness, gratitude, guidance, temptation, returning to God, praying for others; the crisis notice and "prayer never replaces" care |
+| Spiritual Protection | Lay prayers only; guidance on reserved exorcism and deliverance, and on illness or anxiety not being evidence of demonic activity |
+
+**Sources of the texts:**
+
+| Kind | Count |
+|---|---|
+| Baltimore Catechism (1885/1921) | 11 |
+| The Raccolta (1910), each read on its page image | 10 |
+| Short formulas | 2 |
+| Original prayers, labelled and unattributed | 20 |
+
+Restricted texts are linked instead (the permissions record lists them).
+
+**Where it appears:**
+- **Today with Christ:** the morning offering and evening thanksgiving inline, plus links to the morning, through-the-day, Rosary, Divine Mercy, evening and seasons collections.
+- **Homepage card:** "Morning prayer" opens `/prayer/morning`.
+- **Live the Faith:** a Prayer Companion card.
+- **Faith & Life:** a link to prayers for every season of life.
+- No new navigation tab.
+
+**Privacy:** no journals, intentions, counters, streaks, notifications or tracking. Saved holds collections only.
+
+**Deferred:**
+- Novenas, including the Divine Mercy novena (DL7).
+- The detailed examination of conscience (DL5).
+- Saint of the Day (DL4).
+- Prayer-before-sleep texts beyond the original one (no public-domain night prayer was verified).
+- Eternal rest (no public-domain English verified).
+
+**DL3 closeout (2026-11-29):** the Morning Offering, Eternal Rest, two traditional night prayers and Leo XIII's prayer to St Michael are now reproduced from *Blessed Be God* (Kenedy, 1925), each read on its page. That brings the total to 48 prayers: 11 Baltimore Catechism, 10 Raccolta, 5 Blessed Be God, 2 short formulas and 20 original. The original morning prayer on Today is titled "written for Catholic Companion". Record: `docs/evidence/dl3-prayer-permissions.md`.
+
+**Ready for DL4:** Saint of the Day can add saint pages and link saints' own prayers through `content/prayers.ts`.
+
+---
+
+## 32. DL4A: Saint of the Day research and architecture (2026-11-29)
+
+**Plan:** `docs/saint-of-the-day-plan.md`. **F2 proposal (separate workstream):** `docs/f2-performance-proposal.md`.
+
+**Coverage:**
+- 227 sanctoral celebrations appear on the 1,432 verified dates; 208 of them are person celebrations, which comes to about 204 saint entries.
+- 15 are covered by existing profiles, so **about 189 need new coverage**.
+- In 2025–2031: 1,063 days have a saint celebration; 550 are Christ-centred days (no featured saint); 943 are free weekdays (a saint within six days on 894; a fallback for 49).
+
+**Proposals:**
+- the two-part daily design (the calendar celebration, plus a saint for reflection chosen by deterministic rules);
+- concise verified entries in one data file;
+- about 36 priority full profiles;
+- a reflection list of saints not on the U.S. calendar;
+- `/saint-of-the-day` with 12 month pages;
+- text-first, with no images.
+
+DL4B and DL4C wait for owner decisions (§15 of the plan).

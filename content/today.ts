@@ -35,12 +35,19 @@ export const seasonTopics: Record<string, { slug: string; label: string }[]> = {
 
 /** Existing topics and registry resources for each part of the day. */
 export const todaySections = {
-  morning: { topics: ["daily-spiritual-life", "basic-catholic-prayers", "sign-of-the-cross"], resources: [] as string[] },
+  morning: { topics: ["daily-spiritual-life"], resources: [] as string[] },
   reflection: { topics: ["how-to-read-the-bible"], resources: ["guide-usccb-lectio-divina", "video-ascension-lectio-divina"] },
-  walking: { topics: ["how-to-pray", "the-rosary", "virtues"], resources: ["video-schmitz-praying-busy"] },
-  evening: { topics: ["thanking-god-for-blessings", "daily-spiritual-life", "basic-catholic-prayers"], resources: [] as string[] },
+  walking: { topics: ["virtues"], resources: ["video-schmitz-praying-busy"] },
+  evening: { topics: ["thanking-god-for-blessings"], resources: [] as string[] },
   study: { topics: ["how-to-read-the-bible", "where-to-start-reading-the-bible"], resources: ["lectionary-overview"] },
   live: { topics: ["what-happens-at-mass", "how-to-go-to-confession", "how-to-pray", "finding-a-parish"] },
+};
+
+/** Prayer Companion (DL3): one prayer shown on Today itself, and the collections each part links to. */
+export const todayPrayer = {
+  morning: { inline: "orig-morning", collections: ["morning", "essential-prayers"] },
+  walking: { collections: ["through-the-day", "rosary", "divine-mercy"] },
+  evening: { inline: "orig-evening", collections: ["evening", "seasons-of-life"] },
 };
 
 /** Bishop Robert Barron's free daily Gospel reflection (Word on Fire). The page shows the current date's reflection

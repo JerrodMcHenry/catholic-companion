@@ -62,6 +62,7 @@ Doctrine, and the labels that separate doctrine from opinion.
 | 2.9 | Homepage (/), Life's Greatest Questions | The 8 short answers | The most-read text | CCC references on the page | Are the answers accurate for a first-time reader? | P0 | Approve or correct | Not started |
 | 2.10 | Fátima, Lourdes and the Miraculous Medal (/topic/francisco-and-jacinta-marto, /topic/bernadette-soubirous, /topic/sacramentals) | The private-revelation wording | It must say they add nothing to the faith | CCC 67; DDF Norms (2024) | Correct every time? | P1 | Approve or correct | Not started |
 | 2.11 | /topic/human-life-dignity | The new paragraph on the death penalty (F1 closeout) | Teaching revised in 2018; often misunderstood in both directions | CCC 2265–2267 (2018); CDF Letter to the Bishops (2018); Evangelium Vitae 56; Dignitas Infinita 34 | Is the current teaching stated precisely and distinguished from the earlier position, without overstating or understating its authority? | P0 | Approve or correct | Not started |
+| 2.12 | `/prayer` and its 14 collections (DL3) | The 20 original prayers (`orig-*` in `content/prayers.ts`) and the explanations of prayer, Marian devotion, the Divine Mercy devotion (private revelation, CCC 67), spiritual communion and the Liturgy of the Hours | New prayers, labelled as written for Catholic Companion, sit beside the Church's prayers | CCC Part Four; Directory on Popular Piety; Rosarium Virginis Mariae; Ecclesia de Eucharistia 34 | Are the original prayers sound, humble and free of any promise of outcomes? Are doctrine, liturgy, devotion and optional personal prayer clearly distinguished? | P0 (before the Prayer Companion is public) | Approve or correct each original prayer and explanation | Not started |
 
 ## 3. OCIA director
 
@@ -83,6 +84,7 @@ Doctrine, and the labels that separate doctrine from opinion.
 | 4.4 | Saint profiles (24) | Feast days, and the Martyrology versus the General Roman Calendar | Several dates differ by source (`docs/evidence/saints.md` §2) | Roman Martyrology; General Roman Calendar | Are the feast lines correct? | P1 | Approve or correct | Not started |
 | 4.5 | OCIA rites on /start and /topic/stages-of-ocia | Rite names and rubrics | Ritual accuracy | OCIA ritual book | Correct? | P1 (P1-4) | Approve or correct | Not started |
 | 4.6 | Liturgical calendar data (DL1B): `public/liturgy/2025.json` … `2031.json`; inventory `docs/evidence/dl1b-review-inventory.csv`; rules `lib/liturgical-calendar.ts` | Celebrations, ranks, colours, optional memorials, transfers and omissions, Lectionary numbers and references, regional Ascension, holy days, penance; the 17 transcription corrections (confirm on the PDF pages given); the provisional rules for 2028-12-03 to 2031 | The shared foundation of the Daily Catholic Companion; matched only by an automated comparison | USCCB calendars LY2025–LY2028; Universal Norms; canons 1246–1253; USCCB norms | Are the data and rules correct? Is the presentation of obligations and penance sound, and general enough? Do the standing notes (`lib/liturgical-day.ts`) say enough? | P0 (before /today or the homepage card is public) | Approve or correct, date by date for the 300 flagged rows; also the presentation on `/today` and the homepage card (DL2: reading roles, obligation and penance lines, provisional wording); sample the rest. Workflow: `docs/liturgical-calendar.md` §9; each inventory row links to the date on `/liturgical-calendar` | Not started |
+| 4.7 | `/prayer` (DL3): The Liturgy of the Hours, the Angelus and Regina Caeli (and their calendar-based note), the Rosary's mysteries and days, the Stations of the Cross | Liturgical accuracy of the explanations and the seasonal guidance | Easter Time is used for the Regina Caeli; the Raccolta's 1910 rubric is older | Liturgy of the Hours (General Instruction); Directory on Popular Piety 131–135, 195–202; Rosarium Virginis Mariae | Is each explanation correct for the United States today? | P1 | Approve or correct | Not started |
 
 ## 5. Canon law specialist
 
@@ -115,6 +117,7 @@ Doctrine, and the labels that separate doctrine from opinion.
 | 7.3 | /topic/temptation | The counsel on scrupulosity and OCD | Risk of conflating scrupulosity with sin | — | Accurate and safe? | P0 | Approve or correct | Not started |
 | 7.4 | /topic/exorcism-and-deliverance, /topic/discernment | The line between mental illness and the demonic | Must never present illness as demonic | CCC 1673 | Is the line clear and safe? | P0 | Approve or correct | Not started |
 | 7.5 | Held anxiety and loneliness recordings (4) | `held-recordings.json`, Phase 7 | Clinical review is the hold condition | — | Watch; suitable? | P1 | Approve each or keep held | Not started |
+| 7.6 | `/prayer/seasons-of-life`, `/prayer/spiritual-protection`, `/prayer/evening` ("Look back with God") (DL3) | Prayers for anxiety, grief, illness, loneliness and hardship; the statement that prayer does not replace medical, mental-health or emergency help; the scrupulosity safeguard | People in distress land here | Existing Faith & Life clinical notes | Is the wording safe and appropriate? Are the crisis notice and referrals enough? | P0 | Approve or correct | Not started |
 
 ## 8. Safeguarding professional
 
@@ -137,6 +140,7 @@ Doctrine, and the labels that separate doctrine from opinion.
 | 9.3 | /topic/sacramentals | No "charm" language; the Miraculous Medal as private revelation | Superstition risk | CCC 1667–1679; Directory on Popular Piety | Correct? | P1 | Approve or correct | Not started |
 | 9.4 | Passages attributed to Fr. Chad Ripperger (/topic/temptation, /topic/capital-sins, /topic/spiritual-warfare) | One theologian's views | Must be distinguished from Church teaching | Sensus Traditionis texts | Is the attribution clear and balanced? | P1 | Approve or correct | Not started |
 | 9.5 | Held candidates: the devil (2), the occult (1), exorcism (2); rejected deliverance prayers | `docs/evidence/multimedia.md`, Phase 7 | Hold condition | — | Watch; suitable? Do you agree with the rejections? | P1 | Approve each or keep held | Not started |
+| 9.6 | `/prayer/spiritual-protection` (DL3) | The lay protection prayers (Sign of the Cross, Our Father, the short St Michael antiphon, Guardian Angel prayer), the link to Leo XIII's prayer, and the guidance that exorcism and deliverance formulas are reserved, and that anxiety or illness is not evidence of demonic activity | Spiritual warfare is a restricted area | CCC 1673, 2850–2854; the existing spiritual warfare topics | Is anything here inappropriate for lay use, or anything missing? | P0 | Approve or correct | Not started |
 
 ## 10. Copyright and permissions reviewer
 
@@ -155,6 +159,7 @@ Inventory: `docs/permissions-inventory.md` ("Phase 8 reconciliation"). The draft
 | 10.9 | OpenStreetMap parish data (ODbL), OpenFreeMap and OpenMapTiles | /find-a-parish | Attribution and share-alike for the derived dataset | Is our attribution and dataset notice compliant? | P0 | Confirm | Not started |
 | 10.10 | Recordings and printable PDFs | 365 recordings; 4 guides | Linked on the publishers' own channels and sites, not hosted | Confirm that linking needs no permission | P1 | Confirm | Not started |
 | 10.11 | Liturgical calendar facts (DL1B), as shown on `/liturgical-calendar`, `/today` and the homepage (DL2) | `content/liturgy/transcribed/`, `public/liturgy/` | Facts compiled from the USCCB annual calendars (© USCCB, all rights reserved): dates, titles, ranks, colours, Lectionary numbers, reading references and short functional phrases ("or, for the Day of Prayer, …"). No calendar prose; the PDFs are not committed or hosted. Interpretation: *Feist* (facts not protected; compilations only in selection and arrangement); Copyright Office Circular 33 (names and short phrases) | Is the compilation acceptable as it is? Is the structure our own, rather than the USCCB's selection and arrangement? Should anything be removed (for example the votive-Mass phrases)? | P0 (before DL1C is public) | Written outcome | Not started |
+| 10.12 | Prayer texts (DL3): `content/prayers.ts`; record `docs/evidence/dl3-prayer-permissions.md` | 26 texts from the Baltimore Catechism (1885/1921), the Raccolta (1910) and Blessed Be God (1925, added in the DL3 closeout); short formulas; the texts linked rather than reproduced | Public-domain reasoning by publication date | Is each public-domain conclusion sound? Is the treatment of the Divine Mercy, St Michael, Creed and Liturgy of the Hours texts right? | P0 (before the Prayer Companion is public) | Written outcome | Not started |
 
 ---
 
@@ -354,6 +359,7 @@ The question: are they accurate, compassionate and appropriately directive towar
 | 12.2 | Home, Discover, Journey, Educational Paths | Guided usability tasks T1–T9 | No user observed yet | P1-5; beta plan | Where do people get lost? | P1 | Log and fix | Not started |
 | 12.3 | `/`, `/explore`, `/start`, `/learn` | Beginner wayfinding (F1 findings F1-06 and F1-07, approved for F3) | Several similarly named entry points | `docs/final-curriculum-reconciliation.md` §4 | Does the F3 design give one clear starting point? | P1 | Approve the F3 design | Not started |
 | 12.4 | `/liturgical-calendar` (DL1C), `/today` and the homepage Today card (DL2) | The month grid (arrow keys, announcements), the selects, the day details and disclosures, with VoiceOver, TalkBack, keyboard only and real 200% zoom | Automated checks only (axe 0 violations; `docs/evidence/dl1c-verification.md` §3) | WCAG 2.2 AA | Can a screen-reader user find a date and hear its celebration? Is the grid's keyboard model clear? On Today and the homepage: is the day announced sensibly, and are the four parts easy to move between? The homepage Explore grid overflows at 200% text (F3) | P0 (before the calendar is linked) | Fix blockers | Not started |
+| 12.5 | `/prayer` and its collections (DL3) | Reading prayer texts with a screen reader (the ℣ and ℟ markers are announced as "Leader" and "All"), page navigation chips, real zoom, keyboard use | Automated checks only (axe 0 violations in 32 runs; `docs/evidence/dl3-verification.md`) | WCAG 2.2 AA | Can someone pray from these pages comfortably with assistive technology? | P1 | Fix blockers | Not started |
 
 ---
 
@@ -368,24 +374,24 @@ Where the same subject appears in several packages, the overlapping items are re
 
 | Reviewer | Items | Priority |
 |---|---|---|
-| Catholic theologian (systematic) | 2.1–2.11; 11.3, 11.6, 11.13, 11.18–11.23, 11.25–11.27; 11.30 (spiritual theology, ideally with a spiritual director); 11.40 (feminist theology, with a theologian familiar with the field); the Joint Declaration quotations | P0 |
-| Priest or experienced catechist | 1.1–1.9; 2.9 (with the theologian); the pastoral-note additions to package 1 (E5, E6) | P0, P0-beta |
+| Catholic theologian (systematic) | 2.1–2.12; 11.3, 11.6, 11.13, 11.18–11.23, 11.25–11.27; 11.30 (spiritual theology, ideally with a spiritual director); 11.40 (feminist theology, with a theologian familiar with the field); the Joint Declaration quotations | P0 |
+| Priest or experienced catechist | 1.1–1.9; 2.9 (with the theologian); 2.12 (a pastoral reading of the original prayers, with the theologian); the pastoral-note additions to package 1 (E5, E6) | P0, P0-beta |
 | OCIA director | 3.1–3.5 | P0 |
 | Biblical scholar | 11.11–11.12; 10.4 (with permissions) | P0 |
 | Church historian | 6.1–6.6; 11.14–11.15, 11.17; the Galileo part of 11.41 | P0 |
 | Catholic philosopher | 11.1–11.10; 11.35–11.36; 11.39 (apologetics, with a fundamental theologian); the mind and AI parts of 11.41; 11.45 | P0 / P1 |
-| Sacramental and liturgical specialist | 4.1–4.6 (4.6 workflow: `docs/liturgical-calendar.md` §9); 11.28–11.29; P1-4 | P0 |
+| Sacramental and liturgical specialist | 4.1–4.7 (4.6 workflow: `docs/liturgical-calendar.md` §9); 11.28–11.29; P1-4 | P0 |
 | Eastern Catholic specialist | The Eastern parts of 11.28–11.29 and 11.37 | P0 |
 | Canon lawyer | 5.1–5.5 | P0 |
 | Moral theologian | 11.31; 11.43; 2.11 (with the theologian) | P0 |
 | Catholic bioethicist | 11.33; the enhancement part of 11.41 | P0 |
 | Catholic social teaching specialist | 11.32; the AI, work and war part of 11.41 | P0 |
 | Ecumenical and interreligious specialists, with readers from the traditions | 6.7; 11.37–11.38; 11.44; P1-9 | P0 / P1 |
-| Clinical mental-health professional | 7.1–7.5; the E4–E6 pastoral notes (scrupulosity, doubt, suffering, AI companionship) | P0 |
+| Clinical mental-health professional | 7.1–7.6; the E4–E6 pastoral notes (scrupulosity, doubt, suffering, AI companionship) | P0 |
 | Safeguarding specialist | 8.1–8.7 (including P0-8 and D7); the abuse notices in lessons; the Shoah note (with a Catholic–Jewish relations reader) | P0, P0-beta |
-| Priest experienced in deliverance ministry | 9.1–9.5 | P0 |
-| Copyright and permissions reviewer | 10.1–10.11 and every package 10 addition (E2–E6, F1 closeout) | P0 |
-| Accessibility and usability reviewer | 12.1–12.4 | P0 / P1 |
+| Priest experienced in deliverance ministry | 9.1–9.6 | P0 |
+| Copyright and permissions reviewer | 10.1–10.12 and every package 10 addition (E2–E6, F1 closeout) | P0 |
+| Accessibility and usability reviewer | 12.1–12.5 | P0 / P1 |
 | Multimedia reviewer (priest or catechist) | P0-9; P1-8 (with the clinician and the deliverance priest) | P0 |
 | Academic confirmation of section-reviewed references | 11.10, 11.16, 11.24, 11.34, 11.42 (shared among the academic reviewers by subject) | P1 |
 

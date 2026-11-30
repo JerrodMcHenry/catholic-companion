@@ -3,7 +3,9 @@ import Link from "next/link";
 import { CardLink, GuideCard, MediaList, PdfGuide, ResourceList, SectionTitle } from "@/components/cards";
 import { TodayHeader, TodayReadings, TodayReflection, TodaySeason, TodayStudy } from "@/components/today";
 import { getTopic, resourcesFor } from "@/content";
-import { dailyReflection, saintProfiles, seasonTopics, todaySections } from "@/content/today";
+import { dailyReflection, saintProfiles, seasonTopics, todayPrayer, todaySections } from "@/content/today";
+import { getPrayerCollection, prayers } from "@/content/prayers";
+import { PrayerCard } from "@/components/prayer";
 import { quickLink as topic } from "@/components/quick-link";
 
 export const metadata: Metadata = {
@@ -39,6 +41,16 @@ function Sub({ title, children }: { title: string; children: React.ReactNode }) 
     </div>
   );
 }
+function PrayerLinks({ slugs }: { slugs: string[] }) {
+  return (
+    <ul className="grid gap-3 md:grid-cols-2">
+      {slugs.map((s) => {
+        const c = getPrayerCollection(s)!;
+        return <li key={s}><CardLink href={`/prayer/${s}`} eyebrow="Prayer Companion" title={c.title} description={c.short} /></li>;
+      })}
+    </ul>
+  );
+}
 function Cards({ slugs }: { slugs: string[] }) {
   return (
     <ul className="grid gap-3 md:grid-cols-2">
@@ -65,7 +77,11 @@ export default function TodayPage() {
 
       <Part id="morning" title="Morning with God" intro="Begin the day with God: offer it to him, and hear his word.">
         <Sub title="Morning prayer">
-          <Cards slugs={todaySections.morning.topics} />
+          <div className="space-y-3">
+            <PrayerCard prayer={prayers[todayPrayer.morning.inline]} />
+            <PrayerLinks slugs={todayPrayer.morning.collections} />
+            <Cards slugs={todaySections.morning.topics} />
+          </div>
         </Sub>
         <Sub title="Today's Mass readings">
           <TodayReadings />
@@ -85,12 +101,17 @@ export default function TodayPage() {
           <TodaySeason seasons={seasonTopics} saints={saints} />
         </Sub>
         <Sub title="Prayer and virtue through the day">
-          <Cards slugs={todaySections.walking.topics} />
+          <div className="space-y-3">
+            <PrayerLinks slugs={todayPrayer.walking.collections} />
+            <Cards slugs={todaySections.walking.topics} />
+          </div>
           <div className="mt-3"><MediaList resources={resourcesFor(todaySections.walking.resources)} /></div>
         </Sub>
       </Part>
 
       <Part id="evening" title="Evening with God" intro="End the day with gratitude, and rest in God's mercy.">
+        <PrayerCard prayer={prayers[todayPrayer.evening.inline]} />
+        <PrayerLinks slugs={todayPrayer.evening.collections} />
         <Cards slugs={todaySections.evening.topics} />
       </Part>
 
@@ -111,6 +132,7 @@ export default function TodayPage() {
             topic("what-happens-at-mass", "The Mass, step by step"),
             topic("how-to-go-to-confession", "How to go to Confession"),
             topic("how-to-pray", "How to pray"),
+            { href: "/prayer", label: "Prayer Companion" },
             { href: "/find-a-parish", label: "Find a parish" },
           ]}
         />

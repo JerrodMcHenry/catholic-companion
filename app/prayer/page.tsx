@@ -1,0 +1,45 @@
+import type { Metadata } from "next";
+import { CardLink, SectionTitle } from "@/components/cards";
+import { getPrayerCollection } from "@/content/prayers";
+
+export const metadata: Metadata = {
+  title: "Prayer Companion",
+  description: "Learn to pray and find prayers for the morning, the day and the evening, the Rosary, the Divine Mercy Chaplet, Scripture, the Eucharist and every season of life.",
+  // Development stage (DL3): not offered to search engines until its reviews are complete. Not private.
+  robots: { index: false, follow: false },
+};
+
+// Prayer Companion: the hub of the prayer collections (content/prayers.ts). Each collection has its own page.
+const groups: { title: string; slugs: string[] }[] = [
+  { title: "Begin here", slugs: ["learning-to-pray"] },
+  { title: "Through the day", slugs: ["morning", "through-the-day", "evening"] },
+  { title: "Prayers of the Church", slugs: ["essential-prayers", "rosary", "divine-mercy", "marian", "stations-of-the-cross", "liturgy-of-the-hours"] },
+  { title: "With Scripture and the sacraments", slugs: ["scripture", "eucharist"] },
+  { title: "In every season of life", slugs: ["seasons-of-life", "spiritual-protection"] },
+];
+
+export default function PrayerPage() {
+  return (
+    <div className="mx-auto max-w-5xl space-y-10">
+      <header>
+        <h1 className="type-h1 text-ink">Prayer Companion</h1>
+        <p className="mt-3 max-w-2xl text-ink-soft sm:text-lg">
+          Prayer is a conversation with God, who always takes the first step. Here are ways to begin, prayers for every
+          part of the day, and the treasured prayers of the Church. Take what helps you; there is nothing to complete or
+          keep track of.
+        </p>
+      </header>
+      {groups.map((g) => (
+        <section key={g.title} aria-labelledby={`g-${g.slugs[0]}`}>
+          <SectionTitle id={`g-${g.slugs[0]}`}>{g.title}</SectionTitle>
+          <ul className="grid gap-3 md:grid-cols-2">
+            {g.slugs.map((s) => {
+              const c = getPrayerCollection(s)!;
+              return <li key={s}><CardLink href={`/prayer/${s}`} title={c.title} description={c.short} /></li>;
+            })}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
+}

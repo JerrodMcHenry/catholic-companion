@@ -35,3 +35,8 @@ test("Advanced Catholic Studies lessons can be saved and are read back", () => {
   assert.deepEqual(parseBookmarks(JSON.stringify(toggleBookmark([], lesson))), [lesson]);
   assert.deepEqual(parseBookmarks('[{"kind":"course","id":"x"}]'), []); // Unknown kinds are still ignored.
 });
+
+test("prayer collections can be saved; unknown kinds are still ignored", () => {
+  const list = parseBookmarks(JSON.stringify([{ kind: "prayer", id: "rosary" }, { kind: "journal", id: "x" }]));
+  assert.deepEqual(list, [{ kind: "prayer", id: "rosary" }]);
+});

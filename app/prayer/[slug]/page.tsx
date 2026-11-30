@@ -1,0 +1,92 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { BackLink, SectionTitle } from "@/components/cards";
+import { CrisisNotice } from "@/components/crisis-notice";
+import { PrayerBlock, RelatedCollections, SourceNotes } from "@/components/prayer";
+import { SaveButton } from "@/components/save-button";
+import { getPrayerCollection, prayerCollections } from "@/content/prayers";
+
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return prayerCollections.map((c) => ({ slug: c.slug }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/prayer/[slug]">): Promise<Metadata> {
+  const c = getPrayerCollection((await params).slug);
+  return c ? { title: c.title, description: c.short, robots: { index: false, follow: false } } : {};
+}
+
+// A Prayer Companion collection: prayers with their sources, guidance, and links to existing teaching.
+const related: Record<string, string[]> = {
+  "learning-to-pray": ["morning", "scripture", "essential-prayers"],
+  morning: ["through-the-day", "evening", "essential-prayers"],
+  "through-the-day": ["morning", "evening", "marian"],
+  evening: ["morning", "seasons-of-life", "liturgy-of-the-hours"],
+  "essential-prayers": ["rosary", "marian", "learning-to-pray"],
+  rosary: ["marian", "essential-prayers", "scripture"],
+  "divine-mercy": ["rosary", "eucharist", "stations-of-the-cross"],
+  marian: ["rosary", "through-the-day", "essential-prayers"],
+  scripture: ["learning-to-pray", "liturgy-of-the-hours", "rosary"],
+  eucharist: ["scripture", "divine-mercy", "essential-prayers"],
+  "stations-of-the-cross": ["divine-mercy", "rosary", "scripture"],
+  "liturgy-of-the-hours": ["morning", "evening", "scripture"],
+  "seasons-of-life": ["evening", "spiritual-protection", "learning-to-pray"],
+  "spiritual-protection": ["essential-prayers", "seasons-of-life", "eucharist"],
+};
+
+export default async function PrayerCollectionPage({ params }: PageProps<"/prayer/[slug]">) {
+  const c = getPrayerCollection((await params).slug);
+  if (!c) notFound();
+  return (
+    <div className="mx-auto max-w-4xl">
+      <BackLink href="/prayer" label="Prayer Companion" />
+      <div className="mt-3 flex items-start justify-between gap-3 sm:mt-4">
+        <h1 className="type-h1 text-ink">{c.title}</h1>
+        <SaveButton kind="prayer" id={c.slug} title={c.title} />
+      </div>
+      <div className="mt-3 max-w-3xl space-y-3 text-ink sm:text-lg">
+        {c.intro.map((p, i) => <p key={i}>{p}</p>)}
+      </div>
+      {c.notice === "seasons" && <CrisisNotice variant="brief" />}
+      {c.sections.length > 2 && (
+        <nav aria-label="On this page" className="mt-6">
+          <ul className="flex flex-wrap gap-2">
+            {c.sections.map((s) => (
+              <li key={s.id}><a href={`#${s.id}`} className="inline-flex min-h-11 items-center rounded-full border border-line bg-page px-4 font-medium text-accent hover:border-gold">{s.title}</a></li>
+            ))}
+          </ul>
+        </nav>
+      )}
+      <div className="mt-10 space-y-12">
+        {c.sections.map((s) => (
+          <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`} className="scroll-mt-6">
+            <SectionTitle id={`${s.id}-title`}>{s.title}</SectionTitle>
+            <div className="space-y-5">{s.blocks.map((b, i) => <PrayerBlock key={i} block={b} />)}</div>
+          </section>
+        ))}
+        {(c.catechism?.length || c.scripture?.length) && (
+          <section aria-labelledby="sources" className="rounded-2xl border border-line bg-card p-5">
+            <h2 id="sources" className="type-h3 text-ink">Church teaching and Scripture</h2>
+            {c.catechism && (
+              <p className="mt-2 text-ink">
+                Catechism of the Catholic Church:{" "}
+                {c.catechism.map((r, i) => <span key={r.paragraphs}>{i > 0 && ", "}<a href={r.url} target="_blank" rel="noopener noreferrer" className="text-accent underline">{r.paragraphs}<span className="sr-only"> (opens in a new tab)</span></a></span>)}
+              </p>
+            )}
+            {c.scripture && (
+              <p className="mt-2 text-ink">
+                Scripture:{" "}
+                {c.scripture.map((r, i) => <span key={r.passage}>{i > 0 && ", "}<a href={r.url} target="_blank" rel="noopener noreferrer" className="text-accent underline">{r.passage}<span className="sr-only"> (opens in a new tab)</span></a></span>)}
+              </p>
+            )}
+          </section>
+        )}
+        <SourceNotes ids={c.sections.flatMap((s) => s.blocks.flatMap((b) => (b.kind === "prayers" ? b.ids : [])))} />
+        <section aria-labelledby="more">
+          <SectionTitle id="more">More from the Prayer Companion</SectionTitle>
+          <RelatedCollections items={(related[c.slug] ?? []).map((s) => getPrayerCollection(s)!)} />
+        </section>
+      </div>
+    </div>
+  );
+}

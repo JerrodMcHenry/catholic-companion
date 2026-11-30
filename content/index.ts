@@ -15,6 +15,7 @@ import { resourceLabel, statusAbbreviation, type Tradition } from "./types";
 
 export { categories, collectionSlugs, commonArguments, commonQuestions, comparisonTopics, lifeGroups, pillars, resources, SAINTS_CATEGORY, saintCollections, topics, traditions };
 export type * from "./types";
+import { prayerCollections } from "./prayers";
 export { profileLine, resourceLabel, resourceTypeLabel, statusAbbreviation } from "./types";
 
 const topicBySlug = new Map(topics.map((t) => [t.slug, t]));
@@ -70,6 +71,9 @@ export function savableItems(): Record<string, SavedItem> {
   }
   for (const t of traditions.filter(hasPage)) {
     items[`tradition:${t.slug}`] = { title: t.name, href: `/apologetics/${t.slug}`, label: "Religious tradition" };
+  }
+  for (const c of prayerCollections) {
+    items[`prayer:${c.slug}`] = { title: c.title, href: `/prayer/${c.slug}`, label: "Prayer Companion", description: c.short };
   }
   for (const r of resources) {
     items[`resource:${r.id}`] = {

@@ -1631,3 +1631,31 @@ quiet prayer is documented as a gap.
 - homepage JavaScript +4.1 KB gzip.
 
 **Evidence:** `docs/evidence/dl2-verification.md`. No new spiritual content, no tracking, no storage beyond the existing Saved.
+
+## DL3: Prayer Companion (2026-11-29, development only)
+
+**What was built:**
+- `/prayer` and 14 collections (`content/prayers.ts`, `components/prayer.tsx`, `components/prayer-today.tsx`, `app/prayer/`);
+- 43 prayer entries: 21 public-domain texts (Baltimore Catechism 1885/1921; Raccolta 1910), 2 short formulas and 20 original prayers labelled as written for Catholic Companion;
+- links for the Divine Mercy Chaplet, Leo XIII's St Michael prayer, the current Creeds, the Daily Offering and the Liturgy of the Hours;
+- calendar-aware Angelus and Regina Caeli guidance, and weekday Rosary mysteries;
+- integration with Today, the homepage card, Live the Faith and Faith & Life;
+- 15 search entries;
+- Saved "Prayers";
+- `check:prayer` (540 checks).
+
+**Reused:** existing prayer topics, 25 existing registry resources (videos keep their "supplementary" review level), and the existing crisis notice. No new recordings and no new topics.
+
+**Evidence:** `docs/evidence/dl3-verification.md`, `docs/evidence/dl3-prayer-permissions.md`.
+
+**DL3 closeout:**
+- Added the Morning Offering (1925 Apostleship of Prayer form), Eternal Rest, "Visit, we beseech Thee", a prayer on going to rest, and Leo XIII's prayer to St Michael, all from *Blessed Be God* (P. J. Kenedy & Sons, 1925, public domain), each read on the scanned page.
+- 48 prayers in total; `check:prayer` passes 582 checks.
+
+## DL4A: Saint of the Day research (2026-11-29)
+
+**Research and planning only:** `docs/saint-of-the-day-plan.md` and `docs/f2-performance-proposal.md`. No saint content, route or interface was added.
+
+**Measured coverage:** about 204 saint entries on the U.S. calendar; 15 covered; about 189 to cover.
+
+**Image-rights samples:** Wikimedia Commons labels were found unreliable for modern photographs. The recommendation is text-first.

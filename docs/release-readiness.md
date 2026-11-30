@@ -1567,3 +1567,29 @@ These are the owner-approved limited corrections; record in `docs/final-curricul
 **Accessibility:** the DL1C header overflow at 200% text is fixed. The homepage "Explore the Faith" grid overflows by 52 px at 1280 px with 200% text; this is recorded for F3.
 
 **Release blockers:** all earlier P0 blockers remain open, except P0-10 (link availability only).
+
+## Update: DL3, Prayer Companion (2026-11-29, development only)
+
+**What changed:**
+- `/prayer` and 14 collections (`noindex`; not access control).
+- The Today page and homepage card now show and link prayers.
+
+**New review blockers before the Prayer Companion is public:**
+- 2.12: theological and pastoral review of the 20 original prayers and the explanations;
+- 7.6: clinical review of the seasons-of-life and protection wording;
+- 9.6: deliverance-ministry review of Spiritual Protection;
+- 10.12: copyright confirmation of the public-domain prayer texts;
+- 4.7: liturgical review (P1);
+- 12.5: assistive-technology test (P1).
+
+**Baselines:** 517 pages; 2,325 search entries; export 14,279 files (71.4% of the limit); homepage JavaScript unchanged.
+
+**Release blockers:** all earlier blockers remain open, except P0-10 (link availability only). The calendar blockers (4.6, 10.11, 12.4) continue to apply to the homepage and Today.
+
+## Update: DL3 closeout and DL4A (2026-11-29)
+
+**DL3 closeout:** 5 prayers added from *Blessed Be God* (Kenedy, 1925, public domain, read on the page), making 48 prayers. Item 10.12 now covers 26 public-domain texts. The original morning prayer on Today is titled "written for Catholic Companion".
+
+**DL4A:** a plan only (`docs/saint-of-the-day-plan.md`). New review needs for DL4B content are listed there (§12) and will be added to the review packages when that content exists.
+
+**Release blockers:** all remain open, except P0-10 (link availability only).

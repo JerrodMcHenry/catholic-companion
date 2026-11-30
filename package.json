@@ -17,7 +17,8 @@
     "check:studies": "node --import ./scripts/checks/register.mjs scripts/checks/studies.mjs",
     "check:liturgy": "node --import ./scripts/checks/register.mjs scripts/checks/liturgy.mjs",
     "check:today": "node --import ./scripts/checks/register.mjs scripts/checks/today.mjs",
-    "check": "npm run check:safety && npm run check:held && npm run check:saints && npm run check:learning && npm run check:studies && npm run check:liturgy && npm run check:today",
+    "check:prayer": "node --import ./scripts/checks/register.mjs scripts/checks/prayer.mjs",
+    "check": "npm run check:safety && npm run check:held && npm run check:saints && npm run check:learning && npm run check:studies && npm run check:liturgy && npm run check:today && npm run check:prayer",
     "parishes:build": "node scripts/parishes/build.mjs",
     "liturgy:transcribe": "node scripts/liturgy/transcribe.mjs",
     "liturgy:build": "node scripts/liturgy/build-calendar.mjs"

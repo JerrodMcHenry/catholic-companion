@@ -113,6 +113,20 @@ export default function LivePage() {
       <section aria-labelledby="grow" className="mt-12">
         <SectionTitle id="grow">Grow in Your Faith</SectionTitle>
         <ul className="grid gap-3 md:grid-cols-2">
+          <li className="md:col-span-2">
+            <GuideCard
+              href="/prayer"
+              title="Prayer Companion"
+              description="Learn to pray, and find prayers for morning, day and evening, the Rosary, the Divine Mercy Chaplet and every season of life."
+              icon={icons.pray}
+              links={[
+                { href: "/prayer/morning", label: "Morning prayer" },
+                { href: "/prayer/evening", label: "Evening prayer" },
+                { href: "/prayer/rosary", label: "The Rosary" },
+                { href: "/prayer/essential-prayers", label: "Essential prayers" },
+              ]}
+            />
+          </li>
           <li>
             <GuideCard
               href="/category/sacraments"
