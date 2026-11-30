@@ -1,0 +1,1644 @@
+{
+ "note": "DL4 Saint of the Day: how each saint on the U.S. calendar without a profile is linked. vatican-news: the Vatican News page for the U.S. date was fetched on 2026-11-29 and names the saint (heading quoted). override: a verified page from content/today.ts saintLinks. Re-verify yearly with the calendar update.",
+ "verified": "2026-11-29",
+ "saints": [
+  {
+   "id": "basil-gregory-nazianzen",
+   "date": "01-02",
+   "title": "Saints Basil the Great and Gregory Nazianzen, Bishops and Doctors of the Church",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/01/02.html",
+   "heading": "Sts. Basil the Great and Gregory Nazianzus, Bishops and Doctors of the Church"
+  },
+  {
+   "id": "elizabeth-ann-seton",
+   "date": "01-04",
+   "title": "Saint Elizabeth Ann Seton, Religious",
+   "outcome": "profile",
+   "profile": "elizabeth-ann-seton"
+  },
+  {
+   "id": "john-neumann",
+   "date": "01-05",
+   "title": "Saint John Neumann, Bishop",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/01/05.html",
+   "heading": "St. John N. Neumann, Bishop of Philadelphia, United States"
+  },
+  {
+   "id": "andre-bessette",
+   "date": "01-06",
+   "title": "Saint André Bessette, Religious",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/01/06.html",
+   "heading": "St. André Bessette"
+  },
+  {
+   "id": "raymond-of-penyafort",
+   "date": "01-07",
+   "title": "Saint Raymond of Penyafort, Priest",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/01/07.html",
+   "heading": "St. Raymond of Penyafort, Dominican, Co-founder of the Mercedarians"
+  },
+  {
+   "id": "hilary",
+   "date": "01-13",
+   "title": "Saint Hilary, Bishop and Doctor of the Church",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/01/13.html",
+   "heading": "St. Hilary of Poitiers, Bishop and Doctor"
+  },
+  {
+   "id": "anthony-abbot",
+   "date": "01-17",
+   "title": "Saint Anthony, Abbot",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/01/17.html",
+   "heading": "St. Antony, Abbot"
+  },
+  {
+   "id": "fabian",
+   "date": "01-20",
+   "title": "Saint Fabian, Pope and Martyr",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/01/20.html",
+   "heading": "Pope St Fabian, martyr"
+  },
+  {
+   "id": "sebastian",
+   "date": "01-20",
+   "title": "Saint Sebastian, Martyr",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/01/20.html",
+   "heading": "St. Sebastian, Martyr"
+  },
+  {
+   "id": "agnes",
+   "date": "01-21",
+   "title": "Saint Agnes, Virgin and Martyr",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/01/21.html",
+   "heading": "St. Agnes, Virgin and Martyr"
+  },
+  {
+   "id": "vincent-deacon",
+   "date": "01-23",
+   "title": "Saint Vincent, Deacon and Martyr",
+   "outcome": "override",
+   "url": "https://www.vaticannews.va/en/saints/01/22.html",
+   "reason": "Vatican News does not name this saint on the U.S. date; the linked page was opened and read on 2026-11-29 and is about this saint or celebration"
+  },
+  {
+   "id": "marianne-cope",
+   "date": "01-23",
+   "title": "Saint Marianne Cope, Virgin",
+   "outcome": "override",
+   "url": "https://www.causesanti.va/it/santi-e-beati/marianna-cope.html",
+   "reason": "Vatican News does not name this saint on the U.S. date; the linked page was opened and read on 2026-11-29 and is about this saint or celebration"
+  },
+  {
+   "id": "francis-de-sales",
+   "date": "01-24",
+   "title": "Saint Francis de Sales, Bishop and Doctor of the Church",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/01/24.html",
+   "heading": "Saint Francis de Sales, Bishop of Geneva and Doctor of the Church, Founder of the Visitation Order, Patron of the Catholic Press"
+  },
+  {
+   "id": "conversion-of-paul",
+   "date": "01-25",
+   "title": "The Conversion of Saint Paul the Apostle",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/01/25.html",
+   "heading": "Conversion of Saint Paul the Apostle"
+  },
+  {
+   "id": "timothy-titus",
+   "date": "01-26",
+   "title": "Saints Timothy and Titus, Bishops",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/01/26.html",
+   "heading": "Sts. Timothy and Titus, Bishops, Disciples of st. Paul"
+  },
+  {
+   "id": "angela-merici",
+   "date": "01-27",
+   "title": "Saint Angela Merici, Virgin",
+   "outcome": "override",
+   "url": "https://www.causesanti.va/it/santi-e-beati/angela-merici.html",
+   "reason": "Vatican News does not name this saint on the U.S. date; the linked page was opened and read on 2026-11-29 and is about this saint or celebration"
+  },
+  {
+   "id": "thomas-aquinas",
+   "date": "01-28",
+   "title": "Saint Thomas Aquinas, Priest and Doctor of the Church",
+   "outcome": "profile",
+   "profile": "thomas-aquinas"
+  },
+  {
+   "id": "john-bosco",
+   "date": "01-31",
+   "title": "Saint John Bosco, Priest",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/01/31.html",
+   "heading": "St. John Bosco, priest, Founder of the Salesians, father and teacher of the young"
+  },
+  {
+   "id": "blaise",
+   "date": "02-03",
+   "title": "Saint Blaise, Bishop and Martyr",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/02/03.html",
+   "heading": "St. Blaise, Bishop of Sebaste and Martyr"
+  },
+  {
+   "id": "ansgar",
+   "date": "02-03",
+   "title": "Saint Ansgar, Bishop",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/02/03.html",
+   "heading": "St. Ansgar, Bishop of Hamburg and Bremen, Apostle of Scandinavia"
+  },
+  {
+   "id": "agatha",
+   "date": "02-05",
+   "title": "Saint Agatha, Virgin and Martyr",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/02/05.html",
+   "heading": "St. Agatha, Virgin and Martyr"
+  },
+  {
+   "id": "paul-miki",
+   "date": "02-06",
+   "title": "Saint Paul Miki and Companions, Martyrs",
+   "outcome": "profile",
+   "profile": "paul-miki-and-companions"
+  },
+  {
+   "id": "jerome-emiliani",
+   "date": "02-08",
+   "title": "Saint Jerome Emiliani",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/02/08.html",
+   "heading": "St. Jerome Emiliani, Founder of Somaschi Fathers, Patron of orphans and the Needy Yourth"
+  },
+  {
+   "id": "josephine-bakhita",
+   "date": "02-08",
+   "title": "Saint Josephine Bakhita, Virgin",
+   "outcome": "profile",
+   "profile": "josephine-bakhita"
+  },
+  {
+   "id": "scholastica",
+   "date": "02-10",
+   "title": "Saint Scholastica, Virgin",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/02/10.html",
+   "heading": "St. Scholastica, Virgin, sister of St. Benedetto"
+  },
+  {
+   "id": "cyril-methodius",
+   "date": "02-14",
+   "title": "Saints Cyril, Monk, and Methodius, Bishop",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/02/14.html",
+   "heading": "Sts. Cyril, Monk and Methodius, Bishop Patrons of Europe"
+  },
+  {
+   "id": "seven-servite-founders",
+   "date": "02-17",
+   "title": "The Seven Holy Founders of the Servite Order",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/02/17.html",
+   "heading": "Sts. Seven Fonders of the Order of the Servants of Mary among whom St. Alessio Falconieri"
+  },
+  {
+   "id": "peter-damian",
+   "date": "02-21",
+   "title": "Saint Peter Damian, Bishop and Doctor of the Church",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/02/21.html",
+   "heading": "St Peter Damian, Bishop of Ostia and Cardinal, Doctor of the Church, camaldolese"
+  },
+  {
+   "id": "chair-of-peter",
+   "date": "02-22",
+   "title": "The Chair of Saint Peter the Apostle",
+   "outcome": "override",
+   "url": "https://www.vatican.va/content/benedict-xvi/en/audiences/2006/documents/hf_ben-xvi_aud_20060222.html",
+   "reason": "Vatican News does not name this saint on the U.S. date; the linked page was opened and read on 2026-11-29 and is about this saint or celebration"
+  },
+  {
+   "id": "polycarp",
+   "date": "02-23",
+   "title": "Saint Polycarp, Bishop and Martyr",
+   "outcome": "profile",
+   "profile": "polycarp-of-smyrna"
+  },
+  {
+   "id": "gregory-of-narek",
+   "date": "02-27",
+   "title": "Saint Gregory of Narek, Abbot and Doctor of the Church",
+   "outcome": "override",
+   "url": "https://www.causesanti.va/it/santi-e-beati/gregorio-di-narek.html",
+   "reason": "Vatican News does not name this saint on the U.S. date; the linked page was opened and read on 2026-11-29 and is about this saint or celebration"
+  },
+  {
+   "id": "katharine-drexel",
+   "date": "03-03",
+   "title": "Saint Katharine Drexel, Virgin",
+   "outcome": "override",
+   "url": "https://www.causesanti.va/it/santi-e-beati/katharine-drexel.html",
+   "reason": "Vatican News does not name this saint on the U.S. date; the linked page was opened and read on 2026-11-29 and is about this saint or celebration"
+  },
+  {
+   "id": "casimir",
+   "date": "03-04",
+   "title": "Saint Casimir",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/03/04.html",
+   "heading": "St. Casimir, Patron of Lithuania"
+  },
+  {
+   "id": "perpetua-felicity",
+   "date": "03-07",
+   "title": "Saints Perpetua and Felicity, Martyrs",
+   "outcome": "profile",
+   "profile": "perpetua-and-felicity"
+  },
+  {
+   "id": "john-of-god",
+   "date": "03-08",
+   "title": "Saint John of God, Religious",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/03/08.html",
+   "heading": "St. John of God, Founder of Fatebenefratelli, Patron of Brothers Hospitaller"
+  },
+  {
+   "id": "frances-of-rome",
+   "date": "03-09",
+   "title": "Saint Frances of Rome, Religious",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/03/09.html",
+   "heading": "St. Francesca Romana, Foundress of the Oblates of Tor de’ Specchi"
+  },
+  {
+   "id": "patrick",
+   "date": "03-17",
+   "title": "Saint Patrick, Bishop",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/03/17.html",
+   "heading": "St. Patrick, Bishop, Apostle of Ireland"
+  },
+  {
+   "id": "cyril-of-jerusalem",
+   "date": "03-18",
+   "title": "Saint Cyril of Jerusalem, Bishop and Doctor of the Church",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/03/18.html",
+   "heading": "St. Cyril, Bishop of Jerusalem and Doctor of the Church"
+  },
+  {
+   "id": "joseph-spouse",
+   "date": "03-19",
+   "title": "Saint Joseph, Spouse of the Blessed Virgin Mary",
+   "outcome": "profile",
+   "profile": "joseph-husband-of-mary"
+  },
+  {
+   "id": "turibius",
+   "date": "03-23",
+   "title": "Saint Turibius of Mogrovejo, Bishop",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/03/23.html",
+   "heading": "St. Turibius of Mogrovejo, Bishop of Lima"
+  },
+  {
+   "id": "francis-of-paola",
+   "date": "04-02",
+   "title": "Saint Francis of Paola, Hermit",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/04/02.html",
+   "heading": "St. Francis of Paola , Hermit, founder of the Order of Minims"
+  },
+  {
+   "id": "isidore-of-seville",
+   "date": "04-04",
+   "title": "Saint Isidore, Bishop and Doctor of the Church",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/04/04.html",
+   "heading": "St. Isidore, Bishop of Seville and Doctor of the Church"
+  },
+  {
+   "id": "vincent-ferrer",
+   "date": "04-05",
+   "title": "Saint Vincent Ferrer, Priest",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/04/05.html",
+   "heading": "St. Vincent Ferrer, Dominican"
+  },
+  {
+   "id": "john-baptist-de-la-salle",
+   "date": "04-07",
+   "title": "Saint John Baptist de la Salle, Priest",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/04/07.html",
+   "heading": "St.John Baptist de la Salle, priest,Founder of Brothers of the Christian schools"
+  },
+  {
+   "id": "stanislaus",
+   "date": "04-11",
+   "title": "Saint Stanislaus, Bishop and Martyr",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/04/11.html",
+   "heading": "St Stanislaus, Bishop of Cracow and Martyr"
+  },
+  {
+   "id": "martin-i",
+   "date": "04-13",
+   "title": "Saint Martin I, Pope and Martyr",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/04/13.html",
+   "heading": "St. Martin I, Pope and Martyr"
+  },
+  {
+   "id": "anselm",
+   "date": "04-21",
+   "title": "Saint Anselm, Bishop and Doctor of the Church",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/04/21.html",
+   "heading": "St Anselm, Archbishop of Canterbury and Doctor of the Church"
+  },
+  {
+   "id": "george",
+   "date": "04-23",
+   "title": "Saint George, Martyr",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/04/23.html",
+   "heading": "St. George, Martyr"
+  },
+  {
+   "id": "adalbert",
+   "date": "04-23",
+   "title": "Saint Adalbert, Bishop and Martyr",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/04/23.html",
+   "heading": "St. Adalbert, Bishop of Prague and Martyr"
+  },
+  {
+   "id": "fidelis",
+   "date": "04-24",
+   "title": "Saint Fidelis of Sigmaringen, Priest and Martyr",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/04/24.html",
+   "heading": "St. Fidelis of Sigmaringen, priest and martyr"
+  },
+  {
+   "id": "mark",
+   "date": "04-25",
+   "title": "Saint Mark, Evangelist",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/04/25.html",
+   "heading": "St Mark, Evangelist"
+  },
+  {
+   "id": "peter-chanel",
+   "date": "04-28",
+   "title": "Saint Peter Chanel, Priest and Martyr",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/04/28.html",
+   "heading": "St. Peter Chanel, priest, first martyr of Oceania"
+  },
+  {
+   "id": "louis-de-montfort",
+   "date": "04-28",
+   "title": "Saint Louis Grignion de Montfort, Priest",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/04/28.html",
+   "heading": "St. Louis-Mary Grignion de Montfort, Founder of the company of Mary"
+  },
+  {
+   "id": "catherine-of-siena",
+   "date": "04-29",
+   "title": "Saint Catherine of Siena, Virgin and Doctor of the Church",
+   "outcome": "profile",
+   "profile": "catherine-of-siena"
+  },
+  {
+   "id": "pius-v",
+   "date": "04-30",
+   "title": "Saint Pius V, Pope",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/04/30.html",
+   "heading": "St. Pius V, Pope"
+  },
+  {
+   "id": "joseph-the-worker",
+   "date": "05-01",
+   "title": "Saint Joseph the Worker",
+   "outcome": "profile",
+   "profile": "joseph-husband-of-mary"
+  },
+  {
+   "id": "athanasius",
+   "date": "05-02",
+   "title": "Saint Athanasius, Bishop and Doctor of the Church",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/05/02.html",
+   "heading": "St Athanasius, Bishop of Alexandria in Egypt and Doctor of the Church"
+  },
+  {
+   "id": "philip-james",
+   "date": "05-03",
+   "title": "Saints Philip and James, Apostles",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/05/03.html",
+   "heading": "Sts. Philip and James the Less, Apostles"
+  },
+  {
+   "id": "john-of-avila",
+   "date": "05-10",
+   "title": "Saint John of Avila, Priest and Doctor of the Church",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/05/10.html",
+   "heading": "St. John of Avila, Priest"
+  },
+  {
+   "id": "damien-de-veuster",
+   "date": "05-10",
+   "title": "Saint Damien de Veuster, Priest",
+   "outcome": "override",
+   "url": "https://www.vatican.va/content/benedict-xvi/en/homilies/2009/documents/hf_ben-xvi_hom_20091011_canonizzazioni.html",
+   "reason": "Vatican News does not name this saint on the U.S. date; the linked page was opened and read on 2026-11-29 and is about this saint or celebration"
+  },
+  {
+   "id": "nereus-achilleus",
+   "date": "05-12",
+   "title": "Saints Nereus and Achilleus, Martyrs",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/05/12.html",
+   "heading": "Sts. Nereus and Achilleus, martyred on the Via Ardeatina"
+  },
+  {
+   "id": "pancras",
+   "date": "05-12",
+   "title": "Saint Pancras, Martyr",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/05/12.html",
+   "heading": "St. Pancras, martyred on the Via Aurelia"
+  },
+  {
+   "id": "matthias",
+   "date": "05-14",
+   "title": "Saint Matthias, Apostle",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/05/14.html",
+   "heading": "St. Matthias, Apostle"
+  },
+  {
+   "id": "isidore-farmer",
+   "date": "05-15",
+   "title": "Saint Isidore",
+   "outcome": "profile",
+   "profile": "isidore-the-farmer"
+  },
+  {
+   "id": "john-i",
+   "date": "05-18",
+   "title": "Saint John I, Pope and Martyr",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/05/18.html",
+   "heading": "St.John I, Pope and Martyr",
+   "checkedBy": "read by eye (automatic name match missed it)"
+  },
+  {
+   "id": "bernardine",
+   "date": "05-20",
+   "title": "Saint Bernardine of Siena, Priest",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/05/20.html",
+   "heading": "St. Bernardin of Siena, Franciscan"
+  },
+  {
+   "id": "christopher-magallanes",
+   "date": "05-21",
+   "title": "Saint Christopher Magallanes, Priest, and Companions, Martyrs",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/05/21.html",
+   "heading": "Sts Christopher Magallanes, priest and Companions, Martyrs in Mexico"
+  },
+  {
+   "id": "rita",
+   "date": "05-22",
+   "title": "Saint Rita of Cascia, Religious",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/05/22.html",
+   "heading": "St. Rita of Cascia, Agostinian"
+  },
+  {
+   "id": "bede",
+   "date": "05-25",
+   "title": "Saint Bede the Venerable, Priest and Doctor of the Church",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/05/25.html",
+   "heading": "St. Bede The Venerable, Benedectine, Doctor of the Church"
+  },
+  {
+   "id": "gregory-vii",
+   "date": "05-25",
+   "title": "Saint Gregory VII, Pope",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/05/25.html",
+   "heading": "St. Gregory VII, Pope"
+  },
+  {
+   "id": "mary-magdalene-de-pazzi",
+   "date": "05-25",
+   "title": "Saint Mary Magdalene de’ Pazzi, Virgin",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/05/25.html",
+   "heading": "St. Mary Magdalene de' Pazzi, Virgin"
+  },
+  {
+   "id": "philip-neri",
+   "date": "05-26",
+   "title": "Saint Philip Neri, Priest",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/05/26.html",
+   "heading": "St. Philip Neri, priest, Founder of the Congregation of the Oratory"
+  },
+  {
+   "id": "augustine-of-canterbury",
+   "date": "05-27",
+   "title": "Saint Augustine of Canterbury, Bishop",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/05/27.html",
+   "heading": "St. Augustine, Archbishop of Canterbury"
+  },
+  {
+   "id": "paul-vi",
+   "date": "05-29",
+   "title": "Saint Paul VI, Pope",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/05/29.html",
+   "heading": "St. Paul VI, Pope",
+   "checkedBy": "read by eye (automatic name match missed it)"
+  },
+  {
+   "id": "justin",
+   "date": "06-01",
+   "title": "Saint Justin, Martyr",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/06/01.html",
+   "heading": "St. Justin, Philosopher and Martyr"
+  },
+  {
+   "id": "marcellinus-peter",
+   "date": "06-02",
+   "title": "Saints Marcellinus and Peter, Martyrs",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/06/02.html",
+   "heading": "Sts. Marcellinus, priest, and Peter, exorcist, martyrs on the via Labicana"
+  },
+  {
+   "id": "charles-lwanga",
+   "date": "06-03",
+   "title": "Saint Charles Lwanga and Companions, Martyrs",
+   "outcome": "profile",
+   "profile": "uganda-martyrs"
+  },
+  {
+   "id": "boniface",
+   "date": "06-05",
+   "title": "Saint Boniface, Bishop and Martyr",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/06/05.html",
+   "heading": "St. Boniface, Bishop and Martyr, Apostle of Germany"
+  },
+  {
+   "id": "norbert",
+   "date": "06-06",
+   "title": "Saint Norbert, Bishop",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/06/06.html",
+   "heading": "St. Norbert, Bishop of Magdeburg, Founder of the Regular Canonics Premostratensias"
+  },
+  {
+   "id": "ephrem",
+   "date": "06-09",
+   "title": "Saint Ephrem, Deacon and Doctor of the Church",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/06/09.html",
+   "heading": "St. Ephrem, Deacon and Doctor of the Church"
+  },
+  {
+   "id": "barnabas",
+   "date": "06-11",
+   "title": "Saint Barnabas, Apostle",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/06/11.html",
+   "heading": "St. Barnabas, Apostle"
+  },
+  {
+   "id": "anthony-of-padua",
+   "date": "06-13",
+   "title": "Saint Anthony of Padua, Priest and Doctor of the Church",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/06/13.html",
+   "heading": "Saint Anthony of Padua"
+  },
+  {
+   "id": "romuald",
+   "date": "06-19",
+   "title": "Saint Romuald, Abbot",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/06/19.html",
+   "heading": "St Romuald, Abbott, Founder of the Camaldolese order",
+   "checkedBy": "read by eye (automatic name match missed it)"
+  },
+  {
+   "id": "aloysius-gonzaga",
+   "date": "06-21",
+   "title": "Saint Aloysius Gonzaga, Religious",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/06/21.html",
+   "heading": "St. Louis Gonzaga, Jesuit, Patron of the Catholic Young"
+  },
+  {
+   "id": "paulinus-of-nola",
+   "date": "06-22",
+   "title": "Saint Paulinus of Nola, Bishop",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/06/22.html",
+   "heading": "St. Paulinus, Bishop of Nola"
+  },
+  {
+   "id": "john-fisher-thomas-more",
+   "date": "06-22",
+   "title": "Saints John Fisher, Bishop, and Thomas More, Martyrs",
+   "outcome": "profile",
+   "profile": "thomas-more-and-john-fisher"
+  },
+  {
+   "id": "nativity-of-john-the-baptist",
+   "date": "06-24",
+   "title": "The Nativity of Saint John the Baptist",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/06/24.html",
+   "heading": "Birth of st. John the Baptist"
+  },
+  {
+   "id": "cyril-of-alexandria",
+   "date": "06-27",
+   "title": "Saint Cyril of Alexandria, Bishop and Doctor of the Church",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/06/27.html",
+   "heading": "St. Cyril of Alexandria, Bishop and Doctor of the Church"
+  },
+  {
+   "id": "irenaeus",
+   "date": "06-28",
+   "title": "Saint Irenaeus, Bishop, Martyr, and Doctor of the Church",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/06/28.html",
+   "heading": "St. Irenaeus, Bishop of Lion and Martyr"
+  },
+  {
+   "id": "peter-and-paul",
+   "date": "06-29",
+   "title": "Saints Peter and Paul, Apostles",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/06/29.html",
+   "heading": "Saint Paul, Apostle of the City of Rome | Saint Peter, Apostle of the City of Rome",
+   "checkedBy": "read by eye (automatic name match missed it)"
+  },
+  {
+   "id": "first-martyrs-of-rome",
+   "date": "06-30",
+   "title": "The First Martyrs of the Holy Roman Church",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/06/30.html",
+   "heading": "Sts. Protomartyrs of the Roman Church"
+  },
+  {
+   "id": "junipero-serra",
+   "date": "07-01",
+   "title": "Saint Junípero Serra, Priest",
+   "outcome": "override",
+   "url": "https://www.causesanti.va/it/santi-e-beati/junipero-serra.html",
+   "reason": "Vatican News does not name this saint on the U.S. date; the linked page was opened and read on 2026-11-29 and is about this saint or celebration"
+  },
+  {
+   "id": "thomas-apostle",
+   "date": "07-03",
+   "title": "Saint Thomas, Apostle",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/07/03.html",
+   "heading": "St. Thomas, Apostle"
+  },
+  {
+   "id": "anthony-zaccaria",
+   "date": "07-05",
+   "title": "Saint Anthony Zaccaria, Priest",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/07/05.html",
+   "heading": "St. Antony M. Zaccaria, priest, Founder of the Barnabitis"
+  },
+  {
+   "id": "elizabeth-of-portugal",
+   "date": "07-05",
+   "title": "Saint Elizabeth of Portugal",
+   "outcome": "override",
+   "url": "https://www.vaticannews.va/en/saints/07/04.html",
+   "reason": "Vatican News does not name this saint on the U.S. date; the linked page was opened and read on 2026-11-29 and is about this saint or celebration"
+  },
+  {
+   "id": "maria-goretti",
+   "date": "07-06",
+   "title": "Saint Maria Goretti, Virgin and Martyr",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/07/06.html",
+   "heading": "St. Maria Goretti, Virgin and Martyr"
+  },
+  {
+   "id": "augustine-zhao-rong",
+   "date": "07-09",
+   "title": "Saint Augustine Zhao Rong, Priest, and Companions, Martyrs",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/07/09.html",
+   "heading": "Sts. Augustine Zhao Rong, priest and Companions, Chinese Martyrs"
+  },
+  {
+   "id": "benedict",
+   "date": "07-11",
+   "title": "Saint Benedict, Abbot",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/07/11.html",
+   "heading": "St. Benedict, Abbot, Patron of Europe"
+  },
+  {
+   "id": "henry",
+   "date": "07-13",
+   "title": "Saint Henry",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/07/13.html",
+   "heading": "St.Henry II, Emperor"
+  },
+  {
+   "id": "kateri-tekakwitha",
+   "date": "07-14",
+   "title": "Saint Kateri Tekakwitha, Virgin",
+   "outcome": "profile",
+   "profile": "kateri-tekakwitha"
+  },
+  {
+   "id": "bonaventure",
+   "date": "07-15",
+   "title": "Saint Bonaventure, Bishop and Doctor of the Church",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/07/15.html",
+   "heading": "St. Bonaventure of Bagnoregio, Cardinal, Bishop of Alban and Doctor of the Church, Franciscan"
+  },
+  {
+   "id": "camillus-de-lellis",
+   "date": "07-18",
+   "title": "Saint Camillus de Lellis, Priest",
+   "outcome": "override",
+   "url": "https://www.vaticannews.va/en/saints/07/14.html",
+   "reason": "Vatican News does not name this saint on the U.S. date; the linked page was opened and read on 2026-11-29 and is about this saint or celebration"
+  },
+  {
+   "id": "apollinaris",
+   "date": "07-20",
+   "title": "Saint Apollinaris, Bishop and Martyr",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/07/20.html",
+   "heading": "St. Apollinaris, Bishop of Ravenna and Martyr"
+  },
+  {
+   "id": "lawrence-of-brindisi",
+   "date": "07-21",
+   "title": "Saint Lawrence of Brindisi, Priest and Doctor of the Church",
+   "outcome": "override",
+   "url": "https://www.vatican.va/content/benedict-xvi/en/audiences/2011/documents/hf_ben-xvi_aud_20110323.html",
+   "reason": "Vatican News does not name this saint on the U.S. date; the linked page was opened and read on 2026-11-29 and is about this saint or celebration"
+  },
+  {
+   "id": "mary-magdalene",
+   "date": "07-22",
+   "title": "Saint Mary Magdalene",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/07/22.html",
+   "heading": "St. Mary Magdalene, Disciple of the Lord"
+  },
+  {
+   "id": "bridget",
+   "date": "07-23",
+   "title": "Saint Bridget, Religious",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/07/23.html",
+   "heading": "St. Bridget, Religious, Patron of Europe"
+  },
+  {
+   "id": "sharbel-makhluf",
+   "date": "07-24",
+   "title": "Saint Sharbel Makhlūf, Priest",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/07/24.html",
+   "heading": "St. Charbel Makhlouf, priest"
+  },
+  {
+   "id": "james-apostle",
+   "date": "07-25",
+   "title": "Saint James, Apostle",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/07/25.html",
+   "heading": "St. James the Greater, Apostle"
+  },
+  {
+   "id": "joachim-anne",
+   "date": "07-26",
+   "title": "Saints Joachim and Anne, Parents of the Blessed Virgin Mary",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/07/26.html",
+   "heading": "Sts. Joachim and Anne, parents of B. V. Mary"
+  },
+  {
+   "id": "martha-mary-lazarus",
+   "date": "07-29",
+   "title": "Saints Martha, Mary and Lazarus",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/07/29.html",
+   "heading": "Saint Martha, Disciple of the Lord >",
+   "note": "The page names St. Martha; Mary and Lazarus are not named separately."
+  },
+  {
+   "id": "peter-chrysologus",
+   "date": "07-30",
+   "title": "Saint Peter Chrysologus, Bishop and Doctor of the Church",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/07/30.html",
+   "heading": "St. Peter Chrysologus, Bishop of Ravenna and Doctor of the Church"
+  },
+  {
+   "id": "ignatius-of-loyola",
+   "date": "07-31",
+   "title": "Saint Ignatius of Loyola, Priest",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/07/31.html",
+   "heading": "St. Ignatius of Loyola, priest, Founder of the Jesuits"
+  },
+  {
+   "id": "alphonsus-liguori",
+   "date": "08-01",
+   "title": "Saint Alphonsus Liguori, Bishop and Doctor of the Church",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/08/01.html",
+   "heading": "St. Alphonsus Maria de’ Liguori, Bishop and Doctor of the Church, Founder of the Congregation of the Most Holy Redeemer"
+  },
+  {
+   "id": "eusebius-of-vercelli",
+   "date": "08-02",
+   "title": "Saint Eusebius of Vercelli, Bishop",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/08/02.html",
+   "heading": "St. Eusebius, Bishop of Vercelli"
+  },
+  {
+   "id": "peter-julian-eymard",
+   "date": "08-02",
+   "title": "Saint Peter Julian Eymard, Priest",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/08/02.html",
+   "heading": "St. Peter Julian Eymard, priest founder of the Sacramentini"
+  },
+  {
+   "id": "john-vianney",
+   "date": "08-04",
+   "title": "Saint John Vianney, Priest",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/08/04.html",
+   "heading": "St. John Vianney, the Curé of Ars, Patron of Parish Priests >"
+  },
+  {
+   "id": "sixtus-ii",
+   "date": "08-07",
+   "title": "Saint Sixtus II, Pope, and Companions, Martyrs",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/08/07.html",
+   "heading": "Sts. Sixtus II, Pope, and Companions, Martyrs"
+  },
+  {
+   "id": "cajetan",
+   "date": "08-07",
+   "title": "Saint Cajetan, Priest",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/08/07.html",
+   "heading": "St. Cajetan, priest, Founder of Theatines"
+  },
+  {
+   "id": "dominic",
+   "date": "08-08",
+   "title": "Saint Dominic, Priest",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/08/08.html",
+   "heading": "St. Dominic of Guzmán, priest,Founder of the Order of The Preachers"
+  },
+  {
+   "id": "teresa-benedicta",
+   "date": "08-09",
+   "title": "Saint Teresa Benedicta of the Cross, Virgin and Martyr",
+   "outcome": "profile",
+   "profile": "teresa-benedicta-of-the-cross"
+  },
+  {
+   "id": "lawrence",
+   "date": "08-10",
+   "title": "Saint Lawrence, Deacon and Martyr",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/08/10.html",
+   "heading": "St. Lawrence Deacon and Martyr"
+  },
+  {
+   "id": "clare",
+   "date": "08-11",
+   "title": "Saint Clare, Virgin",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/08/11.html",
+   "heading": "St. Clare of Assisi, Virgin, Foundress of the Poor Ladies"
+  },
+  {
+   "id": "jane-frances-de-chantal",
+   "date": "08-12",
+   "title": "Saint Jane Frances de Chantal, Religious",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/08/12.html",
+   "heading": "St. Jane Frances de Chantal, Religious"
+  },
+  {
+   "id": "pontian-hippolytus",
+   "date": "08-13",
+   "title": "Saints Pontian, Pope, and Hippolytus, Priest, Martyrs",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/08/13.html",
+   "heading": "Sts. Pontian, Pope and Hippolytus priest, Martyrs"
+  },
+  {
+   "id": "maximilian-kolbe",
+   "date": "08-14",
+   "title": "Saint Maximilian Kolbe, Priest and Martyr",
+   "outcome": "profile",
+   "profile": "maximilian-kolbe"
+  },
+  {
+   "id": "stephen-of-hungary",
+   "date": "08-16",
+   "title": "Saint Stephen of Hungary",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/08/16.html",
+   "heading": "St. Stephan, King of Hungary"
+  },
+  {
+   "id": "john-eudes",
+   "date": "08-19",
+   "title": "Saint John Eudes, Priest",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/08/19.html",
+   "heading": "St. John Eudes, Priest, Founder of the Eudists"
+  },
+  {
+   "id": "bernard",
+   "date": "08-20",
+   "title": "Saint Bernard, Abbot and Doctor of the Church",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/08/20.html",
+   "heading": "St. Bernard, Abbott and Doctor of the Church"
+  },
+  {
+   "id": "pius-x",
+   "date": "08-21",
+   "title": "Saint Pius X, Pope",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/08/21.html",
+   "heading": "St. Pius X, Pope"
+  },
+  {
+   "id": "rose-of-lima",
+   "date": "08-23",
+   "title": "Saint Rose of Lima, Virgin",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/08/23.html",
+   "heading": "St. Rose of Lima, Virgin, Dominican Order, Tertiary"
+  },
+  {
+   "id": "bartholomew",
+   "date": "08-24",
+   "title": "Saint Bartholomew, Apostle",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/08/24.html",
+   "heading": "St Bartolomew, Apostle"
+  },
+  {
+   "id": "louis-of-france",
+   "date": "08-25",
+   "title": "Saint Louis",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/08/25.html",
+   "heading": "St. Louis, King of France"
+  },
+  {
+   "id": "joseph-calasanz",
+   "date": "08-25",
+   "title": "Saint Joseph Calasanz, Priest",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/08/25.html",
+   "heading": "St. Joseph Calasanz, priest, Founder of Piarists"
+  },
+  {
+   "id": "monica",
+   "date": "08-27",
+   "title": "Saint Monica",
+   "outcome": "profile",
+   "profile": "monica"
+  },
+  {
+   "id": "augustine",
+   "date": "08-28",
+   "title": "Saint Augustine, Bishop and Doctor of the Church",
+   "outcome": "profile",
+   "profile": "augustine-of-hippo"
+  },
+  {
+   "id": "passion-of-john-the-baptist",
+   "date": "08-29",
+   "title": "The Passion of Saint John the Baptist",
+   "outcome": "override",
+   "url": "https://www.vatican.va/content/benedict-xvi/en/audiences/2012/documents/hf_ben-xvi_aud_20120829.html",
+   "reason": "Vatican News does not name this saint on the U.S. date; the linked page was opened and read on 2026-11-29 and is about this saint or celebration"
+  },
+  {
+   "id": "gregory-the-great",
+   "date": "09-03",
+   "title": "Saint Gregory the Great, Pope and Doctor of the Church",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/09/03.html",
+   "heading": "St. Gregory the Great, pope and Doctor of the Church"
+  },
+  {
+   "id": "teresa-of-calcutta",
+   "date": "09-05",
+   "title": "Saint Teresa of Calcutta, Virgin",
+   "outcome": "profile",
+   "profile": "teresa-of-calcutta"
+  },
+  {
+   "id": "peter-claver",
+   "date": "09-09",
+   "title": "Saint Peter Claver, Priest",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/09/09.html",
+   "heading": "St. Peter Claver, Jesuit, Apostle of Slaves"
+  },
+  {
+   "id": "john-chrysostom",
+   "date": "09-13",
+   "title": "Saint John Chrysostom, Bishop and Doctor of the Church",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/09/13.html",
+   "heading": "St. John Chrysostom, Bishop and Doctor of the Church"
+  },
+  {
+   "id": "cornelius-cyprian",
+   "date": "09-16",
+   "title": "Saints Cornelius, Pope, and Cyprian, Bishop, Martyrs",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/09/16.html",
+   "heading": "Sts. Cornelius, Pope and Cyprian, Bishop, Martyr"
+  },
+  {
+   "id": "robert-bellarmine",
+   "date": "09-17",
+   "title": "Saint Robert Bellarmine, Bishop and Doctor of the Church",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/09/17.html",
+   "heading": "St. Robert Bellarmine, Cardinal, Bishop and Doctor of the Church"
+  },
+  {
+   "id": "hildegard",
+   "date": "09-17",
+   "title": "Saint Hildegard of Bingen, Virgin and Doctor of the Church",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/09/17.html",
+   "heading": "Saint Hildegard of Bingen"
+  },
+  {
+   "id": "januarius",
+   "date": "09-19",
+   "title": "Saint Januarius, Bishop and Martyr",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/09/19.html",
+   "heading": "St. Januarius, Bishop of Benevento and Martyr"
+  },
+  {
+   "id": "andrew-kim",
+   "date": "09-20",
+   "title": "Saints Andrew Kim Tae-gŏn, Priest, and Paul Chŏng Ha-sang, and Companions, Martyrs",
+   "outcome": "profile",
+   "profile": "korean-martyrs"
+  },
+  {
+   "id": "matthew",
+   "date": "09-21",
+   "title": "Saint Matthew, Apostle and Evangelist",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/09/21.html",
+   "heading": "St. Mattew, Apostle and Evangelist"
+  },
+  {
+   "id": "pius-of-pietrelcina",
+   "date": "09-23",
+   "title": "Saint Pius of Pietrelcina, Priest",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/09/23.html",
+   "heading": "St. Pius of Pietrelcina, priest"
+  },
+  {
+   "id": "cosmas-damian",
+   "date": "09-26",
+   "title": "Saints Cosmas and Damian, Martyrs",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/09/26.html",
+   "heading": "Sts. Cosmas and Damian, Martyrs"
+  },
+  {
+   "id": "vincent-de-paul",
+   "date": "09-27",
+   "title": "Saint Vincent de Paul, Priest",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/09/27.html",
+   "heading": "St. Vincent de Paul, priest, founder of the Congregation of the Mission and the Daughters of Charity, Patron of all the Associations of Charity"
+  },
+  {
+   "id": "wenceslaus",
+   "date": "09-28",
+   "title": "Saint Wenceslaus, Martyr",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/09/28.html",
+   "heading": "St . Wenceslaus, Duke of Boemia, Martyr"
+  },
+  {
+   "id": "lawrence-ruiz",
+   "date": "09-28",
+   "title": "Saint Lawrence Ruiz and Companions, Martyrs",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/09/28.html",
+   "heading": "Sts. Lorenzo Ruiz and Companions, Martyrs"
+  },
+  {
+   "id": "jerome",
+   "date": "09-30",
+   "title": "Saint Jerome, Priest and Doctor of the Church",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/09/30.html",
+   "heading": "St. Jerome, priest and Doctor of the Church"
+  },
+  {
+   "id": "therese",
+   "date": "10-01",
+   "title": "Saint Thérèse of the Child Jesus, Virgin and Doctor of the Church",
+   "outcome": "profile",
+   "profile": "therese-of-lisieux"
+  },
+  {
+   "id": "francis-of-assisi",
+   "date": "10-04",
+   "title": "Saint Francis of Assisi",
+   "outcome": "profile",
+   "profile": "francis-of-assisi"
+  },
+  {
+   "id": "faustina",
+   "date": "10-05",
+   "title": "Saint Faustina Kowalska, Virgin",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/10/05.html",
+   "heading": "St. Faustina Kowalska"
+  },
+  {
+   "id": "francis-xavier-seelos",
+   "date": "10-05",
+   "title": "Blessed Francis Xavier Seelos, Priest",
+   "outcome": "override",
+   "url": "https://www.causesanti.va/it/santi-e-beati/francesco-saverio-seelos.html",
+   "reason": "Vatican News does not name this saint on the U.S. date; the linked page was opened and read on 2026-11-29 and is about this saint or celebration"
+  },
+  {
+   "id": "bruno",
+   "date": "10-06",
+   "title": "Saint Bruno, Priest",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/10/06.html",
+   "heading": "St. Bruno of Calabria, priest, Founder of Certosini"
+  },
+  {
+   "id": "marie-rose-durocher",
+   "date": "10-06",
+   "title": "Blessed Marie Rose Durocher, Virgin",
+   "outcome": "override",
+   "url": "https://www.causesanti.va/it/santi-e-beati/marie-rose-durocher.html",
+   "reason": "Vatican News does not name this saint on the U.S. date; the linked page was opened and read on 2026-11-29 and is about this saint or celebration"
+  },
+  {
+   "id": "denis",
+   "date": "10-09",
+   "title": "Saint Denis, Bishop, and Companions, Martyrs",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/10/09.html",
+   "heading": "Sts. Denis, Bishop, and Companions, Martyrs of Paris"
+  },
+  {
+   "id": "john-leonardi",
+   "date": "10-09",
+   "title": "Saint John Leonardi, Priest",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/10/09.html",
+   "heading": "St. John Leonardi, Founder of the Clerics Regular of the Mother of God"
+  },
+  {
+   "id": "john-henry-newman",
+   "date": "10-09",
+   "title": "Saint John Henry Newman, Priest and Doctor of the Church",
+   "outcome": "profile",
+   "profile": "john-henry-newman"
+  },
+  {
+   "id": "john-xxiii",
+   "date": "10-11",
+   "title": "Saint John XXIII, Pope",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/10/11.html",
+   "heading": "St. John XXIII, Pope"
+  },
+  {
+   "id": "callistus",
+   "date": "10-14",
+   "title": "Saint Callistus I, Pope and Martyr",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/10/14.html",
+   "heading": "St. Callistus I, Pope and Martyr"
+  },
+  {
+   "id": "teresa-of-jesus",
+   "date": "10-15",
+   "title": "Saint Teresa of Jesus, Virgin and Doctor of the Church",
+   "outcome": "profile",
+   "profile": "teresa-of-avila"
+  },
+  {
+   "id": "hedwig",
+   "date": "10-16",
+   "title": "Saint Hedwig, Religious",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/10/16.html",
+   "heading": "St.Hedwig, Duchesse of Polonia, Religious"
+  },
+  {
+   "id": "margaret-mary-alacoque",
+   "date": "10-16",
+   "title": "Saint Margaret Mary Alacoque, Virgin",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/10/16.html",
+   "heading": "St. Margaret Mary Alacoque, apostle of the sacred heart"
+  },
+  {
+   "id": "ignatius-of-antioch",
+   "date": "10-17",
+   "title": "Saint Ignatius of Antioch, Bishop and Martyr",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/10/17.html",
+   "heading": "St. Ignatius of Antioch, Bishop, Martyr in Rome"
+  },
+  {
+   "id": "luke",
+   "date": "10-18",
+   "title": "Saint Luke, Evangelist",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/10/18.html",
+   "heading": "St. Luke, Evangelist, Physician, Patron of Artists"
+  },
+  {
+   "id": "north-american-martyrs",
+   "date": "10-19",
+   "title": "Saints John de Brébeuf and Isaac Jogues, Priests, and Companions, Martyrs",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/10/19.html",
+   "heading": "Sts. John de Brébeuf and Isaac Jogues, priests and Companions, Jesuits, Canadian Martyrs - Information on the Saint of the Day"
+  },
+  {
+   "id": "paul-of-the-cross",
+   "date": "10-20",
+   "title": "Saint Paul of the Cross, Priest",
+   "outcome": "override",
+   "url": "https://www.vaticannews.va/en/saints/10/19.html",
+   "reason": "Vatican News does not name this saint on the U.S. date; the linked page was opened and read on 2026-11-29 and is about this saint or celebration"
+  },
+  {
+   "id": "john-paul-ii",
+   "date": "10-22",
+   "title": "Saint John Paul II, Pope",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/10/22.html",
+   "heading": "St. John Paul II, Pope",
+   "checkedBy": "read by eye (automatic name match missed it)"
+  },
+  {
+   "id": "john-of-capistrano",
+   "date": "10-23",
+   "title": "Saint John of Capistrano, Priest",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/10/23.html",
+   "heading": "St. John of Capestrano, Franciscan, Patron of the Military Chaplains"
+  },
+  {
+   "id": "anthony-mary-claret",
+   "date": "10-24",
+   "title": "Saint Anthony Mary Claret, Bishop",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/10/24.html",
+   "heading": "St. Antony Mary Claret, Bishop, Founder of the Congregation of the Missionaries Sons of the Immaculate Heart of Mary"
+  },
+  {
+   "id": "simon-jude",
+   "date": "10-28",
+   "title": "Saints Simon and Jude, Apostles",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/10/28.html",
+   "heading": "Sts. Simon and Jude (Taddeo), Apostles"
+  },
+  {
+   "id": "martin-de-porres",
+   "date": "11-03",
+   "title": "Saint Martin de Porres, Religious",
+   "outcome": "profile",
+   "profile": "martin-de-porres"
+  },
+  {
+   "id": "charles-borromeo",
+   "date": "11-04",
+   "title": "Saint Charles Borromeo, Bishop",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/11/04.html",
+   "heading": "St. Charles Borromeo, Archbishop of Milan and Cardinal"
+  },
+  {
+   "id": "leo-the-great",
+   "date": "11-10",
+   "title": "Saint Leo the Great, Pope and Doctor of the Church",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/11/10.html",
+   "heading": "St. Leo the Great, Pope and Doctor of the Church"
+  },
+  {
+   "id": "martin-of-tours",
+   "date": "11-11",
+   "title": "Saint Martin of Tours, Bishop",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/11/11.html",
+   "heading": "St. Martin, Bishop of Tours"
+  },
+  {
+   "id": "josaphat",
+   "date": "11-12",
+   "title": "Saint Josaphat, Bishop and Martyr",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/11/12.html",
+   "heading": "St. Josaphat Kuncewicz, Bishop and Martyr"
+  },
+  {
+   "id": "frances-xavier-cabrini",
+   "date": "11-13",
+   "title": "Saint Frances Xavier Cabrini, Virgin",
+   "outcome": "override",
+   "url": "https://www.vaticannews.va/en/saints/12/22.html",
+   "reason": "Vatican News does not name this saint on the U.S. date; the linked page was opened and read on 2026-11-29 and is about this saint or celebration"
+  },
+  {
+   "id": "albert-the-great",
+   "date": "11-15",
+   "title": "Saint Albert the Great, Bishop and Doctor of the Church",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/11/15.html",
+   "heading": "St. Albert the Great, Bishop and Doctor of the Church, Dominican"
+  },
+  {
+   "id": "margaret-of-scotland",
+   "date": "11-16",
+   "title": "Saint Margaret of Scotland",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/11/16.html",
+   "heading": "St. Margaret of Scotland"
+  },
+  {
+   "id": "gertrude",
+   "date": "11-16",
+   "title": "Saint Gertrude, Virgin",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/11/16.html",
+   "heading": "St. Gertrude, Virgin, Benedictine"
+  },
+  {
+   "id": "elizabeth-of-hungary",
+   "date": "11-17",
+   "title": "Saint Elizabeth of Hungary, Religious",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/11/17.html",
+   "heading": "St. Elisabeth of Hungary, Franciscan Tertiary"
+  },
+  {
+   "id": "rose-philippine-duchesne",
+   "date": "11-18",
+   "title": "Saint Rose Philippine Duchesne, Virgin",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/11/18.html",
+   "heading": "St. Rose-Philippine Duchesne"
+  },
+  {
+   "id": "cecilia",
+   "date": "11-22",
+   "title": "Saint Cecilia, Virgin and Martyr",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/11/22.html",
+   "heading": "St. Cecilia, Virgin and Martyr in the Cemetery of Callistus"
+  },
+  {
+   "id": "clement-i",
+   "date": "11-23",
+   "title": "Saint Clement I, Pope and Martyr",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/11/23.html",
+   "heading": "St. Clement I, Pope and Martyr: her reliquies are venerated in the church entitled to him"
+  },
+  {
+   "id": "columban",
+   "date": "11-23",
+   "title": "Saint Columban, Abbot",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/11/23.html",
+   "heading": "St. Columban, Abbot",
+   "checkedBy": "read by eye (automatic name match missed it)"
+  },
+  {
+   "id": "miguel-pro",
+   "date": "11-23",
+   "title": "Blessed Miguel Agustín Pro, Priest and Martyr",
+   "outcome": "override",
+   "url": "https://www.causesanti.va/it/santi-e-beati/miguel-agustin-pro.html",
+   "reason": "Vatican News does not name this saint on the U.S. date; the linked page was opened and read on 2026-11-29 and is about this saint or celebration"
+  },
+  {
+   "id": "andrew-dung-lac",
+   "date": "11-24",
+   "title": "Saint Andrew Dũng-Lạc, Priest, and Companions, Martyrs",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/11/24.html",
+   "heading": "Sts. Andrew Dũng Lạc, and his companions, Martyrs"
+  },
+  {
+   "id": "catherine-of-alexandria",
+   "date": "11-25",
+   "title": "Saint Catherine of Alexandria, Virgin and Martyr",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/11/25.html",
+   "heading": "St Peter of Alexandria, Bishop and Martyr"
+  },
+  {
+   "id": "andrew",
+   "date": "11-30",
+   "title": "Saint Andrew, Apostle",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/11/30.html",
+   "heading": "St. Andrew, Apostle"
+  },
+  {
+   "id": "francis-xavier",
+   "date": "12-03",
+   "title": "Saint Francis Xavier, Priest",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/12/03.html",
+   "heading": "St. Francis Xavier, Jesuit, Apostle of the Indies, Patron of the Missions"
+  },
+  {
+   "id": "john-damascene",
+   "date": "12-04",
+   "title": "Saint John Damascene, Priest and Doctor of the Church",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/12/04.html",
+   "heading": "St. John Damascene, priest and Doctor of the Church"
+  },
+  {
+   "id": "nicholas",
+   "date": "12-06",
+   "title": "Saint Nicholas, Bishop",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/12/06.html",
+   "heading": "St. Nicholas of Bari, Bishop of Myra"
+  },
+  {
+   "id": "ambrose",
+   "date": "12-07",
+   "title": "Saint Ambrose, Bishop and Doctor of the Church",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/12/07.html",
+   "heading": "St. Ambrose, Bishop of Milan and Doctor of the Church"
+  },
+  {
+   "id": "juan-diego",
+   "date": "12-09",
+   "title": "Saint Juan Diego Cuauhtlatoatzin",
+   "outcome": "profile",
+   "profile": "juan-diego"
+  },
+  {
+   "id": "damasus-i",
+   "date": "12-11",
+   "title": "Saint Damasus I, Pope",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/12/11.html",
+   "heading": "St. Damasus I, Pope"
+  },
+  {
+   "id": "lucy",
+   "date": "12-13",
+   "title": "Saint Lucy, Virgin and Martyr",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/12/13.html",
+   "heading": "St. Lucy, Virgin and Martyr of Syracuse"
+  },
+  {
+   "id": "john-of-the-cross",
+   "date": "12-14",
+   "title": "Saint John of the Cross, Priest and Doctor of the Church",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/12/14.html",
+   "heading": "St. John of the Cross, priest ad Doctor of the Church, discalced Carmelite"
+  },
+  {
+   "id": "peter-canisius",
+   "date": "12-21",
+   "title": "Saint Peter Canisius, Priest and Doctor of the Church",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/12/21.html",
+   "heading": "St. Peter Canisius, Jesuit and Doctor of the Church"
+  },
+  {
+   "id": "john-of-kanty",
+   "date": "12-23",
+   "title": "Saint John of Kanty, Priest",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/12/23.html",
+   "heading": "St. John of Kanty, priest"
+  },
+  {
+   "id": "stephen",
+   "date": "12-26",
+   "title": "Saint Stephen, The First Martyr",
+   "outcome": "profile",
+   "profile": "stephen-first-martyr"
+  },
+  {
+   "id": "john-apostle",
+   "date": "12-27",
+   "title": "Saint John, Apostle and Evangelist",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/12/27.html",
+   "heading": "St. John, Apostle and Evangelist",
+   "checkedBy": "read by eye (automatic name match missed it)"
+  },
+  {
+   "id": "holy-innocents",
+   "date": "12-28",
+   "title": "The Holy Innocents, Martyrs",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/12/28.html",
+   "heading": "Sts. Innocents, Martyrs"
+  },
+  {
+   "id": "thomas-becket",
+   "date": "12-29",
+   "title": "Saint Thomas Becket, Bishop and Martyr",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/12/29.html",
+   "heading": "St. Thomas Becket, Bishop of Canterbury, Martyr"
+  },
+  {
+   "id": "sylvester-i",
+   "date": "12-31",
+   "title": "Saint Sylvester I, Pope",
+   "outcome": "vatican-news",
+   "url": "https://www.vaticannews.va/en/saints/12/31.html",
+   "heading": "St. Sylvester I, Pope"
+  }
+ ]
+}

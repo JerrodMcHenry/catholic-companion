@@ -69,6 +69,80 @@ if (existsSync(html)) {
   ok(chunks.length > 0, "homepage scripts not found in the build");
 } else console.log("(no build found: run `npm run build` to check the homepage payload)");
 
+// Saint of the Day (DL4): every supported date, against the real calendar files.
+const { saintOfTheDay, isLordsDay } = await import(`${R}/lib/saint-of-the-day.ts`);
+const cfg = { profiles: T.saintProfiles, topics: T.celebrationTopics, notSaints: T.notSaints, links: T.saintLinks, vaticanNews: T.vaticanNewsLink, reflection: T.reflectionOrder };
+const byId = new Map(sanctoral.map((e) => [e.id, e]));
+const persons = new Set(sanctoral.filter((e) => !e.lord && e.rank !== "observance" && !T.celebrationTopics[e.id] && !T.notSaints.includes(e.id)).map((e) => e.id));
+const links = JSON.parse(readFileSync(`${R}/docs/evidence/dl4-saint-links.json`, "utf8")).saints;
+const linkRec = new Map(links.map((l) => [l.id, l]));
+const hold = new Set(T.todayHold);
+const profileTopics = C.topics.filter((t) => t.profile);
+for (const t of profileTopics) if (t.profile.young || t.profile.martyr) ok(hold.has(t.slug), `${t.slug} (young or martyr) must not be featured on Today before safeguarding review`);
+for (const s of ["gianna-beretta-molla", "monica", "josephine-bakhita", "kateri-tekakwitha", "teresa-benedicta-of-the-cross"]) ok(hold.has(s), `${s} awaits specialist review and must be held from Today`);
+for (const s of T.todayHold) ok(C.getTopic(s)?.profile, `held profile ${s} does not exist`);
+ok(profileTopics.length <= 37, `V1 ceiling: ${profileTopics.length} profiles (at most 37)`);
+ok(T.reflectionOrder.length >= 7 && new Set(T.reflectionOrder).size === T.reflectionOrder.length, "reflection list: at least a week, no repeats");
+for (const s of T.reflectionOrder) { ok(C.getTopic(s)?.profile, `reflection saint ${s} is not a profile`); ok(!hold.has(s), `reflection saint ${s} is held for review`); }
+for (const [, slug] of Object.entries(T.celebrationTopics)) ok(slugs.has(slug), `celebration topic ${slug} does not exist`);
+for (const [s, p] of Object.entries(T.saintPrayers)) { ok(C.getTopic(s)?.profile, `saint prayer for unknown profile ${s}`); ok(/^\/prayer\/[a-z-]+(#[a-z-]+)?$/.test(p.href), `saint prayer link ${p.href}`); }
+const P = await import(`${R}/content/prayers.ts`);
+for (const p of Object.values(T.saintPrayers)) {
+  const [slug, sec] = p.href.replace("/prayer/", "").split("#");
+  const c = P.getPrayerCollection(slug);
+  ok(c && (!sec || c.sections.some((x) => x.id === sec)), `saint prayer link ${p.href} reaches an existing collection section`);
+}
+// Every non-saint calendar celebration is classified, and every saint on the calendar has a profile or a verified link.
+for (const e of sanctoral) if (e.lord || e.rank === "observance") ok(T.notSaints.includes(e.id) || T.celebrationTopics[e.id], `${e.id} (not a saint) must be listed in notSaints`);
+for (const id of persons) {
+  if (id === "all-saints") continue;
+  const rec = linkRec.get(id);
+  ok(rec, `${id}: no link record in docs/evidence/dl4-saint-links.json`);
+  if (!rec) continue;
+  if (T.saintProfiles[id]) ok(rec.outcome === "profile", `${id}: link record should say profile`);
+  else if (id in T.saintLinks) ok(rec.outcome === "override" && rec.url === (T.saintLinks[id]?.href ?? null), `${id}: override differs from the verified record`);
+  else ok(rec.outcome === "vatican-news" && rec.heading, `${id}: Vatican News coverage not verified`);
+}
+const counts = {};
+let dates = 0, leap = 0;
+const temporalSeen = new Set();
+for (let y = 2025; y <= 2031; y++) {
+  for (const d of JSON.parse(readFileSync(`${R}/public/liturgy/${y}.json`, "utf8")).days) {
+    dates++;
+    if (d.date.endsWith("02-29")) leap++;
+    const c = d.celebration;
+    if (!byId.has(c.id) && !["weekday", "sunday"].includes(c.rank)) temporalSeen.add(c.id);
+    const r = saintOfTheDay(d, d.date, cfg);
+    ok(JSON.stringify(r) === JSON.stringify(saintOfTheDay(d, d.date, cfg)), `${d.date}: not deterministic`);
+    const key = r.kind === "saints" ? (r.saints.some((s) => s.role === "celebration") ? "saint-celebrated" : "optional-only") : r.kind;
+    counts[key] = (counts[key] ?? 0) + 1;
+    if (r.saints?.length > 1) counts.multiple = (counts.multiple ?? 0) + 1;
+    if (d.status === "provisional") counts.provisional = (counts.provisional ?? 0) + 1;
+    const lords = isLordsDay(d, cfg);
+    if (c.rank === "sunday" || d.season === "triduum") ok(r.kind === "lord" || (r.kind === "saints" && r.saints.every((s) => s.role === "celebration" && s.rank === "solemnity")), `${d.date}: a Sunday or the Triduum must feature no saint (unless a saint's solemnity replaces the Sunday)`);
+    if (r.kind === "reflection") ok(!lords && r.calendar && T.reflectionOrder.includes(r.slug), `${d.date}: reflection only on a free weekday`);
+    if (r.kind === "saints") for (const s of r.saints) {
+      ok(persons.has(s.id), `${d.date}: ${s.id} is presented as a saint but is not a saint's celebration`);
+      ok(s.profile ? C.getTopic(s.profile)?.profile : s.link && /^https:\/\//.test(s.link.href), `${d.date}: ${s.id} has neither a profile nor a link`);
+      ok(s.role === "optional" ? d.optional.some((o) => o.id === s.id) : c.id === s.id, `${d.date}: ${s.id} role does not match the calendar`);
+    }
+    const any = [c.id, ...d.optional.map((o) => o.id)].some((id) => persons.has(id));
+    if (any && !d.regional) ok(r.kind === "saints", `${d.date}: the calendar celebrates a saint that is not shown`);
+  }
+}
+for (const id of temporalSeen) ok(T.notSaints.includes(id) || T.celebrationTopics[id], `temporal celebration ${id} must be classified`);
+ok(dates === 2556 && leap === 1, `expected 2,556 dates with one 29 February, found ${dates} and ${leap}`);
+const missing = saintOfTheDay(null, "2032-01-01", cfg);
+ok(missing.kind === "reflection" && !missing.calendar, "missing calendar data: a labelled saint for reflection");
+const todayTsx = readFileSync(`${R}/components/today.tsx`, "utf8");
+ok(/Saint for reflection/.test(todayTsx) && /Not today\\u2019s liturgical celebration/.test(todayTsx), "the reflection saint is labelled as not today's celebration");
+ok(/Optional memorial today/.test(todayTsx) && /Celebrated today/.test(todayTsx), "official and optional celebrations are labelled");
+ok(todayPage.includes("<TodaySaint") && todayPage.indexOf("<TodaySaint") > todayPage.indexOf('id="walking"') && todayPage.indexOf("<TodaySaint") < todayPage.indexOf('id="evening"'), "Saint of the day sits in Walking with God");
+ok(!/TodaySaint|saint/i.test(readFileSync(`${R}/components/today-card.tsx`, "utf8")), "the homepage Today card is unchanged (no saint)");
+ok(entries.filter((e) => e.href.startsWith("/saint")).length === 0, "no saint-of-the-day route or per-date search entries");
+for (const [q, href] of [["saint of the day", "/today"], ["today's saint", "/today"]]) ok(search(index, q).slice(0, 3).some((r) => r.entry.href === href), `search "${q}" should reach ${href}`);
+console.log(`Saint of the Day across ${dates} dates: ${Object.entries(counts).map(([k, v]) => `${k} ${v}`).join(", ")}`);
+
 console.log(problems.length ? problems.join("\n") : "Today with Christ checks passed");
 console.log(`${checks - problems.length}/${checks} Today with Christ checks passed`);
 if (problems.length) process.exit(1);

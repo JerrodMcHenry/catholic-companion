@@ -109,6 +109,33 @@ const searches = [
   ["D", "Mother Teresa", "/topic/teresa-of-calcutta", 1],
   ["D", "Teresa of Calcutta", "/topic/teresa-of-calcutta", 1],
 
+  // DL4: the thirteen profiles for married people, parents, workers, converts and lay people.
+  ["E", "St. Joseph", "/topic/joseph-husband-of-mary", 1],
+  ["E", "Joseph the Worker", "/topic/joseph-husband-of-mary", 1],
+  ["E", "Monica", "/topic/monica", 1],
+  ["E", "praying for my son", "/topic/monica", 3],
+  ["E", "Elizabeth Ann Seton", "/topic/elizabeth-ann-seton", 1],
+  ["E", "Mother Seton", "/topic/elizabeth-ann-seton", 1],
+  ["E", "Louis Martin", "/topic/louis-and-zelie-martin#louis-martin", 1],
+  ["E", "Zelie Martin", "/topic/louis-and-zelie-martin#zelie-martin", 1],
+  ["E", "married saints", "/topic/louis-and-zelie-martin", 3],
+  ["E", "Gianna Molla", "/topic/gianna-beretta-molla", 1],
+  ["E", "Isidore the Farmer", "/topic/isidore-the-farmer", 1],
+  ["E", "San Isidro", "/topic/isidore-the-farmer", 1],
+  ["E", "Juan Diego", "/topic/juan-diego", 1],
+  ["E", "Our Lady of Guadalupe", "/topic/juan-diego", 3],
+  ["E", "Kateri Tekakwitha", "/topic/kateri-tekakwitha", 1],
+  ["E", "Kateri", "/topic/kateri-tekakwitha", 1],
+  ["E", "Martin de Porres", "/topic/martin-de-porres", 1],
+  ["E", "Josephine Bakhita", "/topic/josephine-bakhita", 1],
+  ["E", "Bakhita", "/topic/josephine-bakhita", 1],
+  ["E", "Edith Stein", "/topic/teresa-benedicta-of-the-cross", 1],
+  ["E", "Teresa Benedicta of the Cross", "/topic/teresa-benedicta-of-the-cross", 1],
+  ["E", "John Henry Newman", "/topic/john-henry-newman", 1],
+  ["E", "Cardinal Newman", "/topic/john-henry-newman", 1],
+  ["E", "Frederic Ozanam", "/topic/frederic-ozanam", 1],
+  ["E", "Ozanam", "/topic/frederic-ozanam", 1],
+
   ["D", "original sin", "/topic/original-sin", 1],
   ["D", "problem of evil", "/topic/problem-of-evil", 1],
   ["D", "faith and reason", "/category/faith-and-reason", 1], // unchanged from before Phase 6B
@@ -125,6 +152,7 @@ const saints = C.topics.filter((t) => t.profile);
 const expected = {
   B: { "carlo-acutis": ["Saint", false], "dominic-savio": ["Saint", false], "francisco-and-jacinta-marto": ["Saint", false], "chiara-badano": ["Blessed", false], "stanislaus-kostka": ["Saint", false], "therese-of-lisieux": ["Saint", false], "pier-giorgio-frassati": ["Saint", false], "bernadette-soubirous": ["Saint", false], "jose-sanchez-del-rio": ["Saint", true], "pedro-calungsod": ["Saint", true], "uganda-martyrs": ["Saint", true], "korean-martyrs": ["Saint", true] },
   C: { "stephen-first-martyr": ["Saint", true], "polycarp-of-smyrna": ["Saint", true], "perpetua-and-felicity": ["Saint", true], "thomas-more-and-john-fisher": ["Saint", true], "paul-miki-and-companions": ["Saint", true], "maximilian-kolbe": ["Saint", true] },
+  E: { "joseph-husband-of-mary": ["Saint", false], "monica": ["Saint", false], "elizabeth-ann-seton": ["Saint", false], "louis-and-zelie-martin": ["Saint", false], "gianna-beretta-molla": ["Saint", false], "isidore-the-farmer": ["Saint", false], "juan-diego": ["Saint", false], "kateri-tekakwitha": ["Saint", false], "martin-de-porres": ["Saint", false], "josephine-bakhita": ["Saint", false], "teresa-benedicta-of-the-cross": ["Saint", true], "john-henry-newman": ["Saint", false], "frederic-ozanam": ["Blessed", false] },
   D: { "augustine-of-hippo": ["Saint", false], "thomas-aquinas": ["Saint", false], "catherine-of-siena": ["Saint", false], "teresa-of-avila": ["Saint", false], "francis-of-assisi": ["Saint", false], "teresa-of-calcutta": ["Saint", false] },
 };
 const want = Object.entries(expected).filter(([b]) => on(b)).flatMap(([, v]) => Object.entries(v));
@@ -138,22 +166,22 @@ for (const [slug, [status, martyr]] of want) {
   ok(t.title.startsWith(status === "Blessed" ? "Bl. " : "St") || t.title.startsWith("The "), `${slug}: title "${t.title}" carries its status`);
   ok(!t.title.startsWith("St") || status === "Saint", `${slug}: only saints are titled St.`);
 }
-const doctors = { "augustine-of-hippo": "1298", "thomas-aquinas": "1567", "catherine-of-siena": "1970", "teresa-of-avila": "1970", "therese-of-lisieux": "1997" };
+const doctors = { "augustine-of-hippo": "1298", "thomas-aquinas": "1567", "catherine-of-siena": "1970", "teresa-of-avila": "1970", "therese-of-lisieux": "1997", "john-henry-newman": "2025" };
 for (const t of saints) ok((doctors[t.slug] ?? undefined) === t.profile.doctor, `${t.slug}: Doctor of the Church should be ${doctors[t.slug] ?? "no"}, is ${t.profile.doctor ?? "no"}`);
 const coll = Object.fromEntries(C.saintCollections.map((c) => [c.id, C.collectionSlugs(c)]));
 if (on("B")) {
   const young = coll["young-saints"];
-  ok(young.length === 12, `Young Saints & Martyrs has ${young.length} entries, expected 12`);
+  ok(young.length === 13, `Young Saints & Martyrs has ${young.length} entries, expected 13 (Kateri added in DL4)`);
   const youngMartyrs = young.filter((s) => C.getTopic(s).profile.martyr);
-  ok(youngMartyrs.length === 4 && young.length - youngMartyrs.length === 8, `young collection balance: ${young.length - youngMartyrs.length} not martyrs, ${youngMartyrs.length} martyrs`);
+  ok(youngMartyrs.length === 4 && young.length - youngMartyrs.length === 9, `young collection balance: ${young.length - youngMartyrs.length} not martyrs, ${youngMartyrs.length} martyrs`);
   ok(!C.getTopic(young[0]).profile.martyr, "the young collection opens with a saint who was not a martyr");
   ok(C.saintCollections[0].id === "young-saints" && C.saintCollections[0].featured, "Young Saints & Martyrs is first and featured");
 }
 for (const slug of ["who-is-mary", "why-honor-mary", "mother-of-god", "immaculate-conception"]) ok(coll.mary.includes(slug), `Mary collection keeps ${slug}`);
 for (const slug of ["what-is-a-saint", "praying-to-saints", "statues-and-images", "canonization", "martyrdom", "doctors-of-the-church"]) ok(coll.understanding.includes(slug), `Understanding the Saints has ${slug}`);
-if (on("C")) ok(coll.martyrs.length === 10, `Christian Martyrs has ${coll.martyrs.length}, expected 10`);
+if (on("C")) ok(coll.martyrs.length === 11, `Christian Martyrs has ${coll.martyrs.length}, expected 11 (Edith Stein added in DL4)`);
 if (on("D")) {
-  ok(coll.doctors.length === 5, `Doctors has ${coll.doctors.length}, expected 5`);
+  ok(coll.doctors.length === 6, `Doctors has ${coll.doctors.length}, expected 6 (Newman added in DL4)`);
   for (const id of ["history", "modern"]) ok(coll[id].length > 0, `${id} collection is not empty`);
 }
 for (const t of C.topics.filter((t) => t.category === "mary-and-the-saints")) ok(Object.values(coll).some((s) => s.includes(t.slug)), `${t.slug} is in a collection`);
@@ -207,6 +235,15 @@ if (existsSync(`${R}/.next/server/app/explore.html`)) {
   const cat = readFileSync(`${R}/.next/server/app/category/mary-and-the-saints.html`, "utf8");
   for (const id of ids) ok(cat.includes(`id="${id}"`), `category page has the #${id} section`);
 }
+
+// DL4: the V1 ceiling, sensitive wording kept, and every new profile cites at least one registry source.
+ok(saints.length === 37, `V1 scope: 37 profiles, found ${saints.length}`);
+for (const s of Object.keys(expected.E)) { const t = C.getTopic(s); ok((t.resources.length + (t.teaching.documents ?? []).length) > 0, `${s} cites an official or registry source`); }
+ok(/does not teach that every mother/.test(C.getTopic("gianna-beretta-molla").profile.history), "Gianna Molla: the medical-decision note is kept");
+ok(/never asks anyone to stay where they or their children are in danger/.test(C.getTopic("monica").profile.lessons.join(" ")), "Monica: the safety line on difficult marriages is kept");
+ok(/does not describe what was done to her/.test(C.getTopic("josephine-bakhita").profile.history), "Bakhita: no description of the abuse she suffered");
+ok(/Shoah/.test(C.getTopic("teresa-benedicta-of-the-cross").profile.history) && /murdered as a Jew/.test(C.getTopic("teresa-benedicta-of-the-cross").profile.history), "Edith Stein: Jewish–Catholic note kept");
+ok(/not something to imitate/.test(C.getTopic("kateri-tekakwitha").profile.history) && /colonization/.test(C.getTopic("kateri-tekakwitha").profile.history), "Kateri: penance and Indigenous-history notes kept");
 
 // 6. Held for review: no profile says a child should stay in danger; deferred profiles stay unpublished.
 const allText = JSON.stringify(saints);

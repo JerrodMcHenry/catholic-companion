@@ -1182,3 +1182,35 @@ Restricted texts are linked instead (the permissions record lists them).
 - text-first, with no images.
 
 DL4B and DL4C wait for owner decisions (§15 of the plan).
+
+**Scope reduction (owner, 2026-11-29):** §32's proposals are replaced by the revised `docs/saint-of-the-day-plan.md`:
+- 13 new profiles;
+- a compact Saint of the Day block on Today, built from the calendar and existing profiles;
+- Vatican News date pages as external biographies (185 of 208 U.S. person celebrations matched), plus about 20 verified overrides;
+- deterministic reflection saints on free weekdays.
+
+The short biographies, extra reflection entries, month pages and the `/saint-of-the-day` route are removed. One content session (DL4B) and one integration session (DL4C) are planned; both await approval.
+
+---
+
+## 33. DL4: Saint of the Day (2026-11-29, reduced scope)
+
+**New profiles:** 13, bringing the total to 37 profiles covering 43 people (the V1 ceiling). They are for married people, parents, workers, converts and lay people: Joseph, Monica, Seton, the Martins, Molla, Isidore, Juan Diego, Kateri, Martin de Porres, Bakhita, Edith Stein, Newman and Bl. Frédéric Ozanam.
+
+**On Today:** a Saint of the day section in *Walking with God*, built from the calendar:
+- the day's saints, with their official labels;
+- nothing on the Lord's days;
+- Marian and angels days pointing to their topics;
+- a labelled saint for reflection on free weekdays.
+
+**Links:** profiles link to themselves. Other saints link to verified Vatican News date pages (164) or overrides (17).
+
+**Held from featuring:** profiles awaiting specialist review.
+
+**Checks:** `check:today` now runs every supported date (9,035 checks); `check:saints` runs 1,099 checks.
+
+**Impact:** export 14,357 files and 164.37 MB; search +15.9 KB gzip; homepage unchanged.
+
+**Records:** `docs/evidence/dl4-verification.md`, `docs/evidence/saints.md` §8, `docs/evidence/dl4-saint-links.json`.
+
+**Ready for DL5,** pending owner approval.

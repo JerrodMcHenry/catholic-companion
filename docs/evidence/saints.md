@@ -102,3 +102,43 @@ No Scripture is quoted; every passage is paraphrased (the Scripture check found 
 - **Held text:** removed from the Pedro Calungsod profile until safeguarding and pastoral review: "Witnesses recorded that Pedro could have fled but stayed with the priest, out of loyalty to him, and that the priest gave him absolution before they were both killed." The page now reads: "…both were killed. Witnesses recorded that the priest gave Pedro absolution before he died." `npm run check:saints` fails if "could have fled" returns.
 - **Checks in the repository:** `scripts/checks/saints.mjs` (872 checks), `scripts/checks/search-safety.mjs` and `scripts/checks/held.mjs`. Marian baseline: `docs/evidence/marian-snapshot.json`. The young-collection search phrase "saints for kids" was replaced by "saints for teens" for search safety (Phase 7).
 - **Held recordings:** the 8 martyrdom candidates in `docs/evidence/multimedia.md` (Phase 6B) are now in `held-recordings.json`.
+
+## 8. DL4: thirteen profiles for Saint of the Day (2026-11-29)
+
+**Context:** added for the reduced-scope Saint of the Day (`docs/saint-of-the-day-plan.md`). There are now 37 profiles covering 43 people, which is the V1 ceiling.
+
+**Sources:** each status and date was read on the official record on 2026-11-29, and each profile links that record as a resource or teaching document.
+- **Dicastery for the Causes of Saints** (`causesanti.va`): Molla, Juan Diego, Kateri, Martin de Porres, Bakhita, Edith Stein, Newman, Ozanam, and the Martins (`ludovico-martin-e-maria-azelia-guerin`).
+- **vatican.va:** canonization homilies, *Patris Corde*, *Redemptoris Custos*, Benedict XVI's Angelus of 27 August 2006 and *Spe Salvi* 3.
+- **Vatican News:** Seton.
+- **Catholic Encyclopedia (1910), labelled historical:** Isidore.
+- **Augustine's *Confessions* IX (New Advent):** Monica.
+
+| Profile | Status (verified) | Key dates (verified) | Uncertainty shown on the page |
+|---|---|---|---|
+| St. Joseph | Saint; Patron of the Church (Pius IX, 1870, per *Patris Corde*) | Mar 19; May 1 | Only the Gospels are certain; apocryphal details are not history |
+| St. Monica | Saint (pre-congregation) | c. 331–387; died at 56 at Ostia (*Confessions* IX) | Almost everything comes from her son's account |
+| St. Elizabeth Ann Seton | Beatified 17 Mar 1963; canonized 14 Sep 1975 | 1774–1821 | "Founder of Catholic schools" is qualified |
+| Sts. Louis and Zélie Martin | Beatified 19 Oct 2008; canonized 18 Oct 2015 | Married 13 Jul 1858; Louis 1823–1894; Zélie 1831–1877; the Dicastery's memorials are Jul 29 and Aug 28 (the plan's Jul 12 is corrected) | Thérèse's account is a daughter's |
+| St. Gianna Beretta Molla | Beatified 24 Apr 1994; canonized 16 May 2004 | 1922–1962 | A moral note on treatment in pregnancy (for theological and pastoral review) |
+| St. Isidore the Farmer | Canonized 12 Mar 1622 (Gregory XV) | c. 1070–1130 | The oldest life is over a century later; miracles labelled legends |
+| St. Juan Diego | Beatified 6 May 1990; canonized 31 Jul 2002 | c. 1474–1548 | *Nican Mopohua* (1649); historicity debated; the Church's historical commission; private revelation |
+| St. Kateri Tekakwitha | Beatified 22 Jun 1980; canonized 21 Oct 2012 | 1656–1680; U.S. Jul 14; Martyrology Apr 17 | Jesuit sources; penances "not something to imitate"; colonization |
+| St. Martin de Porres | Beatified 29 Oct 1837; canonized 6 May 1962 | 1579–1639 | Miracle stories left aside |
+| St. Josephine Bakhita | Beatified 17 May 1992; canonized 1 Oct 2000 | c. 1869–1947 | Age when taken: seven or nine (the Dicastery and *Spe Salvi* differ) |
+| St. Teresa Benedicta of the Cross | Beatified 1 May 1987; canonized 11 Oct 1998; co-patroness of Europe 1999 | 1891–1942 | Jewish concerns about the canonization; the Shoah remembered (the homily of 11 Oct 1998) |
+| St. John Henry Newman | Beatified 19 Sep 2010; canonized 13 Oct 2019; Doctor 1 Nov 2025 | 1801–1890; received 9 Oct 1845 | Conscience is not set against the Church; untraceable quotations avoided |
+| Bl. Frédéric Ozanam | Beatified 22 Aug 1997; Blessed, not canonized | 1813–1853; memorial Sep 8 | One of several founders |
+
+**Quotations:**
+- Monica: *Confessions* IX.11, in the J. G. Pilkington translation (1876, public domain), read on New Advent.
+- Newman: *Meditations and Devotions* (1893, public domain), "March 7", p. 301, read on Newman Reader.
+- Removed: a *Spe Salvi* sentence first proposed for Bakhita. It is Benedict XVI's wording, not her own, so it appears only as a paraphrase in a lesson.
+
+**Safeguarding decisions:**
+- **Monica:** includes the line that patience never means staying in danger.
+- **Bakhita:** no description of the abuse she suffered; includes a line on getting help with trafficking. Trafficking words are left out of her search keywords.
+- **Molla:** pregnancy words are left out of her search keywords.
+- **Kateri:** penances are not presented as a model.
+- **Search:** all profile pages are already hidden from crisis searches.
+- **Today:** profiles awaiting specialist review are held from featuring (`todayHold`).

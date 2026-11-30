@@ -27,7 +27,7 @@ export const saintCollections: SaintCollection[] = [
     groups: [
       {
         title: "Holiness in everyday life",
-        slugs: ["carlo-acutis", "dominic-savio", "francisco-and-jacinta-marto", "chiara-badano", "stanislaus-kostka", "therese-of-lisieux", "pier-giorgio-frassati", "bernadette-soubirous"],
+        slugs: ["carlo-acutis", "dominic-savio", "francisco-and-jacinta-marto", "chiara-badano", "stanislaus-kostka", "therese-of-lisieux", "pier-giorgio-frassati", "bernadette-soubirous", "kateri-tekakwitha"],
       },
       {
         title: "Young martyrs",
@@ -55,29 +55,29 @@ export const saintCollections: SaintCollection[] = [
     intro: "Witnesses who gave their lives rather than deny Christ, from Jerusalem in the first century to Auschwitz in the twentieth, on every continent. Like Stephen, many died praying for the people who killed them.",
     groups: [
       {
-        slugs: ["stephen-first-martyr", "polycarp-of-smyrna", "perpetua-and-felicity", "thomas-more-and-john-fisher", "paul-miki-and-companions", "pedro-calungsod", "korean-martyrs", "uganda-martyrs", "jose-sanchez-del-rio", "maximilian-kolbe"],
+        slugs: ["stephen-first-martyr", "polycarp-of-smyrna", "perpetua-and-felicity", "thomas-more-and-john-fisher", "paul-miki-and-companions", "pedro-calungsod", "korean-martyrs", "uganda-martyrs", "jose-sanchez-del-rio", "maximilian-kolbe", "teresa-benedicta-of-the-cross"],
       },
     ],
   },
   {
     id: "doctors",
     title: "Doctors of the Church",
-    intro: "Saints whose teaching the Church holds up for everyone. There are 38; these are the first profiles.",
-    groups: [{ slugs: ["augustine-of-hippo", "thomas-aquinas", "catherine-of-siena", "teresa-of-avila", "therese-of-lisieux"] }],
+    intro: "Saints whose teaching the Church holds up for everyone. There are 38; six have profiles here.",
+    groups: [{ slugs: ["augustine-of-hippo", "thomas-aquinas", "catherine-of-siena", "teresa-of-avila", "therese-of-lisieux", "john-henry-newman"] }],
   },
   {
     id: "history",
     title: "Saints Throughout History",
     search: ["saints throughout history", "saints in history", "medieval saints", "early saints"],
-    intro: "Holy men, women and young people from the early Church to the nineteenth century, in order.",
-    groups: [{ slugs: ["augustine-of-hippo", "francis-of-assisi", "thomas-aquinas", "catherine-of-siena", "teresa-of-avila", "stanislaus-kostka", "dominic-savio", "bernadette-soubirous"] }],
+    intro: "Holy men, women and young people from the Gospels to the nineteenth century, in order of birth.",
+    groups: [{ slugs: ["joseph-husband-of-mary", "monica", "augustine-of-hippo", "isidore-the-farmer", "francis-of-assisi", "thomas-aquinas", "catherine-of-siena", "juan-diego", "teresa-of-avila", "stanislaus-kostka", "martin-de-porres", "kateri-tekakwitha", "elizabeth-ann-seton", "john-henry-newman", "frederic-ozanam", "louis-and-zelie-martin", "dominic-savio", "bernadette-soubirous"] }],
   },
   {
     id: "modern",
     title: "Modern Saints",
     search: ["modern saints", "recent saints", "new saints", "20th century saints", "saints of today"],
     intro: "Saints of the last 130 years, some of whom people alive today remember.",
-    groups: [{ slugs: ["therese-of-lisieux", "francisco-and-jacinta-marto", "pier-giorgio-frassati", "maximilian-kolbe", "chiara-badano", "teresa-of-calcutta", "carlo-acutis"] }],
+    groups: [{ slugs: ["josephine-bakhita", "therese-of-lisieux", "francisco-and-jacinta-marto", "pier-giorgio-frassati", "maximilian-kolbe", "teresa-benedicta-of-the-cross", "chiara-badano", "teresa-of-calcutta", "gianna-beretta-molla", "carlo-acutis"] }],
   },
 ];
 

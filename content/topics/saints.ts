@@ -1300,4 +1300,640 @@ const doctorsAndOthers: Topic[] = [
   },
 ];
 
-export const saintProfiles: Topic[] = [...young, ...martyrs, ...doctorsAndOthers];
+// DL4 (Saint of the Day, 2026-11): thirteen profiles chosen for married people, parents, workers, converts and lay
+// people (docs/saint-of-the-day-plan.md). The V1 ceiling is 37 profiles. Sources and uncertainties are listed in
+// docs/evidence/saints.md (DL4 section). Profiles marked there as awaiting specialist review are not featured on
+// Today until that review is done (content/today.ts, todayHold).
+const everydayLife: Topic[] = [
+  {
+    slug: "joseph-husband-of-mary",
+    title: "St. Joseph",
+    question: "Who was St. Joseph?",
+    alsoKnownAs: ["Joseph of Nazareth", "St. Joseph the Worker", "Husband of Mary", "Foster father of Jesus"],
+    category: cat,
+    keywords: ["Joseph", "St. Joseph", "Saint Joseph", "Joseph of Nazareth", "Joseph the Worker", "carpenter", "foster father", "father of Jesus", "husband of Mary", "spouse of Mary", "Holy Family", "patron of the Church", "patron of workers", "fathers", "saint for fathers", "work", "Patris Corde"],
+    summary:
+      "Joseph of Nazareth was the husband of the Virgin Mary and the foster father of Jesus. The Gospels show him as a just man who listened to God, protected Mary and the child, and worked with his hands. He says not a word in the Gospels; he is remembered for what he did. The Church honors him as Patron of the Universal Church.",
+    explanation: [
+      "What the Gospels say: Joseph appears in the Gospels of Matthew and Luke. He was descended from King David and lived in Nazareth. Engaged to Mary, he learned she was with child; Matthew calls him “a righteous man” who did not want to expose her to shame, and who, after a dream in which an angel spoke to him, took Mary into his home (Matthew 1:18–25).",
+      "Protector of the Holy Family: Joseph took Mary to Bethlehem, where Jesus was born. Warned again in a dream, he took the child and his mother to Egypt to escape King Herod, and later brought them back to Nazareth (Matthew 2:13–23). With Mary he presented Jesus in the Temple, and searched for him anxiously when, at twelve, he stayed behind in Jerusalem (Luke 2:22–52).",
+      "A worker: the people of Nazareth called Jesus “the carpenter's son” (Matthew 13:55). The Greek word means a craftsman who worked with wood or stone. Jesus grew up in a working family and learned a trade.",
+      "What is not known: the Gospels do not say when Joseph died. He is not mentioned during Jesus' public ministry, and many Christians have concluded that he died before it began. Later stories about his age and his life come from writings outside the Bible and are not history.",
+      "Why the Church honors him: Bl. Pius IX proclaimed him Patron of the Catholic Church in 1870. Pope Pius XII proposed him as a model for workers and instituted the memorial of St. Joseph the Worker on May 1. St. John Paul II wrote about him in Redemptoris Custos (1989), and Pope Francis in Patris Corde (2020).",
+    ],
+    teaching: {
+      catechism: [
+        { paragraphs: "2427", url: ccc("__P8D") },
+        { paragraphs: "2221–2231", url: ccc("__P7U") },
+      ],
+      scripture: [
+        { passage: "Matthew 1:18–25", url: bible("matthew/1") },
+        { passage: "Matthew 2:13–23", url: bible("matthew/2") },
+        { passage: "Luke 2:41–52", url: bible("luke/2") },
+      ],
+      documents: ["patris-corde", "redemptoris-custos"],
+    },
+    resources: [],
+    related: ["who-is-mary", "monica", "isidore-the-farmer", "louis-and-zelie-martin", "daily-spiritual-life", "discovering-your-vocation"],
+    profile: {
+      status: "Saint",
+      lived: "1st century; dates unknown",
+      region: "Nazareth, Galilee",
+      era: "New Testament",
+      vocation: "Carpenter or builder; husband of Mary and foster father of Jesus",
+      feast: "March 19 (solemnity); May 1 (St. Joseph the Worker)",
+      honored: "Honored from the early centuries; proclaimed Patron of the Catholic Church by Bl. Pius IX in 1870",
+      patronage: "Patron of the Catholic Church (Bl. Pius IX, 1870); proposed as patron of workers by Pius XII, as Pope Francis recalls in Patris Corde",
+      history:
+        "Everything certain about Joseph comes from the Gospels of Matthew and Luke. Later writings, such as the second-century Protoevangelium of James, add details (for example, that he was an elderly widower) that are not history and that the Church has never taught as fact.",
+      lessons: [
+        "Listening and acting. Joseph does not speak in the Gospels, but each time God made his will known, he got up and did it. Holiness is often quiet: doing the next right thing faithfully.",
+        "Fatherhood as care. Joseph protected Mary and Jesus, worked to provide for them and taught Jesus a trade. Pope Francis calls him a father “in the shadows”: love that serves without seeking attention.",
+        "Work has dignity. Jesus grew up in a working family. Whatever your work, done with honesty and care, it can be offered to God.",
+      ],
+    },
+  },
+  {
+    slug: "monica",
+    title: "St. Monica",
+    question: "Who was St. Monica?",
+    alsoKnownAs: ["Monica of Hippo", "Monica of Tagaste", "Mother of St. Augustine"],
+    category: cat,
+    keywords: ["Monica", "St. Monica", "Saint Monica", "mother of Augustine", "Augustine's mother", "Tagaste", "Ostia", "Patricius", "persevering prayer", "praying for children", "praying for my son", "praying for my daughter", "children who left the Church", "saint for mothers", "patience", "tears"],
+    summary:
+      "Monica was a North African Christian wife and mother of the fourth century, and the mother of St. Augustine. Through years of difficulty, in her marriage and with her son's choices, she kept praying. Augustine, who became one of the Church's greatest teachers, said he owed his faith to her prayers and tears.",
+    explanation: [
+      "Family: Monica was born into a Christian family in Tagaste, in North Africa (today Souk Ahras, in Algeria), around 331. She married Patricius, who was not a Christian. Augustine describes his father as kind but quick-tempered, and says that his mother bore the difficulties of the marriage with patience. Patricius was baptized not long before he died, around 371.",
+      "Her son: Monica had at least three children. Her eldest, Augustine, was gifted and restless. As a young man he lived with a woman he did not marry, had a son with her, and joined the Manichees, a religious movement opposed to the Church. Monica grieved, prayed and asked others to pray. Augustine records that a bishop told her that “the son of these tears” could not be lost.",
+      "Milan: when Augustine went to Italy, Monica followed him. In Milan, under the preaching of St. Ambrose, Augustine turned to Christ, and he was baptized at the Easter Vigil of 387, with his son Adeodatus.",
+      "Ostia: that year, as the family waited at the port of Ostia to sail home to Africa, Monica and Augustine spoke together about the life of heaven, a conversation he describes in the Confessions. Days later she fell ill. She asked to be remembered at the altar, wherever her sons might be, and died at 56.",
+      "Why the Church honors her: she was honored as a saint in the early Church, through the Confessions, which have been read ever since. Her memorial is kept on August 27, the day before her son's.",
+    ],
+    teaching: {
+      catechism: [
+        { paragraphs: "2742–2745", url: ccc("__P9S") },
+        { paragraphs: "1655–1658", url: ccc("__P56") },
+      ],
+      scripture: [
+        { passage: "Luke 18:1–8", url: bible("luke/18") },
+        { passage: "Luke 15:11–32", url: bible("luke/15") },
+      ],
+      documents: ["angelus-monica-augustine-2006"],
+    },
+    resources: ["augustine-confessions-9"],
+    related: ["augustine-of-hippo", "unanswered-prayer", "telling-family", "catholic-funerals-and-grief", "praying-to-saints", "louis-and-zelie-martin"],
+    profile: {
+      status: "Saint",
+      lived: "c. 331–387",
+      region: "North Africa (today Algeria); died at Ostia, Italy",
+      era: "Early Church",
+      vocation: "Wife and mother",
+      feast: "August 27",
+      honored: "Honored as a saint since the early Church (before the modern process of canonization)",
+      history:
+        "Nearly everything known about Monica comes from her son's Confessions, written about ten years after her death, especially Book IX. It is a son's loving portrait, not a full biography. Her age at death (56) and the year (387) come from that book; her year of birth is calculated from them.",
+      lessons: [
+        "Keep praying. Monica prayed for her son for many years without seeing an answer. Prayer for someone you love is never wasted, even when nothing seems to change. See “Why doesn't God answer my prayers?”",
+        "Patience is not the same as putting up with harm. Monica bore a difficult marriage patiently. The Church never asks anyone to stay where they or their children are in danger: if someone at home is hurting you, reaching out for help and safety is the right thing to do.",
+        "Love lets go. Monica followed Augustine, but in the end it was God, not she, who changed his heart. Parents can love, pray and hope for their children while respecting that each person must answer God freely.",
+      ],
+      words: [
+        { text: "Lay this body anywhere, let not the care for it trouble you at all. This only I ask, that you will remember me at the Lord's altar, wherever you be.", source: "Her words before her death, as recorded by St. Augustine, Confessions IX.11 (translated by J. G. Pilkington, 1876)" },
+      ],
+    },
+  },
+  {
+    slug: "elizabeth-ann-seton",
+    title: "St. Elizabeth Ann Seton",
+    question: "Who was St. Elizabeth Ann Seton?",
+    alsoKnownAs: ["Mother Seton", "Elizabeth Ann Bayley Seton", "Elizabeth Seton"],
+    category: cat,
+    keywords: ["Elizabeth Ann Seton", "Mother Seton", "Seton", "Elizabeth Seton", "first American-born saint", "American saint", "United States saint", "New York", "Emmitsburg", "Maryland", "Baltimore", "Sisters of Charity", "Catholic schools", "widow", "single mother", "convert", "Episcopalian convert", "saint for mothers"],
+    summary:
+      "Elizabeth Ann Seton was a New York wife and mother of five who was widowed at 29, became a Catholic, and founded the Sisters of Charity of St. Joseph in Emmitsburg, Maryland, the first community of religious sisters founded in the United States. Her sisters' free school for girls helped begin Catholic education in America. In 1975 she became the first saint born in the United States.",
+    explanation: [
+      "Family: Elizabeth Ann Bayley was born in New York City on 28 August 1774 and raised in the Episcopal Church. Her mother died when she was a small child. In 1794 she married William Seton, a merchant, and they had five children. She cared for the poor with other women of New York society.",
+      "Loss: William's business failed and he became ill with tuberculosis. In 1803 the family sailed to Italy, hoping the climate would help him, but he died at Livorno in December 1803. Elizabeth was a widow at 29, with five children.",
+      "Conversion: in Italy she stayed with the Filicchi family, friends and business partners of her husband. Their faith, and the Mass, drew her to the Catholic Church. Back in New York she was received into the Church in March 1805, at the cost of friendships and family support.",
+      "A new community: in 1808 she moved to Baltimore and opened a school. In 1809, with other women, she founded the Sisters of Charity of St. Joseph in Emmitsburg, Maryland, where they opened a free school for girls, while she went on raising her own children. She died in Emmitsburg on 4 January 1821, aged 46.",
+      "Why the Church honors her: St. John XXIII beatified her in 1963, and St. Paul VI canonized her on 14 September 1975.",
+    ],
+    teaching: {
+      catechism: [
+        { paragraphs: "1427–1429", url: ccc("__P49") },
+        { paragraphs: "2221–2231", url: ccc("__P7U") },
+      ],
+      scripture: [
+        { passage: "Psalm 23", url: bible("psalms/23") },
+        { passage: "Matthew 19:13–15", url: bible("matthew/19") },
+      ],
+    },
+    resources: ["vn-elizabeth-ann-seton"],
+    related: ["how-to-become-catholic", "telling-family", "coping-with-grief", "real-presence", "john-henry-newman", "teresa-of-calcutta"],
+    profile: {
+      status: "Saint",
+      lived: "1774–1821",
+      region: "United States (New York and Maryland)",
+      era: "Modern (early 19th century)",
+      vocation: "Wife, mother and widow; founder of the Sisters of Charity of St. Joseph",
+      feast: "January 4 (memorial in the United States)",
+      honored: "Beatified 17 March 1963 by St. John XXIII; canonized 14 September 1975 by St. Paul VI",
+      history:
+        "Her life is well documented in her own letters and journals and in the records of her community. She is often called the founder of Catholic schools in America; it is fairer to say that her sisters' school at Emmitsburg was one of the first, and a model for many others.",
+      lessons: [
+        "God in the middle of loss. Elizabeth lost her mother as a child, then her husband, her income and later two of her daughters. Her faith did not take away the grief; it gave her a way to carry it. See “Coping with grief.”",
+        "Following your conscience. Becoming Catholic cost her friends and family support. Coming into the Church can still be hard for families; she shows how to follow God with courage and charity.",
+        "Mothering and serving. Elizabeth founded a religious community while raising her own children. God's call does not wait until life is tidy.",
+      ],
+    },
+  },
+  {
+    slug: "louis-and-zelie-martin",
+    title: "Sts. Louis and Zélie Martin",
+    question: "Who were Sts. Louis and Zélie Martin?",
+    alsoKnownAs: ["Parents of St. Thérèse", "Louis Martin and Zélie Guérin", "The Martin family"],
+    category: cat,
+    keywords: ["Louis Martin", "Zelie Martin", "Zélie Martin", "Zelie Guerin", "Zélie Guérin", "Martin family", "parents of Therese", "married saints", "married couple saints", "saint couple", "Catholic marriage", "husband and wife", "parents", "saints for parents", "watchmaker", "lacemaker", "Alençon", "Alencon", "loss of a child", "Lisieux"],
+    summary:
+      "Louis Martin, a watchmaker, and Zélie Guérin, a lacemaker, were a married couple in nineteenth-century France and the parents of St. Thérèse of Lisieux. They worked, raised their daughters in faith and charity, and grieved the deaths of four of their nine children. In 2015 they became the first married couple canonized together.",
+    explanation: [
+      "Two callings: each of them first thought of religious life, and each was turned away. They met in Alençon, in Normandy, and married on 13 July 1858.",
+      "Family and work: Louis ran a watch and jewellery shop; Zélie ran a successful business making Alençon lace, and in 1870 Louis left his own trade to help her. They had nine children. Four died as babies or young children. The five daughters who survived all became religious sisters, among them the youngest, Thérèse.",
+      "A Christian home: Pope Francis said at their canonization that they practised Christian service in the family, creating day by day an environment of faith and love. They prayed together, went to Mass, cared for the poor, and kept Sunday as a day of rest.",
+      "Illness and death: Zélie died of cancer in 1877, at 45, when Thérèse was four. Louis moved with his daughters to Lisieux. In his last years he suffered strokes and a long illness that affected his mind, and he died in 1894.",
+      "Why the Church honors them: they were beatified together in 2008 and canonized together by Pope Francis on 18 October 2015.",
+    ],
+    teaching: {
+      catechism: [
+        { paragraphs: "1655–1658", url: ccc("__P56") },
+        { paragraphs: "2221–2231", url: ccc("__P7U") },
+      ],
+      scripture: [
+        { passage: "Tobit 8:4–8", url: bible("tobit/8") },
+        { passage: "Ephesians 5:21–33", url: bible("ephesians/5") },
+      ],
+      documents: ["homily-canonization-martins"],
+    },
+    resources: ["ds-louis-and-zelie-martin"],
+    related: ["therese-of-lisieux", "marriage-sacrament", "discovering-your-vocation", "coping-with-grief", "joseph-husband-of-mary", "gianna-beretta-molla"],
+    profile: {
+      status: "Saint",
+      lived: "Louis Martin 1823–1894; Zélie Guérin 1831–1877",
+      region: "France (Normandy)",
+      era: "Modern (19th century)",
+      vocation: "A married couple: a watchmaker and a lacemaker, and parents",
+      feast: "Not on the U.S. calendar. The Dicastery lists July 29 (Louis) and August 28 (Zélie), the days of their deaths",
+      honored: "Beatified 19 October 2008 under Pope Benedict XVI; canonized together 18 October 2015 by Pope Francis",
+      history:
+        "Their lives are well documented by their letters, especially Zélie's, and by their daughters' memories, including Thérèse's Story of a Soul. Thérèse wrote about her parents with great love; her account is a daughter's, not a neutral biography.",
+      lessons: [
+        "Holiness in marriage. Louis and Zélie became saints as a married couple: in their work, their home, their love for each other and their children. Marriage itself can be a path to God.",
+        "Faith through loss. They buried four children. Their letters show grief and faith together. If you have lost a child, you are not alone, and your grief is not a lack of faith.",
+        "Love when illness comes. Louis's last years were marked by an illness that affected his mind. His family went on loving him. Illness, including mental illness, never takes away a person's dignity.",
+      ],
+      people: [
+        {
+          id: "louis-martin",
+          name: "St. Louis Martin",
+          alsoKnownAs: ["Louis Martin", "Louis-Joseph-Stanislas Martin"],
+          facts: "Born 22 August 1823, Bordeaux; died 29 July 1894, near Évreux · Watchmaker; husband and father",
+          story: [
+            "Louis Martin was born in Bordeaux on 22 August 1823, the son of an army officer. As a young man he asked to join the canons of the Great St. Bernard Hospice in the Alps, but was not accepted. He trained as a watchmaker and opened a watch and jewellery shop in Alençon.",
+            "After his marriage to Zélie in 1858 he helped her with her lace business, and in 1870 gave up his own trade to work with her. He was active in nightly Eucharistic adoration and in the Society of St. Vincent de Paul, founded by Bl. Frédéric Ozanam.",
+            "After Zélie's death in 1877 he moved with his five daughters to Lisieux, where he devoted himself to raising them. He supported Thérèse's wish to enter the Carmel young, and took her to Rome to ask Pope Leo XIII. From 1887 he suffered strokes and then an illness that affected his memory and mind, and spent three years in a hospital in Caen. He died on 29 July 1894, cared for by his daughter Céline.",
+          ],
+        },
+        {
+          id: "zelie-martin",
+          name: "St. Zélie Martin",
+          alsoKnownAs: ["Zélie Guérin", "Zelie Guerin", "Marie-Azélie Guérin"],
+          facts: "Born 23 December 1831, near Alençon; died 28 August 1877, Alençon · Lacemaker and businesswoman; wife and mother",
+          story: [
+            "Marie-Azélie Guérin, known as Zélie, was born on 23 December 1831 at Saint-Denis-sur-Sarthon, near Alençon. She hoped to join the Daughters of Charity of St. Vincent de Paul but was not accepted. She learned the craft of Alençon lace and ran her own small business, employing other women, and was considered an artist in her work.",
+            "She married Louis Martin on 13 July 1858. She longed for a large family, and they had nine children, four of whom died young. She raised her daughters with warmth and realism, and through the Franco-Prussian War of 1870, her own frequent ill health, and the deaths of her children.",
+            "In 1876 she learned that she had cancer. In June 1877 she went on pilgrimage to Lourdes with her three eldest daughters; she was not cured, but returned, her letters say, with a deeper trust in God. She died at home on 28 August 1877, aged 45, leaving five daughters, the youngest, Thérèse, only four.",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: "gianna-beretta-molla",
+    title: "St. Gianna Beretta Molla",
+    question: "Who was St. Gianna Beretta Molla?",
+    alsoKnownAs: ["Gianna Molla", "Gianna Beretta"],
+    category: cat,
+    keywords: ["Gianna Molla", "Gianna Beretta Molla", "Gianna", "Molla", "doctor saint", "physician", "pediatrician", "working mother", "saint for mothers", "wife and mother", "Catholic doctor", "medicine", "Magenta", "Mesero", "Milan", "Catholic Action", "skiing"],
+    summary:
+      "Gianna Beretta Molla was an Italian pediatrician, wife and mother, who loved her work, her family, the mountains and skiing. During her fourth pregnancy a serious illness was found; she asked her doctors to protect the life of her unborn child, and she died a week after her daughter was born, in 1962. She was canonized in 2004.",
+    explanation: [
+      "Family and faith: Gianna Beretta was born in Magenta, near Milan, on 4 October 1922, the tenth of thirteen children, in a devout family. As a young woman she was active in Catholic Action and in the St. Vincent de Paul Society, visiting the elderly and the poor.",
+      "A doctor: she graduated in medicine and surgery from the University of Pavia in 1949, opened a clinic at Mesero in 1950, and qualified as a pediatrician in 1952. She cared especially for mothers, children, the elderly and the poor, and saw her work as a mission.",
+      "Marriage: after praying about her vocation she married Pietro Molla, an engineer, on 24 September 1955. They had three children in four years. She combined motherhood and medicine, and loved skiing, climbing and music.",
+      "Her last pregnancy: in September 1961, early in her fourth pregnancy, a growth (a fibroma) was found in her uterus and surgery was needed. Knowing the risks, she asked the surgeon to protect the life of the child. The pregnancy continued. Before the birth she told her family that, if a choice had to be made, the child's life should come first. Her daughter, Gianna Emanuela, was born on 21 April 1962; despite every effort to save her, Gianna died on 28 April, aged 39.",
+      "Why the Church honors her: St. John Paul II beatified her in 1994 and canonized her on 16 May 2004. Her husband and children were present.",
+    ],
+    teaching: {
+      catechism: [
+        { paragraphs: "2258", url: ccc("__P7Y") },
+        { paragraphs: "1822", url: ccc("__P66") },
+      ],
+      scripture: [
+        { passage: "John 15:13", url: bible("john/15") },
+        { passage: "Psalm 139:13–16", url: bible("psalms/139") },
+      ],
+      documents: ["homily-canonization-molla"],
+    },
+    resources: ["ds-gianna-beretta-molla"],
+    related: ["human-life-dignity", "marriage-sacrament", "louis-and-zelie-martin", "discovering-your-vocation", "pier-giorgio-frassati"],
+    profile: {
+      status: "Saint",
+      lived: "1922–1962",
+      region: "Italy (Lombardy)",
+      era: "Modern (20th century)",
+      vocation: "Pediatrician; wife and mother",
+      feast: "April 28 (not on the U.S. calendar)",
+      honored: "Beatified 24 April 1994 and canonized 16 May 2004 by St. John Paul II",
+      history:
+        "Her life is recent and well documented by her husband, her letters and the official cause. Her choice was personal and generous. The Church honors her love; it does not teach that every mother facing a serious illness in pregnancy must make the same choice, and treatment needed to save a mother's life can be morally right even when it puts the child at risk. Anyone facing such a situation should be supported by good doctors and, if they wish, a priest.",
+      lessons: [
+        "Holiness at work and at home. Gianna was a busy doctor, a wife and a mother who also loved sport and the mountains. Holiness does not require leaving ordinary life; it is lived in it.",
+        "Work as service. She treated her patients, especially poor families, as a mission. Any work can be done as care for others.",
+        "Generous love. Her last choice was an act of love for her child. Most people are never asked for anything like it; everyone is asked for daily, generous love.",
+      ],
+    },
+  },
+  {
+    slug: "isidore-the-farmer",
+    title: "St. Isidore the Farmer",
+    question: "Who was St. Isidore the Farmer?",
+    alsoKnownAs: ["Isidore the Labourer", "Isidore the Laborer", "San Isidro Labrador", "Isidore of Madrid"],
+    category: cat,
+    keywords: ["Isidore the Farmer", "Isidore the Laborer", "Isidore the Labourer", "San Isidro", "Isidro Labrador", "farmer", "farm worker", "farmworker", "agriculture", "rural life", "saint for farmers", "saint for workers", "laborer", "Madrid", "Maria de la Cabeza", "prayer and work"],
+    summary:
+      "Isidore was a Spanish farm labourer of the twelfth century who worked the land near Madrid for a landowner. He was married, went to Mass before work, prayed as he worked and shared what little he had with the poor. Most stories about him are legends, but his life of prayer, work and charity made him one of the best-loved saints of rural people.",
+    explanation: [
+      "What is known: Isidore was born near Madrid around 1070 and worked as a hired farmhand on the estate of a landowner, traditionally named as Juan de Vargas. He was married to María, later venerated in Spain as Santa María de la Cabeza. According to tradition they had one son, who died young. Isidore died around 1130.",
+      "Prayer and work: the oldest account of his life says that he went to Mass every morning before work, prayed while he ploughed, and was generous to the poor, even sharing his meals.",
+      "Legends: many stories grew up around him, for example that angels ploughed his field while he prayed. They are legends, told to express a truth: that his prayer did not make him a worse worker, and that God was with him in his work.",
+      "Why the Church honors him: his tomb in Madrid became a place of pilgrimage. Pope Gregory XV canonized him on 12 March 1622, together with Sts. Ignatius of Loyola, Francis Xavier, Teresa of Ávila and Philip Neri. In the United States his optional memorial is kept on May 15.",
+    ],
+    teaching: {
+      catechism: [
+        { paragraphs: "2427", url: ccc("__P8D") },
+        { paragraphs: "2443–2448", url: ccc("__P8F") },
+      ],
+      scripture: [
+        { passage: "Psalm 128", url: bible("psalms/128") },
+        { passage: "Colossians 3:23–24", url: bible("colossians/3") },
+      ],
+    },
+    resources: ["ce-isidore-the-labourer"],
+    related: ["joseph-husband-of-mary", "daily-spiritual-life", "what-is-catholic-social-teaching", "martin-de-porres", "how-to-pray"],
+    profile: {
+      status: "Saint",
+      lived: "c. 1070–1130",
+      region: "Spain (near Madrid)",
+      era: "Middle Ages",
+      vocation: "Farm labourer; husband and father",
+      feast: "May 15 (optional memorial in the United States)",
+      honored: "Canonized 12 March 1622 by Pope Gregory XV",
+      history:
+        "Very little is documented. The oldest account of his life was written more than a century after his death, and much of it is legend. His work, his marriage, his prayer and his charity are what tradition consistently remembers; the miracle stories should be read as legends.",
+      lessons: [
+        "Pray in the middle of work. Isidore prayed as he worked. A short prayer at the start of the day, or while working, can turn ordinary labour into time with God.",
+        "Ordinary work matters. He was not famous or educated; he worked the land for someone else. God sees and values every honest job.",
+        "Share what you have. Even with little, Isidore gave to people poorer than himself.",
+      ],
+    },
+  },
+  {
+    slug: "juan-diego",
+    title: "St. Juan Diego",
+    question: "Who was St. Juan Diego?",
+    alsoKnownAs: ["Juan Diego Cuauhtlatoatzin", "Cuauhtlatoatzin"],
+    category: cat,
+    keywords: ["Juan Diego", "Juan Diego Cuauhtlatoatzin", "Cuauhtlatoatzin", "Our Lady of Guadalupe", "Guadalupe", "Tepeyac", "tilma", "Mexico", "Mexican saint", "Indigenous saint", "Nahua", "Aztec", "Zumárraga", "lay saint", "December 12", "Virgen de Guadalupe"],
+    summary:
+      "Juan Diego Cuauhtlatoatzin was an Indigenous layman of Mexico. According to the Church's tradition, in December 1531 the Virgin Mary appeared to him on the hill of Tepeyac and asked for a church to be built there: Our Lady of Guadalupe. He spent the rest of his life caring for the small shrine and its pilgrims. He was canonized in 2002, the first Indigenous saint of the Americas.",
+    explanation: [
+      "Life: according to the account presented for his canonization, he was born around 1474 and given the name Cuauhtlatoatzin, “the one who speaks like an eagle.” As an adult, married, he was baptized by Franciscan missionaries with his wife, María Lucía, who died in 1529.",
+      "Tepeyac: in December 1531, the tradition says, Mary appeared to him on the hill of Tepeyac, near Mexico City, speaking his own language, and asked him to tell the bishop, Juan de Zumárraga, to build a church there. The bishop asked for a sign. Juan Diego gathered flowers on the hill in winter and carried them to the bishop in his cloak (tilma); when he opened it, the image of Our Lady of Guadalupe was on the cloth.",
+      "Caring for the shrine: he left his home and lived in a small house beside the chapel, caring for it and welcoming pilgrims, in prayer and poverty. He died in 1548.",
+      "Why the Church honors him: St. John Paul II beatified him in 1990 and canonized him in Mexico City on 31 July 2002, calling him a model of humility. The Basilica of Our Lady of Guadalupe is one of the most visited Marian shrines in the world.",
+    ],
+    teaching: {
+      catechism: [
+        { paragraphs: "971", url: ccc("__P2C") },
+        { paragraphs: "2683", url: ccc("__P9H") },
+      ],
+      scripture: [
+        { passage: "Luke 1:46–55", url: bible("luke/1") },
+        { passage: "Matthew 11:25", url: bible("matthew/11") },
+      ],
+      documents: ["homily-canonization-juan-diego"],
+    },
+    resources: ["ds-juan-diego"],
+    related: ["who-is-mary", "why-honor-mary", "the-rosary", "kateri-tekakwitha", "bernadette-soubirous", "francisco-and-jacinta-marto"],
+    profile: {
+      status: "Saint",
+      lived: "c. 1474–1548",
+      region: "Mexico",
+      era: "16th century",
+      vocation: "Indigenous layman; husband, later widower; caretaker of the shrine at Tepeyac",
+      feast: "December 9",
+      honored: "Beatified 6 May 1990 and canonized 31 July 2002 by St. John Paul II",
+      history:
+        "The main account, the Nican Mopohua, written in Nahuatl, was published in 1649, more than a century after the events. Some historians have questioned how much of the story is historical, and even whether Juan Diego existed; before his canonization the Church set up a historical commission, which concluded that he did. The apparitions at Guadalupe are an approved private revelation: they add nothing to the faith, and no Catholic is required to believe in them.",
+      lessons: [
+        "God chooses the humble. Juan Diego called himself small and unimportant; Mary chose him anyway, and sent him to the bishop. Your voice matters to God.",
+        "Faith in your own language and culture. The tradition remembers Mary speaking to him in his own language and appearing as one of his people. The Gospel belongs to every people.",
+        "Persevere when you are not believed. When the bishop asked for proof, Juan Diego went back. Faithfulness is often quiet persistence.",
+      ],
+    },
+  },
+  {
+    slug: "kateri-tekakwitha",
+    title: "St. Kateri Tekakwitha",
+    question: "Who was St. Kateri Tekakwitha?",
+    alsoKnownAs: ["Kateri Tekakwitha", "Catherine Tekakwitha", "Lily of the Mohawks"],
+    category: cat,
+    keywords: ["Kateri Tekakwitha", "Kateri", "Tekakwitha", "Catherine Tekakwitha", "Mohawk", "Kanien'kehá:ka", "Algonquin", "Native American saint", "Indigenous saint", "First Nations", "Haudenosaunee", "Iroquois", "Kahnawake", "Auriesville", "Fonda", "New York", "Canada", "young convert", "Lily of the Mohawks"],
+    summary:
+      "Kateri Tekakwitha was a young Mohawk woman who became a Christian in what is now New York State, then moved to a Christian Indigenous community near Montreal, where she lived a life of prayer, work and charity and died at 24, in 1680. In 2012 she became the first Indigenous saint from the United States and Canada.",
+    explanation: [
+      "Childhood: Kateri was born in 1656 at Ossernenon (near today's Auriesville, New York), the daughter of a Mohawk father and a Christian Algonquin mother. When she was about four, smallpox killed her parents and her little brother. She survived, with scars on her face and weakened eyesight, and was raised by relatives.",
+      "Becoming a Christian: she met Jesuit missionaries as a girl, and as a young woman asked to be baptized. She was baptized on Easter Sunday 1676, at about 20, and given the name Kateri (Catherine). Her choice was not accepted by everyone around her, and she faced pressure, including to marry.",
+      "Kahnawake: in 1677 she made the long and dangerous journey to the Christian Indigenous community of Kahnawake, near Montreal. There she received her First Communion, prayed, worked, and cared for the sick and the elderly. She chose not to marry, giving her life to God.",
+      "Death: her health was always fragile. She died on 17 April 1680, aged about 24.",
+      "Why the Church honors her: St. John Paul II beatified her in 1980, and Pope Benedict XVI canonized her on 21 October 2012. In the United States her memorial is kept on July 14.",
+    ],
+    teaching: {
+      catechism: [
+        { paragraphs: "1213", url: ccc("__P3G") },
+        { paragraphs: "2013", url: ccc("__P71") },
+      ],
+      scripture: [
+        { passage: "Romans 8:35–39", url: bible("romans/8") },
+        { passage: "Matthew 13:44–46", url: bible("matthew/13") },
+      ],
+      documents: ["homily-canonization-calungsod"],
+    },
+    resources: ["ds-kateri-tekakwitha"],
+    related: ["juan-diego", "how-to-become-catholic", "real-presence", "pedro-calungsod", "chiara-badano"],
+    profile: {
+      status: "Saint",
+      lived: "1656–1680",
+      ageAtDeath: "24",
+      region: "New York and Canada (Mohawk and Algonquin)",
+      era: "17th century",
+      vocation: "Laywoman",
+      young: true,
+      feast: "July 14 in the United States (April 17 in the Roman Martyrology)",
+      honored: "Beatified 22 June 1980 by St. John Paul II; canonized 21 October 2012 by Pope Benedict XVI",
+      history:
+        "Her life was written by two Jesuit missionaries who knew her, Claude Chauchetière and Pierre Cholenec, in the language and outlook of seventeenth-century Europeans. They describe harsh penances, which were not uncommon in that time and are not something to imitate. Her story belongs to a painful history of colonization, war and disease for Indigenous peoples, and Indigenous Catholics and communities today hold a range of views about that history. This page tells her story with respect for her people and culture.",
+      lessons: [
+        "Your faith is your own. Kateri chose Christ freely, as a young woman, even when people around her did not understand. Faith grows when it is truly yours.",
+        "Holiness in a small life. She did ordinary work, cared for others and prayed. She was never famous in her lifetime.",
+        "Living with what life has left you. Kateri lost her parents and carried the marks of illness all her life. God saw her as beautiful and beloved.",
+      ],
+    },
+  },
+  {
+    slug: "martin-de-porres",
+    title: "St. Martin de Porres",
+    question: "Who was St. Martin de Porres?",
+    alsoKnownAs: ["Martín de Porres", "Martin of Porres", "San Martín de Porres", "Martin of Charity"],
+    category: cat,
+    keywords: ["Martin de Porres", "Martín de Porres", "Martin of Porres", "San Martin de Porres", "Lima", "Peru", "Peruvian saint", "Dominican brother", "lay brother", "barber", "healer", "care for the sick", "the poor", "mixed race", "Afro-Peruvian", "racism", "humility", "Rose of Lima"],
+    summary:
+      "Martin de Porres was a Dominican brother in Lima, Peru, the son of a Spanish nobleman and a freed Black woman. Because he was of mixed race he was at first admitted only to the lowest place in the community. He spent his life caring for the sick and the poor, with medicine he had learned as a barber-surgeon, and with great humility. He died in 1639 and was canonized in 1962.",
+    explanation: [
+      "Childhood: Martín was born in Lima on 9 December 1579, the son of Juan de Porres, a Spanish nobleman, and Ana Velázquez, a freed Black woman. His father did not at first acknowledge him, and he grew up poor, facing the prejudice of a society that ranked people by race.",
+      "A trade: as a boy he was apprenticed to a barber-surgeon, who in those days cut hair, treated wounds and gave medicines. The skills he learned became his way of caring for others.",
+      "The Dominicans: he asked to join the Dominican priory of the Holy Rosary in Lima. Because of his race, he was first accepted only as a lay helper; later he was received as a brother. He worked as a barber, nurse and infirmarian, cared for the sick in the priory and the city, and gave food and help to the poor, to enslaved Africans and to anyone in need.",
+      "Prayer and humility: he spent long hours in prayer, especially before the Eucharist, and treated everyone, whatever their status, with the same love. He died in Lima on 3 November 1639.",
+      "Why the Church honors him: Pope Gregory XVI beatified him in 1837, and St. John XXIII canonized him on 6 May 1962.",
+    ],
+    teaching: {
+      catechism: [
+        { paragraphs: "2443–2448", url: ccc("__P8F") },
+        { paragraphs: "1822", url: ccc("__P66") },
+      ],
+      scripture: [
+        { passage: "Matthew 25:35–40", url: bible("matthew/25") },
+        { passage: "Galatians 3:28", url: bible("galatians/3") },
+      ],
+    },
+    resources: ["ds-martin-de-porres"],
+    related: ["human-life-dignity", "what-is-catholic-social-teaching", "anointing-of-the-sick", "teresa-of-calcutta", "isidore-the-farmer", "francis-of-assisi"],
+    profile: {
+      status: "Saint",
+      lived: "1579–1639",
+      region: "Peru (Lima)",
+      era: "17th century",
+      vocation: "Dominican lay brother; barber-surgeon and infirmarian",
+      feast: "November 3",
+      honored: "Beatified 29 October 1837 by Pope Gregory XVI; canonized 6 May 1962 by St. John XXIII",
+      history:
+        "His life is documented in testimonies collected for his cause soon after his death. Many miracle stories are told about him; this page keeps to his documented life. The racism he faced was real and was part of the society and the Church of his time; the Church honors his love, not the injustice he suffered.",
+      lessons: [
+        "Every person has the same dignity. Martin was looked down on for his race, and he looked down on no one. Prejudice is a sin against people made in God's image.",
+        "Care for the body is care for Christ. He nursed the sick and fed the hungry, seeing Christ in each one (Matthew 25:40).",
+        "Humble work. He did the jobs no one wanted, with joy. No work done with love is beneath anyone.",
+      ],
+    },
+  },
+  {
+    slug: "josephine-bakhita",
+    title: "St. Josephine Bakhita",
+    question: "Who was St. Josephine Bakhita?",
+    alsoKnownAs: ["Bakhita", "Giuseppina Bakhita", "Mother Moretta"],
+    category: cat,
+    keywords: ["Josephine Bakhita", "Bakhita", "Giuseppina Bakhita", "Sudan", "Sudanese saint", "Darfur", "African saint", "Canossian Sisters", "Schio", "Venice", "freedom", "forgiveness", "hope", "Spe Salvi", "convert", "religious sister"],
+    summary:
+      "Josephine Bakhita was born in Darfur, in Sudan. As a child she was kidnapped and enslaved, and suffered greatly. Brought to Italy, she came to know God, was baptized, won her freedom and became a Canossian sister, serving with gentleness for fifty years. She died in 1947 and was canonized in 2000. Pope Benedict XVI held her up as a witness of Christian hope.",
+    explanation: [
+      "Childhood and enslavement: she was born around 1869 in a village in Darfur. As a young child she was kidnapped by slave traders and sold several times. She suffered cruelty that marked her body and memory for life. The name Bakhita, “fortunate,” was given to her by her captors; she never remembered her own.",
+      "Italy: in 1882 she was bought by the Italian consul in Khartoum, who treated her kindly, and she came to Italy, where she worked for a family as a nanny. Placed for a time with the Canossian Sisters in Venice, she learned about the God she said she had felt in her heart since childhood.",
+      "Freedom and baptism: she was baptized on 9 January 1890, taking the name Josephine. When the family wanted to take her back to Africa, she asked to stay; an Italian court recognized that she was free. In 1896 she made her vows as a Canossian sister.",
+      "Fifty years at Schio: in the convent at Schio, near Vicenza, she cooked, sewed, embroidered and kept the door, and was loved by the children and the town for her kindness and her smile. In old age and illness she said she wanted whatever “the Master” wanted. She died on 8 February 1947.",
+      "Why the Church honors her: St. John Paul II beatified her in 1992 and canonized her on 1 October 2000. Pope Benedict XVI wrote about her in his encyclical on hope, Spe Salvi (2007).",
+    ],
+    teaching: {
+      catechism: [
+        { paragraphs: "1822", url: ccc("__P66") },
+        { paragraphs: "2258", url: ccc("__P7Y") },
+      ],
+      scripture: [
+        { passage: "Galatians 5:1", url: bible("galatians/5") },
+        { passage: "Romans 8:14–17", url: bible("romans/8") },
+      ],
+      documents: ["spe-salvi", "homily-canonization-bakhita"],
+    },
+    resources: ["ds-josephine-bakhita"],
+    related: ["human-life-dignity", "forgiving-someone-who-hurt-you", "how-to-become-catholic", "teresa-of-calcutta", "martin-de-porres"],
+    profile: {
+      status: "Saint",
+      lived: "c. 1869–1947",
+      region: "Sudan and Italy",
+      era: "Modern (19th–20th century)",
+      vocation: "Canossian religious sister",
+      feast: "February 8",
+      honored: "Beatified 17 May 1992 and canonized 1 October 2000 by St. John Paul II",
+      history:
+        "Her life is documented by her own account, dictated in 1910, and by the testimony of her sisters. Her year of birth and her age when she was taken are uncertain (sources say seven or nine). This page does not describe what was done to her; it tells the story of her freedom and her faith.",
+      lessons: [
+        "You are loved. Pope Benedict XVI wrote that Bakhita came to know that God knew her and loved her, and that this hope set her free. No one's past decides their worth before God.",
+        "Freedom and dignity. What was done to Bakhita was a grave evil. The Church condemns every form of slavery and trafficking. If you or someone you know is being forced, controlled or exploited, reaching out for help is right and brave.",
+        "Gentleness after suffering. Bakhita spent her life serving others with kindness. Healing takes time, and it is never a duty to pretend that harm did not happen.",
+      ],
+    },
+  },
+  {
+    slug: "teresa-benedicta-of-the-cross",
+    title: "St. Teresa Benedicta of the Cross (Edith Stein)",
+    question: "Who was St. Teresa Benedicta of the Cross (Edith Stein)?",
+    alsoKnownAs: ["Edith Stein", "Teresa Benedicta of the Cross", "Sister Teresa Benedicta"],
+    category: cat,
+    keywords: ["Edith Stein", "Stein", "Teresa Benedicta of the Cross", "Teresia Benedicta", "Carmelite", "philosopher", "phenomenology", "Husserl", "Jewish convert", "Jewish heritage", "Shoah", "Holocaust", "Echt", "Cologne", "Breslau", "Wrocław", "co-patroness of Europe", "women in the Church", "teacher", "convert"],
+    summary:
+      "Edith Stein was a German philosopher born into a Jewish family. After years as an atheist she became a Catholic in 1922, taught and wrote, and in 1933 entered the Carmelite convent in Cologne as Sister Teresa Benedicta of the Cross. Because she was Jewish, she was deported by the Nazis from the Netherlands with her sister Rosa and murdered at Auschwitz in August 1942. She was canonized in 1998.",
+    explanation: [
+      "A Jewish family: Edith Stein was born on 12 October 1891 in Breslau (today Wrocław, Poland), the youngest of eleven children of a Jewish family, on the Day of Atonement, Yom Kippur. Her father died when she was a toddler, and her mother, a devout woman, ran the family business. As a teenager Edith stopped praying and called herself an atheist.",
+      "A philosopher: she studied philosophy with Edmund Husserl at Göttingen and Freiburg, completed her doctorate, and served as a volunteer nurse during the First World War. As a woman she was refused the university posts her work deserved.",
+      "Conversion: through friends, and through reading the autobiography of St. Teresa of Ávila, she came to faith in Christ. She was baptized on 1 January 1922. For years she taught at a Dominican school in Speyer, lectured, translated St. Thomas Aquinas, and wrote on philosophy and on women's vocation.",
+      "Carmel: in 1933, when Nazi laws barred Jews from teaching, she entered the Carmel of Cologne, taking the name Teresa Benedicta of the Cross. Her mother, who remained faithful to Judaism, was deeply grieved. After the attacks on Jews in November 1938, her community moved her to the Carmel of Echt, in the Netherlands.",
+      "Her death: after the Dutch bishops publicly condemned the deportation of Jews, the Nazis arrested Catholics of Jewish origin in the Netherlands. Edith and her sister Rosa were arrested on 2 August 1942 and killed at Auschwitz, most likely on 9 August 1942. St. John Paul II said that, because she was Jewish, she was taken with her sister and many other Catholic Jews, and that whenever her memory is celebrated, the Shoah must also be remembered.",
+    ],
+    teaching: {
+      catechism: [
+        { paragraphs: "2473–2474", url: ccc("__P8J") },
+        { paragraphs: "156–160", url: ccc("__PX") },
+      ],
+      scripture: [
+        { passage: "Esther 4:12–17", url: bible("esther/4") },
+        { passage: "Galatians 6:14", url: bible("galatians/6") },
+      ],
+      documents: ["homily-canonization-stein", "co-patronesses-of-europe"],
+    },
+    resources: ["ds-teresa-benedicta"],
+    related: ["maximilian-kolbe", "teresa-of-avila", "thomas-aquinas", "how-to-become-catholic", "martyrdom", "john-henry-newman"],
+    profile: {
+      status: "Saint",
+      lived: "1891–1942",
+      region: "Germany and the Netherlands (born in Breslau, today Wrocław, Poland)",
+      era: "Modern (20th century)",
+      vocation: "Philosopher and teacher; Discalced Carmelite nun",
+      martyr: true,
+      feast: "August 9",
+      honored: "Beatified 1 May 1987 and canonized 11 October 1998 by St. John Paul II; proclaimed co-patroness of Europe in 1999",
+      patronage: "Co-patroness of Europe (St. John Paul II, 1999)",
+      history:
+        "Her life is documented in her own writings, letters and autobiography, and in the records of her community and her cause. Some Jewish people were concerned that her canonization could blur the fact that she was murdered as a Jew, one of millions in the Shoah. The Church honors her as a martyr and asks that her feast keep the memory of the Shoah alive; it does not claim her death, or the suffering of the Jewish people, for Christians alone.",
+      lessons: [
+        "The search for truth. Edith followed the truth honestly, through atheism, philosophy and conversion. Questions and doubts can be part of the road to God.",
+        "Faith and family love. Her conversion grieved her Jewish mother, and she never stopped loving her and her people. Faith in Christ does not ask us to stop honoring our families.",
+        "Remember. Her memory is bound to the memory of the six million Jews murdered in the Shoah. Remembering, and rejecting antisemitism in every form, is a Christian duty.",
+      ],
+    },
+  },
+  {
+    slug: "john-henry-newman",
+    title: "St. John Henry Newman",
+    question: "Who was St. John Henry Newman?",
+    alsoKnownAs: ["Cardinal Newman", "John Henry Newman", "Newman"],
+    category: cat,
+    keywords: ["John Henry Newman", "Cardinal Newman", "Newman", "Oxford Movement", "Anglican convert", "convert from Anglicanism", "Apologia pro Vita Sua", "Lead Kindly Light", "development of doctrine", "Oratory", "Birmingham", "Oxford", "England", "English saint", "conscience", "heart speaks to heart", "Cor ad cor loquitur", "Idea of a University", "definite service"],
+    summary:
+      "John Henry Newman was an English priest and scholar who became a Catholic in 1845, after years as a leading Anglican at Oxford. He founded the Oratory in Birmingham, wrote on faith, conscience, education and the development of doctrine, and was made a cardinal in 1879. He died in 1890, was canonized in 2019 and was declared a Doctor of the Church in 2025.",
+    explanation: [
+      "Oxford: Newman was born in London on 21 February 1801, the eldest of six children. He studied at Trinity College, Oxford, became a fellow of Oriel College, was ordained in the Church of England, and as vicar of the University Church of St. Mary's became one of the most famous preachers in England.",
+      "The Oxford Movement: from 1833 he led a movement to renew the Church of England by returning to the faith of the early Church. Studying the Fathers of the Church led him, slowly and painfully, to the conviction that the Catholic Church was the Church they had known.",
+      "Conversion: on 9 October 1845 he was received into the Catholic Church by Bl. Dominic Barberi. He lost many friendships and his position at Oxford. Ordained a Catholic priest in Rome, he founded the Oratory of St. Philip Neri in Birmingham, where he lived as a pastor for most of his life.",
+      "Writer and teacher: he was the first rector of the Catholic University of Ireland, and wrote The Idea of a University, the Apologia pro Vita Sua, the Grammar of Assent and many sermons and prayers. Pope Leo XIII made him a cardinal in 1879; his motto was Cor ad cor loquitur, “heart speaks to heart.” He died at Edgbaston, Birmingham, on 11 August 1890.",
+      "Why the Church honors him: Pope Benedict XVI beatified him in 2010, Pope Francis canonized him on 13 October 2019, and Pope Leo XIV declared him a Doctor of the Church on 1 November 2025.",
+    ],
+    teaching: {
+      catechism: [
+        { paragraphs: "1782", url: ccc("__P5Z") },
+        { paragraphs: "156–160", url: ccc("__PX") },
+      ],
+      scripture: [
+        { passage: "John 14:6", url: bible("john/14") },
+        { passage: "1 Corinthians 13:12", url: bible("1corinthians/13") },
+      ],
+      documents: ["homily-canonization-newman"],
+    },
+    resources: ["ds-john-henry-newman"],
+    related: ["conscience", "how-to-become-catholic", "protestant-reformation", "catholic-and-protestant-differences", "augustine-of-hippo", "teresa-benedicta-of-the-cross"],
+    profile: {
+      status: "Saint",
+      lived: "1801–1890",
+      region: "England",
+      era: "Modern (19th century)",
+      vocation: "Priest of the Oratory, scholar and writer; cardinal",
+      doctor: "2025",
+      feast: "October 9",
+      honored: "Beatified 19 September 2010 by Pope Benedict XVI; canonized 13 October 2019 by Pope Francis; declared a Doctor of the Church on 1 November 2025 by Pope Leo XIV",
+      history:
+        "His life is unusually well documented in his own letters, diaries and the Apologia. He is sometimes quoted as if he set conscience against the Church; his own teaching was that a well-formed conscience seeks the truth and leads to God. Many quotations attributed to him online cannot be traced; the words here are from his own published writings.",
+      lessons: [
+        "Follow the truth. Newman changed his mind slowly, honestly and at great cost. Seeking the truth sincerely is a way of seeking God.",
+        "Each of us has a mission. Newman wrote that God has created each person for some definite service. Your life has a purpose, even when you cannot see it yet.",
+        "Faith and learning. He believed faith and reason belong together, and that study, prayer and friendship all lead to God.",
+      ],
+      words: [
+        { text: "God has created me to do Him some definite service; He has committed some work to me which He has not committed to another.", source: "Meditations and Devotions (published 1893), “Meditations on Christian Doctrine,” March 7, p. 301" },
+      ],
+    },
+  },
+  {
+    slug: "frederic-ozanam",
+    title: "Bl. Frédéric Ozanam",
+    question: "Who was Bl. Frédéric Ozanam?",
+    alsoKnownAs: ["Frederic Ozanam", "Antoine-Frédéric Ozanam", "Blessed Frederic Ozanam"],
+    category: cat,
+    keywords: ["Frederic Ozanam", "Frédéric Ozanam", "Ozanam", "Society of St Vincent de Paul", "St Vincent de Paul Society", "SVdP", "Conference of Charity", "visiting the poor", "lay saint", "layman", "professor", "Sorbonne", "Paris", "Lyon", "husband and father", "Catholic social teaching", "workers", "charity"],
+    summary:
+      "Frédéric Ozanam was a French layman, scholar and professor at the Sorbonne, a husband and father. At 20, with other students, he founded the first Conference of Charity, which grew into the Society of St. Vincent de Paul, whose members still visit the poor in their homes worldwide. He died in 1853 and was beatified in 1997.",
+    explanation: [
+      "Student: Antoine-Frédéric Ozanam was born in Milan on 23 April 1813 to a French family, which returned to Lyon in 1815. As a teenager he went through a period of doubt about his faith. In 1831 he went to Paris to study law and literature.",
+      "Charity: challenged by other students to show what the Church was doing for the poor, on 23 April 1833 he and a small group of friends formed a “Conference of Charity” to visit poor families in their homes. It became the Society of St. Vincent de Paul, and spread rapidly.",
+      "Scholar, husband and father: after working as a lawyer and teaching law in Lyon, he became a professor of foreign literature at the Sorbonne in 1840. In 1841 he married Amélie Soulacroix; their daughter Marie was born in 1845. He wrote and spoke in defence of workers, calling for fair wages and decent conditions, decades before the Church's first social encyclical.",
+      "Death: his health failed in his late thirties. He died in Marseille on 8 September 1853, aged 40.",
+      "Why the Church honors him: St. John Paul II beatified him in Notre-Dame Cathedral in Paris on 22 August 1997, during World Youth Day. He is a Blessed, not yet a canonized saint.",
+    ],
+    teaching: {
+      catechism: [
+        { paragraphs: "2443–2448", url: ccc("__P8F") },
+        { paragraphs: "2427–2434", url: ccc("__P8D") },
+      ],
+      scripture: [
+        { passage: "Matthew 25:35–40", url: bible("matthew/25") },
+        { passage: "James 2:14–17", url: bible("james/2") },
+      ],
+    },
+    resources: ["ds-frederic-ozanam"],
+    related: ["what-is-catholic-social-teaching", "human-life-dignity", "louis-and-zelie-martin", "pier-giorgio-frassati", "martin-de-porres", "faith-and-works"],
+    profile: {
+      status: "Blessed",
+      lived: "1813–1853",
+      region: "France (born in Milan, Italy)",
+      era: "Modern (19th century)",
+      vocation: "Layman: professor and writer; husband and father; founder of the Society of St. Vincent de Paul",
+      feast: "September 8 (not on the U.S. calendar)",
+      honored: "Beatified 22 August 1997 by St. John Paul II. Not yet canonized",
+      history:
+        "His life is well documented in his letters and writings. He was one of several young founders of the first Conference of Charity, and its principal leader in its first years; he is often called its founder.",
+      lessons: [
+        "Meet the poor in person. Ozanam's Conferences visited people in their homes, as friends, not only giving money. Charity is a relationship.",
+        "Faith in public. He defended the faith and the rights of workers in lecture halls and newspapers. Lay people are called to bring the Gospel into every part of society.",
+        "A family as a domestic church. He was a devoted husband and father as well as a busy professor. The Church's official summary of his life says that he made his family a true domestic church.",
+      ],
+    },
+  },
+];
+
+export const saintProfiles: Topic[] = [...young, ...martyrs, ...doctorsAndOthers, ...everydayLife];

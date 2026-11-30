@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CardLink, GuideCard, MediaList, PdfGuide, ResourceList, SectionTitle } from "@/components/cards";
-import { TodayHeader, TodayReadings, TodayReflection, TodaySeason, TodayStudy } from "@/components/today";
+import { TodayHeader, TodayReadings, TodayReflection, TodaySaint, TodaySeason, TodayStudy, type SaintCard } from "@/components/today";
 import { getTopic, resourcesFor } from "@/content";
-import { dailyReflection, saintProfiles, seasonTopics, todayPrayer, todaySections } from "@/content/today";
+import { celebrationTopics, dailyReflection, reflectionOrder, saintProfiles, seasonTopics, todayHold, todayPrayer, todaySections } from "@/content/today";
 import { getPrayerCollection, prayers } from "@/content/prayers";
 import { PrayerCard } from "@/components/prayer";
 import { quickLink as topic } from "@/components/quick-link";
@@ -22,7 +22,18 @@ const topicCards = (slugs: string[]) =>
     const t = getTopic(s)!;
     return { href: `/topic/${s}`, title: t.question, description: t.summary.match(/^.*?[.?!](\s|$)/)?.[0].trim() ?? t.summary };
   });
-const saints = Object.fromEntries(Object.entries(saintProfiles).map(([id, slug]) => [id, { slug, title: getTopic(slug)!.title }]));
+// Saint of the Day: the few words Today shows for each profile it may present (the first sentence of the summary
+// and the opening of the first lesson). Profiles held for specialist review carry their title only.
+// Abbreviations such as "St." and "Sts." do not end a sentence.
+const firstSentences = (s: string, n: number) =>
+  (s.replace(/\b(Sts?|Bl|Fr|Mt|Jn|Lk|Mk)\./g, "$1\u0000").match(/[^.?!]+[.?!]+(?:[”"’)]+)?(\s|$)/g) ?? [s]).slice(0, n).join("").trim().replace(/\u0000/g, ".");
+const saintCards: Record<string, SaintCard> = Object.fromEntries(
+  [...new Set([...Object.values(saintProfiles), ...reflectionOrder, ...Object.values(celebrationTopics)])].map((slug) => {
+    const t = getTopic(slug)!;
+    const featured = t.profile && !todayHold.includes(slug);
+    return [slug, featured ? { title: t.title, intro: firstSentences(t.summary, 1), lesson: firstSentences(t.profile!.lessons[0], 2) } : { title: t.title }];
+  }),
+);
 
 function Part({ id, title, intro, children }: { id: string; title: string; intro: string; children: React.ReactNode }) {
   return (
@@ -98,8 +109,12 @@ export default function TodayPage() {
 
       <Part id="walking" title="Walking with God" intro="Carry your faith into the day: in the Church's season, in prayer, and in love for others.">
         <Sub title="This season">
-          <TodaySeason seasons={seasonTopics} saints={saints} />
+          <TodaySeason seasons={seasonTopics} />
         </Sub>
+        <section aria-labelledby="saint" className="scroll-mt-6">
+          <h3 id="saint" className="type-h3 mb-3 text-ink">Saint of the day</h3>
+          <TodaySaint cards={saintCards} />
+        </section>
         <Sub title="Prayer and virtue through the day">
           <div className="space-y-3">
             <PrayerLinks slugs={todayPrayer.walking.collections} />

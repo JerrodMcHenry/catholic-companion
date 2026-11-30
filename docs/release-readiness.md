@@ -1590,6 +1590,16 @@ These are the owner-approved limited corrections; record in `docs/final-curricul
 
 **DL3 closeout:** 5 prayers added from *Blessed Be God* (Kenedy, 1925, public domain, read on the page), making 48 prayers. Item 10.12 now covers 26 public-domain texts. The original morning prayer on Today is titled "written for Catholic Companion".
 
-**DL4A:** a plan only (`docs/saint-of-the-day-plan.md`). New review needs for DL4B content are listed there (§12) and will be added to the review packages when that content exists.
+**DL4A:** a plan only (`docs/saint-of-the-day-plan.md`). New review needs for DL4B content are listed there (§9; scope reduced on 2026-11-29) and will be added to the review packages when that content exists.
 
 **Release blockers:** all remain open, except P0-10 (link availability only).
+
+## Update: DL4 Saint of the Day (2026-11-29)
+
+**New review items:** 2.13, 4.8, 5.6, 6.8, 7.7, 8.8, 10.13 and 12.6.
+
+**Not featured on Today until their review is done:** young saints, martyrs, Molla, Monica and Bakhita (P0, item 8.8).
+
+**Release blockers:** none closed. All remain open, except P0-10 (link availability only).
+
+**F2:** search grew by 15.9 KB gzip.

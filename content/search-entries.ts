@@ -219,10 +219,10 @@ export function searchEntries(): SearchEntry[] {
     title: "Today with Christ",
     href: "/today",
     label: "Daily",
-    description: "Today's celebration and Mass readings, with prayer for the morning, the day and the evening.",
+    description: "Today's celebration, saint and Mass readings, with prayer for the morning, the day and the evening.",
     fields: [
       ["Today with Christ", WEIGHT.title],
-      ["today; daily Mass readings; today's Mass readings; today's readings; readings for today; daily readings; today's Gospel; Gospel of the day; daily Gospel; daily Gospel reflection; morning prayer; evening prayer; night prayer; Catholic daily prayer; daily prayer; pray today; daily devotion; Sunday readings; this Sunday's readings", WEIGHT.alias],
+      ["today; daily Mass readings; today's Mass readings; today's readings; readings for today; daily readings; today's Gospel; Gospel of the day; daily Gospel; daily Gospel reflection; morning prayer; evening prayer; night prayer; Catholic daily prayer; daily prayer; pray today; daily devotion; Sunday readings; this Sunday's readings; saint of the day; today's saint; saint for today; feast day today", WEIGHT.alias],
       ["morning with God walking with God evening with God Bible study liturgical season saint of the day", WEIGHT.summary],
     ],
   });

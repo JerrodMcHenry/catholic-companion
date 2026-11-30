@@ -159,3 +159,17 @@ The audit script (re-run after the hybrid typography) walks every visible text e
 - The crisis notice (soft yellow) appears on Prayer in Every Season of Life.
 - The calendar-aware note sits in a `tint` box.
 - No decorative images and no new tokens.
+
+## Saint of the day (DL4, 2026-11-29)
+
+The section is an `h3` in *Walking with God* on `/today` (anchor `#saint`). It uses the same card, chip and eyebrow styles as Today. Each saint is a card with:
+- an eyebrow label: "Celebrated today: memorial/feast/solemnity", "Optional memorial today" or "Saint for reflection";
+- the calendar's official title as an `h4`;
+- for featured profiles, the first sentence of the summary and "For today:" with the opening of the first lesson;
+- chip links to the profile and, where listed, a Prayer Companion section.
+
+**Other cases:**
+- **Saints without a profile:** one underlined external link that opens in a new tab.
+- **The Lord's days:** one plain sentence.
+
+There is no new colour, icon or image. The homepage card does not change.

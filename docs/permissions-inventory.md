@@ -140,3 +140,13 @@ What the app reproduces from copyrighted sources, under what terms, and what was
 | Divine Mercy Chaplet (Diary of St Faustina, English) | Marian Fathers of the Immaculate Conception | Copyright | Not reproduced; described in our own words; linked to their page | — | — | Only if the texts were to be reproduced |
 | The current wording of Leo XIII's prayer to St Michael and of the Daily Offering (the 1925 forms are reproduced); current Creeds (ICEL); the Liturgy of the Hours (ICEL); the Compendium's common prayers (LEV); the Fatima prayer | Various | Copyright, or rights unverified | Linked, not reproduced | — | — | Only if reproduced |
 | Original prayers (20) | Catholic Companion | — | Labelled on the page; attributed to no one | — | Theological and pastoral review (2.12) | No |
+
+## Update: DL4 Saint of the Day (2026-11-29)
+
+| Material | Rights holder | Basis | Use |
+|---|---|---|---|
+| Augustine, *Confessions* IX.11 (J. G. Pilkington translation, 1876), Monica's last words | None (public domain) | Publication before 1930 | One quotation on `/topic/monica` |
+| Newman, *Meditations and Devotions* (1893), "March 7" | None (public domain) | Publication before 1930 | One quotation on `/topic/john-henry-newman` |
+| Vatican News saint pages, Dicastery for the Causes of Saints records, vatican.va homilies and documents | Holy See | Linked only; no text reproduced | Profile resources and Saint of the day links (`docs/evidence/dl4-saint-links.json`) |
+
+No images were added.

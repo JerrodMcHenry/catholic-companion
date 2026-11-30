@@ -1659,3 +1659,20 @@ quiet prayer is documented as a gap.
 **Measured coverage:** about 204 saint entries on the U.S. calendar; 15 covered; about 189 to cover.
 
 **Image-rights samples:** Wikimedia Commons labels were found unreliable for modern photographs. The recommendation is text-first.
+
+**DL4 scope reduction:** the plan is revised (13 profiles, Today integration only). Measured: Vatican News date pages name 185 of the 208 U.S. person celebrations.
+
+## DL4: Saint of the Day (2026-11-29)
+
+**Profiles:** 13 added, from official records (Dicastery, vatican.va, Vatican News; the 1910 Catholic Encyclopedia labelled historical). Now 37 profiles covering 43 people.
+
+**Sources added:** 20 registry resources.
+
+**On Today:** a Saint of the day section using the calendar, with external links verified per saint.
+
+**Quotations:** two added, both public domain (Augustine's *Confessions* IX.11, 1876 translation; Newman, *Meditations and Devotions*, 1893).
+
+**Corrected while writing:**
+- Kateri is "the first Indigenous saint from the United States and Canada", not "of North America", which would conflict with Juan Diego.
+- The Martins' memorial dates come from the Dicastery.
+- A *Spe Salvi* sentence is no longer presented as Bakhita's own words.

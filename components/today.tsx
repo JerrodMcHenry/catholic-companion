@@ -20,6 +20,8 @@ import {
 } from "@/lib/liturgical-day";
 import { NewTab, Readings, RegionalCard, StatusNotice, Swatch, Title, ext, obligationLine, penanceLine } from "@/components/liturgical-day-parts";
 import { useDay, useToday } from "@/components/today-card";
+import { saintOfTheDay, type SaintEntry } from "@/lib/saint-of-the-day";
+import { celebrationTopics, notSaints, reflectionOrder, saintLinks, saintPrayers, saintProfiles, vaticanNewsLink } from "@/content/today";
 
 const chip = "inline-flex min-h-11 items-center rounded-full border border-line bg-page px-4 font-medium text-accent transition-colors hover:border-gold";
 const calendarLink = (date: string) => `/liturgical-calendar?date=${date}`;
@@ -138,26 +140,104 @@ export function TodayReflection({ reflection }: { reflection: { url: string; tit
   );
 }
 
-/** Seasonal context from existing topics, and a saint profile when today's celebration or memorial has one. */
-export function TodaySeason({ seasons, saints }: { seasons: Record<string, { slug: string; label: string }[]>; saints: Record<string, { slug: string; title: string }> }) {
+/** Seasonal context from existing topics. (Saints are shown by TodaySaint.) */
+export function TodaySeason({ seasons }: { seasons: Record<string, { slug: string; label: string }[]> }) {
   const today = useToday();
   const { lookup } = useDay(today);
   if (lookup?.state !== "ok") return null;
   const day: CalendarDay = lookup.day;
   const key = day.season === "triduum" ? "triduum" : day.subdivision === "holy-week" ? "holy-week" : day.season;
-  const ids = [day.celebration.id, ...day.optional.map((o) => o.id ?? ""), ...(day.regional ?? []).map((r) => r.celebration.id)];
-  const people = [...new Set(ids)].map((id) => saints[id]).filter(Boolean);
+  return (
+    <ul className="flex flex-wrap gap-2">
+      {(seasons[key] ?? []).map((s) => <li key={s.slug}><Link href={`/topic/${s.slug}`} className={chip}>{s.label}</Link></li>)}
+    </ul>
+  );
+}
+
+export type SaintCard = { title: string; intro?: string; lesson?: string }; // intro and lesson only when not held for review
+const eyebrow = "mb-1 block text-[0.8125rem] font-semibold tracking-wide text-gold-ink uppercase";
+const config = { profiles: saintProfiles, topics: celebrationTopics, notSaints, links: saintLinks, vaticanNews: vaticanNewsLink, reflection: reflectionOrder };
+
+function ProfileBody({ slug, card }: { slug: string; card: SaintCard }) {
+  const prayer = card.intro ? saintPrayers[slug] : undefined;
+  return (
+    <>
+      {card.intro && <p className="mt-1 text-ink">{card.intro}</p>}
+      {card.lesson && <p className="mt-2 text-ink"><span className="font-semibold">For today: </span>{card.lesson}</p>}
+      <ul className="mt-3 flex flex-wrap gap-2">
+        <li><Link href={`/topic/${slug}`} className={chip}>Read about {card.title}</Link></li>
+        {prayer && <li><Link href={prayer.href} className={chip}>{prayer.label}</Link></li>}
+      </ul>
+    </>
+  );
+}
+
+function Saint({ s, cards }: { s: SaintEntry; cards: Record<string, SaintCard> }) {
+  const label = s.role === "optional" ? "Optional memorial today" : `Celebrated today: ${RANK_LABEL[s.rank]?.label.toLowerCase() ?? s.rank}`;
+  return (
+    <li className="rounded-xl border border-line bg-card p-4">
+      <span className={eyebrow}>{label}</span>
+      <h4 className="font-semibold text-ink">{s.title}</h4>
+      {s.profile ? (
+        <ProfileBody slug={s.profile} card={cards[s.profile]} />
+      ) : s.link ? (
+        <p className="mt-2">
+          <a href={s.link.href} {...ext} className="inline-flex min-h-11 items-center text-accent underline">
+            Read about this saint ({s.link.label})<NewTab />
+          </a>
+        </p>
+      ) : (
+        <p className="mt-1 text-ink-soft">No verified biography is linked for this celebration yet.</p>
+      )}
+    </li>
+  );
+}
+
+/** Saint of the Day (DL4): today's saints from the calendar, or on a free weekday a saint for reflection, clearly
+ *  labelled as not today's celebration. Profiles awaiting specialist review are named and linked, never featured. */
+export function TodaySaint({ cards }: { cards: Record<string, SaintCard> }) {
+  const today = useToday();
+  const { lookup } = useDay(today);
+  if (!today || !lookup) return <p role="status" className="text-ink-soft">Loading today&apos;s saints…</p>;
+  const day = lookup.state === "ok" ? lookup.day : null;
+  const r = saintOfTheDay(day, today, config);
   return (
     <div className="space-y-3">
-      <ul className="flex flex-wrap gap-2">
-        {(seasons[key] ?? []).map((s) => <li key={s.slug}><Link href={`/topic/${s.slug}`} className={chip}>{s.label}</Link></li>)}
-      </ul>
-      {people.map((p) => (
-        <Link key={p.slug} href={`/topic/${p.slug}`} className="block rounded-xl border border-line bg-card px-4 py-3 transition-colors hover:border-gold hover:bg-tint">
-          <span className="mb-1 block text-[0.8125rem] font-semibold tracking-wide text-gold-ink uppercase">Celebrated today</span>
-          <span className="block font-medium text-ink">{p.title}</span>
-        </Link>
-      ))}
+      {r.kind === "saints" && (
+        <>
+          {r.before && <p className="text-ink">{r.before} comes first today. The Church may also remember:</p>}
+          <ul className="space-y-3">{r.saints.map((s) => <Saint key={s.id} s={s} cards={cards} />)}</ul>
+        </>
+      )}
+      {r.kind === "lord" && (
+        <p className="text-ink">
+          Today the Church keeps the day of the Lord: {r.title}. On the Lord&apos;s days, no saint is featured here.
+        </p>
+      )}
+      {r.kind === "topic" && (
+        <ul className="space-y-3">
+          {r.items.map((i) => (
+            <li key={i.id} className="rounded-xl border border-line bg-card p-4">
+              <span className={eyebrow}>{i.rank === "optional" ? "Optional memorial today" : `Celebrated today: ${RANK_LABEL[i.rank]?.label.toLowerCase() ?? i.rank}`}</span>
+              <h4 className="font-semibold text-ink">{i.title}</h4>
+              <p className="mt-3"><Link href={`/topic/${i.slug}`} className={chip}>Learn more: {cards[i.slug]?.title ?? "related topic"}</Link></p>
+            </li>
+          ))}
+        </ul>
+      )}
+      {r.kind === "reflection" && (
+        <div className="rounded-xl border border-line bg-card p-4">
+          <span className={eyebrow}>Saint for reflection</span>
+          <p className="text-base text-ink-soft">
+            {r.calendar
+              ? "Not today\u2019s liturgical celebration: no saint is celebrated today, so here is a saint from our collection to reflect on."
+              : "Today\u2019s calendar is not available, so no celebration is shown. Here is a saint from our collection to reflect on."}
+          </p>
+          <h4 className="mt-2 font-semibold text-ink">{cards[r.slug].title}</h4>
+          <ProfileBody slug={r.slug} card={cards[r.slug]} />
+        </div>
+      )}
+      <p><Link href="/category/mary-and-the-saints" className="inline-flex min-h-11 items-center font-medium text-accent underline">All Saints &amp; Martyrs</Link></p>
     </div>
   );
 }
