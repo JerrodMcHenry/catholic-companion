@@ -1716,3 +1716,17 @@ quiet prayer is documented as a gap.
 **Original text:** about 1,500 words of themes, questions, invitations and notes, for review.
 
 **Not reproduced:** no Scripture or commentary text.
+
+## DL6B batches 2–5: Lent and Holy Week, the Triduum, Easter, Ordinary Time and solemnities (2026-11-30)
+
+**Studies:** 170 added, for 194 in total.
+
+**Structure:** `content/bible-study.ts` was split into `content/bible-study/` (an index plus season files) for readability. No other change.
+
+**Commentary:** 121 Hahn and 48 Barron links added, each verified.
+
+**Catechism:** 267 distinct paragraph references across all studies, each confirmed on vatican.va.
+
+**Reading sources:**
+- 13 Ordinary Time sets verified outside the calendar: 8 from dated USCCB pages and 5 from the Lectionary tables.
+- The calendar's "Is 50: 4c-9a" spacing (OT 24B) is kept as verified and flagged.

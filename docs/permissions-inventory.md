@@ -170,3 +170,13 @@ No text, image or PDF was copied or rehosted.
 | Scott Hahn reflections (16); Word on Fire sermons (9); Catholic Productions (paid) | Publishers | Linked only | Study data and registry |
 | *Catena Aurea*, Oxford translation (1841–45), isidore.co | Public domain (Luke and John: edition to confirm, review 10.15) | Linked only | Study data and registry |
 | Catechism paragraphs | Libreria Editrice Vaticana | Links to vatican.va | Study data |
+
+## Update: DL6B complete (2026-11-30)
+
+**Links:** 137 St. Paul Center (Hahn) and 57 Word on Fire (Barron) links in the study data, linked only.
+
+**Reading references:**
+- from the USCCB calendars and dated USCCB readings pages (citations only);
+- 5 from Fr. Felix Just's Lectionary tables (citations only).
+
+**The *Catena Aurea* (isidore.co):** the Luke and John pages state no edition, so their provenance is flagged (review 10.15).

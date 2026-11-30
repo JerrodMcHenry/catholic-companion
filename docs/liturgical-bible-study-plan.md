@@ -328,3 +328,64 @@ All existing release blockers remain open.
 - About 8,500 more original words (about 10,000 in total, below the 15,000 estimate).
 - Hahn mapping is quick for later seasons: the sitemap is already collected.
 - Barron coverage will stay partial (only recent sermons show a Gospel).
+
+## DL6B complete: all three years (2026-11-30)
+
+**Inventory:** 194 studies.
+
+| Season | Studies |
+|---|---|
+| Advent | 12 |
+| Christmas Time | 12 |
+| Lent and Holy Week | 18 |
+| Paschal Triduum | 5 |
+| Easter Time | 28 |
+| Ordinary Time and solemnities | 119 |
+
+- **Ordinary Time:** Sundays 2–34 in Years A, B and C (99, including Christ the King).
+- **Solemnities of the Lord:** the Trinity and Corpus Christi (6).
+- **Celebrations that can replace an Ordinary Time Sunday:** 14 (Presentation; John the Baptist, Vigil and Day; Peter and Paul, Vigil and Day; Transfiguration in Years A, B and C; Assumption, Vigil and Day; Exaltation of the Cross; All Saints; All Souls; Lateran).
+
+The check builds the intended list from the Lectionary numbering, independently of the 2025–2031 dates.
+
+**Identity:**
+- A Lectionary number plus, where needed, the year.
+- Split by year exactly where the verified readings differ by year: 17, 21, 38, 41, 42, 58, 63, 614. The check enforces this both ways.
+- Mass-specific studies:
+  - Christmas (4);
+  - Holy Thursday's Evening Mass;
+  - the Easter Vigil;
+  - the Pentecost Vigil, which also serves the Extended Vigil;
+  - the Vigil and Day Masses of John the Baptist, Peter and Paul, and the Assumption.
+
+**Alternative readings:**
+- **Scrutinies:** Lent 3–5 in Years B and C name the Year A scrutiny readings, which have their own studies (L28, L31, L34).
+- **Easter Sunday:** names the Vigil Gospel and the Emmaus Gospel for an evening Mass.
+- **Other alternatives** (Pentecost Day B and C, the Ascension B and C, the Holy Family and the Baptism): named in each study's note.
+- **Commentary:** linked commentary covers the readings it lists; the alternatives are never presented as covered.
+
+**Verification of readings:**
+- 181 sets from USCCB-verified calendar dates;
+- 8 from dated USCCB readings pages (2012–2023);
+- 5 rarely occurring Ordinary Time sets from the published Lectionary tables (secondary; for liturgical review).
+
+**Commentary:**
+- Direct Hahn reflections for 137 studies, matched from the sitemap by Gospel and first reading, and read by eye.
+- Direct Barron sermons for 57, verified by Gospel and celebration; 6 were rejected as mismatched or likely reruns.
+
+**Original writing:** about 11,300 words in total, including notes and seasonal material (about 58 words per study).
+
+**Data:**
+- `content/bible-study/` (index plus four season files): 216.8 KB source, 46.5 KB gzip.
+- Not imported by any page, so no bundle or search growth.
+
+## Recommended DL6C integration (for approval)
+
+1. **Build step:** at build time, write one small JSON file per season (`public/bible-study/<season>.json`, about 6–12 KB gzip each; estimate). This follows the existing `public/liturgy/<year>.json` pattern. No study data goes into a JavaScript bundle.
+2. **`/bible-study` hub:**
+   - **"This Sunday":** a browser section using the existing `useToday` and `useDay`. It takes the coming Sunday's (or the replacing solemnity's) Lectionary numbers from the calendar, loads only that season's file, and shows the study. All Masses and alternative sets are offered as tabs, with the provisional notice where it applies.
+   - **Browse:** a server-rendered list by season and year (titles and themes only, about 8 KB gzip). Selecting one loads its season file and opens the study at an in-page anchor (`#L148`). No per-study routes.
+3. **Today:** one link from "This Week's Bible Study" to `/bible-study#this-sunday`.
+4. **Search:** one hub entry with aliases, plus the 4 existing general resources. No per-study entries.
+5. **Saved:** the hub only, as a `page` bookmark.
+6. **Verification:** the DL6C audit (axe, keyboard, 200% text, light and dark) and `check:bible-study` extended to the built page.

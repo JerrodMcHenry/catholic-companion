@@ -1293,3 +1293,21 @@ Awaiting owner approval.
 **Records:** `docs/evidence/dl6b-bible-study.md`.
 
 Awaiting review of the batch before the remaining seasons.
+
+---
+
+## 37. DL6B complete: Liturgical Bible Study content (2026-11-30)
+
+**Studies:** 194, covering all three years: Advent 12, Christmas 12, Lent and Holy Week 18, Triduum 5, Easter 28, Ordinary Time and solemnities 119.
+
+**Commentary:** direct Hahn reflections for 137 studies and Barron sermons for 57, each verified against its readings.
+
+**Original writing:** about 11,300 words.
+
+**Data only:** `content/bible-study/`; the static export is unchanged (14,363 files).
+
+**Checks:** `check:bible-study` (4,349 checks) covers the intended inventory, identity, year splits, alternatives, coverage of 517 calendar Masses, resources and references.
+
+**Records:** `docs/evidence/dl6b-bible-study.md`.
+
+**Next:** DL6C integration (proposal in `docs/liturgical-bible-study-plan.md`), awaiting approval.

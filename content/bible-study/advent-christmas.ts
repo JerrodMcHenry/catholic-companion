@@ -1,40 +1,8 @@
-// Liturgical Bible Study (DL6B): one study per Sunday Lectionary reading set, keyed so that it returns every three years.
-// The calendar (public/liturgy) decides which set a date uses; this file adds only what the calendar does not have:
-// a short original framing (theme, question, invitation), Catechism links, existing topics, and outside commentary
-// verified against these exact readings. Batch 1: Advent and Christmas, Years A, B and C. Plan and decisions:
-// docs/liturgical-bible-study-plan.md; verification: docs/evidence/dl6b-bible-study.md; checks: scripts/checks/bible-study.mjs.
-//
-// Identity: a study id is "L" + the Lectionary number, plus "-A", "-B" or "-C" only where the same number carries
-// different readings in different years (Holy Family 17, Baptism of the Lord 21). `readings` is copied exactly from a
-// verified (USCCB-matched) calendar date, `verifiedOn`; the check compares every verified date with it.
-import { ccc } from "./topics/refs";
+// Liturgical Bible Study: Advent and Christmas Time (batch 1, approved). One study per Sunday Lectionary reading set; see ./index.ts.
+import { ccc } from "../topics/refs";
+import type { BibleStudy } from "./index";
 
-export type Cycle = "A" | "B" | "C";
-export type GospelBook = "matthew" | "mark" | "luke" | "john";
-/** Commentary verified for these readings: the page lists the same Gospel, and (sermons) names the celebration. */
-export type StudyLink = { kind: "written" | "video"; title: string; source: string; href: string };
-
-export type BibleStudy = {
-  id: string;
-  lectionary: string; // Lectionary for Mass number (USCCB)
-  cycle: Cycle | null; // null: the same readings every year
-  mass?: string; // For celebrations with several Masses (Christmas): the calendar's Mass label
-  celebration: string; // Calendar celebration id
-  title: string;
-  season: "advent" | "christmas";
-  readings: string; // References only, exactly as on the verified date (never the text)
-  verifiedOn: string; // A USCCB-verified calendar date with these readings
-  gospel: { book: GospelBook; chapter: number }; // For the Catena Aurea and the NABRE notes
-  theme: string; // Original (Catholic Companion), for review
-  question: string; // Original
-  live: string; // Original
-  catechism: { paragraphs: string; url: string }[];
-  topics: string[];
-  commentary: StudyLink[];
-  note?: string; // Alternative readings or forms
-};
-
-export const bibleStudies: BibleStudy[] = [
+export const adventChristmas: BibleStudy[] = [
   {
     id: "L1",
     lectionary: "1",
@@ -455,34 +423,3 @@ export const bibleStudies: BibleStudy[] = [
     note: "Year C offers alternative readings: Isaiah 40:1-5, 9-11 and Titus 2:11-14; 3:4-7, with the same Gospel.",
   },
 ];
-
-/** Shared by every study in a season (original, for review). */
-export const studySeasons = {
-  advent: {
-    title: "Advent",
-    intro: "Advent prepares for Christ's coming: his return in glory and his birth at Christmas. The readings move from watchfulness, to John the Baptist's call to conversion, to Mary and Joseph's yes.",
-    questions: ["What is God promising in today's first reading, and how does the Gospel fulfill it?", "What is one way I can prepare room for Christ this week?"],
-  },
-  christmas: {
-    title: "Christmas Time",
-    intro: "Christmas Time celebrates God made man: his birth, his family, his manifestation to the nations and his baptism. The readings invite wonder and gratitude.",
-    questions: ["What does this celebration reveal about who Jesus is?", "How can the joy of this feast continue in my ordinary days?"],
-  },
-} as const;
-
-/** Lectionary sets in these seasons that need no study, and why. */
-export const notStudied = [
-  { lectionary: "19", title: "Second Sunday after Christmas", reason: "Not celebrated in the United States: the Epiphany is always kept on the Sunday between 2 and 8 January." },
-];
-
-/** General resources for every study (registry ids): labelled as general, never as commentary on a particular Sunday. */
-export const studyGeneral = {
-  free: ["usccb-daily-readings", "hahn-sunday-bible-reflections", "wof-sunday-sermons", "catena-aurea-isidore", "guide-usccb-lectio-divina"],
-  paid: ["catholic-productions-mass-readings-explained"],
-};
-
-/** The Catena Aurea (Oxford translation, 1841–45) on isidore.co, English-only pages, by Gospel and chapter.
- *  Large pages: Matthew 3.4 MB, Luke 1.8 MB, John 1.4 MB, Mark 1.3 MB (measured 2026-11-30). */
-export const catenaUrl = (g: BibleStudy["gospel"]) =>
-  `https://isidore.co/aquinas/english/CA${g.book[0].toUpperCase()}${g.book.slice(1)}.htm#${g.chapter}`;
-export const catenaSize: Record<GospelBook, string> = { matthew: "3.4 MB", mark: "1.3 MB", luke: "1.8 MB", john: "1.4 MB" };
