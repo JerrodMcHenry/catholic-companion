@@ -2,6 +2,7 @@ import Link from "next/link";
 import Form from "next/form";
 import { GuideCard, SectionTitle } from "@/components/cards";
 import { QuestionGrid, type Question } from "@/components/question-grid";
+import { TodayCard } from "@/components/today-card";
 import { cite, getTopic, resourcesFor } from "@/content";
 import { bible, ccc } from "@/content/topics/refs";
 
@@ -209,6 +210,9 @@ export default function HomePage() {
           </button>
         </Form>
       </section>
+
+      {/* Today with Christ: a compact card; the hero and search above never wait for it. */}
+      <TodayCard />
 
       <section aria-labelledby="questions">
         <SectionTitle id="questions">Life&rsquo;s Greatest Questions</SectionTitle>

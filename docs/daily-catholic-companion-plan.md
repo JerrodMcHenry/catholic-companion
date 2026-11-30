@@ -1062,3 +1062,48 @@ No other decision blocks DL1.
 - a time-zone change while the page is open (assumed handled, not browser-tested).
 
 **Ready for DL2:** Today with Christ can read a day with `lookupDay(localDateKey())` from `lib/liturgical-day.ts` and reuse the page's presentation rules (status notices, "Expected:" for provisional obligations, the standing notes). DL2 must not show calendar data publicly until 4.6, 10.11 and 12.4 are closed, or the owner decides otherwise.
+
+---
+
+## 30. DL2: Today with Christ and Daily Mass Readings (2026-11-29, development only)
+
+**Built:** `/today` and the homepage card. Navigation: Home · Today · Discover · Faith & Life · Spiritual Warfare, with Today replacing Live the Faith. **Evidence:** `docs/evidence/dl2-verification.md`.
+
+**Data flow, from local date to daily content:**
+1. `useToday()` (`components/today-card.tsx`) reads the device's local date.
+2. `useDay()` loads that civil year's file once (`lib/liturgical-day.ts`).
+3. The homepage card and the Today islands (`components/today.tsx`) render the day with the shared presentation (`components/liturgical-day-parts.tsx`).
+4. The prayer and learning links are existing topics and resources, listed in `content/today.ts` and prerendered.
+
+**What each part offers (existing content only):**
+
+| Part | Content |
+|---|---|
+| The day | Celebration, rank, colour, season, cycle, optional memorials, transfer, status, obligation and penance with standing notes, both Ascension cards, link to the calendar |
+| Morning with God | Topics *How do I build a daily spiritual life?*, *What prayers do Catholics know by heart?* and *Why do Catholics make the Sign of the Cross?*; today's readings (roles where unambiguous, Lectionary numbers, USCCB links); a Gospel reflection |
+| Walking with God | The season's existing topic (Advent, Lent, Holy Week, the Easter Vigil, the Resurrection, the liturgical year); a saint profile when today's celebration or optional memorial has one (15 calendar celebrations map to existing profiles); *How do I pray?*, the Rosary, the virtues (including the works of mercy); a short video on praying when busy |
+| Evening with God | *How can I thank God for the blessings in my life?*; *A daily spiritual life* (evening section); basic prayers |
+| This Week's Bible Study | The coming Sunday's readings (roles, numbers, USCCB link), labelled as readings for personal preparation and "not a Catholic Companion study guide"; how to read the Bible; where to start; the Lectionary overview |
+| Live the Faith | `/live`, the Mass, Confession, prayer, Find a Parish (Mass and Confession are two actions from Today) |
+
+**Gospel reflection:**
+- **Used:** Word on Fire's free daily reflection by Bishop Robert Barron. Its page shows the current date's reflection; on 2026-11-29 it showed the First Sunday of Advent and Mark 13:33–37, matching the calendar. It is offered for today only, labelled as an outside site not reviewed here, and asks the reader to check the date.
+- **Not used:** the USCCB readings pages carry no date-specific reflection (two dates checked; they link to general podcasts and videos). Notre Dame's reflections were not verified in DL2.
+- **Fallback for every day:** the USCCB Lectio Divina guide, the Ascension Presents Lectio Divina video, and the topic *How should Catholics read the Bible?*.
+- There are no AI-written reflections.
+
+**Deferred, with the integration point for each:**
+- DL3 Prayer Companion: morning and evening prayer texts and a prayer before sleep. There is no existing night-prayer content, so none is shown.
+- DL4 Saint of the Day: a saint for every day, beyond the 15 existing profiles.
+- DL5 Examination of Conscience: no examination is added; the existing *Daily spiritual life* topic keeps its scrupulosity safeguard.
+- DL6 the Liturgical Bible Study, which will replace the Sunday-readings placeholder in "This Week's Bible Study".
+- DL7 novenas and DL8 seasonal journeys: entries in `content/today.ts`.
+
+No empty pages, disabled cards or "coming soon" notices were added.
+
+**Release:**
+- DL2 is development only, and `/today` is `noindex`.
+- Nothing here is access control, and the app is not deployed.
+- Review items 4.6, 10.11 and 12.4 (now covering Today and the homepage card) stay open.
+
+**Ready for DL3:** the Prayer Companion can add its morning and evening entries to `content/today.ts`, and its pages to Morning and Evening with God.

@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { clearCalendarCache, colorText, displayTitle, isSupported, isValidYear, localDateKey, longDate, lookupDay, massReadingsUrl, readingsUrl, type CalendarYear } from "./liturgical-day.ts";
+import { clearCalendarCache, colorText, readingRoles, sundayOnOrAfter, displayTitle, isSupported, isValidYear, localDateKey, longDate, lookupDay, massReadingsUrl, readingsUrl, type CalendarYear } from "./liturgical-day.ts";
 
 function inZone<T>(tz: string, fn: () => T): T {
   const before = process.env.TZ;
@@ -93,5 +93,23 @@ test("display: printed capitals become title case; subtitles, U.S. notes and BVM
   assert.equal(colorText(["violet", "white", "black"], true), "Violet, white or black");
   inZone("Pacific/Kiritimati", () => assert.equal(longDate("2028-02-29"), "Tuesday, February 29, 2028")); // UTC+14
   inZone("Pacific/Pago_Pago", () => assert.equal(longDate("2026-01-01"), "Thursday, January 1, 2026")); // UTC-11
+});
+
+test("reading roles only when the printed pattern is unambiguous", () => {
+  assert.deepEqual(readingRoles("Is 63:16b-17, 19b; 64:2-7/1 Cor 1:3-9/Mk 13:33-37"), [
+    { role: "First Reading", ref: "Is 63:16b-17, 19b; 64:2-7" }, { role: "Second Reading", ref: "1 Cor 1:3-9" }, { role: "Gospel", ref: "Mk 13:33-37" },
+  ]);
+  assert.deepEqual(readingRoles("Acts 9:1-20/Jn 6:52-59")?.map((r) => r.role), ["First Reading", "Gospel"]);
+  assert.equal(readingRoles("Mt 21:1-11/Is 50:4-7/Phil 2:6-11/Mt 26:14—27:66"), null, "Palm Sunday: four parts");
+  assert.equal(readingRoles("Gn 18:1-15/Mt 8:5-17 or, for the Optional Memorial of the Immaculate Heart, Gn 18:1-15/Lk 2:41-51"), null);
+  assert.equal(readingRoles("Any readings from no. 668 or from the Masses for the Dead"), null);
+  assert.equal(readingRoles("Acts 11:1-18/Jn 10:1-10 (first choice)"), null);
+  assert.equal(readingRoles(null), null);
+});
+
+test("this week's Sunday", () => {
+  assert.equal(sundayOnOrAfter("2026-11-29"), "2026-11-29");
+  assert.equal(sundayOnOrAfter("2026-12-31"), "2027-01-03");
+  assert.equal(sundayOnOrAfter("2028-02-28"), "2028-03-05");
 });
 

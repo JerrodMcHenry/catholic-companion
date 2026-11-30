@@ -1608,3 +1608,26 @@ quiet prayer is documented as a gap.
 **Not done:** no human or screen-reader test (12.4) and no liturgical or copyright review (4.6, 10.11).
 
 **Evidence:** `docs/evidence/dl1c-verification.md`; guide `docs/liturgical-calendar.md` §§8–9.
+
+## DL2: Today with Christ and Daily Mass Readings (2026-11-29, development only)
+
+**What was built:**
+- `/today`, with four parts using existing content only (`content/today.ts`);
+- a homepage card below the hero;
+- navigation Home · Today · Discover · Faith & Life · Spiritual Warfare (`/live` kept);
+- a header that wraps at large text sizes;
+- reading roles where unambiguous (1,419 of 1,481 Masses);
+- a daily Gospel reflection link (Word on Fire, today only, verified to match);
+- search entries for Today and the calendar (2,310 entries);
+- the matched-date wording "Automatically matched against the published U.S. liturgical calendar";
+- `check:today` (100 checks).
+
+**Verification:**
+- 64 unit tests;
+- 33,891 calendar checks;
+- axe 0 violations in 14 runs;
+- 502 pages;
+- export 14,188 files;
+- homepage JavaScript +4.1 KB gzip.
+
+**Evidence:** `docs/evidence/dl2-verification.md`. No new spiritual content, no tracking, no storage beyond the existing Saved.

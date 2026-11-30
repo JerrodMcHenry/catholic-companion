@@ -1,0 +1,123 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { CardLink, GuideCard, MediaList, PdfGuide, ResourceList, SectionTitle } from "@/components/cards";
+import { TodayHeader, TodayReadings, TodayReflection, TodaySeason, TodayStudy } from "@/components/today";
+import { getTopic, resourcesFor } from "@/content";
+import { dailyReflection, saintProfiles, seasonTopics, todaySections } from "@/content/today";
+import { quickLink as topic } from "@/components/quick-link";
+
+export const metadata: Metadata = {
+  title: "Today with Christ",
+  description: "Today's celebration, Mass readings and prayer: something for the morning, the day and the evening.",
+  // Development stage (DL2): not offered to search engines until the calendar's reviews are complete. Not private.
+  robots: { index: false, follow: false },
+};
+
+// Today with Christ. The prayer and learning links are existing content, prerendered here (content/today.ts);
+// the date-dependent parts are small browser islands (components/today.tsx) reading the shared calendar files.
+const topicCards = (slugs: string[]) =>
+  slugs.map((s) => {
+    const t = getTopic(s)!;
+    return { href: `/topic/${s}`, title: t.question, description: t.summary.match(/^.*?[.?!](\s|$)/)?.[0].trim() ?? t.summary };
+  });
+const saints = Object.fromEntries(Object.entries(saintProfiles).map(([id, slug]) => [id, { slug, title: getTopic(slug)!.title }]));
+
+function Part({ id, title, intro, children }: { id: string; title: string; intro: string; children: React.ReactNode }) {
+  return (
+    <section aria-labelledby={id} className="scroll-mt-6">
+      <SectionTitle id={id}>{title}</SectionTitle>
+      <p className="-mt-2 mb-4 max-w-2xl text-ink-soft">{intro}</p>
+      <div className="space-y-6">{children}</div>
+    </section>
+  );
+}
+function Sub({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <h3 className="type-h3 mb-3 text-ink">{title}</h3>
+      {children}
+    </div>
+  );
+}
+function Cards({ slugs }: { slugs: string[] }) {
+  return (
+    <ul className="grid gap-3 md:grid-cols-2">
+      {topicCards(slugs).map((c) => <li key={c.href}><CardLink {...c} /></li>)}
+    </ul>
+  );
+}
+
+export default function TodayPage() {
+  const [lectioGuide, lectioVideo] = resourcesFor(todaySections.reflection.resources);
+  return (
+    <div className="mx-auto max-w-5xl space-y-12">
+      <header>
+        <h1 className="type-h1 text-ink">Today with Christ</h1>
+        <p className="mt-3 max-w-2xl text-ink-soft sm:text-lg">
+          Something for your day: the Church&apos;s celebration and readings, and simple ways to pray in the morning,
+          through the day and in the evening. Take what helps you; there is nothing to complete.
+        </p>
+      </header>
+
+      <section aria-label="Today's celebration" className="rounded-2xl border border-line bg-card p-5 sm:p-6">
+        <TodayHeader />
+      </section>
+
+      <Part id="morning" title="Morning with God" intro="Begin the day with God: offer it to him, and hear his word.">
+        <Sub title="Morning prayer">
+          <Cards slugs={todaySections.morning.topics} />
+        </Sub>
+        <Sub title="Today's Mass readings">
+          <TodayReadings />
+        </Sub>
+        <Sub title="Reflecting on the Gospel">
+          <div className="space-y-3">
+            <TodayReflection reflection={dailyReflection} />
+            <PdfGuide resource={lectioGuide} />
+            <MediaList resources={[lectioVideo]} />
+            <Cards slugs={todaySections.reflection.topics} />
+          </div>
+        </Sub>
+      </Part>
+
+      <Part id="walking" title="Walking with God" intro="Carry your faith into the day: in the Church's season, in prayer, and in love for others.">
+        <Sub title="This season">
+          <TodaySeason seasons={seasonTopics} saints={saints} />
+        </Sub>
+        <Sub title="Prayer and virtue through the day">
+          <Cards slugs={todaySections.walking.topics} />
+          <div className="mt-3"><MediaList resources={resourcesFor(todaySections.walking.resources)} /></div>
+        </Sub>
+      </Part>
+
+      <Part id="evening" title="Evening with God" intro="End the day with gratitude, and rest in God's mercy.">
+        <Cards slugs={todaySections.evening.topics} />
+      </Part>
+
+      <Part id="study" title="This Week's Bible Study" intro="Prepare for Sunday by reading its Scripture during the week.">
+        <TodayStudy />
+        <Cards slugs={todaySections.study.topics} />
+        <ResourceList resources={resourcesFor(todaySections.study.resources)} />
+      </Part>
+
+      <section aria-labelledby="live">
+        <SectionTitle id="live">Live the Faith</SectionTitle>
+        <GuideCard
+          href="/live"
+          title="Live the Catholic Faith"
+          description="Mass, Confession, the sacraments, prayer and becoming Catholic: every guide in one place."
+          icon={<path d="M12 2.5v4M10 4.5h4M6 21V11l6-4.5 6 4.5v10M4 21h16M10 21v-4.5a2 2 0 0 1 4 0V21" />}
+          links={[
+            topic("what-happens-at-mass", "The Mass, step by step"),
+            topic("how-to-go-to-confession", "How to go to Confession"),
+            topic("how-to-pray", "How to pray"),
+            { href: "/find-a-parish", label: "Find a parish" },
+          ]}
+        />
+        <p className="mt-4">
+          <Link href="/liturgical-calendar" className="inline-flex min-h-11 items-center font-medium text-accent underline">Open the Liturgical Calendar</Link>
+        </p>
+      </section>
+    </div>
+  );
+}

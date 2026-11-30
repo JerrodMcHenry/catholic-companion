@@ -179,6 +179,32 @@ export function searchEntries(): SearchEntry[] {
     ],
   });
 
+  // Today with Christ and the Liturgical Calendar (DL2): one entry each, never one per date.
+  entries.push({
+    kind: "category",
+    title: "Today with Christ",
+    href: "/today",
+    label: "Daily",
+    description: "Today's celebration and Mass readings, with prayer for the morning, the day and the evening.",
+    fields: [
+      ["Today with Christ", WEIGHT.title],
+      ["today; daily Mass readings; today's Mass readings; today's readings; readings for today; daily readings; today's Gospel; Gospel of the day; daily Gospel; daily Gospel reflection; morning prayer; evening prayer; night prayer; Catholic daily prayer; daily prayer; pray today; daily devotion; Sunday readings; this Sunday's readings", WEIGHT.alias],
+      ["morning with God walking with God evening with God Bible study liturgical season saint of the day", WEIGHT.summary],
+    ],
+  });
+  entries.push({
+    kind: "category",
+    title: "Liturgical Calendar",
+    href: "/liturgical-calendar",
+    label: "Tool",
+    description: "Each day's celebration, colour, readings, holy days and days of penance in the U.S.",
+    fields: [
+      ["Liturgical Calendar", WEIGHT.title],
+      ["Catholic calendar; church calendar; liturgical year calendar; feast days; feast day calendar; saints' feast days; what feast is today; liturgical colors; liturgical colour of the day; Lectionary cycle; Year A B C; holy days calendar; Mass readings calendar", WEIGHT.alias],
+      ["Advent Christmas Lent Easter Ordinary Time solemnity feast memorial", WEIGHT.summary],
+    ],
+  });
+
   // Journey to Catholicism: broad "where do I start" and conversion wording leads here; a specific question
   // ("What is OCIA?") still reaches its own topic first, because topics match it by title.
   entries.push({

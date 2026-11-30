@@ -1,6 +1,7 @@
 "use client";
 
-// Site navigation. Five destinations: Home, Discover, Faith & Life, Live the Faith, and Spiritual Warfare.
+// Site navigation. Five destinations: Home, Today, Discover, Faith & Life, and Spiritual Warfare (DL2: Today
+// replaced Live the Faith as a destination; /live stays, reached from Today and the homepage).
 // Wide screens show them in the header; narrower screens show a bottom tab bar.
 // Search and Saved are utilities that stay in the header at every width.
 // A client component only because it highlights the current section.
@@ -8,12 +9,24 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-export type Section = "home" | "discover" | "life" | "live" | "warfare";
+export type Section = "home" | "today" | "discover" | "life" | "warfare";
 // Which section each category and topic belongs to, built on the server from the content (see layout).
 export type SectionMap = { categories: Record<string, Section>; topics: Record<string, Section> };
 
 const tabs: { id: Section; label: string; short: React.ReactNode; href: string; icon: React.ReactNode }[] = [
   { id: "home", label: "Home", short: "Home", href: "/", icon: <path d="M3 10.5 12 3l9 7.5M5.5 8.5V21h13V8.5M10 21v-6h4v6" /> },
+  {
+    id: "today",
+    label: "Today",
+    short: "Today",
+    href: "/today",
+    icon: (
+      <>
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8" />
+      </>
+    ),
+  },
   {
     id: "discover",
     label: "Discover",
@@ -37,18 +50,6 @@ const tabs: { id: Section; label: string; short: React.ReactNode; href: string; 
     ),
     href: "/life",
     icon: <path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" />,
-  },
-  {
-    id: "live",
-    label: "Live the Faith",
-    // Visible "Practice"; the accessible name keeps the visible word and the destination's full name.
-    short: (
-      <>
-        Practice<span className="sr-only"> (Live the Faith)</span>
-      </>
-    ),
-    href: "/live",
-    icon: <path d="M12 2.5v4M10 4.5h4M6 21V11l6-4.5 6 4.5v10M4 21h16M10 21v-4.5a2 2 0 0 1 4 0V21" />,
   },
   {
     id: "warfare",
@@ -76,7 +77,8 @@ function currentSection(pathname: string, map: SectionMap): Section | null {
   if (pathname === "/") return "home";
   const [, first, second] = pathname.split("/");
   if (first === "explore" || first === "start" || first === "learn" || first === "apologetics" || first === "resources") return "discover";
-  if (first === "live" || first === "find-a-parish") return "live";
+  // Today hosts Live the Faith, so its pages, Find a Parish and the calendar sit under Today.
+  if (first === "today" || first === "liturgical-calendar" || first === "live" || first === "find-a-parish") return "today";
   if (first === "life") return "life";
   if (first === "category") return map.categories[second] ?? null;
   if (first === "topic") return map.topics[second] ?? null;
@@ -100,10 +102,11 @@ export function HeaderNav({ map }: { map: SectionMap }) {
   const pathname = usePathname();
   const active = currentSection(pathname, map);
   return (
-    <div className="flex shrink-0 items-center gap-1">
-      {/* All five destinations as text links, so the row fits on one line from 1024px; icons are used in the mobile tab bar. */}
+    <div className="flex min-w-0 flex-wrap items-center justify-end gap-1">
+      {/* All five destinations as text links, on one line from 1024px at normal text sizes; with enlarged text they wrap
+          onto further lines rather than overflow (DL2). Icons are used in the mobile tab bar. */}
       <nav aria-label="Main" className="hidden lg:block">
-        <ul className="flex items-center gap-1">
+        <ul className="flex flex-wrap items-center justify-end gap-1">
           {tabs.map((tab) => {
               const on = active === tab.id;
               const warfare = tab.id === "warfare";

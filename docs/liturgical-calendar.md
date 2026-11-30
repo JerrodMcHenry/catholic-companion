@@ -57,6 +57,7 @@ The calculator never overrides the transcription. Where both exist, the transcri
 | `docs/evidence/dl1b-review-inventory.csv` | Generated. One row per verified date, for a qualified reviewer, with a link to the date on the calendar page |
 | `app/liturgical-calendar/page.tsx` | DL1C. The page shell (title, introduction, a no-JavaScript fallback); `noindex` while under review |
 | `components/liturgical-calendar.tsx` | DL1C. The calendar in the browser: month grid, month and year selects, the selected day's details |
+| `components/liturgical-day-parts.tsx` | DL2. The shared presentation of one day (status notice, reading roles, readings, obligation, penance, regional cards), used by the calendar page and Today with Christ so both say the same thing |
 | `docs/evidence/dl1c-verification.md` | DL1C browser, accessibility and performance results |
 
 ## 3. Data model (one entry per civil date)
@@ -230,3 +231,15 @@ The review items are 4.6 (liturgy) and 10.11 (copyright) in `docs/review-package
 9. **Copyright (10.11).** Look at what the page and `public/liturgy/*.json` contain (titles, references, short phrases) against the interpretation recorded in `docs/permissions-inventory.md`.
 
 Corrections go back through the procedure in §5 (sanctoral table, calculator, corrections or reconciliation), never by editing the published files.
+
+## 10. Consumers and DL2 changes
+
+**Pages that read the calendar:** `/liturgical-calendar`, `/today` and the homepage card (`components/today-card.tsx`). The card and the Today page share one date store, which runs one timer to the next local midnight plus re-checks on visibility and focus, and they share the cached annual file.
+
+**Matched-date wording:** now "Automatically matched against the published U.S. liturgical calendar", on both pages.
+
+**Reading roles** (`readingRoles` in `lib/liturgical-day.ts`):
+- The calendars list a Mass's readings separated by "/".
+- Roles (First Reading, Second Reading, Gospel) are shown only for two or three plain references whose last one, and only the last, is from a Gospel, with no alternative-Mass notes.
+- That covers 1,419 of 1,481 Mass entries in 2025–2028. The rest are shown as printed.
+- The Responsorial Psalm is not listed in the calendars, so it is never labelled. Pages say it is on the USCCB page.

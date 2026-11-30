@@ -121,3 +121,23 @@ The audit script (re-run after the hybrid typography) walks every visible text e
 - Desktop: the list on the left and a sticky 36 rem map on the right.
 - Phones: a compact 13 rem map above the list (the list comes first in the DOM for keyboard order).
 - The list works alone if the map fails.
+
+
+## Today with Christ and navigation (DL2, 2026-11-29)
+
+**Navigation:**
+- Mobile: Home · Today · Discover · Life · Warfare. Desktop: Home · Today · Discover · Faith & Life · Spiritual Warfare.
+- Today (a sun icon) replaces Live the Faith ("Practice"). `/live` stays, linked from Today and the homepage.
+- Today is marked current on `/today`, `/liturgical-calendar`, `/live`, Find a Parish, and the Mass, sacraments and becoming-Catholic pages.
+- **Header at large text sizes:** the desktop navigation and the Search and Saved utilities wrap onto further lines instead of overflowing (200% text at 1280 px: from 313 px of overflow to 0). Labels, targets and focus are unchanged.
+
+**Homepage card:**
+- Right below the hero and search. On `card`, a Cormorant h2 "Today with Christ", the date in secondary text, then the celebration (20 px Inter, semibold), season with a colour swatch, and the cycle.
+- Three pill links (Mass readings, Morning prayer, Liturgical calendar) and one Marian-blue primary button, "Open Today with Christ".
+- A reserved height keeps the layout steady while the day loads.
+
+**`/today`:**
+- A card with the day: celebration in Cormorant h2, rank, colour in words with a swatch, season, cycle, status line, obligation and penance with a disclosure.
+- Then four Cormorant h2 parts: Morning with God, Walking with God, Evening with God, This Week's Bible Study. Their cards are the existing topic and resource cards.
+- A closing Live the Faith guide card.
+- Provisional and unresolved notices use the soft-yellow feature surface, as on the calendar page.

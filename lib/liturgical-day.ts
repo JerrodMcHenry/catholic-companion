@@ -121,7 +121,7 @@ export const NOTES = {
   obligation: "General information for the dioceses of the United States, not a ruling on your situation. The obligation can be met at a Mass in the evening before (can. 1248). A serious reason, such as illness or the care of infants, excuses (Catechism 2181); a pastor can dispense in individual cases (can. 1245). Eastern Catholics follow their own Church's calendar and law. Ask your parish or diocese if unsure.",
   penance: "Fasting binds ages 18 to 59; abstinence from meat binds from age 14. Those who are ill or otherwise unable are not held to it, and a pastor can dispense or substitute another pious work in individual cases (can. 1245). On Fridays outside Lent, U.S. Catholics may choose another act of penance instead of abstaining from meat. Eastern Catholics follow their own Church's law. Ember Days are a tradition, not an obligation.",
   readings: "The readings at your Mass may differ: local feasts, ritual and votive Masses, and permitted options all change them. References and links only; the texts are on the USCCB site.",
-  matched: "Matches the USCCB liturgical calendar for this year (automated comparison). Not reviewed by a liturgist; not an ecclesiastical approval.",
+  matched: "Automatically matched against the published U.S. liturgical calendar (USCCB). Not reviewed by a liturgist; not an ecclesiastical approval.",
   provisional: "Calculated, not yet confirmed against an official U.S. calendar. Obligations and reading assignments are expected, not established; check your parish or the USCCB.",
   unresolved: "Part of this day's information is not settled. Check the USCCB calendar or your parish.",
   regional: "The Ascension is kept on Thursday in the ecclesiastical provinces of Boston, Hartford, New York, Omaha and Philadelphia, and on the following Sunday in all other provinces. Your diocese's province decides; this app does not know where you are.",
@@ -178,5 +178,31 @@ export const RANK_LABEL: Record<string, { label: string; about: string }> = {
 /** "Friday, March 19, 2027" for a civil date, independent of the device's time zone. */
 export function longDate(iso: string): string {
   return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+}
+
+// ---- Reading roles --------------------------------------------------------------------------------------
+export type ReadingRole = "First Reading" | "Second Reading" | "Gospel";
+const GOSPEL = /^(Mt|Mk|Lk|Jn) \d/;
+const REFERENCE = /^(?:[123] )?[A-Z][a-z]{0,4} [A-F0-9]/;
+/**
+ * The calendars list a Mass's readings separated by "/": first reading, (second reading,) Gospel. The Responsorial
+ * Psalm is not listed. Roles are given only when the pattern is unambiguous: two or three plain references, the
+ * last from a Gospel and no other from a Gospel, with no alternative-Mass notes. Otherwise null: never guess.
+ */
+export function readingRoles(refs: string | null): { role: ReadingRole; ref: string }[] | null {
+  if (!refs) return null;
+  const parts = refs.split("/").map((p) => p.trim());
+  if (parts.length < 2 || parts.length > 3) return null;
+  if (!parts.every((p) => REFERENCE.test(p) && !/\b(for|Year|Mass|readings|choice|see)\b|,\s*at\b/i.test(p))) return null;
+  if (!GOSPEL.test(parts.at(-1)!) || parts.slice(0, -1).some((p) => GOSPEL.test(p))) return null;
+  const roles: ReadingRole[] = parts.length === 3 ? ["First Reading", "Second Reading", "Gospel"] : ["First Reading", "Gospel"];
+  return parts.map((ref, i) => ({ role: roles[i], ref }));
+}
+
+/** The Sunday on or after a civil date ("this week's" Sunday for Bible study preparation). */
+export function sundayOnOrAfter(iso: string): string {
+  const d = new Date(`${iso}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + ((7 - d.getUTCDay()) % 7));
+  return d.toISOString().slice(0, 10);
 }
 

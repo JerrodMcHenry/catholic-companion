@@ -1553,3 +1553,17 @@ These are the owner-approved limited corrections; record in `docs/final-curricul
 - JavaScript +27.5 KB, the calendar page only.
 
 **Release blockers:** all earlier blockers stay open, except P0-10 (link availability only).
+
+## Update: DL2, Today with Christ (2026-11-29, development only)
+
+**What changed:**
+- `/today` (`noindex`) and a homepage card that reads the calendar.
+- Navigation now offers Today in place of Live the Faith; `/live` and every deep link remain.
+- **The homepage now shows calendar information.** The calendar's release blockers therefore apply to the homepage before any public release: 4.6 (liturgist), 10.11 (copyright) and 12.4 (assistive technology, now covering `/today` and the homepage card).
+- `noindex` and unlinked routes are not access control. Do not deploy until the owner decides.
+
+**Baselines:** 502 pages; 2,310 search entries; export 14,188 files (70.9%); homepage JavaScript +4.1 KB gzip.
+
+**Accessibility:** the DL1C header overflow at 200% text is fixed. The homepage "Explore the Faith" grid overflows by 52 px at 1280 px with 200% text; this is recorded for F3.
+
+**Release blockers:** all earlier P0 blockers remain open, except P0-10 (link availability only).
