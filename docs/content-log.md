@@ -1554,3 +1554,30 @@ quiet prayer is documented as a gap.
   - *Feist* and Copyright Office Circular 33.
 - **Corrections to DL0:** four liturgical-year calendars needed; a hybrid architecture (transcribed USCCB facts as the source of truth; the calculator for provisional years and cross-checks); inline regional Ascension alternatives without stored preferences.
 - **No application change.** Awaiting approval before DL1B.
+
+## DL1B: liturgical calendar implementation and data verification (2026-11-29)
+
+**Guide:** `docs/liturgical-calendar.md`. **Evidence:** `docs/evidence/dl1b-reconciliation.md`, `dl1b-reconciliation.json`, `dl1b-review-inventory.csv`.
+
+**What was built:**
+- a dependency-free transcription of the USCCB calendars LY2025–LY2028: 1,463 day records with PDF pages and 17 reviewed corrections;
+- an independent calculator (`lib/liturgical-calendar.ts`) and U.S. sanctoral table;
+- `public/liturgy/2025.json` … `2031.json`;
+- a browser-side resolver (`lib/liturgical-day.ts`);
+- `check:liturgy` in `npm run check`, and 16 unit tests.
+
+**Results:**
+- **Comparison:** 1,432 dates (2025-01-01 to 2028-12-02) all `matched`. 7 explained differences, 0 unexplained, 0 unresolved.
+- **Provisional:** 1,124 dates, from 2028-12-03 to 2031.
+- **Automated only:** no qualified human review (item 4.6) and no ecclesiastical approval.
+
+**Corrections to DL1A:**
+- several emendations per calendar;
+- St Teresa of Calcutta from 2025;
+- St John Henry Newman from 2026.
+
+**What did not change:**
+- no route, interface, navigation, search or content change;
+- no dependency;
+- JavaScript payload unchanged;
+- export 14,174 files (+7).

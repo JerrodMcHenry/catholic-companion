@@ -1,6 +1,11 @@
 # DL1A: Liturgical calendar research and verification (2026-11-29)
 
-**Status:** DL1A complete, awaiting the owner's approval before DL1B. Research only: no application code, routes, navigation, dependencies or production data. All release blockers remain open except P0-10 (closed for link availability only).
+**Status:** DL1A complete and approved. DL1B (implementation and data verification) complete on 2026-11-29 and awaiting approval before DL1C; see §14. All release blockers remain open except P0-10 (closed for link availability only).
+
+**Corrections made in DL1B** (marked "corrected in DL1B" where they occur below):
+- **Emendations:** each USCCB calendar lists its full printing history, and several carry more than one emendation (§9). DL1A had read only the first.
+- **Dates of the additions:** St Teresa of Calcutta is in the U.S. calendar from 5 September 2025 (LY2025, by the February 2025 emendation). St John Henry Newman is in it from 9 October 2026 (LY2026, by the February 2026 emendation), not from LY2027.
+- **The architecture as built** differs from the proposal in §10 in small ways, recorded in §14.
 
 **Labels:**
 - **Confirmed:** read in a primary source during DL1A.
@@ -43,7 +48,7 @@ Master plan: `docs/daily-catholic-companion-plan.md` (§26 and §27).
 | 8 | Vigils | **Confirmed** | S1 §34: the Christmas Vigil Mass on the evening of 24 December. §21: the Easter Vigil after nightfall. S2: Vigil readings for Christmas, Pentecost (with an extended vigil), and others. S4 can. 1248 §1: evening anticipation. S9: separate USCCB pages for each Mass (§6) |
 | 9 | Optional memorials | **Confirmed** | S1 §14; §59 group 12 (may be celebrated in a special manner even on group-9 days; obligatory memorials on Lenten weekdays as optional). S2 marks them "in italics within brackets". The Immaculate Heart and Mother of the Church rules are under #3 |
 | 10 | Ember and Rogation Days | **Confirmed (status), open (any national arrangement)** | S1 §§45–47: the conferences of bishops "should arrange the time and manner". S7 §17: "Vigils and Ember Days … no longer oblige to fast and abstinence". S2 (2024–2028): no Ember or Rogation entry (text search: 0). No current USCCB arrangement was found. **Present them, if at all, only as an optional tradition, never as an obligation** |
-| 11 | Recent changes | **Confirmed in S2; decree texts partly open** | Present in the S2 calendars: Mary, Mother of the Church (Monday after Pentecost; CDW 2018); Our Lady of Loreto (10 December); St Paul VI (29 May); St Faustina (5 October); St John of Avila (10 May; spelled "John De Avila" in 2027–2028); St Hildegard (17 September); Sts Martha, Mary and Lazarus (29 July); Gregory of Narek (27 February; listed in S2's sanctoral appendix); **St Teresa of Calcutta** (5 September, first in LY2026, by the February 2025 emendation); **St John Henry Newman, Priest and Doctor** (9 October, LY2027, by the February 2026 emendation). The Vatican decree texts for each addition were not all retrieved (open, low risk: S2 already reflects them) |
+| 11 | Recent changes | **Confirmed in S2; decree texts partly open** | Present in the S2 calendars: Mary, Mother of the Church (Monday after Pentecost; CDW 2018); Our Lady of Loreto (10 December); St Paul VI (29 May); St Faustina (5 October); St John of Avila (10 May; spelled "John De Avila" in 2027–2028); St Hildegard (17 September); Sts Martha, Mary and Lazarus (29 July); Gregory of Narek (27 February; listed in S2's sanctoral appendix); **St Teresa of Calcutta** (5 September; corrected in DL1B: from LY2025, 5 September 2025, by the February 2025 emendation of both LY2025 and LY2026); **St John Henry Newman, Priest and Doctor** (9 October; corrected in DL1B: from LY2026, 9 October 2026, by the February 2026 emendation of both LY2026 and LY2027). The Vatican decree texts for each addition were not all retrieved (open, low risk: S2 already reflects them) |
 | 12 | Reuse permissions | **Provisional (legal interpretation for the permissions reviewer)** | S10: "facts are not copyrightable"; a compilation's protection extends only to its selection and arrangement. S11: "short phrases, such as names, titles … are uncopyrightable". S2 is "All rights reserved". **Interpretation:** dates, ranks, colours, celebration titles, Lectionary numbers and reading references can be recorded as facts in our own structure. S2's document text, introductions, notes and layout must not be reproduced. The rule system is the Church's (S1), not a USCCB creative selection. Confirmation by a copyright reviewer is tracked as an open item (§12) |
 
 **Easter dates confirmed in S2:**
@@ -212,8 +217,8 @@ DL1B passes only when the two agree for **all 1,095 civil days of 2025–2027**,
 | Calendar | Printing | Emendation |
 |---|---|---|
 | LY2024 | — | September 2023 (correction of the St Irenaeus entry) |
-| LY2025 | — | November 2024 (miscellaneous notes; 8 December 2024; November) |
-| LY2026 | — | February 2025 (5 September 2026: St Teresa of Calcutta) |
+| LY2025 | First printing April 2023 | November 2024 (miscellaneous notes; 8 December 2024; 24 November 2025); **February 2025 (5 September 2025)** (corrected in DL1B) |
+| LY2026 | First printing April 2024; **second printing December 2024** | February 2025 (5 September 2026); **February 2026 (9 October 2026)** (corrected in DL1B) |
 | LY2027 | First printing April 2025 | February 2026 (9 October 2027: St John Henry Newman) |
 | LY2028 | First printing April 2026 | — |
 
@@ -302,3 +307,31 @@ DL1B passes only when the two agree for **all 1,095 civil days of 2025–2027**,
 - [ ] Sizes recorded; export and search compared with the DL0 baselines (14,167 files; 2,308 entries).
 - [ ] A liturgist review item is added; a copyright review item for the facts interpretation is added.
 - [ ] **Stop for owner approval** before DL1C.
+
+## 14. DL1B: what was built and verified (2026-11-29)
+
+**Full maintenance guide:** `docs/liturgical-calendar.md`. **Reconciliation evidence:** `docs/evidence/dl1b-reconciliation.md`.
+
+**Status of the §13 acceptance criteria:**
+
+| Criterion | Result |
+|---|---|
+| No new dependency, route or navigation change | Met. No package added; no route; navigation untouched |
+| LY2025–LY2028 transcribed, with printing and emendations recorded | Met. `content/liturgy/transcribed/ly2025.json` … `ly2028.json`; 1,463 day records with PDF page numbers; 17 reviewed corrections (`content/liturgy/corrections.json`) |
+| Rules per UNLY and the U.S. norms | Met (`lib/liturgical-calendar.ts`) |
+| Comparison for every date of 2025–2027 and 1 January–2 December 2028 | Met. 1,432 dates; 0 unexplained differences; 7 explained differences; 0 unresolved dates |
+| Fasting and abstinence against a hand-written list | Met (`scripts/checks/liturgy.mjs`) |
+| Every §8 edge case is a passing test | Met (unit tests and check fixtures); provisional cases (2029, 2030, 2033) are labelled calculated |
+| `public/liturgy/2025.json` … `2031.json`, each day with a status | Met. 1,432 matched; 1,124 provisional; 0 unresolved |
+| No Lectionary or prayer text stored | Met; enforced by a vocabulary allowlist in the check |
+| Unit tests (computus, midnight, daylight saving) | Met (16 new tests) |
+| `check:liturgy` in `npm run check` | Met |
+| Sizes and baselines recorded | Met (`docs/liturgical-calendar.md` §7) |
+| Review items added | Met (`docs/review-packages.md` 4.6 and 10.11) |
+| Stop before DL1C | Met |
+
+**Differences from the §10 proposal:**
+- The calculator is `lib/liturgical-calendar.ts` (not `content/liturgy/rules.ts`), so that the existing `npm test` runs its tests.
+- There is no separate `sunday-readings.ts` or `penance.ts`. Sunday Lectionary numbers follow from the Lectionary's numbering, and penance and obligations are two short functions in the calculator.
+- Reading references come only from the transcription. Provisional dates carry Lectionary numbers but no references (no citation is derived or invented).
+- There is no separate generator for the transcription format. The source PDFs are read by a small, dependency-free extractor (`scripts/liturgy/pdf-text.mjs`).

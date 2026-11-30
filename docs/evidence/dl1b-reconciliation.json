@@ -1,0 +1,108 @@
+{
+ "built": "2026-11-29",
+ "compared": 1432,
+ "fields": {
+  "title": 1440,
+  "rank": 1440,
+  "colors": 1440,
+  "optional": 1440,
+  "lectionary": 1440,
+  "obligation": 20,
+  "psalter": 207
+ },
+ "differences": [
+  {
+   "date": "2026-08-03",
+   "region": null,
+   "field": "lectionary",
+   "source": [
+    "407",
+    "408"
+   ],
+   "calculated": [
+    "407"
+   ],
+   "resolution": "calculator-limitation",
+   "note": "r-2026-08-03-gospel"
+  },
+  {
+   "date": "2027-04-02",
+   "region": null,
+   "field": "title",
+   "source": "friday in the octave of easter",
+   "calculated": "friday within the octave of easter",
+   "resolution": "source-variant",
+   "note": "r-easter-octave-wording"
+  },
+  {
+   "date": "2027-04-03",
+   "region": null,
+   "field": "title",
+   "source": "saturday in the octave of easter",
+   "calculated": "saturday within the octave of easter",
+   "resolution": "source-variant",
+   "note": "r-easter-octave-wording"
+  },
+  {
+   "date": "2027-05-01",
+   "region": null,
+   "field": "lectionary",
+   "source": [
+    "290"
+   ],
+   "calculated": [
+    "290",
+    "559"
+   ],
+   "resolution": "source-variant",
+   "note": "r-2027-05-01-joseph-worker"
+  },
+  {
+   "date": "2027-05-10",
+   "region": null,
+   "field": "optional",
+   "source": [
+    "saint john de avila priest and doctor of the church",
+    "saint damien de veuster priest"
+   ],
+   "calculated": [
+    "saint john of avila priest and doctor of the church",
+    "saint damien de veuster priest"
+   ],
+   "resolution": "source-variant",
+   "note": "r-john-de-avila"
+  },
+  {
+   "date": "2028-04-16",
+   "region": null,
+   "field": "rank",
+   "source": null,
+   "calculated": "solemnity",
+   "resolution": "source-variant",
+   "note": "r-2028-04-16-easter-rank"
+  },
+  {
+   "date": "2028-05-10",
+   "region": null,
+   "field": "optional",
+   "source": [
+    "saint john de avila priest and doctor of the church",
+    "saint damien de veuster priest"
+   ],
+   "calculated": [
+    "saint john of avila priest and doctor of the church",
+    "saint damien de veuster priest"
+   ],
+   "resolution": "source-variant",
+   "note": "r-john-de-avila"
+  }
+ ],
+ "unresolvedDates": [],
+ "provisional": 1124,
+ "bySource": {
+  "2025": 333,
+  "2026": 364,
+  "2027": 364,
+  "2028": 371
+ }
+}

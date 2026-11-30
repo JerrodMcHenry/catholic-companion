@@ -15,8 +15,11 @@
     "check:saints": "node --import ./scripts/checks/register.mjs scripts/checks/saints.mjs",
     "check:learning": "node --import ./scripts/checks/register.mjs scripts/checks/learning.mjs",
     "check:studies": "node --import ./scripts/checks/register.mjs scripts/checks/studies.mjs",
-    "check": "npm run check:safety && npm run check:held && npm run check:saints && npm run check:learning && npm run check:studies",
-    "parishes:build": "node scripts/parishes/build.mjs"
+    "check:liturgy": "node --import ./scripts/checks/register.mjs scripts/checks/liturgy.mjs",
+    "check": "npm run check:safety && npm run check:held && npm run check:saints && npm run check:learning && npm run check:studies && npm run check:liturgy",
+    "parishes:build": "node scripts/parishes/build.mjs",
+    "liturgy:transcribe": "node scripts/liturgy/transcribe.mjs",
+    "liturgy:build": "node scripts/liturgy/build-calendar.mjs"
   },
   "dependencies": {
     "maplibre-gl": "^6.20.0",

@@ -1519,3 +1519,22 @@ These are the owner-approved limited corrections; record in `docs/final-curricul
 **New review items proposed for DL1B:**
 - a liturgical specialist reviews the calendar data and rules;
 - a copyright reviewer confirms that calendar facts (dates, ranks, titles, Lectionary references) may be compiled from the USCCB calendars without reproducing their text.
+
+## Update: DL1B, calendar implementation and data verification (2026-11-29)
+
+**What changed:**
+- a calendar data foundation only: no route, interface or navigation change;
+- `public/liturgy/2025.json` … `2031.json` (7 static files, 1.43 MB raw, about 116 KB gzip in total).
+
+**What it was checked against:**
+- an automated comparison with the USCCB calendars: 1,432 dates matched;
+- a reconciliation with 0 unexplained differences;
+- `npm run check:liturgy` (part of `npm run check`).
+
+**Baselines kept:** 500 pages; 2,308 search entries; JavaScript unchanged; export 14,174 files (70.9% of the 20,000-file limit).
+
+**Release blockers:**
+- All earlier P0 blockers stay open, except P0-10 (link availability only).
+- New: **4.6**, a liturgical specialist reviews the calendar data. P0 before any page shows the calendar publicly.
+- New: **10.11**, a copyright reviewer confirms that compiling the calendar facts is acceptable. P0; the copyright review blocker stays open.
+- The 17 transcription corrections await visual confirmation on the PDF pages (part of 4.6).

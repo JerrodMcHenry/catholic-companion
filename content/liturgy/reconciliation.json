@@ -1,0 +1,52 @@
+{
+ "note": "Every difference between a transcribed USCCB date and the independent calculation, with its resolution. resolution: calculator-limitation (the PDF page was read and the transcription is correct; the calculator does not model this case), source-variant (the calendar prints a variant form that is recorded as printed), or unresolved (not settled; the date is marked unresolved). Aliases map printed title variants to one stable identifier.",
+ "verifiedOn": "2026-11-29",
+ "aliases": {
+  "Friday in the Octave of Easter": "easter-octave-5",
+  "Saturday in the Octave of Easter": "easter-octave-6",
+  "Saint John De Avila, Priest and Doctor of the Church": "john-of-avila"
+ },
+ "differences": [
+  {
+   "id": "r-john-de-avila",
+   "dates": [
+    "2027-05-10",
+    "2028-05-10"
+   ],
+   "field": "optional",
+   "resolution": "source-variant",
+   "explanation": "LY2027 and LY2028 print \"Saint John De Avila\"; LY2025 prints \"Saint John of Avila\". Same celebration (10 May, optional memorial; Doctor of the Church 2012). Recorded as printed; one identifier (john-of-avila)."
+  },
+  {
+   "id": "r-easter-octave-wording",
+   "dates": [
+    "2027-04-02",
+    "2027-04-03"
+   ],
+   "field": "title",
+   "resolution": "source-variant",
+   "explanation": "LY2027 prints \"Friday/Saturday in the Octave of Easter\"; the other days and years print \"within the Octave\". Same days; recorded as printed; identifiers easter-octave-5 and easter-octave-6."
+  },
+  {
+   "id": "r-2026-08-03-gospel",
+   "date": "2026-08-03",
+   "field": "lectionary",
+   "resolution": "calculator-limitation",
+   "explanation": "Monday of the Eighteenth Week, Year II, in a Year A Sunday cycle: the calendar prints the Gospel Mt 14:22-36 from no. 408 because Mt 14:13-21 was read on the preceding Sunday. The calculator does not model this substitution; the printed numbers (407, 408) are used."
+  },
+  {
+   "id": "r-2027-05-01-joseph-worker",
+   "date": "2027-05-01",
+   "field": "lectionary",
+   "resolution": "source-variant",
+   "explanation": "LY2027 prints only the Easter weekday readings (290) on Saturday 1 May 2027; LY2025 and LY2026 also print the proper readings of Saint Joseph the Worker (559). The optional memorial is listed in all three. The printed numbers are used."
+  },
+  {
+   "id": "r-2028-04-16-easter-rank",
+   "date": "2028-04-16",
+   "field": "rank",
+   "resolution": "source-variant",
+   "explanation": "LY2028 does not print \"Solemnity\" beside Easter Sunday (LY2025–LY2027 do). Easter Sunday is the highest solemnity (UNLY §§18–19, §59 group 1); the output records rank solemnity from the rule, noted here."
+  }
+ ]
+}

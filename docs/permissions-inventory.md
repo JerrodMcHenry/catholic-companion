@@ -124,3 +124,10 @@ What the app reproduces from copyrighted sources, under what terms, and what was
 > Subject: Confirming the online publication policy for people's responses
 >
 > *Catholic Companion* is a free, non-commercial website that helps newcomers follow the Mass. Following ICEL's policy on the use of ICEL materials on global computer networks, it shows the people's short responses and acclamations from the *Roman Missal* (2010 English translation), with the ICEL notice on every page. Could you confirm that this policy is current and that our use falls within it?
+
+## Liturgical calendar facts (DL1B, 2026-11-29)
+
+| Material | Rights holder | Policy | Use | Resolution | Remaining uncertainty | Further permission needed? |
+|---|---|---|---|---|---|---|
+| USCCB *Liturgical Calendar for the Dioceses of the United States of America*, LY2025–LY2028 | USCCB ("All rights reserved") | No reuse policy found for calendar data | Facts only, transcribed into the app's own structure: dates, titles as printed, ranks, colours, optional memorials, Lectionary numbers, reading references, and short functional phrases about alternative Masses. Shipped in `public/liturgy/*.json` | The PDFs are downloaded by hand into a git-ignored folder, used for transcription and validation, never committed or hosted. No introductions, notes or other prose are reproduced, and the check enforces a vocabulary allowlist on references. Each day links to the USCCB's own readings page | Whether the compilation as a whole, and the short phrases, fall outside the USCCB's protected selection and arrangement (*Feist*; Circular 33). This is a legal judgment, not made here | Open: review item 10.11. Keep the copyright review blocker open |
+| Lectionary and NABRE reading texts | CCD/USCCB; ICEL | As above (Phase 8 and DL0) | Not reproduced: references and links only | — | — | No, while only references and links are used |

@@ -1,0 +1,269 @@
+{
+ "note": "Reviewed corrections to the automatic transcription, applied by scripts/liturgy/transcribe.mjs. Each names the extracted value it replaces (so a changed extraction is re-reviewed), the corrected value, the reason and the PDF page where the printed entry was read.",
+ "corrections": [
+  {
+   "id": "c-2025-05-12",
+   "liturgicalYear": 2025,
+   "date": "2025-05-12",
+   "field": "optional",
+   "extracted": [
+    "Saint s Nereus and Achilleus, Martyrs",
+    "Saint Pancras, Martyr"
+   ],
+   "value": [
+    "Saints Nereus and Achilleus, Martyrs",
+    "Saint Pancras, Martyr"
+   ],
+   "reason": "Spacing artefact of the PDF text extraction (kerning split a word); only spaces are removed and the letters are unchanged. Identified in the extracted text; the page is given so a reviewer can confirm it visually.",
+   "page": 25
+  },
+  {
+   "id": "c-2025-06-28",
+   "liturgicalYear": 2025,
+   "date": "2025-06-28",
+   "field": "optional",
+   "extracted": [
+    "The Immaculate Heart of the Blessed Virgin Mary",
+    "Saint Irenaeu s, Bishop, Martyr, and Doctor of the Church",
+    "BVM"
+   ],
+   "value": [
+    "The Immaculate Heart of the Blessed Virgin Mary",
+    "Saint Irenaeus, Bishop, Martyr, and Doctor of the Church",
+    "BVM"
+   ],
+   "reason": "Spacing artefact of the PDF text extraction (kerning split a word); only spaces are removed and the letters are unchanged. Identified in the extracted text; the page is given so a reviewer can confirm it visually.",
+   "page": 29
+  },
+  {
+   "id": "c-2025-08-13",
+   "liturgicalYear": 2025,
+   "date": "2025-08-13",
+   "field": "optional",
+   "extracted": [
+    "Saint s Pontian, Pope, and Hippolytus, Priest, Martyrs"
+   ],
+   "value": [
+    "Saints Pontian, Pope, and Hippolytus, Priest, Martyrs"
+   ],
+   "reason": "Spacing artefact of the PDF text extraction (kerning split a word); only spaces are removed and the letters are unchanged. Identified in the extracted text; the page is given so a reviewer can confirm it visually.",
+   "page": 33
+  },
+  {
+   "id": "c-2025-09-05",
+   "liturgicalYear": 2025,
+   "date": "2025-09-05",
+   "field": "optional",
+   "extracted": [
+    "Saint Teresa of Calcutt a, Virgin"
+   ],
+   "value": [
+    "Saint Teresa of Calcutta, Virgin"
+   ],
+   "reason": "Spacing artefact of the PDF text extraction (kerning split a word); only spaces are removed and the letters are unchanged. Identified in the extracted text; the page is given so a reviewer can confirm it visually.",
+   "page": 35
+  },
+  {
+   "id": "c-2025-10-06",
+   "liturgicalYear": 2025,
+   "date": "2025-10-06",
+   "field": "optional",
+   "extracted": [
+    "Saint Bruno, Priest",
+    "USA: Blessed Marie Rose D urocher, Virgin"
+   ],
+   "value": [
+    "Saint Bruno, Priest",
+    "USA: Blessed Marie Rose Durocher, Virgin"
+   ],
+   "reason": "Spacing artefact of the PDF text extraction (kerning split a word); only spaces are removed and the letters are unchanged. Identified in the extracted text; the page is given so a reviewer can confirm it visually.",
+   "page": 38
+  },
+  {
+   "id": "c-2025-11-27",
+   "liturgicalYear": 2025,
+   "date": "2025-11-27",
+   "field": "optional",
+   "extracted": [
+    "USA: Thanksgiving Da y"
+   ],
+   "value": [
+    "USA: Thanksgiving Day"
+   ],
+   "reason": "Spacing artefact of the PDF text extraction (kerning split a word); only spaces are removed and the letters are unchanged. Identified in the extracted text; the page is given so a reviewer can confirm it visually.",
+   "page": 42
+  },
+  {
+   "id": "c-2026-10-09",
+   "liturgicalYear": 2026,
+   "date": "2026-10-09",
+   "field": "optional",
+   "extracted": [
+    "Saint Denis, Bishop, and Companions, Martyrs",
+    "Saint John Leonardi, Priest",
+    "Saint John Henry Newman, Priest and Doct or of the Chur ch"
+   ],
+   "value": [
+    "Saint Denis, Bishop, and Companions, Martyrs",
+    "Saint John Leonardi, Priest",
+    "Saint John Henry Newman, Priest and Doctor of the Church"
+   ],
+   "reason": "Spacing artefact of the PDF text extraction (kerning split a word); only spaces are removed and the letters are unchanged. Identified in the extracted text; the page is given so a reviewer can confirm it visually.",
+   "page": 42
+  },
+  {
+   "id": "c-2026-11-24",
+   "liturgicalYear": 2026,
+   "date": "2026-11-24",
+   "field": "title",
+   "extracted": "Saint Andrew Dũng - L ạ c, Priest, and Companions, Martyrs",
+   "value": "Saint Andrew Dũng-Lạc, Priest, and Companions, Martyrs",
+   "reason": "Spacing artefact of the PDF text extraction (kerning split a word); only spaces are removed and the letters are unchanged. Identified in the extracted text; the page is given so a reviewer can confirm it visually.",
+   "page": 46
+  },
+  {
+   "id": "c-2027-02-17",
+   "liturgicalYear": 2027,
+   "date": "2027-02-17",
+   "field": "optional",
+   "extracted": [
+    "The Seven Holy Founder s of the Servite Order"
+   ],
+   "value": [
+    "The Seven Holy Founders of the Servite Order"
+   ],
+   "reason": "Spacing artefact of the PDF text extraction (kerning split a word); only spaces are removed and the letters are unchanged. Identified in the extracted text; the page is given so a reviewer can confirm it visually.",
+   "page": 20
+  },
+  {
+   "id": "c-2027-11-23",
+   "liturgicalYear": 2027,
+   "date": "2027-11-23",
+   "field": "optional",
+   "extracted": [
+    "Saint Clement I, Pope and Martyr",
+    "Saint Columban, Abbot",
+    "USA: Blessed M i guel Agustín Pro, Priest and Martyr"
+   ],
+   "value": [
+    "Saint Clement I, Pope and Martyr",
+    "Saint Columban, Abbot",
+    "USA: Blessed Miguel Agustín Pro, Priest and Martyr"
+   ],
+   "reason": "Spacing artefact of the PDF text extraction (kerning split a word); only spaces are removed and the letters are unchanged. Identified in the extracted text; the page is given so a reviewer can confirm it visually.",
+   "page": 47
+  },
+  {
+   "id": "c-2027-11-24",
+   "liturgicalYear": 2027,
+   "date": "2027-11-24",
+   "field": "title",
+   "extracted": "Saint Andrew Dũng - L ạ c, Priest, and Companions, Martyrs",
+   "value": "Saint Andrew Dũng-Lạc, Priest, and Companions, Martyrs",
+   "reason": "Spacing artefact of the PDF text extraction (kerning split a word); only spaces are removed and the letters are unchanged. Identified in the extracted text; the page is given so a reviewer can confirm it visually.",
+   "page": 47
+  },
+  {
+   "id": "c-2027-04-26",
+   "liturgicalYear": 2027,
+   "date": "2027-04-26",
+   "field": "masses",
+   "extracted": [
+    {
+     "label": null,
+     "refs": "Acts 1 4:5-18/Jn 14:21-26 (285)",
+     "lectionary": [
+      "285"
+     ]
+    }
+   ],
+   "value": [
+    {
+     "label": null,
+     "refs": "Acts 14:5-18/Jn 14:21-26 (285)",
+     "lectionary": [
+      "285"
+     ]
+    }
+   ],
+   "reason": "Kerning split the chapter number (\"Acts 1 4 :5\"); Lectionary 285 (Monday of the Fifth Week of Easter) begins at Acts 14:5. Identified in the extracted text; to be confirmed visually on the page.",
+   "page": 26
+  },
+  {
+   "id": "c-2027-11-01-title",
+   "liturgicalYear": 2027,
+   "date": "2027-11-01",
+   "field": "title",
+   "extracted": "ALL SAINTS (not a Holyday of Obligation this year)",
+   "value": "ALL SAINTS",
+   "reason": "The note \"(not a Holyday of Obligation this year)\" is printed after the title, not in brackets; it is moved to the obligation field.",
+   "page": 45
+  },
+  {
+   "id": "c-2027-11-01-obligation",
+   "liturgicalYear": 2027,
+   "date": "2027-11-01",
+   "field": "obligation",
+   "extracted": [],
+   "value": [
+    "not a Holyday of Obligation this year"
+   ],
+   "reason": "See c-2027-11-01-title: the printed note belongs to the obligation field (1 November 2027 is a Monday; complementary norm to can. 1246 §2).",
+   "page": 45
+  },
+  {
+   "id": "c-2028-09-24",
+   "liturgicalYear": 2028,
+   "date": "2028-09-24",
+   "field": "title",
+   "extracted": "TWENTY-FIFTH SUNDAY IN OPRDINARY TIME",
+   "value": "TWENTY-FIFTH SUNDAY IN ORDINARY TIME",
+   "reason": "Typographical error in the printed calendar (\"OPRDINARY\"); the celebration is unchanged. Identified in the extracted text; to be confirmed visually on the page.",
+   "page": 41
+  },
+  {
+   "id": "c-2028-07-21",
+   "liturgicalYear": 2028,
+   "date": "2028-07-21",
+   "field": "optional",
+   "extracted": [
+    "Saint Lawarence of Brindisi, Priest and Doctor of the Church"
+   ],
+   "value": [
+    "Saint Lawrence of Brindisi, Priest and Doctor of the Church"
+   ],
+   "reason": "Typographical error in the printed calendar (\"Lawarence\"); the celebration is unchanged. Identified in the extracted text; to be confirmed visually on the page.",
+   "page": 35
+  },
+  {
+   "id": "c-2027-06-05",
+   "liturgicalYear": 2027,
+   "date": "2027-06-05",
+   "field": "masses",
+   "extracted": [
+    {
+     "label": null,
+     "refs": "Tb 12:1, 5-15, 20/Mk 12:38-44 (358) or, for the Optional Memorial of the Immaculate Heart, Tb 12:1, 5-15, 2 0 (358)/Lk 2:41-51 (573)",
+     "lectionary": [
+      "358",
+      "358",
+      "573"
+     ]
+    }
+   ],
+   "value": [
+    {
+     "label": null,
+     "refs": "Tb 12:1, 5-15, 20/Mk 12:38-44 (358) or, for the Optional Memorial of the Immaculate Heart, Tb 12:1, 5-15, 2 0 (358)/Lk 2:41-51 (573)",
+     "lectionary": [
+      "358",
+      "358",
+      "573"
+     ]
+    }
+   ],
+   "reason": "Kerning split a verse number (\"2 0\") in the reading for the Optional Memorial of the Immaculate Heart; the same reading is printed earlier in the entry as Tb 12:1, 5-15, 20. Identified in the extracted text; to be confirmed visually on the page.",
+   "page": 31
+  }
+ ]
+}

@@ -82,6 +82,7 @@ Doctrine, and the labels that separate doctrine from opinion.
 | 4.3 | /topic/holy-days-of-obligation, /topic/fasting-and-abstinence, /topic/liturgical-year, /topic/lent, /topic/advent, /topic/holy-week | Dates, obligations and U.S. norms | Practice changes by country and year | USCCB norms; Universal Norms on the Liturgical Year | Accurate, and clearly marked as U.S.? | P0 | Approve or correct | Not started |
 | 4.4 | Saint profiles (24) | Feast days, and the Martyrology versus the General Roman Calendar | Several dates differ by source (`docs/evidence/saints.md` §2) | Roman Martyrology; General Roman Calendar | Are the feast lines correct? | P1 | Approve or correct | Not started |
 | 4.5 | OCIA rites on /start and /topic/stages-of-ocia | Rite names and rubrics | Ritual accuracy | OCIA ritual book | Correct? | P1 (P1-4) | Approve or correct | Not started |
+| 4.6 | Liturgical calendar data (DL1B): `public/liturgy/2025.json` … `2031.json`; inventory `docs/evidence/dl1b-review-inventory.csv`; rules `lib/liturgical-calendar.ts` | Celebrations, ranks, colours, optional memorials, transfers and omissions, Lectionary numbers and references, regional Ascension, holy days, penance; the 17 transcription corrections (confirm on the PDF pages given); the provisional rules for 2028-12-03 to 2031 | The shared foundation of the Daily Catholic Companion; matched only by an automated comparison | USCCB calendars LY2025–LY2028; Universal Norms; canons 1246–1253; USCCB norms | Are the data and rules correct? Is the presentation of obligations and penance sound, and general enough? Do the standing notes (`lib/liturgical-day.ts`) say enough? | P0 (before /today) | Approve or correct, date by date for the 300 flagged rows; sample the rest | Not started |
 
 ## 5. Canon law specialist
 
@@ -153,6 +154,7 @@ Inventory: `docs/permissions-inventory.md` ("Phase 8 reconciliation"). The draft
 | 10.8 | Other traditions' texts (Qur'an translations, LDS, Watchtower, OCA and others) | Debate sections; tradition pages | Short quotations stating their own positions | Acceptable? | P1 | Confirm | Not started |
 | 10.9 | OpenStreetMap parish data (ODbL), OpenFreeMap and OpenMapTiles | /find-a-parish | Attribution and share-alike for the derived dataset | Is our attribution and dataset notice compliant? | P0 | Confirm | Not started |
 | 10.10 | Recordings and printable PDFs | 365 recordings; 4 guides | Linked on the publishers' own channels and sites, not hosted | Confirm that linking needs no permission | P1 | Confirm | Not started |
+| 10.11 | Liturgical calendar facts (DL1B) | `content/liturgy/transcribed/`, `public/liturgy/` | Facts compiled from the USCCB annual calendars (© USCCB, all rights reserved): dates, titles, ranks, colours, Lectionary numbers, reading references and short functional phrases ("or, for the Day of Prayer, …"). No calendar prose; the PDFs are not committed or hosted. Interpretation: *Feist* (facts not protected; compilations only in selection and arrangement); Copyright Office Circular 33 (names and short phrases) | Is the compilation acceptable as it is? Is the structure our own, rather than the USCCB's selection and arrangement? Should anything be removed (for example the votive-Mass phrases)? | P0 (before DL1C is public) | Written outcome | Not started |
 
 ---
 
@@ -371,7 +373,7 @@ Where the same subject appears in several packages, the overlapping items are re
 | Biblical scholar | 11.11–11.12; 10.4 (with permissions) | P0 |
 | Church historian | 6.1–6.6; 11.14–11.15, 11.17; the Galileo part of 11.41 | P0 |
 | Catholic philosopher | 11.1–11.10; 11.35–11.36; 11.39 (apologetics, with a fundamental theologian); the mind and AI parts of 11.41; 11.45 | P0 / P1 |
-| Sacramental and liturgical specialist | 4.1–4.5; 11.28–11.29; P1-4 | P0 |
+| Sacramental and liturgical specialist | 4.1–4.6; 11.28–11.29; P1-4 | P0 |
 | Eastern Catholic specialist | The Eastern parts of 11.28–11.29 and 11.37 | P0 |
 | Canon lawyer | 5.1–5.5 | P0 |
 | Moral theologian | 11.31; 11.43; 2.11 (with the theologian) | P0 |
@@ -381,7 +383,7 @@ Where the same subject appears in several packages, the overlapping items are re
 | Clinical mental-health professional | 7.1–7.5; the E4–E6 pastoral notes (scrupulosity, doubt, suffering, AI companionship) | P0 |
 | Safeguarding specialist | 8.1–8.7 (including P0-8 and D7); the abuse notices in lessons; the Shoah note (with a Catholic–Jewish relations reader) | P0, P0-beta |
 | Priest experienced in deliverance ministry | 9.1–9.5 | P0 |
-| Copyright and permissions reviewer | 10.1–10.10 and every package 10 addition (E2–E6, F1 closeout) | P0 |
+| Copyright and permissions reviewer | 10.1–10.11 and every package 10 addition (E2–E6, F1 closeout) | P0 |
 | Accessibility and usability reviewer | 12.1–12.3 | P0 / P1 |
 | Multimedia reviewer (priest or catechist) | P0-9; P1-8 (with the clinician and the deliverance priest) | P0 |
 | Academic confirmation of section-reviewed references | 11.10, 11.16, 11.24, 11.34, 11.42 (shared among the academic reviewers by subject) | P1 |

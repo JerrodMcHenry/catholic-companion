@@ -998,3 +998,32 @@ No other decision blocks DL1.
 2. Approve the inline regional presentation (no stored preference).
 3. Approve the provisional-year labelling (§7) and the standing note on obligations (§5).
 4. The review page path `/liturgical-calendar` (DL1C, unlinked; public, not access-controlled).
+
+---
+
+## 28. DL1B: calendar implementation and data verification (2026-11-29)
+
+**Guide (architecture, data model, files, maintenance):** `docs/liturgical-calendar.md`. **Evidence:** `docs/evidence/dl1b-reconciliation.md`. **Acceptance against DL1A §13:** `docs/evidence/dl1-calendar-verification.md` §14.
+
+**As built:**
+
+| Part | Where |
+|---|---|
+| Source of truth for verified dates | `content/liturgy/transcribed/ly2025.json` … `ly2028.json`, transcribed by `npm run liturgy:transcribe` from hand-downloaded USCCB PDFs (git-ignored) checked by SHA-256 |
+| Independent calculation | `lib/liturgical-calendar.ts` with `content/liturgy/sanctoral-us.ts`: comparison, provisional dates, regression tests |
+| Published calendar | `public/liturgy/<year>.json`, 2025–2031, built by `npm run liturgy:build`, which stops on any unexplained difference and keeps the last good files on failure |
+| For pages (DL1C onward) | `lib/liturgical-day.ts`: local date (never UTC), one year's file at a time, USCCB readings links, standing notes |
+
+**Coverage:**
+- **Matched:** 2025-01-01 to 2028-12-02 (1,432 dates).
+- **Provisional:** 2028-12-03 to 2031-12-31 (1,124 dates).
+- **Unsupported:** dates outside 2025–2031.
+- A match is an automated comparison, not a qualified review.
+
+**Changes to earlier plans:**
+- **Readings on provisional dates:** they carry calculated Lectionary numbers and the readings link, but no references (citations are never derived). Obligations and readings there must be presented as expected, not established (standing notes).
+- **Regional Ascension:** shown by province name. The nine-state shorthand from DL1A is not used until it is confirmed.
+- **Base entry on the two Ascension days:** the observance of the Sunday provinces, the DL0 default. Both alternatives are always present.
+- **U.S. observances:** the Day of Prayer for the Legal Protection of Unborn Children, Independence Day and Thanksgiving Day are marked `observance`, not celebrations of saints.
+
+**Ready for DL1C:** the review page `/liturgical-calendar` can be built directly on `lib/liturgical-day.ts`. Before any public use of calendar pages, review items 4.6 (liturgist) and 10.11 (copyright) must be closed.

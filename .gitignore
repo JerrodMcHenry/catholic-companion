@@ -43,3 +43,7 @@ next-env.d.ts
 # Generated Find a Parish dataset (OpenStreetMap, ODbL). Rebuild with: npm run parishes:build
 /public/parishes/
 /.parish-data/
+
+# USCCB annual calendar PDFs (© USCCB, all rights reserved): downloaded by hand for transcription only.
+# See docs/liturgical-calendar.md.
+/.liturgy-sources/
