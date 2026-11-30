@@ -189,3 +189,33 @@ There is no new colour, icon or image. The homepage card does not change.
 **Not used:** form controls of any kind (enforced).
 
 **Saved:** a new "Guides" group for saved pages.
+
+## Liturgical Bible Study (DL6C, 2026-11-30)
+
+**The page:** one hub with an in-page chip menu.
+
+**This Sunday:** a card with the date, celebration, season, year and calendar status. A "Which readings?" radio group appears only when there is a real choice; each option is a 44 px row.
+
+**Browse:** two native selects (season, year), a count in a `role=status` line, and study buttons in a two-column grid on desktop. The open study is marked with `aria-current` and the accent border.
+
+**Study:** a card with an eyebrow (season and year), an `h3` title that receives focus, and six numbered `h4` steps. The step numbers are decorative (`aria-hidden`).
+- Reading links are chips.
+- Matched commentary and videos are bordered cards with an eyebrow ("Reflection on these readings", "Video on these readings") and a "not reviewed" line.
+
+**Errors:** a card with the USCCB readings calendar link and a Try again button.
+
+**Not used:** text inputs, forms or storage (enforced).
+
+## Novenas and Devotions (DL7, 2026-11-30)
+
+**The page:** one hub with an in-page chip menu.
+
+**Now:** a feature-colored card for each novena under way ("Today is day N of …"), a "Next" line, and this year's dates in a `<details>` disclosure, as a table with a caption.
+
+**Novenas:** cards with a `dl` (Why pray it, When, How to begin), the publisher's text (the PDF guide card, or a web card with "Web page · publisher"), related chips and a "The Church's guidance" line. Private revelation appears as a bordered note.
+
+**Devotions and seasons:** cards with gold eyebrow labels "In the liturgy" and "Custom", kept apart.
+
+**Today:** one chip ("Day N of the …"), only during a novena, and a plain link.
+
+**Not used:** form fields, storage, counters or progress (enforced).

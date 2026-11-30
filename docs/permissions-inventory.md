@@ -168,7 +168,7 @@ No text, image or PDF was copied or rehosted.
 |---|---|---|---|
 | Reading references (from the USCCB calendars) | — | Citations only, no text | Study data |
 | Scott Hahn reflections (16); Word on Fire sermons (9); Catholic Productions (paid) | Publishers | Linked only | Study data and registry |
-| *Catena Aurea*, Oxford translation (1841–45), isidore.co | Public domain (Luke and John: edition to confirm, review 10.15) | Linked only | Study data and registry |
+| *Catena Aurea*, Oxford translation (1841–45), isidore.co | Public domain (Luke and John matched to the Oxford 1843 and 1845 scans in DL6C; reviewer confirmation pending, 10.15) | Linked only | Study data and registry |
 | Catechism paragraphs | Libreria Editrice Vaticana | Links to vatican.va | Study data |
 
 ## Update: DL6B complete (2026-11-30)
@@ -179,4 +179,15 @@ No text, image or PDF was copied or rehosted.
 - from the USCCB calendars and dated USCCB readings pages (citations only);
 - 5 from Fr. Felix Just's Lectionary tables (citations only).
 
-**The *Catena Aurea* (isidore.co):** the Luke and John pages state no edition, so their provenance is flagged (review 10.15).
+**The *Catena Aurea* (isidore.co):** the Luke and John pages state no edition. In DL6C, random 8-word phrases from them were found in the archive.org scans of the Oxford volumes (Luke 1843: 28/40; John 1845: 21/40; control 0/40), so the text is the public-domain Oxford translation. A reviewer still confirms this (10.15).
+
+## Update: DL7 Novenas and Devotions (2026-11-30)
+
+| Material | Rights holder | Basis | Use |
+|---|---|---|---|
+| Novena texts: Holy Spirit (Diocese of La Crosse), Divine Mercy (Marian Fathers), Sacred Heart and St. Joseph (USCCB), St. Monica (Archdiocese of Los Angeles), St. Thérèse (Society of the Little Flower), St. Jude (National Shrine of St. Jude, Claretians), Christmas (Catholic Culture) | Their publishers | Linked only | Registry and hub |
+| USCCB litanies (Sacred Heart, St. Joseph) and "O Antiphons" | USCCB | Linked only | Registry and hub |
+| Directory on Popular Piety, CCC, *Dilexit Nos*, *Patris Corde*, *The Message of Fatima* | Libreria Editrice Vaticana | Links and paragraph citations | Hub |
+| Original explanations | Catholic Companion | Original | `content/devotions.ts` |
+
+**No novena text was copied, and no public-domain claim is made for any novena text.** `check:devotions` confirms that the opening lines of five linked texts are absent from the page and content. Excluded for unclear rights or authority: Mary, Undoer of Knots; Our Lady of Perpetual Help (`docs/evidence/dl7-devotions-sources.md`). Review item 10.16.

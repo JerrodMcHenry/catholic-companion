@@ -6,6 +6,7 @@ import { getTopic, resourcesFor } from "@/content";
 import { celebrationTopics, dailyReflection, reflectionOrder, saintProfiles, seasonTopics, todayHold, todayPrayer, todaySections } from "@/content/today";
 import { getPrayerCollection, prayers } from "@/content/prayers";
 import { PrayerCard } from "@/components/prayer";
+import { TodayNovena } from "@/components/devotions-now";
 import { quickLink as topic } from "@/components/quick-link";
 import { EXAMINATION_HREF, dailyExamen } from "@/content/examination";
 
@@ -119,6 +120,8 @@ export default function TodayPage() {
         <Sub title="Prayer and virtue through the day">
           <div className="space-y-3">
             <PrayerLinks slugs={todayPrayer.walking.collections} />
+            <TodayNovena />
+            <p><Link href="/novenas-and-devotions" className="inline-flex min-h-11 items-center font-medium text-accent underline">Novenas and devotions</Link></p>
             <Cards slugs={todaySections.walking.topics} />
           </div>
           <div className="mt-3"><MediaList resources={resourcesFor(todaySections.walking.resources)} /></div>
@@ -143,6 +146,7 @@ export default function TodayPage() {
       </Part>
 
       <Part id="study" title="This Week's Bible Study" intro="Prepare for Sunday by reading its Scripture during the week.">
+        <CardLink href="/bible-study#this-sunday" eyebrow="Liturgical Bible Study" title="Study this Sunday's readings" description="Read, understand, explore, reflect, pray and live: a short guide to the coming Sunday, for personal study, family or group." />
         <TodayStudy />
         <Cards slugs={todaySections.study.topics} />
         <ResourceList resources={resourcesFor(todaySections.study.resources)} />

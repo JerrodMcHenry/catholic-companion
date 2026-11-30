@@ -142,7 +142,7 @@ export default function LivePage() {
               title="Prayer & Devotion"
               description="Catholic prayers, the Rosary, and growing in prayer."
               icon={icons.prayer}
-              links={[topic("what-is-prayer", "What is prayer?"), topic("hail-mary", "The Hail Mary"), topic("the-rosary", "The Rosary")]}
+              links={[topic("what-is-prayer", "What is prayer?"), topic("the-rosary", "The Rosary"), { href: "/novenas-and-devotions", label: "Novenas and devotions" }]}
             />
           </li>
           <li>

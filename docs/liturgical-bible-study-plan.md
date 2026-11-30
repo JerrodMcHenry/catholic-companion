@@ -1,6 +1,8 @@
 # Liturgical Bible Study: DL6A research and plan (2026-11-30)
 
-**Status:** research only; awaiting owner approval. Nothing is implemented, and no study has been published.
+> **Status (2026-11-30):** DL6B content and DL6C integration are complete in development (`/bible-study`). See `docs/evidence/dl6b-bible-study.md` and `docs/evidence/dl6c-verification.md`.
+
+**Status at DL6A:** research only; awaiting owner approval. Nothing is implemented, and no study has been published.
 
 **Principle:** curate, do not recreate. The calendar already knows every Sunday's readings. This plan adds:
 - a thin layer of verified free Catholic resources;

@@ -1730,3 +1730,30 @@ quiet prayer is documented as a gap.
 **Reading sources:**
 - 13 Ordinary Time sets verified outside the calendar: 8 from dated USCCB pages and 5 from the Lectionary tables.
 - The calendar's "Is 50: 4c-9a" spacing (OT 24B) is kept as verified and flagged.
+
+## DL6C: Liturgical Bible Study integration (2026-11-30)
+
+**Content:** no studies added or edited.
+
+**Original interface text:**
+- the hub's introduction;
+- the six-step "How to use" guide, with optional durations for Mass preparation, personal study, family and parish or OCIA use;
+- labels saying what has and has not been reviewed.
+
+**Provenance:** the *Catena Aurea* Luke and John text on isidore.co was matched to the Oxford 1843 and 1845 translation (evidence in `docs/evidence/dl6c-verification.md`). Reviewer confirmation is pending (10.15).
+
+## DL7: Novenas and Devotions (2026-11-30)
+
+**Route:** `/novenas-and-devotions`.
+
+**Collection:**
+- **8 novenas:** Holy Spirit, Divine Mercy, Sacred Heart, St. Joseph, St. Monica, St. Thérèse, St. Jude, Christmas;
+- **12 devotions:** Sacred Heart, First Fridays, Divine Mercy, Rosary, Adoration, Immaculate Heart, First Saturdays, Stations, Seven Sorrows, Holy Souls, Precious Blood, St. Joseph;
+- **8 life circumstances**, mapped to the Faith & Life groups;
+- **7 seasonal groups**, with liturgy and custom labelled apart.
+
+**Original text:** about 1,570 words in `content/devotions.ts`, plus page framing. No prayers were written; every novena is linked.
+
+**Excluded:** Mary, Undoer of Knots; Our Lady of Perpetual Help.
+
+**Removed for lack of a source:** four month customs (June, March, July, November).

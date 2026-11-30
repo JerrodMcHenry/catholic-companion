@@ -78,6 +78,11 @@ export default function LifePage() {
           Prayers for every season of life: grief, anxiety, hardship, illness, family and more
         </Link>
       </p>
+      <p className="mt-2">
+        <Link href="/novenas-and-devotions#life" className="inline-flex min-h-11 items-center gap-1 font-medium text-accent underline decoration-accent/45 underline-offset-4 hover:decoration-accent">
+          Novenas and devotions for life&apos;s circumstances
+        </Link>
+      </p>
 
       <section aria-labelledby="more-help" className="mt-12">
         <SectionTitle id="more-help">Keep Exploring</SectionTitle>

@@ -27,6 +27,9 @@ const refLink =
 
 // One page layout for every topic: the answer, more detail, Scripture and Church teaching,
 // resources, then (collapsed) common objections, the next part of the Mass, related questions.
+// Topics that link to Novenas and Devotions (DL7): the saints with a novena there, and the devotions it explains.
+const devotionTopics = ["joseph-husband-of-mary", "monica", "therese-of-lisieux", "praying-to-saints", "the-rosary", "eucharistic-adoration", "purgatory", "sacramentals", "how-to-pray"];
+
 export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) {
   const topic = getTopic((await params).slug);
   if (!topic) notFound();
@@ -92,6 +95,18 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
       )}
 
       {topic.support === "crisis" && <CrisisNotice variant="brief" />}
+
+      {["how-to-read-the-bible", "where-to-start-reading-the-bible", "what-is-the-bible", "liturgical-year", "mass-first-reading", "mass-gospel", "mass-homily"].includes(topic.slug) && (
+        <div className="mt-6">
+          <CardLink href="/bible-study" eyebrow="Guide" title="Liturgical Bible Study" description="Study each Sunday's readings with the Church: Years A, B and C, with Catholic commentary, questions and prayer." />
+        </div>
+      )}
+
+      {devotionTopics.includes(topic.slug) && (
+        <div className="mt-6">
+          <CardLink href="/novenas-and-devotions" eyebrow="Guide" title="Novenas and Devotions" description="Established Catholic novenas and devotions, explained simply, with trusted complete prayers." />
+        </div>
+      )}
 
       {examinationTopics.linkFrom.includes(topic.slug) && (
         <div className="mt-6">

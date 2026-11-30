@@ -228,6 +228,30 @@ export function searchEntries(): SearchEntry[] {
   });
   entries.push({
     kind: "category",
+    title: "Novenas and Devotions",
+    href: "/novenas-and-devotions",
+    label: "Guide",
+    description: "Established Catholic novenas and devotions, explained simply, with trusted complete prayers.",
+    fields: [
+      ["Novenas and Devotions", WEIGHT.title],
+      ["novena; novenas; Catholic novena; how to pray a novena; nine days of prayer; devotions; Catholic devotions; traditional devotions; popular piety; Holy Spirit novena; Pentecost novena; Divine Mercy novena; novena of chaplets; Sacred Heart novena; Christmas novena; Sacred Heart of Jesus; First Fridays; First Saturdays; Immaculate Heart of Mary; Seven Sorrows of Mary; Our Lady of Sorrows; Precious Blood; holy souls; praying for the dead; Eucharistic Adoration; patron saint for", WEIGHT.alias],
+      ["prayer for family work healing grief guidance mercy hope litany consecration St. Joseph novena St. Jude novena St. Thérèse novena St. Monica novena", WEIGHT.summary],
+    ],
+  });
+  entries.push({
+    kind: "category",
+    title: "Liturgical Bible Study",
+    href: "/bible-study",
+    label: "Guide",
+    description: "Study each Sunday's readings with the Church: Years A, B and C, with commentary, questions and prayer.",
+    fields: [
+      ["Liturgical Bible Study", WEIGHT.title],
+      ["Bible study; Catholic Bible study; Sunday Bible study; Sunday Gospel study; Sunday readings study; liturgical Bible study; lectionary Bible study; Sunday Mass preparation; prepare for Sunday Mass; prepare for Mass readings; Advent Bible study; Christmas Bible study; Lent Bible study; Easter Bible study; Ordinary Time Bible study; Bible study Year A; Bible study Year B; Bible study Year C; Year A readings; Year B readings; Year C readings; family Bible study; small group Bible study; parish Bible study; OCIA Bible study; Scott Hahn Sunday reflections; Bishop Barron Sunday sermon; Catena Aurea", WEIGHT.alias],
+      ["read understand explore reflect pray live Lectio Divina Sunday Gospel Church Fathers Catechism", WEIGHT.summary],
+    ],
+  });
+  entries.push({
+    kind: "category",
     title: "Examination of Conscience",
     href: "/examination-of-conscience",
     label: "Guide",
@@ -435,6 +459,7 @@ export function searchEntries(): SearchEntry[] {
     `/category/${SAINTS_CATEGORY}`,
     "/category/spiritual-warfare",
     "/examination-of-conscience", // A guide to examining sins is never offered under crisis guidance.
+    "/novenas-and-devotions", // Devotions are not crisis help: the crisis guidance comes first.
   ]);
   const grief = new Set(["coping-with-grief", "catholic-funerals-and-grief", "what-happens-when-we-die"].map((s) => `/topic/${s}`));
   const abuseHelp = new Set(["what-is-the-church", "raising-children-in-faith"].map((s) => `/topic/${s}`));

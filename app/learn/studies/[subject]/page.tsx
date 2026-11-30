@@ -38,6 +38,12 @@ export default async function SubjectPage({ params }: PageProps<"/learn/studies/
         </p>
       )}
 
+      {subject.slug === "sacred-scripture" && (
+        <div className="mt-6">
+          <CardLink href="/bible-study" eyebrow="Put it into practice" title="Liturgical Bible Study" description="Study the readings of each Sunday, Years A, B and C, with commentary, the Fathers and the Catechism." />
+        </div>
+      )}
+
       <nav aria-label="Modules" className="mt-6">
         <ol className="flex flex-wrap gap-2">
           {modules.map((m, i) => (

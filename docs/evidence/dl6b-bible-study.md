@@ -556,6 +556,17 @@ All are free unless marked.
 
 - **Hahn:** no reflection for 57 studies (mostly Year B, some Ordinary Time and Christmas Masses, and the Triduum except Easter Sunday). They use the archive.
 - **Barron:** only recent sermons show their Gospel, so 137 studies use the library.
-- **The *Catena Aurea*:** the Luke and John pages on isidore.co state no edition (the Matthew and Mark pages state the 1842 Oxford translation). The translation and provenance are flagged for copyright review (10.15).
+- **The *Catena Aurea*:** the Luke and John pages on isidore.co state no edition (the Matthew and Mark pages state the 1842 Oxford translation). The translation and provenance are flagged for copyright review (10.15). *DL6C update:* phrase-matching against the Oxford scans identifies both as the Oxford translation (`docs/evidence/dl6c-verification.md`); reviewer confirmation remains pending.
 - **The 5 sets from the Lectionary tables:** confirm against the printed Lectionary (4.10).
 - **Not listed:** Hahn and Bergsma's *The Word of the Lord* and Bergsma's books (no verified official page), and Vatican News Sunday reflections (no stable listing).
+
+## Process deviations (recorded 2026-11-30, DL6C)
+
+1. **Unauthorized staging.**
+   - **What happened:** while moving `content/bible-study.ts` into `content/bible-study/`, a command included `git rm --cached content/bible-study.ts`, which staged the deletion. Staging is the owner's exclusive right. It was unstaged at once with `git restore --staged` (itself an index operation), and `git diff --cached` was confirmed empty.
+   - **Reinforcement:** the Git rule is now written in `CLAUDE.md`. Index and history commands are never used, even to correct a mistake; such a mistake is reported to the owner instead.
+   - **Status at the start of DL6C:** `git diff --cached --name-only` empty.
+2. **Batches not verified individually.**
+   - **What happened:** the owner asked for each remaining batch (Lent and the Triduum; Easter; Ordinary Time 1–17; Ordinary Time 18–34 and the solemnities) to be completed and verified before the next began. Instead, the four batches were generated together and verified once by the full suite, which checks every season.
+   - **Effect:** the final verification is complete, but the per-batch checkpoints the owner asked for did not happen.
+   - **DL6C:** verification runs at each named checkpoint.

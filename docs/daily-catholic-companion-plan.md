@@ -1311,3 +1311,76 @@ Awaiting review of the batch before the remaining seasons.
 **Records:** `docs/evidence/dl6b-bible-study.md`.
 
 **Next:** DL6C integration (proposal in `docs/liturgical-bible-study-plan.md`), awaiting approval.
+
+---
+
+## 38. DL6C: Liturgical Bible Study integration (2026-11-30, development only)
+
+**Route:** one hub, `/bible-study` (prerendered, `noindex` while in development), with four sections: This Sunday, Browse the studies, How to use a study, and Resources (free, then optional paid).
+
+**This Sunday:**
+- It shows today if it is Sunday, otherwise the coming Sunday, from the existing calendar (`useToday`, `useDay`).
+- Choices appear only when the calendar offers them: Masses (Christmas, Pentecost), regional practice (Ascension), or the Year A scrutiny readings (Lent 3–5 in Years B and C).
+- On the Triduum and other celebrations with a study, a "Today" choice is added.
+- Provisional days show the calendar's status notice.
+
+**Browse:** six season groups and a year filter (native selects). The year filter starts at the current liturgical year. The chosen study opens below the list, focus moves to it, and `#study-<id>` links to it.
+
+**Study view:** the six approved parts (Read, Understand, Explore, Reflect, Pray, Live).
+- The 5 Lectionary-table sets say confirmation is pending.
+- Dated USCCB links appear in browsing only for past dates.
+- Matched commentary says it was matched, not reviewed. General archives say they are general.
+
+**Data:** `public/bible-study/` holds 10 generated files (`npm run bible-study:build`; the check fails if they are stale). They are loaded only on the hub.
+
+**Integration:**
+- Today ("This Week's Bible Study");
+- Discover (the Bible card);
+- 7 Scripture and Mass topics;
+- Advanced Studies (Sacred Scripture);
+- one search entry;
+- Saved (the page only).
+
+The homepage and navigation are unchanged.
+
+**Checks:**
+- `check:bible-study`: 9,055 checks;
+- unit tests: 84;
+- export: 14,380 files (+17).
+
+**Records:** `docs/evidence/dl6c-verification.md`.
+
+**Next:** DL7 Novenas and Devotions, awaiting approval.
+
+---
+
+## 39. DL7: Novenas and Devotions (2026-11-30, development only)
+
+**Route:** one hub, `/novenas-and-devotions` (prerendered, `noindex` while in development).
+
+**Sections:** Now; What they are, with eight sourced safeguards; For life's circumstances (8 cards, each mapped to a Faith & Life group); Through the year (liturgy and custom labelled apart); 8 Novenas; 12 Devotions.
+
+**Novenas:**
+- Each links to one publisher's complete, free text; none is copied.
+- Excluded with reasons: Mary, Undoer of Knots, and Our Lady of Perpetual Help.
+
+**Timing:** `lib/devotions.ts`. Movable novenas take their dates from the calendar; fixed ones use their publishers' dates. "Day N of 9" describes the calendar only.
+
+**Integration:**
+- Today: one chip during a novena, plus a link;
+- the Prayer Companion, Faith & Life, Live the Faith, and 9 saint and devotion topics;
+- one search entry, never offered under crisis guidance;
+- Saved: the page only.
+
+The homepage and navigation are unchanged.
+
+**Privacy:** no start dates, progress, reminders, intentions or storage (enforced).
+
+**Checks:**
+- `check:devotions`: 484 checks;
+- unit tests: 88;
+- export: 14,387 files (+7).
+
+**Records:** `docs/evidence/dl7-devotions-sources.md`.
+
+**Next:** DL8 Seasonal Spiritual Journeys, awaiting approval.

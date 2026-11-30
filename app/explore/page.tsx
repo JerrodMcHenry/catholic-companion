@@ -139,7 +139,7 @@ export default function DiscoverPage() {
             title="The Bible & Sacred Tradition"
             description="How God speaks through Scripture and Tradition, and how to read the Bible."
             icon={icons.bible}
-            links={[topic("what-is-sacred-tradition", "Sacred Tradition"), topic("catholic-bible-books", "The Catholic Bible"), topic("where-to-start-reading-the-bible", "Where to start reading")]}
+            links={[topic("what-is-sacred-tradition", "Sacred Tradition"), topic("catholic-bible-books", "The Catholic Bible"), topic("where-to-start-reading-the-bible", "Where to start reading"), { href: "/bible-study", label: "Liturgical Bible Study" }]}
           />
         </li>
         <li>

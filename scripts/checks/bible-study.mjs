@@ -138,15 +138,93 @@ for (const id of B.studyGeneral.paid) ok(C.resources.find((r) => r.id === id)?.a
 for (const id of B.studyGeneral.free) ok(!C.resources.find((r) => r.id === id)?.access, `${id}: free resources must be free`);
 ok(!JSON.stringify(studies).match(/In the beginning was the Word, and the Word was with God/), "no Scripture text is reproduced");
 
-// 6. Architecture: data only (DL6C builds the interface).
-ok(!existsSync(`${R}/app/bible-study`), "the Bible Study interface is not built yet");
-const { searchEntries } = await import(`${R}/content/search-entries.ts`);
-ok(!searchEntries().some((e) => e.href.startsWith("/bible-study")), "no Bible Study search entries yet");
+// 6. Generated data (DL6C): the files the hub loads match the source, and every study is reachable.
+const { buildBibleStudyFiles } = await import(`${R}/scripts/bible-study/build-data.mjs`);
+const built = await buildBibleStudyFiles();
+const onDisk = existsSync(`${R}/public/bible-study`) ? readdirSync(`${R}/public/bible-study`).filter((f) => f.endsWith(".json")).sort() : [];
+ok(JSON.stringify(onDisk) === JSON.stringify(Object.keys(built).sort()), `public/bible-study holds ${onDisk.join(", ")}; expected ${Object.keys(built).sort().join(", ")}`);
+for (const [name, text] of Object.entries(built)) ok(existsSync(`${R}/public/bible-study/${name}`) && readFileSync(`${R}/public/bible-study/${name}`, "utf8") === text, `public/bible-study/${name} is stale: run npm run bible-study:build`);
+const index = JSON.parse(built["index.json"]).studies;
+const records = Object.entries(built).filter(([n]) => n !== "index.json").flatMap(([n, t]) => JSON.parse(t).studies.map((s) => ({ ...s, _file: n.replace(".json", "") })));
+ok(index.length === studies.length && records.length === studies.length, "all 194 studies are in the index and in exactly one data file");
+for (const e of index) { const r = records.find((x) => x.id === e.id); ok(r && r._file === e.file, `${e.id}: the index points to ${e.file}, the study is in ${r?._file}`); }
+for (const [n, t] of Object.entries(built)) ok(t.length < 70_000, `${n}: ${t.length} bytes (keep each file small)`);
+const L = await import(`${R}/lib/bible-study.ts`);
+const BOOKS = /(?:^|[/;]\s*|\bor,?\s+(?:(?:for|in) Year [ABC],\s+|at an afternoon or evening Mass,\s+)?)((?:\d )?[A-Z][a-z]+)\.?\s*\d+/g;
+for (const r of records) {
+  const cited = new Set([...r.readings.matchAll(BOOKS)].map((m) => m[1]));
+  ok(r.lectionary === "668" || r.scripture.length >= cited.size, `${r.id}: an official Scripture link for every book cited (${[...cited]} → ${r.scripture.map((l) => l.label)})`);
+  ok(r.scripture.every((l) => /^https:\/\/bible\.usccb\.org\/bible\/[a-z0-9]+\/\d+$/.test(l.href)), `${r.id}: Scripture link format`);
+  ok(r.secondarySource === (r.readingsSource?.kind === "lectionary-table"), `${r.id}: secondary-source flag`);
+  ok(r.secondarySource ? r.readingsPage === null : r.readingsPage && /^https:\/\/bible\.usccb\.org\/bible\/readings\/\d{6}(-[A-Za-z]+)?\.cfm$/.test(r.readingsPage.href), `${r.id}: a USCCB readings page only for a verified date`);
+  ok(r.topics.every((t) => t.title), `${r.id}: topic titles resolved`);
+}
+ok(records.filter((r) => r.secondarySource).map((r) => r.id).sort().join() === "L83,L85,L86,L87,L88", "exactly the five Lectionary-table sets are marked secondary");
+
+// 7. Date-to-study selection on every supported date: each Sunday and each in-scope celebration offers its studies.
+let selected = 0, scrutinyOffered = 0, regionalDays = 0;
+for (let y = 2025; y <= 2031; y++) {
+  for (const d of JSON.parse(readFileSync(`${R}/public/liturgy/${y}.json`, "utf8")).days) {
+    const sunday = new Date(`${d.date}T12:00:00Z`).getUTCDay() === 0;
+    ok(L.cycleOf(d.date) === d.sundayCycle, `${d.date}: browse default year ${L.cycleOf(d.date)} differs from the calendar's Year ${d.sundayCycle}`);
+    const celebrations = d.regional ? d.regional.map((r) => r.celebration.id) : [d.celebration.id];
+    if (!sunday && !celebrations.some((c) => scope.has(c))) continue;
+    const opts = L.studyOptions(d, index);
+    if (d.regional) regionalDays++;
+    const relevant = opts.filter((o) => sunday || scope.has(o.celebrationId));
+    ok(relevant.length > 0 && relevant.every((o) => o.studyId && byId.has(o.studyId)), `${d.date}: every option has a study (${opts.map((o) => `${o.label}→${o.studyId}`).join("; ")})`);
+    ok(L.defaultOption(opts), `${d.date}: a default option`);
+    if (d.masses.some((m) => m.lectionary.some((l) => L.SCRUTINY_SETS.includes(l)) && m.lectionary[0] !== m.lectionary.find((l) => L.SCRUTINY_SETS.includes(l)))) {
+      scrutinyOffered++;
+      ok(opts.some((o) => o.kind === "scrutiny" && L.SCRUTINY_SETS.includes(byId.get(o.studyId)?.lectionary)), `${d.date}: the Year A scrutiny readings are offered`);
+    }
+    selected++;
+  }
+}
+ok(scrutinyOffered > 0 && regionalDays > 0, "scrutiny and regional days are exercised");
+
+// 8. Architecture: the study source never reaches a bundle; the hub reads only public/bible-study.
 const walk = (d) => readdirSync(d).flatMap((n) => (statSync(`${d}/${n}`).isDirectory() ? walk(`${d}/${n}`) : /\.(tsx?)$/.test(n) ? [`${d}/${n}`] : []));
-for (const f of [...walk(`${R}/app`), ...walk(`${R}/components`), ...walk(`${R}/lib`)]) ok(!/bible-study/.test(readFileSync(f, "utf8")), `${f.replace(R, "")} imports the study data (no bundle growth before DL6C)`);
+for (const f of [...walk(`${R}/app`), ...walk(`${R}/components`), ...walk(`${R}/lib`)]) ok(!/(from|import\()\s*["'`][^"'`]*content\/bible-study/.test(readFileSync(f, "utf8")), `${f.replace(R, "")} imports content/bible-study (the hub must load public/bible-study instead)`);
+
+// 9. The hub and its integration (DL6C).
+const { searchEntries } = await import(`${R}/content/search-entries.ts`);
+const read = (f) => readFileSync(`${R}/${f}`, "utf8");
+ok(existsSync(`${R}/app/bible-study/page.tsx`), "the /bible-study hub exists");
+const hubCode = read("components/bible-study.tsx") + read("app/bible-study/page.tsx");
+ok(!/localStorage|sessionStorage|indexedDB|document\.cookie|navigator\.sendBeacon|<textarea|<form|type="text"|contentEditable/.test(hubCode), "no personal study data: no storage, text fields or forms");
+ok(/fetch\(`\/bible-study\/\$\{name\}\.json`\)/.test(read("components/bible-study.tsx")), "the hub loads study data only from public/bible-study");
+ok(/We checked that it comments on these readings; we have not reviewed its content/.test(hubCode) && /General archives: these are not matched to a particular Sunday/.test(hubCode), "matched and general resources are labelled as such");
+ok(/Confirmation against the official printed Lectionary is still pending/.test(hubCode), "secondary-source studies say confirmation is pending");
+ok(/has not yet had theological review/.test(hubCode), "the original framing is labelled as not yet reviewed");
+ok(/Optional paid resources/.test(hubCode) && /catholic-productions-mass-readings-explained/.test(hubCode), "paid resources are separate and optional");
+ok(/readingsPage\.date <= today/.test(hubCode), "browsing shows a dated USCCB page only for a date that has passed");
+ok(read("app/today/page.tsx").includes('href="/bible-study#this-sunday"'), "Today links This Sunday's study");
+ok(read("app/explore/page.tsx").includes('href: "/bible-study"'), "Discover links the hub");
+ok(read("app/topic/[slug]/page.tsx").includes('href="/bible-study"') && read("app/learn/studies/[subject]/page.tsx").includes('href="/bible-study"'), "Scripture topics and Advanced Studies link the hub");
+ok(!/bible-study/i.test(read("app/page.tsx")) && !/bible-study/i.test(read("components/today-card.tsx")), "the homepage is unchanged");
+ok(!/bible-study/.test(read("components/nav.tsx")), "no new navigation tab");
+ok(C.savableItems()["page:bible-study"]?.href === "/bible-study", "Saved: the hub can be bookmarked (the page only)");
+const hubEntries = searchEntries().filter((e) => e.href.startsWith("/bible-study"));
+ok(hubEntries.length === 1, `one Bible Study search entry (found ${hubEntries.length})`);
+{
+  const { buildIndex, search } = await import(`${R}/lib/search.ts`);
+  const si = buildIndex(searchEntries());
+  for (const q of ["Catholic Bible study", "Sunday Bible study", "Sunday Gospel study", "Liturgical Bible study", "Advent Bible study", "Lent Bible study", "Bible study Year A", "Bible study Year B", "Bible study Year C", "Sunday Mass preparation"])
+    ok(search(si, q)[0]?.entry.href === "/bible-study", `search "${q}" should lead to /bible-study`);
+  for (const [q, href] of [["how to read the bible", "/topic/how-to-read-the-bible"], ["advent", "/topic/advent"], ["lent", "/topic/lent"], ["daily Mass readings", "/today"]])
+    ok(search(si, q)[0]?.entry.href === href, `search "${q}" keeps ${href} first`);
+}
+const builtHub = `${R}/.next/server/app/bible-study.html`;
+if (existsSync(builtHub)) {
+  const html = readFileSync(builtHub, "utf8");
+  ok(!/Hahn Reflects|readingsSource|"theme":/.test(html), "the built hub page carries no study data (loaded on demand)");
+  ok(/noindex/.test(html), "the hub is not offered to search engines during development");
+}
 
 const bySeason = {};
 for (const s of studies) bySeason[s.season] = (bySeason[s.season] ?? 0) + 1;
+console.log(`Selection: ${selected} dates (${scrutinyOffered} offering the Year A scrutiny readings, ${regionalDays} regional Ascension days)`);
 console.log(`Bible Study: ${studies.length} studies (${Object.entries(bySeason).map(([k, v]) => `${k} ${v}`).join(", ")}); ${verifiedCount} verified and ${provisionalCount} provisional calendar Masses covered; direct written commentary for ${written}, video for ${video}; about ${words} original words`);
 console.log(problems.length ? problems.slice(0, 40).join("\n") : "Bible Study checks passed");
 console.log(`${checks - problems.length}/${checks} Bible Study checks passed`);
