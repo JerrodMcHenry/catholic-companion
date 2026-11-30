@@ -6,7 +6,7 @@ import { foundationsUnits } from "@/content/learning";
 
 export const metadata: Metadata = {
   title: "Foundations of the Catholic Faith",
-  description: "A guided path through the essentials of the Catholic faith, in eleven short units, for anyone.",
+  description: "A guided path through the essentials of the Catholic faith, in ten short units, for anyone.",
 };
 
 // Foundations of the Catholic Faith: the beginner sequence (content/learning.ts), built entirely from existing
@@ -20,7 +20,7 @@ export default function FoundationsPage() {
       <BackLink href="/learn" label="Educational Paths" />
       <h1 className="type-h1 mt-4 text-ink">Foundations of the Catholic Faith</h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-ink-soft sm:text-lg">
-        What Catholics believe, how they worship, pray and live, in eleven short units. For anyone: the curious, people of
+        What Catholics believe, how they worship, pray and live, in ten short units. For anyone: the curious, people of
         other faiths or none, Catholics returning or wanting a firmer foundation.
       </p>
 

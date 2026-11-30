@@ -39,7 +39,7 @@ Automated checks do not establish complete security, accessibility or doctrinal 
 | P0-7 | Parish dataset in deployment | Developer, after D4 | The deploy produces `/parishes/manifest.json` and cells; a failed refresh keeps the last-known-good data | Verified once in the real pipeline | Not started |
 | P0-8 | Safety search regression | Safeguarding professional (package 8, item 8.1) | Sign off the Phase 8 behavior | Written sign-off | **Technically resolved; awaiting sign-off.** Original 16/16; extended 70/70 |
 | P0-9 | Multimedia priority-A review before public recommendation | Package reviewers and owner (Phase 8 queue in `docs/evidence/multimedia.md`) | Watch or read the transcripts of the 25 homepage recordings, then the rest of queue tier B as listed | Each tier-B recording kept (Level 2 or 3) or removed | **Not started** |
-| P0-10 | Links that refuse automated checks | Owner (a browser) | Open the 62 links listed in `docs/evidence/multimedia.md`, Phase 8 (usccb.org, Word on Fire, bulldogCatholic and others) | Each opens correctly, or is fixed | Not started |
+| P0-10 | Links that refuse automated checks | Owner (a browser) | Open the 62 links listed in `docs/evidence/multimedia.md`, Phase 8 (usccb.org, Word on Fire, bulldogCatholic and others) | Each opens correctly, or is fixed | **Evidence complete (F1 closeout, 2026-11-29):** all 553 Phase 8 non-YouTube links open, item by item in `docs/evidence/p0-10-link-reconciliation.md`. **Recommended for closure; awaiting the owner's approval.** Link availability only |
 
 ### P1: important before public release
 
@@ -1399,3 +1399,59 @@ The application file count has roughly doubled since Phase 8, because pages now 
 - No free translation of *On Free Choice of the Will* or the *Itinerarium*, and no free Gilson, Congar or Palamas texts.
 - No openable Pentecostal statement of faith.
 - Video captions remain unavailable.
+
+## Update: F1, Final Curriculum Reconciliation (2026-11-29)
+
+F1 is complete and awaiting the owner's approval. Full report: `docs/final-curriculum-reconciliation.md`. **All P0 release blockers remain open.** Nothing was deployed or purchased, and no reviewer or rights holder was contacted.
+
+**Totals recalculated from the repository:**
+- 225 topics;
+- 17 subjects, 77 modules, 216 lessons;
+- 1,065 unique lesson resources (one duplicate merged): 882 created for Advanced Studies and 183 reused;
+- 1,559 lesson–resource references, of which 699 are section-reviewed;
+- 72 held recordings;
+- 499 pages;
+- 5 optional paid courses.
+
+**New findings (none release-blocking):**
+- capital punishment is not covered anywhere (P1);
+- `reading-bonaventure` has no primary text; the CCEL candidate needs a rights check (P1);
+- the Pentecostal tradition is a name only (P1);
+- the Joint Declaration quotations need human verification (P1);
+- the `miracles` lesson has no Catholic source in its free path (P1);
+- Foundations omits the Sunday and Communion practice topics (P1, F3);
+- beginners face several similarly named entry points (P1, F3).
+
+**Corrections made:**
+- one duplicate resource merged;
+- "eleven units" corrected to ten in five places;
+- a patristic citation that linked to a non-existent Bible chapter corrected.
+
+**P0-10 evidence:** every registry link that refuses automated requests was opened in a browser on 2026-11-29 (112 pages, including all 68 Bible chapters in the registry). All open correctly. The owner should compare these with the Phase 8 list before closing P0-10.
+
+**Verification:** lint and typecheck clean; tests 44/44; build 499/499; safety 70/70; held 72/72; saints 895/895; learning 355/355; studies 17,610/17,610.
+
+## Update: F1 closeout (2026-11-29)
+
+These are the owner-approved limited corrections; record in `docs/final-curriculum-reconciliation.md` §21. **All P0 blockers remain open except P0-10, which is recommended for closure** (link availability only; evidence in `docs/evidence/p0-10-link-reconciliation.md`).
+
+**Content:**
+- capital punishment added to `/topic/human-life-dignity` and Subject 13 (CCC 2267, 2018; CDF letter and rescript; *Evangelium Vitae* 56; *Fratelli Tutti* 263–270; *Dignitas Infinita* 34; Aquinas as a historical position);
+- a Pentecostal tradition page from the official Assemblies of God and Church of God statements;
+- Catholic primary sources in the miracles lesson (*Dei Filius* ch. 3; Summa I q. 105 a. 7).
+
+**Permissions:**
+- The Boas *Itinerarium* (renewed 1981) and Gilson's *Reason and Revelation* (renewed 1965) are in copyright, so neither is linked; a check forbids it.
+- The Joint Declaration quotations match two readable copies; human verification against the official PDF is retained.
+
+**Review plan:** consolidated assignments adopted, with package 12 (accessibility and usability) added. 117 items.
+
+**Counts:**
+- 225 topics; 216 lessons;
+- 1,070 unique lesson resources (887 created for Advanced Studies);
+- 1,570 references, 710 section-reviewed;
+- 500 pages; 72 held; 5 paid courses.
+
+**Deferred:** F3 (Foundations practice topics; a beginner starting point; Discover terminology; the three paths) and F2 (a Bible-citation regression check, D8, D1). Proposed: **BS0, Liturgical Bible Study research and planning** (not started).
+
+**Verification:** lint and typecheck clean; tests 44/44; build 500/500; safety 70/70; held 72/72 (2,308 search entries, 3,678 files); saints 895/895; learning 355/355; studies 17,695/17,695; layout of the changed pages 24 views with no issues.

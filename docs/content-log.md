@@ -1484,3 +1484,26 @@ quiet prayer is documented as a gap.
   - an unsupported claim removed;
   - stale "philosophy only" copy on /learn and /learn/studies corrected.
 - **Status:** Draft. Review items 11.35–11.42 added, with pastoral, safeguarding and permissions additions.
+
+## F1: Final Curriculum Reconciliation (2026-11-29)
+
+- **Audit:** whole-application inventory, beginner journeys, Foundations, Advanced Studies, resources, free paths, theological consistency (sampled), apologetics, pastoral sections, multimedia, permissions and safeguarding. Report: `docs/final-curriculum-reconciliation.md`.
+- **Corrections:**
+  - `aquinas-five-ways` merged into `aquinas-summa-i-q2`;
+  - Foundations "eleven units" corrected to "ten" (5 places);
+  - in `mother-of-god`, "(Ephesians 18)" changed to "(Letter to the Ephesians 18)" so that it no longer links to a non-existent Bible chapter; the Marian snapshot was updated for that paragraph.
+- **Links:** all 1,690 distinct registry URLs resolve, 112 of them confirmed in a browser.
+- **Proposed for approval:** capital-punishment coverage; a Bonaventure primary text; a Pentecostal overview; a Catholic source for `miracles`; Sunday and Communion topics in Foundations.
+- **Status:** Draft. No content counts changed.
+
+## F1 closeout (2026-11-29)
+
+- **Capital punishment (F1-01):** a new paragraph in `human-life-dignity`; an intro sentence, outcome, teaching note and 6 references in the lesson `politics-war-peace`. Current teaching (CCC 2267, 2018) is distinguished from historical positions.
+- **Bonaventure (F1-02):** the Boas translation on CCEL and EWTN is in copyright (renewal RE094493, 1981), so it is not linked; the lesson note explains why. Gilson 1938 is also renewed and not linked.
+- **Pentecostal (F1-03):** the `pentecostal` tradition entry now has an overview from the Assemblies of God and Church of God statements; both are also primary sources in "Evangelical and Pentecostal Christianity".
+- **Miracles (F1-05):** *Dei Filius* ch. 3 and canon 3.4, and Summa I q. 105 a. 7, as primary sources; CCC 156 as further reading.
+- **Joint Declaration:** quotations matched against two readable copies; human verification retained; both editions kept.
+- **P0-10:** all 553 Phase 8 links verified; closure recommended.
+- **Review plan:** adopted; package 12 added; 117 items.
+- **Checks:** 5 new assertions in `check:studies`, plus a topic-first search check for "death penalty".
+- **Status:** Draft. Review items 2.11 and 11.43–11.45 added.

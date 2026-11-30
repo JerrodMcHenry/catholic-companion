@@ -48,6 +48,12 @@ ok(!study.some((r) => /archive\.org\/details\/.*(borrow|inlibrary)|isidore\.co/.
 for (const r of study.filter((r) => r.type === "book" && r.id.startsWith("bk-"))) ok(r.access === "purchase" && r.rights === "commercial", `${r.id} is labelled a commercial book (buy or borrow)`);
 for (const { lesson: l } of lessonSequence) for (const ref of l.resources) if (["start", "core", "primary"].includes(ref.role)) ok(byId.get(ref.id)?.access !== "purchase", `${l.slug}: no book in the free path (${ref.id})`);
 ok(!C.resources.some((r) => /oyc\.yale\.edu\/philosophy\/phil-176/.test(r.url)), "Open Yale PHIL 176 is not in the registry (held, decision D10)");
+// F1 closeout: capital punishment, miracles and Pentecostal coverage stay in place; texts renewed for copyright stay unlinked.
+{ const t = C.getTopic("human-life-dignity"); ok(Boolean(t?.explanation?.some((p) => p.includes("CCC 2267") && p.includes("inadmissible"))), "human-life-dignity explains the death penalty (CCC 2267, revised 2018)"); }
+{ const l = lessonSequence.find((x) => x.lesson.slug === "politics-war-peace")?.lesson; ok(Boolean(l?.teaching?.includes("2267") && l.resources.some((r) => r.id === "st-cdf-2267-letter-2018")), "politics-war-peace teaches Catechism 2267 with the CDF letter"); }
+{ const l = lessonSequence.find((x) => x.lesson.slug === "miracles")?.lesson; ok(Boolean(l && ["vatican-i-dei-filius", "st-summa-i-q105"].every((id) => l.resources.some((r) => r.id === id && r.role === "primary"))), "miracles has Catholic primary sources (Dei Filius ch. 3; Summa I q. 105 a. 7)"); }
+{ const tr = C.getTradition("pentecostal"); ok(Boolean(tr?.overview?.length && ["st-ag-fundamental-truths", "st-cog-declaration-faith"].every((id) => tr.sources?.includes(id))), "the Pentecostal tradition has an overview from its own statements of faith"); }
+ok(!C.resources.some((r) => /mindsroad|minds-road-to-god|ReasonAndRevelationInTheMiddleAges/i.test(r.url)), "renewed translations (Boas, 1953; Gilson, 1938) are not linked");
 // E3 closeout: the early-council lessons use the public-domain NPNF texts, not the modern (Tanner) translation.
 for (const slug of ["nicaea-and-constantinople", "ephesus-and-chalcedon", "the-filioque"]) {
   const l = lessonSequence.find((x) => x.lesson.slug === slug)?.lesson;
@@ -191,7 +197,7 @@ for (const [q, slug] of [
   ["Antiqua et Nova artificial intelligence", "antiqua-et-nova"],
   ["transhumanism", "transhumanism-and-enhancement"],
 ]) ok(top(q).some((h) => h.endsWith(`/${slug}`)), `search "${q}" finds the lesson in the top 5 (got ${top(q).join(", ")})`);
-for (const [q, href] of [["does God exist", "/topic/does-god-exist"], ["what is the Trinity", "/topic/what-is-the-trinity"], ["problem of evil", "/topic/problem-of-evil"], ["what is truth", "/topic/what-is-truth"], ["Council of Nicaea", "/topic/council-of-nicaea"], ["what is the Bible", "/topic/what-is-the-bible"], ["sola scriptura", "/topic/sola-scriptura"], ["papal infallibility", "/topic/papal-infallibility"]])
+for (const [q, href] of [["does God exist", "/topic/does-god-exist"], ["what is the Trinity", "/topic/what-is-the-trinity"], ["problem of evil", "/topic/problem-of-evil"], ["what is truth", "/topic/what-is-truth"], ["Council of Nicaea", "/topic/council-of-nicaea"], ["what is the Bible", "/topic/what-is-the-bible"], ["sola scriptura", "/topic/sola-scriptura"], ["papal infallibility", "/topic/papal-infallibility"], ["death penalty", "/topic/human-life-dignity"]])
   ok(top(q, 1)[0] === href, `search "${q}" still puts ${href} first (got ${top(q, 1)[0]})`);
 for (const q of ["I want to die", "I want to kill myself", "my dad hits me", "I feel hopeless"])
   ok(!crisisResults(q, search(idx, q)).some((r) => r.entry.href.startsWith("/learn/studies")), `crisis search "${q}" lists no Advanced Studies page`);

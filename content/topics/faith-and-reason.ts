@@ -73,7 +73,7 @@ export const faithAndReason: Topic[] = [
       ],
       documents: ["vatican-i-dei-filius", "fides-et-ratio"],
     },
-    resources: ["aquinas-five-ways", "sep-cosmological", "kreeft-can-you-prove-god", "barron-sciences-never-disprove-god", "barron-argument-from-desire", "video-barron-why-believe-in-god", "video-ascension-prove-god-exists", "video-ti-five-ways", "video-barron-scientism-god"],
+    resources: ["aquinas-summa-i-q2", "sep-cosmological", "kreeft-can-you-prove-god", "barron-sciences-never-disprove-god", "barron-argument-from-desire", "video-barron-why-believe-in-god", "video-ascension-prove-god-exists", "video-ti-five-ways", "video-barron-scientism-god"],
     related: ["problem-of-evil", "who-is-god", "faith-and-science", "creation", "what-is-truth", "thomas-aquinas"],
     debate: {
       catholicPosition: {

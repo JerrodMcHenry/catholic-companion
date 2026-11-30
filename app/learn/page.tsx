@@ -30,7 +30,7 @@ export default function LearnPage() {
             level={2}
             href="/learn/foundations"
             title="Foundations of the Catholic Faith"
-            description="Start here if you are new, curious, returning, or want a firmer foundation: eleven short units on what Catholics believe, how they worship, pray and live."
+            description="Start here if you are new, curious, returning, or want a firmer foundation: ten short units on what Catholics believe, how they worship, pray and live."
             icon={icons.foundations}
             feature
           />

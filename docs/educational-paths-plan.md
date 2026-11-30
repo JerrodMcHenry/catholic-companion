@@ -1,6 +1,6 @@
 # Educational Paths & Catholic Studies: plan
 
-**Status:** plan **approved by the owner** with the decisions below (2026-11-28). **E1–E5 approved and committed. E6 (subjects 4 and 14–16) implemented (2026-11-29), awaiting approval.** All 17 subjects are now written; none has had qualified academic review, and the curriculum is not approved for release. Final curriculum reconciliation and technical optimization have not begun.
+**Status:** plan **approved by the owner** with the decisions below (2026-11-28). **E1–E6 approved and committed. F1 (final curriculum reconciliation) substantially approved; F1 closeout complete (2026-11-29), awaiting approval:** see `docs/final-curriculum-reconciliation.md` (§21 for the closeout). **Next milestones:** F2 (technical optimization, including a Bible-citation regression check); F3 (user experience, including the approved Foundations and wayfinding changes); **BS0, Liturgical Bible Study Research and Planning** (proposed; awaiting a separate planning prompt). All 17 subjects are now written; none has had qualified academic review, and the curriculum is not approved for release. Final curriculum reconciliation and technical optimization have not begun.
 - No account was created, nothing was purchased, and no institution or reviewer was contacted.
 - Resource checks are automated access checks (§10). They are not academic or theological review, and nothing here has had qualified review.
 
@@ -328,7 +328,7 @@ Still reserved for E6: Palamas and the essence–energies distinction; the Easte
 - Queries: 6–8 ms.
 - Static export: about 13,330 files, estimated.
 
-## Batch E6: Reading the Masters; ecumenism and religions; apologetics; faith, science and AI (subjects 4 and 14–16), implemented 2026-11-29, awaiting approval
+## Batch E6: Reading the Masters; ecumenism and religions; apologetics; faith, science and AI (subjects 4 and 14–16), implemented 2026-11-29, approved and committed
 
 **Published:** 4 subjects, 18 modules, 46 lessons (21 intermediate, 25 advanced). **Cumulative:** all 17 subjects, 77 modules, 216 lessons.
 

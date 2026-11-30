@@ -179,7 +179,7 @@ export const readingTheMasters: Pick<StudiesSubject, "overview" | "prerequisites
           resources: [
             { id: "st-ti-read-summa", role: "start" },
             { id: "st-summa-i-q1", role: "core", section: "Article 8 (argument in theology)" },
-            { id: "aquinas-five-ways", role: "primary", section: "Article 3" },
+            { id: "aquinas-summa-i-q2", role: "primary", section: "Article 3" },
             { id: "st-summa-i-q3", role: "primary", section: "Articles 4 and 7" },
             { id: "st-summa-i-q13", role: "primary", section: "Article 5 (analogy)" },
             { id: "st-summa-i-q44", role: "primary", section: "Article 1" },
@@ -246,7 +246,7 @@ export const readingTheMasters: Pick<StudiesSubject, "overview" | "prerequisites
             "How Bonaventure and Aquinas differ and agree",
           ],
           teaching:
-            "Bonaventure is a Doctor of the Church (the 'Seraphic Doctor'). The differences between Franciscan and Dominican theology, on illumination, the primacy of will or intellect, and the role of Aristotle, are differences between theological schools; neither is Church teaching. No authorized free English translation of the Itinerarium was confirmed, so the Stanford Encyclopedia and Benedict XVI's audiences summarize it.",
+            "Bonaventure is a Doctor of the Church (the 'Seraphic Doctor'). The differences between Franciscan and Dominican theology, on illumination, the primacy of will or intellect, and the role of Aristotle, are differences between theological schools; neither is Church teaching. No authorized free English translation of the Itinerarium was confirmed: the George Boas translation (1953) that appears on some websites was renewed for copyright in 1981, so it is not linked here. The Stanford Encyclopedia and Benedict XVI's audiences summarize the work, which is not the same as reading it; Bonaventure's Latin text is public domain.",
           resources: [
             { id: "st-b16-bonaventure", role: "start" },
             { id: "st-b16-bonaventure-2", role: "core", section: "The Itinerarium mentis in Deum", reviewed: "sections" },

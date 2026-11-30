@@ -215,7 +215,7 @@ export function searchEntries(): SearchEntry[] {
     title: "Foundations of the Catholic Faith",
     href: "/learn/foundations",
     label: "Learn",
-    description: "A guided sequence through the essentials of the Catholic faith, for anyone, in eleven units.",
+    description: "A guided sequence through the essentials of the Catholic faith, for anyone, in ten units.",
     fields: [
       ["Foundations of the Catholic Faith", WEIGHT.title],
       ["Catholicism 101; Catholic basics; basics of Catholicism; learn the faith step by step; beginner's guide to the Catholic faith; Catholic faith course", WEIGHT.alias],

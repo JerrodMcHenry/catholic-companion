@@ -3247,14 +3247,6 @@ const general: Resource[] = [
     note: "A commission study, published with Cardinal Ratzinger's permission; not a magisterial document.",
   },
   {
-    id: "aquinas-five-ways",
-    type: "book",
-    title: "Summa Theologiae, Part I, Question 2: The Existence of God",
-    source: "St. Thomas Aquinas (New Advent)",
-    url: "https://www.newadvent.org/summa/1002.htm",
-    note: "Aquinas's “five ways,” the classic philosophical arguments for God's existence.",
-  },
-  {
     id: "sep-cosmological",
     type: "article",
     title: "Cosmological Argument",

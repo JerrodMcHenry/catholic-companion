@@ -148,13 +148,14 @@ export const morality: Topic[] = [
     question: "Why does the Church defend every human life?",
     alsoKnownAs: ["Sanctity of life", "Human dignity"],
     category: "morality",
-    keywords: ["human dignity", "sanctity of life", "pro-life", "right to life", "euthanasia", "assisted suicide", "image of God", "Dignitas Infinita", "Evangelium Vitae", "consistent life", "disability"],
+    keywords: ["human dignity", "sanctity of life", "pro-life", "right to life", "euthanasia", "assisted suicide", "image of God", "Dignitas Infinita", "Evangelium Vitae", "consistent life", "disability", "death penalty", "capital punishment", "execution", "Catechism 2267"],
     summary:
       "Because every human being is created in the image of God and loved by him, every human life has a dignity that does not depend on age, health, ability, or usefulness. The Church therefore teaches that innocent human life must never be directly taken, from conception to natural death, and that the poor, the sick, and the vulnerable deserve special care.",
     explanation: [
       "Willed by God: “Every human life, from the moment of conception until death, is sacred because the human person has been willed for its own sake in the image and likeness of the living and holy God” (CCC 2319; Genesis 1:27).",
       "An infinite dignity: “Every human person possesses an infinite dignity, inalienably grounded in his or her very being, which prevails in and beyond every circumstance, state, or situation the person may ever encounter” (Dignitas Infinita 1).",
       "God is the Lord of life: “no one can under any circumstance claim for himself the right directly to destroy an innocent human being” (CCC 2258). The Church also teaches that legitimate defense of persons and societies is not an exception to this, because the aim is to protect life, not to kill the innocent (CCC 2263).",
+      "The death penalty: for centuries the Church accepted that legitimate authority, after a fair trial, could use the death penalty to protect the common good, and theologians such as St. Thomas Aquinas defended it on that ground (Summa II-II q. 64 a. 2). St. John Paul II taught that cases where it is absolutely necessary to defend society are “very rare, if not practically non-existent” (Evangelium Vitae 56). In 2018 Pope Francis approved a revision of the Catechism, which now teaches that “the death penalty is inadmissible because it is an attack on the inviolability and dignity of the person,” and that the Church works for its abolition worldwide (CCC 2267). The 2024 declaration Dignitas Infinita names the death penalty among violations of human dignity (34). The Congregation for the Doctrine of the Faith explained the revision as “an authentic development of doctrine that is not in contradiction with the prior teachings of the Magisterium” [cite:st-cdf-2267-letter-2018]. The teaching rests on the dignity that a person keeps even after committing the most serious crimes; it concerns punishment, and does not remove the right and duty of legitimate defense (CCC 2265).",
       "From conception to natural death: this applies to unborn children (see “What does the Church teach about abortion?”) and to the sick and dying: “direct euthanasia … is morally unacceptable” (CCC 2277). “Those whose lives are diminished or weakened deserve special respect” (CCC 2276).",
       "A wider vision: the Church's concern for dignity also includes poverty, the situation of migrants, violence against women, human trafficking, and war, themes treated in the 2024 declaration Dignitas Infinita. See also “What is Catholic social teaching?”",
     ],
@@ -162,7 +163,7 @@ export const morality: Topic[] = [
       catechism: [
         { paragraphs: "357", url: ccc("__P1B") },
         { paragraphs: "2258", url: ccc("__P7Y") },
-        { paragraphs: "2263, 2276–2277", url: ccc("__P7Z") },
+        { paragraphs: "2263, 2265, 2267, 2276–2277", url: ccc("__P7Z") },
         { paragraphs: "2319", url: ccc("__P82") },
       ],
       scripture: [
@@ -170,7 +171,7 @@ export const morality: Topic[] = [
         { passage: "Psalm 139:13–16", url: bible("psalms/139") },
         { passage: "Matthew 25:31–46", url: bible("matthew/25") },
       ],
-      documents: ["evangelium-vitae", "dignitas-infinita"],
+      documents: ["evangelium-vitae", "dignitas-infinita", "st-cdf-2267-letter-2018"],
     },
     resources: [],
     related: ["abortion", "what-is-catholic-social-teaching", "ten-commandments", "why-did-god-create-us", "money-worries-and-job-loss", "maximilian-kolbe", "teresa-of-calcutta"],

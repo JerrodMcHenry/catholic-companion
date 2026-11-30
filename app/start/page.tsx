@@ -120,7 +120,7 @@ export default function JourneyPage() {
         <GuideCard
           href="/learn/foundations"
           title="Foundations of the Catholic Faith"
-          description="Eleven short units, from God and Jesus to the Mass, prayer and the moral life, using the questions in this app. For anyone, whether or not you are thinking of becoming Catholic."
+          description="Ten short units, from God and Jesus to the Mass, prayer and the moral life, using the questions in this app. For anyone, whether or not you are thinking of becoming Catholic."
           icon={icons.ocia}
           feature
         />

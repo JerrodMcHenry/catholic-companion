@@ -20,6 +20,8 @@ Record this in the item's Status cell and in `docs/review-checklist.md`.
 - **P0-beta** must also be resolved before sensitive pages are shown to beta testers.
 - **P1** is important but does not block release.
 
+**Consolidated assignments (F1, 2026-11-29):** `docs/final-curriculum-reconciliation.md` §14 groups the items below by reviewer, removing overlaps such as grief recordings and fairness to other traditions. It adds an accessibility and usability grouping for P0-5 and P1-5. The items and questions below remain authoritative.
+
 **Common questions for every reviewer:**
 - Is anything stated as Church teaching that is only opinion?
 - Is anything inaccurate, unfair, or likely to mislead someone in distress?
@@ -59,6 +61,7 @@ Doctrine, and the labels that separate doctrine from opinion.
 | 2.8 | The Doctor profiles: /topic/augustine-of-hippo, /topic/thomas-aquinas, /topic/catherine-of-siena, /topic/teresa-of-avila, /topic/therese-of-lisieux | Summaries of their teaching | Doctrinal summaries | Benedict XVI's catecheses; Divini Amoris Scientia | Faithful to their teaching? | P1 | Approve or correct | Not started |
 | 2.9 | Homepage (/), Life's Greatest Questions | The 8 short answers | The most-read text | CCC references on the page | Are the answers accurate for a first-time reader? | P0 | Approve or correct | Not started |
 | 2.10 | Fátima, Lourdes and the Miraculous Medal (/topic/francisco-and-jacinta-marto, /topic/bernadette-soubirous, /topic/sacramentals) | The private-revelation wording | It must say they add nothing to the faith | CCC 67; DDF Norms (2024) | Correct every time? | P1 | Approve or correct | Not started |
+| 2.11 | /topic/human-life-dignity | The new paragraph on the death penalty (F1 closeout) | Teaching revised in 2018; often misunderstood in both directions | CCC 2265–2267 (2018); CDF Letter to the Bishops (2018); Evangelium Vitae 56; Dignitas Infinita 34 | Is the current teaching stated precisely and distinguished from the earlier position, without overstating or understating its authority? | P0 | Approve or correct | Not started |
 
 ## 3. OCIA director
 
@@ -322,3 +325,71 @@ The question: are they accurate, compassionate and appropriately directive towar
 - the Maritain Center's online books (rights not stated);
 - the St Andrews Encyclopaedia articles (CC BY-NC);
 - the *Pensées* (Trotter) and *Orthodoxy* on CCEL (public domain per CCEL).
+
+### Package 11 and package 10 additions: F1 closeout (2026-11-29)
+
+| # | Item | Questions | Priority | Required | Status |
+|---|---|---|---|---|---|
+| 11.43 | Subject 13 "Political Authority, War and Peace": the death-penalty additions | Are Catechism 2267 (2018), the CDF letter, *Evangelium Vitae* 56, *Fratelli Tutti* 263–270 and Aquinas (II-II q. 64 a. 2) represented accurately, with current authoritative teaching distinguished from historical positions? (moral theologian) | P0 | Corrections | Not started |
+| 11.44 | The Pentecostal tradition page and the lesson "Evangelical and Pentecostal Christianity" | Are the Assemblies of God and Church of God statements represented fairly, the denominational differences right, and the Catholic comparison accurate? (ecumenist, ideally with a Pentecostal reader) | P0 | Corrections | Not started |
+| 11.45 | The lesson "Miracles and the Laws of Nature": new primary sources | Do *Dei Filius* ch. 3 and canon 3.4 and Summa I q. 105 a. 7 support the outcomes, with defined teaching separated from Aquinas's definition? (philosopher or theologian) | P1 | Confirm | Not started |
+
+**Package 10 additions (F1 closeout):**
+- The Boas translation of the *Itinerarium* (1953) is in copyright: renewal RE094493, 1981. It is **not linked**, although CCEL and EWTN host it.
+- Gilson's *Reason and Revelation in the Middle Ages* (1938) is in copyright: renewal R375693, 1965. It is **not linked**, although an archive.org copy carries a Public Domain Mark.
+- The Assemblies of God and Church of God statements are linked, with short quotations only.
+- The Joint Declaration quotations in four beginner topics were read against two third-party HTML copies (IARCCUM and Catholic Culture), which agree. Human verification against the official PDF remains required (package 2).
+
+---
+
+## 12. Accessibility and usability reviewer (new grouping, F1 closeout)
+
+**Who:** an accessibility specialist with experience of screen readers, together with usability testers from the beta (`docs/beta-testing-plan.md`). None has been contacted.
+
+| # | Page | Item | Why | Reference | Question | Priority | Required | Status |
+|---|---|---|---|---|---|---|---|---|
+| 12.1 | Whole site | Assistive-technology testing: VoiceOver (iPhone and Safari) and TalkBack (Android and Chrome), keyboard only, zoom to 200% | Automated checks only so far | `docs/release-readiness.md` P0-5; §20 A–C | Can every task be completed? What blocks? | P0 | Fix blockers | Not started |
+| 12.2 | Home, Discover, Journey, Educational Paths | Guided usability tasks T1–T9 | No user observed yet | P1-5; beta plan | Where do people get lost? | P1 | Log and fix | Not started |
+| 12.3 | `/`, `/explore`, `/start`, `/learn` | Beginner wayfinding (F1 findings F1-06 and F1-07, approved for F3) | Several similarly named entry points | `docs/final-curriculum-reconciliation.md` §4 | Does the F3 design give one clear starting point? | P1 | Approve the F3 design | Not started |
+
+---
+
+## Consolidated reviewer assignments (adopted, F1 closeout, 2026-11-29)
+
+This table groups the items above by reviewer, so that one qualified person can take a coherent assignment. **It removes no item:** every numbered item and its questions above remain an individual obligation, and each reviewer signs off item by item.
+
+Where the same subject appears in several packages, the overlapping items are reviewed together but signed off separately. Examples:
+- grief recordings: 1.6, 7.5 and release item P1-8;
+- fairness to other traditions: 6.7, 11.38, 11.44 and P1-9;
+- abuse-reporting wording: 5.4, 8.2 and the E5 lesson notice.
+
+| Reviewer | Items | Priority |
+|---|---|---|
+| Catholic theologian (systematic) | 2.1–2.11; 11.3, 11.6, 11.13, 11.18–11.23, 11.25–11.27; 11.30 (spiritual theology, ideally with a spiritual director); 11.40 (feminist theology, with a theologian familiar with the field); the Joint Declaration quotations | P0 |
+| Priest or experienced catechist | 1.1–1.9; 2.9 (with the theologian); the pastoral-note additions to package 1 (E5, E6) | P0, P0-beta |
+| OCIA director | 3.1–3.5 | P0 |
+| Biblical scholar | 11.11–11.12; 10.4 (with permissions) | P0 |
+| Church historian | 6.1–6.6; 11.14–11.15, 11.17; the Galileo part of 11.41 | P0 |
+| Catholic philosopher | 11.1–11.10; 11.35–11.36; 11.39 (apologetics, with a fundamental theologian); the mind and AI parts of 11.41; 11.45 | P0 / P1 |
+| Sacramental and liturgical specialist | 4.1–4.5; 11.28–11.29; P1-4 | P0 |
+| Eastern Catholic specialist | The Eastern parts of 11.28–11.29 and 11.37 | P0 |
+| Canon lawyer | 5.1–5.5 | P0 |
+| Moral theologian | 11.31; 11.43; 2.11 (with the theologian) | P0 |
+| Catholic bioethicist | 11.33; the enhancement part of 11.41 | P0 |
+| Catholic social teaching specialist | 11.32; the AI, work and war part of 11.41 | P0 |
+| Ecumenical and interreligious specialists, with readers from the traditions | 6.7; 11.37–11.38; 11.44; P1-9 | P0 / P1 |
+| Clinical mental-health professional | 7.1–7.5; the E4–E6 pastoral notes (scrupulosity, doubt, suffering, AI companionship) | P0 |
+| Safeguarding specialist | 8.1–8.7 (including P0-8 and D7); the abuse notices in lessons; the Shoah note (with a Catholic–Jewish relations reader) | P0, P0-beta |
+| Priest experienced in deliverance ministry | 9.1–9.5 | P0 |
+| Copyright and permissions reviewer | 10.1–10.10 and every package 10 addition (E2–E6, F1 closeout) | P0 |
+| Accessibility and usability reviewer | 12.1–12.3 | P0 / P1 |
+| Multimedia reviewer (priest or catechist) | P0-9; P1-8 (with the clinician and the deliverance priest) | P0 |
+| Academic confirmation of section-reviewed references | 11.10, 11.16, 11.24, 11.34, 11.42 (shared among the academic reviewers by subject) | P1 |
+
+**Kinds of review:**
+- automated checks (done);
+- AI-assisted editorial review (partial, done);
+- human content review (not done);
+- qualified professional review (not started);
+- ecclesiastical approval (not sought; none implied).
+

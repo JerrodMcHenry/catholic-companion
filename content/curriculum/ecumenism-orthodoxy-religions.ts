@@ -230,11 +230,13 @@ export const ecumenismOrthodoxyReligions: Pick<StudiesSubject, "overview" | "pre
             "Common ground and differences with Catholic teaching",
           ],
           teaching:
-            "Catholic teaching shares with evangelicals faith in the inspiration of Scripture, the Trinity, Christ's divinity and the need for conversion, and differs on Scripture alone, the sacraments, the Church's authority and the role of Mary and the saints. The Catholic Church has dialogued with evangelicals and Pentecostals since the 1970s; these dialogue reports are not binding teaching. Pentecostal statements of faith differ by denomination, so read a Church's own statement before generalizing.",
+            "Catholic teaching shares with evangelicals faith in the inspiration of Scripture, the Trinity, Christ's divinity and the need for conversion, and differs on Scripture alone, the sacraments, the Church's authority and the role of Mary and the saints. The Catholic Church has dialogued with evangelicals and Pentecostals since the 1970s; these dialogue reports are not binding teaching. Pentecostal statements of faith differ by denomination, so read a Church's own statement before generalizing: the Assemblies of God and the Church of God (Cleveland) agree on the baptism in the Holy Spirit with tongues as its initial evidence but differ on sanctification, and Oneness Pentecostal churches do not accept the doctrine of the Trinity. The Pentecostal tradition page summarizes both statements.",
           resources: [
             { id: "nae-what-is-an-evangelical", role: "start" },
             { id: "lausanne-covenant", role: "core", section: "Sections 2 and 4", reviewed: "sections" },
             { id: "baptist-faith-message", role: "primary" },
+            { id: "st-ag-fundamental-truths", role: "primary", section: "Articles 1 and 5–10 (Scripture, salvation, ordinances, the baptism in the Holy Spirit, tongues, sanctification, the Church)", why: "A classical Pentecostal statement in its own words.", reviewed: "sections" },
+            { id: "st-cog-declaration-faith", role: "primary", why: "A Holiness Pentecostal statement, showing how Pentecostal churches differ on sanctification.", reviewed: "sections" },
             { id: "st-ccc-faith", role: "further", why: "The Catholic account of faith, for comparison." },
           ],
           related: ["sola-scriptura", "how-are-we-saved"],
