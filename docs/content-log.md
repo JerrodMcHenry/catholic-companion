@@ -1507,3 +1507,50 @@ quiet prayer is documented as a gap.
 - **Review plan:** adopted; package 12 added; 117 items.
 - **Checks:** 5 new assertions in `check:studies`, plus a topic-first search check for "death penalty".
 - **Status:** Draft. Review items 2.11 and 11.43–11.45 added.
+
+## DL0: Daily Catholic Companion research and planning (2026-11-29)
+
+- **Plan:** `docs/daily-catholic-companion-plan.md`, covering all nine components as one experience (calendar; Today with Christ; daily readings; Liturgical Bible Study; Saint of the Day; Prayer Companion; novenas and devotions; seasonal journeys; examination of conscience). Research log: `docs/evidence/dl0-research-log.md`.
+- **Key primary findings:**
+  - USCCB readings: links are allowed, and RSS display is allowed on a free website but technically unusable; apps need a licence.
+  - USCCB 2027 calendar: Year B and Cycle I; the Annunciation transferred; the Ascension provinces; the Newman emendation.
+  - romcal's stable release dates from 2020.
+  - The Lectionary Introduction (§§67–68) limits claims of "harmony" between readings.
+  - The Directory on Popular Piety sets the novena principles.
+  - Only 13 of the 24 saint profiles appear on the 2027 US calendar.
+- **No application content, routes or navigation changed.**
+- **P0-10** recorded as closed by the owner (link availability only).
+- **Status:** awaiting the owner's approval before DL1.
+
+## DL0 closeout (2026-11-29)
+
+- **Owner decisions recorded** in `docs/daily-catholic-companion-plan.md` §26:
+  - order DL1–DL9 (DL6A Year B, DL6B Year C, DL6C Year A and reconciliation);
+  - the Today card plus `/today`; the Practice tab to be renamed "Today" after Home (to validate);
+  - verification of 12 calendar items before any calculator code;
+  - Sunday Ascension default with a labelled Thursday option; provinces and dioceses to be verified;
+  - USCCB links for the readings (URL format verified for past, present and future dates);
+  - external weekday reflections and reviewed Sunday commentary; no AI reflections;
+  - all three cycles before launch;
+  - comprehensive saint coverage, separating today's celebration from a saint for reflection;
+  - no novena tracking;
+  - reviewed external examinations for children and teenagers.
+- **Release roadmap F2–F7** formalised.
+- **Baselines measured:** 500 pages; 14,167 export files; 2,308 search entries (1.97 MB); 32/32 search runs (4.26 s slow 4G; 8.61 s 3G).
+- **DL1 acceptance checklist** prepared.
+- **Status:** awaiting approval to begin DL1. No application change.
+
+## DL1A: liturgical calendar research and verification (2026-11-29)
+
+- **Record:** `docs/evidence/dl1-calendar-verification.md`.
+- **Twelve requirements researched** from primary sources:
+  - Universal Norms §§5–7, 14–16, 59–60 and others;
+  - USCCB calendars for LY2024–LY2028;
+  - the General Introduction to the Lectionary §§66–69;
+  - canons 1246–1253;
+  - USCCB complementary norms (holy days 1991/1993; the Ascension transfer by province, 1999; fasting age 18);
+  - the 1966 Pastoral Statement (§17 Ember Days, §24 Fridays);
+  - USCCB readings URL patterns;
+  - *Feist* and Copyright Office Circular 33.
+- **Corrections to DL0:** four liturgical-year calendars needed; a hybrid architecture (transcribed USCCB facts as the source of truth; the calculator for provisional years and cross-checks); inline regional Ascension alternatives without stored preferences.
+- **No application change.** Awaiting approval before DL1B.

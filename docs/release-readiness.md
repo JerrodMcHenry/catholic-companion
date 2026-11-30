@@ -39,7 +39,7 @@ Automated checks do not establish complete security, accessibility or doctrinal 
 | P0-7 | Parish dataset in deployment | Developer, after D4 | The deploy produces `/parishes/manifest.json` and cells; a failed refresh keeps the last-known-good data | Verified once in the real pipeline | Not started |
 | P0-8 | Safety search regression | Safeguarding professional (package 8, item 8.1) | Sign off the Phase 8 behavior | Written sign-off | **Technically resolved; awaiting sign-off.** Original 16/16; extended 70/70 |
 | P0-9 | Multimedia priority-A review before public recommendation | Package reviewers and owner (Phase 8 queue in `docs/evidence/multimedia.md`) | Watch or read the transcripts of the 25 homepage recordings, then the rest of queue tier B as listed | Each tier-B recording kept (Level 2 or 3) or removed | **Not started** |
-| P0-10 | Links that refuse automated checks | Owner (a browser) | Open the 62 links listed in `docs/evidence/multimedia.md`, Phase 8 (usccb.org, Word on Fire, bulldogCatholic and others) | Each opens correctly, or is fixed | **Evidence complete (F1 closeout, 2026-11-29):** all 553 Phase 8 non-YouTube links open, item by item in `docs/evidence/p0-10-link-reconciliation.md`. **Recommended for closure; awaiting the owner's approval.** Link availability only |
+| P0-10 | Links that refuse automated checks | Owner (a browser) | Open the 62 links listed in `docs/evidence/multimedia.md`, Phase 8 (usccb.org, Word on Fire, bulldogCatholic and others) | Each opens correctly, or is fixed | **Closed by the owner on 2026-11-29, for link availability only.** Evidence: `docs/evidence/p0-10-link-reconciliation.md` (all 553 Phase 8 non-YouTube links open). This does not imply content review, permissions clearance or academic approval. Links must still be checked periodically (§18) |
 
 ### P1: important before public release
 
@@ -1455,3 +1455,67 @@ These are the owner-approved limited corrections; record in `docs/final-curricul
 **Deferred:** F3 (Foundations practice topics; a beginner starting point; Discover terminology; the three paths) and F2 (a Bible-citation regression check, D8, D1). Proposed: **BS0, Liturgical Bible Study research and planning** (not started).
 
 **Verification:** lint and typecheck clean; tests 44/44; build 500/500; safety 70/70; held 72/72 (2,308 search entries, 3,678 files); saints 895/895; learning 355/355; studies 17,695/17,695; layout of the changed pages 24 views with no issues.
+
+## Update: DL0, Daily Catholic Companion research and planning (2026-11-29)
+
+**P0-10 closed** by the owner for link availability only (row above). **All other P0 blockers remain open.**
+
+**DL0** (research and planning only; nothing implemented or published): see `docs/daily-catholic-companion-plan.md` and `docs/evidence/dl0-research-log.md`.
+
+**Proposed:** the Daily Catholic Companion as the flagship initiative before public launch, in milestones DL1–DL9. Recommended order:
+1. Calendar;
+2. Today and Readings;
+3. Prayer Companion;
+4. Saints;
+5. Examination of Conscience;
+6. Bible Study;
+7. Novenas;
+8. Journeys;
+9. Integration.
+
+**Findings with release implications:**
+- **Mass readings:** the full text cannot be reproduced without a CCD licence. References plus links to USCCB are proposed.
+- **Examination of conscience:** needs priest, clinical, safeguarding and moral-theology review before any beta.
+- **Export headroom:** the planned content would take the export from 14,161 to about 15,300 files (of 20,000), so F2's D1 and D8 should be scheduled no later than DL9.
+- **Roadmap gap:** the F4–F7 release roadmap is not recorded in project documents.
+
+## Update: DL0 closeout, owner decisions and release roadmap (2026-11-29)
+
+**DL0 approved** with the decisions in `docs/daily-catholic-companion-plan.md` §26:
+- order DL1–DL9, with DL6 split into A, B and C;
+- the Today card plus `/today`, and the Practice tab renamed "Today" (to validate);
+- a static-first calendar, subject to verification;
+- references and links for the readings (no licence; no contact with CCD);
+- all three Bible-study cycles before launch;
+- comprehensive saint coverage;
+- no novena tracking;
+- reviewed external examinations for children and teenagers.
+
+**Formal release roadmap (after DL):**
+
+| Milestone | Scope |
+|---|---|
+| F2 | Technical optimisation: search payload, export file count, Bible-citation regression protection, reliability and performance verification. Parts may run in parallel with DL4–DL6 |
+| F3 | UX and accessibility: beginner entry points, Discover terminology and navigation, Foundations additions, daily-experience integration, human usability and accessibility testing |
+| F4 | Qualified review and permissions: theological, Scripture, liturgical, pastoral, clinical, safeguarding, copyright, multimedia. Reviews may begin earlier when authorised |
+| F5 | Hosting and deployment readiness: limits, privacy notice, security headers, HTTPS, access controls, data refresh, rollback, financial safeguards |
+| F6 | Private beta: approved invite-only testing, representative users, feedback, actual access controls, content restrictions |
+| F7 | Public launch: blockers resolved, final production verification, owner approval, a sustainable maintenance plan |
+
+**Baselines before DL1** (2026-11-29; code identical to `d44062c`):
+- 500 pages;
+- static export 14,167 files (11,135 parish and 3,032 application files), 155.3 MB;
+- search 2,308 entries, 1.97 MB raw, search page 481 KB gzipped;
+- 32/32 search runs (slow 4G median 4.26 s; 3G median 8.61 s).
+
+**Projection after DL (expected):** about 15,760 files (79% of 20,000) and about 2,570 search entries. Re-measured after DL1, DL2, DL4, each DL6 phase and DL9.
+
+**All P0 blockers remain open except P0-10** (closed for link availability only).
+
+## Update: DL1A, calendar research and verification (2026-11-29)
+
+**Research only:** `docs/evidence/dl1-calendar-verification.md`. No application change. All P0 blockers remain open except P0-10 (link availability only).
+
+**New review items proposed for DL1B:**
+- a liturgical specialist reviews the calendar data and rules;
+- a copyright reviewer confirms that calendar facts (dates, ranks, titles, Lectionary references) may be compiled from the USCCB calendars without reproducing their text.
