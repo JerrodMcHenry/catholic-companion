@@ -7856,6 +7856,41 @@ const general: Resource[] = [
     url: "https://www.causesanti.va/it/santi-e-beati/madre-teresa-di-calcutta.html",
     note: "The Vatican's official record of the cause, with a biography and the dates of beatification, canonization and the liturgical memorial.",
   },
+  // DL6B (Liturgical Bible Study): general resources for every study. Each is labelled as a general archive, not as
+  // commentary on a particular Sunday. Verified 2026-11-30 (docs/evidence/dl6b-bible-study.md).
+  {
+    id: "hahn-sunday-bible-reflections",
+    type: "article",
+    title: "Sunday Bible Reflections",
+    source: "Dr. Scott Hahn, St. Paul Center",
+    url: "https://stpaulcenter.com/media#sunday-bible-reflections",
+    note: "A short written reflection on each Sunday's readings, posted the week before; the archive covers all three years.",
+  },
+  {
+    id: "wof-sunday-sermons",
+    type: "video",
+    title: "Sunday Sermons",
+    source: "Bishop Robert Barron, Word on Fire",
+    url: "https://www.wordonfire.org/videos/sermons/",
+    note: "Bishop Barron's weekly Sunday sermon. Some weeks repeat a sermon from an earlier year, so check that it matches this Sunday's Gospel.",
+  },
+  {
+    id: "catena-aurea-isidore",
+    type: "book",
+    title: "Catena Aurea (The Golden Chain)",
+    source: "St. Thomas Aquinas, Oxford translation (1841–45), at isidore.co",
+    url: "https://isidore.co/aquinas/",
+    note: "The Church Fathers' commentary on every verse of the four Gospels, gathered by St. Thomas Aquinas. Each Gospel is one very large page.",
+  },
+  {
+    id: "catholic-productions-mass-readings-explained",
+    type: "course",
+    title: "The Mass Readings Explained",
+    source: "Dr. Brant Pitre, Catholic Productions",
+    url: "https://catholicproductions.com/products/the-mass-explained-the-mass-readings-explained-group",
+    access: "subscription",
+    note: "Video explanations of the Sunday readings, by subscription. Optional: everything in the study is free without it.",
+  },
   // DL5 (Examination of Conscience): curated examinations, linked to the publisher's own copies. Each was opened and
   // read in full on 2026-11-30; see docs/evidence/dl5-examination-sources.md.
   {

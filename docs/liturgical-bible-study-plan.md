@@ -284,3 +284,47 @@ All existing release blockers remain open.
 8. Spanish: out of scope for DL6 (recommended).
 
 **Sources consulted (2026-11-30):** USCCB readings pages for 29 Nov 2026, 25 Oct 2026 and 8 Mar 2026; the St. Paul Center reflections listing and three reflections; Word on Fire's sermon listing and three sermons; Vatican News "Lord's Day Reflection" (25 Oct 2026); isidore.co *Catena Aurea* (Matthew, Mark, Luke, John); CCEL *Catena*; Catholic Productions product pages; *The Sacred Page*; SLU Liturgy pages; the Archdiocese of St. Louis PDF addresses; Catholic Culture's liturgical year page; vatican.va Catechism pages for paragraphs 524, 671–672, 694, 1822, 2055, 2560 and 2612.
+
+## DL6B batch 1: Advent and Christmas (2026-11-30)
+
+**Approved decisions (owner):**
+- the hub and browsing;
+- all three years before launch;
+- about 15,000 words as an estimate only;
+- no weekday studies;
+- direct Hahn links where verified;
+- Barron only where verified;
+- the isidore.co *Catena*;
+- paid supplements labelled;
+- a direct link from Today;
+- no Spanish;
+- no new tab.
+
+**Built (data only, no interface):**
+- `content/bible-study.ts`: 24 studies, shared seasonal material, exclusions, and general and paid resources;
+- 4 registry resources;
+- `scripts/checks/bible-study.mjs` (567 checks);
+- `docs/evidence/dl6b-bible-study.md`.
+
+**Reading-set identity (measured):**
+- A Lectionary number identifies a reading set **except** for the Holy Family (17) and the Baptism of the Lord (21). Their Gospels and alternative readings differ by year, so they have one study per year (`L17-A/B/C`, `L21-A/B/C`).
+- Christmas has four Masses with distinct numbers (13–16), each its own study, carrying the calendar's Mass label.
+- Lectionary 19 (Second Sunday after Christmas) never occurs in the United States, so it is excluded.
+- When the Fourth Sunday of Advent falls on 24 December (2028), the calendar labels its Mass "Morning" (Lectionary 10). It maps to the same study.
+- Holy days in Advent that do not replace a Sunday (the Immaculate Conception) are outside the Sunday studies.
+
+**Coverage:**
+- Every Advent Sunday and every Christmas Time celebration in 2025–2031: 39 verified and 45 provisional Mass occurrences, each mapping to exactly one study.
+
+**Commentary:**
+- 16 direct Hahn reflections, verified from the site's sitemap.
+- 9 direct Barron sermons, verified by Gospel and summary.
+- Every study also has the USCCB readings, audio and video; the *Catena* chapter; the NABRE notes; 1–3 Catechism links; and 2 topics.
+
+**Original writing:** about 1,500 words (about 60 per study, plus the shared Advent and Christmas material).
+
+**Revised estimate for all three years:**
+- About 165 reading sets in all, so about 141 more studies, in about four further batches: Lent and the Triduum; Easter; Ordinary Time weeks 1–17; Ordinary Time weeks 18–34 with the solemnities.
+- About 8,500 more original words (about 10,000 in total, below the 15,000 estimate).
+- Hahn mapping is quick for later seasons: the sitemap is already collected.
+- Barron coverage will stay partial (only recent sermons show a Gospel).

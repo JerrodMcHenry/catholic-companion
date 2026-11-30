@@ -1708,3 +1708,11 @@ quiet prayer is documented as a gap.
 - the *Catena Aurea* on isidore.co.
 
 **Not usable:** the Archdiocese of St. Louis Lectio PDFs are gone; the SLU *Sunday Website* is in transition; *The Sacred Page* is inactive; Pitre and Bergsma are paid.
+
+## DL6B batch 1: Liturgical Bible Study, Advent and Christmas (2026-11-30)
+
+**Added:** 24 studies in `content/bible-study.ts` (data only), plus 4 registry resources: the Hahn archive, the Word on Fire sermon library, the *Catena Aurea* (isidore.co), and Pitre's paid subscription.
+
+**Original text:** about 1,500 words of themes, questions, invitations and notes, for review.
+
+**Not reproduced:** no Scripture or commentary text.

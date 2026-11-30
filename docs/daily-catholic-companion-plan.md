@@ -1273,3 +1273,23 @@ The short biographies, extra reflection entries, month pages and the `/saint-of-
 - three sample studies, documentation only.
 
 Awaiting owner approval.
+
+---
+
+## 36. DL6B batch 1: Liturgical Bible Study, Advent and Christmas (2026-11-30)
+
+**Content:** 24 studies covering Advent 1–4 (Years A, B, C), the four Christmas Masses, the Holy Family (A, B, C), Mary, Mother of God, the Epiphany and the Baptism of the Lord (A, B, C).
+
+**Identifiers:** a Lectionary number, split by year only for Lectionary 17 and 21.
+
+**Commentary:** 16 Hahn and 9 Barron links, each verified against its readings.
+
+**Checks:** `check:bible-study` (567 checks) ties every study to the USCCB-verified calendar.
+
+**Not yet built:** no interface; no route; no search entries other than 4 general registry resources.
+
+**Original writing:** about 1,500 words.
+
+**Records:** `docs/evidence/dl6b-bible-study.md`.
+
+Awaiting review of the batch before the remaining seasons.
