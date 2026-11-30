@@ -28,14 +28,6 @@ export function browseGroupOf(s: { lectionary: string; season: string }): Browse
   return s.season === "triduum" ? "holy-week" : (s.season as BrowseGroup);
 }
 
-/** The Sunday cycle of a date's liturgical year (the year begins on the First Sunday of Advent, the Sunday on or
- *  after 27 November): 2026 is Year A, 2027 Year B, 2028 Year C. */
-export function cycleOf(date: string): Cycle {
-  const y = Number(date.slice(0, 4));
-  const ly = date >= sundayOnOrAfter(`${y}-11-27`) ? y + 1 : y;
-  return (["C", "A", "B"] as const)[ly % 3];
-}
-
 /** The Sunday a "This Sunday" view shows: today if it is Sunday, otherwise the coming Sunday. */
 export const targetSunday = (today: string) => sundayOnOrAfter(today);
 
@@ -107,8 +99,10 @@ export function studyOptions(day: CalendarDay, index: StudyIndexEntry[]): StudyO
   return out;
 }
 
-/** The option shown first: the Mass during the Day where a celebration has several Masses, otherwise the first. */
-export const defaultOption = (options: StudyOption[]) => options.find((o) => o.massLabel === "Day") ?? options[0] ?? null;
+/** The option selected first: the Mass during the Day where a celebration has several Masses; on the regional
+ *  Ascension days, the practice of most U.S. provinces (Sunday), as elsewhere in the app (DL9); otherwise the first. */
+export const defaultOption = (options: StudyOption[]) =>
+  options.find((o) => o.massLabel === "Day") ?? options.find((o) => o.key.startsWith("ascension-sunday|")) ?? options[0] ?? null;
 
 // Official Scripture links (USCCB New American Bible, chapter pages with the translation's own notes). Book
 // abbreviations are those used in the Lectionary references; slugs verified on bible.usccb.org (2026-11-30).

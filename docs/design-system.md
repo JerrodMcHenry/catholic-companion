@@ -219,3 +219,23 @@ There is no new colour, icon or image. The homepage card does not change.
 **Today:** one chip ("Day N of the …"), only during a novena, and a plain link.
 
 **Not used:** form fields, storage, counters or progress (enforced).
+
+## Seasonal Spiritual Journeys (DL8, 2026-11-30)
+
+**The page:** one hub, with an in-page chip menu (Now plus the seven journeys).
+
+**Now:** a card with the date, season, celebration, the calendar's obligation and penance lines with their notes, and the regional note; "Your journey now" with an accent button; feature-colored "Today" and "This Sunday" guidance.
+
+**Journeys:** each is a `<details>` card with an `h3` title in the summary and a "Now" badge when current. Inside, gold eyebrow labels (Scripture and Sunday Bible studies, Prayer, Novenas and devotions, Understanding the season, The sacraments, Living the season, Questions to reflect on (optional)). Studies that vary by year are links "Year A · Year B · Year C".
+
+**Invitations:** each carries a pill: "Obligation" (accent) or "Optional practice", "Popular custom" or "Suggestion" (feature).
+
+**Today:** one chip in "This season" ("Spiritual journey: Lent").
+
+**Not used:** checklists, progress, form fields or storage (enforced).
+
+## DL9 corrections (2026-11-30)
+
+- **`GuideCard`:** the text column has `min-w-0 break-words`, so long titles wrap at large text sizes instead of pushing the arrow off-screen.
+- **Calendar day details:** the `dl` uses a container query (`@container` / `@md:grid-cols-…`), so it has two columns only when its own box is at least 28rem wide.
+- **Regional days:** the celebration is named as "A or B, depending on your province" wherever one title is shown.

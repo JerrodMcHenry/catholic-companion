@@ -52,7 +52,7 @@ Automated checks do not establish complete security, accessibility or doctrinal 
 | P1-5 | Guided usability sessions | Owner | Beta tasks T1–T9 | Findings logged; blockers fixed | Not started |
 | P1-6 | Upstream OpenStreetMap corrections | Someone with an OSM account | Report known parish errors | Reported | Not started |
 | P1-7 | Search readiness on slow networks | Owner decision, then developer | Choose an option in "Performance" below; brotli hosting alone already helps | Measured improvement, with 303/303 search and the safety suites unchanged | Proposal |
-| P1-8 | Held recordings | Packages 1, 7 and 9 | Review the 64 held recordings by their stated conditions; restore only those approved | Each decided | Not started |
+| P1-8 | Held recordings | Packages 1, 7 and 9 | Review the 72 held recordings (64 at Phase 8; 72 since E2) by their stated conditions; restore only those approved | Each decided | Not started |
 | P1-9 | Fairness review by members of other traditions | Package 6.7 | Readers from the traditions concerned | Signed off | Not started |
 
 ### P2: optional or post-launch
@@ -66,6 +66,61 @@ Automated checks do not establish complete security, accessibility or doctrinal 
 - Historical counts in older documents.
 - `muhammad-and-the-quran` and `finding-a-parish` have no recordings.
 - Optional Mass Times Trust inquiry.
+
+### Daily Catholic Companion (DL1–DL9): consolidated status, blockers and roadmap (2026-11-30)
+
+**Inventory after DL9:**
+- **Pages:** 538.
+- **Topics:** 242 (205 teaching topics and 37 saint profiles covering 43 people).
+- **Advanced Catholic Studies:** 216 lessons in 17 subjects; 10 Foundations units.
+- **Liturgical Bible Study:** 194 studies.
+- **Prayer:** 48 prayers in 14 collections; 8 novenas; 12 devotions; 7 seasonal journeys.
+- **Calendar:** 2025–2031 (2025–2028 verified against the USCCB, 2029–2031 provisional).
+- **Media:** 72 held recordings.
+- **Static export:** 14,418 files (167.8 MB).
+
+Evidence: `docs/evidence/dl9-integration.md`.
+
+**Release blockers added or confirmed by DL1–DL9.** These are all P0 unless marked; none is closed by automated checks.
+
+| Area | Blocker | Review item |
+|---|---|---|
+| Theology | Every original text: prayers (DL3), examination guidance (DL5), 194 studies' framing (DL6B), devotions (DL7), journeys (DL8) and the 4 DL9 topics | 2.12–2.18 (package 2) |
+| Pastoral | First Confession and scrupulosity guidance; group use of the studies; life-circumstance devotions; journey invitations | 1.10–1.13 |
+| Liturgy | Calendar transcription and the provisional years 2029–2031 (4.6); Saint of the Day rules (4.8); reading-set identity and the **5 Lectionary-table sets (L83, L85–L88), pending the printed Lectionary** (4.10); novena timing (4.11); journey boundaries and obligation lines (4.12); the DL9 topics and the regional Ascension wording (4.13); OCIA and Missal (P1-4) | 4.6–4.13 |
+| Canon law | Saint statuses and dates (5.6); obligation notes | 5.x |
+| Jewish–Catholic sensitivity | Passion studies (6.9) and the Holy Week journey notice (6.10), with a Catholic–Jewish relations reader | 6.9–6.10 |
+| Clinical | Saints who suffered (7.7), examination anxiety (7.8), grief studies (7.9), devotions (7.10), Lent (7.11) | 7.7–7.11 |
+| Safeguarding | Young and martyr profiles (8.8); **the youth examinations held** (8.9; not linked, searchable or savable); devotions' safety lines (8.10) | 8.8–8.10 |
+| Copyright | Examinations linked (10.14); Hahn, Barron and the *Catena* (10.15: the Oxford translation matched by phrase; reviewer confirmation pending); novena texts linked (10.16); no NABRE, Lectionary or ICEL text reproduced | 10.14–10.16 |
+| Accessibility | Human and assistive-technology testing of every Daily feature (automated checks only) | 12.4–12.10; P0-5 |
+| Media | 72 held recordings stay excluded; multimedia tier review (P0-9) | P1-8; P0-9 |
+
+**Must be reviewed, restricted or excluded before an invite-only beta:**
+- safeguarding sign-off of the safety search (P0-8) and of the young and martyr pages, or those pages kept out of the beta;
+- the youth examinations stay held;
+- the 72 held recordings stay excluded;
+- the 5 Lectionary-table sets keep their "confirmation pending" label;
+- years 2029–2031 keep "Expected:" and the provisional notice.
+
+**Before public release:** every item above.
+
+**Recommended feature freeze (from DL9).** No new features or content collections. Exceptions only for:
+- verified errors;
+- safety and safeguarding requirements;
+- release blockers;
+- changes the owner approves.
+
+**Remaining roadmap** (none started):
+
+| Milestone | Scope | Main inputs |
+|---|---|---|
+| F2 Performance | Search index delivery (506 KB compressed HTML; usable at 8.5 s on 3G); shared script weight (about 180 KB compressed per page); parish file count (77% of files); Today's island code | `docs/f2-performance-proposal.md`; DL9 §8 |
+| F3 Usability, navigation and accessibility | Beginner wayfinding (F1-06/07); OCIA and "Journey" labels; Today's length on phones; search quirks ("pray", "saint of the day"); onward links from Find a Parish | DL9 §5–6; review package 12 |
+| F4 Qualified reviews and permissions | Packages 1–12 and the permission inquiries; apply corrections | `docs/review-packages.md` |
+| F5 Hosting, privacy, security, deployment and rollback | Free static host with no payment method; headers; privacy notice; parish data pipeline; rollback by re-deploying the previous export | P0-4, P0-6, P0-7 |
+| F6 Invite-only beta | Entry criteria E1–E7; tasks T1–T10; feedback log | `docs/beta-testing-plan.md` |
+| F7 Public release | Every P0 closed; domain metadata; monitoring | P1-1 |
 
 ### Decisions requiring the owner
 

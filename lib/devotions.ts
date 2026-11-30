@@ -10,8 +10,9 @@ export type NovenaTiming = {
   name: string;
   /** The celebration the novena prepares for, as the calendar names it. */
   feast: string;
-  /** A movable celebration: found in the calendar by its id. */
-  celebration?: string;
+  /** The celebration's calendar id. For a movable feast the novena's dates come from it; for a fixed one it is used
+   *  only to note when the celebration is moved or not kept that year. */
+  celebration: string;
   /** A fixed date (MM-DD) for the feast, as the novena's publisher gives the novena's dates. The novena keeps these
    *  dates even in a year when the celebration is moved or not kept (for example, St. Joseph on March 20, 2028, and
    *  St. Monica and St. Thérèse in 2028, whose days fall on Sundays). */
@@ -22,11 +23,11 @@ export const NOVENA_TIMINGS: NovenaTiming[] = [
   { id: "holy-spirit", name: "Novena to the Holy Spirit", feast: "Pentecost", celebration: "pentecost" },
   { id: "divine-mercy", name: "Divine Mercy Novena", feast: "Divine Mercy Sunday", celebration: "easter-2" },
   { id: "sacred-heart", name: "Novena to the Sacred Heart of Jesus", feast: "the Solemnity of the Sacred Heart", celebration: "sacred-heart" },
-  { id: "st-joseph", name: "Novena to St. Joseph", feast: "St. Joseph's day (March 19)", fixed: "03-19" },
-  { id: "st-monica", name: "Novena to St. Monica", feast: "St. Monica's day (August 27)", fixed: "08-27" },
-  { id: "st-therese", name: "Novena to St. Thérèse", feast: "St. Thérèse's day (October 1)", fixed: "10-01" },
-  { id: "st-jude", name: "Novena to St. Jude", feast: "the day of Sts. Simon and Jude (October 28)", fixed: "10-28" },
-  { id: "christmas", name: "Christmas Novena", feast: "Christmas", fixed: "12-25" },
+  { id: "st-joseph", name: "Novena to St. Joseph", feast: "St. Joseph's day (March 19)", fixed: "03-19", celebration: "joseph-spouse" },
+  { id: "st-monica", name: "Novena to St. Monica", feast: "St. Monica's day (August 27)", fixed: "08-27", celebration: "monica" },
+  { id: "st-therese", name: "Novena to St. Thérèse", feast: "St. Thérèse's day (October 1)", fixed: "10-01", celebration: "therese" },
+  { id: "st-jude", name: "Novena to St. Jude", feast: "the day of Sts. Simon and Jude (October 28)", fixed: "10-28", celebration: "simon-jude" },
+  { id: "christmas", name: "Christmas Novena", feast: "Christmas", fixed: "12-25", celebration: "christmas" },
 ];
 
 const addDays = (iso: string, n: number) => {
@@ -35,16 +36,26 @@ const addDays = (iso: string, n: number) => {
   return d.toISOString().slice(0, 10);
 };
 
-export type NovenaDates = { id: string; name: string; feast: string; feastDate: string; start: string; end: string };
+export type NovenaDates = {
+  id: string; name: string; feast: string; feastDate: string; start: string; end: string;
+  /** For a fixed novena: where the calendar keeps the celebration that year, when that differs from the traditional
+   *  date ("moved", with the date) or the celebration is not kept because a Sunday or higher day replaces it. */
+  liturgy?: { kind: "moved"; date: string } | { kind: "not-kept" };
+};
+
+const observedOn = (year: CalendarYear, id: string) =>
+  year.days.find((d) => d.celebration.id === id || d.optional?.some((o) => o.id === id))?.date ?? null;
 
 /** The traditional nine days (the nine days before the feast) of each novena in a calendar year. A movable feast
  *  missing from the year's data is left out rather than guessed. */
 export function novenaDates(year: CalendarYear): NovenaDates[] {
   const out: NovenaDates[] = [];
   for (const n of NOVENA_TIMINGS) {
-    const feastDate = n.fixed ? `${year.year}-${n.fixed}` : year.days.find((d) => d.celebration.id === n.celebration)?.date;
+    const feastDate = n.fixed ? `${year.year}-${n.fixed}` : observedOn(year, n.celebration);
     if (!feastDate) continue;
-    out.push({ id: n.id, name: n.name, feast: n.feast, feastDate, start: addDays(feastDate, -9), end: addDays(feastDate, -1) });
+    const kept = n.fixed ? observedOn(year, n.celebration) : feastDate;
+    const liturgy = kept === feastDate ? undefined : kept ? { kind: "moved" as const, date: kept } : { kind: "not-kept" as const };
+    out.push({ id: n.id, name: n.name, feast: n.feast, feastDate, start: addDays(feastDate, -9), end: addDays(feastDate, -1), ...(liturgy ? { liturgy } : {}) });
   }
   return out.sort((a, b) => a.start.localeCompare(b.start));
 }

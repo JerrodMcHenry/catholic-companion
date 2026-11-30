@@ -228,6 +228,18 @@ export function searchEntries(): SearchEntry[] {
   });
   entries.push({
     kind: "category",
+    title: "Seasonal Spiritual Journeys",
+    href: "/spiritual-journeys",
+    label: "Guide",
+    description: "Prayers, Scripture, Bible studies and devotions for each season of the Church's year.",
+    fields: [
+      ["Seasonal Spiritual Journeys", WEIGHT.title],
+      ["spiritual journey; spiritual journeys; seasonal journey; seasonal spiritual journey; Advent journey; Christmas journey; Ordinary Time journey; Lent journey; Lenten journey; Holy Week journey; Triduum journey; Easter journey; Pentecost journey; living the liturgical seasons; living the liturgical year; how to live Advent; how to live Lent; Advent ideas; Lent ideas; what to do for Lent; how to celebrate Easter; Christmas season; Easter season", WEIGHT.alias],
+      ["prayer Scripture Bible study devotions season Church year Incarnation Resurrection Holy Spirit", WEIGHT.summary],
+    ],
+  });
+  entries.push({
+    kind: "category",
     title: "Novenas and Devotions",
     href: "/novenas-and-devotions",
     label: "Guide",
@@ -460,6 +472,7 @@ export function searchEntries(): SearchEntry[] {
     "/category/spiritual-warfare",
     "/examination-of-conscience", // A guide to examining sins is never offered under crisis guidance.
     "/novenas-and-devotions", // Devotions are not crisis help: the crisis guidance comes first.
+    "/spiritual-journeys", // Nor are seasonal journeys.
   ]);
   const grief = new Set(["coping-with-grief", "catholic-funerals-and-grief", "what-happens-when-we-die"].map((s) => `/topic/${s}`));
   const abuseHelp = new Set(["what-is-the-church", "raising-children-in-faith"].map((s) => `/topic/${s}`));

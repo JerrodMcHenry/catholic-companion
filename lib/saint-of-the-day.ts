@@ -33,6 +33,13 @@ const DAY = 86_400_000;
 export const dayNumber = (date: string) =>
   Math.round((Date.UTC(+date.slice(0, 4), +date.slice(5, 7) - 1, +date.slice(8, 10)) - Date.UTC(2025, 0, 1)) / DAY);
 
+/** "The Ascension of the Lord or Easter Weekday, depending on your province", or null on an ordinary day. */
+export function regionalTitle(day: CalendarDay): string | null {
+  if (!day.regional) return null;
+  const titles = [...new Set(day.regional.map((r) => displayTitle(r.celebration.title).title))];
+  return `${titles.join(" or ")}, depending on your province`;
+}
+
 export function reflectionFor(date: string, list: readonly string[]): string {
   const n = list.length;
   return list[((dayNumber(date) % n) + n) % n];
@@ -71,7 +78,8 @@ export function saintOfTheDay(day: CalendarDay | null, date: string, cfg: SaintC
     ...optional.map((o) => entry(o.id!, o.title, "optional", "optional")).sort((a, b) => Number(!a.profile) - Number(!b.profile)),
   ];
   if (saints.length) return { kind: "saints", saints, before: !principalIsSaint && isLordsDay(day, cfg) ? displayTitle(c.title).title : null };
-  if (isLordsDay(day, cfg)) return { kind: "lord", title: displayTitle((day.regional?.[0]?.celebration ?? c).title).title };
+  // On a day whose celebration depends on the province (the Ascension), name both, as Today's header does (DL9).
+  if (isLordsDay(day, cfg)) return { kind: "lord", title: regionalTitle(day) ?? displayTitle(c.title).title };
   const topicItems = [
     ...(cfg.topics[c.id] ? [{ id: c.id, title: displayTitle(c.title).title, slug: cfg.topics[c.id], rank: c.rank }] : []),
     ...day.optional.filter((o) => o.id && cfg.topics[o.id]).map((o) => ({ id: o.id!, title: displayTitle(o.title).title, slug: cfg.topics[o.id!], rank: "optional" })),

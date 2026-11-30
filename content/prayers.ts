@@ -418,6 +418,7 @@ export const prayerCollections: PrayerCollection[] = [
       { id: "gospels", title: "Meditating on the Gospels", blocks: [
         T("Read a scene from the Gospels and imagine yourself there: what do you see and hear? What does Jesus say to you? Speak to him about it. The Catechism notes that meditation engages “thought, imagination, emotion, and desire” (CCC 2708)."),
         { kind: "topics", slugs: ["how-to-read-the-bible", "where-to-start-reading-the-bible"] },
+        { kind: "external", links: [{ href: "/bible-study", label: "Liturgical Bible Study", note: "Each Sunday's readings, with commentary, questions and prayer." }] },
       ] },
     ],
     catechism: [{ paragraphs: "2652–2660", url: ccc("__P9D") }, { paragraphs: "2705–2708", url: ccc("__P9L") }],

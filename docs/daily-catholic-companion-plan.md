@@ -1362,7 +1362,7 @@ The homepage and navigation are unchanged.
 
 **Novenas:**
 - Each links to one publisher's complete, free text; none is copied.
-- Excluded with reasons: Mary, Undoer of Knots, and Our Lady of Perpetual Help.
+- Not included, as a research limitation recorded in the evidence file (not on the page): Mary, Undoer of Knots, and Our Lady of Perpetual Help.
 
 **Timing:** `lib/devotions.ts`. Movable novenas take their dates from the calendar; fixed ones use their publishers' dates. "Day N of 9" describes the calendar only.
 
@@ -1383,4 +1383,64 @@ The homepage and navigation are unchanged.
 
 **Records:** `docs/evidence/dl7-devotions-sources.md`.
 
-**Next:** DL8 Seasonal Spiritual Journeys, awaiting approval.
+**DL7 closeout (2026-11-30):**
+- The notes on candidates not included are internal only, worded as research limitations.
+- Moved or omitted celebrations are shown beside the traditional novena dates.
+
+---
+
+## 40. DL8: Seasonal Spiritual Journeys (2026-11-30, development only)
+
+**Route:** one hub, `/spiritual-journeys` (prerendered, `noindex` while in development).
+
+**Sections:**
+- **Now:** today's journey from the calendar, with the day's obligations and guidance for today or the coming Sunday.
+- **How to use a journey:** four principles.
+- **Seven journeys:** each in a disclosure; the current one opens itself.
+
+**Journeys:** Advent, Christmas, Ordinary Time, Lent, Holy Week and the Paschal Triduum, Easter, and Pentecost. Pentecost is labelled "not a separate season"; Holy Week and the Triduum are distinguished.
+
+**Selection:** `lib/journeys.ts` uses the calendar's season and subdivision, plus the Holy Spirit novena dates for the Pentecost journey. It adds no date logic of its own.
+
+**Integration:**
+- Today: one chip;
+- the calendar page, the Prayer Companion, and 10 seasonal topics;
+- one search entry, never offered under crisis guidance;
+- Saved: the page only.
+
+The homepage and navigation are unchanged.
+
+**Checks:**
+- `check:journeys`: 3,116 checks;
+- unit tests: 93;
+- export: 14,394 files (+7).
+
+**Records:** `docs/evidence/dl8-journeys.md`.
+
+**Next:** DL9, awaiting approval.
+
+---
+
+## 41. DL9: final integration and verification (2026-11-30)
+
+**Baseline:** reconciled against the source. The 238 topics are 201 teaching topics plus 37 saint profiles.
+
+**Content:** four foundational topics: Christmas, the Epiphany, the Ascension and Pentecost. They are the only approved expansion.
+
+**Corrections:**
+- Bible Study takes the Sunday cycle from the calendar; its own arithmetic is removed.
+- The regional Ascension is named consistently: "… or …, depending on your province".
+- Cross-links between Live the Faith, the Prayer Companion, Bible Study, Novenas and the journeys.
+- Two reflow defects at 200% text: the shared `GuideCard`, and the calendar's day details.
+
+**Verification:**
+- 0 broken internal links;
+- 68/68 automated accessibility views clean;
+- 21 dates and midnight checked across features;
+- 12 scripted walkthroughs (each destination within 2 clicks).
+
+**Performance baseline and F2 priorities:** `docs/evidence/dl9-integration.md` §8.
+
+**Feature freeze:** recommended from DL9; the roadmap F2–F7 is in `docs/release-readiness.md` (Daily Catholic Companion section).
+
+**Next:** the owner's decision on the feature freeze, then F2.

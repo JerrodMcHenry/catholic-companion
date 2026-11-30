@@ -104,6 +104,7 @@ export default function BibleStudyPage() {
         <p className="mb-3 text-base text-ink-soft">Not needed for any study here; listed for those who want more.</p>
         <ResourceList resources={resourcesFor(["catholic-productions-mass-readings-explained"])} />
         <p className="mt-6"><Link href="/prayer/scripture" className="inline-flex min-h-11 items-center font-medium text-accent underline">Pray with Scripture in the Prayer Companion</Link></p>
+        <p><Link href="/spiritual-journeys" className="inline-flex min-h-11 items-center font-medium text-accent underline">Live the season: Seasonal Spiritual Journeys</Link></p>
       </section>
     </div>
   );

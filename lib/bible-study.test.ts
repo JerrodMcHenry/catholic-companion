@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { cycleOf, defaultOption, scriptureLinks, studyOptions, targetSunday, type StudyIndexEntry } from "./bible-study.ts";
+import { defaultOption, scriptureLinks, studyOptions, targetSunday, type StudyIndexEntry } from "./bible-study.ts";
 import type { CalendarDay, CalendarYear } from "./liturgical-day.ts";
 
 const index: StudyIndexEntry[] = JSON.parse(readFileSync(new URL("../public/bible-study/index.json", import.meta.url), "utf8")).studies;
@@ -16,10 +16,6 @@ test("This Sunday is today on a Sunday and the coming Sunday otherwise, across y
   assert.equal(targetSunday("2026-11-30"), "2026-12-06");
   assert.equal(targetSunday("2027-12-31"), "2028-01-02");
   assert.equal(targetSunday("2028-02-29"), "2028-03-05");
-});
-
-test("the Sunday cycle changes on the First Sunday of Advent", () => {
-  assert.deepEqual(["2026-11-28", "2026-11-29", "2027-11-27", "2027-11-28", "2028-12-02", "2028-12-03"].map(cycleOf), ["A", "B", "B", "C", "C", "A"]);
 });
 
 test("the three Sunday cycles each find their own study", () => {
@@ -57,6 +53,7 @@ test("Palm Sunday, the Triduum and Easter Sunday", () => {
 test("the Ascension offers both regional practices", () => {
   const o = studyOptions(day("2027-05-09"), index);
   assert.deepEqual(o.map((x) => [x.kind, x.studyId]), [["region", "L60"], ["region", "L58-B"]]);
+  assert.equal(defaultOption(o)?.studyId, "L58-B"); // most U.S. provinces keep the Ascension on this Sunday
 });
 
 test("Pentecost offers the Vigil (also for the Extended Vigil) and the Day, the Day first", () => {

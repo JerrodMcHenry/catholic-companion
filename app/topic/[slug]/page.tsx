@@ -27,6 +27,9 @@ const refLink =
 
 // One page layout for every topic: the answer, more detail, Scripture and Church teaching,
 // resources, then (collapsed) common objections, the next part of the Mass, related questions.
+// Seasonal topics that link to their Spiritual Journey (DL8).
+const journeyTopics: Record<string, string> = { advent: "advent", incarnation: "christmas", "mother-of-god": "christmas", lent: "lent", "fasting-and-abstinence": "lent", "holy-week": "holy-week", "easter-vigil": "holy-week", resurrection: "easter", "who-is-the-holy-spirit": "pentecost", "liturgical-year": "ordinary", christmas: "christmas", epiphany: "christmas", ascension: "easter", pentecost: "pentecost" };
+
 // Topics that link to Novenas and Devotions (DL7): the saints with a novena there, and the devotions it explains.
 const devotionTopics = ["joseph-husband-of-mary", "monica", "therese-of-lisieux", "praying-to-saints", "the-rosary", "eucharistic-adoration", "purgatory", "sacramentals", "how-to-pray"];
 
@@ -99,6 +102,12 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
       {["how-to-read-the-bible", "where-to-start-reading-the-bible", "what-is-the-bible", "liturgical-year", "mass-first-reading", "mass-gospel", "mass-homily"].includes(topic.slug) && (
         <div className="mt-6">
           <CardLink href="/bible-study" eyebrow="Guide" title="Liturgical Bible Study" description="Study each Sunday's readings with the Church: Years A, B and C, with Catholic commentary, questions and prayer." />
+        </div>
+      )}
+
+      {journeyTopics[topic.slug] && (
+        <div className="mt-6">
+          <CardLink href={`/spiritual-journeys#journey-${journeyTopics[topic.slug]}`} eyebrow="Seasonal Spiritual Journey" title="Live this season" description="Prayers, Scripture, Bible studies and devotions gathered for this time of the Church's year." />
         </div>
       )}
 

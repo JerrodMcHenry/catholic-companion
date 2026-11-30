@@ -8,7 +8,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { nextNovena, novenaDates, novenasOn, rangeLabel, type NovenaDates } from "@/lib/devotions";
-import { loadYear, type CalendarYear } from "@/lib/liturgical-day";
+import { loadYear, longDate, type CalendarYear } from "@/lib/liturgical-day";
 import { useToday } from "@/components/today-card";
 
 const HUB = "/novenas-and-devotions";
@@ -49,7 +49,7 @@ export function DevotionsNow() {
           {now.map((n) => (
             <li key={n.id} className="rounded-2xl border border-feature-line bg-feature p-4">
               <p className="font-semibold text-ink">Today is day {n.day} of the {n.name}</p>
-              <p className="mt-1 text-ink-soft">Traditionally prayed {rangeLabel(n.start, n.end)}, before {n.feast}. Join on any day; there is no need to start over.</p>
+              <p className="mt-1 text-ink-soft">Traditionally prayed {rangeLabel(n.start, n.end)}, before {n.feast}. Join on any day; there is no need to start over.<LiturgyNote n={n} /></p>
               <p className="mt-2"><a href={`#novena-${n.id}`} className={chip}>Pray the {n.name}</a></p>
             </li>
           ))}
@@ -66,6 +66,15 @@ export function DevotionsNow() {
   );
 }
 
+/** The traditional novena dates stay the same; the liturgical celebration may move or give way to a Sunday. */
+function LiturgyNote({ n }: { n: NovenaDates }) {
+  if (!n.liturgy) return null;
+  const text = n.liturgy.kind === "moved"
+    ? `This year the Church celebrates it on ${longDate(n.liturgy.date)}; the novena keeps its traditional dates.`
+    : "This year the day falls on a Sunday or a higher celebration, so it is not celebrated in the liturgy; the novena keeps its traditional dates.";
+  return <span className="mt-1 block text-base text-ink-soft">{text}</span>;
+}
+
 function DatesTable({ rows }: { rows: NovenaDates[] }) {
   return (
     <table className="mt-3 w-full text-left text-base">
@@ -75,7 +84,7 @@ function DatesTable({ rows }: { rows: NovenaDates[] }) {
         {rows.map((n) => (
           <tr key={n.id} className="border-b border-line last:border-0">
             <th scope="row" className="py-2 pr-3 font-normal"><a href={`#novena-${n.id}`} className="text-accent underline">{n.name}</a></th>
-            <td className="py-2 text-ink">{rangeLabel(n.start, n.end)}</td>
+            <td className="py-2 text-ink">{rangeLabel(n.start, n.end)}<LiturgyNote n={n} /></td>
           </tr>
         ))}
       </tbody>

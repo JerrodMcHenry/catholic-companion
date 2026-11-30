@@ -7,6 +7,7 @@ import { celebrationTopics, dailyReflection, reflectionOrder, saintProfiles, sea
 import { getPrayerCollection, prayers } from "@/content/prayers";
 import { PrayerCard } from "@/components/prayer";
 import { TodayNovena } from "@/components/devotions-now";
+import { TodayJourney } from "@/components/journeys";
 import { quickLink as topic } from "@/components/quick-link";
 import { EXAMINATION_HREF, dailyExamen } from "@/content/examination";
 
@@ -112,6 +113,7 @@ export default function TodayPage() {
       <Part id="walking" title="Walking with God" intro="Carry your faith into the day: in the Church's season, in prayer, and in love for others.">
         <Sub title="This season">
           <TodaySeason seasons={seasonTopics} />
+          <div className="mt-3"><TodayJourney /></div>
         </Sub>
         <section aria-labelledby="saint" className="scroll-mt-6">
           <h3 id="saint" className="type-h3 mb-3 text-ink">Saint of the day</h3>

@@ -29,6 +29,13 @@ test("the day of the nine describes the calendar, and the feast itself is not a 
   assert.equal(nextNovena(y, "2026-12-25"), null);
 });
 
+test("traditional novena dates stay fixed when the liturgical celebration moves or is not kept", () => {
+  const d = Object.fromEntries(novenaDates(year(2028)).map((n) => [n.id, n]));
+  assert.deepEqual([d["st-joseph"].start, d["st-joseph"].end, d["st-joseph"].liturgy], ["2028-03-10", "2028-03-18", { kind: "moved", date: "2028-03-20" }]);
+  assert.deepEqual(d["st-therese"].liturgy, { kind: "not-kept" }); // October 1, 2028 is a Sunday
+  assert.equal(novenaDates(year(2026)).some((n) => n.liturgy), false);
+});
+
 test("labels", () => {
   assert.equal(rangeLabel("2026-12-16", "2026-12-24"), "December 16–24");
   assert.equal(rangeLabel("2027-05-26", "2027-06-03"), "May 26 – June 3");

@@ -166,7 +166,6 @@ let selected = 0, scrutinyOffered = 0, regionalDays = 0;
 for (let y = 2025; y <= 2031; y++) {
   for (const d of JSON.parse(readFileSync(`${R}/public/liturgy/${y}.json`, "utf8")).days) {
     const sunday = new Date(`${d.date}T12:00:00Z`).getUTCDay() === 0;
-    ok(L.cycleOf(d.date) === d.sundayCycle, `${d.date}: browse default year ${L.cycleOf(d.date)} differs from the calendar's Year ${d.sundayCycle}`);
     const celebrations = d.regional ? d.regional.map((r) => r.celebration.id) : [d.celebration.id];
     if (!sunday && !celebrations.some((c) => scope.has(c))) continue;
     const opts = L.studyOptions(d, index);
@@ -185,6 +184,7 @@ ok(scrutinyOffered > 0 && regionalDays > 0, "scrutiny and regional days are exer
 
 // 8. Architecture: the study source never reaches a bundle; the hub reads only public/bible-study.
 const walk = (d) => readdirSync(d).flatMap((n) => (statSync(`${d}/${n}`).isDirectory() ? walk(`${d}/${n}`) : /\.(tsx?)$/.test(n) ? [`${d}/${n}`] : []));
+ok(!/cycleOf|sundayOnOrAfter\(`\$\{y\}-11-27`\)/.test(readFileSync(`${R}/components/bible-study.tsx`, "utf8") + readFileSync(`${R}/lib/bible-study.ts`, "utf8")), "Browse takes the year from the calendar, not its own arithmetic");
 for (const f of [...walk(`${R}/app`), ...walk(`${R}/components`), ...walk(`${R}/lib`)]) ok(!/(from|import\()\s*["'`][^"'`]*content\/bible-study/.test(readFileSync(f, "utf8")), `${f.replace(R, "")} imports content/bible-study (the hub must load public/bible-study instead)`);
 
 // 9. The hub and its integration (DL6C).

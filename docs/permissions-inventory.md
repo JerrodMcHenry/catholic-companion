@@ -190,4 +190,8 @@ No text, image or PDF was copied or rehosted.
 | Directory on Popular Piety, CCC, *Dilexit Nos*, *Patris Corde*, *The Message of Fatima* | Libreria Editrice Vaticana | Links and paragraph citations | Hub |
 | Original explanations | Catholic Companion | Original | `content/devotions.ts` |
 
-**No novena text was copied, and no public-domain claim is made for any novena text.** `check:devotions` confirms that the opening lines of five linked texts are absent from the page and content. Excluded for unclear rights or authority: Mary, Undoer of Knots; Our Lady of Perpetual Help (`docs/evidence/dl7-devotions-sources.md`). Review item 10.16.
+**No novena text was copied, and no public-domain claim is made for any novena text.** `check:devotions` confirms that the opening lines of five linked texts are absent from the page and content. Not included because this research did not verify an authoritative, freely available text (a research limitation, not a finding that none exists): Mary, Undoer of Knots; Our Lady of Perpetual Help (`docs/evidence/dl7-devotions-sources.md`). Review item 10.16.
+
+## Update: DL8 Seasonal Spiritual Journeys (2026-11-30)
+
+**No new third-party material.** The journeys link existing Catholic Companion pages, the USCCB New American Bible chapter pages (links only, as in DL6C) and Catechism paragraphs on vatican.va (links). The original text (about 1,520 words) is Catholic Companion's.

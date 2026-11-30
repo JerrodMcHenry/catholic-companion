@@ -7,7 +7,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { BROWSE_GROUPS, cycleOf, defaultOption, studyOptions, targetSunday, type BrowseGroup, type Cycle, type ScriptureLink, type StudyIndexEntry } from "@/lib/bible-study";
+import { BROWSE_GROUPS, defaultOption, studyOptions, targetSunday, type BrowseGroup, type Cycle, type ScriptureLink, type StudyIndexEntry } from "@/lib/bible-study";
 import { NOTES, READINGS_CALENDAR_URL, SEASON_LABEL, displayTitle, longDate, massReadingsUrl } from "@/lib/liturgical-day";
 import { NewTab, References, StatusNotice, ext } from "@/components/liturgical-day-parts";
 import { useDay, useToday } from "@/components/today-card";
@@ -302,7 +302,8 @@ export function BrowseStudies({ pray }: { pray: PrayLinks }) {
   // The year filter starts at the current liturgical year (or the linked study's year), so a season lists at most
   // about 40 studies; "All years" remains one choice away.
   const [cycleChoice, setCycle] = useState<Cycle | "all" | null>(null);
-  const cycle = cycleChoice ?? (hashEntry ? hashEntry.cycle ?? "all" : today ? cycleOf(today) : "all");
+  const todayDay = useDay(today).lookup; // the calendar's own Sunday cycle (DL9: no separate cycle arithmetic)
+  const cycle = cycleChoice ?? (hashEntry ? hashEntry.cycle ?? "all" : todayDay?.state === "ok" ? todayDay.day.sundayCycle : "all");
   const [record, setRecord] = useState<{ id: string; study: StudyRecord | null; error: boolean } | null>(null);
   const [attempt, setAttempt] = useState(0);
   const heading = useRef<HTMLHeadingElement>(null);

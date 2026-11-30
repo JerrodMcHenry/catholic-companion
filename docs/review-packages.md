@@ -47,6 +47,7 @@ Pastoral accuracy where a reader may act on the page: sacraments, sin, death and
 | 1.10 | `/examination-of-conscience` (DL5) | Pastoral guidance for first Confession, returning after years, fear and embarrassment, and scrupulosity (one regular confessor; not re-confessing forgiven sins unless the confessor asks) | People in distress or long absence | CCC 1451–1467 | Is the guidance pastorally sound for a U.S. parish, without inventing parish procedures? | P0 | Approve or correct | Not started |
 | 1.11 | DL6B studies, for use by families, parish groups and OCIA | The questions and invitations in mixed groups, including with children and catechumens | Pastoral fit | — | Are the questions suitable for a family table, a parish group and OCIA? | P1 | Approve or correct | Not started |
 | 1.12 | `/novenas-and-devotions` (DL7) | The "For life's circumstances" section, the missed-day guidance and "Prayer and practical help belong together" | Pastoral tone; no promised outcomes | `docs/evidence/dl7-devotions-sources.md` | Is any suggestion likely to be heard as a promise, or as blame? | P1 | Written outcome | Not started |
+| 1.13 | `/spiritual-journeys` (DL8) | The invitations (Obligation, Optional practice, Popular custom, Suggestion), the questions, and the Lent health and scrupulosity notice | Pastoral tone; no burdensome expectations | `docs/evidence/dl8-journeys.md` | Is anything likely to be heard as a requirement, or to burden the scrupulous? | P1 | Written outcome | Not started |
 
 ## 2. Catholic theologian or qualified catechist
 
@@ -70,6 +71,8 @@ Doctrine, and the labels that separate doctrine from opinion.
 | 2.14 | `/examination-of-conscience` (DL5); the Evening Examen on `/today` | The original text: what an examination is; the daily Examen (five steps); preparing for Confession (contrition as a choice of the will; the three conditions for mortal sin; venial sins recommended, not required); "What is not a sin" (temptation, unwanted thoughts and feelings, abuse suffered, forgotten sins); baptized and unbaptized people preparing to enter the Church | New moral and sacramental guidance for everyone | CCC 1263, 1451–1460, 1467, 1857–1860; Hebrews 4:15; 1 John 1:9 | Is every statement accurate, and is anything essential missing or overstated? | P0 (before release) | Approve or correct | Not started |
 | 2.15 | `content/bible-study/` (DL6B: 194 studies, all three years) | Each theme, question and invitation (original), the seasonal questions, and the Catechism and topic choices | New Scripture-based teaching | *Dei Verbum* 12; *Verbum Domini*; CCC paragraphs listed per study | Is each theme faithful to the readings and the Church's interpretation, without overreading? | P0 (before the Bible Study is public) | Approve or correct each study | Not started |
 | 2.16 | `content/devotions.ts` and `/novenas-and-devotions` (DL7) | The original explanations (about 1,570 words), the eight safeguards, the private-revelation labels (Divine Mercy, First Fridays, First Saturdays), the indulgence sentence, and the choice of linked novena texts | Never reviewed; private revelation and indulgences need care | Directory on Popular Piety; CCC 67, 956, 1471–1479, 1674–1676, 2111, 2735–2737 | Are the explanations accurate and balanced? Is each linked text suitable? | P1 | Written outcome | Not started |
+| 2.17 | `content/journeys.ts` (DL8) | About 1,520 original words: each season's explanation, significance and classification, the moments, and the four principles | Never reviewed | Universal Norms on the Liturgical Year; CCC as cited | Accurate and balanced? | P1 | Written outcome | Not started |
+| 2.18 | `/topic/christmas`, `/topic/epiphany`, `/topic/ascension`, `/topic/pentecost` (DL9) | Four concise foundational topics (summaries and explanations), written from the Universal Norms and the Catechism | New; never reviewed | Universal Norms 7, 23, 25–26, 32–38; CCC 525–528, 535–537, 659–664, 731–732, 1830–1832 | Accurate, balanced and suitable for beginners? | P1 | Written outcome | Not started |
 
 ## 3. OCIA director
 
@@ -96,6 +99,8 @@ Doctrine, and the labels that separate doctrine from opinion.
 | 4.9 | `/examination-of-conscience` (DL5) | The description of the rite and the Act of Contrition's place in it; face-to-face or behind a screen described as varying by parish | Practice | Rite of Penance; CCC 1480 | Correct for the United States? | P1 | Approve or correct | Not started |
 | 4.10 | `content/bible-study/` and `scripts/checks/bible-study.mjs` (DL6B) | Reading-set identity (splits by year: 17, 21, 38, 41, 42, 58, 63, 614; Mass-specific studies; exclusions in `notStudied`); the scrutiny readings; Easter Sunday's Gospels; the regional Ascension; the Pentecost Extended Vigil; the 5 Ordinary Time sets taken from the Lectionary tables (8B, 9A, 9B, 9C, 10A), to be confirmed against the printed Lectionary; the calendar's "Is 50: 4c-9a" | Liturgical accuracy | Lectionary for Mass (USCCB); General Norms | Is every set and note right for the United States? | P1 | Approve or correct | Not started |
 | 4.11 | `lib/devotions.ts` (DL7) | Novena timing: the movable feasts from the calendar; fixed dates kept when a celebration is transferred or not kept (St. Joseph on March 20, 2028; St. Monica and St. Thérèse in 2028; Sts. Simon and Jude in 2029); the liturgy/custom labels | Automated only | `docs/evidence/dl7-devotions-sources.md` §5 | Should a novena follow a transferred solemnity? Are the liturgy and custom labels right? | P2 | Written outcome | Not started |
+| 4.12 | `lib/journeys.ts` and the journeys (DL8) | Journey boundaries (Holy Week from Palm Sunday; Pentecost journey from the novena; regional Ascension), classifications of Holy Week, the Triduum and Pentecost, and every "Obligation" line | Automated only | `docs/evidence/dl8-journeys.md` §3 | Are the boundaries and obligations stated correctly? | P1 | Written outcome | Not started |
+| 4.13 | The four DL9 topics and the regional Ascension wording across Today, Saint of the Day, Bible Study and the journeys | Season boundaries, the U.S. Epiphany and Ascension practice (provinces as in the calendar data), "depending on your province" and the Sunday default for the Bible study choice | Automated only | `docs/evidence/dl9-integration.md` | Correct for the dioceses of the United States? | P1 | Written outcome | Not started |
 
 ## 5. Canon law specialist
 
@@ -121,6 +126,7 @@ Doctrine, and the labels that separate doctrine from opinion.
 | 6.7 | /apologetics and the 9 tradition pages | How each tradition is described | Fairness | Each tradition's own sources (linked) | Would a member recognize the description of their own faith? | P0 | Approve or correct | Not started |
 | 6.8 | The 13 DL4 profiles (`content/topics/saints.ts`, `everydayLife`) | Historical claims and uncertainty labels; especially Isidore (legends), Juan Diego (historicity debated; the Nican Mopohua), Kateri (Jesuit sources; colonization), Martin de Porres (racism in colonial Lima), Joseph (Gospels and later apocrypha), Edith Stein (Jewish–Catholic relations, with a Jewish reader if possible) | New biographies | `docs/evidence/saints.md` §8; the Dicastery's records | Is each claim accurate and each uncertainty fairly stated? Would Indigenous and Jewish readers find their history respected? | P0 | Approve or correct | Not started |
 | 6.9 | DL6B studies on the Passion (Palm Sunday A, B, C; Good Friday), Lent 3–5, and Ordinary Time readings about the Pharisees, the Temple and Israel | Jewish–Catholic sensitivity: the studies cite CCC 597–598 (no collective Jewish responsibility for Christ's death) and avoid hostile framing | Passion narratives and polemical Gospel passages | *Nostra Aetate* 4; CCC 597–598; *The Gifts and the Calling of God* | Is every theme free of anti-Jewish framing? | P0 (before the Bible Study is public) | Approve or correct | Not started |
+| 6.10 | `/spiritual-journeys`, Holy Week and the Paschal Triduum (DL8) | The notice that the Passion must never be read as blaming the Jewish people (CCC 597–598), and the Passion links | Automated only | CCC 597–598; *Nostra Aetate* 4 | Is the safeguard adequate? | P1 | Written outcome | Not started |
 
 ## 7. Mental-health professional
 
@@ -136,6 +142,7 @@ Doctrine, and the labels that separate doctrine from opinion.
 | 7.8 | `/examination-of-conscience` "If examining your conscience makes you anxious"; the Evening Examen (DL5) | Scrupulosity guidance, the line on anxiety and OCD, the 988 line; the Examen presented as optional | People with scrupulosity or OCD may use examinations compulsively | Existing Faith & Life notes | Is the wording clinically safe? Could anything encourage checking or reassurance seeking? | P0 | Approve or correct | Not started |
 | 7.9 | DL6B studies on suffering, death and grief (Lent 5 A, Lazarus; OT 10C, the widow's son; OT 13B, Jairus; OT 32C, the Maccabean martyrs; All Souls) and on enemies and forgiveness (OT 7A, 7C, 24A) | Pastoral wording; the notes that forgiveness never requires remaining in danger | Grieving and harmed readers | Faith & Life notes; DL5 guidance | Is the wording pastorally safe? | P0 | Approve or correct | Not started |
 | 7.10 | `/novenas-and-devotions` (DL7) | Lines on anxious or compulsive prayer, illness, finances and grief; "never a sign that someone did not pray enough"; the crisis line | Automated only | `docs/evidence/dl7-devotions-sources.md` | Are these safe for people who are scrupulous, ill or grieving? | P1 | Written outcome | Not started |
+| 7.11 | `/spiritual-journeys`, Lent (DL8) | "Penance should never harm your health …", the link to scrupulosity help, "Choose what you can sustain; Lent is not a test" | Automated only | — | Safe for people with eating disorders, illness or scrupulosity? | P1 | Written outcome | Not started |
 
 ## 8. Safeguarding professional
 
@@ -389,10 +396,11 @@ The question: are they accurate, compassionate and appropriately directive towar
 | 12.7 | `/examination-of-conscience` and the Evening Examen on `/today` (DL5) | Long page with an in-page menu, PDF and web cards, the Act of Contrition | Automated checks only (axe 0 violations in 8 runs; keyboard focus visible; `docs/evidence/dl5-verification.md`) | WCAG 2.2 AA | Is the page comfortable with a screen reader, keyboard and zoom? | P1 | Fix blockers | Not started |
 | 12.8 | `/bible-study` and the Bible Study link on `/today` (DL6C) | This Sunday's reading choices (radios), Browse (selects, study buttons, focus moving to the opened study), the six-part study, external links | Automated checks only (axe 0 violations in 6 runs; keyboard focus and 200% text checked by script; `docs/evidence/dl6c-verification.md`) | WCAG 2.2 AA | Can someone choose Sunday's readings, browse and open a study with a screen reader, keyboard only and real zoom? | P1 | Fix blockers | Not started |
 | 12.9 | `/novenas-and-devotions` and the novena line on `/today` (DL7) | A long page with an in-page menu, a dates table inside a disclosure, cards and external links | Automated checks only (axe 0 violations in 8 runs; keyboard and 200% text checked by script; `docs/evidence/dl7-devotions-sources.md`) | WCAG 2.2 AA | Is the page easy to use with a screen reader, keyboard only and real zoom? | P1 | Fix blockers | Not started |
+| 12.10 | `/spiritual-journeys` and the journey line on `/today` (DL8) | Seven `<details>` journeys that open by date or link, the "Now" card with obligations, keyboard use | Automated checks only (axe 0 violations in 12 runs; `docs/evidence/dl8-journeys.md`) | WCAG 2.2 AA | Are the disclosures and the automatic opening clear with a screen reader? | P1 | Fix blockers | Not started |
 
 ---
 
-## Consolidated reviewer assignments (adopted, F1 closeout, 2026-11-29)
+## Consolidated reviewer assignments (adopted, F1 closeout, 2026-11-29; ranges reconciled with DL1–DL9 in DL9, 2026-11-30)
 
 This table groups the items above by reviewer, so that one qualified person can take a coherent assignment. **It removes no item:** every numbered item and its questions above remain an individual obligation, and each reviewer signs off item by item.
 
@@ -403,24 +411,24 @@ Where the same subject appears in several packages, the overlapping items are re
 
 | Reviewer | Items | Priority |
 |---|---|---|
-| Catholic theologian (systematic) | 2.1–2.12; 11.3, 11.6, 11.13, 11.18–11.23, 11.25–11.27; 11.30 (spiritual theology, ideally with a spiritual director); 11.40 (feminist theology, with a theologian familiar with the field); the Joint Declaration quotations | P0 |
-| Priest or experienced catechist | 1.1–1.9; 2.9 (with the theologian); 2.12 (a pastoral reading of the original prayers, with the theologian); the pastoral-note additions to package 1 (E5, E6) | P0, P0-beta |
+| Catholic theologian (systematic) | 2.1–2.18 (2.13–2.18 added in DL5–DL9); 11.3, 11.6, 11.13, 11.18–11.23, 11.25–11.27; 11.30 (spiritual theology, ideally with a spiritual director); 11.40 (feminist theology, with a theologian familiar with the field); the Joint Declaration quotations | P0 |
+| Priest or experienced catechist | 1.1–1.13 (1.10–1.13 added in DL5–DL8); 2.9 (with the theologian); 2.12 (a pastoral reading of the original prayers, with the theologian); the pastoral-note additions to package 1 (E5, E6) | P0, P0-beta |
 | OCIA director | 3.1–3.5 | P0 |
 | Biblical scholar | 11.11–11.12; 10.4 (with permissions) | P0 |
-| Church historian | 6.1–6.6; 11.14–11.15, 11.17; the Galileo part of 11.41 | P0 |
+| Church historian | 6.1–6.6; 6.8; 6.9–6.10 (with a Catholic–Jewish relations reader); 11.14–11.15, 11.17; the Galileo part of 11.41 | P0 |
 | Catholic philosopher | 11.1–11.10; 11.35–11.36; 11.39 (apologetics, with a fundamental theologian); the mind and AI parts of 11.41; 11.45 | P0 / P1 |
-| Sacramental and liturgical specialist | 4.1–4.7 (4.6 workflow: `docs/liturgical-calendar.md` §9); 11.28–11.29; P1-4 | P0 |
+| Sacramental and liturgical specialist | 4.1–4.13 (4.6 workflow: `docs/liturgical-calendar.md` §9; 4.8–4.13 added in DL4–DL9, including the 5 Lectionary-table reading sets in 4.10); 11.28–11.29; P1-4 | P0 |
 | Eastern Catholic specialist | The Eastern parts of 11.28–11.29 and 11.37 | P0 |
-| Canon lawyer | 5.1–5.5 | P0 |
+| Canon lawyer | 5.1–5.6 | P0 |
 | Moral theologian | 11.31; 11.43; 2.11 (with the theologian) | P0 |
 | Catholic bioethicist | 11.33; the enhancement part of 11.41 | P0 |
 | Catholic social teaching specialist | 11.32; the AI, work and war part of 11.41 | P0 |
 | Ecumenical and interreligious specialists, with readers from the traditions | 6.7; 11.37–11.38; 11.44; P1-9 | P0 / P1 |
-| Clinical mental-health professional | 7.1–7.6; the E4–E6 pastoral notes (scrupulosity, doubt, suffering, AI companionship) | P0 |
-| Safeguarding specialist | 8.1–8.7 (including P0-8 and D7); the abuse notices in lessons; the Shoah note (with a Catholic–Jewish relations reader) | P0, P0-beta |
+| Clinical mental-health professional | 7.1–7.11 (7.7–7.11 added in DL4–DL8); the E4–E6 pastoral notes (scrupulosity, doubt, suffering, AI companionship) | P0 |
+| Safeguarding specialist | 8.1–8.10 (including P0-8 and D7; 8.9 is the held youth examinations); the abuse notices in lessons; the Shoah note (with a Catholic–Jewish relations reader) | P0, P0-beta |
 | Priest experienced in deliverance ministry | 9.1–9.6 | P0 |
 | Copyright and permissions reviewer | 10.1–10.12 and every package 10 addition (E2–E6, F1 closeout) | P0 |
-| Accessibility and usability reviewer | 12.1–12.5 | P0 / P1 |
+| Accessibility and usability reviewer | 12.1–12.10, and the DL9 whole-experience pass (`docs/evidence/dl9-integration.md`) | P0 / P1 |
 | Multimedia reviewer (priest or catechist) | P0-9; P1-8 (with the clinician and the deliverance priest) | P0 |
 | Academic confirmation of section-reviewed references | 11.10, 11.16, 11.24, 11.34, 11.42 (shared among the academic reviewers by subject) | P1 |
 

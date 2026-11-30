@@ -1,7 +1,8 @@
 // Novenas and Devotions (DL7): a curated introduction at /novenas-and-devotions. Curate rather than recreate: each
 // novena links to one publisher's complete, free text (content/resources.ts), and no novena text is copied here.
 // Prayers already in the Prayer Companion are linked, not repeated. The few sentences below are original framing,
-// labelled as such on the page. Sources, permissions and exclusions: docs/evidence/dl7-devotions-sources.md.
+// labelled as such on the page. Sources, permissions and the research record (including candidates not included,
+// which are documented there and not shown to users): docs/evidence/dl7-devotions-sources.md.
 // When each novena falls comes from lib/devotions.ts (the calendar for movable feasts). Nothing here records
 // anyone's novenas, intentions or progress (scripts/checks/devotions.mjs).
 import { ccc } from "./topics/refs";
@@ -326,10 +327,4 @@ export const safeguards: { text: string; refs: Ref[] }[] = [
   { text: "Approved private revelations, such as those behind the Divine Mercy, First Fridays and First Saturdays, can help us live the Gospel, but they are not part of the deposit of faith, and no one is bound to believe them.", refs: [cccRef("67", "__PH")] },
   { text: "Missing a day of a novena is not a failure. Simply continue, or pray the missed day later; there is no need to start over or to worry.", refs: [] },
   { text: "Promises attached to some devotions and prayer cards (\"never known to fail\", guaranteed results) are not Church teaching. Indulgences are real, but the conditions are set by the Church's current Manual of Indulgences, not by old prayer books.", refs: [cccRef("1471", "__P4G")] },
-];
-
-/** Candidates from the DL7 brief that were not included, and why (see the evidence file). */
-export const notIncluded: { name: string; reason: string }[] = [
-  { name: "Mary, Undoer of Knots", reason: "No official text: the novena commonly used was written in 1997, its rights could not be established, and no shrine or bishops' conference publishes an authoritative version." },
-  { name: "Our Lady of Perpetual Help", reason: "The Redemptorists' perpetual novena exists in several differing versions, and no freely available official text was found." },
 ];

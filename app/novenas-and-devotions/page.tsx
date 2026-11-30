@@ -5,7 +5,7 @@ import { CrisisNotice } from "@/components/crisis-notice";
 import { DevotionsNow } from "@/components/devotions-now";
 import { SaveButton } from "@/components/save-button";
 import { resourcesFor } from "@/content";
-import { circumstances, devotions, notIncluded, novenas, safeguards, seasonal, type Link_ } from "@/content/devotions";
+import { circumstances, devotions, novenas, safeguards, seasonal, type Link_ } from "@/content/devotions";
 import type { Resource } from "@/content/types";
 import { whenLabel } from "@/lib/devotions";
 
@@ -171,7 +171,7 @@ export default function NovenasAndDevotionsPage() {
             </li>
           ))}
         </ul>
-        <p className="mt-4"><Link href="/liturgical-calendar" className={link}>The liturgical calendar</Link> shows each day&apos;s celebration.</p>
+        <p className="mt-4"><Link href="/liturgical-calendar" className={link}>The liturgical calendar</Link> shows each day&apos;s celebration, and the <Link href="/spiritual-journeys" className={link}>Seasonal Spiritual Journeys</Link> gather prayers, Scripture and devotions for each season.</p>
       </Part>
 
       <Part id="novenas" title="Novenas">
@@ -200,13 +200,6 @@ export default function NovenasAndDevotionsPage() {
             );
           })}
         </div>
-        <details className="mt-6 max-w-3xl rounded-2xl border border-line bg-card p-4 text-ink">
-          <summary className="min-h-11 cursor-pointer content-center font-medium text-accent">Why some popular novenas are not here</summary>
-          <ul className="mt-2 list-disc space-y-2 pl-6">
-            {notIncluded.map((x) => <li key={x.name}><span className="font-semibold">{x.name}:</span> {x.reason}</li>)}
-          </ul>
-          <p className="mt-2 text-ink-soft">Leaving a novena out says nothing against the devotion itself. Your parish can suggest a trustworthy text.</p>
-        </details>
       </Part>
 
       <Part id="devotions" title="Traditional devotions">

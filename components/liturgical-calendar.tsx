@@ -103,9 +103,10 @@ function DayDetail({ day }: { day: CalendarDay }) {
           <ReadingsNote />
         </>
       ) : (
-        <div>
+        <div className="@container">
           <Title raw={c.title} as="h3" className="type-h2 text-ink" />
-          <dl className="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-[auto_1fr]">
+          {/* Two columns only when this box is wide enough (a container query), so large text never squeezes the values (DL9). */}
+          <dl className="mt-3 grid gap-x-6 gap-y-2 break-words @md:grid-cols-[auto_minmax(0,1fr)]">
             {showRank && (
               <>
                 <dt className="font-semibold text-ink">Rank</dt>

@@ -37,11 +37,11 @@ export const saintProfiles: Record<string, string> = {
 /** Existing topics that explain each season (used for "This season"). */
 export const seasonTopics: Record<string, { slug: string; label: string }[]> = {
   advent: [{ slug: "advent", label: "Advent: preparing for Christ" }],
-  christmas: [{ slug: "liturgical-year", label: "Christmas Time in the Church's year" }],
+  christmas: [{ slug: "christmas", label: "Christmas Time" }, { slug: "epiphany", label: "The Epiphany" }],
   lent: [{ slug: "lent", label: "Lent: prayer, fasting and almsgiving" }, { slug: "fasting-and-abstinence", label: "Fasting and abstinence" }],
   "holy-week": [{ slug: "holy-week", label: "Holy Week" }],
   triduum: [{ slug: "holy-week", label: "Holy Week and the Triduum" }, { slug: "easter-vigil", label: "The Easter Vigil" }],
-  easter: [{ slug: "resurrection", label: "The Resurrection" }, { slug: "liturgical-year", label: "Easter Time in the Church's year" }],
+  easter: [{ slug: "resurrection", label: "The Resurrection" }, { slug: "ascension", label: "The Ascension" }, { slug: "pentecost", label: "Pentecost" }],
   ordinary: [{ slug: "liturgical-year", label: "Ordinary Time in the Church's year" }],
 };
 

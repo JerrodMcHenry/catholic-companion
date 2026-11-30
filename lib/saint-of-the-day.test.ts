@@ -61,3 +61,10 @@ test("the reflection list advances one place a day across month, year and leap-d
   assert.equal(reflectionFor("2025-01-01", reflectionOrder), reflectionOrder[0]);
   assert.equal(reflectionFor("2024-12-31", reflectionOrder), reflectionOrder[n - 1]);
 });
+
+test("on the regional Ascension days both celebrations are named, as on Today and in the journeys (DL9)", () => {
+  assert.deepEqual(saintOfTheDay(day("2027-05-06"), "2027-05-06", cfg), { kind: "lord", title: "The Ascension of the Lord or Easter Weekday, depending on your province" });
+  const sunday = saintOfTheDay(day("2027-05-09"), "2027-05-09", cfg);
+  assert.equal(sunday.kind, "lord");
+  assert.match(sunday.kind === "lord" ? sunday.title : "", /Seventh Sunday of Easter or The Ascension of the Lord, depending on your province/);
+});

@@ -1754,6 +1754,26 @@ quiet prayer is documented as a gap.
 
 **Original text:** about 1,570 words in `content/devotions.ts`, plus page framing. No prayers were written; every novena is linked.
 
-**Excluded:** Mary, Undoer of Knots; Our Lady of Perpetual Help.
+**Not included (research limitation, recorded internally):** Mary, Undoer of Knots; Our Lady of Perpetual Help.
 
 **Removed for lack of a source:** four month customs (June, March, July, November).
+
+## DL7 closeout and DL8: Seasonal Spiritual Journeys (2026-11-30)
+
+**DL7 closeout:**
+- The notes on candidates not included were moved from the hub into internal documentation, worded as research limitations.
+- The hub now notes years when a fixed novena's celebration is moved or not kept.
+
+**DL8:** `/spiritual-journeys`, with seven journeys: Advent, Christmas, Ordinary Time, Lent, Holy Week and the Paschal Triduum, Easter, and Pentecost.
+- **Reused:** existing topics, prayers, 67 Bible-study links, novenas and devotions, and the calendar's obligation and penance lines.
+- **Original text:** about 1,520 words.
+- **Not created:** prayers, studies, saints or daily reflections.
+
+## DL9: final integration (2026-11-30)
+
+**New topics** (The Church Year): `christmas`, `epiphany`, `ascension`, `pentecost`. Concise, from the Universal Norms and the Catechism; no new resources. They are linked from the journeys, Today's season chips and search.
+
+**Corrections:**
+- the regional Ascension wording on Saint of the Day and the journeys;
+- Bible Study's default year from the calendar;
+- a Bible Study link in Praying with Scripture.

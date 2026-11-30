@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LiturgicalCalendar } from "@/components/liturgical-calendar";
 
 export const metadata: Metadata = {
@@ -20,6 +21,10 @@ export default function LiturgicalCalendarPage() {
         days and days of penance.
       </p>
       <LiturgicalCalendar />
+      <p className="mt-8 text-ink">
+        Live the season with prayers, Scripture, Bible studies and devotions:{" "}
+        <Link href="/spiritual-journeys" className="text-accent underline">Seasonal Spiritual Journeys</Link>.
+      </p>
       <noscript>
         <p className="mt-6 text-ink">
           The calendar needs JavaScript. The daily readings are on the{" "}

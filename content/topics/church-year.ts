@@ -197,6 +197,125 @@ export const churchYear: Topic[] = [
     resources: ["usccb-ocia", "video-usccb-easter-vigil", "video-springfield-easter-vigil"],
     related: ["holy-week", "how-to-become-catholic", "after-becoming-catholic", "resurrection"],
   },
+  // DL9: four foundational celebrations identified as gaps in DL8. Concise, from the Universal Norms on the Liturgical
+  // Year and the Catechism (wording checked on catholicculture.org and vatican.va, 2026-11-30); no new resources.
+  {
+    slug: "christmas",
+    title: "Christmas",
+    question: "What do Catholics celebrate at Christmas?",
+    alsoKnownAs: ["The Nativity of the Lord", "Christmas Time", "Christmas season"],
+    category: "church-year",
+    keywords: ["Christmas", "Nativity", "birth of Jesus", "Christmas Time", "Christmas season", "twelve days of Christmas", "octave of Christmas", "Midnight Mass", "Christmas Masses", "when does Christmas end", "Holy Family"],
+    summary:
+      "At Christmas the Church celebrates the birth of Jesus, the eternal Son of God made man. For the Church, Christmas is not only one day but a season: Christmas Time runs from Christmas Eve to the Baptism of the Lord, with an octave of eight days and celebrations of the Holy Family, Mary the Mother of God and the Epiphany.",
+    explanation: [
+      "Why it matters: after Easter, the Church “holds most sacred the memorial of Christ's birth and early manifestations” (Universal Norms on the Liturgical Year 32). God became man so that we might share his life (CCC 526).",
+      "Born in poverty: “Jesus was born in a humble stable, into a poor family,” and simple shepherds were the first witnesses (CCC 525; Luke 2:1–20).",
+      "The season: Christmas Time runs from Evening Prayer on Christmas Eve to the Sunday after the Epiphany, the Baptism of the Lord (Universal Norms 33, 38). Its first eight days form the octave, which ends on January 1, the Solemnity of Mary, the Mother of God (Universal Norms 35).",
+      "At Mass: Christmas has its own Vigil Mass and, by ancient Roman tradition, Masses at night, at dawn and during the day, each with its own readings (Universal Norms 34). Christmas is a holy day of obligation.",
+      "Not only the civil holiday: when shops and schools move on, the Church keeps celebrating, so it is good to keep the crib and the season's joy until the Baptism of the Lord.",
+    ],
+    teaching: {
+      catechism: [
+        { paragraphs: "525–526", url: ccc("__P1L") },
+        { paragraphs: "456–460", url: ccc("__P1J") },
+      ],
+      scripture: [
+        { passage: "Luke 2:1–20", url: bible("luke/2") },
+        { passage: "John 1:1–18", url: bible("john/1") },
+        { passage: "Isaiah 9:1–6", url: bible("isaiah/9") },
+      ],
+      documents: ["universal-norms-liturgical-year", "directory-popular-piety"],
+    },
+    resources: [],
+    related: ["incarnation", "advent", "epiphany", "mother-of-god", "holy-days-of-obligation"],
+  },
+  {
+    slug: "epiphany",
+    title: "The Epiphany",
+    question: "What is the Epiphany?",
+    alsoKnownAs: ["Epiphany of the Lord", "Three Kings Day", "Little Christmas"],
+    category: "church-year",
+    keywords: ["Epiphany", "Three Kings", "Magi", "wise men", "Three Kings Day", "star of Bethlehem", "gold frankincense and myrrh", "Epiphany blessing", "chalking the door", "January 6"],
+    summary:
+      "The Epiphany celebrates Christ revealed to the nations, represented by the Magi who came from the East to worship him. It is one of the great celebrations of Christmas Time. In the United States it is kept on the Sunday between January 2 and 8.",
+    explanation: [
+      "Its meaning: “The Epiphany is the manifestation of Jesus as Messiah of Israel, Son of God and Saviour of the world” (CCC 528). In the Magi, the nations come to worship the Savior (Matthew 2:1–12; Isaiah 60:1–6).",
+      "When: the Epiphany is celebrated on January 6, or, where it is not a holy day of obligation, on the Sunday between January 2 and 8 (Universal Norms on the Liturgical Year 7, 37). In the United States it is kept on that Sunday.",
+      "Three revelations: the Church's tradition links the Epiphany with the Magi, Jesus' baptism in the Jordan and the wedding at Cana, each a showing of who Jesus is (CCC 528). The Baptism of the Lord follows soon after and ends Christmas Time.",
+      "Customs: many families bless their homes at the Epiphany, and in many cultures this is a day of gifts and celebration. These are customs, not obligations.",
+    ],
+    teaching: {
+      catechism: [
+        { paragraphs: "528, 535–537", url: ccc("__P1L") },
+      ],
+      scripture: [
+        { passage: "Matthew 2:1–12", url: bible("matthew/2") },
+        { passage: "Isaiah 60:1–6", url: bible("isaiah/60") },
+        { passage: "Ephesians 3:2–6", url: bible("ephesians/3") },
+      ],
+      documents: ["universal-norms-liturgical-year"],
+    },
+    resources: [],
+    related: ["christmas", "incarnation", "baptism", "liturgical-year"],
+  },
+  {
+    slug: "ascension",
+    title: "The Ascension",
+    question: "What is the Ascension of the Lord?",
+    alsoKnownAs: ["Ascension of the Lord", "Ascension Thursday", "Ascension Day"],
+    category: "church-year",
+    keywords: ["Ascension", "Ascension Thursday", "Ascension Sunday", "Jesus ascended into heaven", "forty days after Easter", "right hand of the Father", "is Ascension a holy day of obligation"],
+    summary:
+      "The Ascension celebrates Jesus, risen from the dead, returning to the Father, where he is seated at his right hand and intercedes for us. It is kept forty days after Easter, on a Thursday, or on the following Sunday where the bishops have moved it. In most dioceses of the United States it is celebrated on the Seventh Sunday of Easter.",
+    explanation: [
+      "Its meaning: after appearing to his disciples for forty days, the risen Jesus “was taken up into heaven, and sat down at the right hand of God” (Mark 16:19, quoted in CCC 659; Acts 1:6–11). His humanity enters the glory of God, and he goes before us (CCC 661–664).",
+      "Not an absence: Christ remains with his Church and sends the Holy Spirit (John 16:7). He “entered … into heaven itself, now to appear in the presence of God on our behalf” (Hebrews 9:24; CCC 662).",
+      "When: “On the fortieth day after Easter the Ascension is celebrated,” except where it has been moved to the Seventh Sunday of Easter (Universal Norms on the Liturgical Year 25, 7). In the United States it is kept on Thursday in the provinces of Boston, Hartford, New York, Omaha and Philadelphia, and on Sunday everywhere else; ask your parish.",
+      "Preparing for Pentecost: the days after the Ascension until the Saturday before Pentecost “are a preparation for the coming of the Holy Spirit” (Universal Norms 26), which is the origin of the Pentecost novena.",
+    ],
+    teaching: {
+      catechism: [{ paragraphs: "659–664", url: ccc("__P1T") }],
+      scripture: [
+        { passage: "Acts 1:1–11", url: bible("acts/1") },
+        { passage: "Luke 24:46–53", url: bible("luke/24") },
+        { passage: "Ephesians 1:17–23", url: bible("ephesians/1") },
+      ],
+      documents: ["universal-norms-liturgical-year"],
+    },
+    resources: [],
+    related: ["resurrection", "pentecost", "holy-days-of-obligation", "liturgical-year"],
+  },
+  {
+    slug: "pentecost",
+    title: "Pentecost",
+    question: "What is Pentecost?",
+    alsoKnownAs: ["Pentecost Sunday", "Whitsunday", "Birthday of the Church"],
+    category: "church-year",
+    keywords: ["Pentecost", "Pentecost Sunday", "descent of the Holy Spirit", "tongues of fire", "upper room", "birthday of the Church", "fifty days", "Whitsun", "Pentecost novena", "gifts of the Holy Spirit"],
+    summary:
+      "Pentecost celebrates the outpouring of the Holy Spirit on Mary and the apostles, fifty days after Easter. It completes the Easter mystery and begins the Church's mission to all nations. Pentecost Sunday is the last day of Easter Time, not a separate season.",
+    explanation: [
+      "Its meaning: “On the day of Pentecost when the seven weeks of Easter had come to an end, Christ's Passover is fulfilled in the outpouring of the Holy Spirit” (CCC 731; Acts 2:1–11). On that day the Holy Trinity is fully revealed (CCC 732).",
+      "The end of Easter Time: “The period of fifty sacred days ends on Pentecost Sunday” (Universal Norms on the Liturgical Year 23). Pentecost has a Vigil Mass and a Mass during the Day; Ordinary Time resumes the next day.",
+      "Preparing: the days between the Ascension and Pentecost are a preparation for the coming of the Spirit (Universal Norms 26). Praying a novena then is a recommended practice, not an obligation, and does not change the liturgy of the day.",
+      "The Spirit today: the same Spirit is given in Baptism and Confirmation, with his gifts and fruits, so that Christians can live and share the Gospel (CCC 1830–1832; Galatians 5:22–23).",
+    ],
+    teaching: {
+      catechism: [
+        { paragraphs: "731–732", url: ccc("__P24") },
+        { paragraphs: "1830–1832", url: ccc("__P67") },
+      ],
+      scripture: [
+        { passage: "Acts 2:1–11", url: bible("acts/2") },
+        { passage: "John 20:19–23", url: bible("john/20") },
+        { passage: "1 Corinthians 12:3–13", url: bible("1corinthians/12") },
+      ],
+      documents: ["universal-norms-liturgical-year", "directory-popular-piety"],
+    },
+    resources: [],
+    related: ["who-is-the-holy-spirit", "confirmation", "ascension", "liturgical-year"],
+  },
   {
     slug: "holy-days-of-obligation",
     title: "Holy Days of Obligation",

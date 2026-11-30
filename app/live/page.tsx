@@ -124,6 +124,7 @@ export default function LivePage() {
                 { href: "/prayer/evening", label: "Evening prayer" },
                 { href: "/prayer/rosary", label: "The Rosary" },
                 { href: "/prayer/essential-prayers", label: "Essential prayers" },
+                { href: "/bible-study", label: "Sunday Bible study" },
               ]}
             />
           </li>
@@ -169,7 +170,7 @@ export default function LivePage() {
               title="The Catholic Calendar"
               description="The seasons of the Church year, holy days, Lent, and Easter."
               icon={icons.calendar}
-              links={[topic("liturgical-year", "The Church year"), topic("holy-days-of-obligation", "Holy days"), topic("fasting-and-abstinence", "Fasting & abstinence")]}
+              links={[topic("liturgical-year", "The Church year"), topic("holy-days-of-obligation", "Holy days"), { href: "/liturgical-calendar", label: "Liturgical calendar" }, { href: "/spiritual-journeys", label: "Seasonal journeys" }]}
             />
           </li>
           <li>

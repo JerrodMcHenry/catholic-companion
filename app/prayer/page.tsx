@@ -40,6 +40,13 @@ export default function PrayerPage() {
           </ul>
         </section>
       ))}
+      <section aria-labelledby="g-journeys">
+        <SectionTitle id="g-journeys">Through the Church&apos;s year</SectionTitle>
+        <div className="space-y-3">
+          <CardLink href="/spiritual-journeys" title="Seasonal Spiritual Journeys" description="Prayers, Scripture, Bible studies and devotions for Advent, Christmas, Ordinary Time, Lent, Holy Week, Easter and Pentecost." />
+          <CardLink href="/bible-study" title="Liturgical Bible Study" description="Study each Sunday's readings with the Church: Years A, B and C." />
+        </div>
+      </section>
       <section aria-labelledby="g-devotions">
         <SectionTitle id="g-devotions">Novenas and devotions</SectionTitle>
         <CardLink href="/novenas-and-devotions" title="Novenas and Devotions" description="Established novenas and devotions, from the Holy Spirit and Divine Mercy to the Sacred Heart and St. Joseph, with trusted complete prayers." />

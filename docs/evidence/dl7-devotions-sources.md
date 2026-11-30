@@ -44,9 +44,11 @@ Each link was opened on 2026-11-30, by curl or, for sites that refuse scripts, i
 - **Oblates of St. Joseph novena prayer:** usable, but the USCCB text is more authoritative.
 - **Archdiocese of Baltimore's Holy Spirit PDF and EWTN:** good alternatives; one link per novena keeps the page simple.
 
-**Not included** (shown on the page with reasons):
-- **Mary, Undoer of Knots:** the sources themselves say there is no official text; the common text was composed in 1997 and its rights are unknown; no shrine or conference publishes an authoritative version.
-- **Our Lady of Perpetual Help:** the Redemptorists' perpetual novena exists in several differing versions (Baclaran revised its text in 2016), and no freely available official text was found on Redemptorist sites (Limerick: devotion page only; Liguorian: an article).
+**Research limitations: candidates not included.** These are internal notes, not shown to users (changed at the DL7 closeout). They record what this limited research could verify, not claims about what exists:
+- **Mary, Undoer of Knots:** in this research I did not find a version published by a bishops' conference, diocese or shrine that I could verify. The text most widely circulated online is reported to date from 1997, and I could not establish its rights. A qualified reviewer, or a direct enquiry to a shrine, may find an authoritative version.
+- **Our Lady of Perpetual Help:** I found several differing versions of the Redemptorists' perpetual novena (Baclaran revised its text in 2016). I did not locate a freely available official text on the Redemptorist sites I checked (Limerick: a devotion page only; Liguorian: an article). Other Redemptorist provinces were not searched.
+
+Neither devotion was judged unsuitable; both can be reconsidered if a verified source is found.
 
 ## 3. Devotions and the Church's guidance
 
@@ -107,6 +109,8 @@ No public-domain claim is made for any novena text.
 - **2029:** Sts. Simon and Jude fall on a Sunday.
 
 The labels therefore say "St. Thérèse's day (October 1)" rather than "the memorial". Whether the novena should follow a transferred solemnity is review item 4.11.
+
+**DL7 closeout:** in such a year the hub now says so beside the dates. For example, for 2028: "This year the Church celebrates it on Monday, March 20, 2028; the novena keeps its traditional dates." Where a Sunday replaces the day, it says the day is not celebrated in the liturgy that year. `lib/devotions.ts` reports this from the calendar; it is tested in `lib/devotions.test.ts` and checked for every year in `check:devotions`.
 
 **Checked for every year from 2025 to 2031:**
 - 9 days for each novena;

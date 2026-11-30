@@ -51,7 +51,7 @@ for (const c of P.prayerCollections) {
     if (b.kind === "prayers") for (const id of b.ids) ok(P.prayers[id], `${c.slug}: unknown prayer ${id}`);
     if (b.kind === "topics") for (const t of b.slugs) ok(slugs.has(t), `${c.slug}: unknown topic ${t}`);
     if (b.kind === "resources") for (const id of b.ids) { ok(resourceIds.has(id), `${c.slug}: unknown resource ${id}`); ok(!held.has(id), `${c.slug}: ${id} is held`); }
-    if (b.kind === "external") for (const l of b.links) ok(/^https:\/\//.test(l.href) || collectionSlugs.has(l.href.replace("/prayer/", "")) || l.href === "/today" || l.href === "/examination-of-conscience", `${c.slug}: unexpected link ${l.href}`);
+    if (b.kind === "external") for (const l of b.links) ok(/^https:\/\//.test(l.href) || collectionSlugs.has(l.href.replace("/prayer/", "")) || ["/today", "/examination-of-conscience", "/bible-study"].includes(l.href), `${c.slug}: unexpected link ${l.href}`);
   }
 }
 const used = new Set(P.prayerCollections.flatMap((c) => c.sections.flatMap((s) => s.blocks.flatMap((b) => (b.kind === "prayers" ? b.ids : [])))));

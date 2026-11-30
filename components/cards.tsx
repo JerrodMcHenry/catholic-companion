@@ -224,7 +224,7 @@ export function GuideCard({ href, title, description, icon: glyph, links, featur
             {glyph}
           </svg>
         </span>
-        <div className="flex-1">
+        <div className="min-w-0 flex-1 break-words">
           <Heading className="text-lg leading-snug font-semibold text-ink">{title}</Heading>
           {description && <p className="mt-0.5 text-base leading-snug text-ink-soft">{description}</p>}
         </div>

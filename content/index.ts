@@ -76,6 +76,7 @@ export function savableItems(): Record<string, SavedItem> {
     items[`prayer:${c.slug}`] = { title: c.title, href: `/prayer/${c.slug}`, label: "Prayer Companion", description: c.short };
   }
   // App pages that can be bookmarked as a whole (the page only; never anything a person thinks or chooses there).
+  items["page:spiritual-journeys"] = { title: "Seasonal Spiritual Journeys", href: "/spiritual-journeys", label: "Guide", description: "Prayers, Scripture, studies and devotions for each season of the Church's year." };
   items["page:novenas-and-devotions"] = { title: "Novenas and Devotions", href: "/novenas-and-devotions", label: "Guide", description: "Established Catholic novenas and devotions, with trusted complete prayers." };
   items["page:bible-study"] = { title: "Liturgical Bible Study", href: "/bible-study", label: "Guide", description: "Study the Sunday readings: read, understand, explore, reflect, pray and live." };
   items["page:examination-of-conscience"] = { title: "Examination of Conscience", href: "/examination-of-conscience", label: "Guide", description: "A daily Examen, preparing for Confession, and trusted examinations." };

@@ -79,7 +79,8 @@ for (const [re, m] of [[/optional/, "devotions are optional"], [/never replace M
 for (const s of D.safeguards.slice(0, 6)) ok(s.refs.length > 0, `safeguard sourced: ${s.text.slice(0, 40)}…`);
 for (const id of ["divine-mercy", "first-fridays", "first-saturdays"]) ok(D.devotions.find((d) => d.id === id)?.privateRevelation, `${id} is labelled as approved private revelation`);
 ok(D.novenas.find((n) => n.id === "divine-mercy")?.privateRevelation, "the Divine Mercy novena is labelled as approved private revelation");
-ok(D.notIncluded.length >= 1 && D.notIncluded.every((x) => x.reason.length > 30), "excluded candidates are recorded with reasons");
+ok(!("notIncluded" in D) && !/Undoer of Knots|Perpetual Help/.test(read("app/novenas-and-devotions/page.tsx")), "research notes on candidates not included stay in internal documentation, not on the page");
+ok(/Research limitations/.test(read("docs/evidence/dl7-devotions-sources.md")), "candidates not included are recorded as research limitations");
 
 // 3. Timing from the calendar
 const L2 = await import(`${R}/lib/liturgical-day.ts`);
@@ -91,10 +92,11 @@ for (let y = L2.FIRST_YEAR; y <= L2.LAST_YEAR; y++) {
     const days = Math.round((Date.parse(n.end) - Date.parse(n.start)) / 86400000) + 1;
     ok(days === 9, `${y} ${n.id}: nine days`);
     const t = L.NOVENA_TIMINGS.find((x) => x.id === n.id);
-    if (t.celebration) ok(year.days.find((d) => d.date === n.feastDate)?.celebration.id === t.celebration, `${y} ${n.id}: feast from the calendar`);
+    if (!t.fixed) ok(year.days.find((d) => d.date === n.feastDate)?.celebration.id === t.celebration, `${y} ${n.id}: feast from the calendar`);
     ok(L.novenasOn(year, n.start).some((x) => x.id === n.id && x.day === 1) && L.novenasOn(year, n.end).some((x) => x.id === n.id && x.day === 9), `${y} ${n.id}: day 1 and day 9`);
     ok(!L.novenasOn(year, n.feastDate).some((x) => x.id === n.id), `${y} ${n.id}: not on the feast itself`);
   }
+  for (const n of dates.filter((x) => x.liturgy)) ok(L.NOVENA_TIMINGS.find((t) => t.id === n.id).fixed, `${y} ${n.id}: only fixed novenas note a moved celebration`);
   const dm = dates.find((n) => n.id === "divine-mercy");
   ok(year.days.find((d) => d.date === dm.start)?.celebration.id === "good-friday", `${y}: the Divine Mercy novena begins on Good Friday`);
   const hs = dates.find((n) => n.id === "holy-spirit");
@@ -138,7 +140,7 @@ ok(entries[0]?.safety === "avoid-in-crisis", "the hub is never offered under cri
 const built = `${R}/.next/server/app/novenas-and-devotions.html`;
 if (existsSync(built)) ok(/noindex/.test(readFileSync(built, "utf8")), "the hub is not offered to search engines during development");
 
-const words = [D.novenas.flatMap((n) => [n.about, n.purpose, n.begin]), D.devotions.flatMap((d) => [d.about, d.practice, d.liturgy ?? "", d.custom ?? ""]), D.circumstances.map((c) => c.text), D.safeguards.map((s) => s.text), D.notIncluded.map((x) => x.reason)].flat().join(" ").split(/\s+/).filter(Boolean).length;
+const words = [D.novenas.flatMap((n) => [n.about, n.purpose, n.begin]), D.devotions.flatMap((d) => [d.about, d.practice, d.liturgy ?? "", d.custom ?? ""]), D.circumstances.map((c) => c.text), D.safeguards.map((s) => s.text), ].flat().join(" ").split(/\s+/).filter(Boolean).length;
 console.log(`Devotions: ${D.novenas.length} novenas, ${D.devotions.length} devotions, ${D.circumstances.length} circumstances; ${used.size} linked resources; about ${words} original words in the content file`);
 if (problems.length) { console.log(problems.join("\n")); console.log(`${checks - problems.length}/${checks} devotions checks passed`); process.exit(1); }
 console.log(`${checks}/${checks} devotions checks passed`);
