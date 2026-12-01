@@ -30,7 +30,7 @@ export const introduction: Pick<StudiesSubject, "overview" | "prerequisites" | "
             { term: "Epistemology", meaning: "The theory of knowledge: what knowing is and how we can be sure of anything." },
           ],
           teaching:
-            "Church teaching: human reason can know truths about God and the moral law (Vatican I, Dei Filius, chapter 2; Catechism 36). The Church also states that she “has no philosophy of her own” (Fides et Ratio 49), while commending St. Thomas Aquinas as a model (Fides et Ratio 43–44). Which philosophy is best is therefore a matter of argument, not doctrine.",
+            "Church teaching: human reason can know truths about God and the moral law (Vatican I, Dei Filius, chapter 2; Catechism 36). The Church also states that she does not have a philosophy of her own (Fides et Ratio 49), while commending St. Thomas Aquinas as a model (Fides et Ratio 43–44). Which philosophy is best is therefore a matter of argument, not doctrine.",
           resources: [
             { id: "fides-et-ratio", role: "start", section: "Introduction and chapter I (paragraphs 1–15); later, chapter V (paragraphs 49–63) on the Church and philosophy", why: "St. John Paul II’s encyclical on why the human search for truth and the Christian faith need each other." },
             { id: "st-ce-philosophy", role: "core", section: "The opening sections on the definition and divisions of philosophy, and on philosophy and theology" },

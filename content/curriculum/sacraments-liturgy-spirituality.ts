@@ -124,7 +124,7 @@ export const sacramentsLiturgySpirituality: Pick<StudiesSubject, "overview" | "p
             "Marriage as covenant and sacrament, its indissolubility, and the Latin and Eastern understandings of its minister",
           ],
           teaching:
-            "Defined teaching: Orders and Matrimony are sacraments (Trent, sessions 23–24). Ordinatio Sacerdotalis (1994) declares that the Church has no authority to confer priestly ordination on women, a judgment “to be definitively held”. Priestly celibacy in the Latin Church is a discipline, not doctrine (Catechism 1579–1580). The indissolubility of ratified and consummated marriage is Church teaching (Catechism 1640).",
+            "Defined teaching: Orders and Matrimony are sacraments (Trent, sessions 23–24). Ordinatio Sacerdotalis (1994) declares that the Church has no authority to confer priestly ordination on women, a judgment that all the faithful are to hold definitively. Priestly celibacy in the Latin Church is a discipline, not doctrine (Catechism 1579–1580). The indissolubility of ratified and consummated marriage is Church teaching (Catechism 1640).",
           resources: [
             { id: "st-ccc-orders-recipient", role: "start", section: "Paragraphs 1577–1580", reviewed: "sections" },
             { id: "st-ccc-matrimony", role: "core", section: "Paragraph 1601", reviewed: "sections" },
@@ -187,7 +187,7 @@ export const sacramentsLiturgySpirituality: Pick<StudiesSubject, "overview" | "p
           title: "The Eucharist as Sacrifice and Communion",
           level: "advanced",
           intro:
-            "The Didache already called the Sunday Eucharist a “sacrifice”, and Justin described the weekly assembly. The Catechism teaches that the Eucharist is a sacrifice because it re-presents the sacrifice of the Cross, is its memorial, and applies its fruit: the victim is one and the same, only the manner of offering differs. John Paul II taught that “the Church draws her life from the Eucharist”. The Augsburg Confession retained the Mass but discontinued private Masses and rejected the opinion that the Mass takes away the sins of the living and the dead by the outward act.",
+            "The Didache already called the Sunday Eucharist a “sacrifice”, and Justin described the weekly assembly. The Catechism teaches that the Eucharist is a sacrifice because it re-presents the sacrifice of the Cross, is its memorial, and applies its fruit: the victim is one and the same, only the manner of offering differs. John Paul II taught that the Church lives from the Eucharist (Ecclesia de Eucharistia 1). The Augsburg Confession retained the Mass but discontinued private Masses and rejected the opinion that the Mass takes away the sins of the living and the dead by the outward act.",
           why: "The sacrificial character of the Mass divided Catholics and Protestants at the Reformation, and it shapes how Catholics understand the Church as communion.",
           outcomes: [
             "In what sense the Mass is a sacrifice, and why it adds nothing to the Cross (Catechism 1366–1367)",
@@ -223,7 +223,7 @@ export const sacramentsLiturgySpirituality: Pick<StudiesSubject, "overview" | "p
           title: "What Liturgy Is: From Mediator Dei to Sacrosanctum Concilium",
           level: "intermediate",
           intro:
-            "Pius XII's Mediator Dei (1947) taught that the liturgy is the public worship of Christ and his Church. Vatican II's Sacrosanctum Concilium called the liturgy “the summit toward which the activity of the Church is directed” and “the font from which all her power flows”, described Christ's presence in the minister, the Eucharist, the sacraments, the word and the assembly, and asked for the “fully conscious, and active participation” of the faithful. Pope Francis's Desiderio Desideravi (2022) returned to the theology of the liturgy and the need for liturgical formation.",
+            "Pius XII's Mediator Dei (1947) taught that the liturgy is the public worship of Christ and his Church. Vatican II's Sacrosanctum Concilium called the liturgy “the summit toward which the activity of the Church is directed” and “the font from which all her power flows” (CCC 1074, quoting Sacrosanctum Concilium 10), described Christ's presence in the minister, the Eucharist, the sacraments, the word and the assembly, and asked that the faithful take part fully, consciously, and actively. Pope Francis's Desiderio Desideravi (2022) returned to the theology of the liturgy and the need for liturgical formation.",
           why: "The meaning of “active participation” and the interpretation of the Council's reform remain debated; this lesson starts from the texts themselves.",
           outcomes: [
             "The liturgy as the work of Christ and the Church (Sacrosanctum Concilium 7, 10; Catechism 1066–1075)",
@@ -248,7 +248,7 @@ export const sacramentsLiturgySpirituality: Pick<StudiesSubject, "overview" | "p
           title: "How the Liturgy Developed: From the Upper Room to the Roman Missal Today",
           level: "intermediate",
           intro:
-            "The first Christians devoted themselves to the apostles' teaching, the breaking of the bread and the prayers (Acts 2:42). Justin described the Sunday assembly around 155. The Roman Rite developed over centuries; after Trent, Pius V's Missal (1570) was made obligatory, except for rites at least 200 years old. The reformed Roman Missal of Paul VI followed Vatican II (1970). Benedict XVI's Summorum Pontificum (2007) called the 1962 Missal an “extraordinary expression” of the Roman Rite; Francis's Traditionis Custodes (2021) declared the reformed books “the unique expression of the lex orandi of the Roman Rite” and gave the diocesan bishop exclusive competence to authorize the older Missal. As verified on 28 November 2026, Traditionis Custodes remains in force.",
+            "The first Christians devoted themselves to the apostles' teaching, the breaking of the bread and the prayers (Acts 2:42). Justin described the Sunday assembly around 155. The Roman Rite developed over centuries; after Trent, Pius V's Missal (1570) was made obligatory, except for rites at least 200 years old. The reformed Roman Missal of Paul VI followed Vatican II (1970). Benedict XVI's Summorum Pontificum (2007) called the 1962 Missal an “extraordinary expression” of the Roman Rite; Francis's Traditionis Custodes (2021) declared the reformed books to be the only expression of the Roman Rite's lex orandi (its rule of prayer) and gave the diocesan bishop exclusive competence to authorize the older Missal. As verified on 28 November 2026, Traditionis Custodes remains in force.",
           why: "Liturgical history explains why the Church has many rites, and why questions about the older Roman Missal are a matter of law and pastoral judgment, not of doctrine.",
           outcomes: [
             "The biblical and early Christian roots of the Eucharistic liturgy",

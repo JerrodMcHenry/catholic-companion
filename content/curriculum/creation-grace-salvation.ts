@@ -54,7 +54,7 @@ export const creationGraceSalvation: Pick<StudiesSubject, "overview" | "prerequi
           title: "The Human Person in the Image of God",
           level: "intermediate",
           intro:
-            "Genesis says that God created human beings in his image (Genesis 1:26–27). The tradition has read the image in the intellect and will, in dominion over creation, and in the capacity for communion. Aquinas distinguished the image by nature, found in every human being, from its renewal by grace and its perfection in glory. Vatican II added that Christ “fully reveals man to man himself.” The Church holds that each soul is created directly by God, while leaving the evolution of the body open to scientific inquiry.",
+            "Genesis says that God created human beings in his image (Genesis 1:26–27). The tradition has read the image in the intellect and will, in dominion over creation, and in the capacity for communion. Aquinas distinguished the image by nature, found in every human being, from its renewal by grace and its perfection in glory. Vatican II added that Christ fully reveals to human beings what it means to be human (Gaudium et Spes 22). The Church holds that each soul is created directly by God, while leaving the evolution of the body open to scientific inquiry.",
           why: "Human dignity, Catholic moral teaching and Catholic social teaching all rest on this doctrine.",
           outcomes: [
             "The main readings of the image of God, from the Fathers to Gaudium et Spes",
@@ -125,7 +125,7 @@ export const creationGraceSalvation: Pick<StudiesSubject, "overview" | "prerequi
             { term: "Limbo", meaning: "A theory about unbaptized infants, never defined; the ITC calls it “a possible theological hypothesis” and stresses grounds for hope." },
           ],
           teaching:
-            "Defined dogma: Adam lost holiness and justice for himself and for us; original sin is transmitted by propagation, not imitation, and is taken away by baptism (Trent, session 5; Catechism 404–405). Church teaching: Genesis 3 uses figurative language but affirms a real primeval event (Catechism 390). Humani Generis 37 said that it is “in no way apparent” how polygenism can be reconciled with the doctrine of original sin; how to relate the doctrine to modern genetics is an open theological discussion. Limbo is not Church teaching (ITC, 2007).",
+            "Defined dogma: Adam lost holiness and justice for himself and for us; original sin is transmitted by propagation, not imitation, and is taken away by baptism (Trent, session 5; Catechism 404–405). Church teaching: Genesis 3 uses figurative language but affirms a real primeval event (Catechism 390). Humani Generis 37 said that there was no apparent way in which polygenism could be reconciled with the doctrine of original sin; how to relate the doctrine to modern genetics is an open theological discussion. Limbo is not Church teaching (ITC, 2007).",
           resources: [
             { id: "st-ccc-fall", role: "start", section: "Paragraphs 385–409", reviewed: "sections" },
             { id: "video-ti-original-sin", role: "start", alt: true },

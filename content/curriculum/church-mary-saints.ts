@@ -157,7 +157,7 @@ export const churchMarySaints: Pick<StudiesSubject, "overview" | "prerequisites"
           title: "Bishops, Collegiality and Synodality",
           level: "advanced",
           intro:
-            "Jesus formed the apostles “after the manner of a college,” with Peter at its head. Vatican II taught that the bishops, as successors of the apostles, form a college with the Pope, which has supreme authority in the Church but never without its head; a Preliminary Note of Explanation clarified this. Ignatius of Antioch already urged Christians to do nothing without the bishop. Later documents treated episcopal conferences (1998) and synodality, the Church “walking together” (2018).",
+            "Jesus formed the apostles as a college, a stable group, with Peter at its head (CCC 880). Vatican II taught that the bishops, as successors of the apostles, form a college with the Pope, which has supreme authority in the Church but never without its head; a Preliminary Note of Explanation clarified this. Ignatius of Antioch already urged Christians to do nothing without the bishop. Later documents treated episcopal conferences (1998) and synodality, the Church “walking together” (2018).",
           why: "Collegiality was one of the Council's main themes, and synodality is a central question in the Church today.",
           outcomes: [
             "The college of bishops and its relation to the Pope (Lumen Gentium 18–27 and the Preliminary Note)",

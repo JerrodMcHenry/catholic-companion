@@ -197,7 +197,7 @@ export const historyTopics: Topic[] = [
       "The filioque: the Creed of 381 says the Holy Spirit “proceeds from the Father.” The Latin Church gradually added “and the Son” (filioque) between the eighth and eleventh centuries (CCC 247). The Orthodox object both to the doctrine as usually understood and to the addition made without an ecumenical council. The Catholic Church holds that the Eastern and Western formulations, rightly understood, are complementary (CCC 248).",
       "1054: after tensions over Latin and Greek practices, Cardinal Humbert, a papal legate, placed a bull of excommunication against Patriarch Michael Cerularius on the altar of Hagia Sophia on July 16, 1054; the patriarch and his synod excommunicated the legates in turn (OCA; 1965 Joint Declaration). Pope Leo IX had died before the bull was issued. Relations between some Eastern Churches and Rome continued for a time.",
       "1204 and after: the sack of Constantinople by the Fourth Crusade in 1204 greatly increased mutual hostility (OCA).",
-      "1965: Pope Paul VI and Ecumenical Patriarch Athenagoras I regretted “the offensive words, the reproaches without foundation, and the reprehensible gestures which, on both sides,” marked those events and committed the excommunications “to oblivion” (Joint Declaration, 1965). They also said this gesture “is not sufficient to end both old and more recent differences.” The Catholic Church teaches that its communion with the Orthodox is so profound “that it lacks little to attain the fullness” (CCC 838).",
+      "1965: Pope Paul VI and Ecumenical Patriarch Athenagoras I regretted the offensive words, unfounded accusations, and blameworthy actions on both sides that marked those events, and consigned the excommunications to oblivion (Joint Declaration, 1965). They also acknowledged that this gesture alone could not end the differences, old and new. The Catholic Church teaches that its communion with the Orthodox is so profound “that it lacks little to attain the fullness” (CCC 838).",
     ],
     teaching: {
       catechism: [
@@ -231,7 +231,7 @@ export const historyTopics: Topic[] = [
             {
               claim: "The early councils gave the bishop of Rome a primacy of honor, not jurisdiction over other Churches.",
               response:
-                "Catholics hold that the pope's primacy is part of Peter's ministry and includes universal jurisdiction (CCC 882). At the same time, St. John Paul II acknowledged the request “to find a way of exercising the primacy which, while in no way renouncing what is essential to its mission, is nonetheless open to a new situation” (Ut Unum Sint 95), so how the primacy is exercised remains a subject of dialogue.",
+                "Catholics hold that the pope's primacy is part of Peter's ministry and includes universal jurisdiction (CCC 882). At the same time, St. John Paul II acknowledged the request to find a way of exercising the primacy that gives up nothing essential to its mission yet is open to a new situation (Ut Unum Sint 95), so how the primacy is exercised remains a subject of dialogue.",
               authority: "doctrine",
             },
             {

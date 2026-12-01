@@ -277,7 +277,7 @@ export const mass: Topic[] = [
       "Short dialogues: when the priest greets the people, they return the greeting; after the readings, they give thanks to God and praise Christ; and before the Eucharistic Prayer, a three-part exchange invites everyone to lift up their hearts and give thanks.",
       "Amen: in Hebrew, amen comes from the same root as “believe.” It is the people's “yes” after the prayers, after the Eucharistic Prayer (the Great Amen), and when receiving Communion.",
       "Prayers said or sung by all: the prayer of confession on many Sundays, the Lord, have mercy (Kyrie), the Gloria, the Creed, the Holy, Holy, Holy (Sanctus), an acclamation after the consecration, the Lord's Prayer, and the Lamb of God.",
-      "Why it matters: the Second Vatican Council asked that all the faithful be led to “fully conscious, and active participation” in the liturgy (Sacrosanctum Concilium 14).",
+      "Why it matters: the Second Vatican Council asked that all the faithful be led to take part in the liturgy fully, consciously, and actively (Sacrosanctum Concilium 14).",
       "Where to find the words: the official English texts come from the Roman Missal, Third Edition. Parishes print them in missals and worship aids, and the bishops of England and Wales publish a free leaflet of the people's texts in the same translation (linked below). Catholic Companion quotes short responses on each part's page and links to the official texts for longer prayers such as the Gloria and the Creed, because the translation is copyrighted.",
     ],
     guides: ["guide-mass-responses-grd", "guide-ordinario-misa-fwsb"],

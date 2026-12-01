@@ -24,7 +24,7 @@ const young: Topic[] = [
       "Family, school and faith: Carlo was born in London on 3 May 1991 to Italian parents, Andrea Acutis and Antonia Salzano, and grew up in Milan. Pope Leo XIV said that Carlo met Jesus first in his family, then at school, and above all in the sacraments celebrated in his parish. He received his First Communion at seven, earlier than usual, with special permission, and from then on went to Mass every day when he could.",
       "Friends and computers: at 14 he started at a Jesuit high school in Milan. Friends remembered his cheerfulness, and he was always ready to help classmates and family members with computers. He worked on his parish's website and on a website for his school's volunteering, and he designed an international exhibition on Eucharistic miracles, to help people understand that Jesus is truly present in the Eucharist.",
       "Faith in action: he helped prepare younger children for Confirmation by teaching catechism in his parish, and he helped homeless people and the poor, partly with his own pocket money. On family holidays in Assisi he came to love St. Francis, and learned from him to respect creation and to care for the poorest.",
-      "Prayer: the Eucharist was the center of his life. He also prayed the Rosary, went to Confession regularly, and spent time in Eucharistic adoration. Pope Leo XIV said that Carlo grew up “naturally integrating prayer, sport, study and charity” into his days.",
+      "Prayer: the Eucharist was the center of his life. He also prayed the Rosary, went to Confession regularly, and spent time in Eucharistic adoration. Pope Leo XIV described how Carlo naturally wove prayer, sport, study and charity together in his everyday life.",
       "Illness: in October 2006 Carlo became seriously ill with an aggressive form of leukemia. According to the official account of his cause, before he went into hospital he offered his life to God for the Pope and for the Church. The nurses and doctors who cared for him were struck by his peace. He died in Monza on 12 October 2006, and is buried in Assisi.",
       "Why the Church honors him: Pope Francis declared him Venerable in 2018, recognizing that he had lived the Christian virtues to a heroic degree. He was beatified in Assisi in 2020, after the Church recognized the healing of a young boy in Brazil, and canonized together with Pier Giorgio Frassati on 7 September 2025, after the recognized healing of a young woman from Costa Rica who was studying in Florence.",
     ],
@@ -55,7 +55,7 @@ const young: Topic[] = [
         "His life is recent and well documented by his family, teachers and friends, and by the official cause. Many sayings attributed to him online cannot be traced; the words quoted here come from the Vatican. He is sometimes called a “patron of the internet”: that is a popular nickname, not a title the Church has given him.",
       lessons: [
         "Technology can serve love. Carlo did not have to give up computers to be holy; he used his gifts to help his friends and to share what he loved most. You can ask yourself how your phone, games and time online help you love God and other people, and when they get in the way.",
-        "Holiness is lived in ordinary days. Carlo went to school, played sport, had friends and prayed. Pope Leo XIV said that he and Pier Giorgio Frassati grew in love for God and others “through simple acts, available to everyone”: Mass when you can, prayer, Confession, and small, often hidden acts of kindness.",
+        "Holiness is lived in ordinary days. Carlo went to school, played sport, had friends and prayed. Pope Leo XIV said that he and Pier Giorgio Frassati grew in love for God and others through simple things that anyone can do: Mass when you can, prayer, Confession, and small, often hidden acts of kindness.",
         "When life is hard. Carlo's illness was not a test or a reward from God. He met it with trust in God, surrounded by his family and cared for by his doctors. If you or someone you love is seriously ill, you can bring it to God honestly, and let others care for you.",
       ],
       words: [
@@ -122,7 +122,7 @@ const young: Topic[] = [
       "A simple life: the children grew up in Aljustrel, near Fátima, in a family of modest means. They never went to school and could not read or write. They learned their faith at home, from parents who went to Mass every Sunday, prayed together, and cared for the poor. From the ages of 8 and 6, Francisco and Jacinta looked after their family's sheep, with their cousin Lúcia dos Santos.",
       "Fátima: in 1916 the three children said they had seen an angel. From May to October 1917 they reported that Our Lady appeared to them on the 13th of each month, asking them to pray, especially the Rosary, for peace and for sinners. In August a local official held the children for two days, so that month's appearance came later, on the 19th. In 1930 the bishop of Leiria judged the apparitions worthy of belief.",
       "Private revelation: Fátima is a private revelation approved by the Church. Approved private revelations add nothing to the faith that Christ handed on; they can help people live it more fully, and no Catholic is required to believe in them (CCC 67).",
-      "Why the Church honors them: St. John Paul II beatified them at Fátima in 2000. Pope Francis canonized them there on 13 May 2017, saying that God's presence became constant in their lives, as their “insistent prayers for sinners” showed. The Church honors them for the holiness of their short lives, not because of the visions themselves.",
+      "Why the Church honors them: St. John Paul II beatified them at Fátima in 2000. Pope Francis canonized them there on 13 May 2017, saying that God's presence became constant in their lives, as their constant prayers for sinners showed. The Church honors them for the holiness of their short lives, not because of the visions themselves.",
     ],
     teaching: {
       catechism: [
@@ -289,7 +289,7 @@ const young: Topic[] = [
     explanation: [
       "Childhood and grief: Thérèse was born in Alençon, France, on 2 January 1873, the youngest daughter of Louis Martin and Zélie Guérin, who are now saints themselves. Her mother died when she was four, and the family moved to Lisieux. She was a sensitive child who cried easily, and the loss of her mother marked her deeply.",
       "A vocation at 15: two of her older sisters became Carmelite nuns, and Thérèse wanted to follow them, but she was too young. On a pilgrimage to Rome in 1887 she boldly asked Pope Leo XIII himself to let her enter at 15. She entered the Carmel of Lisieux on 9 April 1888.",
-      "The little way: in the convent she tried to love God and her sisters in small, hidden things: a smile for a sister who annoyed her, a task done without complaint. She saw herself as too small to climb the steep stairs of great holiness, and asked Jesus to lift her like an elevator. Benedict XVI called this her “little way of trust and love”.",
+      "The little way: in the convent she tried to love God and her sisters in small, hidden things: a smile for a sister who annoyed her, a task done without complaint. She saw herself as too small to climb the steep stairs of great holiness, and asked Jesus to lift her like an elevator. Benedict XVI described this as her little way of trust and love.",
       "Darkness and trust: in her last eighteen months she suffered from tuberculosis, and also from a long darkness of faith in which heaven seemed closed to her. She kept choosing to trust and love. She died on 30 September 1897, aged 24. Her last words were, “My God, I love you.”",
       "Why the Church honors her: her autobiography, written because her superiors asked her to, was published after her death and spread around the world. She was canonized in 1925, named Patroness of the Missions by Pope Pius XI, though she never left her convent, and proclaimed a Doctor of the Church by St. John Paul II in 1997.",
     ],
@@ -345,7 +345,7 @@ const young: Topic[] = [
       "Faith and friendship: he joined Catholic Action, the St. Vincent de Paul Society, the Italian Catholic university students' federation and the Dominican Third Order. He went to Mass and Communion very often, prayed the Rosary, and spent time in adoration. He was also full of fun: he loved hiking and climbing with his friends, and his photographs from the Alps are famous.",
       "Serving the poor: he studied mining engineering, and is remembered as saying he chose it so that he could serve Christ among the miners. He gave his money and his time to people in need, and pulled carts of supplies through the streets of Turin, so that his friends nicknamed him the “Frassati Transport Company”. Most of this he kept hidden, even from his family.",
       "His death: in late June 1925, two exams short of his degree, he fell ill with a sudden polio, probably caught while caring for the poor. He died on 4 July 1925, aged 24. His family were astonished when crowds of poor people they had never met filled the streets for his funeral.",
-      "Why the Church honors him: St. John Paul II beatified him in 1990 and called him a man of the Beatitudes. Pope Leo XIV canonized him on 7 September 2025, saying that he bore witness to God “with his joy of living and of being a Christian in prayer, friendship and charity”.",
+      "Why the Church honors him: St. John Paul II beatified him in 1990 and called him a man of the Beatitudes. Pope Leo XIV canonized him on 7 September 2025, saying that his joy in living and in being a Christian, shown in prayer, friendship and charity, bore witness to God.",
     ],
     teaching: {
       catechism: [
@@ -491,7 +491,7 @@ const young: Topic[] = [
       "A young catechist: Pedro was born around 1654 in the Visayas region of the Philippines. His love for Christ led him to train as a catechist with Jesuit missionaries: a layman who teaches the faith.",
       "Mission to the Marianas: in 1668, with other young catechists, he went with Fr. Diego Luis de San Vitores to the Mariana Islands (today including Guam) to bring the Gospel to the Chamorro people. Life was hard, and the missionaries faced growing hostility, stirred up, Pope Benedict XVI said, by envy and slander. Pedro kept teaching and serving.",
       "His death: on 2 April 1672, Pedro and Fr. Diego were attacked at Tumon, on Guam, and both were killed. Witnesses recorded that the priest gave Pedro absolution before he died. The Church honors Pedro's love and faithfulness in his life and mission; it never asks anyone, and above all a young person, to stay in danger.",
-      "Why the Church honors him: St. John Paul II beatified him in 2000, and Pope Benedict XVI canonized him on 21 October 2012, praying that his “example and courageous witness” would inspire the people of the Philippines. He is the second Filipino saint, after St. Lorenzo Ruiz.",
+      "Why the Church honors him: St. John Paul II beatified him in 2000, and Pope Benedict XVI canonized him on 21 October 2012, praying that his example and brave witness would inspire the people of the Philippines. He is the second Filipino saint, after St. Lorenzo Ruiz.",
     ],
     teaching: {
       catechism: [
@@ -608,9 +608,9 @@ const young: Topic[] = [
     summary:
       "The Korean Martyrs are 103 Catholics killed for their faith in Korea between 1839 and 1867. The Church in Korea began in an unusual way: lay people brought the faith home from China and spread it themselves, before any priest arrived. The martyrs include St. Andrew Kim Taegon, the first Korean priest, and St. Peter Yu Tae-chol, who was only 13. St. John Paul II canonized them in Seoul in 1984.",
     explanation: [
-      "A Church founded by lay people: Korean scholars first learned about Christianity from books brought from China. In 1784 one of them was baptized in Beijing and brought the faith home. St. John Paul II called this first community “unique in the history of the Church” because it was founded entirely by lay people.",
+      "A Church founded by lay people: Korean scholars first learned about Christianity from books brought from China. In 1784 one of them was baptized in Beijing and brought the faith home. St. John Paul II pointed out that this first community had no parallel in the Church's history, because it was founded entirely by lay people.",
       "Persecution: under the Joseon dynasty, Christianity was banned as a threat to the social order. Waves of persecution came in 1791, 1801, 1827, 1839, 1846 and 1866, and in less than a century the Korean Church counted about ten thousand martyrs. For most of that time the Christians had very few priests, yet they kept their faith alive in their families.",
-      "The 103 saints: the canonized martyrs include three bishops and seven priests who were French missionaries, the first Korean priest, and many lay men and women, married and single, rich and poor. St. John Paul II said they ranged “from the thirteen-year-old Peter Yu to the seventy-two-year-old Mark Chong”.",
+      "The 103 saints: the canonized martyrs include three bishops and seven priests who were French missionaries, the first Korean priest, and many lay men and women, married and single, rich and poor. St. John Paul II noted that they ranged in age from Peter Yu, aged thirteen, to Mark Chong, aged seventy-two.",
       "Why the Church honors them: St. John Paul II canonized the 103 Korean Martyrs in Seoul on 6 May 1984, during his visit to Korea. Their memorial is kept on 20 September. In 2014 Pope Francis beatified 124 more Korean martyrs.",
     ],
     teaching: {
@@ -851,7 +851,7 @@ const martyrs: Topic[] = [
       "The crisis: King Henry VIII wanted his marriage to Catherine of Aragon declared invalid so that he could marry Anne Boleyn. When the Pope would not grant it, the King broke with Rome. In 1534 Parliament declared him Supreme Head of the Church in England, and leading subjects were required to swear an oath accepting the new order.",
       "Two consciences: Thomas More and John Fisher, who had both served the King faithfully, could not in conscience accept the King as head of the Church or deny the Pope's authority. Both were imprisoned in the Tower of London in 1534, and both were put to death in the summer of 1535: Fisher on 22 June, More on 6 July.",
       "Fair to everyone: the Reformation in England was complex, and many sincere Christians, Catholic and Protestant, suffered and died for their faith in the sixteenth century, at the hands of both sides. The Church honors More and Fisher for their fidelity to conscience and to the unity of the Church, not as enemies of anyone.",
-      "Why the Church honors them: Pope Leo XIII beatified them in 1886, with other English martyrs, and Pope Pius XI canonized them together in 1935, the fourth centenary of their deaths. In 2000 St. John Paul II proclaimed Thomas More patron of statesmen and politicians, as a witness to “the primacy of truth over power”.",
+      "Why the Church honors them: Pope Leo XIII beatified them in 1886, with other English martyrs, and Pope Pius XI canonized them together in 1935, the fourth centenary of their deaths. In 2000 St. John Paul II proclaimed Thomas More patron of statesmen and politicians, as a witness that truth must come before power.",
     ],
     teaching: {
       catechism: [
@@ -1016,7 +1016,7 @@ const doctorsAndOthers: Topic[] = [
     summary:
       "Augustine was a brilliant young teacher from North Africa who spent years searching for truth and happiness in philosophy, ambition and relationships before finding them in Christ. Baptized at 32, he became bishop of Hippo, in today's Algeria, and one of the most influential Christian thinkers of all time. His Confessions, the story of his conversion written as a prayer, is still read around the world.",
     explanation: [
-      "A restless young man: Augustine was born on 13 November 354 in Thagaste, in Roman North Africa, to Patricius, a pagan who became a Christian late in life, and Monica, a devout Christian, now St. Monica. Benedict XVI noted that he always loved the name of Jesus, but drifted away from the faith as a young man, “as also happens to many young people today”. He studied in Carthage, became a teacher of rhetoric, lived with a woman he did not marry, and had a son, Adeodatus.",
+      "A restless young man: Augustine was born on 13 November 354 in Thagaste, in Roman North Africa, to Patricius, a pagan who became a Christian late in life, and Monica, a devout Christian, now St. Monica. Benedict XVI noted that he always loved the name of Jesus, but drifted away from the faith as a young man, as many young people do today. He studied in Carthage, became a teacher of rhetoric, lived with a woman he did not marry, and had a son, Adeodatus.",
       "Searching: reading Cicero at 19 woke in him a love of wisdom. For about nine years he followed the Manichees, a sect that promised rational answers, then grew disillusioned. He moved to Rome and then Milan, where the preaching of the bishop, St. Ambrose, showed him that the Christian faith could be both intelligent and true. Monica never stopped praying for him.",
       "Conversion: in 386, in a garden in Milan, struggling with his inability to change his life, he heard a child's voice repeating “take and read”. He opened the letters of St. Paul and read a passage calling him to put on Christ (Romans 13:13–14). He was baptized by Ambrose at Easter 387, together with his son. Monica died soon afterwards, at peace.",
       "Bishop: back in Africa he was ordained a priest, much against his own plans, and became bishop of Hippo in 395. For 35 years he preached, cared for the poor, settled disputes, and wrote: about God's grace, the Trinity, the Church, and, in The City of God, the meaning of history. He died on 28 August 430, as the Vandals besieged his city.",
@@ -1198,9 +1198,7 @@ const doctorsAndOthers: Topic[] = [
         "Prayer is friendship. Teresa taught that prayer is simply spending time with God, who loves us. You can talk to him in your own words, as with a friend.",
         "Keep going when prayer is hard. Teresa struggled for nearly twenty years. If you find prayer difficult or boring, you are in good company: keep showing up.",
         "Holiness with a sense of humor. Teresa was practical, warm and funny. A holy person is a fully alive person.",
-      ],
-      words: [
-        { text: "Let nothing disturb you, let nothing frighten you, all things are passing away: God never changes. Patience obtains all things. Whoever has God lacks nothing; God alone suffices.", source: "A prayer found among her papers; quoted by Benedict XVI, general audience, 2 February 2011" },
+        "God alone is enough. A short prayer found among her papers tells the soul not to be disturbed or afraid, because everything passes, God does not change, patience wins everything, and whoever has God lacks nothing (quoted by Benedict XVI, general audience, 2 February 2011).",
       ],
     },
   },
@@ -1265,7 +1263,7 @@ const doctorsAndOthers: Topic[] = [
       "A call within a call: on 10 September 1946, travelling by train to her annual retreat in Darjeeling, she received what she called “the call within the call”: to serve Christ in the poorest of the poor. In 1948 she left her convent, dressed in a simple white sari with a blue border, and began working in the slums.",
       "The Missionaries of Charity: young women joined her, and on 7 October 1950 the Missionaries of Charity were established in Calcutta. In 1952 she opened a home for the dying, so that people abandoned on the streets could die with dignity, loved and cared for. Homes for children, people with leprosy and others followed, in India and around the world. In 1979 she received the Nobel Peace Prize.",
       "Darkness: letters published after her death revealed that for most of her life as a Missionary of Charity she felt deep inner darkness, unable to sense God's presence or love. The official account of her cause calls it a long, at times agonizing trial, which she accepted and through which she clung to prayer before the Blessed Sacrament.",
-      "Why the Church honors her: she died on 5 September 1997. St. John Paul II beatified her in 2003, and Pope Francis canonized her on 4 September 2016, calling her a “generous dispenser of divine mercy”. Since 2025 her memorial on 5 September is kept by the whole Church.",
+      "Why the Church honors her: she died on 5 September 1997. St. John Paul II beatified her in 2003, and Pope Francis canonized her on 4 September 2016, describing her as someone who gave out God's mercy generously. Since 2025 her memorial on 5 September is kept by the whole Church.",
     ],
     teaching: {
       catechism: [
@@ -1348,7 +1346,7 @@ const everydayLife: Topic[] = [
         "Everything certain about Joseph comes from the Gospels of Matthew and Luke. Later writings, such as the second-century Protoevangelium of James, add details (for example, that he was an elderly widower) that are not history and that the Church has never taught as fact.",
       lessons: [
         "Listening and acting. Joseph does not speak in the Gospels, but each time God made his will known, he got up and did it. Holiness is often quiet: doing the next right thing faithfully.",
-        "Fatherhood as care. Joseph protected Mary and Jesus, worked to provide for them and taught Jesus a trade. Pope Francis calls him a father “in the shadows”: love that serves without seeking attention.",
+        "Fatherhood as care. Joseph protected Mary and Jesus, worked to provide for them and taught Jesus a trade. Pope Francis describes him as a father who stayed in the background: love that serves without seeking attention.",
         "Work has dignity. Jesus grew up in a working family. Whatever your work, done with honesty and care, it can be offered to God.",
       ],
     },
