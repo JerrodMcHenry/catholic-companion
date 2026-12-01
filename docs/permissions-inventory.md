@@ -195,3 +195,59 @@ No text, image or PDF was copied or rehosted.
 ## Update: DL8 Seasonal Spiritual Journeys (2026-11-30)
 
 **No new third-party material.** The journeys link existing Catholic Companion pages, the USCCB New American Bible chapter pages (links only, as in DL6C) and Catechism paragraphs on vatican.va (links). The original text (about 1,520 words) is Catholic Companion's.
+
+## F4A reconciliation (2026-11-30)
+
+This is a consolidated view for the copyright reviewer, superseding nothing above; the rows above remain the detailed record. **No inquiry has been sent, and nothing here is legal advice.** "Free to access" is never treated as "public domain", and non-commercial use is never treated as permission.
+
+**Gating:**
+- **Beta?** — **No** means that showing the material to 10–15 invited people behind real access control (not `noindex`, not unlinked pages) is a low-distribution use. That is the owner's call after advice. **Yes** means do not include it even in a private beta.
+- **Public?** — whether the item blocks public release.
+
+| # | Material | Rights holder | Edition or translation | Use | Existing evidence | Unresolved question | Recommended resolution | Fallback | Beta? | Public? |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Scripture | CCD/USCCB (NABRE) | NABRE (links); Douay-Rheims Challoner 1749–52 (homepage verse) | **Paraphrased** in topics; **linked** (bible.usccb.org; 425 chapter links checked structurally, `check:scripture`); one public-domain Douay-Rheims verse **reproduced** | USCCB's NABRE policy (above); F1-13 structural check | Are any paraphrases too close to NABRE wording? | Human spot-check (10.4) | Reword flagged passages; links stay | No | Yes |
+| 2 | Catechism | USCCB / LEV | U.S. English (1994, 1997 modifications) | **Reproduced**: short quotations; paragraph links | USCCB use guidelines; prescribed notice in footer (verified); quotations machine-matched to vatican.va | Footer notice sufficient for every page? | Reviewer confirmation (10.x) | — | No | No, if confirmed |
+| 3 | Roman Missal people's parts | ICEL | 2010 English | **Reproduced**: short responses and acclamations (Mass pages) | ICEL web policy for free non-commercial sites; ICEL notice in footer | Is the policy current, and does it apply? | **Draft D** | Link to USCCB/diocesan Mass guides instead of showing responses | No | Yes |
+| 4 | Vatican and papal documents, Compendium | LEV | vatican.va English | **Reproduced**: short attributed quotations; the common prayers quoted from the Compendium in topics such as `basic-catholic-prayers`, `our-father` and `hail-mary` (the Prayer Companion itself uses public-domain editions) | LEV decree (rights entrusted to LEV); no public quotation policy found | Do short quotations and the prayer texts need permission? | **Draft A** | Paraphrase plus links; replace Compendium prayers with public-domain forms (Baltimore Catechism) already in the Prayer Companion | No | Yes |
+| 5 | Historical prayer books | Public domain (U.S.) by publication date | Baltimore Catechism (1885; Benziger 1921), the Raccolta (1910), Blessed Be God (1925) | **Reproduced**: 26 texts (`content/prayers.ts`; `docs/evidence/dl3-prayer-permissions.md`) | Read on the scanned pages; published before 1930 | Is each public-domain conclusion sound (U.S. term rules)? | Reviewer confirmation (10.12) | — | No | No, if confirmed |
+| 6 | Church Fathers and classics | Public domain translations (Schaff, Roberts–Donaldson, Pilkington, English Dominicans, Peers, Taylor and others) | 1876–1949 editions (CCEL, New Advent) | **Reproduced**: short quotations; **linked** | Publication dates; CCEL and New Advent notices | Peers (Teresa, John of the Cross) and the 1949 Benedict translation may still be in copyright, despite CCEL's labels | Confirm the post-1929 translations, or quote only pre-1930 ones | Link only, without quotation | No | Yes for post-1929 items |
+| 7 | *Catena Aurea* | Public domain (Oxford, Parker, 1841–45) | isidore.co transcription | **Linked** only | Oxford edition stated (Matthew, Mark); Luke and John matched by phrase to the 1843/1845 scans (DL6C) | Reviewer confirmation | 10.15 | Link to the CCEL edition | No | No (link only) |
+| 8 | Contemporary Catholic authors | Publishers (Word on Fire, Ascension, Catholic Answers, St. Paul Center, Aleteia and others) | — | **Reproduced**: one-sentence attributed quotations on several pages; otherwise **linked** | Fair-use position not confirmed | Rely on short quotation after legal advice, or ask permission? | **Draft B** per publisher | Remove the quotations; keep the links | No | Yes |
+| 9 | Archbishop Fulton Sheen | Estate, publishers; renewal status unverified | Three books (1936–1941) | **Reproduced**: about 7 short quotations; **linked** to Internet Archive scans | Claremont marks two as public domain; one pending | Were the copyrights renewed? Are the scan links lawful? | **Draft E**, or a renewal search (Copyright Office records) by the reviewer | Remove the scan links and quotations | No | Yes |
+| 10 | Fr. Chad Ripperger | Fr. Ripperger / Sensus Traditionis | Free texts on his site | **Reproduced**: short quotations; **linked** | Site invites personal download; audio not to be hard-linked | Permission for short quotations | Draft B | Remove the quotations | No | Yes |
+| 11 | Multimedia | Channel owners | — | **Linked** only (no embeds, images or thumbnails; checked) | Unauthorized channels rejected; 72 recordings held | None for linking | — | — | No | No |
+| 12 | Printable PDFs and examinations | Publishers (FAITH Catholic/Diocese of Grand Rapids, USCCB, dioceses, Jesuits) | — | **Linked** only | Publishers' notices recorded | Linking appropriate? | 10.14 | — | No | No |
+| 13 | Novenas and litanies | Publishers (USCCB, Diocese of La Crosse, Archdiocese of Los Angeles, Marian Fathers, Society of the Little Flower, Claretians, Catholic Culture) | — | **Linked** only (no text copied; checked) | `docs/evidence/dl7-devotions-sources.md` | Linking appropriate? | 10.16 | — | No | No |
+| 14 | Advanced Studies resources and **displayed rights labels** | Many publishers | 1,819 registry resources: 234 labelled "Public domain", 28 "Openly licensed", 529 "Free to read", 85 "Commercially published"; 89 marked paid | **Linked**; labels **displayed** to readers | Rights recorded per resource during the E-batches | **A "Public domain" label is a claim:** are the 234 correct, especially translations and post-1929 editions? | Reviewer sample of the public-domain labels (prioritizing translations), corrected where wrong | Change uncertain labels to "Free to read" | No | Yes (the labels) |
+| 15 | Other traditions' texts | Saheeh International (quran.com), Yusuf Ali (1934), LDS, Watchtower, OCA, Lausanne, Jewish sources | — | **Reproduced**: short quotations of their own positions | Policies not reviewed | Policies; fairness (P1-9) | 10.8; **Draft F** if the reviewer advises | Paraphrase with links | No | Recommended |
+| 16 | Parish data and map | OpenStreetMap contributors (ODbL 1.0); OpenFreeMap; OpenMapTiles; MapLibre (BSD-3) | Extract 2026-11-27 | **Reproduced**: derived dataset as static files; attribution on the page and map | ODbL notices, method and dataset offered | ODbL compliance as a published derivative database | Reviewer check (10.9) | — | No | Yes |
+| 17 | USCCB calendar facts; Lectionary references | USCCB; CCD; ICEL | LY2025–2028 | Facts and references only; no texts | DL1B record | Whether transcribed facts raise any issue | Reviewer confirmation | — | No | No |
+| 18 | St. Teresa of Calcutta's name and words | Missionaries of Charity (name and image protection) | — | One sentence quoted via Pope Francis; no image | — | Optional courtesy inquiry | Draft C (optional) | — | No | No |
+| 19 | Fonts and software | OFL 1.1; MIT; BSD-3 | — | Bundled | Licences verified | — | — | — | No | No |
+
+**Blocks public release:** rows 1, 3, 4, 6 (post-1929 items), 8, 9, 10, 14 (the labels) and 16, plus row 15 as recommended. Every one has a link-only or removal fallback, so none is a dead end.
+
+### Draft E — Archbishop Fulton J. Sheen's writings (not sent)
+
+> Subject: Short quotations from Archbishop Fulton J. Sheen in a free Catholic educational website
+>
+> Dear *[rights holder]*,
+>
+> *Catholic Companion* is a free, non-commercial website explaining the Catholic faith; it has no advertising, accounts or fees. On *[n]* pages it quotes Archbishop Sheen briefly (one or two sentences each, always attributed), from *[titles and years]*, and links to scans of these books at the Internet Archive. Could you tell us whether these works remain in copyright, whether our short quotations are acceptable, and whether you would prefer that we remove the links to the scans?
+>
+> *[list: page — quotation — book, page]*
+>
+> With thanks, *[name, contact]*
+
+### Draft F — Publishers of other traditions' texts (only if the reviewer advises; not sent)
+
+> Subject: Brief quotation of *[text or translation]* in a free educational website
+>
+> Dear *[publisher]*,
+>
+> *Catholic Companion* is a free, non-commercial website that explains the Catholic faith and, for fairness, quotes other traditions' own sources briefly when describing their beliefs (one or two verses or sentences, attributed to *[translation]* and linked to your site). May we continue to do so, and is there a credit line you prefer?
+>
+> *[list: page — quotation — reference]*
+>
+> With thanks, *[name, contact]*

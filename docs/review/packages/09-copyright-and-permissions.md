@@ -1,0 +1,71 @@
+# Copyright and permissions review
+
+**Package for:** A copyright attorney or experienced permissions professional; the rights holders themselves for inquiries (the owner sends them).
+**Priority:** High (public release); not a beta blocker behind access control. **Items:** 16 (High 9; Medium 6; Low 1); 0 block a private beta. **Estimated time:** 4–8 hours (planning estimate only).
+**Status:** not started. This package is a request for review; it is not a review.
+**Content version:** the owner names the commit or date when sending this package; review that version (see `docs/review/feedback-process.md`).
+
+## About Catholic Companion
+
+**Catholic Companion** is a free, non-commercial website (not yet public) that explains the Catholic faith to newcomers and helps Catholics pray and live it: teaching topics, a Journey to Catholicism and OCIA companion, Faith & Life guidance for hard times, a Prayer Companion, the Daily Catholic Companion (formerly Today with Christ) (the day's liturgy and readings), a Liturgical Bible Study, novenas, seasonal journeys, an Examination of Conscience, Advanced Catholic Studies and a parish finder. It has no accounts, advertising or tracking. Much of the explanatory text was drafted with AI assistance and checked against cited sources by automated tools; **no qualified person has reviewed it yet**, and it claims no ecclesiastical approval. Your review is of the specific items listed below, not of the whole application.
+
+## Purpose of this review
+
+Confirm what may be reproduced, what must stay linked only, and which permissions to request; review the draft inquiries.
+
+**How to see each item:** the owner will give you either a private beta address or a local copy (`npm run build && npm start`, then `http://localhost:3000`). Each item lists its page route (for example `/topic/confession`) and, where useful, the source file in the project where the text lives. You do not need to read anything not listed.
+
+## Background for this package
+
+Start with `docs/permissions-inventory.md` ("F4A reconciliation" and the drafts A–F). Nothing has been sent.
+
+## Items to review (most severe first)
+
+| ID | Severity | Beta / public | What and where | Content to review | Question for you |
+|---|---|---|---|---|---|
+| 10.1 | High | No / Yes | Roman Missal people's responses (ICEL) (`content/topics/mass.ts`) | 41 Mass pages; /topic/mass-responses | Does our use fall within the policy? |
+| 10.2 | High | No / Yes | Vatican and LEV texts: documents, papal quotations (including Phase 6B homilies), Compendium prayers (`content/topics/prayer.ts`) | Throughout; /topic/our-father, /topic/hail-mary | Is short attributed quotation acceptable? Draft A |
+| 10.3 | High | No / Yes | Catechism quotations | Throughout | Does the notice meet the terms? |
+| 10.4 | High | No / Yes | Scripture | Throughout | Spot-check 20 paraphrases for closeness |
+| 10.5 | High | No / Yes | Archbishop Sheen's books (1936–1941) quoted and linked as Internet Archive scans; the held Vision Video recording | 6 pages; held list | Are they public domain? May we link the scans? |
+| 10.6 | High | No / Yes | Contemporary authors (Barron, Schmitz, Akin, Heschmeyer, Scalia and others) and Fr. Ripperger | Throughout | Is this fair use, or should we ask? Draft B |
+| 10.9 | High | No / Yes | OpenStreetMap parish data (ODbL), OpenFreeMap and OpenMapTiles | /find-a-parish | Is our attribution and dataset notice compliant? |
+| 10.11 | High | If the liturgical calendar is in the beta / Yes | Liturgical calendar facts (DL1B), as shown on `/liturgical-calendar`, `/today` and the homepage (DL2) | `content/liturgy/transcribed/`, `public/liturgy/` | Is the compilation acceptable as it is? Is the structure our own, rather than the USCCB's selection and arrangement? Should anything be removed (for example the votive-Mass phrases)? |
+| 10.12 | High | If the Prayer Companion is in the beta / Yes | Prayer texts (DL3): `content/prayers.ts`; record `docs/evidence/dl3-prayer-permissions.md` | 26 texts from the Baltimore Catechism (1885/1921), the Raccolta (1910) and Blessed Be God (1925, added in the DL3 closeout); short formulas; the texts linked rather than reproduced | Is each public-domain conclusion sound? Is the treatment of the Divine Mercy, St Michael, Creed and Liturgy of the Hours texts right? |
+| 10.7 | Medium | No / No (recommended) | Teresa of Calcutta's name and words (`content/topics/saints.ts`) | /topic/teresa-of-calcutta | Is this acceptable? Draft C |
+| 10.8 | Medium | No / No (recommended) | Other traditions' texts (Qur'an translations, LDS, Watchtower, OCA and others) | Debate sections; tradition pages | Acceptable? |
+| 10.10 | Medium | No / No (recommended) | Recordings and printable PDFs | 365 recordings; 4 guides | Confirm that linking needs no permission |
+| 10.13 | Medium | No / No (recommended) | Saint profiles (DL4): quotations in the 13 new profiles (Augustine's *Confessions* IX.11, Pilkington translation, 1876; Newman, *Meditations and Devotions*, 1893) and the external biography links (`docs/evidence/dl4-saint-links.json`) |  | Is each quotation public domain, and is linking (not copying) Vatican News, the Dicastery and vatican.va appropriate? |
+| 10.14 | Medium | No / No (recommended) | DL5 examinations: linked only (USCCB, Archdiocese of Washington and Diocese of Arlington brochure, Catholic Review, Jesuits); the public-domain Act of Contrition (Baltimore Catechism) reused |  | Is linking to each appropriate? |
+| 10.15 | Medium | No / No (recommended) | DL6B: links to St. Paul Center (Hahn), Word on Fire (Barron) and Catholic Productions (paid); the *Catena Aurea* on isidore.co (the Matthew and Mark pages state the 1842 Oxford translation; the Luke and John pages state no edition, but DL6C phrase-matching found their text in the Oxford 1843 and 1845 scans: Luke 28/40, John 21/40, control 0/40; `docs/evidence/dl6c-verification.md`) |  | Is linking appropriate? Is the isidore.co text of Luke and John the public-domain Oxford translation? |
+| 10.16 | Low | No / No (recommended) | DL7: eight novena texts and the USCCB litanies and antiphons, linked only (USCCB; Diocese of La Crosse; Archdiocese of Los Angeles; Marian Fathers; Society of the Little Flower; Claretians; Catholic Culture); no text copied (checked) |  | Is linking appropriate? Is any linked copy unauthorized? |
+
+**Common questions for every item:** Is anything stated as Church teaching that is only opinion? Is anything inaccurate, unfair, or likely to mislead someone in distress? What exact correction do you recommend?
+
+## Authoritative references
+
+Rights holders' published policies (USCCB NABRE and Catechism; ICEL; LEV); ODbL 1.0; U.S. public-domain rules by publication date and renewal.
+
+## Known limitations
+
+This project has no legal advice yet; nothing in the inventory is a legal conclusion.
+
+**How to record your review** (the full process is in `docs/review/feedback-process.md`; a reply by email or in a document is fine, and the owner transfers it):
+
+1. **You:** name, qualification relevant to this package, and any limits on what you can judge.
+2. **What you reviewed:** the package, the item IDs you covered (and any you did not), the content version (the commit or date the owner gave you), and the date of your review.
+3. **Item by item:**
+
+| Item ID | Decision (Approved / Approved with corrections / Not approved / Needs discussion / Outside my competence) | Finding (quote the passage) | Required correction (exact replacement text where possible) | Recommended improvement (optional) | Needs another specialist? Which? | Re-review needed after correction? |
+|---|---|---|---|---|---|---|
+| | | | | | | |
+
+4. **Limits of your approval:** anything your approval does not cover.
+
+"Approved with corrections" means the item may be used once the corrections are made exactly as written. Your review covers only the items and version you name; it is not an approval of the whole application.
+
+## If these items stay unresolved
+
+Unresolved rows marked as blocking prevent public distribution; link-only or removal are fallbacks for most rows.
+
+*Generated from `docs/review/register.md` by `scripts/review/build-register.mjs`; item wording comes from `docs/review-packages.md`.*

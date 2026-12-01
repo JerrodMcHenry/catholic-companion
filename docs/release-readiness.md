@@ -117,6 +117,49 @@ Evidence: `docs/evidence/dl9-integration.md`.
 
 **F3B status (2026-11-30):** the approved refinements are complete and awaiting the owner's approval (`docs/evidence/f3b-refinements.md`). They cover beginner wayfinding, F1-06, the Today menu, reading width, novena cards, search corrections, the two-level crisis support (provisional, review item 7.12; audit P0-1 stays open), parish messages, the map error, and the F1-13 Scripture link check (`npm run check:scripture`). Export: 14,420 files, 161.6 MB.
 
+**F4A status (2026-11-30):** review and permissions preparation is complete and awaiting the owner's approval. Prepared: the consolidated register (166 review items and 19 release blockers, prioritized by risk: 25 Critical; 26 items block a private beta and 108 block public release), ten reviewer-ready packages, the owner tracker, a proposed gating matrix (`docs/review/`), and the permissions reconciliation with drafts A–F (`docs/permissions-inventory.md`). **No review has taken place, nothing has been sent, and no blocker is closed.**
+
+**F3C update (2026-11-30):** item 7.14 (Faith & Life prompts that route emotional distress) was added to the clinical package, so the register now holds 167 items: 26 Critical; 27 block a private beta and 109 block public release. No prompt, destination or safety behavior was changed.
+
+**F3C status (2026-11-30, Checkpoint 5 complete; awaiting the owner's approval):** user-experience refinement of Home, Today, Discover, Faith & Life and the Rosary is complete (`docs/evidence/f3c-ux-audit.md`). Technical checks are clean: lint, typecheck, 103/103 unit tests, all 13 check suites, the build (540 routes), the static export (14,420 files, 162.0 MB) and automated accessibility (56 page views across 14 pages, light and dark, phone and desktop, clean; the regional Ascension heading issue fixed). The register adds 1.14 (the Rosary steps and the guided recordings) and 12.12 (human accessibility testing of the F3C changes): 169 items. **This is technical readiness only.** No theological, pastoral, clinical, liturgical, legal or human accessibility review has taken place; the eight guided Rosary recordings are source-verified, not content-reviewed; every P0 and P1 blocker above remains open.
+
+**F3D status (2026-12-01, Checkpoint 5 complete; awaiting the owner's approval; proposed feature-freeze baseline):**
+- **Done:** mission alignment, the homepage, the Daily Catholic Companion rename, the OCIA Companion (7 areas, 43 subjects), apologetics integration and the approved curriculum gaps (6 new topics).
+- **Technical results:**
+  - lint and typecheck clean; 103 of 103 unit tests; all 13 check suites pass;
+  - 546 routes; a 14,457-file, 165.8 MB static export within hosting limits;
+  - axe clean on 80 page views (20 pages);
+  - all 67 dynamic Bible Study anchors verified in the browser;
+  - a Daily Catholic Companion layout-shift defect fixed (CLS 0.27 → 0.004 on a slow phone);
+  - search corrections made for grief, the church building and *Why become Catholic?*.
+- **The register now holds 176 items:** new items include 2.19 *Why become Catholic?* (P0), 3.8 the OCIA rites (P0), 7.14 Faith & Life routing (P0-beta), 1.15, 2.20, 4.14, 3.6, 3.7 and 12.12.
+- **Technical readiness only.** No theological, pastoral, clinical, liturgical, canonical, legal or human accessibility review has taken place; every P0 and P1 blocker remains open. Evidence: `docs/evidence/f3d-checkpoint1.md` (Checkpoint 5).
+
+**F3D final closeout and feature freeze (2026-12-01; awaiting the owner's approval):**
+- **Crisis detection:** now covers first-person wishes not to be alive ("I wish I had died" and similar), with positive and negative regression cases. Keyword limits are documented, and **unresolved crisis-support concerns are private-beta blockers**.
+- **Search:** "Why do Catholics pray to Mary?" leads to the explanation.
+- **Documentation:** `docs/master-curriculum.md` is reconciled with the app.
+- **Freeze:** the baseline is in `docs/feature-freeze.md`; feature development is frozen.
+- **Unchanged:** no blocker was closed or downgraded.
+
+**F4B status (2026-12-01; qualified-review execution plan, awaiting the owner's approval):**
+- **Plan:** 13 review workstreams, reviewer qualifications, estimates and a sequence (`docs/review/README.md`).
+- **First parish review:** a proposed package for an OCIA director and a parish priest (`docs/review/parish-review-package.md`).
+- **Process:** feedback and correction (`docs/review/feedback-process.md`).
+- **Package forms** now record the content version, the scope, the limits of approval, referrals and re-review.
+- **Beta scope:** a proposed minimal private-beta scope (`docs/review/gating-matrix.md` §H).
+- **No reviewer has been contacted**, no review has taken place, and no item or blocker was closed or downgraded.
+
+**F5A status (2026-12-01; hosting and reviewer-preview planning, awaiting the owner's approval):**
+- **Release stages:** reviewer preview, private beta and public release are defined, with their gates (`docs/hosting-and-preview-plan.md`).
+- **Recommended hosting:** Cloudflare Pages Free with Access (one-time PIN), deployed by Direct Upload, because `public/parishes/` is not in Git. Expected cost: $0, plus an optional domain. Limits were checked on 2026-12-01; the export uses 72% of the 20,000-file cap.
+- **Privacy:** the data flows are documented, and the privacy notice draft now discloses the host and Access processing (`docs/privacy-notice-draft.md`).
+- **Review-process corrections:**
+  - 7.13 raised to P0-beta (28 items now block a beta; 112 block public release);
+  - labels and disclaimers never replace reviews or permissions;
+  - reviewer identities and correspondence are kept outside the repository (role codes only).
+- **Unchanged:** nothing deployed, no account created, and P0-4 and P0-6 remain open.
+
 **Remaining roadmap** (none started):
 
 | Milestone | Scope | Main inputs |
@@ -563,7 +606,7 @@ Replacing it with hashes is a P2 hardening item.
 - Tile requests to OpenFreeMap reveal the viewed area (its policy says access logs omit IP addresses).
 - Directions links send only the church's location.
 
-### Draft privacy notice (for the published site; based on actual behavior)
+### Draft privacy notice (superseded by `docs/privacy-notice-draft.md`, F5A, which adds the host and the preview login)
 
 > **Your privacy.** Catholic Companion has no accounts, no advertising, and no analytics, and it sets no cookies.
 > - **Saved topics** are stored only in your browser on this device; clearing your browser data removes them.
