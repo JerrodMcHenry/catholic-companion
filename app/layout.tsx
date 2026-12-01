@@ -89,6 +89,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <p lang="la" className="type-h3 text-ink">Ad Majorem Dei Gloriam</p>
           <p className="text-base text-ink-soft">For the greater glory of God.</p>
           {/* F3C: tighter spacing only; every notice is unchanged and stays on every page. */}
+          {/* F5C: the evaluation-version notice and the privacy link, once per page, in the footer's existing style. */}
+          <div className="mx-auto mt-5 max-w-2xl space-y-1.5 border-t border-line pt-4 text-sm leading-relaxed text-ink-soft">
+            <p className="font-semibold tracking-wider text-ink-soft uppercase">About this version</p>
+            <p>
+              Catholic Companion is an independent project currently undergoing qualified review. This evaluation version is
+              available to invited reviewers and is not an official publication of, or endorsed by, the Catholic Church. It is
+              designed to complement parish instruction, the guidance of clergy and spiritual directors, and professional care.
+            </p>
+            <p>
+              <Link href="/privacy" className="inline-flex min-h-11 items-center font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-accent">
+                Privacy
+              </Link>
+            </p>
+          </div>
           <div className="mx-auto mt-5 max-w-2xl space-y-1.5 border-t border-line pt-4 text-sm leading-relaxed text-ink-soft">
             <p className="font-semibold tracking-wider text-ink-soft uppercase">Sources and copyright</p>
             <p>
