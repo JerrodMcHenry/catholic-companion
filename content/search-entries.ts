@@ -66,6 +66,13 @@ export const searchCorrections: [href: string, phrases: string[], weight: number
   ["/topic/does-god-exist", ["Is God real?"], WEIGHT.alias],
   ["/topic/are-my-feelings-sinful", ["depressed depression feeling depressed feeling low low mood"], WEIGHT.keyword],
   ["/topic/does-god-still-love-me", ["depressed depression"], WEIGHT.keyword],
+  // F3D Checkpoint 5: a death in the family should reach the grief page first (it ranked below forgiveness), the
+  // church's furnishings the church-building page, and the plain question its page. Grief wording awaits clinical review (7.13).
+  ["/topic/coping-with-grief", ["died just died passed away mom died dad died mother died father died husband died wife died son died daughter died"], WEIGHT.context],
+  ["/topic/inside-a-catholic-church", ["tabernacle sanctuary lamp ambo baptismal font confessional"], WEIGHT.alias],
+  ["/topic/why-become-catholic", ["why should I become Catholic"], WEIGHT.alias],
+  // F3D closeout: questions about praying to Mary first reach the explanation, then the Marian prayers.
+  ["/topic/why-honor-mary", ["why do Catholics pray to Mary; praying to Mary; pray to Mary"], WEIGHT.alias],
 ];
 
 export function searchEntries(): SearchEntry[] {
@@ -205,7 +212,7 @@ export function searchEntries(): SearchEntry[] {
     ],
   });
   for (const c of prayerCollections) {
-    const titles = [...new Set(c.sections.flatMap((s) => s.blocks.flatMap((b) => (b.kind === "prayers" ? b.ids.map((id) => prayers[id].title) : []))))];
+    const titles = [...new Set(c.sections.flatMap((s) => s.blocks.flatMap((b) => (b.kind === "prayers" ? b.ids.map((id) => prayers[id].title) : b.kind === "rosary-steps" ? b.steps.flatMap((x) => (x.prayers ?? []).map((id) => prayers[id].title)) : []))))];
     entries.push({
       kind: "category",
       title: c.title,
@@ -223,16 +230,16 @@ export function searchEntries(): SearchEntry[] {
     });
   }
 
-  // Today with Christ and the Liturgical Calendar (DL2): one entry each, never one per date.
+  // The Daily Catholic Companion (formerly Today with Christ) and the Liturgical Calendar (DL2): one entry each, never one per date.
   entries.push({
     kind: "category",
-    title: "Today with Christ",
+    title: "Daily Catholic Companion",
     href: "/today",
     label: "Daily",
     description: "Today's celebration, saint and Mass readings, with prayer for the morning, the day and the evening.",
     fields: [
-      ["Today with Christ", WEIGHT.title],
-      ["today; daily Mass readings; today's Mass readings; today's readings; readings for today; daily readings; today's Gospel; Gospel of the day; daily Gospel; daily Gospel reflection; morning prayer; evening prayer; night prayer; Catholic daily prayer; daily prayer; pray today; daily devotion; Sunday readings; this Sunday's readings; saint of the day; today's saint; saint for today; feast day today", WEIGHT.alias],
+      ["Daily Catholic Companion", WEIGHT.title],
+      ["Today with Christ; today; daily Mass readings; today's Mass readings; today's readings; readings for today; daily readings; today's Gospel; Gospel of the day; daily Gospel; daily Gospel reflection; morning prayer; evening prayer; night prayer; Catholic daily prayer; daily prayer; pray today; daily devotion; Sunday readings; this Sunday's readings; saint of the day; today's saint; saint for today; feast day today", WEIGHT.alias],
       ["morning with God walking with God evening with God Bible study liturgical season saint of the day", WEIGHT.summary],
     ],
   });

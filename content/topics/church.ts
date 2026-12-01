@@ -221,7 +221,7 @@ export const church: Topic[] = [
       documents: ["unitatis-redintegratio", "joint-declaration-justification", "ut-unum-sint"],
     },
     resources: ["ca-are-catholics-christian", "westminster-confession", "video-schmitz-all-churches-same", "video-schmitz-why-be-catholic"],
-    related: ["are-catholics-christians", "sola-scriptura", "already-baptized", "catholic-and-orthodox-differences", "did-jesus-found-a-church"],
+    related: ["are-catholics-christians", "sola-scriptura", "already-baptized", "catholic-and-orthodox-differences", "did-jesus-found-a-church", "why-become-catholic"],
   },
   {
     slug: "catholic-and-orthodox-differences",

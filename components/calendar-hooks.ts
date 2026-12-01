@@ -2,23 +2,13 @@
 
 // Calendar hooks shared by the date-aware islands (F2: one copy instead of one per module). Both read the calendar
 // through lib/liturgical-day.ts, which fetches each year file once per page and caches it; no date logic here.
-import { useEffect, useState } from "react";
 import { journeyFor, type JourneyId } from "@/lib/journeys";
-import { loadYear, type CalendarDay, type CalendarYear } from "@/lib/liturgical-day";
-import { useDay, useToday } from "@/components/today-card";
+import type { CalendarDay, CalendarYear } from "@/lib/liturgical-day";
+import { useDay, useToday, useYear } from "@/components/today-card";
 
-/** The calendar year containing `iso`: undefined while loading, null when it is unavailable or unsupported. */
-export function useYear(iso: string | null): CalendarYear | null | undefined {
-  const y = iso ? Number(iso.slice(0, 4)) : null;
-  const [state, setState] = useState<{ y: number; data: CalendarYear | null } | null>(null);
-  useEffect(() => {
-    if (!y) return;
-    let live = true;
-    loadYear(y).then((data) => live && setState({ y, data }), () => live && setState({ y, data: null }));
-    return () => { live = false; };
-  }, [y]);
-  return state?.y === y ? state.data : undefined;
-}
+// useYear lives with useToday and useDay (components/today-card.tsx, F3C) so the homepage card can use it without
+// loading the journeys; re-exported here for the existing islands.
+export { useYear };
 
 export type CurrentJourney =
   | { state: "loading" }

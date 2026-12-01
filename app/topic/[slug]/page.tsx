@@ -7,7 +7,7 @@ import { SaveButton } from "@/components/save-button";
 import { ProfileFacts, ProfileLessons, ProfilePeople, YoungMartyrNote } from "@/components/profile";
 import { Segments } from "@/components/segments";
 import { EXAMINATION_HREF, examinationTopics } from "@/content/examination";
-import { cite, getCategory, getTopic, massNeighbors, massSections, resourcesFor, topics, topicsFor } from "@/content";
+import { cite, commonArguments, getCategory, getTopic, massNeighbors, massSections, resourcesFor, topics, topicsFor } from "@/content";
 
 export const dynamicParams = false; // Unknown topics are a 404.
 
@@ -21,6 +21,12 @@ export async function generateMetadata({ params }: PageProps<"/topic/[slug]">): 
 }
 
 const MASS_HUB = "what-happens-at-mass";
+
+// F3D: the objection each apologetics page answers (from the Common Questions list), so a doctrine page can show its
+// related objections under their own label. The abuse question is left out of this automatic list for pastoral
+// reasons; it stays on /apologetics and its own page.
+const objectionFor = new Map<string, string>();
+for (const g of commonArguments) for (const i of g.items) if (!objectionFor.has(i.slug) && !/abuse/i.test(i.claim)) objectionFor.set(i.slug, i.claim);
 
 const refLink =
   "inline-flex min-h-11 items-center rounded-full border border-line bg-card px-4 font-medium text-accent hover:border-gold";
@@ -50,7 +56,13 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
   const fathers = topic.debate?.fathers;
   const massStep = massNeighbors(topic.slug);
   // Skip related questions already offered as the previous or next part of the Mass.
-  const related = topicsFor(topic.related).filter((t) => t !== massStep?.previous && t !== massStep?.next);
+  const relatedAll = topicsFor(topic.related).filter((t) => t !== massStep?.previous && t !== massStep?.next);
+  // Doctrine pages show related objections under their own label: related pages written to answer an objection (an
+  // apologetics page with a Catholic response, `debate`). Not on Faith & Life pages, crisis-support pages, saint
+  // profiles or seasonal pages, where a feast or a comfort is meant rather than an argument.
+  const labelObjections = category.pillar !== "life" && !topic.support && !topic.profile && topic.category !== "church-year";
+  const objections = labelObjections ? relatedAll.filter((t) => objectionFor.has(t.slug) && t.debate && t.slug !== topic.slug) : [];
+  const related = relatedAll.filter((t) => !objections.includes(t));
   // Videos and audio get their own Watch & Learn section; everything else stays in Recommended resources.
   const isMedia = (type: string) => type === "video" || type === "podcast";
   const media = resourcesFor(topic.resources).filter((r) => isMedia(r.type));
@@ -252,6 +264,19 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
             </li>
           </ul>
         </nav>
+      )}
+
+      {objections.length > 0 && (
+        <section aria-labelledby="related-objections" className="mt-12">
+          <SectionTitle id="related-objections">{topic.debate ? "More common questions and objections" : "Common questions and objections"}</SectionTitle>
+          <ul className="space-y-3">
+            {objections.map((o) => (
+              <li key={o.slug}>
+                <CardLink href={`/topic/${o.slug}`} title={o.question} description={`Answers the objection: “${objectionFor.get(o.slug)}”`} />
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       {related.length > 0 && (

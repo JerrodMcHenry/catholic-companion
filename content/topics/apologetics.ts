@@ -386,7 +386,7 @@ export const apologeticsTopics: Topic[] = [
       documents: ["lumen-gentium", "unitatis-redintegratio"],
     },
     resources: ["ca-what-catholics-believe-about-the-pope", "catholicculture-church-not-christ", "video-schmitz-why-be-catholic"],
-    related: ["what-is-the-church", "peter-the-rock", "apostolic-succession", "catholic-and-protestant-differences"],
+    related: ["what-is-the-church", "peter-the-rock", "apostolic-succession", "catholic-and-protestant-differences", "why-become-catholic"],
     debate: {
       catholicPosition: {
         summary:

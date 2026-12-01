@@ -1,4 +1,4 @@
-// Today with Christ (DL2): which existing content the Today page and homepage card offer. Nothing here is new
+// The Daily Catholic Companion (DL2; formerly Today with Christ): which existing content the Today page and homepage card offer. Nothing here is new
 // content; every entry points to an existing topic or registry resource, checked by scripts/checks/today.mjs.
 // Saint of the Day (DL4) adds the saint lists below. Later milestones (Examination, Bible Study, Novenas, Journeys) will add their
 // own entries here when they exist.
@@ -52,7 +52,6 @@ export const todaySections = {
   walking: { topics: ["virtues"], resources: ["video-schmitz-praying-busy"] },
   evening: { topics: ["thanking-god-for-blessings"], resources: [] as string[] },
   study: { topics: ["how-to-read-the-bible", "where-to-start-reading-the-bible"], resources: ["lectionary-overview"] },
-  live: { topics: ["what-happens-at-mass", "how-to-go-to-confession", "how-to-pray", "finding-a-parish"] },
 };
 
 /** Prayer Companion (DL3): one prayer shown on Today itself, and the collections each part links to. */

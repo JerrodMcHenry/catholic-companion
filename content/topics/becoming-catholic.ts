@@ -50,7 +50,7 @@ export const becomingCatholic: Topic[] = [
       documents: ["usccb-ocia"],
     },
     resources: ["ca-ocia-guide", "video-schmitz-why-be-catholic-rules", "video-where-do-i-start", "ascension-become-catholic", "video-cc-become-catholic-faq", "video-springfield-confirmation-sponsor"],
-    related: ["what-is-ocia", "catechumen-or-candidate", "finding-a-parish", "what-happens-at-mass", "returning-to-the-church"],
+    related: ["what-is-ocia", "catechumen-or-candidate", "finding-a-parish", "what-happens-at-mass", "returning-to-the-church", "sponsors-and-godparents", "why-become-catholic"],
   },
   {
     slug: "what-is-ocia",
@@ -80,21 +80,22 @@ export const becomingCatholic: Topic[] = [
       documents: ["usccb-nscia", "canon-law-catechumens", "usccb-ocia"],
     },
     resources: ["ca-ocia-guide", "ascension-become-catholic", "video-where-do-i-start", "video-bith-how-become-catholic", "video-cc-become-catholic-older-child"],
-    related: ["stages-of-ocia", "catechumen-or-candidate", "how-to-become-catholic", "finding-a-parish"],
+    related: ["stages-of-ocia", "catechumen-or-candidate", "how-to-become-catholic", "finding-a-parish", "why-become-catholic"],
   },
   {
     slug: "stages-of-ocia",
     title: "The Stages of OCIA",
     question: "What are the stages of OCIA?",
-    alsoKnownAs: ["Precatechumenate", "Catechumenate", "Purification and Enlightenment", "Rite of Acceptance", "Rite of Election"],
+    alsoKnownAs: ["Precatechumenate", "Catechumenate", "Purification and Enlightenment", "Rite of Acceptance", "Rite of Sending", "Rite of Election"],
     category: "becoming-catholic",
-    keywords: ["stages of OCIA", "periods of OCIA", "inquiry", "precatechumenate", "catechumenate", "rite of acceptance", "rite of welcoming", "rite of election", "call to continuing conversion", "scrutinies", "Lent", "Easter Vigil", "mystagogy", "neophyte", "book of the elect"],
+    keywords: ["stages of OCIA", "periods of OCIA", "inquiry", "precatechumenate", "catechumenate", "rite of acceptance", "rite of entrance", "rite of welcoming", "rite of sending", "rite of election", "call to continuing conversion", "scrutinies", "Lent", "Easter Vigil", "mystagogy", "neophyte", "book of the elect"],
     summary:
       "OCIA has four periods, each marked by a liturgical step: a time of inquiry and first evangelization; the catechumenate, a longer time of formation; a time of purification and enlightenment, usually during Lent; and mystagogy, the time after the sacraments are received. The steps between them include the Rite of Acceptance, the Rite of Election, and the celebration of the sacraments, usually at the Easter Vigil.",
     explanation: [
       "1. Evangelization and precatechumenate (inquiry): through Scripture, prayer, and conversation, inquirers come to know Jesus Christ (National Statutes, Norm 1). There is no fixed length. It ends when someone is ready to take the first public step.",
-      "Rite of Acceptance: the unbaptized are received as catechumens, and their names are written in a register (canon 788 §1). Catechetical guides describe a parallel Rite of Welcoming for baptized candidates.",
+      "Rite of Acceptance: the unbaptized are received as catechumens, and their names are written in a register (canon 788 §1). The U.S. bishops' OCIA page now calls this first step the Rite for Entrance into the Order of Catechumens [cite:usccb-ocia]. Catechetical guides describe a parallel Rite of Welcoming for baptized candidates.",
       "2. Catechumenate: a time of formation in the whole Christian life (CCC 1248). Catechumens are already joined to the Church in a special way (canon 206), take part in the Liturgy of the Word, and are often dismissed after the homily to reflect on the readings (National Statutes, Norms 8, 10).",
+      "Rite of Sending: before the Rite of Election, many U.S. parishes celebrate an optional rite in which the parish community sends its catechumens, with their godparents, to the bishop. Not every parish celebrates it, and this app has not been able to consult the ritual book that gives its form; your parish will explain whether and how it is celebrated.",
       "Rite of Election: usually on the First Sunday of Lent, the bishop chooses the catechumens for the sacraments, and they enroll their names in the Book of the Elect (National Statutes, Norm 15). From then on they are called the elect. Baptized candidates are recognized at a parallel Call to Continuing Conversion, according to catechetical guides.",
       "3. Purification and enlightenment: Lent becomes a time of prayer and conversion. On the Third, Fourth, and Fifth Sundays of Lent, the elect celebrate the Scrutinies, rites of healing and strengthening. The U.S. bishops encourage the elect to keep the paschal fast through Holy Saturday (Norm 12).",
       "Sacraments of initiation: the elect receive Baptism, Confirmation, and the Eucharist together, normally at the Easter Vigil (CCC 1233; canon 866).",
@@ -109,7 +110,7 @@ export const becomingCatholic: Topic[] = [
       documents: ["usccb-nscia", "canon-law-catechumens", "canon-law-sacraments"],
     },
     resources: ["ascension-become-catholic", "ca-ocia-guide", "video-cc-become-catholic-unbaptized", "video-san-antonio-scrutinies"],
-    related: ["what-is-ocia", "catechumen-or-candidate", "baptism", "confirmation"],
+    related: ["what-is-ocia", "catechumen-or-candidate", "sponsors-and-godparents", "baptism", "confirmation"],
   },
   {
     slug: "catechumen-or-candidate",
@@ -138,7 +139,7 @@ export const becomingCatholic: Topic[] = [
       documents: ["usccb-nscia", "canon-law-catechumens", "canon-law-sacraments"],
     },
     resources: ["ca-ocia-guide", "ascension-become-catholic", "video-helena-catechumens-candidates", "video-cc-become-catholic-unbaptized", "video-cc-become-catholic-already-baptized"],
-    related: ["already-baptized", "stages-of-ocia", "what-is-ocia", "baptism", "perpetua-and-felicity"],
+    related: ["already-baptized", "stages-of-ocia", "what-is-ocia", "baptism", "perpetua-and-felicity", "sponsors-and-godparents"],
   },
   {
     slug: "already-baptized",
@@ -343,6 +344,81 @@ export const becomingCatholic: Topic[] = [
       documents: ["usccb-nscia"],
     },
     resources: ["usccb-ocia", "ca-focus-first-year-catholic", "video-schmitz-why-be-catholic-rules", "video-schmitz-master-basics"],
-    related: ["stages-of-ocia", "why-go-to-mass-on-sunday", "how-to-pray", "finding-a-parish", "how-to-go-to-confession"],
+    related: ["stages-of-ocia", "why-go-to-mass-on-sunday", "how-to-pray", "finding-a-parish", "how-to-go-to-confession", "serving-in-your-parish"],
+  },
+  // F3D Checkpoint 4 (2026-12-01): the practical role of sponsors and godparents. Sources checked on 2026-12-01:
+  // canons 872–874, 892–893 (vatican.va); CCC 1255, 1311; the U.S. bishops' OCIA page (godparents chosen before the
+  // Rite of Election); National Statutes for the Christian Initiation of Adults (2024), Norm 16. Awaiting OCIA and canonical review.
+  {
+    slug: "sponsors-and-godparents",
+    title: "Sponsors and Godparents",
+    question: "What does a sponsor or godparent do?",
+    alsoKnownAs: ["OCIA sponsor", "Godparent for an adult", "Confirmation sponsor"],
+    category: "becoming-catholic",
+    keywords: ["sponsor", "godparent", "godmother", "godfather", "OCIA sponsor", "RCIA sponsor", "Confirmation sponsor", "who can be my sponsor", "sponsor requirements", "what does a sponsor do", "Christian witness"],
+    summary:
+      "A sponsor or godparent is a practicing Catholic who walks with you as you prepare to become Catholic: praying for you, encouraging you, answering questions and showing what Catholic life looks like. An unbaptized adult chooses a godparent, who stands with them at the Rite of Election and at Baptism; a baptized candidate has a sponsor, especially for Confirmation. Church law sets basic requirements, and your parish will explain its own practice.",
+    explanation: [
+      "Why: Church law asks that, as far as possible, an adult being baptized has a sponsor who assists in Christian initiation and helps the newly baptized live a Christian life (canon 872). The Catechism calls this a true service of the Church (CCC 1255).",
+      "Godparents for catechumens: before the Rite of Election, a catechumen may choose one or two godparents, who accompany them on the day of Election, at the sacraments of initiation and during mystagogy [cite:usccb-ocia]. There may be one godparent, or two, one man and one woman (canon 873). Parishes often also speak of a sponsor who accompanies a catechumen from the first public step; it may be the same person, and your parish will explain how it uses these words.",
+      "Sponsors for baptized candidates: someone already baptized is not baptized again, but has a sponsor for Confirmation (canon 892), and sponsors are recorded when a candidate is received into full communion (National Statutes, Norm 16). Where possible, it is fitting that a Confirmation sponsor also be a baptismal godparent (CCC 1311; canon 893).",
+      "Who can be one: Church law asks that a sponsor be chosen by you and able and willing to do it; be at least sixteen, unless the bishop sets another age or an exception is made; be a Catholic who has been confirmed and has received the Eucharist and who leads a life of faith in keeping with the role; not be under a canonical penalty; and not be your parent (canon 874 §1). A baptized Christian of another church may stand as a Christian witness alongside a Catholic sponsor (canon 874 §2). Your parish or diocese may add its own expectations.",
+      "What a good sponsor does: prays for you, comes with you to the rites, is available to talk about faith and about the questions that come up, goes to Mass with you when possible, introduces you to parish life, and shows by example what living as a Catholic looks like. There is no fixed schedule; agree together on what is realistic.",
+      "Things to talk about together: how your sponsor came to faith; how they pray; what they find hard; how they prepare for Confession and Communion; and how the parish can become home for you.",
+      "After initiation: the relationship continues. A godparent or sponsor keeps helping the newly initiated to live a Christian life (canon 872), through prayer, friendship and example.",
+    ],
+    teaching: {
+      catechism: [
+        { paragraphs: "1255", url: ccc("__P3K") },
+        { paragraphs: "1311", url: ccc("__P3T") },
+      ],
+      scripture: [{ passage: "Acts 8:26–39", url: bible("acts/8") }],
+      documents: ["usccb-ocia", "usccb-nscia", "canon-law-sacraments"],
+    },
+    resources: ["video-springfield-confirmation-sponsor"],
+    related: ["how-to-become-catholic", "catechumen-or-candidate", "stages-of-ocia", "baptism", "confirmation", "already-baptized"],
+  },
+  // F3D Checkpoint 4: the positive Catholic case, in eight parts, linking the pages that develop each. Sources checked on
+  // 2026-12-01: CCC 77, 816, 819, 838, 1324; Lumen Gentium 8; Unitatis Redintegratio 3, 15 (vatican.va). It states the
+  // Church's own teaching about other Christians, including their real communion with the Church and the elements of
+  // sanctification found among them. Awaiting theological review and the fairness review (release item P1-9).
+  {
+    slug: "why-become-catholic",
+    title: "Why Become Catholic?",
+    question: "Why become Catholic?",
+    alsoKnownAs: ["The case for the Catholic Church", "Why the Catholic Church?"],
+    category: "becoming-catholic",
+    keywords: ["why become Catholic", "why be Catholic", "reasons to become Catholic", "why the Catholic Church", "is the Catholic Church the true Church", "fullness of the faith", "why not just be Christian", "should I become Catholic", "case for Catholicism"],
+    summary:
+      "Becoming Catholic begins with Jesus Christ. Catholics believe he founded one Church on the apostles, which continues today in the Catholic Church, led by the bishops in communion with Peter's successor, and that in her is found the fullness of the means of salvation: the whole faith handed on in Scripture and Tradition, the seven sacraments, above all the Eucharist, and communion with believers across the world and the centuries. The Church also teaches that other baptized Christians are truly brothers and sisters in Christ, and that much that is true and holy is found among them.",
+    explanation: [
+      "1. Encountering Jesus Christ: the reason to become Catholic is not an institution but a person. Jesus calls himself the way, the truth and the life (John 14:6), and the Church exists to bring people to him. See “Who is Jesus?”.",
+      "2. The Church Christ established: Jesus gathered disciples, chose the Twelve and gave Peter a particular role (Matthew 16:18–19). The Catholic Church teaches that the one Church of Christ “subsists in” the Catholic Church, governed by Peter's successor and the bishops in communion with him (CCC 816; Lumen Gentium 8). See “Did Jesus found a Church?” and “Did Jesus make Peter the leader of the apostles?”.",
+      "3. The apostles and their successors: “the apostles left bishops as their successors,” so that the full and living Gospel would be preserved in the Church (CCC 77). See “What is apostolic succession?”.",
+      "4. Scripture and Tradition: Catholics receive the Bible as God's word, together with the living Tradition through which the apostles' teaching is handed on, and it was within the Church that the canon of Scripture was recognized. See “What is Sacred Tradition?”, “Is the Bible the only authority?” and “Why do Catholic Bibles have more books?”.",
+      "5. Historical continuity: early Christians already wrote of “the Catholic Church” gathered around the bishop and the Eucharist; St. Ignatius of Antioch, early in the second century, is among the first known to use the phrase [cite:ignatius-smyrnaeans]. See “What was the early Church like?” and “Who are the Church Fathers?”.",
+      "6. The Eucharist and the sacraments: Catholics believe that the Eucharist is truly Christ's Body and Blood, “the source and summit of the Christian life” (CCC 1324; John 6:51–58), and that Christ acts in all seven sacraments. See “What is the Real Presence of Jesus in the Eucharist?”.",
+      "7. Communion with the universal Church: to be Catholic is to belong to one family of faith across nations and centuries, united in one faith, the same sacraments and the communion of the bishops with the Pope, as Jesus prayed that his disciples might be one (John 17:20–21).",
+      "8. Holiness and eternal life: the Church exists so that people may become saints and share God's life forever. Salvation is God's free gift of grace, received in faith and Baptism and lived out in love. See “How are we saved?” and “Are we saved by faith or by works?”.",
+      "Other Christians: the Church teaches that those who believe in Christ and are properly baptized are in a real, though imperfect, communion with the Catholic Church (CCC 838), and are rightly called Christians and brothers and sisters [cite:unitatis-redintegratio]. Many elements of sanctification and truth, such as the written Word of God and the life of grace, are found outside her visible structure, and the Spirit of Christ uses other Churches and communities as means of salvation (CCC 819). With the Orthodox Churches, which have true sacraments and apostolic succession, communion is so profound that it lacks little (CCC 838).",
+      "The fullness of the means of salvation: the Second Vatican Council teaches that it is through Christ's Catholic Church, “the all-embracing means of salvation,” that the fullness of the means of salvation can be received (Unitatis Redintegratio 3). This is a claim about what Christ entrusted to his Church, not a judgment about anyone's personal faith or holiness.",
+      "Taking your time: becoming Catholic is a free decision of faith. Ask questions, read, pray, and talk with a priest or your parish's OCIA team; asking does not commit you to anything.",
+    ],
+    teaching: {
+      catechism: [
+        { paragraphs: "77", url: ccc("__PK") },
+        { paragraphs: "816, 819, 838", url: ccc("__P29") },
+        { paragraphs: "1324", url: ccc("__P3X") },
+      ],
+      scripture: [
+        { passage: "John 14:6", url: bible("john/14") },
+        { passage: "Matthew 16:18–19", url: bible("matthew/16") },
+        { passage: "John 6:51–58", url: bible("john/6") },
+        { passage: "John 17:20–21", url: bible("john/17") },
+      ],
+      documents: ["lumen-gentium", "unitatis-redintegratio"],
+    },
+    resources: ["video-schmitz-why-be-catholic", "video-schmitz-why-be-catholic-rules"],
+    related: ["did-jesus-found-a-church", "peter-the-rock", "apostolic-succession", "what-is-sacred-tradition", "sola-scriptura", "catholic-bible-books", "early-church", "real-presence", "how-are-we-saved", "faith-and-works", "are-catholics-christians", "catholic-and-protestant-differences", "catholic-and-orthodox-differences"],
   },
 ];

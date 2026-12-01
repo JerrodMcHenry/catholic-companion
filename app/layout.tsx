@@ -82,13 +82,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 pt-8 sm:px-6 sm:pt-12">
           {children}
         </main>
-        <footer className="mx-auto w-full max-w-3xl px-4 pt-12 pb-28 text-center sm:px-6 lg:pb-12">
+        <footer className="mx-auto w-full max-w-3xl px-4 pt-10 pb-28 text-center sm:px-6 lg:pb-10">
           <span aria-hidden="true" className="text-2xl text-accent">
             ✠
           </span>
           <p lang="la" className="type-h3 text-ink">Ad Majorem Dei Gloriam</p>
           <p className="text-base text-ink-soft">For the greater glory of God.</p>
-          <div className="mx-auto mt-8 max-w-xl space-y-2 border-t border-line pt-6 text-sm leading-relaxed text-ink-soft">
+          {/* F3C: tighter spacing only; every notice is unchanged and stays on every page. */}
+          <div className="mx-auto mt-5 max-w-2xl space-y-1.5 border-t border-line pt-4 text-sm leading-relaxed text-ink-soft">
             <p className="font-semibold tracking-wider text-ink-soft uppercase">Sources and copyright</p>
             <p>
               Scripture passages are explained in our own words; Scripture links lead to the New American Bible, Revised Edition on the

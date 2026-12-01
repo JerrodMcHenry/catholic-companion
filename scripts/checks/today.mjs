@@ -1,4 +1,4 @@
-// Today with Christ regression check (DL2). npm run check:today
+// Daily Catholic Companion regression check (DL2; called Today with Christ until F3D). npm run check:today
 // Content: every topic, resource and saint profile Today offers exists, and none is a held recording.
 // Navigation: Today is a destination; Live the Faith remains reachable from Today. Search: the daily queries reach
 // Today and the calendar. Privacy: the Today code stores nothing and asks for no permission. Payload: the homepage
@@ -55,7 +55,7 @@ const entries = searchEntries();
 ok(entries.filter((e) => e.href === "/today").length === 1 && entries.filter((e) => e.href === "/liturgical-calendar").length === 1, "search: one entry each for Today and the calendar");
 ok(!entries.some((e) => /liturgical-calendar\?date=|\/today\?/.test(e.href)), "search: no per-date entries");
 const index = buildIndex(entries);
-for (const [q, href] of [["daily Mass readings", "/today"], ["today's Gospel", "/today"], ["liturgical calendar", "/liturgical-calendar"], ["Today with Christ", "/today"], ["morning prayer", "/today"], ["evening prayer", "/today"], ["Catholic daily prayer", "/today"]])
+for (const [q, href] of [["daily Mass readings", "/today"], ["today's Gospel", "/today"], ["liturgical calendar", "/liturgical-calendar"], ["Today with Christ", "/today"], ["Daily Catholic Companion", "/today"], ["morning prayer", "/today"], ["evening prayer", "/today"], ["Catholic daily prayer", "/today"]])
   ok(search(index, q).slice(0, 3).some((r) => r.entry.href === href), `search "${q}" should reach ${href} in the top three`);
 
 // Payload, after a build: the homepage's scripts carry no calendar page code and no annual data.
@@ -137,12 +137,21 @@ ok(missing.kind === "reflection" && !missing.calendar, "missing calendar data: a
 const todayTsx = readFileSync(`${R}/components/today.tsx`, "utf8");
 ok(/Saint for reflection/.test(todayTsx) && /Not today\\u2019s liturgical celebration/.test(todayTsx), "the reflection saint is labelled as not today's celebration");
 ok(/Optional memorial today/.test(todayTsx) && /Celebrated today/.test(todayTsx), "official and optional celebrations are labelled");
-ok(todayPage.includes("<TodaySaint") && todayPage.indexOf("<TodaySaint") > todayPage.indexOf('id="walking"') && todayPage.indexOf("<TodaySaint") < todayPage.indexOf('id="evening"'), "Saint of the day sits in Walking with God");
+// F3C order: celebration, Scripture, prayer (morning, through the day, evening), Rosary, saint, season, Sunday, Live the Faith.
+const order = ['<TodayHeader', 'id="readings"', 'id="morning"', 'id="walking"', 'id="evening"', 'id="rosary"', "<TodaySaint", 'id="season"', 'id="study"', 'id="live"'].map((s) => todayPage.indexOf(s));
+ok(order.every((i, k) => i > 0 && (k === 0 || order[k - 1] < i)), `Today sections in the F3C order: ${order}`);
+// The day's Rosary comes from the one weekday rule (lib/rosary.ts), shared with the homepage card and the Rosary page.
+for (const f of ["components/today.tsx", "components/today-card.tsx", "components/prayer-today.tsx"]) ok(readFileSync(`${R}/${f}`, "utf8").includes("rosaryFor("), `${f} should use lib/rosary.ts`);
+// A novena is offered only from the calendar's nine days (novenasOn), never as the reader's progress.
+for (const f of ["components/today-card.tsx", "components/today-seasonal.tsx"]) {
+  const s = readFileSync(`${R}/${f}`, "utf8");
+  ok(s.includes("novenasOn(") && !/localStorage|sessionStorage|you(.ve| have) (started|completed|finished)|your progress/i.test(s), `${f}: novena from the calendar only, with no progress`);
+}
 ok(!/TodaySaint|saint/i.test(readFileSync(`${R}/components/today-card.tsx`, "utf8")), "the homepage Today card is unchanged (no saint)");
 ok(entries.filter((e) => e.href.startsWith("/saint")).length === 0, "no saint-of-the-day route or per-date search entries");
 for (const [q, href] of [["saint of the day", "/today"], ["today's saint", "/today"]]) ok(search(index, q).slice(0, 3).some((r) => r.entry.href === href), `search "${q}" should reach ${href}`);
 console.log(`Saint of the Day across ${dates} dates: ${Object.entries(counts).map(([k, v]) => `${k} ${v}`).join(", ")}`);
 
-console.log(problems.length ? problems.join("\n") : "Today with Christ checks passed");
-console.log(`${checks - problems.length}/${checks} Today with Christ checks passed`);
+console.log(problems.length ? problems.join("\n") : "Daily Catholic Companion checks passed");
+console.log(`${checks - problems.length}/${checks} Daily Catholic Companion checks passed`);
 if (problems.length) process.exit(1);

@@ -340,4 +340,73 @@ export const mass: Topic[] = [
     resources: ["video-springfield-receiving-communion", "video-veym-receive-communion"],
     related: ["who-can-receive-communion", "real-presence", "mass-gestures", "first-time-at-mass"],
   },
+  // F3D Checkpoint 4 (2026-12-01): the church building, for the OCIA subject "Church tour and sacred spaces".
+  // Sources checked on 2026-12-01: CCC 1159–1162, 1179–1186, 2132 (vatican.va); GIRM 274–275, 288–318 (USCCB);
+  // canons 858, 938, 940, 964, 1188 (vatican.va). Awaiting liturgical review (docs/review-packages.md, 4.x).
+  {
+    slug: "inside-a-catholic-church",
+    title: "Inside a Catholic Church",
+    question: "What's inside a Catholic church, and what does it mean?",
+    alsoKnownAs: ["Sacred spaces", "Church building", "Church tour"],
+    category: "mass",
+    keywords: ["church building", "inside a Catholic church", "church tour", "sacred space", "sanctuary", "nave", "altar", "ambo", "lectern", "tabernacle", "sanctuary lamp", "red candle", "crucifix", "baptismal font", "holy water font", "confessional", "statues", "images", "genuflect", "bow", "what is the red light in church"],
+    summary:
+      "A Catholic church is built for the Mass. At its heart is the sanctuary, with the altar, where the sacrifice of Christ is made present, and the ambo, where God's word is proclaimed. The tabernacle, with a lamp burning beside it, holds the Eucharist; the font recalls Baptism; the confessional is a place of forgiveness. Images of Christ, Mary and the saints remind us that we worship with the whole Church.",
+    explanation: [
+      "Why churches matter: a church is more than a meeting place. It signifies the Church living in that place, “the dwelling of God with men” (CCC 1180). Crossing its threshold is a sign of passing from a world wounded by sin to the new life to which God calls everyone (CCC 1186).",
+      "The nave and the sanctuary: the nave is where the people gather, arranged so they can follow and take part in the celebration (General Instruction of the Roman Missal 311). The sanctuary, usually raised or set apart, is where the altar stands, the word of God is proclaimed, and the priest, deacon and other ministers serve (General Instruction 295).",
+      "The altar: the center of the church. On it the sacrifice of the Cross is made present under sacramental signs, and it is also the table of the Lord to which God's people are invited (CCC 1182; General Instruction 296). A fixed altar is desired as a sign of Christ, the living stone (General Instruction 298; 1 Peter 2:4). The ministers make a deep bow to the altar (General Instruction 275).",
+      "The crucifix: a cross with the figure of Christ crucified stands on or near the altar, clearly visible, to call to mind the Lord's saving Passion (General Instruction 308).",
+      "The ambo and the chair: the ambo is the place from which the readings are proclaimed, a sign of the dignity of God's word (CCC 1184; General Instruction 309). The priest's chair expresses his task of presiding and leading prayer (General Instruction 310).",
+      "The tabernacle and its lamp: the Eucharist is reserved in one fixed, locked tabernacle, in a prominent, worthy place suitable for prayer (canon 938; General Instruction 314). It may be in the sanctuary or in a chapel, as the diocesan bishop judges (General Instruction 315). A lamp burns continually beside it to show and honor Christ's presence (canon 940; General Instruction 316), and its placement should foster adoration of the Lord in the Blessed Sacrament (CCC 1183).",
+      "The font and holy water: every parish church has a baptismal font (canon 858), and a church has holy water so that those who enter recall their baptismal promises (CCC 1185). Catholics dip their fingers in it and make the Sign of the Cross.",
+      "The confessional: because the baptized still need forgiveness, a church needs a place to receive penitents (CCC 1185). Church law asks that confessionals with a fixed grate always be available in an open place, so anyone who wishes can confess without being seen; the bishops set further norms (canon 964). Many churches also offer a room where you may confess face to face if you prefer.",
+      "Images and statues: images of the Lord, Mary and the saints are displayed for veneration and should lead the faithful to the mysteries celebrated there, in moderate number and good order so as not to distract from the celebration (General Instruction 318; canon 1188). The honor given to an image passes to the person it portrays; Catholics do not worship images (CCC 2132).",
+      "Reverence: a genuflection, bending the right knee to the ground, signifies adoration and is made toward the Blessed Sacrament; a bow shows honor, as to the altar (General Instruction 274–275). Quiet before and after Mass helps everyone pray. If you cannot genuflect, a reverent bow is common; ask your parish.",
+      "What is required and what varies: Church law requires some things, such as one tabernacle with a lamp before it, a font in every parish church, and confessionals with a grate. Architectural styles, where the tabernacle stands, and many furnishings vary with tradition and the bishop's judgment.",
+    ],
+    teaching: {
+      catechism: [
+        { paragraphs: "1179–1186", url: ccc("__P3A") },
+        { paragraphs: "1159–1162", url: ccc("__P38") },
+        { paragraphs: "2132", url: ccc("__P7F") },
+      ],
+      scripture: [{ passage: "1 Peter 2:4–5", url: bible("1peter/2") }, { passage: "Revelation 21:1–4", url: bible("revelation/21") }],
+      documents: ["girm", "canon-law-eucharist"],
+    },
+    resources: ["video-veym-entering-church", "video-marian-holy-water", "video-schmitz-genuflect"],
+    related: ["mass-holy-water", "mass-genuflection", "mass-reverence-to-the-altar", "eucharistic-adoration", "statues-and-images", "sacramentals", "what-happens-at-mass"],
+  },
+  // F3D Checkpoint 4: how the Mass changes with the seasons, for the OCIA subject "Seasonal changes in the liturgy"
+  // (our reading of the parish curriculum; not confirmed by the parish). Sources checked on 2026-12-01: CCC 1163–1173;
+  // GIRM 53, 62–64, 305, 313, 346 (USCCB). Awaiting liturgical review.
+  {
+    slug: "how-the-mass-changes-through-the-year",
+    title: "The Mass Through the Year",
+    question: "How does the Mass change through the year?",
+    alsoKnownAs: ["Liturgical colors", "Seasonal changes in the liturgy"],
+    category: "mass",
+    keywords: ["liturgical colors", "vestment colors", "why is the priest wearing purple", "violet", "rose vestments", "Gaudete", "Laetare", "green vestments", "white vestments", "red vestments", "Gloria in Lent", "no Alleluia in Lent", "Advent Mass", "Lent Mass", "Easter Sequence", "seasons of the Mass", "changes in the liturgy"],
+    summary:
+      "The Mass is the same sacrifice every day, but its prayers, readings, colors and music change with the seasons of the Church's year, so that over a year the Church celebrates the whole mystery of Christ. Violet marks Advent and Lent, white Christmas and Easter, red Pentecost and the Passion, and green Ordinary Time. The Gloria is left out in Advent and Lent, and the Alleluia in Lent.",
+    explanation: [
+      "Why the Mass changes: in the liturgical year the Church unfolds the one mystery of Christ, from his coming to his Resurrection and return, with the Easter Triduum at its heart (CCC 1168, 1171). The changes help us enter into each part of that mystery.",
+      "Colors: violet in Advent and Lent; white in Christmas Time and Easter Time and on feasts of the Lord, of Mary, of the angels and of saints who were not martyrs; red on Palm Sunday, Good Friday, Pentecost and the feasts of apostles and martyrs; green in Ordinary Time. Where it is the custom, rose may be worn on the Third Sunday of Advent and the Fourth Sunday of Lent; in the United States, white or black may also be used at funerals, and gold or silver on more solemn days (General Instruction of the Roman Missal 346).",
+      "The Gloria: sung or said on Sundays outside Advent and Lent, and on solemnities and feasts (General Instruction 53). Its silence in Advent and Lent, and its return at Christmas and Easter, mark the seasons.",
+      "The Alleluia: sung before the Gospel in every season except Lent, when another acclamation takes its place (General Instruction 62). On Easter Sunday and Pentecost a hymn called the Sequence is sung before it (General Instruction 64).",
+      "Advent: violet, no Gloria, and flowers and instruments used with moderation, so as not to anticipate the full joy of Christmas (General Instruction 305, 313).",
+      "Christmas Time: white, and the Gloria returns as the Church celebrates the birth of Christ and his manifestation to the world.",
+      "Lent: violet, no Gloria or Alleluia, and no flowers on the altar; instruments are played only to support singing. The Fourth Sunday of Lent, solemnities and feasts are exceptions (General Instruction 305, 313). Fasting and abstinence also belong to this season.",
+      "The Paschal Triduum: the evening Mass of the Lord's Supper on Holy Thursday, the Celebration of the Lord's Passion on Good Friday, when no Mass is celebrated, and the Easter Vigil form one celebration; see the Holy Week page.",
+      "Easter Time and Ordinary Time: Easter Time, in white and full of Alleluias, lasts until Pentecost, in red. In Ordinary Time, in green, the Sunday readings follow the life and teaching of Christ through one Gospel each year, in a three-year cycle.",
+      "Rules and customs: the colors and the rules for the Gloria and Alleluia come from the General Instruction. Customs such as the Advent wreath, the music chosen and how a church is decorated vary from parish to parish.",
+    ],
+    teaching: {
+      catechism: [{ paragraphs: "1163–1173", url: ccc("__P39") }],
+      scripture: [{ passage: "Luke 4:18–19", url: bible("luke/4") }],
+      documents: ["girm", "paschale-solemnitatis"],
+    },
+    resources: ["video-cc-liturgical-year", "video-marian-liturgical-calendar"],
+    related: ["liturgical-year", "advent", "christmas", "lent", "holy-week", "easter-vigil", "pentecost", "fasting-and-abstinence", "what-happens-at-mass"],
+  },
 ];

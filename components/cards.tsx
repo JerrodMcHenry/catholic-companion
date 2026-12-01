@@ -140,6 +140,43 @@ export function MediaList({ resources, compact = false }: { resources: Resource[
   );
 }
 
+// A guided recording offered two ways (F3C): watch the video or listen to the audio of the same recording, in one
+// compact card. Both are links to the publisher's own pages (nothing is embedded or played here). The label says what
+// was verified (the source) and what was not (the content).
+export function GuidedRecording({ watch, listen, label }: { watch: Resource; listen?: Resource; label: string }) {
+  const pill = "inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-page px-4 font-medium text-accent transition-colors hover:border-gold";
+  return (
+    <div className="flex gap-2">
+      <div className="min-w-0 flex-1 rounded-xl border border-line bg-card px-4 py-3">
+        <span className="mb-1 block text-[0.8125rem] font-semibold tracking-wide text-gold-ink uppercase">
+          {[watch.presenter, watch.source, watch.duration].filter(Boolean).join(" · ")}
+        </span>
+        <span className="block font-medium text-ink">{label}</span>
+        <ul className="mt-2 flex flex-wrap gap-2">
+          <li>
+            <a href={watch.url} target="_blank" rel="noopener noreferrer" className={pill}>
+              <svg {...icon} strokeWidth={1.8} className="size-5"><circle cx="12" cy="12" r="9" /><path d="m10 8.5 5.5 3.5-5.5 3.5z" /></svg>
+              Watch<span className="sr-only">: {watch.title}, video (opens in a new tab)</span>
+            </a>
+          </li>
+          {listen && (
+            <li>
+              <a href={listen.url} target="_blank" rel="noopener noreferrer" className={pill}>
+                <svg {...icon} strokeWidth={1.8} className="size-5"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1zm16 0h-3v6h2a1 1 0 0 0 1-1z" /></svg>
+                Listen<span className="sr-only">: {listen.title}, audio (opens in a new tab)</span>
+              </a>
+            </li>
+          )}
+        </ul>
+        <span className="mt-2 block text-base text-ink-soft">
+          Source verified: published by {watch.source}. {watch.review ? mediaReviewLabel[watch.review] : ""}
+        </span>
+      </div>
+      <SaveButton kind="resource" id={watch.id} title={watch.title} compact />
+    </div>
+  );
+}
+
 // A printable guide (such as the Mass responses): a prominent card with a document icon, the format and page count,
 // the publisher, a short purpose, and a clear "Open PDF guide" action. It links to the publisher's own file.
 export function PdfGuide({ resource: r }: { resource: Resource }) {

@@ -34,7 +34,7 @@ export const churchYear: Topic[] = [
       documents: ["universal-norms-liturgical-year", "sacrosanctum-concilium"],
     },
     resources: ["usccb-liturgical-year", "video-cc-liturgical-year", "video-marian-liturgical-calendar", "video-cc-feast-days"],
-    related: ["advent", "lent", "holy-week", "holy-days-of-obligation"],
+    related: ["advent", "lent", "holy-week", "holy-days-of-obligation", "how-the-mass-changes-through-the-year"],
   },
   {
     slug: "advent",
@@ -66,7 +66,7 @@ export const churchYear: Topic[] = [
       documents: ["universal-norms-liturgical-year", "directory-popular-piety"],
     },
     resources: ["usccb-advent", "video-ascension-meaning-advent", "video-barron-dimensions-advent"],
-    related: ["liturgical-year", "incarnation", "immaculate-conception", "holy-days-of-obligation"],
+    related: ["liturgical-year", "incarnation", "immaculate-conception", "holy-days-of-obligation", "how-the-mass-changes-through-the-year"],
   },
   {
     slug: "lent",
@@ -99,7 +99,7 @@ export const churchYear: Topic[] = [
       documents: ["universal-norms-liturgical-year"],
     },
     resources: ["usccb-lent", "usccb-fast-abstinence", "video-cc-lent"],
-    related: ["ash-wednesday", "fasting-and-abstinence", "holy-week", "how-to-go-to-confession"],
+    related: ["ash-wednesday", "fasting-and-abstinence", "holy-week", "how-to-go-to-confession", "how-the-mass-changes-through-the-year"],
   },
   {
     slug: "ash-wednesday",
@@ -314,7 +314,7 @@ export const churchYear: Topic[] = [
       documents: ["universal-norms-liturgical-year", "directory-popular-piety"],
     },
     resources: [],
-    related: ["who-is-the-holy-spirit", "confirmation", "ascension", "liturgical-year"],
+    related: ["who-is-the-holy-spirit", "confirmation", "ascension", "liturgical-year", "gifts-of-the-holy-spirit"],
   },
   {
     slug: "holy-days-of-obligation",

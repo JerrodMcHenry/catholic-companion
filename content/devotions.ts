@@ -7,8 +7,6 @@
 // anyone's novenas, intentions or progress (scripts/checks/devotions.mjs).
 import { ccc } from "./topics/refs";
 
-export const DEVOTIONS_HREF = "/novenas-and-devotions";
-
 type Ref = { label: string; href: string };
 /** Directory on Popular Piety and the Liturgy (Congregation for Divine Worship, 2001): one page, cited by paragraph. */
 export const DIRECTORY_URL = "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20020513_vers-direttorio_en.html";

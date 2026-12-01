@@ -190,7 +190,7 @@ The Church distinguishes three levels of teaching, set out in the Profession of 
 | `trinity-in-scripture` ✓ | Is the Trinity in the Bible? |  | I | P1 | `what-is-the-trinity` | D: Jehovah's Witnesses, Islam, Latter-day Saints, Judaism |
 | `god-the-father` | Why do Christians call God "Father"? | | B | P2 | `our-father` | |
 | `who-is-the-holy-spirit` ✓ | Who is the Holy Spirit? | Paraclete, Advocate | B | P1 | `confirmation`, `pentecost` | D: Jehovah's Witnesses |
-| `gifts-of-the-holy-spirit` | What are the gifts and fruits of the Holy Spirit? | | B | P2 | `confirmation` | |
+| `gifts-of-the-holy-spirit` ✓ | What are the gifts of the Holy Spirit? | | B | P2 | `confirmation` | |
 | `attributes-of-god` | What is God like? | Omnipotence, omniscience, divine attributes | I | P2 | `who-is-god` | |
 | `divine-simplicity` | What does it mean that God is simple and unchanging? | Divine simplicity, immutability | A | P3 | `attributes-of-god` | |
 | `divine-providence` | Does God care about my life? | Providence | B | P2 | `problem-of-evil` | |
@@ -215,7 +215,7 @@ The Church distinguishes three levels of teaching, set out in the Profession of 
 | `why-did-jesus-die` ✓ | Why did Jesus die on the cross? | Atonement, redemption, Paschal Mystery | B | P1 | `how-are-we-saved`, `mass-as-sacrifice` |  |
 | `resurrection` ✓ | Did Jesus really rise from the dead? | Resurrection | B | P1 | `easter-season` | D: atheism, Islam |
 | `was-jesus-crucified` ✓ | Was Jesus really crucified? | | I | P1 | `why-did-jesus-die` | D: Islam |
-| `ascension` | What is the Ascension? | | B | P3 | `second-coming` | |
+| `ascension` ✓ | What is the Ascension? | | B | P3 | `second-coming` | |
 | `second-coming` | Will Jesus come again? | Parousia | B | P2 | `end-times` | |
 | `what-jesus-taught` | What did Jesus teach? | Kingdom of God, Sermon on the Mount | B | P2 | `beatitudes` | |
 | `miracles-of-jesus` | Did Jesus really work miracles? | | I | P2 | `miracles` | |
@@ -552,17 +552,21 @@ The Church distinguishes three levels of teaching, set out in the Profession of 
 | Slug | Question | Also called | Lvl | Pri | Related | Notes |
 |---|---|---|---|---|---|---|
 | `liturgical-year` ✓ | What is the liturgical year? | Church calendar | B | P1 | `liturgical-colors` | |
-| `liturgical-colors` | What do the colors at Mass mean? | Vestment colors | B | P2 | `vestments` | |
+| `liturgical-colors` | What do the colors at Mass mean? | Vestment colors | B | P2 | `vestments` | Covered within `how-the-mass-changes-through-the-year` (F3D) |
 | `advent` ✓ | What is Advent? | | B | P1 | `christmas-season` | |
-| `christmas-season` | How do Catholics celebrate Christmas? |  | B | P2 | `advent` | Pagan-origins claim handled in `is-catholicism-pagan` |
+| `christmas-season` | How do Catholics celebrate Christmas? |  | B | P2 | `advent` | Pagan-origins claim handled in `is-catholicism-pagan`; built as `christmas` (DL9) |
 | `lent` ✓ | What is Lent? | | B | P1 | `ash-wednesday` | |
 | `ash-wednesday` ✓ | Why do Catholics receive ashes? | | B | P1 | `lent` | |
 | `holy-week` ✓ | What is Holy Week? | Paschal Triduum | B | P1 | `easter-vigil` | |
 | `easter-vigil` ✓ | What happens at the Easter Vigil? | | B | P1 | `how-to-become-catholic` | |
 | `easter-season` | What is the Easter season? | Eastertide | B | P2 | `pentecost` | |
-| `pentecost` | What is Pentecost? | | B | P2 | `who-is-the-holy-spirit` | |
+| `pentecost` ✓ | What is Pentecost? | | B | P2 | `who-is-the-holy-spirit` | |
 | `ordinary-time` | What is Ordinary Time? | | B | P2 | `liturgical-year` | |
 | `holy-days-of-obligation` ✓ | What are holy days of obligation? | | B | P1 | `why-go-to-mass-on-sunday` | U.S. calendar |
+| `christmas` ✓ | What do Catholics celebrate at Christmas? | The Nativity of the Lord, Christmas Time, Christmas season | B | P2 | `incarnation` | Added DL9 (2026-11-30); covers the planned `christmas-season` |
+| `epiphany` ✓ | What is the Epiphany? | Epiphany of the Lord, Three Kings Day, Little Christmas | B | P2 | `christmas` | Added DL9 (2026-11-30) |
+| `how-the-mass-changes-through-the-year` ✓ | How does the Mass change through the year? | Liturgical colors, Seasonal changes in the liturgy | B | P2 | `liturgical-year` | Added F3D (2026-12-01); covers the planned `liturgical-colors`; R (liturgical review 4.14) |
+| `inside-a-catholic-church` ✓ | What's inside a Catholic church, and what does it mean? | Sacred spaces, Church building, Church tour | B | P2 | `mass-holy-water` | Added F3D (2026-12-01); church building and sacred spaces; R (liturgical review 4.14) |
 | `feasts-and-solemnities` | What are feasts, memorials, and solemnities? | Ranks of celebration | I | P3 | `liturgical-year` | |
 | `catholic-funerals-and-grief` ✓ | What do Catholics do when someone dies? | Funeral Mass, Order of Christian Funerals, cremation, grief | B | P2 | `praying-for-the-dead` | Approved 2026-11-25; covers the planned `cremation` and `grief-and-faith` |
 | `other-catholic-liturgies` | What other liturgies do Catholics celebrate? | Blessings, Liturgy of the Hours, Benediction | I | P3 | `liturgy-of-the-hours` | |
@@ -577,7 +581,7 @@ The Church distinguishes three levels of teaching, set out in the Profession of 
 | `stages-of-ocia` ✓ | What are the stages of OCIA? | Precatechumenate, catechumenate, purification, mystagogy | B | P1 | `rite-of-acceptance` | |
 | `catechumen-or-candidate` ✓ | What's the difference between a catechumen and a candidate? | | B | P1 | `already-baptized` | |
 | `already-baptized` ✓ | I'm already a baptized Christian. What changes for me? | Reception into full communion | B | P1 | `catechumen-or-candidate` | |
-| `ocia-sponsor` | What does an OCIA sponsor do? | | B | P2 | `godparents` | |
+| `ocia-sponsor` | What does an OCIA sponsor do? | | B | P2 | `godparents` | Built as `sponsors-and-godparents` (F3D) |
 | `choosing-a-confirmation-saint` | How do I choose a Confirmation saint? | Confirmation name | B | P2 | `patron-saints` | |
 | `rite-of-acceptance` | What happens at the Rite of Acceptance? | Rite of Welcoming | B | P2 | `stages-of-ocia` | |
 | `rite-of-election` | What is the Rite of Election? | | B | P2 | `lent` | |
@@ -585,6 +589,8 @@ The Church distinguishes three levels of teaching, set out in the Profession of 
 | `confession-before-becoming-catholic` | Do I go to Confession before becoming Catholic? | | B | P2 | `how-to-go-to-confession` | |
 | `married-before-ocia` ✓ | What if I've been married before? | Annulment, OCIA and marriage | I | P1 | `annulment` | R; common barrier |
 | `after-becoming-catholic` ✓ | What happens after I become Catholic? | Mystagogy | B | P1 | `stages-of-ocia` | |
+| `sponsors-and-godparents` ✓ | What does a sponsor or godparent do? | OCIA sponsor, Godparent for an adult, Confirmation sponsor | B | P2 | `how-to-become-catholic` | Added F3D (2026-12-01); covers the planned `ocia-sponsor`; R (OCIA and canonical review 3.8) |
+| `why-become-catholic` ✓ | Why become Catholic? | The case for the Catholic Church, Why the Catholic Church? | B | P2 | `did-jesus-found-a-church` | Added F3D (2026-12-01); D-linked; R (theological and fairness review 2.19, P0) |
 | `telling-family` ✓ | What if my family opposes my becoming Catholic? | | B | P3 | | Pastoral reflection |
 | `finding-a-parish` ✓ | How do I find a parish? | | B | P1 | `dioceses-and-parishes` | |
 | `returning-to-the-church` ✓ | I was raised Catholic but stopped practicing. How do I come back? | Returning Catholics | B | P1 | `how-to-go-to-confession` | |
@@ -598,6 +604,7 @@ The Church distinguishes three levels of teaching, set out in the Profession of 
 | `catholic-daily-life` | What does a Catholic's daily life look like? | | B | P2 | `how-to-pray` | |
 | `precepts-of-the-church` | What are the precepts of the Church? | Commandments of the Church | B | P2 | `why-go-to-mass-on-sunday` | |
 | `fasting-and-abstinence` ✓ | What are the rules for fasting and abstinence? | Friday abstinence | B | P1 | `lent` | U.S. norms |
+| `serving-in-your-parish` ✓ | How can I serve in my parish? | Lay ministry, Parish ministries, Volunteering in the Church | B | P2 | `discovering-your-vocation` | Added F3D (2026-12-01); lay ministries and parish service; R (pastoral review 1.15) |
 | `catholic-home` | How do Catholics pray at home? | Domestic church | B | P3 | `family-and-society` | |
 | `vocation` | What is a vocation? | | B | P2 | `discernment` | |
 | `becoming-a-priest` | How does someone become a priest? | Seminary | B | P3 | `holy-orders` | |
@@ -668,6 +675,19 @@ Profiles in Mary, Saints & Martyrs (`mary-and-the-saints`), each a topic with a 
 | `teresa-of-avila` ✓ | Who was St. Teresa of Ávila? | Teresa of Jesus, Teresa de Cepeda y Ahumada, Teresa of Avila | B | P2 | `doctors-of-the-church` | Saint; Doctor 1970; Doctors of the Church, Saints Throughout History |
 | `francis-of-assisi` ✓ | Who was St. Francis of Assisi? | Francesco d'Assisi, Il Poverello | B | P2 | `creation` | Saint; Saints Throughout History |
 | `teresa-of-calcutta` ✓ | Who was St. Teresa of Calcutta? | Mother Teresa, Anjezë Gonxhe Bojaxhiu, Agnes Gonxha Bojaxhiu | B | P2 | `human-life-dignity` | Saint; Modern Saints |
+| `joseph-husband-of-mary` ✓ | Who was St. Joseph? | Joseph of Nazareth, St. Joseph the Worker, Husband of Mary | B | P2 | `who-is-mary` | Saint; added DL4 (2026-11-29) |
+| `monica` ✓ | Who was St. Monica? | Monica of Hippo, Monica of Tagaste, Mother of St. Augustine | B | P2 | `augustine-of-hippo` | Saint; added DL4 (2026-11-29) |
+| `elizabeth-ann-seton` ✓ | Who was St. Elizabeth Ann Seton? | Mother Seton, Elizabeth Ann Bayley Seton, Elizabeth Seton | B | P2 | `how-to-become-catholic` | Saint; added DL4 (2026-11-29) |
+| `louis-and-zelie-martin` ✓ | Who were Sts. Louis and Zélie Martin? | Parents of St. Thérèse, Louis Martin and Zélie Guérin, The Martin family | B | P2 | `therese-of-lisieux` | Saint; added DL4 (2026-11-29) |
+| `gianna-beretta-molla` ✓ | Who was St. Gianna Beretta Molla? | Gianna Molla, Gianna Beretta | B | P2 | `human-life-dignity` | Saint; added DL4 (2026-11-29) |
+| `isidore-the-farmer` ✓ | Who was St. Isidore the Farmer? | Isidore the Labourer, Isidore the Laborer, San Isidro Labrador | B | P2 | `joseph-husband-of-mary` | Saint; added DL4 (2026-11-29) |
+| `juan-diego` ✓ | Who was St. Juan Diego? | Juan Diego Cuauhtlatoatzin, Cuauhtlatoatzin | B | P2 | `who-is-mary` | Saint; added DL4 (2026-11-29) |
+| `kateri-tekakwitha` ✓ | Who was St. Kateri Tekakwitha? | Kateri Tekakwitha, Catherine Tekakwitha, Lily of the Mohawks | B | P2 | `juan-diego` | Saint; added DL4 (2026-11-29) |
+| `martin-de-porres` ✓ | Who was St. Martin de Porres? | Martín de Porres, Martin of Porres, San Martín de Porres | B | P2 | `human-life-dignity` | Saint; added DL4 (2026-11-29) |
+| `josephine-bakhita` ✓ | Who was St. Josephine Bakhita? | Bakhita, Giuseppina Bakhita, Mother Moretta | B | P2 | `human-life-dignity` | Saint; added DL4 (2026-11-29) |
+| `teresa-benedicta-of-the-cross` ✓ | Who was St. Teresa Benedicta of the Cross (Edith Stein)? | Edith Stein, Teresa Benedicta of the Cross, Sister Teresa Benedicta | B | P2 | `maximilian-kolbe` | Saint; added DL4 (2026-11-29) |
+| `john-henry-newman` ✓ | Who was St. John Henry Newman? | Cardinal Newman, John Henry Newman, Newman | B | P2 | `conscience` | Saint; added DL4 (2026-11-29) |
+| `frederic-ozanam` ✓ | Who was Bl. Frédéric Ozanam? | Frederic Ozanam, Antoine-Frédéric Ozanam, Blessed Frederic Ozanam | B | P2 | `what-is-catholic-social-teaching` | Blessed; added DL4 (2026-11-29) |
 
 ## 5. The Holy Mass — flagship curriculum
 
@@ -906,7 +926,7 @@ Primary sources are **named** here; their URLs are located and verified in the b
 | Reformed and Presbyterian (`reformed`) | Christian | P2 | Trinity, Christ, Scripture | Sola Scriptura, predestination, sacraments, Eucharist | `sola-scriptura`, `assurance-of-salvation` | Westminster Confession† | |
 | Anglican (`anglican`) | Christian | P2 | Liturgy, creeds, episcopal structure | Papacy, validity of orders | `apostolic-succession`, `papal-infallibility` | Thirty-Nine Articles; Book of Common Prayer | |
 | Methodist (`methodist`) | Christian | P3 | Trinity, sacraments (two), holiness | Sacraments, authority | `faith-and-works` | Articles of Religion | |
-| Pentecostal (`pentecostal`) | Christian | P2 | Holy Spirit, Scripture, charismatic gifts (also present in Catholic charismatic renewal) | Baptism, sacraments, authority | `infant-baptism`, `who-is-the-holy-spirit` | Assemblies of God Statement of Fundamental Truths | |
+| Pentecostal (`pentecostal`) ✓ | Christian | P2 | Holy Spirit, Scripture, charismatic gifts (also present in Catholic charismatic renewal) | Baptism, sacraments, authority | `infant-baptism`, `who-is-the-holy-spirit` | Assemblies of God Statement of Fundamental Truths | |
 | Evangelical and non-denominational (`evangelical`) ✓ | Christian | P1 | Christ, Scripture, conversion, mission | Church, sacraments, Tradition | `did-jesus-found-a-church`, `faith-and-works`, `end-times` | Lausanne Covenant; NAE Statement of Faith | |
 | Eastern Orthodoxy (`eastern-orthodoxy`) ✓ | Christian | P1 | Sacraments, apostolic succession, Mary, liturgy, the Fathers | Papal primacy and infallibility, filioque, purgatory (as defined), Immaculate Conception | `peter-the-rock`, `papal-infallibility`, `filioque`, `great-schism`, `purgatory` | Divine Liturgy of St. John Chrysostom; statements of the Ecumenical Patriarchate | Orientalium Ecclesiarum†; Ut Unum Sint† |
 | Oriental Orthodoxy (`oriental-orthodoxy`) | Christian | P2 | Nearly all doctrine; common Christological declarations | Council of Chalcedon terminology, papacy | `chalcedon-and-oriental-orthodoxy`, `peter-the-rock` | Common declarations (Paul VI–Shenouda III, 1973; John Paul II–Ignatius Zakka I, 1984) | |
@@ -1077,9 +1097,9 @@ Pathways are ordered lists of existing topic slugs. Each can later be a simple o
 `first-time-at-mass` ✓ → `mass-etiquette` ✓ → `non-catholics-at-mass` ✓ → `what-happens-at-mass` ✓ → `mass-postures` ✓ → `mass-responses` ✓ → `mass-gestures` ✓ → `who-can-receive-communion` ✓ → `real-presence` ✓ → `why-go-to-mass-on-sunday` ✓
 
 ### 8.4 Practicing Catholic going deeper (14)
-`what-is-dogma` ✓ → `divine-revelation` ✓ → `development-of-doctrine` → `what-is-grace` ✓ → `mass-as-sacrifice` ✓ → `mass-eucharistic-prayer` ✓ → `fathers-on-the-eucharist` ✓ → `kinds-of-prayer` → `liturgy-of-the-hours` → `virtues` ✓ → `natural-law` → `what-is-catholic-social-teaching` ✓ → `who-are-the-church-fathers` ✓ → `thomas-aquinas`
+`what-is-dogma` ✓ → `divine-revelation` ✓ → `development-of-doctrine` → `what-is-grace` ✓ → `mass-as-sacrifice` ✓ → `mass-eucharistic-prayer` ✓ → `fathers-on-the-eucharist` ✓ → `kinds-of-prayer` → `liturgy-of-the-hours` → `virtues` ✓ → `natural-law` → `what-is-catholic-social-teaching` ✓ → `who-are-the-church-fathers` ✓ → `thomas-aquinas` ✓
 
-At launch this pathway is the eight topics that will exist then; `development-of-doctrine`, `kinds-of-prayer`, `liturgy-of-the-hours`, `virtues` ✓, `natural-law`, and `thomas-aquinas` stay P2 and join it after launch. If the pathway is shown in the app before then, it lists only built topics, so there are no dead links or partial-completion counts.
+At launch this pathway is the eight topics that will exist then; `development-of-doctrine`, `kinds-of-prayer`, `liturgy-of-the-hours`, `virtues` ✓, `natural-law`, and `thomas-aquinas` ✓ stay P2 and join it after launch. If the pathway is shown in the app before then, it lists only built topics, so there are no dead links or partial-completion counts.
 
 ### 8.5 Exploring Catholic apologetics (12)
 `does-god-exist` ✓ → `problem-of-evil` ✓ → `did-jesus-exist` ✓ → `resurrection` ✓ → `divinity-of-jesus` ✓ → `did-jesus-found-a-church` ✓ → `sola-scriptura` ✓ → `peter-the-rock` ✓ → `faith-and-works` ✓ → `real-presence` ✓ → `why-honor-mary` ✓ → `salvation-of-non-christians` ✓
@@ -1240,28 +1260,30 @@ Generated from the inventory tables by `scripts/curriculum.mjs` (no dependencies
 | Subject | Topics | P1 | P2 | P3 | Debate | Review (R) | Built |
 |---|---|---|---|---|---|---|---|
 | 4.1 Foundations of Catholicism | 13 | 8 | 5 | 0 | 1 | 0 | 9 |
-| 4.2 God and the Holy Trinity | 12 | 4 | 4 | 4 | 3 | 0 | 4 |
-| 4.3 Jesus Christ | 15 | 7 | 6 | 2 | 4 | 0 | 7 |
+| 4.2 God and the Holy Trinity | 12 | 4 | 4 | 4 | 3 | 0 | 5 |
+| 4.3 Jesus Christ | 16 | 7 | 7 | 2 | 4 | 0 | 9 |
 | 4.4 Creation and the Human Person (new) | 11 | 4 | 6 | 1 | 2 | 3 | 4 |
 | 4.5 Sacred Scripture | 21 | 6 | 12 | 3 | 5 | 1 | 6 |
 | 4.6 The Church, Sacred Tradition, and Church Authority | 19 | 10 | 8 | 1 | 5 | 1 | 10 |
 | 4.7 The Seven Sacraments | 30 | 14 | 14 | 2 | 8 | 4 | 17 |
 | 4.9 Mary | 11 | 4 | 4 | 3 | 5 | 1 | 4 |
-| 4.10 Saints and Angels | 20 | 3 | 11 | 6 | 4 | 1 | 7 |
+| 4.10 Saints and Angels | 22 | 3 | 13 | 6 | 4 | 1 | 9 |
 | 4.11 Prayer and Spiritual Life | 25 | 7 | 10 | 8 | 0 | 2 | 11 |
 | 4.12 Catholic Moral Theology | 23 | 7 | 11 | 5 | 1 | 9 | 9 |
 | 4.13 Salvation and Eternal Life | 15 | 8 | 6 | 1 | 7 | 3 | 8 |
 | 4.14 Church History | 24 | 5 | 13 | 6 | 9 | 3 | 5 |
-| 4.15 Church Fathers and Doctors | 14 | 2 | 7 | 5 | 0 | 1 | 2 |
+| 4.15 Church Fathers and Doctors | 14 | 2 | 7 | 5 | 0 | 1 | 4 |
 | 4.16 Philosophy and Natural Theology | 17 | 3 | 9 | 5 | 8 | 0 | 4 |
 | 4.17 Catholic Social Teaching | 11 | 1 | 6 | 4 | 0 | 3 | 1 |
-| 4.18 Liturgical Life | 15 | 7 | 6 | 2 | 0 | 0 | 8 |
-| 4.19 OCIA and Becoming Catholic | 17 | 9 | 7 | 1 | 0 | 1 | 10 |
-| 4.20 Everyday Catholic Life, Marriage, and Vocation (new) | 18 | 2 | 7 | 9 | 0 | 2 | 2 |
+| 4.18 Liturgical Life | 19 | 7 | 10 | 2 | 0 | 2 | 13 |
+| 4.19 OCIA and Becoming Catholic | 19 | 9 | 9 | 1 | 0 | 3 | 12 |
+| 4.20 Everyday Catholic Life, Marriage, and Vocation (new) | 19 | 2 | 8 | 9 | 0 | 3 | 3 |
+| 4.23 Faith & Life (added 2026-11-26, Phase 2) | 12 | 0 | 12 | 0 | 0 | 0 | 12 |
+| 4.24 Saint and martyr profiles (added 2026-11-29, Phase 6B) | 36 | 0 | 36 | 0 | 0 | 0 | 36 |
 | 5 Holy Mass (themes and parts) | 65 | 51 | 9 | 5 | 1 | 3 | 51 |
 | 6.3 Comparison questions | 6 | 4 | 2 | 0 | 1 | 3 | 4 |
 | 7.2 Apologetics-only questions | 27 | 2 | 16 | 9 | 27 | 11 | 2 |
-| **Total** | **429** | **168** | **179** | **82** | **91** | **52** | **185** |
+| **Total** | **487** | **168** | **237** | **82** | **91** | **57** | **248** |
 
 <!-- /generated: counts -->
 

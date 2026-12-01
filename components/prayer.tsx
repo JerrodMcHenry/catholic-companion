@@ -1,10 +1,11 @@
 // Prayer Companion presentation (DL3): a prayer with its source, and the blocks a collection page is made of.
 // Server-rendered: prayer texts are part of the prerendered page, readable without JavaScript.
 
-import { CardLink, MediaList, PdfGuide, ResourceList } from "@/components/cards";
-import { PrayerToday } from "@/components/prayer-today";
+import { CardLink, GuidedRecording, MediaList, PdfGuide, ResourceList } from "@/components/cards";
+import { OpenOnHash } from "@/components/open-on-hash";
+import { PrayerToday, RosaryToday, type RosarySet } from "@/components/prayer-today";
 import { getTopic, resourcesFor } from "@/content";
-import { mysteries, prayerSources, prayers, stations, type Block, type Prayer } from "@/content/prayers";
+import { mysteries, prayerSources, prayers, rosaryRecordings, stations, type Block, type Prayer } from "@/content/prayers";
 import { bible } from "@/content/topics/refs";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -77,6 +78,51 @@ function Resources({ ids }: { ids: string[] }) {
   );
 }
 
+/** The four sets with their Scripture links and guided recordings, for the Rosary page (server-rendered data). */
+function rosarySets(): RosarySet[] {
+  return mysteries.map((m) => ({
+    set: m.set,
+    days: m.days,
+    items: m.items.map(([title, ref, path]) => ({ title, ref, url: path ? bible(path) : undefined })),
+    watch: resourcesFor([rosaryRecordings[m.set].watch])[0],
+    listen: resourcesFor([rosaryRecordings[m.set].listen])[0],
+  }));
+}
+
+/** The Rosary step by step (F3C). Each step's prayers open in place; a prayer repeated in a later step links back to
+ *  its text, so every prayer text appears once on the page (one id each). */
+function RosarySteps({ steps }: { steps: { text: string; prayers?: string[] }[] }) {
+  const seen = new Set<string>();
+  return (
+    <ol className="max-w-3xl space-y-4">
+      {steps.map((s, i) => (
+        <li key={i} className="flex gap-3 rounded-2xl border border-line bg-card p-4 sm:p-5">
+          <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-full bg-well font-semibold text-accent">{i + 1}</span>
+          <div className="min-w-0 flex-1 space-y-2">
+            <p className="text-ink"><span className="sr-only">Step {i + 1}: </span>{s.text}</p>
+            {s.prayers?.map((id) => {
+              const p = prayers[id];
+              if (seen.has(id)) {
+                return <p key={id}><a href={`#prayer-${id}`} className="inline-flex min-h-11 items-center font-medium text-accent underline">{p.title}: the text is above</a></p>;
+              }
+              seen.add(id);
+              return (
+                <details key={id} className="group rounded-xl border border-line bg-page">
+                  <summary className="flex min-h-11 cursor-pointer items-center gap-2 px-3 py-2 font-medium text-accent">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="size-5 shrink-0 transition-transform group-open:rotate-90"><path d="m9 6 6 6-6 6" /></svg>
+                    {p.title}
+                  </summary>
+                  <div className="p-2 sm:p-3"><PrayerCard prayer={p} /></div>
+                </details>
+              );
+            })}
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 export function PrayerBlock({ block: b }: { block: Block }) {
   switch (b.kind) {
     case "text":
@@ -98,26 +144,41 @@ export function PrayerBlock({ block: b }: { block: Block }) {
         </ul>
       );
     case "mysteries":
+      // F3C: four disclosures, closed at first; any set may be chosen on any day. The ids are the existing anchors.
       return (
-        <div className="grid gap-4 md:grid-cols-2">
-          {mysteries.map((m) => (
-            <section key={m.set} id={`mysteries-${m.set.toLowerCase()}`} aria-labelledby={`m-${m.set}`} className="scroll-mt-6 rounded-2xl border border-line bg-card p-5">
-              <h3 id={`m-${m.set}`} className="type-h3 text-ink">The {m.set} Mysteries</h3>
-              <p className="text-base text-ink-soft">Suggested on {m.days} (Rosarium Virginis Mariae 38)</p>
-              <ol className="mt-3 list-decimal space-y-2 pl-6 text-ink">
-                {m.items.map(([title, ref, path]) => (
-                  <li key={title} className="pl-1">
-                    {title}
-                    <span className="block text-base text-ink-soft">
-                      {path ? <a href={bible(path)} {...ext} className="underline">{ref}<NewTab /></a> : ref}
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            </section>
+        <div className="space-y-3">
+          <OpenOnHash />
+          {rosarySets().map((m) => (
+            <details key={m.set} id={`mysteries-${m.set.toLowerCase()}`} className="group scroll-mt-6 rounded-2xl border border-line bg-card">
+              <summary className="flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl p-4 hover:bg-tint sm:p-5">
+                <span className="min-w-0 flex-1">
+                  <h3 className="type-h3 text-ink">The {m.set} Mysteries</h3>
+                  <span className="block text-base text-ink-soft">Traditionally prayed on {m.days}</span>
+                </span>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="size-5 shrink-0 text-gold-ink transition-transform group-open:rotate-90"><path d="m9 6 6 6-6 6" /></svg>
+              </summary>
+              <div className="space-y-4 px-4 pb-5 sm:px-5">
+                <ol className="list-decimal space-y-2 pl-6 text-ink marker:font-semibold marker:text-accent">
+                  {m.items.map((i) => (
+                    <li key={i.title} className="pl-1">
+                      {i.title}
+                      <span className="block text-base text-ink-soft">
+                        {i.url ? <a href={i.url} {...ext} className="underline">{i.ref}<NewTab /></a> : i.ref}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+                {m.watch && <GuidedRecording watch={m.watch} listen={m.listen} label={`Pray the ${m.set} Mysteries with Bishop Barron`} />}
+                <p><a href="#how" className="inline-flex min-h-11 items-center font-medium text-accent underline">How to pray the Rosary, step by step</a></p>
+              </div>
+            </details>
           ))}
         </div>
       );
+    case "rosary-today":
+      return <RosaryToday sets={rosarySets()} />;
+    case "rosary-steps":
+      return <RosarySteps steps={b.steps} />;
     case "stations":
       return (
         <ol className="grid gap-2 md:grid-cols-2">

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { GuideCard } from "@/components/cards";
+import Link from "next/link";
+import { GuideCard, SectionTitle } from "@/components/cards";
 import { quickLink as topic } from "@/components/quick-link";
 
 export const metadata: Metadata = {
@@ -8,7 +9,8 @@ export const metadata: Metadata = {
 };
 
 // Discover: what Catholics believe and why. The route stays /explore so existing links and bookmarks keep working.
-// Each card leads to an existing category or page; its quick links go straight to the most-asked topics.
+// F3C: four intentions (start, understand, questions, go deeper). Each card leads to an existing category or page;
+// a few quick links go straight to the most-asked topics, and the category page lists the rest.
 
 const icons = {
   start: <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14" />,
@@ -34,6 +36,16 @@ const icons = {
   resources: <path d="M4 4h4v16H4zM10 4h4v16h-4zM15.6 4.8l3.8-1 3.4 15.4-3.8 1z" />,
 };
 
+function Section({ id, title, intro, children }: { id: string; title: string; intro: string; children: React.ReactNode }) {
+  return (
+    <section aria-labelledby={id} className="mt-12 scroll-mt-6">
+      <SectionTitle id={id}>{title}</SectionTitle>
+      <p className="-mt-2 mb-4 max-w-2xl text-ink-soft">{intro}</p>
+      {children}
+    </section>
+  );
+}
+
 export default function DiscoverPage() {
   return (
     <div className="mx-auto max-w-5xl">
@@ -42,162 +54,147 @@ export default function DiscoverPage() {
         Explore the truth of Catholicism through Scripture, history, reason, and the teachings of the Church.
       </p>
 
-      {/* F3B: one prominent starting point for newcomers (F1-07). The other cards say plainly who they are for. */}
-      <div className="mt-6">
-        <GuideCard
-          level={2}
-          href="/learn/foundations"
-          title="New here? Start here"
-          description="Foundations of the Catholic Faith: ten short units on what Catholics believe, and how they worship, pray and live. For anyone, believer or not."
-          icon={icons.learn}
-          feature
-        />
-      </div>
+      {/* F3C: three starting points, each for a different person and leading to a different place (no intermediate page):
+          a first look, becoming Catholic, and the step-by-step course. */}
+      <Section id="start" title="Start Your Journey" intro="Wherever you are coming from, begin here.">
+        <ul className="grid gap-3 md:grid-cols-3">
+          <li>
+            <GuideCard
+              href="/topic/what-do-catholics-believe"
+              title="New here? Start here"
+              description="Exploring Catholicism for the first time? The Catholic faith in a nutshell, a few minutes' read, with a path to every question."
+              icon={icons.beliefs}
+              feature
+            />
+          </li>
+          <li>
+            <GuideCard
+              href="/start"
+              title="Journey to Catholicism"
+              description="Considering becoming Catholic, or preparing in OCIA (the parish preparation for adults)? Practical steps and a companion for your sessions."
+              icon={icons.start}
+            />
+          </li>
+          <li>
+            <GuideCard
+              href="/learn/foundations"
+              title="Learn the Faith"
+              description="Learning step by step: Foundations of the Catholic Faith, ten short units in order. Free, self-paced, no tests."
+              icon={icons.learn}
+            />
+          </li>
+        </ul>
+      </Section>
 
-      <div className="mt-3">
-        <GuideCard
-          level={2}
-          href="/start"
-          title="Journey to Catholicism"
-          description="Thinking about becoming Catholic, or already preparing in OCIA (the parish preparation for adults)? Practical steps, a companion for your sessions, and what comes after."
-          icon={icons.start}
-          links={[{ href: "/find-a-parish", label: "Find a parish near you" }]}
-        />
-      </div>
+      <Section id="understand" title="Understand the Catholic Faith" intro="What the Church believes, where it comes from, and the people who lived it.">
+        <ul className="grid gap-3 md:grid-cols-2">
+          <li>
+            <GuideCard
+              href="/category/beliefs"
+              title="What Catholics Believe"
+              description="God, Jesus Christ, the Holy Spirit, the Church, salvation, and eternal life."
+              icon={icons.beliefs}
+              links={[topic("who-is-jesus", "Jesus Christ"), topic("what-is-the-trinity", "The Trinity"), topic("how-are-we-saved", "Salvation"), { href: "/category/church", label: "The Church" }]}
+            />
+          </li>
+          <li>
+            <GuideCard
+              href="/category/bible"
+              title="The Bible & Sacred Tradition"
+              description="How God speaks through Scripture and Tradition, and how to read the Bible."
+              icon={icons.bible}
+              links={[topic("what-is-sacred-tradition", "Sacred Tradition"), topic("catholic-bible-books", "The Catholic Bible"), topic("where-to-start-reading-the-bible", "Where to start reading")]}
+            />
+          </li>
+          <li>
+            <GuideCard
+              href="/category/mary-and-the-saints"
+              title="Mary, Saints & Martyrs"
+              description="The Blessed Virgin Mary, and lives of faith, courage and holiness throughout history."
+              icon={icons.saints}
+              links={[
+                // Each opens its collection on the category page (ids in content/saints.ts); every collection is linked.
+                { href: "/category/mary-and-the-saints#mary", label: "The Blessed Virgin Mary" },
+                { href: "/category/mary-and-the-saints#young-saints", label: "Young Saints & Martyrs" },
+                { href: "/category/mary-and-the-saints#martyrs", label: "Christian Martyrs" },
+                { href: "/category/mary-and-the-saints#understanding", label: "Understanding the Saints" },
+                { href: "/category/mary-and-the-saints#doctors", label: "Doctors of the Church" },
+                { href: "/category/mary-and-the-saints#modern", label: "Modern Saints" },
+              ]}
+            />
+          </li>
+          <li>
+            <GuideCard
+              href="/category/history"
+              title="The Early Church & Church History"
+              description="What the first Christians believed, and the councils and turning points since."
+              icon={icons.history}
+              links={[topic("early-church", "The early Church"), topic("who-are-the-church-fathers", "Church Fathers"), topic("council-of-nicaea", "Nicaea")]}
+            />
+          </li>
+        </ul>
+      </Section>
 
-      <div className="mt-3">
-        <GuideCard
-          level={2}
-          href="/learn"
-          title="Learn the Faith"
-          description="Two step-by-step paths: Foundations for beginners, and Advanced Catholic Studies for college-level philosophy and theology. Free, self-paced, no tests."
-          icon={icons.learn}
-          links={[
-            { href: "/learn/foundations", label: "Foundations of the Catholic Faith" },
-            { href: "/learn/studies", label: "Advanced Catholic Studies" },
-          ]}
-        />
-      </div>
+      <Section id="questions" title="Questions, Doubts & Objections" intro="Honest answers for the curious, the skeptical, and those coming from another faith.">
+        <ul className="grid gap-3 md:grid-cols-2">
+          <li className="md:col-span-2">
+            <GuideCard
+              href="/apologetics"
+              title="Common Questions & Objections"
+              description="The questions and objections people most often raise, answered with Scripture, history, and Church teaching."
+              icon={icons.questions}
+              links={[
+                topic("sola-scriptura", "Scripture & Tradition"),
+                topic("why-honor-mary", "Mary"),
+                topic("why-confess-to-a-priest", "Confession"),
+                topic("real-presence", "The Eucharist"),
+                { href: "/apologetics#arguments", label: "All 41 objections" },
+              ]}
+            />
+          </li>
+          <li>
+            <GuideCard
+              href="/category/faith-and-reason"
+              title="Faith & Reason"
+              description="Truth, the existence of God, and how faith and science fit together."
+              icon={icons.reason}
+              links={[topic("does-god-exist", "Does God exist?"), topic("what-is-truth", "What is truth?"), topic("faith-and-science", "Faith & science")]}
+            />
+          </li>
+          <li>
+            <GuideCard
+              href="/apologetics#traditions"
+              title="Other Christian Traditions & Religions"
+              description="What other churches and religions believe, and how Catholic belief compares."
+              icon={icons.traditions}
+              links={[
+                topic("catholic-and-protestant-differences", "Protestants"),
+                topic("catholic-and-orthodox-differences", "Orthodox"),
+                topic("catholics-and-muslims", "Islam"),
+              ]}
+            />
+          </li>
+        </ul>
+      </Section>
 
-      <ul className="mt-3 grid gap-3 md:grid-cols-2">
-        <li className="md:col-span-2">
-          <GuideCard
-            level={2}
-            href="/category/beliefs"
-            title="What Catholics Believe"
-            description="God, Jesus Christ, the Holy Spirit, the Church, salvation, and eternal life."
-            icon={icons.beliefs}
-            links={[
-              topic("who-is-god", "God"),
-              topic("who-is-jesus", "Jesus Christ"),
-              topic("who-is-the-holy-spirit", "The Holy Spirit"),
-              topic("what-is-the-trinity", "The Trinity"),
-              topic("creation", "Creation"),
-              topic("original-sin", "Original sin"),
-              topic("how-are-we-saved", "Salvation"),
-              { href: "/category/church", label: "The Church" },
-              topic("who-is-mary", "Mary"),
-              topic("what-is-a-saint", "Saints"),
-              topic("what-happens-when-we-die", "Eternal life"),
-            ]}
-          />
-        </li>
-        <li className="md:col-span-2">
-          <GuideCard
-            level={2}
-            href="/category/mary-and-the-saints"
-            title="Mary, Saints & Martyrs"
-            description="Discover the Blessed Virgin Mary and inspiring lives of faith, courage, sacrifice and holiness throughout history."
-            icon={icons.saints}
-            links={[
-              // Each opens its collection on the category page (ids in content/saints.ts).
-              { href: "/category/mary-and-the-saints#mary", label: "The Blessed Virgin Mary" },
-              { href: "/category/mary-and-the-saints#young-saints", label: "Young Saints & Martyrs" },
-              { href: "/category/mary-and-the-saints#martyrs", label: "Christian Martyrs" },
-              { href: "/category/mary-and-the-saints#understanding", label: "Understanding the Saints" },
-              { href: "/category/mary-and-the-saints#doctors", label: "Doctors of the Church" },
-              { href: "/category/mary-and-the-saints#modern", label: "Modern Saints" },
-              { href: "/category/mary-and-the-saints", label: "All Saints" },
-            ]}
-          />
-        </li>
-        <li className="md:col-span-2">
-          <GuideCard
-            level={2}
-            href="/apologetics"
-            title="Common Questions & Objections"
-            description="Honest answers to the questions and objections people most often raise, with Scripture, history, and Church teaching."
-            icon={icons.questions}
-            links={[
-              topic("sola-scriptura", "Scripture & Tradition"),
-              topic("what-is-the-magisterium", "Church authority"),
-              topic("what-is-the-pope", "The pope"),
-              topic("why-honor-mary", "Mary"),
-              topic("praying-to-saints", "Saints"),
-              topic("faith-and-works", "Faith & works"),
-              topic("why-confess-to-a-priest", "Confession"),
-              topic("purgatory", "Purgatory"),
-              topic("real-presence", "The Eucharist"),
-              topic("did-jesus-found-a-church", "Church history"),
-              { href: "/apologetics#arguments", label: "All 41 objections" },
-            ]}
-          />
-        </li>
-        <li>
-          <GuideCard
-            level={2}
-            href="/category/bible"
-            title="The Bible & Sacred Tradition"
-            description="How God speaks through Scripture and Tradition, and how to read the Bible."
-            icon={icons.bible}
-            links={[topic("what-is-sacred-tradition", "Sacred Tradition"), topic("catholic-bible-books", "The Catholic Bible"), topic("where-to-start-reading-the-bible", "Where to start reading"), { href: "/bible-study", label: "Liturgical Bible Study" }]}
-          />
-        </li>
-        <li>
-          <GuideCard
-            level={2}
-            href="/category/history"
-            title="The Early Church & Church History"
-            description="What the first Christians believed, and the councils and turning points since."
-            icon={icons.history}
-            links={[topic("early-church", "The early Church"), topic("who-are-the-church-fathers", "Church Fathers"), topic("council-of-nicaea", "Nicaea")]}
-          />
-        </li>
-        <li>
-          <GuideCard
-            level={2}
-            href="/category/faith-and-reason"
-            title="Faith & Reason"
-            description="Truth, the existence of God, and how faith and science fit together."
-            icon={icons.reason}
-            links={[topic("what-is-truth", "What is truth?"), topic("does-god-exist", "Does God exist?"), topic("faith-and-science", "Faith & science")]}
-          />
-        </li>
-        <li>
-          <GuideCard
-            level={2}
-            href="/apologetics#traditions"
-            title="Other Christian Traditions & Religions"
-            description="What other churches and religions believe, and how Catholic belief compares."
-            icon={icons.traditions}
-            links={[
-              topic("catholic-and-protestant-differences", "Protestants"),
-              topic("catholic-and-orthodox-differences", "Orthodox"),
-              topic("catholics-and-muslims", "Islam"),
-              topic("do-all-religions-lead-to-god", "All religions?"),
-            ]}
-          />
-        </li>
-        <li className="md:col-span-2">
-          <GuideCard
-            level={2}
-            href="/resources"
-            title="Trusted Catholic Resources"
-            description="Scripture, Church documents, the Church Fathers, books, articles, and videos."
-            icon={icons.resources}
-          />
-        </li>
-      </ul>
+      <Section id="deeper" title="Go Deeper" intro="For study at a university level, with Sunday's Scripture, or in the Church's own sources.">
+        <ul className="grid gap-3 md:grid-cols-3">
+          <li>
+            <GuideCard href="/learn/studies" title="Advanced Catholic Studies" description="College-level philosophy and theology, lesson by lesson." icon={icons.learn} />
+          </li>
+          <li>
+            <GuideCard href="/bible-study" title="Liturgical Bible Study" description="Study each Sunday's readings during the week." icon={icons.bible} />
+          </li>
+          <li>
+            <GuideCard href="/resources" title="Trusted Catholic Resources" description="Scripture, Church documents, the Church Fathers, books, articles, and videos." icon={icons.resources} />
+          </li>
+        </ul>
+        <p className="mt-4">
+          <Link href="/learn" className="inline-flex min-h-11 items-center font-medium text-accent underline decoration-accent/45 underline-offset-4 hover:decoration-accent">
+            How the two learning paths fit together
+          </Link>
+        </p>
+      </Section>
     </div>
   );
 }

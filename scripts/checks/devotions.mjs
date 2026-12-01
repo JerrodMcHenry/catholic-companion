@@ -120,10 +120,11 @@ for (const s of ["O Holy Spirit, Beloved of my soul", "Most holy Apostle, St. Ju
   ok(!(hub + read("content/devotions.ts")).includes(s), `no novena text is copied (${s.slice(0, 24)}…)`);
 ok(read("app/today/page.tsx").includes("<TodayNovena />") && read("app/today/page.tsx").includes('href="/novenas-and-devotions"'), "Today: the novena of the day and one link");
 ok(read("app/prayer/page.tsx").includes('href="/novenas-and-devotions"'), "the Prayer Companion links the hub");
-ok(read("app/life/page.tsx").includes('href="/novenas-and-devotions#life"'), "Faith & Life links the circumstances");
+ok(/href[:=] ?"\/novenas-and-devotions#life"/.test(read("app/life/page.tsx")), "Faith & Life links the circumstances (F3C: from Pray and find support)");
 ok(read("app/live/page.tsx").includes('href: "/novenas-and-devotions"'), "Live the Faith links the hub");
 ok(read("app/topic/[slug]/page.tsx").includes('href="/novenas-and-devotions"'), "saint and devotion topics link the hub");
-ok(!/novenas-and-devotions/.test(read("app/page.tsx")) && !/novenas-and-devotions/.test(read("components/today-card.tsx")), "the homepage is unchanged");
+// F3C (approved): the homepage card links a novena only during its traditional nine days, from the calendar.
+ok(!/novenas-and-devotions/.test(read("app/page.tsx")) && /novenasOn\(year, today\)[\s\S]*?novenas-and-devotions#novena-/.test(read("components/today-card.tsx")), "the homepage offers a novena only from the calendar's nine days");
 ok(!/novenas-and-devotions/.test(read("components/nav.tsx")), "no new navigation tab");
 const { searchEntries } = await import(`${R}/content/search-entries.ts`);
 const entries = searchEntries().filter((e) => e.href.startsWith("/novenas-and-devotions"));

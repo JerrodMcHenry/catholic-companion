@@ -81,7 +81,7 @@ export default async function PrayerCollectionPage({ params }: PageProps<"/praye
             )}
           </section>
         )}
-        <SourceNotes ids={c.sections.flatMap((s) => s.blocks.flatMap((b) => (b.kind === "prayers" ? b.ids : [])))} />
+        <SourceNotes ids={c.sections.flatMap((s) => s.blocks.flatMap((b) => (b.kind === "prayers" ? b.ids : b.kind === "rosary-steps" ? b.steps.flatMap((x) => x.prayers ?? []) : [])))} />
         <section aria-labelledby="more">
           <SectionTitle id="more">More from the Prayer Companion</SectionTitle>
           <RelatedCollections items={(related[c.slug] ?? []).map((s) => getPrayerCollection(s)!)} />

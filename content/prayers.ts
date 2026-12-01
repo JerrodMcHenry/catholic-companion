@@ -131,7 +131,11 @@ export type Block =
   | { kind: "external"; links: Link[] }
   | { kind: "mysteries" }
   | { kind: "stations" }
-  | { kind: "today"; show: "angelus" | "rosary" };
+  | { kind: "today"; show: "angelus" }
+  /** F3C: today's suggested mysteries with their Scripture and guided recording (the Rosary page). */
+  | { kind: "rosary-today" }
+  /** F3C: the Rosary step by step; each step's prayers open in place (a prayer's text is shown once, then linked). */
+  | { kind: "rosary-steps"; steps: { text: string; prayers?: string[] }[] };
 export type Section = { id: string; title: string; blocks: Block[] };
 export type PrayerCollection = {
   slug: string;
@@ -225,7 +229,7 @@ export const prayerCollections: PrayerCollection[] = [
       ] },
       { id: "scripture", title: "Begin with God's word", blocks: [
         T("Read the day's Gospel, or a psalm such as Psalm 5, Psalm 63 or Psalm 143, slowly, and talk to God about it."),
-        { kind: "external", links: [{ href: "/today", label: "Today's Mass readings", note: "References and links on Today with Christ." }] },
+        { kind: "external", links: [{ href: "/today", label: "Today's Mass readings", note: "References and links on the Daily Catholic Companion." }] },
       ] },
       { id: "hours", title: "The Church's Morning Prayer", blocks: [
         T("Morning Prayer (Lauds) is one of the principal hours of the Liturgy of the Hours, the public prayer of the Church; laypeople are warmly invited to pray it."),
@@ -327,18 +331,22 @@ export const prayerCollections: PrayerCollection[] = [
       "The Rosary is a Gospel prayer: while praying the Our Father, ten Hail Marys and the Glory Be for each of five decades, we meditate on the mysteries of Christ's life with Mary. St John Paul II called it a “compendium of the Gospel” that leads us to contemplate the face of Christ (Rosarium Virginis Mariae 1, 19). It is recommended, not required (Directory on Popular Piety 12).",
     ],
     sections: [
-      { id: "how", title: "How to pray it", blocks: [
-        { kind: "steps", steps: [
-          "Make the Sign of the Cross and, holding the crucifix, pray the Apostles' Creed.",
-          "On the first bead pray the Our Father; on the next three, a Hail Mary each; then the Glory Be.",
-          "For each of five decades: announce the mystery (you may read its Scripture), pray the Our Father, ten Hail Marys while thinking about the mystery, and the Glory Be. Many add the short prayer associated with Fatima.",
-          "End with the Hail, Holy Queen and the Sign of the Cross.",
+      // F3C: praying first (today's mysteries, then the steps), all four sets next, learning last.
+      { id: "today", title: "Today's Rosary", blocks: [{ kind: "rosary-today" }] },
+      { id: "how", title: "How to pray the Rosary", blocks: [
+        T("A rosary has a crucifix, then one large bead, three small beads and a centerpiece; from there a loop of five decades, each a large bead followed by ten small beads. The beads only keep count, so your mind can rest on the mystery. Without beads, count on your fingers."),
+        { kind: "rosary-steps", steps: [
+          { text: "Holding the crucifix, make the Sign of the Cross and pray the Apostles' Creed.", prayers: ["sign-of-the-cross", "apostles-creed"] },
+          { text: "On the first large bead, pray the Our Father.", prayers: ["our-father"] },
+          { text: "On each of the next three small beads, pray a Hail Mary.", prayers: ["hail-mary"] },
+          { text: "Pray the Glory Be.", prayers: ["glory-be"] },
+          { text: "Then pray five decades, one for each mystery. For each decade: announce the mystery (you may read its Scripture); on the large bead pray the Our Father; on the ten small beads pray ten Hail Marys while thinking about the mystery; then pray the Glory Be. Many add the short prayer associated with Fatima. One decade is one Our Father, ten Hail Marys and one Glory Be.", prayers: ["our-father", "hail-mary", "glory-be"] },
+          { text: "After the fifth decade, pray the Hail, Holy Queen and end with the Sign of the Cross.", prayers: ["hail-holy-queen", "sign-of-the-cross"] },
         ] },
-        { kind: "prayers", ids: ["apostles-creed", "our-father", "hail-mary", "glory-be", "hail-holy-queen"] },
         T("The prayer associated with Fatima and the customary closing prayers vary in wording; the U.S. bishops' guide below gives the forms used in the United States."),
       ] },
-      { id: "mysteries", title: "The mysteries", blocks: [{ kind: "today", show: "rosary" }, { kind: "mysteries" }] },
-      { id: "more", title: "Guides and recordings", blocks: [
+      { id: "mysteries", title: "All four sets of mysteries", blocks: [T("Any set may be prayed on any day. Open a set to see its five mysteries and their Scripture."), { kind: "mysteries" }] },
+      { id: "understanding", title: "Understanding the Rosary", blocks: [
         { kind: "resources", ids: ["usccb-rosary", "rosarium-virginis-mariae", "ca-how-to-pray-the-rosary", "video-barron-how-to-pray-rosary", "video-ascension-pray-rosary"] },
         { kind: "topics", slugs: ["the-rosary", "hail-mary", "why-honor-mary"] },
       ] },
@@ -562,6 +570,12 @@ export const prayerCollections: PrayerCollection[] = [
 export const getPrayerCollection = (slug: string) => prayerCollections.find((c) => c.slug === slug);
 
 // ---- The Rosary's mysteries (Rosarium Virginis Mariae 19–21, 38; Scripture references) ------------------
+/** F3C: the source-verified guided recordings for each set, to watch and to listen (registry ids; content not yet
+ *  reviewed). The video is on Bishop Barron's YouTube channel; the audio is the same series on Word on Fire's podcast. */
+export const rosaryRecordings: Record<string, { watch: string; listen: string }> = Object.fromEntries(
+  ["Joyful", "Luminous", "Sorrowful", "Glorious"].map((s) => [s, { watch: `video-barron-rosary-${s.toLowerCase()}`, listen: `podcast-barron-rosary-${s.toLowerCase()}` }]),
+);
+
 export const mysteries = [
   { set: "Joyful", days: "Monday and Saturday", items: [["The Annunciation", "Luke 1:26–38", "luke/1"], ["The Visitation", "Luke 1:39–56", "luke/1"], ["The Nativity", "Luke 2:1–20", "luke/2"], ["The Presentation in the Temple", "Luke 2:22–38", "luke/2"], ["The Finding in the Temple", "Luke 2:41–52", "luke/2"]] },
   { set: "Luminous", days: "Thursday", items: [["The Baptism of Jesus", "Matthew 3:13–17", "matthew/3"], ["The Wedding at Cana", "John 2:1–12", "john/2"], ["The Proclamation of the Kingdom", "Mark 1:14–15", "mark/1"], ["The Transfiguration", "Luke 9:28–36", "luke/9"], ["The Institution of the Eucharist", "Luke 22:14–20", "luke/22"]] },

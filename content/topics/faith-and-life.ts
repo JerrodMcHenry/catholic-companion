@@ -525,6 +525,6 @@ export const faithAndLife: Topic[] = [
       documents: ["lumen-gentium"],
     },
     resources: ["schmitz-find-vocation", "video-schmitz-vocation-mistake", "video-schmitz-no-clear-vocation", "video-barron-answering-gods-call", "augustine-confessions-1", "desales-introduction-devout-life"],
-    related: ["why-did-god-create-us", "discernment", "marriage-sacrament", "bishops-priests-deacons", "virtues", "money-success-and-generosity", "stanislaus-kostka", "pier-giorgio-frassati"],
+    related: ["why-did-god-create-us", "discernment", "marriage-sacrament", "bishops-priests-deacons", "virtues", "money-success-and-generosity", "stanislaus-kostka", "pier-giorgio-frassati", "serving-in-your-parish"],
   },
 ];

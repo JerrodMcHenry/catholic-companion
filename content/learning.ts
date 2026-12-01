@@ -34,8 +34,8 @@ export const foundationsUnits: FoundationsUnit[] = [
     title: "Discovering Jesus Christ",
     description: "Who Jesus is, what he taught, why he died and rose, and why it matters for us.",
     essential: ["who-is-jesus", "what-did-jesus-teach", "why-did-jesus-die", "resurrection", "divinity-of-jesus"],
-    deeper: ["incarnation", "did-jesus-exist", "was-jesus-crucified", "how-are-we-saved", "trinity-in-scripture"],
-    questions: [],
+    deeper: ["incarnation", "how-are-we-saved", "trinity-in-scripture"],
+    questions: ["did-jesus-exist", "was-jesus-crucified", "council-of-nicaea"],
     readAlongside: [
       { label: "Catechism 422–429: the Good News of Jesus", href: ccc("__P1D") },
       { label: "The Gospel of Mark", href: bible("mark/1") },
@@ -111,7 +111,7 @@ export const foundationsUnits: FoundationsUnit[] = [
     description: "What prayer is, how to begin, the prayers Catholics know by heart, and a simple daily rhythm.",
     essential: ["what-is-prayer", "how-to-pray", "basic-catholic-prayers", "daily-spiritual-life"],
     deeper: ["our-father", "the-rosary", "liturgical-year", "lent", "sacramentals", "discernment", "eucharistic-adoration", "temptation", "spiritual-warfare"],
-    questions: [],
+    questions: ["praying-directly-to-god", "statues-and-images"],
     readAlongside: [
       { label: "Catechism 2558–2565: what prayer is", href: ccc("__P8Z") },
       { label: "Matthew 6:5–15", href: bible("matthew/6") },
@@ -123,7 +123,7 @@ export const foundationsUnits: FoundationsUnit[] = [
     description: "How Catholics decide right and wrong: conscience, the commandments, the virtues, and love of neighbor in work, family and society.",
     essential: ["how-catholics-decide-right-and-wrong", "ten-commandments", "virtues", "conscience", "what-is-catholic-social-teaching"],
     deeper: ["mortal-and-venial-sin", "human-life-dignity", "forgiving-someone-who-hurt-you", "discovering-your-vocation", "raising-children-in-faith", "money-success-and-generosity"],
-    questions: [],
+    questions: ["after-becoming-catholic"],
     readAlongside: [
       { label: "Catechism 1691–1698: life in Christ", href: ccc("__P5D") },
       { label: "Matthew 5–7, the Sermon on the Mount", href: bible("matthew/5") },
@@ -136,7 +136,7 @@ export const foundationsUnits: FoundationsUnit[] = [
     description: "Where to go from here: becoming Catholic, coming back to the Church, finding a parish, or studying the faith in depth.",
     essential: ["how-to-become-catholic", "returning-to-the-church", "finding-a-parish"],
     deeper: [],
-    questions: [],
+    questions: ["what-is-the-church", "did-jesus-found-a-church"],
     readAlongside: [
       { label: "Catechism 1229–1233: becoming a Christian", href: ccc("__P3J") },
       { label: "Acts 8:26–40", href: bible("acts/8") },

@@ -28,11 +28,21 @@ The unit tests and content checks run TypeScript directly, which needs **Node.js
 ```bash
 npm test               # unit tests: search, citations, bookmarks, crisis detection, held recordings (source files)
 npm run build          # needed first for the generated-file parts of the checks below
-npm run check          # all four content checks, in order:
-npm run check:safety   #   search safety: crisis notice, and abuse or danger searches never lead to martyr, warfare or grief pages
+npm run check          # all thirteen content checks, in order:
+npm run check:safety   #   search safety: crisis support levels, and abuse or danger searches never lead to martyr, warfare or grief pages
 npm run check:held     #   held recordings absent from the registry, pages, collections, search, Saved items and generated files
-npm run check:saints   #   Mary, Saints & Martyrs: names and spellings, shared-profile anchors, collections, statuses, Marian content, URLs
-npm run check:learning #   Educational Paths: Foundations links, legacy /start#stage-n anchors, Discover card, no unfinished Advanced lessons
+npm run check:saints   #   Mary, Saints & Martyrs: names, shared-profile anchors, collections, statuses, Marian content, URLs
+npm run check:learning #   Foundations, Discover, Journey to Catholicism and the OCIA Companion, objection labels, formation searches
+npm run check:studies  #   Advanced Catholic Studies: lessons, sources, levels and links
+npm run check:liturgy  #   the liturgical calendar against the USCCB calendars, provisional and regional days
+npm run check:today    #   the Daily Catholic Companion and the homepage card
+npm run check:prayer   #   Prayer Companion texts, sources, collections and the Rosary
+npm run check:examination # Examination of Conscience content and privacy
+npm run check:bible-study # Liturgical Bible Study selection and sources
+npm run check:devotions   # novenas and devotions, and their dates
+npm run check:journeys    # spiritual journeys and their dates
+npm run check:scripture   # Scripture links (structural)
+npm run review:register   # regenerate docs/review (register, packages) from docs/review-packages.md
 ```
 
 Each check prints a line per failure and exits with status 1 if anything fails. The held list is `docs/evidence/held-recordings.json`; the Marian baseline is `docs/evidence/marian-snapshot.json`. `scripts/checks/register.mjs` only lets Node resolve the app's extensionless imports and the `@/` alias.

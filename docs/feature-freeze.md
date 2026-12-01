@@ -1,0 +1,97 @@
+# Feature freeze: Catholic Companion baseline (2026-12-01)
+
+**Status:** proposed baseline after the F3D final closeout, awaiting the owner's approval and commit. This document describes what exists; it is not an approval of the content. No qualified theological, pastoral, clinical, liturgical, canonical, legal or human accessibility review has taken place.
+
+## 1. What is frozen
+
+Substantive feature development stops at this baseline.
+
+**Permitted from now on:**
+- defect corrections;
+- safety improvements;
+- corrections from qualified theological, pastoral, clinical and liturgical review;
+- permissions and copyright compliance;
+- accessibility improvements;
+- hosting and deployment preparation;
+- security and dependency maintenance;
+- necessary data updates and liturgical calendar updates;
+- improvements supported by actual user feedback **and separately approved**.
+
+**Not permitted without a new, explicit approval:**
+- new features, pages types, routes or navigation tabs;
+- new educational subjects or curriculum expansion;
+- accounts, progress tracking, AI functionality, new dependencies;
+- broad redesigns.
+
+## 2. Verified product inventory (counted from the code on 2026-12-01)
+
+### Teaching and formation
+
+| Area | Count |
+|---|---|
+| Topics | 248: 211 teaching topics, 37 saint and martyr profiles covering 43 people |
+| Topics by category | beliefs 31, Bible 8, Church 12, Mary and the saints 47 (with the profiles), sacraments 16, Mass 53, becoming Catholic 12, Catholic life 4, prayer 7, Church year 11, morality 9, Faith & Life 12, spiritual warfare 10, faith and reason 4, history 7, objections 5 |
+| Apologetics | 37 debate pages (Catholic position with its level of authority, other perspectives, Fathers); 41 common objections in 6 groups; 13 common questions; 21 religious-tradition pages |
+| OCIA Companion (`/start#ocia`) | 7 learning areas, 43 subjects. Internal coverage: 20 strong, 19 adequate, 4 partial (the Rites of Acceptance, Sending and Election and the Scrutinies, pending the ritual book), 0 missing |
+| Catholic Foundations | 10 units, each with common questions |
+| Advanced Catholic Studies | 17 subjects, 77 modules, 216 lessons |
+| Liturgical Bible Study | 194 studies |
+| Faith & Life | 8 categories, 40 questions |
+
+### Prayer and daily life
+
+| Area | Count |
+|---|---|
+| Prayer Companion | 48 prayers in 14 collections. The Rosary has today's mysteries, the steps, 4 sets, and video and audio guided recordings (source-verified, not content-reviewed) |
+| Novenas, devotions, journeys | 8 novenas, 12 devotions, 7 spiritual journeys |
+| Daily Catholic Companion (`/today`) | The day's celebration, readings, prayer, Rosary, saint, season and Sunday study |
+| Liturgical calendar | 2025–2031. 2025–2027 are matched against the USCCB calendars; 2028 has 337 matched and 29 provisional days; 2029–2031 are provisional |
+
+### Resources, data and build
+
+| Area | Count |
+|---|---|
+| Resources | 1,829: 436 video, 42 audio, 402 articles, 395 Church documents, 358 primary sources, 160 books, 19 directories, 9 courses, 8 guides |
+| Media labels | 454 "supplementary" (content not reviewed), 23 "transcript reviewed" |
+| Held recordings | 72, never linked, searchable or savable |
+| Parish locator | OpenStreetMap extract of 2026-11-27 (ODbL, attributed): 276,879 churches |
+| Routes and export | 546 routes; static export of 14,457 files, 165.8 MB (largest file 2.6 MB). Within Cloudflare Pages limits |
+| Automated quality | 105 unit tests; 13 content check suites; the review register regenerates from `docs/review-packages.md` |
+| Review register | 176 items, 19 release blockers, none closed |
+
+**These are different things:**
+- **Content available:** everything above.
+- **Internal coverage:** the OCIA ratings.
+- **Source-verified:** citations, calendar facts and recordings checked against their sources.
+- **Qualified approval:** none yet.
+
+## 3. Outstanding before release (unchanged; none closed or downgraded)
+
+**Release blockers:** `docs/release-readiness.md` P0-1 to P0-10 and P1-1 to P1-9.
+- qualified review of the register (`docs/review/`): the clinical and safeguarding P0 items 7.12–7.14, *Why become Catholic?* 2.19, the OCIA rites 3.8, and the others;
+- permissions: ICEL, LEV, post-1929 translations, contemporary authors, Sheen, the "public domain" labels, ODbL compliance;
+- human accessibility testing (P0-5);
+- the multimedia review (P0-9);
+- hosting with real access control (P0-6);
+- the privacy notice (P0-4);
+- the parish data pipeline (P0-7).
+
+**Private-beta blockers:** `docs/review/gating-matrix.md`. These include:
+- every unresolved crisis-support concern;
+- the clinical, safeguarding and priest items, or restriction of their content;
+- real access control;
+- the privacy notice;
+- the beta welcome message stating that the content is unreviewed.
+
+**Known limitations:**
+- crisis detection is keyword-based (false negatives and positives possible);
+- the four OCIA rite subjects await the ritual book;
+- "seasonal changes in the liturgy" is our unconfirmed reading of the parish curriculum;
+- the recordings are source-verified but not watched in full.
+
+## 4. Evidence
+
+- `docs/evidence/f3d-checkpoint1.md`: F3D Checkpoints 1–5 and this closeout.
+- `docs/evidence/f3c-ux-audit.md`: F3C.
+- `docs/review/`: the register, packages, tracker and gating matrix.
+- `docs/release-readiness.md`: the release blockers and milestone status.

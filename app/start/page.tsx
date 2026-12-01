@@ -5,6 +5,8 @@ import { MASS_RESPONSES_GUIDE, resourcesFor } from "@/content";
 import { chip, Chips, NumberedTopics } from "@/components/topic-lists";
 import { afterReceived, consideringPath, needToday, ociaGroups, ociaQuestions } from "@/content/journey";
 import { legacyStages } from "@/content/learning";
+import { OciaCompanion } from "@/components/ocia-companion";
+import { OpenOnHash } from "@/components/open-on-hash";
 
 export const metadata: Metadata = {
   title: "Journey to Catholicism",
@@ -15,12 +17,6 @@ export const metadata: Metadata = {
 // sequence moved to Foundations of the Catholic Faith (/learn/foundations). The route stays /start, and every old
 // anchor still works: #curious, #becoming and #new-catholic, and #stage-1 … #stage-8, which now point to where that
 // material lives (content/learning.ts).
-
-const chevron = (
-  <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 shrink-0 text-gold-ink transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="m6 9 6 6 6-6" />
-  </svg>
-);
 
 function OciaList({ groups, plain }: { groups: typeof ociaGroups; plain?: boolean }) {
   return (
@@ -173,19 +169,15 @@ export default function JourneyPage() {
           received. Schedules differ: not everyone is received at the Easter Vigil, and baptized Christians follow a different
           path from those who have never been baptized.
         </p>
-        <OciaList groups={ociaGroups.filter((g) => !g.also)} />
-        <details className="group mt-3 rounded-2xl border border-line bg-card">
-          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-3 font-semibold text-accent">
-            <span>
-              More for OCIA: teachings, the Mass, sacraments, and Catholic life
-            </span>
-            {chevron}
-          </summary>
-          <div className="border-t border-line">
-            <OciaList groups={ociaGroups.filter((g) => g.also)} plain />
-          </div>
-        </details>
-
+        {/* F3D: the companion by learning area (content/ocia.ts). The practical groups that were here follow it. */}
+        <p className="-mt-2 mb-4 leading-relaxed text-ink-soft">
+          Seven areas, in the order many parishes follow; yours may differ. Before a session, open &ldquo;Start here&rdquo;;
+          afterwards, look at the common questions, and go deeper only if you wish. Nothing here is required.
+        </p>
+        <OpenOnHash />
+        <OciaCompanion />
+        <h3 className="type-h3 mt-8 mb-3 text-ink">Practical help for OCIA</h3>
+        <OciaList groups={ociaGroups} />
         <div className="mt-6">
           <PdfGuide resource={massGuide} />
         </div>

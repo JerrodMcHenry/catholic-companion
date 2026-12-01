@@ -4731,6 +4731,110 @@ const general: Resource[] = [
     note: "A brief introduction to the prayers of the Rosary.",
     review: "supplementary",
   },
+  // F3C (2026-11-30): source-verified, not content-reviewed. Embedded on Word on Fire's own page
+  // (wordonfire.org/videos/rosary/joyful/) and published on Bishop Barron's YouTube channel; see docs/evidence/f3c-ux-audit.md.
+  {
+    id: "video-barron-rosary-joyful",
+    type: "video",
+    title: "The Rosary (Joyful Mysteries) with Bishop Robert Barron",
+    source: "Word on Fire",
+    presenter: "Bishop Robert Barron",
+    url: "https://www.youtube.com/watch?v=ckUJRg04jyg",
+    duration: "29 min",
+    note: "Pray the whole Rosary with Bishop Barron: the Joyful Mysteries, with a short reflection on each.",
+    review: "supplementary",
+  },
+  // F3C (2026-11-30): source-verified, not content-reviewed. Embedded on Word on Fire's own page
+  // (wordonfire.org/videos/rosary/sorrowful/) and published on Bishop Barron's YouTube channel; see docs/evidence/f3c-ux-audit.md.
+  {
+    id: "video-barron-rosary-sorrowful",
+    type: "video",
+    title: "The Rosary (Sorrowful Mysteries) with Bishop Robert Barron",
+    source: "Word on Fire",
+    presenter: "Bishop Robert Barron",
+    url: "https://www.youtube.com/watch?v=ry7FbjkN-p0",
+    duration: "29 min",
+    note: "Pray the whole Rosary with Bishop Barron: the Sorrowful Mysteries, with a short reflection on each.",
+    review: "supplementary",
+  },
+  // F3C (2026-11-30): source-verified, not content-reviewed. Embedded on Word on Fire's own page
+  // (wordonfire.org/videos/rosary/glorious/) and published on Bishop Barron's YouTube channel; see docs/evidence/f3c-ux-audit.md.
+  {
+    id: "video-barron-rosary-glorious",
+    type: "video",
+    title: "The Rosary (Glorious Mysteries) with Bishop Robert Barron",
+    source: "Word on Fire",
+    presenter: "Bishop Robert Barron",
+    url: "https://www.youtube.com/watch?v=WoJ1hQTVdSo",
+    duration: "29 min",
+    note: "Pray the whole Rosary with Bishop Barron: the Glorious Mysteries, with a short reflection on each.",
+    review: "supplementary",
+  },
+  // F3C (2026-11-30): source-verified, not content-reviewed. Embedded on Word on Fire's own page
+  // (wordonfire.org/videos/rosary/luminous/) and published on Bishop Barron's YouTube channel; see docs/evidence/f3c-ux-audit.md.
+  {
+    id: "video-barron-rosary-luminous",
+    type: "video",
+    title: "The Rosary (Luminous Mysteries) with Bishop Robert Barron",
+    source: "Word on Fire",
+    presenter: "Bishop Robert Barron",
+    url: "https://www.youtube.com/watch?v=b2EjBt2PFpc",
+    duration: "29 min",
+    note: "Pray the whole Rosary with Bishop Barron: the Luminous Mysteries, with a short reflection on each.",
+    review: "supplementary",
+  },
+  // F3C Checkpoint 5 (2026-11-30): the audio of the same series, from Word on Fire's official podcast feed
+  // (anchor.fm/s/4c2c8c3c, owner Bishop Robert Barron, linked to wordonfire.org/rosary). Source-verified; content not reviewed.
+  {
+    id: "podcast-barron-rosary-joyful",
+    type: "podcast",
+    title: "The Joyful Mysteries (audio) with Bishop Robert Barron",
+    source: "Word on Fire",
+    presenter: "Bishop Robert Barron",
+    url: "https://creators.spotify.com/pod/profile/rosary-bishop-barron/episodes/The-Joyful-Mysteries-Monday--Saturday-eq918l",
+    duration: "29 min",
+    note: "The same prayed Rosary as audio only, from Word on Fire's podcast. Plays in the browser; no account needed.",
+    review: "supplementary",
+  },
+  // F3C Checkpoint 5 (2026-11-30): the audio of the same series, from Word on Fire's official podcast feed
+  // (anchor.fm/s/4c2c8c3c, owner Bishop Robert Barron, linked to wordonfire.org/rosary). Source-verified; content not reviewed.
+  {
+    id: "podcast-barron-rosary-sorrowful",
+    type: "podcast",
+    title: "The Sorrowful Mysteries (audio) with Bishop Robert Barron",
+    source: "Word on Fire",
+    presenter: "Bishop Robert Barron",
+    url: "https://creators.spotify.com/pod/profile/rosary-bishop-barron/episodes/The-Sorrowful-Mysteries-Tuesday--Friday-eq91eb",
+    duration: "29 min",
+    note: "The same prayed Rosary as audio only, from Word on Fire's podcast. Plays in the browser; no account needed.",
+    review: "supplementary",
+  },
+  // F3C Checkpoint 5 (2026-11-30): the audio of the same series, from Word on Fire's official podcast feed
+  // (anchor.fm/s/4c2c8c3c, owner Bishop Robert Barron, linked to wordonfire.org/rosary). Source-verified; content not reviewed.
+  {
+    id: "podcast-barron-rosary-glorious",
+    type: "podcast",
+    title: "The Glorious Mysteries (audio) with Bishop Robert Barron",
+    source: "Word on Fire",
+    presenter: "Bishop Robert Barron",
+    url: "https://creators.spotify.com/pod/profile/rosary-bishop-barron/episodes/The-Glorious-Mysteries-Wednesday--Sunday-eq91kl",
+    duration: "29 min",
+    note: "The same prayed Rosary as audio only, from Word on Fire's podcast. Plays in the browser; no account needed.",
+    review: "supplementary",
+  },
+  // F3C Checkpoint 5 (2026-11-30): the audio of the same series, from Word on Fire's official podcast feed
+  // (anchor.fm/s/4c2c8c3c, owner Bishop Robert Barron, linked to wordonfire.org/rosary). Source-verified; content not reviewed.
+  {
+    id: "podcast-barron-rosary-luminous",
+    type: "podcast",
+    title: "The Luminous Mysteries (audio) with Bishop Robert Barron",
+    source: "Word on Fire",
+    presenter: "Bishop Robert Barron",
+    url: "https://creators.spotify.com/pod/profile/rosary-bishop-barron/episodes/The-Luminous-Mysteries-Thursday-eq91q4",
+    duration: "29 min",
+    note: "The same prayed Rosary as audio only, from Word on Fire's podcast. Plays in the browser; no account needed.",
+    review: "supplementary",
+  },
   {
     id: "video-schmitz-question-faith",
     type: "video",

@@ -196,7 +196,7 @@ export const god: Topic[] = [
       documents: ["dominum-et-vivificantem"],
     },
     resources: ["ca-who-is-the-holy-spirit", "ca-divinity-of-the-holy-spirit", "video-schmitz-holy-spirit-does", "video-ciy-97-holy-spirit"],
-    related: ["what-is-the-trinity", "who-is-jesus", "what-is-the-church"],
+    related: ["what-is-the-trinity", "who-is-jesus", "what-is-the-church", "gifts-of-the-holy-spirit"],
     debate: {
       catholicPosition: {
         summary:
@@ -226,5 +226,42 @@ export const god: Topic[] = [
         },
       ],
     },
+  },
+  // F3D Checkpoint 4 (2026-12-01): the gifts and fruits of the Holy Spirit and charisms. Sources checked on
+  // 2026-12-01: CCC 799–801, 1830–1832, 1936–1937, 2003; Lumen Gentium 12 (vatican.va). Awaiting theological review.
+  {
+    slug: "gifts-of-the-holy-spirit",
+    title: "Gifts of the Holy Spirit and Charisms",
+    question: "What are the gifts of the Holy Spirit?",
+    alsoKnownAs: ["Seven gifts of the Holy Spirit", "Fruits of the Holy Spirit", "Charisms", "Spiritual gifts"],
+    category: "beliefs",
+    keywords: ["gifts of the Holy Spirit", "seven gifts", "wisdom understanding counsel fortitude knowledge piety fear of the Lord", "fruits of the Holy Spirit", "charisms", "spiritual gifts", "what is my spiritual gift", "talents", "1 Corinthians 12", "Galatians 5"],
+    summary:
+      "The Holy Spirit gives Christians seven gifts, wisdom, understanding, counsel, fortitude, knowledge, piety and fear of the Lord, which make us ready to follow his promptings, and his fruits, such as love, joy and peace, grow in our lives. He also gives charisms, particular graces for building up the Church and serving others, which are always to be used in love and tested by the Church's discernment.",
+    explanation: [
+      "The seven gifts: permanent dispositions that make us docile to the promptings of the Holy Spirit (CCC 1830). They are wisdom, understanding, counsel, fortitude, knowledge, piety and fear of the Lord; they belong in their fullness to Christ and complete the virtues of those who receive them (CCC 1831; Isaiah 11:1–2). Confirmation strengthens them; see “What is Confirmation?”.",
+      "The fruits: perfections the Spirit forms in us as the first fruits of eternal glory. The Church's tradition lists twelve: charity, joy, peace, patience, kindness, goodness, generosity, gentleness, faithfulness, modesty, self-control and chastity (CCC 1832; Galatians 5:22–23).",
+      "Charisms: special graces, extraordinary or simple and humble, given for the good of the Church, of other people and of the world (CCC 799, 2003; 1 Corinthians 12:4–11). Paul names gifts such as teaching, serving, encouraging, generosity and mercy (Romans 12:6–8). They are received with gratitude and used in charity, “the true measure of all charisms” (CCC 800).",
+      "Talents and vocation: natural abilities are also God's gifts, given unequally so that we share them with one another (CCC 1936–1937). A charism is a grace of the Spirit for others, not simply a talent, though God often works through our talents. Your vocation, the way of life God calls you to, is a further question; see “How do I discover what God is calling me to do?”.",
+      "Discernment and humility: no charism is exempt from being referred to the Church's pastors, whose task is not to quench the Spirit but to test everything and hold fast to what is good (CCC 801; Lumen Gentium 12). Love matters more than any gift (1 Corinthians 13). Unusual feelings or experiences are not, by themselves, a sign of a special gift; if experiences trouble you, talk with a priest, and with a doctor where your health may be involved.",
+    ],
+    teaching: {
+      catechism: [
+        { paragraphs: "1830–1832", url: ccc("__P67") },
+        { paragraphs: "799–801", url: ccc("__P28") },
+        { paragraphs: "2003", url: ccc("__P6Z") },
+        { paragraphs: "1936–1937", url: ccc("__P6P") },
+      ],
+      scripture: [
+        { passage: "Isaiah 11:1–3", url: bible("isaiah/11") },
+        { passage: "Galatians 5:22–23", url: bible("galatians/5") },
+        { passage: "1 Corinthians 12:4–11", url: bible("1corinthians/12") },
+        { passage: "Romans 12:6–8", url: bible("romans/12") },
+        { passage: "1 Corinthians 13", url: bible("1corinthians/13") },
+      ],
+      documents: ["lumen-gentium"],
+    },
+    resources: ["video-ascension-confirmation-effects", "video-schmitz-holy-spirit-does"],
+    related: ["who-is-the-holy-spirit", "confirmation", "virtues", "serving-in-your-parish", "discovering-your-vocation", "pentecost"],
   },
 ];

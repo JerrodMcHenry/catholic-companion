@@ -3,6 +3,12 @@
 // questions about death, grief, or the morality of suicide ("is suicide a sin") do not match,
 // because an alarming notice there would be out of place. A miss falls back to the
 // suffering topic, which also carries the guidance.
+//
+// Limits (F3D closeout): this is keyword matching on the words typed, in English. It will miss wordings it does not
+// list (false negatives) and can, rarely, match a sentence that was not a personal disclosure (false positives). It
+// does not diagnose, judge urgency or contact anyone; it only changes what the search page shows. The clinical and
+// safeguarding reviewers decide the final list (docs/review-packages.md, items 7.12–7.13); until then, unresolved
+// crisis-support concerns are private-beta blockers (docs/review/gating-matrix.md).
 
 const patterns: RegExp[] = [
   /\bsuicidal\b/,
@@ -10,6 +16,13 @@ const patterns: RegExp[] = [
   /\bself[\s-]?harm/,
   /\b(want|wanna|going|plan|planning|ready)\s+(to\s+)?die\b/,
   /\bwish\s+i\s+(was|were)\s+dead\b/,
+  // F3D closeout: other first-person wishes not to be alive. Only "I" statements match, so questions about someone
+  // else's death ("I wish my dad hadn't died", "did Jesus wish to die") and about death in general do not.
+  /\bwish\s+i(\s+had|'d)\s+(died|never\s+been\s+born)\b/,
+  /\bwish\s+i\s+(could|would|can)\s+(just\s+)?die\b/,
+  /\bwish\s+i\s+(was|were)\s+(never\s+born|not\s+alive|no\s+longer\s+alive)\b/,
+  /\bwish\s+i\s+(wouldn'?t|would\s+not|didn'?t|did\s+not|won'?t|will\s+not|could\s+not|couldn'?t)\s+wake\s+up\b/,
+  /\bwish\s+i\s+(would\s+)?never\s+(wake|woke)\s+up\b/,
   /\bbetter\s+off\s+dead\b/,
   /\b(end|ending|take|taking)\s+my\s+(own\s+)?life\b/,
   /\b(don'?t|do\s+not)\s+want\s+to\s+(live|be\s+alive|exist|wake\s+up)\b/,

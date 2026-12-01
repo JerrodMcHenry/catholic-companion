@@ -49,12 +49,28 @@ for (const c of P.prayerCollections) {
   ok(c.title && c.short && c.intro.length && c.sections.length && c.keywords.length, `${c.slug}: incomplete`);
   for (const s of c.sections) for (const b of s.blocks) {
     if (b.kind === "prayers") for (const id of b.ids) ok(P.prayers[id], `${c.slug}: unknown prayer ${id}`);
+    if (b.kind === "rosary-steps") for (const st of b.steps) for (const id of st.prayers ?? []) ok(P.prayers[id], `${c.slug}: unknown prayer ${id} in a step`);
     if (b.kind === "topics") for (const t of b.slugs) ok(slugs.has(t), `${c.slug}: unknown topic ${t}`);
     if (b.kind === "resources") for (const id of b.ids) { ok(resourceIds.has(id), `${c.slug}: unknown resource ${id}`); ok(!held.has(id), `${c.slug}: ${id} is held`); }
     if (b.kind === "external") for (const l of b.links) ok(/^https:\/\//.test(l.href) || collectionSlugs.has(l.href.replace("/prayer/", "")) || ["/today", "/examination-of-conscience", "/bible-study"].includes(l.href), `${c.slug}: unexpected link ${l.href}`);
   }
 }
-const used = new Set(P.prayerCollections.flatMap((c) => c.sections.flatMap((s) => s.blocks.flatMap((b) => (b.kind === "prayers" ? b.ids : [])))));
+const used = new Set(P.prayerCollections.flatMap((c) => c.sections.flatMap((s) => s.blocks.flatMap((b) => (b.kind === "prayers" ? b.ids : b.kind === "rosary-steps" ? b.steps.flatMap((x) => x.prayers ?? []) : [])))));
+// F3C: the Rosary page prays first (today, then the steps), lists all four sets, and teaches last. Its steps use the
+// existing public-domain texts in order, and each set has a source-verified (not content-reviewed) guided recording.
+{
+  const r = P.getPrayerCollection("rosary");
+  ok(JSON.stringify(r.sections.map((s) => s.id)) === JSON.stringify(["today", "how", "mysteries", "understanding"]), `rosary sections: ${r.sections.map((s) => s.id)}`);
+  const steps = r.sections.find((s) => s.id === "how").blocks.find((b) => b.kind === "rosary-steps").steps.flatMap((s) => s.prayers ?? []);
+  ok(JSON.stringify(steps) === JSON.stringify(["sign-of-the-cross", "apostles-creed", "our-father", "hail-mary", "glory-be", "our-father", "hail-mary", "glory-be", "hail-holy-queen", "sign-of-the-cross"]), `rosary steps in order: ${steps}`);
+  for (const m of P.mysteries) {
+    const { watch, listen } = P.rosaryRecordings[m.set];
+    const w = C.resources.find((x) => x.id === watch), l = C.resources.find((x) => x.id === listen);
+    ok(w && w.type === "video" && w.review === "supplementary" && /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(w.url) && new RegExp(`\\(${m.set} Mysteries\\)`).test(w.title) && !held.has(watch), `rosary: ${m.set} video ${watch} is a registry video, labelled not yet reviewed, and not held`);
+    ok(l && l.type === "podcast" && l.review === "supplementary" && /^https:\/\/creators\.spotify\.com\/pod\/profile\/rosary-bishop-barron\/episodes\//.test(l.url) && l.title.startsWith(`The ${m.set} Mysteries`) && !held.has(listen), `rosary: ${m.set} audio ${listen} is the publisher's podcast episode, labelled not yet reviewed, and not held`);
+  }
+
+}
 const T = await import(`${R}/content/today.ts`);
 for (const id of [T.todayPrayer.morning.inline, T.todayPrayer.evening.inline]) used.add(id);
 for (const id of Object.keys(P.prayers)) ok(used.has(id), `prayer ${id} is not used anywhere`);

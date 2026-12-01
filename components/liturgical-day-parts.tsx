@@ -1,5 +1,5 @@
 // Shared pieces for showing one liturgical day: used by the calendar page (components/liturgical-calendar.tsx) and
-// Today with Christ (components/today.tsx), so both present readings, obligations, penance and regional
+// the Daily Catholic Companion (components/today.tsx), so both present readings, obligations, penance and regional
 // alternatives in exactly the same way. Data and standing notes come from lib/liturgical-day.ts.
 
 import {
@@ -156,7 +156,8 @@ export function RegionalCard({ r, date, provisional }: { r: RegionalAlternative;
   const heading = r.provinces ? `Provinces of ${r.provinces.slice(0, -1).join(", ")} and ${r.provinces.at(-1)}` : "All other ecclesiastical provinces of the United States";
   return (
     <section aria-label={heading} className="rounded-2xl border border-line bg-card p-4">
-      <h4 className="text-base font-semibold tracking-wide text-ink-soft uppercase">{heading}</h4>
+      {/* F3C: a label, not a heading (the section is named by aria-label), so heading levels never skip. */}
+      <p className="text-base font-semibold tracking-wide text-ink-soft uppercase">{heading}</p>
       <Title raw={r.celebration.title} as="h3" className="type-h3 mt-2 text-ink" />
       <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-ink-soft">
         <span>{RANK_LABEL[r.celebration.rank]?.label ?? r.celebration.rank}</span>

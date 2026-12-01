@@ -108,7 +108,7 @@ export const massParts: Topic[] = [
       scripture: [{ passage: "Romans 6:3–4", url: bible("romans/6") }],
     },
     resources: ["catholicculture-gestures-of-worship", "video-marian-holy-water", "video-veym-entering-church"],
-    related: ["mass-sign-of-the-cross", "mass-penitential-act", "mass-gestures"],
+    related: ["mass-sign-of-the-cross", "mass-penitential-act", "mass-gestures", "inside-a-catholic-church"],
   },
   {
     slug: "mass-genuflection",
@@ -131,7 +131,7 @@ export const massParts: Topic[] = [
       documents: ["girm"],
     },
     resources: ["catholicculture-gestures-of-worship", "ncr-catholic-calisthenics", "video-schmitz-genuflect", "video-houma-genuflect"],
-    related: ["real-presence", "mass-gestures", "mass-quiet-prayer"],
+    related: ["real-presence", "mass-gestures", "mass-quiet-prayer", "inside-a-catholic-church"],
   },
   {
     slug: "mass-quiet-prayer",

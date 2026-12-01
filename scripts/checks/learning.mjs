@@ -54,12 +54,15 @@ if (built) {
   ok(st.includes('href="/learn/foundations"'), "/start links Foundations");
   ok(!/Eight stages, each with a few essential questions/.test(st), "/start no longer repeats the learning sequence");
 
-  // 3. Discover (F3B): one "Start here" for newcomers first, leading to Foundations; then Journey to Catholicism,
-  // Learn the Faith (formerly "Educational Paths") and What Catholics Believe.
+  // 3. Discover (F3C): four intentions in order; three distinct starting points, each leading to a different place
+  // (a first look, the Journey to Catholicism, the Foundations course), then the beliefs.
   const d = page("/explore");
-  const order = ["New here? Start here", "Journey to Catholicism", "Learn the Faith", "What Catholics Believe"].map((t) => d.indexOf(`>${t}<`));
-  ok(order.every((i) => i > 0) && order.every((x, i) => i === 0 || order[i - 1] < x), "Discover: Start here, then Journey to Catholicism, Learn the Faith and What Catholics Believe");
-  ok(!/>Educational Paths</.test(d) && /New here\? Start here<\/h2>[\s\S]{0,600}?\/learn\/foundations|href="\/learn\/foundations"[\s\S]{0,900}?New here\? Start here/.test(d), "Discover: the Start here card leads to Foundations, and the old name is gone");
+  const order = ["Start Your Journey", "New here? Start here", "Journey to Catholicism", "Learn the Faith", "Understand the Catholic Faith", "What Catholics Believe", "Questions, Doubts &amp; Objections", "Go Deeper"].map((t) => d.indexOf(`>${t}<`));
+  ok(order.every((i) => i > 0) && order.every((x, i) => i === 0 || order[i - 1] < x), `Discover: the F3C sections and starting points in order (${order})`);
+  const cardHref = (title) => d.match(new RegExp(`href="([^"]+)"[^>]*>(?:(?!</a>)[\\s\\S])*?>${title.replace(/[?]/g, "\\$&")}<`))?.[1];
+  const starts = ["New here? Start here", "Journey to Catholicism", "Learn the Faith"].map(cardHref);
+  ok(JSON.stringify(starts) === JSON.stringify(["/topic/what-do-catholics-believe", "/start", "/learn/foundations"]), `Discover: the three starting points lead to different places: ${starts}`);
+  ok(!/>Educational Paths</.test(d), "Discover: the old name is gone");
   for (const h of ["/learn", "/learn/foundations", "/learn/studies"]) ok(d.includes(`href="${h}"`) && resolves(h), `Discover links ${h}`);
   // F1-06 (F3B): the Sunday obligation and Holy Communion topics are part of Foundations, Unit 7.
   {
@@ -103,6 +106,61 @@ for (const [q, href] of [
 ]) ok(first(q) === href, `search "${q}" → ${href} first (got ${first(q)})`);
 ok(inTop("study theology", "/learn/studies"), 'search "study theology" finds Advanced Catholic Studies in the top 3');
 ok(inTop("Discovering God", "/learn/foundations#unit-1"), 'search "Discovering God" finds Foundations unit 1 in the top 3');
+
+// F3D: the OCIA Companion (content/ocia.ts). Seven areas and 43 subjects; every link is an existing page or resource,
+// no held recording; rite subjects say whom they concern; subjects the app does not yet cover say so to readers.
+{
+  const O = await import(`${R}/content/ocia.ts`);
+  const B = await import(`${R}/content/bible-study/index.ts`);
+  const studyIds = new Set(Object.values(B).find((v) => Array.isArray(v) && v[0]?.lectionary).map((x) => x.id));
+  const held = new Set(JSON.parse(readFileSync(`${R}/docs/evidence/held-recordings.json`, "utf8")).recordings.map((h) => h.id));
+  ok(O.ociaAreas.length === 7 && O.ociaSubjects.length === 43, `OCIA: 7 areas and 43 subjects (${O.ociaAreas.length}, ${O.ociaSubjects.length})`);
+  ok(new Set(O.ociaSubjects.map((s) => s.id)).size === 43, "OCIA: subject ids are unique");
+  for (const s of O.ociaSubjects) {
+    ok(C.getTopic(s.start) && s.learn.length > 0 && s.learn.length <= 140, `OCIA ${s.id}: a start page and a short description`);
+    for (const t of [...(s.foundations ?? []), ...(s.questions ?? [])]) ok(C.getTopic(t), `OCIA ${s.id}: topic ${t} exists`);
+    if (s.watch) { const r = C.resources.find((x) => x.id === s.watch); ok(r && (r.type === "video" || r.type === "podcast") && !held.has(s.watch), `OCIA ${s.id}: ${s.watch} is a recording and not held`); }
+    // A Bible Study link opens its study by script (#study-<id>), so it is checked against the study data instead.
+    for (const l of [...(s.live ?? []), ...(s.deeper ?? [])]) ok(l.href.startsWith("/bible-study#study-") ? studyIds.has(l.href.slice(19)) : !built || resolves(l.href), `OCIA ${s.id}: ${l.href} resolves`);
+    if (/rite|scrutin|baptism|initiation/i.test(s.title)) ok(s.applies, `OCIA ${s.id}: says whom the rite concerns`);
+    if (s.coverage === "missing") ok(s.note, `OCIA ${s.id}: an uncovered subject says so`);
+  }
+  // The teaching groups that the companion replaced: every page they linked is still linked from it.
+  const linked = new Set([...O.ociaSlugs, ...O.ociaSubjects.flatMap((s) => [...(s.live ?? []), ...(s.deeper ?? [])].map((l) => l.href.replace("/topic/", "")))]);
+  for (const s of ["what-do-catholics-believe", "what-is-the-creed", "what-did-jesus-teach", "what-is-the-trinity", "how-are-we-saved", "what-is-the-church", "sola-scriptura", "faith-and-works", "why-honor-mary", "praying-to-saints", "purgatory", "where-to-start-reading-the-bible", "catholic-bible-books", "salvation-history", "early-church", "church-history-overview", "what-happens-at-mass", "first-time-at-mass", "mass-responses", "mass-postures", "seven-sacraments", "baptism", "confirmation", "what-is-the-eucharist", "confession", "marriage-sacrament", "after-becoming-catholic", "why-go-to-mass-on-sunday", "fasting-and-abstinence", "holy-days-of-obligation", "liturgical-year"]) ok(linked.has(s), `OCIA: ${s} is still linked from the companion`);
+  if (built) {
+    const st = page("/start");
+    ok(O.ociaSubjects.every((s) => st.includes(`id="ocia-${s.id}"`)) && O.ociaAreas.every((a) => st.includes(`id="ocia-area-${a.id}"`)), "/start: every area and subject has its anchor");
+    for (const id of ["ocia", "becoming", "considering", "new-catholic", "curious"]) ok(st.includes(`id="${id}"`), `/start keeps #${id}`);
+    ok(/Practical help for OCIA/.test(st) && /Questions to bring to your priest or catechist/.test(st), "/start keeps the practical guides and the parish questions");
+    ok(page("/").includes('href="/start#ocia"'), "the homepage links straight to the OCIA companion");
+  }
+  // Doctrine pages label related objections; seasonal, Faith & Life and saint pages do not (F3D).
+  if (built) {
+    const eu = page("/topic/what-is-the-eucharist"), sec = (h) => h.split('id="related-objections"')[1]?.split("</section>")[0] ?? "";
+    ok(/href="\/topic\/real-presence"/.test(sec(eu)) && /href="\/topic\/mass-as-sacrifice"/.test(sec(eu)) && /Answers the objection/.test(sec(eu)), "the Eucharist page labels its objections");
+    for (const s of ["advent", "coping-with-grief", "carlo-acutis"]) ok(!page(`/topic/${s}`).includes('id="related-objections"'), `/topic/${s} shows no objection list`);
+    ok(!/covered up abuse/.test(page("/topic/what-do-catholics-believe")), "the abuse question is not added to doctrine pages automatically");
+  }
+  // F3D Checkpoint 4: the approved gaps are pages the companion starts from, each with Catechism and Church sources;
+  // the stages page names every rite (with the Rite of Sending's source limitation stated); no subject is missing.
+  const starts = Object.fromEntries(O.ociaSubjects.map((s) => [s.id, s.start]));
+  for (const [id, slug] of [["sacred-spaces", "inside-a-catholic-church"], ["seasonal-liturgy", "how-the-mass-changes-through-the-year"], ["sponsors", "sponsors-and-godparents"], ["why-catholic", "why-become-catholic"], ["gifts", "gifts-of-the-holy-spirit"], ["service", "serving-in-your-parish"]]) {
+    const tp = C.getTopic(slug);
+    ok(starts[id] === slug && tp && tp.teaching.catechism?.length && tp.teaching.documents?.length && tp.explanation?.length, `OCIA ${id}: starts at the new page ${slug}, which cites the Catechism and Church documents`);
+  }
+  const stages = [C.getTopic("stages-of-ocia").summary, ...C.getTopic("stages-of-ocia").explanation].join(" ");
+  for (const r of ["Rite of Acceptance", "Rite for Entrance", "Rite of Welcoming", "Rite of Sending", "Rite of Election", "Call to Continuing Conversion", "Scrutinies"]) ok(stages.includes(r), `stages-of-ocia names the ${r}`);
+  ok(/has not been able to consult the ritual book/.test(stages), "stages-of-ocia states that the ritual book was not consulted for the Rite of Sending");
+  ok(!O.ociaSubjects.some((s) => s.coverage === "missing"), "no OCIA subject is left without any coverage");
+  ok(O.ociaSubjects.filter((s) => s.coverage === "partial").every((s) => /rite|scrutin/i.test(s.title)), "the subjects still partial are the rites, whose ritual book was not consulted");
+  // Foundations: every unit lists common questions (F3D), and the Mass as sacrifice links back to the Eucharist.
+  for (const u of foundationsUnits) ok(u.questions.length > 0, `${u.id} lists common questions`);
+  ok(C.getTopic("mass-as-sacrifice").related.includes("what-is-the-eucharist"), "mass-as-sacrifice links back to the Eucharist");
+}
+
+// F3D Checkpoint 5: search quality for the formation and hardship questions people actually type.
+for (const [q, href, n] of [["Why should I become Catholic?", "/topic/why-become-catholic", 1], ["What is the Rite of Sending?", "/topic/stages-of-ocia", 1], ["What is the difference between a sponsor and a godparent?", "/topic/sponsors-and-godparents", 1], ["What are the gifts of the Holy Spirit?", "/topic/gifts-of-the-holy-spirit", 1], ["What is a tabernacle?", "/topic/inside-a-catholic-church", 1], ["How do I go to Confession?", "/topic/how-to-go-to-confession", 1], ["What happens at OCIA?", "/topic/what-is-ocia", 3], ["Why do Catholics pray to Mary?", "/topic/why-honor-mary", 1], ["do Catholics pray to Mary", "/topic/why-honor-mary", 1], ["praying to Mary", "/topic/why-honor-mary", 1], ["Why do Catholics pray to Mary?", "/prayer/marian", 3], ["Marian prayers", "/prayer/marian", 1], ["prayers to Mary", "/prayer/marian", 1], ["My mom just died.", "/topic/coping-with-grief", 1], ["my dad passed away", "/topic/coping-with-grief", 1], ["I lost my job.", "/topic/money-worries-and-job-loss", 1], ["sola scriptura", "/topic/sola-scriptura", 1], ["faith alone", "/topic/faith-and-works", 1], ["Is the pope in the Bible?", "/topic/peter-the-rock", 1], ["Is purgatory biblical?", "/topic/purgatory", 1], ["Does the Mass sacrifice Jesus again?", "/topic/mass-as-sacrifice", 1], ["Is the Eucharist just a symbol?", "/topic/real-presence", 1]]) ok(inTop(q, href, n), `search "${q}" finds ${href} in the top ${n}`);
 
 console.log(`${pass}/${pass + fail} learning checks passed`);
 if (fail) process.exit(1);

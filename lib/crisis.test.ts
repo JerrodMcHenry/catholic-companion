@@ -114,3 +114,15 @@ test("ordinary searches show neither", () => {
   for (const q of ["grace", "pray", "is god real", "depressed", "my mom just died", "purgatory", "self-control", "selfie", "suite", "the martyrdom of St. Lawrence", "death penalty", "euthanasia", ""])
     assert.equal(supportLevel(q), null, q);
 });
+
+// F3D closeout: first-person wishes not to be alive show the full notice; other people's deaths and general
+// questions about death do not. Keyword detection is limited: it can miss other wordings and occasionally match
+// an unintended sentence; the clinical reviewer decides the final list (docs/review-packages.md, 7.12–7.13).
+test("F3D: a personal wish to die or not to wake up shows the full notice", () => {
+  for (const q of ["I wish I had died", "I wish I'd died", "i wish i had died instead of him", "I wish I were dead", "I wish I was dead", "I don't want to be alive", "I do not want to be alive anymore", "I wish I wouldn't wake up", "I wish I would not wake up", "I wish I would never wake up", "I wish I could die", "I wish I could just die", "I wish I was never born", "I wish I had never been born", "I wish I were not alive", "I wish I didn't wake up", "I wish I won’t wake up tomorrow"])
+    assert.equal(supportLevel(q), "crisis", q);
+});
+test("F3D: other people's deaths and questions about death do not", () => {
+  for (const q of ["I wish my dad hadn't died", "I wish my mom had not died", "did Jesus wish to die", "why did Jesus have to die", "what happens when I die", "I wish I could see my mother again", "I wish I had more faith", "I wish I had been there when he died", "St. Paul wished to depart and be with Christ", "the saints who wished to die for Christ", "is it wrong to wish for death", "I wish I knew what happens after death", "I wish I'd prayed for him before he died"])
+    assert.notEqual(supportLevel(q), "crisis", q);
+});

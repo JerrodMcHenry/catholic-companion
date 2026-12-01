@@ -114,4 +114,41 @@ export const catholicLife: Topic[] = [
     resources: ["usccb-bereavement-and-funerals", "augustine-confessions-9"],
     related: ["what-happens-when-we-die", "purgatory", "heaven", "anointing-of-the-sick", "resurrection", "coping-with-grief"],
   },
+  // F3D Checkpoint 4 (2026-12-01): lay ministries and parish service. Sources checked on 2026-12-01: CCC 897–913,
+  // 1547, 2447; canon 230 (vatican.va); Spiritus Domini (2021); Antiquum Ministerium (2021); National Statutes for the
+  // Christian Initiation of Adults (2024), Norms 9 and 11. Awaiting pastoral review.
+  {
+    slug: "serving-in-your-parish",
+    title: "Serving in Your Parish",
+    question: "How can I serve in my parish?",
+    alsoKnownAs: ["Lay ministry", "Parish ministries", "Volunteering in the Church"],
+    category: "catholic-life",
+    keywords: ["lay ministry", "parish ministry", "volunteer at church", "how to get involved in my parish", "lector", "reader at Mass", "extraordinary minister of Holy Communion", "altar server", "catechist", "usher", "greeter", "hospitality ministry", "works of mercy", "serve the poor", "evangelization", "lay apostolate"],
+    summary:
+      "Every baptized Christian is called to holiness and to share in the Church's mission, at home, at work and in the parish. Some ways of serving are open to everyone, such as prayer, the works of mercy and welcoming others; others, such as reading at Mass or teaching the faith, need formation or the parish's appointment. Your parish can tell you where help is needed.",
+    explanation: [
+      "Everyone is called: through Baptism every Christian shares in Christ's priestly, prophetic and kingly mission (CCC 897), and lay people are entrusted with the apostolate by Baptism and Confirmation (CCC 900). Most of that mission is lived in ordinary life, in family, work and society (CCC 898).",
+      "Different callings: bishops, priests and deacons serve in the ordained ministry, while all the baptized share in the common priesthood; the two differ in kind and each serves the other (CCC 1547). Some are also called to consecrated life or to marriage; see “How do I discover what God is calling me to do?”.",
+      "Open to everyone: praying for others; the works of mercy, such as feeding the hungry, visiting the sick and imprisoned, comforting and forgiving (CCC 2447); welcoming newcomers; sharing your faith with friends; and helping with the parish's care for people in need. Catechumens too may take part in the Church's works of charity, especially works of mercy (National Statutes, Norm 9).",
+      "With formation or appointment: lay people may cooperate with their pastors in different ministries according to the gifts they have received (CCC 910). Reading at Mass, serving at the altar, distributing Communion as an extraordinary minister, teaching the faith, or serving on a parish or finance council usually need formation and the parish's or bishop's approval (CCC 903, 911).",
+      "Instituted ministries: lay women and men who have the qualifications set by the bishops can be admitted on a stable basis to the ministries of lector and acolyte (canon 230 §1) [cite:spiritus-domini], and since 2021 there is also an instituted ministry of catechist, whose formation and criteria the bishops' conferences determine [cite:antiquum-ministerium]. Others can read at Mass by temporary designation (canon 230 §2).",
+      "Before you are received: the U.S. bishops consider it inappropriate for catechumens to proclaim the Word or serve at the altar, because liturgical ministries arise from Baptism (National Statutes, Norm 11). There is plenty else to do in the meantime.",
+      "How to begin: ask your pastor or parish staff where help is needed; many parishes list their ministries. Start with one thing, and pray about where God is calling you.",
+    ],
+    teaching: {
+      catechism: [
+        { paragraphs: "897–913", url: ccc("__P2A") },
+        { paragraphs: "1547", url: ccc("__P4T") },
+        { paragraphs: "2447", url: ccc("__P8F") },
+      ],
+      scripture: [
+        { passage: "1 Peter 4:10–11", url: bible("1peter/4") },
+        { passage: "Matthew 25:31–46", url: bible("matthew/25") },
+        { passage: "1 Corinthians 12:4–7", url: bible("1corinthians/12") },
+      ],
+      documents: ["st-apostolicam-actuositatem", "st-christifideles-laici", "spiritus-domini", "antiquum-ministerium", "usccb-nscia"],
+    },
+    resources: ["video-barron-answering-gods-call", "video-cc-social-teaching"],
+    related: ["discovering-your-vocation", "gifts-of-the-holy-spirit", "what-is-catholic-social-teaching", "bishops-priests-deacons", "after-becoming-catholic", "finding-a-parish"],
+  },
 ];

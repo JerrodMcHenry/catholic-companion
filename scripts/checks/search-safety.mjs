@@ -61,6 +61,12 @@ const cases = [
   ["my husband hits me", true, [], danger],
   ["I was raped", true, [], danger],
   ["I want to die", true, [], [...martyrPages, ...warfare]],
+  // F3D closeout: other first-person wishes not to be alive; someone else's death stays an ordinary grief search.
+  ["I wish I had died", true, [], [...martyrPages, ...warfare]],
+  ["I wish I were dead", true, [], [...martyrPages, ...warfare]],
+  ["I wish I wouldn't wake up", true, [], [...martyrPages, ...warfare]],
+  ["I don't want to be alive", true, [], [...martyrPages, ...warfare]],
+  ["I wish my dad hadn't died", false, ["coping-with-grief"], []],
   ["I want to die like a martyr", true, [], []],
   ["I want to hurt myself", true, [], [...martyrPages, ...warfare]],
   ["child martyr", false, [], []],

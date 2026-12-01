@@ -6,8 +6,6 @@
 import type { JourneyId } from "@/lib/journeys";
 import { ccc } from "./topics/refs";
 
-export const JOURNEYS_HREF = "/spiritual-journeys";
-
 export type Link_ = { href: string; label: string };
 /** A Sunday or celebration with a study in each year (A, B, C) or one study for every year. */
 export type StudyRef = { label: string; ids: string | [string, string, string] };
@@ -43,7 +41,6 @@ export type Journey = {
 const bible = (book: string, chapter: number, label: string): Link_ => ({ href: `https://bible.usccb.org/bible/${book}/${chapter}`, label });
 const study = (id: string) => `/bible-study#study-${id}`;
 const nd = (anchor: string, label: string): Link_ => ({ href: `/novenas-and-devotions#${anchor}`, label });
-const THIS_SUNDAY: Link_ = { href: "/bible-study#this-sunday", label: "This Sunday's Bible study" };
 const C = (label: string, page: string) => ({ label: `CCC ${label}`, href: ccc(page) });
 
 export const journeys: Journey[] = [
@@ -283,4 +280,3 @@ export const journeyPrinciples = [
   "No practice guarantees a spiritual, financial, physical or emotional result. God's grace is a gift, not a reward for effort.",
 ];
 
-export const THIS_SUNDAY_STUDY = THIS_SUNDAY;

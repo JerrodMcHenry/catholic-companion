@@ -226,7 +226,7 @@ export const sacraments: Topic[] = [
       documents: ["canon-law-eucharist", "canon-law-eucharist"],
     },
     resources: ["video-cc-confirmation", "loyola-seven-sacraments", "ca-confirmation-tract", "tertullian-on-baptism", "cyril-mystagogic-3", "video-ascension-confirmation-effects"],
-    related: ["who-is-the-holy-spirit", "baptism", "seven-sacraments", "how-to-become-catholic"],
+    related: ["who-is-the-holy-spirit", "baptism", "seven-sacraments", "how-to-become-catholic", "gifts-of-the-holy-spirit"],
   },
   {
     slug: "what-is-the-eucharist",
@@ -403,7 +403,7 @@ export const sacraments: Topic[] = [
       documents: ["ecclesia-de-eucharistia", "trent-session-22", "sacrosanctum-concilium"],
     },
     resources: ["stpaul-re-presentation-of-calvary", "ca-early-church-sacrifice", "didache", "luther-babylonian-captivity", "hahn-eucharist-new-testament", "video-barron-sacrifice-covenant-banquet", "video-broussard-re-crucify", "video-pitre-passover-last-supper"],
-    related: ["why-did-jesus-die", "mass-eucharistic-prayer", "real-presence", "mass-in-scripture", "mass-prayer-over-the-offerings"],
+    related: ["what-is-the-eucharist", "why-did-jesus-die", "mass-eucharistic-prayer", "real-presence", "mass-in-scripture", "mass-prayer-over-the-offerings"],
     debate: {
       catholicPosition: {
         summary:
@@ -481,7 +481,7 @@ export const sacraments: Topic[] = [
       documents: ["ecclesia-de-eucharistia", "sacramentum-caritatis"],
     },
     resources: ["ce-benediction", "ce-corpus-christi", "video-johnson-adoration", "video-ames-holy-hour"],
-    related: ["real-presence", "what-is-the-eucharist", "how-to-pray", "mass-genuflection", "who-can-receive-communion", "carlo-acutis"],
+    related: ["real-presence", "what-is-the-eucharist", "how-to-pray", "mass-genuflection", "who-can-receive-communion", "carlo-acutis", "inside-a-catholic-church"],
   },
   {
     slug: "who-can-receive-communion",

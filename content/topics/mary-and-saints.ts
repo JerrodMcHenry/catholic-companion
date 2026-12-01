@@ -529,7 +529,7 @@ export const maryAndSaints: Topic[] = [
       documents: ["nicaea-ii", "trent-session-25"],
     },
     resources: ["ca-worship-statues", "ca-saint-worship", "video-heschmeyer-kneeling-statues", "video-schmitz-worship-saints"],
-    related: ["why-honor-mary", "what-is-a-saint", "incarnation", "praying-to-saints"],
+    related: ["why-honor-mary", "what-is-a-saint", "incarnation", "praying-to-saints", "inside-a-catholic-church"],
     debate: {
       catholicPosition: {
         summary:
