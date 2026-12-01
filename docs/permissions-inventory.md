@@ -251,3 +251,64 @@ This is a consolidated view for the copyright reviewer, superseding nothing abov
 > *[list: page — quotation — reference]*
 >
 > With thanks, *[name, contact]*
+
+## F5C: assessment for the protected reviewer deployment (Stage A, 2026-12-01)
+
+**Scope:**
+- **What would be uploaded:** the verified `out/` export of the frozen baseline (547 routes, including the new privacy
+  page), behind Cloudflare Access, for named reviewers only.
+- **Cloudflare Access limits who can see the material.** It does **not** resolve any row below, and no row is closed
+  by this assessment.
+
+**Held content** (72 recordings, 2 youth examinations) is **absent from the artifact**:
+- `check:held` scans the generated files;
+- an independent scan of every HTML, JS, JSON and RSC file in `out/` found none of them.
+
+| Row | Material | What the artifact contains | Stage A verdict | Before public release |
+|---|---|---|---|---|
+| 1 | Scripture | Paraphrases, chapter links, one Douay-Rheims verse | **Upload as is** | Paraphrase spot-check (10.4) |
+| 2 | Catechism | Short quotations; the USCCB notice in the footer of every page (verified in `out/`) | **Upload as is** | Confirmation (10.x) |
+| 3 | Roman Missal (ICEL) | Short people's parts. ICEL's web policy conditions: free, no access fee, notice on every page, texts unaltered | **Upload as is.** Access charges no fee and the site is free and non-commercial. The notice is in the footer | Draft D: policy currency; U.S. Missal wording check |
+| 4 | LEV: Vatican texts and Compendium prayers | Short attributed quotations; common prayers | **Owner acceptance needed** (low distribution, after advice) | Draft A |
+| 5 | Historical prayer books (26 texts) | Full texts, judged public domain | **Upload as is** | Public-domain confirmation (10.12) |
+| 6 | Post-1929 translations (Peers; the 1949 Rule of St. Benedict) | Short quotations | **Owner acceptance needed** | Confirm or replace with pre-1930 translations |
+| 7 | *Catena Aurea* | Links only | **Upload as is** | 10.15 |
+| 8 | Contemporary Catholic authors | One-sentence attributed quotations | **Owner acceptance needed** | Draft B or advice |
+| 9 | Fulton Sheen (1933–1941 books) | About 7 short quotations, plus **3 links to full scans on the Internet Archive** (`content/resources.ts`: *The Seven Last Words*, *The Moral Universe*, *A Declaration of Dependence*), each described as a "free scan" | **Correction recommended before Stage A** (owner decision): renewal status is unverified, so these may be links to infringing copies. Replace them with library catalog (WorldCat) links until renewal is checked. The quotations need owner acceptance | Renewal search or Draft E |
+| 10 | Fr. Ripperger | Short quotations; links to his free texts. **No audio links** (checked: no `.mp3` or audio hard links in `content/`) | **Owner acceptance needed** for the quotations | Draft B |
+| 11–13 | Multimedia, PDFs, novenas | Links only (no embeds, copies or thumbnails) | **Upload as is** | 10.14, 10.16 |
+| 14 | "Public domain" labels on Advanced Studies resources | 234 displayed labels, which are claims | **Upload as is** for evaluation, because reviewers assess them. Not to be relied on | Reviewer sample |
+| 15 | Other traditions' texts | Short quotations | **Upload as is** | 10.8 |
+| 16 | Parish data (ODbL) | Derived dataset as static files; attribution on the page and the map; the manifest declares ODbL | **Upload as is** | ODbL compliance check (10.9) |
+| 17–19 | Calendar facts, St. Teresa of Calcutta, fonts and software | Facts and one quotation; bundled licensed software | **Upload as is** | As listed |
+
+**Before the application upload, the owner should:**
+1. **Decide on row 9.** Replace the three Sheen scan links with catalog links, as recommended (a small content
+   correction, permitted under the feature freeze, but needing approval), or accept them for the closed preview.
+2. **Accept rows 4, 6, 8, 9 (quotations) and 10 in writing for the closed reviewer group, or restrict them.**
+   Ideally do this after the copyright reviewer (workstream 11) has advised. Restriction means **removing** the
+   material from the build, not hiding it.
+3. **Keep every row open.** Nothing here is a permission or a legal opinion.
+
+### F5C Checkpoint 5: corrections made on the owner's instruction (2026-12-01; local, not uploaded)
+
+The owner instructed that uncertain material be replaced with original explanations, paraphrases, references or
+legitimate links, that nothing be removed unnecessarily, and that every item stay in the register. Full
+before-and-after inventory: `docs/evidence/f5c-permissions-corrections.md` (204 edits in 29 files).
+
+| Row | Before | After | Still open |
+|---|---|---|---|
+| 4 (LEV) | About 150 quotations from vatican.va translations of papal, conciliar and curial texts; Compendium prayers | Attributed paraphrases with the same document and paragraph references. Where the Catechism quotes the same passage, its wording is used and cited (verified on vatican.va). Act of Contrition: the Baltimore Catechism (1885) text. Veni Creator: described and linked. Our Father and Hail Mary: re-sourced to the traditional public-domain text (Baltimore, 1885) | Saints' short sayings whose English comes from Vatican homilies (owner decision); short terms and titles; confirmation that the Catechism permission covers the Catechism-routed quotations |
+| 6 (post-1929 translations) | Canon law quoted in the CLSA translation; one modern translation of Epiphanius; Peers translations linked only | Paraphrased with canon numbers; Epiphanius paraphrased | The de Sales translation's date (CCEL) |
+| 8 (contemporary authors) | About 30 quotations (Fr. Mike Schmitz, Bishop Barron, Elizabeth Scalia, Catholic Answers, the Coming Home Network, the Stanford Encyclopedia) | Attributed paraphrases, each keeping its `[cite:…]` link | The copyright reviewer should confirm that the paraphrases are sufficiently independent of the original wording |
+| 9 (Sheen) | 5 quotations; 3 links to Internet Archive scans | Paraphrased; the links now go to WorldCat ("Buy or borrow from a library") | Renewal status, if the scans are ever to be linked again |
+| 10 (Ripperger) | 2 quotations | Paraphrased; still linked to his free-texts page | None for quotation; the audio rule is unchanged |
+| 1 (NABRE): **new finding** | Bible Study themes contain about 98 short quoted Scripture phrases that appear to be Lectionary/NABRE wording | **Not changed** (not among the categories the owner named) | **Owner decision before Stage A:** paraphrase them as was done for the topics, or accept them after advice |
+
+**Unchanged and still open:**
+- USCCB quotations;
+- other traditions' texts (row 15);
+- the Teresa of Calcutta quotation (rows 17–19);
+- every row above.
+
+Neither a copyright notice nor Access protection has been treated as permission.

@@ -1,4 +1,15 @@
-# Privacy notice: draft (F5A, revised F5B 2026-12-01)
+# Privacy notice: draft (F5A, revised F5B; implemented as `/privacy` in F5C, 2026-12-01)
+
+**F5C:** the notice is now the page `app/privacy/page.tsx`, linked from the footer of every page, written for the Stage A reviewer preview. **That page is the current text.** At Checkpoint 5 it was corrected:
+- precise coordinates are distinguished from the approximate area that parish-data and map-tile requests reveal;
+- no app analytics or logs, but providers keep their own records;
+- the site cookie is distinguished from Cloudflare's separate sign-in session;
+- the referrer statement is verified against `_headers`, the page metadata and the `rel` attributes, and the page
+  adds that other sites may collect information independently;
+- the P1-3 residual case of old `?q=` links is disclosed.
+
+**Before any invitation,** the live page must be compared with the real network requests, cookies and headers
+(`docs/deployment-runbook.md` §6 item 4). This draft remains the background, with the owner notes. The page contains no retention periods, and makes no legal-compliance claims, beyond what Cloudflare and OpenFreeMap publish. Its contact route is "the person who invited you", so no address is published.
 
 **Status:** a draft, not published and not legal advice. It describes the behavior verified in F5B on the static
 export (`docs/hosting-and-preview-plan.md` §3 and §8). Bracketed text is filled in at deployment, after the checks in
@@ -65,8 +76,9 @@ When Find a Parish shows a map, your browser downloads map images for the area y
 
 Scripture, Church documents, videos, recordings, parish websites, directions and other resources open on their own
 sites, under their own privacy policies.
-- When you follow a link, that site receives your IP address and **only our site's name**, never the page you were
-  reading or anything you searched.
+- When you follow a link, that site receives your IP address. Almost all links send no referrer at all; the rest
+  send at most our site's address, never the page you were reading or anything you searched. (Superseded by the
+  wording on `/privacy`.)
 - Directions open in the maps service you choose, with only the church's location.
 
 ### Things to know

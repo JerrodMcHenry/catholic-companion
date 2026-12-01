@@ -1,6 +1,6 @@
 # Deployment runbook: Stage A reviewer preview on Cloudflare Pages (F5B, 2026-12-01)
 
-**Status:** prepared and verified locally. **Nothing has been deployed, and no account has been created.** Each step
+**Status (F5C Checkpoint 5, 2026-12-01):** the account, the project, Access and two harmless placeholders exist and are verified (§2–§4). **The application itself has not been uploaded.** The second-address Access tests (§4b) are the last check before the upload. Each step
 below is for the owner, after approval. Provider steps follow Cloudflare's documentation as read on 2026-12-01
 (sources in `docs/hosting-and-preview-plan.md`). Dashboard labels change, so follow the meaning when a label differs.
 
@@ -13,7 +13,7 @@ below is for the owner, after approval. Provider steps follow Cloudflare's docum
 ## 0. What gets uploaded
 
 The upload is the static export in `out/`. No server, database or authentication code is involved:
-- **Pages:** 546 routes, 543 HTML pages.
+- **Pages:** 547 routes, 544 HTML pages (including `/privacy`, added in F5C).
 - **Data and assets:** the search index, liturgical and Bible Study data, parish data, scripts, fonts, and `_headers`.
 
 **Build it on the owner's machine, from a clean, committed tree:**
@@ -30,7 +30,8 @@ git rev-parse --short HEAD         # the content version to give reviewers
 ```
 
 `export:verify` must end with "Export verified."
-- Measured on 2026-12-01: 14,458 files (72.3% of the 20,000 Free-plan limit), 165.8 MB, largest file 2.57 MB.
+- Measured on 2026-12-01 (F5C Checkpoint 5): 14,464 files (72.3% of the 20,000 Free-plan limit), 168.2 MB, largest
+  file 2.57 MB.
 - The limit is 25 MiB per file.
 
 ## 1. Accounts (owner)
@@ -51,88 +52,181 @@ git rev-parse --short HEAD         # the content version to give reviewers
    - Alternatively, use an API token limited to *Cloudflare Pages: Edit*. Keep it outside the repository, as
      `CLOUDFLARE_API_TOKEN` in the shell only.
 
-## 2. Create the project without exposing content
+## 2. Create the project without exposing content (done in F5C, 2026-12-01)
 
 Cloudflare protects `*.pages.dev` only once the project exists. The **first upload is therefore a placeholder** with no
 content, so nothing real is ever reachable before Access is verified.
 
 ```bash
-mkdir -p /tmp/cc-placeholder && printf '<!doctype html><title>Private</title><p>Private.</p>' > /tmp/cc-placeholder/index.html
-npx wrangler pages project create <project> --production-branch=main
-npx wrangler pages deploy /tmp/cc-placeholder --project-name=<project> --branch=main
+mkdir -p ~/cc-placeholder && printf '<!doctype html><title>Private</title><p>Private.</p>' > ~/cc-placeholder/index.html
+npx wrangler@4 pages project create <project> --production-branch=main --force
+npx wrangler@4 pages deploy ~/cc-placeholder --project-name=<project> --branch=main --commit-dirty=true
 ```
 
-Choose a neutral `<project>` name. It becomes `https://<project>.pages.dev`, which anyone can guess, so the name
-should not matter.
+**Findings from F5C:**
+- **`--force` is required once.**
+  - Wrangler 4.170 sends `pages project create` to Cloudflare's newer Workers-based hosting. That fails with
+    "Missing entry-point…" and creates nothing.
+  - `--force` creates a classic Pages project, which is what the approved plan and the Access procedure assume.
+  - Only the create command needs it. Later `pages deploy` commands work without it.
+- **Run Wrangler outside the repository** when uploading anything other than `out/`. Otherwise it records the
+  repository's current commit as the source of an unrelated upload.
+- **A new deployment address takes about 90 seconds** to answer while its certificate is issued.
+- **No 404 page in the placeholder:** unknown paths return `index.html`.
+- **No branch alias for production:** production deployments get no `main.` alias (it returns 404, or the Access
+  login once protected). Preview deployments get `<branch>.<project>.pages.dev`.
 
-## 3. Protect every hostname (Cloudflare's documented procedure)
+**Project as created:**
+- **Project:** `catholic-companion`.
+- **Production:** `https://catholic-companion.pages.dev`.
+- **Deployments:**
+  - placeholder `a95d0b03` (production);
+  - placeholder `588f5781` (preview branch `access-test`, alias `https://access-test.catholic-companion.pages.dev`).
+- **Zero Trust team:** `mute-violet-a165`.
 
-Enabling the access policy in Pages protects **preview deployments only**. Production needs the additional steps
-below, and **two Access applications must exist**.
+## 3. Protect every hostname (as done in F5C; one application, two hostnames)
 
-1. *Workers & Pages* → the project → *Settings* → **Enable access policy**. This creates an Access application for
-   `*.<project>.pages.dev`: every deployment-specific address (`<hash>.<project>.pages.dev`) and every branch alias.
-2. Select **Manage** on that policy. Under *Access* → *Applications*, select the project, then **Configure**.
-3. Under *Public hostname*, in **Subdomain**, delete the wildcard `*` and **Save**. If an error appears, change the
-   application name, for example to "Catholic Companion production". **The application now protects
-   `<project>.pages.dev`.**
-4. Back in the project, *Settings* → *General* → select **Enable access policy** again. This recreates the
-   preview-wildcard application.
-5. In *Zero Trust* → *Access* → *Applications*, **confirm that there are two applications**:
-   - `<project>.pages.dev`;
-   - `*.<project>.pages.dev`.
-6. **On each of the two applications:**
-   - **Policy:** one *Allow* policy named "Reviewers", **Include → Emails →** each invited address, typed
-     individually. Never use *Everyone*, an email domain, or "Emails ending in".
-   - **Remove any other include rule** that the automatic setup added, unless it is the owner's own email.
-   - **Login methods:** One-time PIN only.
-   - **Session duration:** 24 hours (shorter is fine).
-   - Leave every other setting at its default.
-7. **Custom domain:** deferred. If one is ever added, follow Cloudflare's steps:
-   - Add the domain to the Pages project first. Cloudflare cannot add it while Access is already enabled on it.
-   - Then create a **separate** *Self-hosted* Access application for that hostname, with the same policy.
-   - Without it, the login page appears but does not work. Then repeat step 7 of this runbook for the domain.
-8. **Leave Cloudflare Web Analytics off** for the project (*Metrics*). It would inject a beacon script. The CSP would
-   block it anyway, but we do not use analytics at all.
+The dashboard labels differ from Cloudflare's older documentation. This is what worked:
+
+1. *Workers & Pages* → the project → *Settings* → **Preview access** → **Restrict previews**. Cloudflare creates the
+   Access application "**<project> - Cloudflare Pages**" for `*.<project>.pages.dev`. It has an Allow policy whose
+   Include rule is the account owner's email, One-time PIN login, and 24-hour sessions. **This protects previews
+   only.** The production address stays public; the dashboard says production is "managed separately in Zero
+   Trust".
+2. *Zero Trust* → *Access* → *Applications* → that application → **Edit** → **Add public hostname**: leave the
+   subdomain empty, enter the domain `<project>.pages.dev`, and leave the path empty → **Save**.
+   - The application now covers **both** `*.<project>.pages.dev` and `<project>.pages.dev`.
+   - This avoids Cloudflare's documented alternative, which deletes the wildcard and re-enables preview access, and
+     so briefly leaves previews unprotected.
+3. **Check the application:**
+   - exactly one Allow policy, with **Include → Emails** listing only invited addresses (never *Everyone* or a
+     domain);
+   - One-time PIN as the only login method ("Accept all available identity providers" off);
+   - session duration as decided (§3a);
+   - no path restriction.
+4. **Never switch Preview access off** in the Pages settings. It manages this same application, and the production
+   hostname now lives in it.
+5. **Custom domain:** deferred. If one is added later, add it to the Pages project *before* protecting it, then add it
+   as another hostname (or its own self-hosted application). Then repeat step 4 of this runbook for it.
+6. **Leave Cloudflare Web Analytics off** for the project.
+
+### 3a. Session duration
+
+- **Stage A (reviewer preview):** 24 hours, as tested in F5C.
+- **Owner preference before beta invitations:** 30 days, to reduce sign-in friction. Cloudflare allows up to one
+  month. Change it only by owner decision.
+- **With 30-day sessions, removing an address is not enough.** The user's session must also be revoked (§9),
+  otherwise it continues for up to 30 days.
 
 **The allow-list lives only in Cloudflare.** Reviewers' addresses are never written into the repository
 (`docs/review/feedback-process.md` §6).
 
-## 4. Verify the placeholder is protected (before any real upload)
+## 4. Verify protection (before any real upload, and after every change)
 
-From a browser with **no** Cloudflare session (a private window), open each of these:
-- `https://<project>.pages.dev`;
-- the deployment-specific address that Wrangler printed;
-- `https://main.<project>.pages.dev`.
-
-Each must show the Cloudflare Access login page, not "Private."
-
-Then, from the repository, run:
+**Script check.** Run this from a machine **without** an Access session, against every known address:
 
 ```bash
-npm run build   # if out/ is not current
-node scripts/export/check-access.mjs https://<project>.pages.dev https://<hash>.<project>.pages.dev https://main.<project>.pages.dev
+node scripts/export/check-access.mjs https://<project>.pages.dev https://<prod-hash>.<project>.pages.dev https://<preview-hash>.<project>.pages.dev https://<branch>.<project>.pages.dev
 ```
 
-The script requests 20 paths per hostname, without cookies:
-- pages, the 404 page, and RSC payloads;
-- the search index;
-- parish data and a parish cell;
-- liturgical and Bible Study data;
-- a script chunk and a font;
-- `_headers`.
+For each address it makes 33 requests:
+- pages and the 404 page;
+- RSC payloads, the search index, parish data and cells, liturgical and Bible Study data, a script chunk and a font;
+- `_headers` and `_redirects`;
+- address variants: `index.html`, trailing slash, query string, encoded and doubled slashes, a traversal attempt;
+- the HEAD and POST methods;
+- a forged and an empty `CF_Authorization` cookie;
+- plain HTTP.
 
-Every path must be **refused (401/403) or redirected to `<team>.cloudflareaccess.com`**. It must end with "Every
-request was blocked". (Run against the unprotected local server, it reports all 20 paths as EXPOSED, which shows that
-it detects exposure.)
+Every request must be refused or redirected to `<team>.cloudflareaccess.com`. The only accepted exception is
+`/cdn-cgi/trace`, Cloudflare's own connection diagnostic, which every Cloudflare site answers before Access. The
+script checks that its body is that diagnostic and nothing else.
 
-## 5. Upload the reviewed artifact
+**Results in F5C:**
+- *Before Access:* 128 of 132 requests were exposed, which confirms that the script detects exposure.
+- *After step 1:* the previews were blocked and production was still exposed.
+- *After step 2:* **all 132 requests were blocked.**
+
+**Other hostnames** (check with `curl -s -o /dev/null -w "%{http_code} %{redirect_url}" https://<name>/`):
+- an unknown deployment hash, an unknown branch, `www.`, `main.` and the uppercase project name → all redirected to
+  the Access login;
+- a two-level subdomain → no TLS connection, so nothing is served.
+
+**Browser check.** In a private window:
+- every address shows the Access login;
+- after signing in with the one-time PIN, production and the preview alias show their pages, with no second code
+  for the preview (the team session carries over);
+- an address that is not on the list must not get in.
+
+## 4b. Second-address Access tests (F5C Checkpoint 5; before the upload)
+
+Use a second email address that the owner controls (written here as *second address*). It is authorized **only
+temporarily** and is removed again in this procedure. Use a separate browser profile or private window for it, and
+keep the owner's normal window signed in.
+
+1. **Unauthorized address.**
+   - In a private window, open `https://catholic-companion.pages.dev`. Enter the second address.
+   - Expected: no usable code arrives. Cloudflare may still show the code-entry page, so as not to reveal who is on
+     the list, but nothing is emailed.
+   - Repeat on `https://access-test.catholic-companion.pages.dev`.
+   - Record the result.
+2. **Authorize temporarily.**
+   - *Zero Trust* → *Access* → *Applications* → "catholic-companion - Cloudflare Pages" → *Policies* → the Allow
+     policy → **Include → Emails**: add the second address. Change nothing else, and save.
+3. **Sign in with it.**
+   - In a fresh private window, open production and enter the second address. Use the code that arrives. Expected:
+     the placeholder page.
+   - Open the preview alias in the same window. Expected: the placeholder, without a second code.
+4. **Remove it from the policy.** Same screen as step 2: delete the second address, so the list again holds only the
+   owner's address, and save.
+5. **Revoke its session.** *Zero Trust* → *My Team* (or *Team & Resources*) → *Users* → the second address →
+   **Revoke session**.
+6. **Confirm it no longer gets in.**
+   - In the same private window, reload both production and the preview alias. Expected: the Access login.
+   - Try to sign in again with the second address. Expected: no usable code.
+   - Also try a deployment-hash address, for example `https://a95d0b03.catholic-companion.pages.dev`.
+7. **Confirm the owner still gets in.**
+   - In the owner's normal window, reload both addresses. Expected: the placeholder, or a new code if the owner's
+     session has ended. The owner's address must still receive a code.
+8. **Check the final state.**
+   - The Allow policy lists **only the owner's address**.
+   - The session duration is still **24 hours**.
+   - Nothing else in the application changed.
+   - Then run `check-access.mjs` (§4) once more on all four addresses.
+
+**Record:** dates and times, pass or fail for each step, and any wording Cloudflare showed. Do not write the second
+address in this repository; call it "the owner's second address".
+
+**After the user-level revoke,** Cloudflare may keep the user record in *Users* (marked as revoked or inactive). That
+is expected; it is not an authorization.
+
+## 5. Upload the reviewed artifact (only with the owner's separate approval)
+
+From the repository, with a clean, committed tree, after step 0 passes in full:
 
 ```bash
-npx wrangler pages deploy out --project-name=<project> --branch=main --commit-hash=$(git rev-parse HEAD) --commit-message="Stage A preview $(git rev-parse --short HEAD)"
+npx wrangler@4 whoami              # confirms the intended account; log in first if needed (see "Wrangler credentials")
+npx wrangler@4 pages deploy out --project-name=catholic-companion --branch=main --commit-hash=$(git rev-parse HEAD) --commit-message="Stage A preview $(git rev-parse --short HEAD)"
+npx wrangler@4 logout              # unless a Pages-only API token was used
 ```
 
-Wrangler allows 20,000 files. The dashboard's drag-and-drop allows only 1,000, so do not use it.
+- `--branch=main` makes it the production deployment, at `https://catholic-companion.pages.dev`.
+- Wrangler prints the deployment's own address (`https://<hash>.catholic-companion.pages.dev`). Record it, because
+  step 7 must check it too.
+- Wrangler allows 20,000 files. The dashboard's drag-and-drop allows only 1,000, so do not use it.
+
+### Wrangler credentials
+
+- **OAuth login** (`npx wrangler@4 login`): the scopes shown in F5C were broad, including billing. Use it only for the
+  session, then run `npx wrangler@4 logout`. Check with `npx wrangler@4 whoami` that it reports "not authenticated".
+- **Preferred for routine uploads:** an API token limited to **Account → Cloudflare Pages → Edit**, for this account
+  only.
+  - Create it under *My Profile* → *API Tokens*.
+  - Give it a short expiry (TTL) and, optionally, restrict it to the owner's IP address.
+  - Keep it outside the repository and shell history. For example, enter it at a prompt with
+    `read -s CLOUDFLARE_API_TOKEN && export CLOUDFLARE_API_TOKEN`, then `unset CLOUDFLARE_API_TOKEN` when done.
+  - Revoke it when Stage A ends.
+- **Never** commit `.wrangler/`, `.dev.vars`, `.env` files or tokens. Never paste a token into a chat or an issue.
 
 ## 6. Verify the deployment (logged in as the owner)
 
@@ -145,7 +239,17 @@ Wrangler allows 20,000 files. The dashboard's drag-and-drop allows only 1,000, s
    - `/find-a-parish`: allow location, and the list and map with tiles appear;
    - `/start#ocia`, `/prayer/rosary`, `/liturgical-calendar`, `/saved`.
 3. **Search privacy:** after searching from the Home box, the address must read exactly `…/search`.
-4. **Record the version:** the deployment ID and the commit go in `docs/review/tracker.md` against the review round.
+4. **Privacy notice against reality.** Compare `/privacy` with what the browser shows, and correct the page (and
+   redeploy) before any invitation if anything differs:
+   - **Cookies** (*Application* → *Cookies*): on the site, `CF_Authorization` (and any other Cloudflare cookie:
+     record name, domain, expiry, HttpOnly, Secure, SameSite); on `mute-violet-a165.cloudflareaccess.com`, the
+     sign-in session cookie and its expiry. No cookie set by the application.
+   - **Network** (*Network*, with "Preserve log", while using Search, Saved, Find a Parish and a few topics): requests
+     go only to the site itself and, on Find a Parish, to `tiles.openfreemap.org`. Parish data requests name grid
+     cells only, never coordinates. No request carries search words.
+   - **Headers:** as in item 1, plus `Referrer-Policy: strict-origin-when-cross-origin` on documents.
+   - **Local storage:** only `catholic-companion:saved:v1`, and only after saving something.
+5. **Record the version:** the deployment ID and the commit go in `docs/review/tracker.md` against the review round.
 
 ## 7. Repeat the unauthorized-access check
 
@@ -165,18 +269,22 @@ Sign-in is a one-time code sent to their own address.
 
 ## 9. Revoke, roll back, withdraw
 
-- **Revoke one reviewer:**
-  1. On **both** Access applications, remove the address from the Reviewers policy.
-  2. Then *Zero Trust* → *Access* → *Applications* → the application → **Revoke existing tokens**, or *My Team* →
-     *Users* → the user → **Revoke session**.
-  3. Without step 2, an existing session lasts until it expires (at most 24 hours).
+- **Remove one reviewer or beta user.** Verified in F5C; both steps are required:
+  1. On the Access application, **remove the address** from the Allow policy's Include rule and save.
+  2. *Zero Trust* → *My Team* (or *Team & Resources*) → *Users* → that user → **Revoke session**. This signs the
+     user out everywhere. The next visit requires a new one-time PIN, which a removed address cannot obtain.
+  - **"Revoke existing tokens" on the application** (under *Additional settings* → *Application Audience (AUD) Tag*)
+    is **not sufficient on its own.** In F5C, after using it, the signed-in browser kept access to both addresses
+    without a new code, because the user's team session silently issued new application tokens. Use the user-level
+    **Revoke session**.
+  - Without step 2, an existing session lasts until it expires: 24 hours now, up to 30 days if §3a is adopted.
 - **Roll back:** *Workers & Pages* → the project → *Deployments* → the last good production deployment → *…* →
   **Rollback to this deployment**. Rollback is instant. Cloudflare keeps the last 100 deployments, and anything newer
   than 30 days. Record the rollback in the tracker.
 - **Emergency withdrawal, fastest first:**
-  1. On both Access applications, replace the policy with *Block → Everyone*, or delete the include rules, then
-     revoke tokens.
-  2. Deploy the placeholder from step 2: `npx wrangler pages deploy /tmp/cc-placeholder --project-name=<project>
+  1. On the Access application, replace the policy with *Block → Everyone*, or delete the include rules. Then
+     revoke every user's session (*My Team* → *Users*).
+  2. Deploy the placeholder from step 2: `npx wrangler@4 pages deploy ~/cc-placeholder --project-name=<project>
      --branch=main`.
   3. Delete the project: *Settings* → *Delete project*. Cloudflare asks to delete deployments first when there are
      many.
@@ -195,6 +303,24 @@ Sign-in is a one-time code sent to their own address.
   2. Check `export:verify`: the file count must stay under 20,000, and parish cells are about 77% of it.
   3. Redeploy.
 - **Dependencies:** `npm audit --omit=dev` before each deployment. Updates stay within the feature freeze.
+
+## Verification still open (updated at F5C Checkpoint 5)
+
+1. **A non-allowed email address at sign-in:** §4b step 1. **Pending the owner's test.**
+2. **Removal plus revoke** of a signed-in, temporarily allowed second address: §4b steps 2–8. **Pending the owner's
+   test.**
+3. **Natural session expiry:** revisit after 24 hours without signing in. Expected: the login page.
+4. **The real security headers, network requests and cookies**, on the uploaded application (§6, items 1 and 4).
+   Then update `/privacy` if anything differs from what it says. This includes the separate sign-in session on the
+   team domain.
+5. **`check-access.mjs` against the real application assets** on every hostname, after the upload (§7).
+6. **Wrangler credentials:** the OAuth login has broad scopes, including billing. Run `npx wrangler@4 logout` after
+   each session. A token limited to *Cloudflare Pages: Edit* is preferable for routine uploads.
+
+**Session length:**
+- 24 hours during technical verification.
+- **Owner preference:** 30 days before beta invitations, **only after items 1–3 pass**, because a longer session makes
+  the user-level revoke essential.
 
 ## What can only be verified on the real deployment
 

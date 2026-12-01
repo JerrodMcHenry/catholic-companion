@@ -128,7 +128,7 @@ Steps 1 (D1, `_headers`, D3) are done locally in F5B; the domain is deferred.
 
 ## 7. Risks and owner decisions
 
-1. **Payment method:** if Cloudflare requires a card to activate Zero Trust Free, decide whether to accept that (free plan, no charges expected) or to look for another access mechanism.
+1. **Payment method:** resolved in F5C. Zero Trust Free and Pages Free were activated without any payment method.
 2. **D1 and the `_headers` file:** approved and implemented in F5B (§8).
 3. **D3:** approved for all searches and implemented in F5B.
 4. **The preview-notice line on pages:** whether to add it, which is a small code change.

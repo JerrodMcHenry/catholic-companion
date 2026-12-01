@@ -33,7 +33,7 @@ Automated checks do not establish complete security, accessibility or doctrinal 
 | P0-1 | Theological, pastoral, liturgical, canonical, OCIA and historical review | Packages 1–6 (`docs/review-packages.md`) | Review every P0 item; apply corrections | Named, dated sign-off of each P0 item; corrections logged | **Not started** |
 | P0-2 | Mental-health and safeguarding review | Packages 7 and 8 | Review crisis detection and filtering, Faith & Life, the young-martyr pages and the abuse guidance; decide on hotlines (D7) | Written sign-off; hotline decision | **Not started** |
 | P0-3 | Permissions | Package 10; owner (sends inquiries) | Resolve rows 1, 2, 4, 5, 6, 7, 8 and 14 of the Phase 8 reconciliation in `docs/permissions-inventory.md` (drafts A–D ready) | Written outcomes, or the material removed | **Not started**: no inquiry sent |
-| P0-4 | Privacy notice | Owner and developer | Finalize the draft in §9 with host details; link it from the footer; decide D3 (sensitive queries in the address bar) | Published; D3 implemented or disclosed | Draft ready; revised to the implemented behavior in F5B (`docs/privacy-notice-draft.md`); not published, not linked. **Open** |
+| P0-4 | Privacy notice | Owner and developer | Finalize the draft in §9 with host details; link it from the footer; decide D3 (sensitive queries in the address bar) | Published; D3 implemented or disclosed | Draft ready; revised to the implemented behavior in F5B (`docs/privacy-notice-draft.md`); implemented as `/privacy` and linked from the footer in F5C (local build only; to be checked against the live Cloudflare cookies after upload). **Open** |
 | P0-5 | Human accessibility testing | Owner and testers | Beta task T10 plus §20 A–C on iPhone, Android, Chrome and Safari with VoiceOver or TalkBack | Blocking issues fixed | **Not started**: automated checks only (see below) |
 | P0-6 | Hosting without financial exposure | Owner | Create the free host account (Cloudflare Pages; Access for the beta) with no payment method; HTTPS; `_headers` with the §8 security headers; adopt `output: "export"` (D1) | Account verified free; headers verified in the browser | **Not started** (no account). F5B: static export (D1) and `_headers` implemented and verified locally; owner steps in `docs/deployment-runbook.md` |
 | P0-7 | Parish dataset in deployment | Developer, after D4 | The deploy produces `/parishes/manifest.json` and cells; a failed refresh keeps the last-known-good data | Verified once in the real pipeline | Not started |
@@ -47,7 +47,7 @@ Automated checks do not establish complete security, accessibility or doctrinal 
 |---|---|---|---|---|---|
 | P1-1 | Domain metadata (canonical, Open Graph, sitemap, robots) | Developer | Add once the domain is chosen | Validated | Not started |
 | P1-2 | Place search (D2) | Owner | Keep location-only (recommended) or build the GeoNames index | Decision recorded | Open |
-| P1-3 | Sensitive queries in the address bar (D3) | Owner | Decide: crisis queries only (recommended) or all searches | Implemented or disclosed | **Open.** Owner decided all searches (F5B); implemented and verified locally (search page, Home, Faith & Life; `check:safety`, `export:verify`, browser). The owner closes it after review |
+| P1-3 | Sensitive queries in the address bar (D3) | Owner | Decide: crisis queries only (recommended) or all searches | Implemented or disclosed | **Open.** Owner decided all searches (F5B); implemented and verified locally (search page, Home, Faith & Life; `check:safety` 7/7, `export:verify`, browser). **Still unresolved (F5C):** (1) verification on the deployed site (runbook §6 item 4); (2) a residual case, now disclosed on `/privacy`: an older or hand-made link containing `?q=` sends the words to the host in the request, and may be recorded in browser history, before the page strips them; (3) the owner's closing review |
 | P1-4 | OCIA ritual and U.S. Missal verification | Liturgist (package 4) | Check against the ritual books | Signed off | Not started |
 | P1-5 | Guided usability sessions | Owner | Beta tasks T1–T9 | Findings logged; blockers fixed | Not started |
 | P1-6 | Upstream OpenStreetMap corrections | Someone with an OSM account | Report known parish errors | Reported | Not started |
@@ -170,6 +170,76 @@ Evidence: `docs/evidence/dl9-integration.md`.
   - `scripts/export/check-access.mjs`: the unauthorized-access check for the deployment.
 - **Owner runbook:** `docs/deployment-runbook.md`. The privacy notice draft is revised.
 - **Unchanged:** nothing deployed, and no account created. P0-4, P0-6 and P1-3 remain open.
+
+**F5C status (2026-12-01; Cloudflare setup, Checkpoints 1–3; the application is not uploaded):**
+- **Account:** the Cloudflare account exists, with Workers & Pages Free and Zero Trust Free ($0, 50 seats; team `mute-violet-a165`). **No payment method was requested or added.**
+- **Project:** Pages project `catholic-companion`, created with `wrangler pages project create --force` (see the runbook §2). It holds only two placeholder pages.
+- **Access:** one application covering `catholic-companion.pages.dev` and `*.catholic-companion.pages.dev`, allowing only the owner's email, by one-time PIN, with 24-hour sessions.
+- **Verified:**
+  - 132 of 132 unauthenticated requests were blocked across production, both deployment addresses and a branch alias;
+  - unknown hashes, branches and `www.` were blocked;
+  - the owner's sign-in worked;
+  - the user-level session revoke signed the owner out. The application-level "Revoke existing tokens" did **not** end the browser's access (runbook §9).
+- **P0-6 remains open** until the application itself is deployed and verified.
+
+**F5C Checkpoint 4 (local only; not uploaded):**
+- **Footer:** an "About this version" notice on every page, and a Privacy link. Wording as revised by the owner at Checkpoint 5: an independent project currently undergoing qualified review; an evaluation version available to invited reviewers; not an official publication of, or endorsed by, the Catholic Church; designed to complement parish instruction, the guidance of clergy and spiritual directors, and professional care.
+- **Privacy page:** the new `/privacy` (547 routes).
+- **Permissions:** assessment for the reviewer deployment in `docs/permissions-inventory.md` (F5C). The Sheen scan links are recommended for correction, and rows 4, 6, 8, 9 and 10 need the owner's acceptance. Nothing is closed.
+- **Checks:** lint, type check, 106 tests, 13 check suites, build, `export:verify` and the browser checks all pass.
+
+**F5C Checkpoint 5: corrections and deployment readiness (2026-12-01; local only; not uploaded):**
+
+*Corrections (owner's conditional approval of Checkpoint 4):*
+- **Footer notice:** the owner's revised wording, in the same place and style. It is on all 544 pages.
+- **`/privacy`:**
+  - Precise coordinates are distinguished from the approximate area that parish-data and map-tile requests reveal.
+    The map is centred on the user's area at up to zoom 14, so OpenFreeMap can infer a location within a few
+    kilometres.
+  - It says that we keep no analytics or application logs, while Cloudflare and OpenFreeMap keep their own records.
+  - The `CF_Authorization` cookie (this site; the session length, now 24 hours) is separated from Cloudflare's own
+    sign-in session on `cloudflareaccess.com`.
+  - The link statement is verified:
+    - `Referrer-Policy: strict-origin-when-cross-origin` (in `_headers` and the page metadata);
+    - 7,160 of 7,161 external links in `out/` carry `rel="noreferrer"`, and the remaining one, the USCCB readings
+      calendar, sends at most the origin;
+    - other sites may collect information independently.
+  - It discloses the P1-3 residual case of old `?q=` links.
+- **Permissions** (`docs/evidence/f5c-permissions-corrections.md`): 204 edits in 29 content files.
+  - **Changed:**
+    - uncertain LEV, canon-law (CLSA), contemporary-author, Sheen and Ripperger quotations are now attributed
+      paraphrases, with every reference and citation link kept;
+    - quotations that the Catechism itself carries now quote the Catechism's text, checked word for word on
+      vatican.va;
+    - the Act of Contrition now uses the 1885 Baltimore Catechism text;
+    - the three Sheen scan links now point to WorldCat.
+  - **Not changed:** no lesson, topic, author or resource was removed, and every row remains open.
+  - **New finding:** about 98 short Scripture phrases in the Bible Study themes appear to use Lectionary/NABRE
+    wording. This needs an owner decision.
+
+*Regression (after the corrections):*
+- lint 0; type check 0; 106/106 tests; build 547/547.
+- All 13 check suites pass:
+  - safety 75/75, levels 18/18, privacy 7/7;
+  - held 0 problems in 18,495 generated files;
+  - saints 1,098/1,098.
+- `docs/evidence/marian-snapshot.json` was updated with exactly the same eight logged edits, because the
+  preservation check compares the Marian topics to it.
+- `export:verify` passes: 14,464 files (72.3%), 168.2 MB, 13,995 links.
+- The browser run passes 76 checks, apart from the two known test artifacts.
+
+*Readiness by stage* (`docs/hosting-and-preview-plan.md` and `docs/review/gating-matrix.md`). Nothing below closes
+a blocker.
+
+| Stage | What it is | Must be done first | Open blockers that apply |
+|---|---|---|---|
+| **0. Owner-only technical deployment** | The real `out/` uploaded behind Access, with only the owner's address allowed, to verify headers, cookies, requests and Access on the real files | Owner's separate approval of the upload; the second-address Access tests (runbook §4b); a clean committed tree; step 0 of the runbook in full | None of the content blockers, because no third party can see it. P0-6 stays open until §6 and §7 pass on it |
+| **A. Qualified-reviewer access** | Named reviewers added to the Access list, with their packages | Stage 0 verified (runbook §6 items 1–4, §7); `/privacy` corrected if live cookies or requests differ (P0-4); owner decisions on the Bible Study phrases and the saints' "In their own words" items; the copyright reviewer's view on showing the remaining short quotations to a closed group (hosting plan §6 item 8); reviewer instructions and tracker ready; the owner's approval of each invitation | P0-4 (live check), P0-6 (verified hosting); P0-3 open, with Stage A exposure judged by the owner after advice. P0-1 and P0-2 are what reviewers carry out; they do not block their access |
+| **B. Private beta** | Invited testers, who are not reviewers | Everything for Stage A, plus gating matrix §H "Reviewed before anyone has access" (including 7.12–7.14 and P0-8) with corrections done; any restrictions implemented as removal from the build; the beta welcome message; the 30-day session only after the revocation tests pass | P0-1 and P0-2 (at least the §A beta-blocking items), P0-3 (the owner's decision after advice), P0-8 sign-off, P0-9 (tier A), P0-5 (human accessibility testing, as planned in the beta tasks), P1-3 closure, P1-8 for any restored recordings |
+| **C. Public launch** | Open to everyone | Every release blocker and public-blocking register item resolved, with written outcomes | All 19 release blockers (P0 and P1), including P0-3 in full (permissions resolved or material removed), P0-7 (parish data in the real pipeline), P1-1 (domain metadata), legal review of the privacy notice |
+
+**Remaining for the Stage 0 decision:** the owner runs the second-address Access tests (runbook §4b) and then
+approves, or does not approve, the upload.
 
 **Remaining roadmap** (none started):
 
