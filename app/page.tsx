@@ -1,4 +1,4 @@
-import Form from "next/form";
+import { SearchHandoffForm } from "@/components/search-handoff-form";
 import Link from "next/link";
 import { GuideCard, SectionTitle } from "@/components/cards";
 import { QuestionGrid, type Question } from "@/components/question-grid";
@@ -185,7 +185,7 @@ export default function HomePage() {
         </figure>
 
         {/* A real search field: type here, press Enter, and land on the results. */}
-        <Form action="/search" prefetch={false} role="search" aria-label="Search Catholic Companion" className="relative mx-auto mt-4 max-w-xl">
+        <SearchHandoffForm prefetch={false} role="search" aria-label="Search Catholic Companion" className="relative mx-auto mt-4 max-w-xl">
           <label htmlFor="home-search" className="sr-only">
             Search Catholic Companion
           </label>
@@ -195,7 +195,6 @@ export default function HomePage() {
           </svg>
           <input
             id="home-search"
-            name="q"
             type="search"
             enterKeyHint="search"
             autoComplete="off"
@@ -212,7 +211,7 @@ export default function HomePage() {
             </svg>
             <span className="sr-only sm:not-sr-only">Search</span>
           </button>
-        </Form>
+        </SearchHandoffForm>
       </section>
 
       <section aria-labelledby="journey">

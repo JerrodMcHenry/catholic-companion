@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "node scripts/export/serve.mjs out 3200",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --import ./scripts/checks/register.mjs --test \"lib/*.test.ts\"",
@@ -28,7 +28,8 @@
     "parishes:build": "node scripts/parishes/build.mjs",
     "liturgy:transcribe": "node scripts/liturgy/transcribe.mjs",
     "liturgy:build": "node scripts/liturgy/build-calendar.mjs",
-    "bible-study:build": "node --import ./scripts/checks/register.mjs scripts/bible-study/build-data.mjs"
+    "bible-study:build": "node --import ./scripts/checks/register.mjs scripts/bible-study/build-data.mjs",
+    "export:verify": "node scripts/export/verify.mjs out"
   },
   "dependencies": {
     "maplibre-gl": "^6.20.0",

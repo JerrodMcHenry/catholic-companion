@@ -173,4 +173,20 @@ if (crisisResults("saint of the day", search(idx, "saint of the day")).slice(0, 
 console.log(`${corrections.length + 4} F3B search corrections checked`);
 console.log(`${pass}/${total} safety searches behave as expected (the original 16 on raw search, the rest as displayed)`);
 console.log(`${interimTotal - interimProblems}/${interimTotal} safety searches keep banned pages out on the first index part alone (F2)`);
-if (pass !== total || interimProblems || builtProblems || levelProblems) process.exit(1);
+// D3 (F5B): search words never go into the address, history, storage or a request. Source-level guards; the
+// exported pages are also checked by scripts/export/verify.mjs and the behaviour in the browser.
+let privacyProblems = 0;
+const src = (f) => readFileSync(`${R}/${f}`, "utf8");
+const searchSrc = src("components/search.tsx");
+const privacyRules = [
+  ["search page never writes the query into the address", !/(replaceState|pushState)\([^)]*(query|\?q=)/.test(searchSrc) && !/router\.(push|replace)\([^)]*\?q=/.test(searchSrc)],
+  ["search page clears an address query on arrival", /replaceState\(window\.history\.state, "", "\/search"\)/.test(searchSrc)],
+  ["no named search fields (a plain submit would add ?q=)", !/name="q"/.test(searchSrc) && !/name="q"/.test(src("app/page.tsx")) && !/name="q"/.test(src("app/life/page.tsx"))],
+  ["Home and Faith & Life hand off in memory, not by URL", ["app/page.tsx", "app/life/page.tsx"].every((f) => src(f).includes("<SearchHandoffForm") && !src(f).includes("next/form"))],
+  ["hand-off pushes /search with no query", /router\.push\("\/search"\)/.test(src("components/search-handoff-form.tsx"))],
+  ["no storage, logging or network use of the query", !/localStorage|sessionStorage|indexedDB|console\.|sendBeacon/.test(searchSrc + src("lib/search-handoff.ts") + src("components/search-handoff-form.tsx") + src("lib/crisis.ts"))],
+  ["no app code builds a /search?q= link", !["app/page.tsx", "app/life/page.tsx", "components/nav.tsx", "components/crisis-notice.tsx"].some((f) => existsSync(`${R}/${f}`) && /\/search\?q=/.test(src(f)))],
+];
+for (const [name, ok] of privacyRules) if (!ok) { privacyProblems++; console.log(`✗ search privacy: ${name}`); }
+console.log(`${privacyRules.length - privacyProblems}/${privacyRules.length} search-privacy checks pass (D3, F5B)`);
+if (pass !== total || interimProblems || builtProblems || levelProblems || privacyProblems) process.exit(1);

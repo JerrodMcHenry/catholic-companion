@@ -1,7 +1,9 @@
 "use client";
 
-// The interactive search page: a field, live results, and a shareable /search?q= URL.
-// The index arrives as props from the server page, so no data is fetched here.
+// The interactive search page: a field and live results.
+// D3 (F5B): the words are never written to the address, history or storage. They arrive in memory from another
+// page's search box (lib/search-handoff.ts); an old /search?q= link still works once, and the query is then
+// removed from the address straight away.
 
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -10,6 +12,7 @@ import { CrisisNotice } from "@/components/crisis-notice";
 import { crisisResults, supportLevel } from "@/lib/crisis";
 import { buildIndex, search, type SearchIndex, type SearchKind, type SearchResult } from "@/lib/search";
 import { firstEntries, mergeEntries, type FirstStage, type RestStage } from "@/lib/search-data";
+import { clearHandoff, peekHandoff } from "@/lib/search-handoff";
 
 // The index is fetched once per page load: the first stage (the app's own pages), then the rest; the results refine
 // when the rest arrives. Failures are not cached, so "Try again" can succeed.
@@ -66,7 +69,7 @@ export function SearchFallback() {
     <form role="search" action="/search" className="relative mt-6">
       <SearchIcon />
       <label htmlFor="q" className="sr-only">Search Catholic Companion</label>
-      <input id="q" name="q" type="search" placeholder="Search a question or topic" className={field} />
+      <input id="q" type="search" placeholder="Search a question or topic" className={field} />
     </form>
   );
 }
@@ -79,7 +82,8 @@ function group(results: SearchResult[]) {
 }
 
 export function Search() {
-  const initial = useSearchParams().get("q") ?? "";
+  const fromAddress = useSearchParams().get("q") ?? "";
+  const initial = peekHandoff() || fromAddress;
   // On slow connections people can type into the static fallback box before this component mounts. That box is
   // still in the page while this first renders, so carry its text over instead of discarding it.
   const [query, setQuery] = useState(
@@ -98,14 +102,12 @@ export function Search() {
   const results = useMemo(() => (index ? crisisResults(deferred, search(index, deferred)) : []), [index, deferred]);
   const waiting = hasQuery && !index;
 
-  // Keep the URL shareable, and restore the query when returning with Back. Updated after
-  // a short pause, because browsers throttle pages that rewrite the URL on every keystroke.
+  // Take the handed-over words, and remove a query that arrived in the address (an old link) from the address and
+  // its history entry. Nothing is written back while typing.
   useEffect(() => {
-    const timer = setTimeout(() => {
-      window.history.replaceState(null, "", query.trim() ? `/search?q=${encodeURIComponent(query)}` : "/search");
-    }, 300);
-    return () => clearTimeout(timer);
-  }, [query]);
+    clearHandoff();
+    if (window.location.search || window.location.hash) window.history.replaceState(window.history.state, "", "/search");
+  }, []);
 
 
   return (
@@ -124,7 +126,6 @@ export function Search() {
         <input
           ref={input}
           id="q"
-          name="q"
           type="search"
           enterKeyHint="search"
           autoComplete="off"

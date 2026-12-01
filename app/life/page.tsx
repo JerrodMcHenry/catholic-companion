@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Form from "next/form";
+import { SearchHandoffForm } from "@/components/search-handoff-form";
 import Link from "next/link";
 import { GuideCard, SectionTitle } from "@/components/cards";
 import { CrisisNotice } from "@/components/crisis-notice";
@@ -98,7 +98,7 @@ export default function LifePage() {
       <h1 className="type-h1 text-ink">Faith Through Every Season of Life</h1>
       <p className="mt-3 max-w-2xl text-ink-soft sm:text-lg">Whatever you&rsquo;re experiencing, discover God&rsquo;s love, wisdom, and hope.</p>
 
-      <Form action="/search" role="search" aria-label="Search Catholic Companion" className="relative mt-6 max-w-2xl">
+      <SearchHandoffForm role="search" aria-label="Search Catholic Companion" className="relative mt-6 max-w-2xl">
         <label htmlFor="life-search" className="sr-only">
           What&rsquo;s on your heart? Search Catholic Companion
         </label>
@@ -108,14 +108,13 @@ export default function LifePage() {
         </svg>
         <input
           id="life-search"
-          name="q"
           type="search"
           enterKeyHint="search"
           autoComplete="off"
           placeholder="What’s on your heart?"
           className="min-h-15 w-full rounded-2xl border border-line bg-card pr-4 pl-13 text-lg text-ink shadow-sm transition-colors placeholder:text-ink-soft focus:border-gold-ink focus:outline-none"
         />
-      </Form>
+      </SearchHandoffForm>
 
       <CrisisNotice variant="brief" />
 
