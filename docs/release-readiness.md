@@ -33,9 +33,9 @@ Automated checks do not establish complete security, accessibility or doctrinal 
 | P0-1 | Theological, pastoral, liturgical, canonical, OCIA and historical review | Packages 1–6 (`docs/review-packages.md`) | Review every P0 item; apply corrections | Named, dated sign-off of each P0 item; corrections logged | **Not started** |
 | P0-2 | Mental-health and safeguarding review | Packages 7 and 8 | Review crisis detection and filtering, Faith & Life, the young-martyr pages and the abuse guidance; decide on hotlines (D7) | Written sign-off; hotline decision | **Not started** |
 | P0-3 | Permissions | Package 10; owner (sends inquiries) | Resolve rows 1, 2, 4, 5, 6, 7, 8 and 14 of the Phase 8 reconciliation in `docs/permissions-inventory.md` (drafts A–D ready) | Written outcomes, or the material removed | **Not started**: no inquiry sent |
-| P0-4 | Privacy notice | Owner and developer | Finalize the draft in §9 with host details; link it from the footer; decide D3 (sensitive queries in the address bar) | Published; D3 implemented or disclosed | Draft ready |
+| P0-4 | Privacy notice | Owner and developer | Finalize the draft in §9 with host details; link it from the footer; decide D3 (sensitive queries in the address bar) | Published; D3 implemented or disclosed | Draft ready; revised to the implemented behavior in F5B (`docs/privacy-notice-draft.md`); not published, not linked. **Open** |
 | P0-5 | Human accessibility testing | Owner and testers | Beta task T10 plus §20 A–C on iPhone, Android, Chrome and Safari with VoiceOver or TalkBack | Blocking issues fixed | **Not started**: automated checks only (see below) |
-| P0-6 | Hosting without financial exposure | Owner | Create the free host account (Cloudflare Pages; Access for the beta) with no payment method; HTTPS; `_headers` with the §8 security headers; adopt `output: "export"` (D1) | Account verified free; headers verified in the browser | **Not started**: no account created (export re-verified in Phase 8) |
+| P0-6 | Hosting without financial exposure | Owner | Create the free host account (Cloudflare Pages; Access for the beta) with no payment method; HTTPS; `_headers` with the §8 security headers; adopt `output: "export"` (D1) | Account verified free; headers verified in the browser | **Not started** (no account). F5B: static export (D1) and `_headers` implemented and verified locally; owner steps in `docs/deployment-runbook.md` |
 | P0-7 | Parish dataset in deployment | Developer, after D4 | The deploy produces `/parishes/manifest.json` and cells; a failed refresh keeps the last-known-good data | Verified once in the real pipeline | Not started |
 | P0-8 | Safety search regression | Safeguarding professional (package 8, item 8.1) | Sign off the Phase 8 behavior | Written sign-off | **Technically resolved; awaiting sign-off.** Original 16/16; extended 70/70 |
 | P0-9 | Multimedia priority-A review before public recommendation | Package reviewers and owner (Phase 8 queue in `docs/evidence/multimedia.md`) | Watch or read the transcripts of the 25 homepage recordings, then the rest of queue tier B as listed | Each tier-B recording kept (Level 2 or 3) or removed | **Not started** |
@@ -47,7 +47,7 @@ Automated checks do not establish complete security, accessibility or doctrinal 
 |---|---|---|---|---|---|
 | P1-1 | Domain metadata (canonical, Open Graph, sitemap, robots) | Developer | Add once the domain is chosen | Validated | Not started |
 | P1-2 | Place search (D2) | Owner | Keep location-only (recommended) or build the GeoNames index | Decision recorded | Open |
-| P1-3 | Sensitive queries in the address bar (D3) | Owner | Decide: crisis queries only (recommended) or all searches | Implemented or disclosed | Open |
+| P1-3 | Sensitive queries in the address bar (D3) | Owner | Decide: crisis queries only (recommended) or all searches | Implemented or disclosed | **Open.** Owner decided all searches (F5B); implemented and verified locally (search page, Home, Faith & Life; `check:safety`, `export:verify`, browser). The owner closes it after review |
 | P1-4 | OCIA ritual and U.S. Missal verification | Liturgist (package 4) | Check against the ritual books | Signed off | Not started |
 | P1-5 | Guided usability sessions | Owner | Beta tasks T1–T9 | Findings logged; blockers fixed | Not started |
 | P1-6 | Upstream OpenStreetMap corrections | Someone with an OSM account | Report known parish errors | Reported | Not started |
@@ -160,6 +160,17 @@ Evidence: `docs/evidence/dl9-integration.md`.
   - reviewer identities and correspondence are kept outside the repository (role codes only).
 - **Unchanged:** nothing deployed, no account created, and P0-4 and P0-6 remain open.
 
+**F5B status (2026-12-01; secure hosting preparation, local only, awaiting the owner's approval):**
+- **D1:** static export (`output: "export"`). `npm run build` writes `out/`: 546 routes, 14,458 files (72.3% of the Pages Free limit), 165.8 MB, largest file 2.57 MB.
+- **D2:** `public/_headers` (CSP, HSTS, nosniff, frame protection, Referrer-Policy, Permissions-Policy, COOP, caching). Verified locally with no CSP violations (`docs/hosting-and-preview-plan.md` §8).
+- **D3:** search words are kept out of the address, history, storage and requests, for all searches. There are regression checks in `check:safety` and `export:verify`.
+- **New tools:**
+  - `export:verify`: limits, headers, parish data, 13,437 internal links and 2,366 anchors, search privacy;
+  - `npm start`: a Pages-like local server;
+  - `scripts/export/check-access.mjs`: the unauthorized-access check for the deployment.
+- **Owner runbook:** `docs/deployment-runbook.md`. The privacy notice draft is revised.
+- **Unchanged:** nothing deployed, and no account created. P0-4, P0-6 and P1-3 remain open.
+
 **Remaining roadmap** (none started):
 
 | Milestone | Scope | Main inputs |
@@ -175,9 +186,9 @@ Evidence: `docs/evidence/dl9-integration.md`.
 
 | # | Decision | Recommendation |
 |---|---|---|
-| D1 | Adopt `output: "export"` | Yes (re-verified in Phase 8) |
+| D1 | Adopt `output: "export"` | Yes; implemented in F5B |
 | D2 | Place search | Location-only for release |
-| D3 | Keep sensitive queries out of the address bar | At least for crisis queries |
+| D3 | Keep sensitive queries out of the address bar | All searches (owner, F5B); implemented |
 | D4 | Monthly parish-data refresh (GitHub Actions, Release assets) | Yes |
 | D5 | Host | Cloudflare Pages Free; GitHub Pages fallback |
 | D6 | Beta scope | `docs/beta-testing-plan.md` |
@@ -564,6 +575,8 @@ throttle was **not compliant**, however low the initial traffic. The Nominatim c
 - The only shared external resource is OpenFreeMap's tile service, used per user view.
 - Nothing in the app can be abused to run up a bill.
 
+**F5B:** implemented in `public/_headers`, which differs from the block below in four ways: X-Frame-Options and Cross-Origin-Opener-Policy added; `frame-src 'none'` and `manifest-src 'self'` added; HSTS without `includeSubDomains` (a `pages.dev` subdomain). The rationale and test results are in `docs/hosting-and-preview-plan.md` §8.
+
 **Recommended production headers.** A strict Content Security Policy was tested against the static export on every
 page type, including the map: no violations.
 
@@ -598,8 +611,9 @@ Replacing it with hashes is a P2 hardening item.
 - A search started from the homepage navigates in the app and did not send the query to the server (verified).
 - Referrer: the new meta policy (`strict-origin-when-cross-origin`) means external sites receive only this site's
   origin, never `/search?q=…`.
-- **Decision D3:** keep queries out of the URL for crisis searches, or for all searches (at the cost of shareable and
-  restorable searches).
+- **F5B: D3 implemented for all searches.** The query is no longer written to the address; Home and Faith & Life hand
+  it to the search page in memory; an old `/search?q=` link works once and is then removed from the address.
+  The bullets above describe the behavior before F5B. Trade-offs: no shareable search links; reload or Back clears the search.
 
 **Parish searches:**
 - Data-cell requests to this site reveal an area of about 50 km.

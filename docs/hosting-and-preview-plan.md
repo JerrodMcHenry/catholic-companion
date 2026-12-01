@@ -39,14 +39,13 @@ The app is a static Next.js site. The export is **14,457 files and 165.8 MB**; t
 - `public/parishes/` is **excluded from Git** (`.gitignore`), so a Cloudflare build triggered from GitHub would ship **without the parish data**. Use **Direct Upload** (§5) of a locally built `out/` folder, or a GitHub Action that builds and uploads.
   - Note: a Direct Upload project **cannot later be switched** to Git integration.
   - Dashboard drag-and-drop is limited to 1,000 files, so **Wrangler** is required (it allows 20,000).
-- `next.config.ts` does not yet produce a static export. Decision D1 (`output: "export"`) was approved in principle in Phase 8 and re-verified, but it is a code change that waits for approval. The export used in F3D was built in a scratch copy with that one setting.
-- `public/_headers` does not exist yet. The recommended headers are in `docs/release-readiness.md` §8. Adding them is a deployment-configuration change that needs approval.
+- **Done in F5B (approved D1 and D2):** `next.config.ts` has `output: "export"`, and `public/_headers` exists (§8). `npm run build` writes `out/`; `npm run export:verify` checks it; `npm start` serves it like Pages. The exact owner steps are in `docs/deployment-runbook.md`.
 
 ## 3. Privacy and data flows (verified behavior, F3D baseline)
 
 | Flow | What happens | Who receives what |
 |---|---|---|
-| **Search** | The query is matched in the browser; no request contains it. **But** the search page writes it into the address bar (`/search?q=…`) | It stays in browser history. If the page is reloaded or the link shared, the address (with the words) reaches the host's access logs. Decision D3 is still open (P1-3) |
+| **Search** | **F5B (D3 implemented):** the query is matched in the browser and is never written to the address, history, storage or any request. Home and Faith & Life hand it to the search page in memory. An old `/search?q=` link works once and is then removed from the address | It stays in browser history. If the page is reloaded or the link shared, the address (with the words) reaches the host's access logs. Decision D3 is still open (P1-3) |
 | **Saved items** | One `localStorage` key on the device | Nobody |
 | **Examination of Conscience** | Nothing typed or chosen is stored or sent (`check:examination`) | Nobody |
 | **Location** | Requested only when "Use my current location" is pressed. Coordinates stay in memory, never in URLs or requests | Nobody |
@@ -77,7 +76,9 @@ The app is a static Next.js site. The export is **14,457 files and 165.8 MB**; t
 | Rollback | Cloudflare Pages "Rollback" to any kept production deployment | Settings |
 | Emergency withdrawal | Delete the Access allow-list (nobody can enter), or pause or delete the project | Settings |
 
-## 5. Deployment plan (for later; requires the owner's approval at each marked step)
+## 5. Deployment plan (superseded in detail by `docs/deployment-runbook.md`, F5B)
+
+Steps 1 (D1, `_headers`, D3) are done locally in F5B; the domain is deferred.
 
 1. **Decisions first (owner):**
    - adopt D1 (`output: "export"`);
@@ -128,13 +129,57 @@ The app is a static Next.js site. The export is **14,457 files and 165.8 MB**; t
 ## 7. Risks and owner decisions
 
 1. **Payment method:** if Cloudflare requires a card to activate Zero Trust Free, decide whether to accept that (free plan, no charges expected) or to look for another access mechanism.
-2. **D1 and the `_headers` file:** approve these code and configuration changes before the first deployment.
-3. **D3:** keep search queries in the address bar, or remove them (all searches, or crisis searches only).
+2. **D1 and the `_headers` file:** approved and implemented in F5B (§8).
+3. **D3:** approved for all searches and implemented in F5B.
 4. **The preview-notice line on pages:** whether to add it, which is a small code change.
-5. **Domain:** use `*.pages.dev` for Stage A, or buy a domain now.
+5. **Domain:** deferred (owner, F5B); Stage A uses `*.pages.dev`.
 6. **The file-count ceiling (72% used):** accept for now; revisit at the next parish refresh.
 7. **Access mistakes are the main exposure risk.** A forgotten hostname, such as a preview deployment or a custom domain, would be public. Step 8 is mandatory before every invitation round, and after any change to domains or Access.
 8. **Copyright for Stage A:** confirm with the copyright reviewer that showing the app's existing short quotations to a closed review group is acceptable.
+
+## 8. Security headers (F5B, `public/_headers`)
+
+**Measured:** every resource the app loads was recorded on the static export; the only third-party host is `tiles.openfreemap.org` (map style, vector tiles, glyphs and sprites; the style JSON names no other host). The MapLibre worker is a same-origin `.mjs` file. Fonts, scripts, data and parish cells are same-origin.
+
+| Header | Value and reason |
+|---|---|
+| Content-Security-Policy | `default-src 'self'`; scripts and styles `'self' 'unsafe-inline'` (Next.js inline bootstrap scripts; React and MapLibre inline styles; hashing is a P2 item); images `'self' data: blob:` and OpenFreeMap; `connect-src 'self'` and OpenFreeMap; `worker-src`/`child-src 'self' blob:` (MapLibre); `font-src 'self'`; `frame-src 'none'`; `frame-ancestors 'none'`; `base-uri 'self'`; `form-action 'self'`; `object-src 'none'`; `upgrade-insecure-requests` |
+| Strict-Transport-Security | `max-age=31536000`, without `includeSubDomains` or preload, because the hostname is a `pages.dev` subdomain we do not control above it. `.dev` is already HTTPS-only in browsers; Cloudflare serves HTTPS |
+| X-Content-Type-Options | `nosniff` |
+| X-Frame-Options | `DENY` (older browsers; `frame-ancestors` for current ones) |
+| Referrer-Policy | `strict-origin-when-cross-origin` (also set in the page's meta tag): external sites receive only the origin |
+| Permissions-Policy | `geolocation=(self)` (Find a Parish asks only on a button press); camera, microphone, payment, USB off |
+| Cross-Origin-Opener-Policy | `same-origin`; external links already open with `noopener` |
+| Cache-Control | Hashed build files and the versioned parish folder: one year, immutable. The parish manifest: one hour. Pages are left to Cloudflare's default (revalidate) |
+
+**Verified locally (F5B), through `scripts/export/serve.mjs`, which applies `_headers` as Cloudflare documents:** 25 pages, the search flows, Saved, and Find a Parish with location, list, map and OpenFreeMap tiles. There were **no CSP violations and no console errors** (apart from the expected 404 status on the not-found page). The headers were present on pages, assets and data. `_headers` has 4 rules (limit 100).
+
+**Only on the real deployment:** HSTS and `upgrade-insecure-requests` (needs HTTPS); that Cloudflare applies the file identically; Access behaviour. See the runbook, "What can only be verified on the real deployment".
+
+**Access compatibility:**
+- The Access login is a top-level redirect to `<team>.cloudflareaccess.com`, so the CSP does not affect it.
+- When a session expires, an in-app navigation's data request is redirected cross-origin and fails. The app then does a full page load, which shows the login page. Confirm this on the deployment.
+
+## 9. Reviewer-preview artifact (F5B recommendation; nothing new implemented)
+
+**Recommendation:** for Stage A, upload **the same verified `out/`** as the full frozen baseline, built from a committed tree, behind Access. Do not make a separate, trimmed build.
+
+1. **Held content is excluded by construction, and was verified in the export.**
+   - `check:held` scanned all generated files, including `out/`: 0 problems.
+   - An independent scan of every HTML, JS, JSON and RSC file in `out/` found **none** of the 72 held recording URLs and neither held youth examination.
+   - They are not in the routes, the static assets or the search index. This is not a hidden link: the material does not exist in the artifact.
+2. **Nothing else must be withheld from a closed reviewer group, on the evidence in `docs/permissions-inventory.md`.**
+   - Scripture: NABRE is paraphrased, not reproduced, and links go to the USCCB.
+   - Reproduced texts are short attributed quotations, or public domain.
+   - ICEL people's parts are used under ICEL's free, non-commercial web policy, which a free, access-controlled preview satisfies.
+   - Multimedia, PDFs and novenas are linked only, not copied.
+   - The unresolved permission rows block public release, not a closed review. They stay as they are only with the owner's acceptance after advice (gating matrix §F). **If the copyright reviewer advises otherwise for any row, that material must be removed from the artifact, not hidden.** Removal is a content change needing approval.
+3. **Why Access is not the content safeguard.** Access limits who sees the artifact. Review status is carried by:
+   - the reviewer instructions ("for evaluation, not for personal reliance");
+   - the existing "not yet reviewed" labels;
+   - the crisis notices, which stay active.
+4. **Stage B differs.** The gating matrix §H restrictions must be implemented as **removal from the build**: routes, static files and search-index entries, not hidden links. They need approval and a separate verified artifact, and `export:verify` plus a grep of `out/` should prove the absence.
+5. **Version identification:** the commit hash, passed to Wrangler (`--commit-hash`) and recorded in the tracker. An on-page version line remains optional and would need approval.
 
 ## Sources (checked 2026-12-01)
 

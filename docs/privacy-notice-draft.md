@@ -1,46 +1,103 @@
-# Privacy notice: draft (F5A, 2026-12-01)
+# Privacy notice: draft (F5A, revised F5B 2026-12-01)
 
-**Status:** a draft based on the app's verified behavior (`docs/hosting-and-preview-plan.md` §3 and `docs/release-readiness.md` §9). It is not published or legal advice, and it waits for the owner's approval and the host details. Bracketed text is filled in at deployment. It replaces the shorter draft in `docs/release-readiness.md` §9.
+**Status:** a draft, not published and not legal advice. It describes the behavior verified in F5B on the static
+export (`docs/hosting-and-preview-plan.md` §3 and §8). Bracketed text is filled in at deployment, after the checks in
+`docs/deployment-runbook.md` step 6. It supersedes the shorter draft in `docs/release-readiness.md` §9.
 
 ---
 
 ## Your privacy
 
-**Catholic Companion** is a free, non-commercial website. It has no accounts, no advertising and no analytics, and the website itself sets no cookies. [*Stage A only:* This reviewer preview is protected by a login run by our host; see "Signing in to the preview".]
+**Catholic Companion** is a free, non-commercial website. It has no user accounts, advertising, analytics or
+tracking. The website itself sets no cookies. Like every website, it is delivered by a web host that processes some
+information about your visit, as explained below. [*Stages A and B:* This preview is open only to invited people,
+through a sign-in run by our host.]
 
-**Saved topics.** When you save a topic, it is stored only in your browser on this device. Clearing your browser data removes it. We never receive it.
+### What stays on your device
 
-**Searching.** Your search is matched inside your browser, and we do not receive what you type. However, the search page shows your words in the page address (`/search?q=…`), so they are kept in your browser history. If you reload, bookmark or share a search link, that address, including the words, is sent to our web host like any other page request. [*If decision D3 is adopted, replace this paragraph accordingly.*]
+- **Saved topics.** Stored only in your browser on this device (local storage). We never receive them. Clearing your
+  browser's site data removes them.
+- **Searches.**
+  - What you type is matched inside your browser.
+  - It is **not** sent to us or anyone else, **not** put in the page address, and **not** stored.
+  - Your search therefore does not appear in your browser history, in a shared link, or in our host's records.
+  - Because nothing is kept, reloading the search page or returning to it clears the search.
+- **Examination of Conscience.** Nothing you read or tick on that page is stored or sent anywhere.
+- **Your location.** Find a Parish asks for it only when you press "Use my current location". Your browser then
+  asks for permission. The location is used on your device to sort churches by distance. It is never stored, and it
+  is never sent to us or to anyone else.
 
-**Examination of Conscience.** Nothing you read, tick or think about on that page is stored or sent anywhere.
+### What our web host processes: Cloudflare
 
-**Find a Parish.**
-- We ask for your location only when you press "Use my current location". Your location is used on your device to sort churches by distance, and it is never stored or sent to us.
-- To show nearby churches, your browser downloads church information for the surrounding area (about 50 km across) from our site.
-- Map images for the area you view come from **OpenFreeMap**, operated by Hyperknot Software Kft. (privacy policy: openfreemap.org/privacy). Its policy says its access logs do not contain IP addresses.
-- Directions open in the maps app you choose, with only the church's location.
+The site is hosted by **Cloudflare, Inc.** (Cloudflare Pages).
+- **Every request:** to deliver and protect the site, Cloudflare processes the technical information sent with each
+  request for a page or file. That includes your IP address, the address requested, your browser and device type,
+  and the time.
+- **Find a Parish:** your browser also downloads church information for the surrounding area (about 50 km across)
+  from our site. Cloudflare therefore receives a request that indicates that general area, but not your location.
+- Cloudflare processes this under its own privacy policy (cloudflare.com/privacypolicy). [*Retention and any cookies
+  Cloudflare sets for security, as checked on the live site: to be filled in.*]
+
+### Signing in to the preview [*Stages A and B only*]
+
+- **Who processes your email address:** Cloudflare Access, which controls entry. When you sign in, it emails a
+  one-time code to your address. We added your address to the invitation list ourselves; it is not stored in the
+  website's code or published anywhere.
+- **The sign-in cookie:** after you sign in, Cloudflare sets a cookie, `CF_Authorization`, that keeps you signed in
+  for up to [24 hours]. This cookie is strictly necessary for the protected preview and is not used for tracking.
+- **What we can see:** Cloudflare records sign-in events (your email address, the time, and your IP address), and we
+  can see them in Cloudflare's access logs.
+- **How we use your address:** only to give you access and to contact you about the review or beta.
+- **Leaving:** ask us at [contact] to remove your access, and we will delete your address from the list.
+
+### Map images: OpenFreeMap
+
+When Find a Parish shows a map, your browser downloads map images for the area you are viewing directly from
+**OpenFreeMap**, operated by Hyperknot Software Kft.
+- OpenFreeMap therefore receives your IP address and the map area viewed.
+- Its policy says its access logs do not contain IP addresses. Its error logs may contain the IP address and the
+  address requested, and are deleted after 7 days. IP logging is switched on only to investigate an attack, for at
+  most 30 days.
+- OpenFreeMap may use Cloudflare as its network. See openfreemap.org/privacy.
 - Church locations come from OpenStreetMap (© OpenStreetMap contributors, ODbL).
 
-**Our web host.** The site is hosted by **Cloudflare, Inc.** Like any web host, Cloudflare processes technical information about each request, including your IP address, the page requested, your browser type and the time, to deliver and protect the site, under its own privacy policy (cloudflare.com/privacypolicy). [*Retention as stated by Cloudflare for the plan used: to be filled in.*]
+### Other websites
 
-**Signing in to the preview** [*Stages A and B only*]. The preview is open only to invited people.
-- When you sign in, Cloudflare Access sends a one-time code to your email address, and then sets a cookie (`CF_Authorization`) in your browser that keeps you signed in for the session. This cookie is strictly necessary for the protected preview.
-- Cloudflare processes your email address and sign-in events, and we can see them in the access logs. We use your address only to give you access and to contact you about the review or beta.
-- Your address is not stored in the website's code or published anywhere.
-- Ask us at [contact] to remove your access.
+Scripture, Church documents, videos, recordings, parish websites, directions and other resources open on their own
+sites, under their own privacy policies.
+- When you follow a link, that site receives your IP address and **only our site's name**, never the page you were
+  reading or anything you searched.
+- Directions open in the maps service you choose, with only the church's location.
 
-**Links to other websites.** Scripture, Church documents, videos, parish websites and other resources open on their own sites, under their own privacy policies. They receive only our site's name, not the page you were reading.
+### Things to know
 
-**Children.** Catholic Companion is not designed to collect information from anyone, including children, and it does not ask for any.
+- Anyone who uses your device can see your Saved topics and the pages you have visited, as with any website.
+- Clearing your browser data removes Saved topics.
+- Your browser and your network provider may keep their own records of the sites you visit.
+- Catholic Companion does not ask anyone, including children, for personal information.
 
-**Questions.** [Contact address chosen by the owner.] Last updated: [date].
+**Questions:** [contact address chosen by the owner]. **Last updated:** [date].
 
 ---
 
 ## Notes for the owner (not part of the notice)
 
-- **Do not publish "we collect no personal data."** Cloudflare (hosting, and Access in Stages A and B) and OpenFreeMap process personal data such as IP addresses and the email addresses of invited people. The notice says so.
-- **Verify on the deployed site:** check the cookies with the browser's storage panel, and update the "Our web host" and "Signing in" sections to match what is actually set and retained.
+- **Never publish "we collect no personal data."**
+  - Cloudflare (hosting, and Access in Stages A and B) and OpenFreeMap process personal data such as IP addresses,
+    and the email addresses of invited people. The notice says so.
+- **Implemented behavior this draft relies on (F5B):**
+  - **D3:** no search words in addresses, history, storage or requests. Checked by `check:safety` and
+    `export:verify`, and in the browser.
+  - **Referrer policy:** `strict-origin-when-cross-origin`.
+  - **Storage:** only one local-storage key, for Saved.
+  - **Location:** coordinates are never in requests (verified: the parish requests contain only cell numbers of about
+    50 km).
+- **Fill in before publishing, from the live site:**
+  - the cookies Cloudflare actually sets, from the browser's storage panel;
+  - the Access session length;
+  - Cloudflare's retention for the plan;
+  - the contact address.
+- **Linking the notice from the footer** is a small change that needs approval (P0-4).
+- **Legal advice:** a privacy professional should review the final wording before public release (Stage C). The law
+  depends on where readers live, for example the GDPR for readers in the EU.
 - **No analytics, tracking, advertising or unnecessary cookies** are to be added (`docs/feature-freeze.md`).
-- **Decision D3** changes the "Searching" paragraph.
-- **Legal advice:** a privacy professional should review the final wording before public release (Stage C). Laws differ by where readers live, for example the GDPR for readers in the EU.

@@ -106,7 +106,7 @@ Each tester gets 4–6 tasks matched to their group. Note the time taken, where 
 
 - The app collects nothing: no analytics, cookies, accounts or server-side search logs. This was verified in the browser (`docs/release-readiness.md` §9).
 - Cloudflare Access records the email address and access time of each login, which is the host's standard logging. Mention this in the privacy notice.
-- **Search queries:** a search updates the page address (`/search?q=…`) on the tester's own device, which can appear in their browser history. Decision D3 (keeping sensitive queries out of the address) should be made before the beta; tell testers if it is not.
+- **Search queries:** since F5B (D3), searches are never written to the page address, browser history or storage, so testers need no warning; reloading or returning to the search page clears the search.
 - Feedback is kept privately by the owner and deleted after the beta, unless the tester agrees otherwise.
 
 ## 10. Pause criteria (stop and fix before continuing)

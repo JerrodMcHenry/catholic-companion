@@ -55,8 +55,8 @@ Substantive feature development stops at this baseline.
 | Media labels | 454 "supplementary" (content not reviewed), 23 "transcript reviewed" |
 | Held recordings | 72, never linked, searchable or savable |
 | Parish locator | OpenStreetMap extract of 2026-11-27 (ODbL, attributed): 276,879 churches |
-| Routes and export | 546 routes; static export of 14,457 files, 165.8 MB (largest file 2.6 MB). Within Cloudflare Pages limits |
-| Automated quality | 105 unit tests; 13 content check suites; the review register regenerates from `docs/review-packages.md` |
+| Routes and export | 546 routes; static export (`output: "export"`, F5B) of 14,458 files including `_headers`, 165.8 MB (largest file 2.57 MB). Within Cloudflare Pages limits |
+| Automated quality | 106 unit tests; 13 content check suites; the review register regenerates from `docs/review-packages.md` |
 | Review register | 176 items, 19 release blockers, none closed |
 
 **These are different things:**
