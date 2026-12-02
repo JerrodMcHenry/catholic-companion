@@ -52,16 +52,11 @@ const young: Topic[] = [
       feast: "October 12",
       honored: "Beatified 10 October 2020 by Pope Francis; canonized 7 September 2025 by Pope Leo XIV",
       history:
-        "His life is recent and well documented by his family, teachers and friends, and by the official cause. Many sayings attributed to him online cannot be traced; the words quoted here come from the Vatican. He is sometimes called a “patron of the internet”: that is a popular nickname, not a title the Church has given him.",
+        "His life is recent and well documented by his family, teachers and friends, and by the official cause. Many sayings attributed to him online cannot be traced. In the canonization homily (7 September 2025), Pope Leo XIV recalled two of his sayings: that time spent before the Eucharist makes us saints as surely as time in the sun gives us a tan, and that his life should point not to himself but to God. The Dicastery for the Causes of Saints' biography records that he saw the Eucharist as his direct road to heaven. He is sometimes called a “patron of the internet”: that is a popular nickname, not a title the Church has given him.",
       lessons: [
         "Technology can serve love. Carlo did not have to give up computers to be holy; he used his gifts to help his friends and to share what he loved most. You can ask yourself how your phone, games and time online help you love God and other people, and when they get in the way.",
         "Holiness is lived in ordinary days. Carlo went to school, played sport, had friends and prayed. Pope Leo XIV said that he and Pier Giorgio Frassati grew in love for God and others through simple things that anyone can do: Mass when you can, prayer, Confession, and small, often hidden acts of kindness.",
         "When life is hard. Carlo's illness was not a test or a reward from God. He met it with trust in God, surrounded by his family and cared for by his doctors. If you or someone you love is seriously ill, you can bring it to God honestly, and let others care for you.",
-      ],
-      words: [
-        { text: "In front of the sun, you get a tan. In front of the Eucharist, you become a saint!", source: "Quoted by Pope Leo XIV in the canonization homily, 7 September 2025" },
-        { text: "Not I, but God.", source: "Quoted by Pope Leo XIV in the canonization homily, 7 September 2025" },
-        { text: "The Eucharist is my highway to heaven.", source: "Reported in the Dicastery for the Causes of Saints' biography (Italian: “L'Eucaristia è la mia autostrada per il Cielo”)" },
       ],
     },
   },
@@ -193,7 +188,7 @@ const young: Topic[] = [
       "An only child: Chiara was born on 29 October 1971 in Sassello, in northern Italy, after her parents had waited eleven years for a child. She grew up loving nature and games, and as a small girl she was already noticed for caring about the children who were left out.",
       "Focolare: at nine she joined the young people's branch of the Focolare Movement, founded by Chiara Lubich, and her parents joined too. From then on she tried, as she put it, to put God first and always say yes to him. She loved her studies and her friends, and she loved sport, especially tennis.",
       "Illness: at 17, during a game of tennis, she felt a sharp pain in her shoulder. Tests showed a serious bone cancer that had already spread. Over the following months she had operations and treatment in Turin, and lost the use of her legs. She kept praying, and many friends who came to comfort her found that she comforted them. Chiara Lubich gave her the name “Luce”, which means light.",
-      "Her death: she died at home in the early morning of 7 October 1990, aged 18. Pope Benedict XVI recalled her last words to her mother: “Bye Mum. Be happy because I am.”",
+      "Her death: she died at home in the early morning of 7 October 1990, aged 18. Pope Benedict XVI recalled (Angelus, 26 September 2010) that her last words to her mother were a goodbye that asked her to be happy, because Chiara was happy.",
       "Why the Church honors her: Pope Benedict XVI recognized her heroic virtue in 2008, and she was beatified in Rome on 25 September 2010, the first member of the Focolare Movement to be beatified. She is called Blessed. She has not been canonized.",
     ],
     teaching: {
@@ -226,7 +221,6 @@ const young: Topic[] = [
         "Joy is not the same as feeling fine. Chiara was seriously ill and often in pain, and she did not pretend otherwise. Her joy came from trusting that God loved her and was with her. Accepting medical care and pain relief is good and right; trust in God and good medicine belong together.",
         "You can be a light for others. Friends who came to cheer her up left encouraged. Visiting someone who is ill, or simply staying with them, is a real act of love.",
       ],
-      words: [{ text: "Bye Mum. Be happy because I am.", source: "Her last words to her mother, quoted by Pope Benedict XVI, Angelus, 26 September 2010" }],
     },
   },
   {
@@ -326,8 +320,8 @@ const young: Topic[] = [
         "Love is the center. Thérèse wrote that she found her vocation: in the heart of the Church, she would be love. Every vocation, whether as a student, a parent, a priest or a sister, is a way of loving.",
       ],
       words: [
-        { text: "I am not dying; I am entering life.", source: "Letter to Fr. Bellière (Letters 244), quoted by St. John Paul II, Divini Amoris Scientia 5" },
-        { text: "My God, I love you.", source: "Her last words, recorded by her sisters; Divini Amoris Scientia 5" },
+        { text: "I am not dying; I am entering into life.", source: "Letter to Fr. Bellière, 9 June 1897 (Letters 244; French: “Je ne meurs pas, j'entre dans la vie”), our translation; cited by St. John Paul II, Divini Amoris Scientia 5" },
+        { text: "My God, I love you.", source: "Her last words, recorded by her sisters (French: “Mon Dieu, je vous aime”), our translation; cited in Divini Amoris Scientia 5" },
       ],
     },
   },
@@ -371,15 +365,14 @@ const young: Topic[] = [
       feast: "July 4",
       honored: "Beatified 20 May 1990 by St. John Paul II; canonized 7 September 2025 by Pope Leo XIV",
       history:
-        "His life is well documented through his letters, the memories of friends and family, and the official cause, which the Dicastery for the Causes of Saints summarizes. The phrase “Verso l'alto” (“Upwards”) is documented: he wrote it on a photograph of a climb shortly before his death.",
+        "His life is well documented through his letters, the memories of friends and family, and the official cause, which the Dicastery for the Causes of Saints summarizes. The phrase “Verso l'alto” (“Upwards”) is documented: he wrote it on a photograph of a climb shortly before his death. In the canonization homily (7 September 2025), Pope Leo XIV also recalled his remark that he saw around the poor and the sick a light that the rest of us do not have.",
       lessons: [
         "Friendship and fun belong to holiness. Pier Giorgio's friends remembered him as the life of every hike. A holy life is not a gloomy one.",
         "Love shows itself in action, often unseen. He helped the poor quietly, without seeking praise. You can look for one person this week who needs help, and help without telling anyone.",
         "Your studies and work can serve God. He chose his career to be close to people who worked hard and had little. Whatever you study or do for work can be a way of serving others.",
       ],
       words: [
-        { text: "Upwards.", source: "Written on his last photograph, of a climb in the Val di Lanzo (“Verso l'alto”); quoted by Pope Leo XIV, 7 September 2025" },
-        { text: "Around the poor and the sick, I see a light that we do not have.", source: "Quoted by Pope Leo XIV in the canonization homily, 7 September 2025" },
+        { text: "Upwards.", source: "Written on his last photograph, of a climb in the Val di Lanzo (Italian: “Verso l'alto”), our translation; recalled by Pope Leo XIV, 7 September 2025" },
       ],
     },
   },
@@ -1052,7 +1045,7 @@ const doctorsAndOthers: Topic[] = [
         "A mother's prayer. Monica prayed for her son for years. If you are praying for someone who seems far from God, do not give up.",
       ],
       words: [
-        { text: "You have made us for Yourself, and our hearts are restless until they rest in You.", source: "Confessions 1.1 (New Advent translation)" },
+        { text: "You made us for yourself, and our heart is restless until it rests in you.", source: "Confessions I.1 (Latin: “fecisti nos ad te et inquietum est cor nostrum, donec requiescat in te”), our translation" },
       ],
     },
   },
@@ -1102,7 +1095,7 @@ const doctorsAndOthers: Topic[] = [
         "Friendship in learning. Thomas and his teacher Albert were lifelong friends. Good teachers and good friends help us grow.",
       ],
       words: [
-        { text: "Nothing but Yourself, Lord!", source: "His answer when, according to his early biographers, Christ asked what reward he wanted; recounted by Benedict XVI, general audience, 2 June 2010 (traditional)" },
+        { text: "Nothing but you, Lord.", source: "His answer when, according to his early biographers, Christ asked what reward he wanted (Latin: “Non nisi te, Domine”), our translation; recounted by Benedict XVI, general audience, 2 June 2010" },
       ],
     },
   },
@@ -1287,13 +1280,12 @@ const doctorsAndOthers: Topic[] = [
       feast: "September 5",
       honored: "Beatified 19 October 2003 by St. John Paul II; canonized 4 September 2016 by Pope Francis; memorial added to the General Roman Calendar in 2025. Not a Doctor of the Church",
       history:
-        "Her life is well documented, including in her private letters, published after her death. Some critics questioned the standard of medical care in her homes; the Church honors her love for the poorest, not every practical decision. Many sayings attributed to her online cannot be traced to her, and her words and image are protected; this page quotes only words a Pope cited.",
+        "Her life is well documented, including in her private letters, published after her death. Some critics questioned the standard of medical care in her homes; the Church honors her love for the poorest, not every practical decision. Many sayings attributed to her online cannot be traced to her, and her words and image are protected, so this page does not quote her. In the canonization homily (4 September 2016), Pope Francis recalled her remark that even when she could not speak people's language, she could still smile at them.",
       lessons: [
         "Love the person in front of you. Mother Teresa served one person at a time. You do not have to change the world all at once: start with the person next to you who is lonely, sick or overlooked.",
         "Faith in the dark. She felt far from God for years, and kept praying and serving. Feeling nothing in prayer does not mean God is absent. See “Why doesn't God answer my prayers?”",
         "Every life has dignity. She defended the dignity of the dying, the abandoned and the unborn. Each person is loved by God.",
       ],
-      words: [{ text: "Perhaps I don't speak their language, but I can smile.", source: "Quoted by Pope Francis in the canonization homily, 4 September 2016" }],
     },
   },
 ];
@@ -1396,7 +1388,7 @@ const everydayLife: Topic[] = [
         "Love lets go. Monica followed Augustine, but in the end it was God, not she, who changed his heart. Parents can love, pray and hope for their children while respecting that each person must answer God freely.",
       ],
       words: [
-        { text: "Lay this body anywhere, let not the care for it trouble you at all. This only I ask, that you will remember me at the Lord's altar, wherever you be.", source: "Her words before her death, as recorded by St. Augustine, Confessions IX.11 (translated by J. G. Pilkington, 1876)" },
+        { text: "Lay this body anywhere; do not let any care for it trouble you. This only I ask of you: that you remember me at the altar of the Lord, wherever you may be.", source: "Her words before her death, as recorded by St. Augustine, Confessions IX.11 (Latin: “ponite hoc corpus ubicumque … ut ad domini altare memineritis mei, ubiubi fueritis”), our translation" },
       ],
     },
   },

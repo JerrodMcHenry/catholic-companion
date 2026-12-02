@@ -5099,7 +5099,7 @@ const general: Resource[] = [
     title: "Confessions, Book I",
     source: "St. Augustine (free at New Advent)",
     url: "https://www.newadvent.org/fathers/110101.htm",
-    note: "Opens with “our hearts are restless until they rest in You.”",
+    note: "Opens with Augustine's prayer that our heart is restless until it rests in God.",
   },
   {
     id: "gravissimum-educationis",
