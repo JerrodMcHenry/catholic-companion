@@ -303,12 +303,26 @@ before-and-after inventory: `docs/evidence/f5c-permissions-corrections.md` (204 
 | 8 (contemporary authors) | About 30 quotations (Fr. Mike Schmitz, Bishop Barron, Elizabeth Scalia, Catholic Answers, the Coming Home Network, the Stanford Encyclopedia) | Attributed paraphrases, each keeping its `[cite:…]` link | The copyright reviewer should confirm that the paraphrases are sufficiently independent of the original wording |
 | 9 (Sheen) | 5 quotations; 3 links to Internet Archive scans | Paraphrased; the links now go to WorldCat ("Buy or borrow from a library") | Renewal status, if the scans are ever to be linked again |
 | 10 (Ripperger) | 2 quotations | Paraphrased; still linked to his free-texts page | None for quotation; the audio rule is unchanged |
-| 1 (NABRE): **new finding** | Bible Study themes contain about 98 short quoted Scripture phrases that appear to be Lectionary/NABRE wording | **Not changed** (not among the categories the owner named) | **Owner decision before Stage A:** paraphrase them as was done for the topics, or accept them after advice |
+| 1 (NABRE): **new finding** | Bible Study themes contained about 98 short quoted Scripture phrases that appeared to be Lectionary/NABRE wording | **Paraphrased at Checkpoint 6** (92 edits); see below | Spot-check of the themes against the NABRE by the copyright reviewer (item 10.17) |
 
 **Unchanged and still open:**
 - USCCB quotations;
 - other traditions' texts (row 15);
-- the Teresa of Calcutta quotation (rows 17–19);
+- the Teresa of Calcutta quotation (rows 17–19): replaced at Checkpoint 6 by an attributed paraphrase;
 - every row above.
+
+### F5C Checkpoint 6: final targeted corrections (2026-12-01; local, not uploaded)
+
+The owner conditionally approved Checkpoint 5 and asked for these. Full before-and-after list:
+`docs/evidence/f5c-permissions-corrections.md` (Checkpoint 6 section: 110 edits).
+
+| Row | Before | After | Still open |
+|---|---|---|---|
+| 1 (NABRE) | About 98 quoted Lectionary/NABRE phrases in the Bible Study themes, plus a few close unquoted echoes | Original paraphrases; reading sets, references and links unchanged. Still quoted (18): single words, an Aramaic word, prayers, and phrases worded identically in the Douay-Rheims or King James | Copyright reviewer spot-check (item 10.17) |
+| 4 (LEV) and 17–19 (saints) | Sayings of Carlo Acutis (3), Chiara Badano, Teresa of Calcutta and one of Frassati in the English of recent Vatican homilies; Thomas Aquinas in Vatican audience English | Acutis, Badano, Teresa and Frassati: attributed paraphrases in the profile text. Aquinas: our translation of the Latin | Whether our paraphrases of recent sayings are acceptable (item 10.17) |
+| 13 (New Advent revisions) | Augustine, Confessions I.1 and IX.11, in New Advent wording (Kevin Knight's revision of Pilkington) on four pages | Our translation of the public-domain Latin | None for these lines |
+| Thérèse; Frassati ("Upwards") | English from Divini Amoris Scientia and the 2025 homily | Our translations of the public-domain French and Italian, with the originals in the source line | None for these lines |
+
+All rows remain open; nothing is closed by these corrections.
 
 Neither a copyright notice nor Access protection has been treated as permission.

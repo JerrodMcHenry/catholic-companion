@@ -1,7 +1,7 @@
 # Copyright and permissions review
 
 **Package for:** A copyright attorney or experienced permissions professional; the rights holders themselves for inquiries (the owner sends them).
-**Priority:** High (public release); not a beta blocker behind access control. **Items:** 16 (High 9; Medium 6; Low 1); 0 block a private beta. **Estimated time:** 4–8 hours (planning estimate only).
+**Priority:** High (public release); not a beta blocker behind access control. **Items:** 17 (High 10; Medium 6; Low 1); 0 block a private beta. **Estimated time:** 4–8 hours (planning estimate only).
 **Status:** not started. This package is a request for review; it is not a review.
 **Content version:** the owner names the commit or date when sending this package; review that version (see `docs/review/feedback-process.md`).
 
@@ -32,6 +32,7 @@ Start with `docs/permissions-inventory.md` ("F4A reconciliation" and the drafts 
 | 10.9 | High | No / Yes | OpenStreetMap parish data (ODbL), OpenFreeMap and OpenMapTiles | /find-a-parish | Is our attribution and dataset notice compliant? |
 | 10.11 | High | If the liturgical calendar is in the beta / Yes | Liturgical calendar facts (DL1B), as shown on `/liturgical-calendar`, `/today` and the homepage (DL2) | `content/liturgy/transcribed/`, `public/liturgy/` | Is the compilation acceptable as it is? Is the structure our own, rather than the USCCB's selection and arrangement? Should anything be removed (for example the votive-Mass phrases)? |
 | 10.12 | High | If the Prayer Companion is in the beta / Yes | Prayer texts (DL3): `content/prayers.ts`; record `docs/evidence/dl3-prayer-permissions.md` | 26 texts from the Baltimore Catechism (1885/1921), the Raccolta (1910) and Blessed Be God (1925, added in the DL3 closeout); short formulas; the texts linked rather than reproduced | Is each public-domain conclusion sound? Is the treatment of the Divine Mercy, St Michael, Creed and Liturgy of the Hours texts right? |
+| 10.17 | High | No / Yes | Material that stays quoted after the F5C corrections (Checkpoints 4–6) | `docs/evidence/f5c-permissions-corrections.md` (“What remains quoted” and the Checkpoint 6 section) | Is each retained item acceptable on the stated basis? Do any Bible Study themes still follow the NABRE too closely? Are our own translations of public-domain originals free to use? |
 | 10.7 | Medium | No / No (recommended) | Teresa of Calcutta's name and words (`content/topics/saints.ts`) | /topic/teresa-of-calcutta | Is this acceptable? Draft C |
 | 10.8 | Medium | No / No (recommended) | Other traditions' texts (Qur'an translations, LDS, Watchtower, OCA and others) | Debate sections; tradition pages | Acceptable? |
 | 10.10 | Medium | No / No (recommended) | Recordings and printable PDFs | 365 recordings; 4 guides | Confirm that linking needs no permission |

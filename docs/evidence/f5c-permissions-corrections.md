@@ -39,15 +39,13 @@ English text on vatican.va (`ENG0015`), the same text the site links to, on 2026
 
 ## What remains quoted and why (still open)
 
-- **Saints' "In their own words".** Exact wording is the point of this section, so these are retained:
-  - one-sentence sayings of Carlo Acutis (3), Chiara Badano, Thérèse of Lisieux (2), Pier Giorgio Frassati (2) and
-    Thomas Aquinas;
-  - the Teresa of Calcutta quotation (row 17–19).
-
-  Several of the English renderings come from Vatican-published homilies or audiences. **Owner decision needed:**
-  keep them as short sayings, or replace them with our own literal translations from the original languages after
-  verification. St. Teresa of Ávila's "bookmark" prayer, a longer translated text, was moved into a paraphrase in her
-  lessons. A public-domain translation (Longfellow) could not be verified, because Project Gutenberg was down.
+- **Saints' "In their own words"** (resolved at Checkpoint 6, see below): only sayings with a public-domain source
+  remain, either in a pre-1930 translation or in our own literal translation of the original, with the original
+  words given in the source line. Sayings whose English came from recent Vatican homilies or audiences, by saints
+  whose own words are still in copyright (Carlo Acutis, Chiara Badano, Teresa of Calcutta), are now attributed
+  paraphrases in the profile text, and so is Frassati's second saying, whose original wording could not be verified.
+  St. Teresa of Ávila's "bookmark" prayer, a longer translated text, was moved into a paraphrase in her lessons. A
+  public-domain translation (Longfellow) could not be verified, because Project Gutenberg was down.
 - **Short terms and titles** are retained as names of ideas, not as substantive quotation. Examples:
   - "hermeneutic of reform", "theology of the body", "the saints next door", "Co-redemptrix";
   - "integral ecology", "dictatorship of relativism", "domestic church", "maternal mediation".
@@ -57,15 +55,9 @@ English text on vatican.va (`ENG0015`), the same text the site links to, on 2026
   - other traditions' own texts (OCA, Hindu American Foundation, Qur'an translations);
   - the de Sales translation on CCEL, whose date is unconfirmed;
   - New Advent's editorial revisions.
-- **New finding: Bible Study themes (about 98 short Scripture phrases).**
-  - **Where:** `content/bible-study/*.ts`.
-  - **What:** the weekly themes quote short phrases from the Sunday readings in what appears to be the
-    Lectionary/NABRE wording, for example "Oh, that you would rend the heavens and come down".
-  - **Why it matters:** row 1 of the inventory states that all reproduced NABRE text was replaced, but these themes
-    were not part of that pass.
-  - **Decision needed before Stage A:** paraphrase the phrases (as was done for the topics), or accept them as short
-    quotations for the closed group after advice.
-  - Not changed here, because it was not among the categories the owner named.
+- **Bible Study themes** (found at Checkpoint 5, paraphrased at Checkpoint 6; see below). The quoted
+  Lectionary/NABRE phrases in `content/bible-study/*.ts` are now original paraphrases. What stays quoted there is
+  listed in the Checkpoint 6 section.
 
 ## Verification
 
@@ -343,4 +335,201 @@ inventory category.
 | `topics/spiritual-warfare.ts` | “No one can perform exorcisms legitimately upon the possessed unless he has obtained special and express permission from the local ordinary,” … “only to a presbyter who has piety, knowledge, prudence, and integrity of life” | Church law states that no one may lawfully perform an exorcism on a possessed person without the special, explicit permission of the local bishop, who may give it only to a priest known for piety, knowledge, prudence, and integrity of life (canon 1172). |
 | `topics/becoming-catholic.ts` | “joined to the Church in a special way” | They are already joined to the Church in a special way (canon 206) and, |
 | `topics/catholic-life.ts` | “the solace of hope to the living” | The Church's funeral rites are meant to bring the comfort of hope to the living (canon 1176 §2), |
+
+
+## Checkpoint 6: final targeted corrections (owner's Checkpoint 5 conditional approval)
+
+**Status:** made locally; not uploaded; every permissions row stays open.
+
+### 1. Bible Study (92 edits in `content/bible-study/*.ts`)
+
+- **What changed:**
+  - every quoted Scripture phrase in a theme, question or invitation that followed the Lectionary/NABRE wording is
+    now an original paraphrase;
+  - a few close but unquoted echoes were also rewritten, for example "stand erect and raise their heads", "the
+    prayer of the lowly pierces the clouds", "stir into flame", "a tiny whispering sound" and "can do all things in
+    him who strengthens".
+- **What was kept:** the reading sets (`readings`), the Gospel reference, the Catechism and topic links and the
+  commentary links are unchanged. Where a theme named a verse, the reference is now given inline (for example John
+  3:16, Romans 8:32, Isaiah 53:5, Mark 10:45, John 14:6).
+- **Retained in quotation marks (18) and why:**
+  - **single words or terms:** "valley", "mountain", "exodus", "stranger", "widow";
+  - **an Aramaic word:** "Ephphatha!";
+  - **traditional prayers and Mass titles used as prayers:** "Come, Holy Spirit" (twice), "Lamb of God", "Lord, I am
+    not worthy", "Jesus, I trust in you", "Lord, increase my faith" / "Increase my faith", and "Lord, what is your
+    will for me today?" (our own wording);
+  - **wording identical in the public-domain Douay-Rheims or King James Bible:**
+    - "Abba, Father" (twice; Romans 8:15, Galatians 4:6);
+    - "God is love" (1 John 4:8, King James; also CCC 221);
+    - "Vanity of vanities!" (Ecclesiastes 1:2).
+- **Commentary titles:** quotation marks inside third-party commentary titles are bibliographic and unchanged.
+- **Unquoted echoes:** whole-theme searches were by reading, not by machine comparison with the NABRE (which is not in
+  the project). The copyright reviewer should still spot-check the themes against the NABRE.
+- **Regenerated:** the generated study data in `public/bible-study/*.json` (`npm run bible-study:build`).
+
+### 2. Saints' sayings (15 edits in `content/topics/saints.ts`)
+
+| Saint | Before | Now | Basis |
+|---|---|---|---|
+| Carlo Acutis (3) | Sayings quoted in the English of the 2025 canonization homily and the Dicastery biography | Attributed paraphrases in his profile history, naming the homily and the biography | His words (d. 2006) and the translations are in copyright |
+| Chiara Badano (1) | Last words, in the English of the 2010 Angelus | Attributed paraphrase in her profile, naming the Angelus | In copyright |
+| Pier Giorgio Frassati | "Upwards." | Kept: our translation of "Verso l'alto" | His writings (d. 1925) are in the public domain; our translation |
+| Pier Giorgio Frassati | Saying from the 2025 homily | Attributed paraphrase in his profile history | The Italian original could not be verified |
+| Teresa of Calcutta (1) | Saying from the 2016 homily | Attributed paraphrase in her profile history; no quotation of her remains | Her words are protected |
+| Thérèse of Lisieux (2) | English from Divini Amoris Scientia | Kept: our translations of "Je ne meurs pas, j'entre dans la vie" and "Mon Dieu, je vous aime", with the French | Public domain (d. 1897); our translation |
+| Thomas Aquinas | "Nothing but Yourself, Lord!" (Vatican audience English) | "Nothing but you, Lord.": our translation of "Non nisi te, Domine" | Public-domain Latin |
+| Augustine | New Advent wording (Kevin Knight's revision of Pilkington) | Our translation of the Latin of Confessions I.1 | Public-domain Latin; New Advent's revisions are not assumed free |
+| Monica | New Advent wording (stated as Pilkington 1876) | Our translation of the Latin of Confessions IX.11 | As above |
+| Polycarp, Perpetua, Newman | Ante-Nicene Fathers; Newman 1893 | Unchanged | Public domain |
+
+The same Augustine line on `/topic/why-did-god-create-us` (`content/topics/creation.ts`) and
+`/topic/discovering-your-vocation` (`content/topics/faith-and-life.ts`), and a resource note (`content/resources.ts`),
+were aligned with the new translation.
+
+### 3. Retained terminology
+
+Ordinary theological terms, document titles and bibliographic references are unchanged, for example "the hidden
+Jesus", "the call within the call", "heart speaks to heart", the titles of commentaries and the "Peace Prayer".
+
+### 4. Review
+
+These rewrites are new theological text written with AI assistance and checked only by automated tools. They have
+been added to the existing qualified-review packages as items 2.21–2.23 and 10.17 in `docs/review-packages.md`,
+regenerated into `docs/review/register.*` and `docs/review/packages/`. No separate review system was created.
+
+### Checkpoint 6 before-and-after inventory
+
+"Before" shows the removed wording, "After" the replacement as published.
+
+| Category | Edits |
+|---|---|
+| Bible Study themes, questions and invitations | 92 |
+| Saints: sayings and profile text | 15 |
+| Augustine, Confessions I.1 (other pages) | 3 |
+| **Total** | **110** |
+
+#### Bible Study themes, questions and invitations
+
+| File | Before | After |
+|---|---|---|
+| `bible-study/advent-christmas.ts` | Isaiah's cry, “Oh, that you would rend the heavens and come down,” becomes our prayer. | Isaiah's cry that God would tear the heavens open and come down to us becomes our prayer. |
+| `bible-study/advent-christmas.ts` | not to cower but to stand erect and raise their heads, because redemption is near. | not to shrink back in fear but to stand up and lift their heads, because redemption is near. |
+| `bible-study/advent-christmas.ts` | “Comfort, give comfort to my people.” Mark begins | God tells Isaiah to bring comfort to his people. Mark begins |
+| `bible-study/advent-christmas.ts` | From prison John asks, “Are you the one?” Jesus answers | From prison John asks whether Jesus is the one who is to come. Jesus answers |
+| `bible-study/advent-christmas.ts` | When the crowds ask John, “What should we do?”, he answers | When the crowds ask John what they should do, he answers |
+| `bible-study/advent-christmas.ts` | If I asked John “What should I do?”, what would he say to me? | If I asked John what I should do, what would he say to me? |
+| `bible-study/advent-christmas.ts` | and Mary answers, “May it be done to me according to your word.” | and Mary gives her consent: let it happen to her as God has said. |
+| `bible-study/advent-christmas.ts` | and John leaps for joy: “Blessed are you who believed.” | and John leaps for joy. Elizabeth calls Mary blessed because she believed God's promise. |
+| `bible-study/advent-christmas.ts` | “The people who walked in darkness have seen a great light.” In the night | A people living in darkness sees a great light, as Isaiah foretold. In the night |
+| `bible-study/advent-christmas.ts` | “The Word became flesh and made his dwelling among us.” The eternal Word | The Word took on our flesh and came to live among us. The eternal Word |
+| `bible-study/advent-christmas.ts` | and the Father declares, “This is my beloved Son.” | and the Father declares that Jesus is his beloved Son. |
+| `bible-study/advent-christmas.ts` | Where do I need God to “tear open the heavens” in my life? | Where do I need God to break open the heavens in my life? |
+| `bible-study/lent-triduum.ts` | then begins preaching: “Repent, and believe in the gospel.” | then begins preaching: turn back to God and believe the good news. |
+| `bible-study/lent-triduum.ts` | What does “repent and believe” mean for me this week? | What does Jesus' call to repent and believe mean for me this week? |
+| `bible-study/lent-triduum.ts` | and hear the Father say, “Listen to him,” before he goes | and hear the Father tell them to listen to his Son, before he goes |
+| `bible-study/lent-triduum.ts` | points to the Father, who “did not spare his own Son.” | points to the Father, who did not hold back even his own Son (Romans 8:32). |
+| `bible-study/lent-triduum.ts` | who comes step by step to faith: “I do believe, Lord.” | who comes step by step to faith and finally confesses his belief in Jesus as Lord. |
+| `bible-study/lent-triduum.ts` | “God so loved the world that he gave his only Son”: we are saved | God loved the world so much that he gave his only Son (John 3:16): we are saved |
+| `bible-study/lent-triduum.ts` | then calls him out: “I am the resurrection and the life.” | then calls him out. Jesus reveals that he himself is the resurrection and the life. |
+| `bible-study/lent-triduum.ts` | God says, “See, I am doing something new.” Paul forgets | God announces that he is doing something new. Paul forgets |
+| `bible-study/lent-triduum.ts` | At his death a centurion confesses, “Truly this man was the Son of God!” | At his death a centurion confesses that this man truly was the Son of God. |
+| `bible-study/lent-triduum.ts` | and washes his disciples' feet: “As I have done for you, you should also do.” | and washes his disciples' feet, telling them to do for one another what he has done for them. |
+| `bible-study/lent-triduum.ts` | The suffering servant “was pierced for our offenses,” and Jesus | The suffering servant is wounded for our sins (Isaiah 53:5), and Jesus |
+| `bible-study/lent-triduum.ts` | In Matthew, the angel announces to the women, “He has been raised.” | In Matthew, the angel announces to the women that Jesus has been raised. |
+| `bible-study/lent-triduum.ts` | In Mark, the women find the tomb empty and are told, “He has been raised; he is not here.” | In Mark, the women find the tomb empty and are told that Jesus has been raised and is no longer there. |
+| `bible-study/lent-triduum.ts` | In Luke, the angels ask the women, “Why do you seek the living one among the dead?” | In Luke, the angels ask the women why they look for the living among the dead. |
+| `bible-study/easter.ts` (each occurrence) | At the empty tomb the beloved disciple “saw and believed.” | At the empty tomb the beloved disciple sees, and believes. |
+| `bible-study/easter.ts` | and Thomas confesses, “My Lord and my God!” This is | and Thomas confesses Jesus as his Lord and his God. This is |
+| `bible-study/easter.ts` | The believers are “of one heart and mind” and share everything. | The believers are united in heart and soul and share everything. |
+| `bible-study/easter.ts` | and asks Peter three times, “Do you love me?” before saying, “Follow me.” | and asks Peter three times whether he loves him, before calling him to follow. |
+| `bible-study/easter.ts` | How would I answer if Jesus asked me, “Do you love me?” | How would I answer if Jesus asked me whether I love him? |
+| `bible-study/easter.ts` | At Pentecost the crowd is “cut to the heart” and three thousand | At Pentecost the crowd is deeply stirred and three thousand |
+| `bible-study/easter.ts` | Jesus says, “I am the way and the truth and the life.” | Jesus reveals that he is the way, the truth and the life (John 14:6). |
+| `bible-study/easter.ts` | John urges love “in deed and truth.” | John urges a love shown in action and in truth. |
+| `bible-study/easter.ts` | Jesus gives a new commandment: “Love one another as I have loved you.” | Jesus gives a new commandment: love one another as he has loved us. |
+| `bible-study/easter.ts` | Jesus ascends to the Father and sends his apostles to make disciples of all nations, promising, “I am with you always, until the end of the age.” | Jesus ascends to the Father and sends his apostles to make disciples of all nations, promising to be with them always, to the end of time. |
+| `bible-study/ordinary-time.ts` | John the Baptist points to Jesus: “Behold, the Lamb of God, who takes away the sin of the world.” | John the Baptist points to Jesus as the Lamb of God, who takes away the world's sin. |
+| `bible-study/ordinary-time.ts` | The boy Samuel learns to answer, “Speak, Lord, for your servant is listening.” Two disciples follow Jesus, who asks, “What are you looking for?” and invites them, “Come, and you will see.” | The boy Samuel learns to tell the Lord that his servant is ready to listen. Two disciples follow Jesus, who asks what they are seeking and invites them to come and see. |
+| `bible-study/ordinary-time.ts` | What would change if I did “whatever he tells you,” as Mary said? | What would change if I did whatever Jesus asks of me, as Mary told the servants to do? |
+| `bible-study/ordinary-time.ts` | The people who walked in darkness have seen a great light. Jesus begins preaching in Galilee and calls fishermen: “Come after me, and I will make you fishers of men.” Paul pleads for unity. | A people in darkness sees a great light. Jesus begins preaching in Galilee and calls fishermen to follow him, promising to make them fishers of people. Paul pleads for unity. |
+| `bible-study/ordinary-time.ts` | Jesus proclaims, “The kingdom of God is at hand. Repent, and believe in the gospel,” and the first disciples | Jesus proclaims that the kingdom of God has come near and calls people to repent and believe the good news, and the first disciples |
+| `bible-study/ordinary-time.ts` | In Nazareth Jesus reads Isaiah and says, “Today this Scripture passage is fulfilled in your hearing.” | In Nazareth Jesus reads Isaiah and announces that this Scripture is fulfilled that very day, as they listen. |
+| `bible-study/ordinary-time.ts` | Share your bread with the hungry, and your light will rise in the darkness. Paul preaches Christ crucified, not with clever words. Jesus says, “You are the salt of the earth … the light of the world.” | Feed the hungry, and your light will shine out in the dark. Paul preaches Christ crucified, not with clever words. Jesus tells his disciples that they are the salt of the earth and the light of the world. |
+| `bible-study/ordinary-time.ts` | Isaiah sees the Lord's glory and says, “Here I am, send me.” After the great catch of fish, Peter falls at Jesus' knees, and Jesus tells him, “Do not be afraid; from now on you will be catching men.” | Isaiah sees the Lord's glory and offers himself to be sent. After the great catch of fish, Peter falls at Jesus' knees, and Jesus tells him not to be afraid: from now on he will catch people. |
+| `bible-study/ordinary-time.ts` | Paul says, “Do everything for the glory of God.” | Paul tells us to do everything for God's glory. |
+| `bible-study/ordinary-time.ts` | Who is “outside the camp” in my world, and how can I reach them? | Who is kept outside the camp in my world, and how can I reach them? |
+| `bible-study/ordinary-time.ts` | “Be holy, for I, the Lord, am holy,” and love your neighbor as yourself. | God calls his people to be holy because he is holy, and to love their neighbor as themselves. |
+| `bible-study/ordinary-time.ts` | Jesus says, “Love your enemies,” and, “Be merciful, just as your Father is merciful.” | Jesus tells us to love our enemies and to be merciful as our Father is merciful. |
+| `bible-study/ordinary-time.ts` | “Can a mother forget her infant?” God will never forget us. | Even if a mother could forget her child, God will never forget us. |
+| `bible-study/ordinary-time.ts` | “It is love that I desire, not sacrifice.” Jesus calls | God wants faithful love more than sacrifice. Jesus calls |
+| `bible-study/ordinary-time.ts` | rebukes the wind and asks, “Why are you terrified? Do you not yet have faith?” | rebukes the wind and asks the disciples why they are so afraid, and whether they still have no faith. |
+| `bible-study/ordinary-time.ts` | and raises the daughter of Jairus: “Do not be afraid; just have faith.” | and raises the daughter of Jairus, telling him not to fear but only to believe. |
+| `bible-study/ordinary-time.ts` | Where do I need to hear Jesus say, “Do not be afraid; just have faith”? | Where do I need to hear Jesus tell me not to fear, but only to believe? |
+| `bible-study/ordinary-time.ts` | and invites, “Come to me, all you who labor … and I will give you rest.” | and invites all who are weary and burdened to come to him for rest. |
+| `bible-study/ordinary-time.ts` | Choose “the better part”: set aside time | Choose the better part, as Mary did: set aside time |
+| `bible-study/ordinary-time.ts` | “All you who are thirsty, come to the water.” Nothing can separate | Isaiah invites everyone who is thirsty to come to the water. Nothing can separate |
+| `bible-study/ordinary-time.ts` | Jesus tells the crowd to work for food that endures, and says, “I am the bread of life.” | Jesus tells the crowd to work for food that endures, and reveals that he is the bread of life. |
+| `bible-study/ordinary-time.ts` | Jesus says, “I am the living bread that came down from heaven.” | Jesus calls himself the living bread come down from heaven. |
+| `bible-study/ordinary-time.ts` | Jesus says, “Whoever eats my flesh and drinks my blood has eternal life.” | Jesus promises eternal life to whoever eats his flesh and drinks his blood. |
+| `bible-study/ordinary-time.ts` | and Jesus gives him the keys of the kingdom: “Upon this rock I will build my church.” | and Jesus gives him the keys of the kingdom, promising to build his Church on this rock. |
+| `bible-study/ordinary-time.ts` | but Peter answers, “Master, to whom shall we go? You have the words of eternal life.” | but Peter answers that there is no one else to go to: Jesus has the words of eternal life. |
+| `bible-study/ordinary-time.ts` | Jesus urges, “Strive to enter through the narrow gate.” | Jesus urges us to strive to enter by the narrow door. |
+| `bible-study/ordinary-time.ts` | “Be strong, fear not! Here is your God.” James warns | Isaiah tells the fearful to take courage, for their God is coming. James warns |
+| `bible-study/ordinary-time.ts` | Jesus says, “You cannot serve both God and mammon.” | Jesus teaches that no one can serve both God and money. |
+| `bible-study/ordinary-time.ts` | Paul says, “Have no anxiety,” and think on what is true and good. | Paul tells us not to be anxious, and to think about what is true and good. |
+| `bible-study/ordinary-time.ts` | “The just one, because of his faith, shall live.” Paul urges Timothy to stir into flame the gift of God. The apostles ask, “Increase our faith,” and Jesus | Habakkuk learns that the righteous will live by faith. Paul urges Timothy to rekindle the gift God gave him. The apostles ask Jesus to increase their faith, and he |
+| `bible-study/ordinary-time.ts` | Jesus says, “Repay to Caesar what belongs to Caesar and to God what belongs to God.” | Jesus tells them to give Caesar what is Caesar's, and God what is God's. |
+| `bible-study/ordinary-time.ts` | Jesus came to serve and “to give his life as a ransom for many.” | Jesus came to serve and to give his life as a ransom for many (Mark 10:45). |
+| `bible-study/ordinary-time.ts` | What would I answer if Jesus asked me, “What do you want me to do for you?” | What would I answer if Jesus asked me what I want him to do for me? |
+| `bible-study/ordinary-time.ts` | Pray the Jesus Prayer, “Jesus, Son of David, have pity on me,” each day. | Each day, pray as Bartimaeus did, calling on Jesus, Son of David, for mercy. |
+| `bible-study/ordinary-time.ts` | The prayer of the lowly pierces the clouds. Paul has finished the race and kept the faith. Jesus tells of the Pharisee and the tax collector who prays, “O God, be merciful to me a sinner.” | The prayer of the humble reaches all the way to God. Paul has run his race to the end and stayed faithful. Jesus tells of the Pharisee and the tax collector, who asks God to have mercy on him, a sinner. |
+| `bible-study/ordinary-time.ts` | “Hear, O Israel! … You shall love the Lord your God with all your heart.” Jesus names the two great commandments, and the scribe is “not far from the kingdom.” | Moses calls Israel to listen and to love the Lord their God with all their heart. Jesus names the two great commandments, and tells the scribe that he is close to the kingdom of God. |
+| `bible-study/ordinary-time.ts` | who comes to his house: “The Son of Man has come to seek and to save what was lost.” | who comes to his house. The Son of Man came to seek out and save the lost. |
+| `bible-study/ordinary-time.ts` | Where is Jesus asking to “stay at my house” today? | Where is Jesus asking to stay with me today? |
+| `bible-study/ordinary-time.ts` | Jesus tells of the wise and foolish virgins and says, “Stay awake.” | Jesus tells of the wise and foolish virgins and tells us to keep watch. |
+| `bible-study/ordinary-time.ts` | Jesus foretells persecution and promises, “By your perseverance you will secure your lives.” | Jesus foretells persecution and promises that those who endure will save their lives. |
+| `bible-study/ordinary-time.ts` | At the last judgment the King says, “Whatever you did for one of these least brothers of mine, you did for me.” | At the last judgment the King says that whatever was done for the least of his brothers and sisters was done for him. |
+| `bible-study/ordinary-time.ts` | Jesus tells Pilate, “My kingdom does not belong to this world,” and that he came | Jesus tells Pilate that his kingdom is not from this world, and that he came |
+| `bible-study/ordinary-time.ts` | On the Cross, Jesus promises the repentant thief, “Today you will be with me in Paradise.” | On the Cross, Jesus promises the repentant thief that he will be with him in Paradise that very day. |
+| `bible-study/ordinary-time.ts` | in the name of the Father, Son and Spirit. “God so loved the world that he gave his only Son.” | in the name of the Father, Son and Spirit. God loved the world so much that he gave his only Son (John 3:16). |
+| `bible-study/ordinary-time.ts` | Jesus says, “My flesh is true food, and my blood is true drink.” | Jesus says that his flesh is real food and his blood real drink. |
+| `bible-study/ordinary-time.ts` | At the Last Supper Jesus says, “This is my blood of the covenant.” | At the Last Supper Jesus gives his blood as the blood of the covenant. |
+| `bible-study/ordinary-time.ts` | The risen Jesus asks Peter, “Do you love me?” and tells him, “Feed my sheep.” | The risen Jesus asks Peter whether he loves him, and entrusts his sheep to his care. |
+| `bible-study/ordinary-time.ts` (each occurrence) | and the Father says, “Listen to him.” | and the Father tells the disciples to listen to his Son. |
+| `bible-study/ordinary-time.ts` | Jesus says, “Blessed are those who hear the word of God and observe it.” | Jesus calls blessed those who hear God's word and keep it. |
+| `bible-study/ordinary-time.ts` | Paul says, “You are God's temple.” Jesus | Paul reminds us that we are God's temple. Jesus |
+| `bible-study/ordinary-time.ts` | An angel frees Peter from prison. Paul has finished the race and kept the faith. | An angel frees Peter from prison. Paul has run his race to the end and stayed faithful. |
+| `bible-study/ordinary-time.ts` | Elijah meets God not in the wind or fire but in a tiny whispering sound. | Elijah meets God not in the wind or fire but in a quiet, gentle sound. |
+| `bible-study/ordinary-time.ts` | Paul can do all things in him who strengthens him. | Paul finds strength for everything in Christ. |
+| `bible-study/ordinary-time.ts` | Blessed is the one who trusts in the Lord, like a tree planted beside the waters. | Whoever trusts in the Lord is blessed, like a tree growing by a stream. |
+| `bible-study/ordinary-time.ts` | Humble yourself, and you will find favor with God. | Sirach teaches that the humble find favor with God. |
+| `bible-study/ordinary-time.ts` | Forgive your neighbor's injustice, and your own sins will be forgiven. | Sirach teaches that if we forgive the wrongs done to us, God will forgive our sins. |
+
+#### Saints: sayings and profile text
+
+| File | Before | After |
+|---|---|---|
+| `topics/saints.ts` | Many sayings attributed to him online cannot be traced; the words quoted here come from the Vatican. He is sometimes | Many sayings attributed to him online cannot be traced. In the canonization homily (7 September 2025), Pope Leo XIV recalled two of his sayings: that time spent before the Eucharist makes us saints as surely as time in the sun gives us a tan, and that his life should point not to himself but to God. … |
+| `topics/saints.ts` |       ], words: [ { text: "In front of the sun, you get a tan. In front of the Eucharist, you become a saint!", source: "Quoted by Pope Leo XIV in the canonization homily, 7 September 2025" }, { text: "Not I, but God.", source: "Quoted by Pope Leo XIV in the c … |       ],  |
+| `topics/saints.ts` | the Church permits her public veneration in particular places while her cause continues. | the Church permits her public veneration in particular places while her cause continues. Pope Benedict XVI recalled (Angelus, 26 September 2010) that her last words to her mother were a goodbye that asked her to be happy, because Chiara was happy. |
+| `topics/saints.ts` |       ], words: [{ text: "Bye Mum. Be happy because I am.", source: "Her last words to her mother, quoted by Pope Benedict XVI, Angelus, 26 September 2010" }],  |       ],  |
+| `topics/saints.ts` | { text: "I am not dying; I am entering life.", source: "Letter to Fr. Bellière (Letters 244), quoted by St. John Paul II, Divini Amoris Scientia 5" }, | { text: "I am not dying; I am entering into life.", source: "Letter to Fr. Bellière, 9 June 1897 (Letters 244; French: “Je ne meurs pas, j'entre dans la vie”), our translation; cited by St. John Paul II, Divini Amoris Scientia 5" }, |
+| `topics/saints.ts` | { text: "My God, I love you.", source: "Her last words, recorded by her sisters; Divini Amoris Scientia 5" }, | { text: "My God, I love you.", source: "Her last words, recorded by her sisters (French: “Mon Dieu, je vous aime”), our translation; cited in Divini Amoris Scientia 5" }, |
+| `topics/saints.ts` | { text: "Upwards.", source: "Written on his last photograph, of a climb in the Val di Lanzo (“Verso l'alto”); quoted by Pope Leo XIV, 7 September 2025" }, { text: "Around the poor and the sick, I see a light that we do not have.", source: "Quoted by Pope Leo X … | { text: "Upwards.", source: "Written on his last photograph, of a climb in the Val di Lanzo (Italian: “Verso l'alto”), our translation; recalled by Pope Leo XIV, 7 September 2025" }, |
+| `topics/saints.ts` | he wrote it on a photograph of a climb shortly before his death. | he wrote it on a photograph of a climb shortly before his death. In the canonization homily (7 September 2025), Pope Leo XIV also recalled his remark that he saw around the poor and the sick a light that the rest of us do not have. |
+| `topics/saints.ts` | { text: "You have made us for Yourself, and our hearts are restless until they rest in You.", source: "Confessions 1.1 (New Advent translation)" }, | { text: "You made us for yourself, and our heart is restless until it rests in you.", source: "Confessions I.1 (Latin: “fecisti nos ad te et inquietum est cor nostrum, donec requiescat in te”), our translation" }, |
+| `topics/saints.ts` | { text: "Nothing but Yourself, Lord!", source: "His answer when, according to his early biographers, Christ asked what reward he wanted; recounted by Benedict XVI, general audience, 2 June 2010 (traditional)" }, | { text: "Nothing but you, Lord.", source: "His answer when, according to his early biographers, Christ asked what reward he wanted (Latin: “Non nisi te, Domine”), our translation; recounted by Benedict XVI, general audience, 2 June 2010" }, |
+| `topics/saints.ts` | Many sayings attributed to her online cannot be traced to her, and her words and image are protected; this page quotes only words a Pope cited. | Many sayings attributed to her online cannot be traced to her, and her words and image are protected, so this page does not quote her. In the canonization homily (4 September 2016), Pope Francis recalled her remark that even when she could not speak people's language, she could still smile at them. |
+| `topics/saints.ts` |       ], words: [{ text: "Perhaps I don't speak their language, but I can smile.", source: "Quoted by Pope Francis in the canonization homily, 4 September 2016" }],  |       ],  |
+| `topics/saints.ts` | { text: "Lay this body anywhere, let not the care for it trouble you at all. This only I ask, that you will remember me at the Lord's altar, wherever you be.", source: "Her words before her death, as recorded by St. Augustine, Confessions IX.11 (translated by  … | { text: "Lay this body anywhere; do not let any care for it trouble you. This only I ask of you: that you remember me at the altar of the Lord, wherever you may be.", source: "Her words before her death, as recorded by St. Augustine, Confessions IX.11 (Latin: “ponite hoc corpus ubicumque … ut ad dom … |
+| `topics/saints.ts` |  Pope Benedict XVI recalled (Angelus, 26 September 2010) that her last words to her mother were a goodbye that asked her to be happy, because Chiara was happy. |  |
+| `topics/saints.ts` | Pope Benedict XVI recalled her last words to her mother: “Bye Mum. Be happy because I am.” | Pope Benedict XVI recalled (Angelus, 26 September 2010) that her last words to her mother were a goodbye that asked her to be happy, because Chiara was happy. |
+
+#### Augustine, Confessions I.1 (other pages)
+
+| File | Before | After |
+|---|---|---|
+| `topics/creation.ts` | St. Augustine prayed, “You have made us for Yourself, and our hearts are restless until they rest in You” (Confessions 1.1). | St. Augustine prayed, “You made us for yourself, and our heart is restless until it rests in you” (Confessions I.1, translated from the Latin). |
+| `topics/faith-and-life.ts` | St. Augustine prayed, “You have made us for Yourself, and our hearts are restless until they rest in You” (Confessions I.1). | St. Augustine prayed, “You made us for yourself, and our heart is restless until it rests in you” (Confessions I.1, translated from the Latin). |
+| `resources.ts` | Opens with “our hearts are restless until they rest in You.” | Opens with Augustine's prayer that our heart is restless until it rests in God. |
 

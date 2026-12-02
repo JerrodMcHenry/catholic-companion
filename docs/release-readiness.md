@@ -241,6 +241,58 @@ a blocker.
 **Remaining for the Stage 0 decision:** the owner runs the second-address Access tests (runbook §4b) and then
 approves, or does not approve, the upload.
 
+**F5C Checkpoint 6: final targeted corrections (2026-12-01; local only; not uploaded):**
+
+- **Bible Study:** 92 edits turn the quoted Lectionary/NABRE phrases, and a few close unquoted echoes, into original
+  paraphrases. Reading sets, references and links are unchanged, and `public/bible-study/*.json` was regenerated.
+- **Saints' sayings:**
+  - 6 sayings whose English came from recent Vatican texts are now attributed paraphrases in the profiles;
+  - 5 now use our own translation of the public-domain French or Latin original, with the original given;
+  - Polycarp, Perpetua and Newman are unchanged (public domain);
+  - the same Augustine line on three other pages was aligned.
+- **Review:** the new paraphrases are added to the existing packages as items 2.21–2.23 and 10.17, and the register
+  is regenerated (176 → 180 items). This is not review: no qualified person has seen them.
+- **Marian snapshot:** verified field by field against the pre-F5C version (commit 37a8140). Five fields differ;
+  replaying the eight logged, authorized Checkpoint 4 edits reproduces the current file exactly, and each changed
+  field matches `content/topics/mary-and-saints.ts` word for word. Nothing changed in this round.
+- **The two browser-script quirks are not application defects.** A separate check passes 8/8 against the export,
+  and the original suite is unchanged:
+  - `/does-not-exist`: Chrome logs "Failed to load resource … 404" for any page served with status 404. The
+    document is meant to return 404 (Cloudflare Pages behavior). The custom page renders with the notice and a link
+    home; all 33 of its assets load; and an existing page logs nothing.
+  - **Saved:** the script clicks the first `button[aria-label^="Save"]`. On `/topic/what-is-prayer` that is the
+    Compendium resource card, not the topic (the topic's own button has visible text, not an aria-label). Saved
+    lists the Compendium correctly. Clicking the topic's own button saves and lists "What is prayer?", and it
+    survives a reload.
+- **Regression:**
+  - lint 0, type check 0, 106/106 tests, build 547/547;
+  - all 13 check suites pass (safety 75/75, levels 18/18, privacy 7/7, held 0 problems, saints 1,098/1,098, Bible
+    Study 6,425/6,425);
+  - `export:verify` passes: 14,464 files (72.3%), 168.2 MB, 13,995 links;
+  - the notice is on 544/544 pages;
+  - browser: 76 ✓, plus the 2 explained above.
+- **Effect on the stage table above:** the owner's decisions on the Bible Study phrases and the saints' sayings are
+  now made and carried out. Stage A still needs the copyright reviewer's view (item 10.17 and hosting plan §6
+  item 8). Stage 0 now depends only on the second-address Access tests and the owner's upload approval.
+
+**F5C final: simplified deployment (owner's decision, 2026-12-01; not uploaded):**
+
+- **Scope:** Catholic Companion stays a closed evaluation website for the owner's trusted testers, behind the existing
+  Cloudflare Access application. There is no public launch.
+- **Skipped by owner decision:** the second-address and session-revocation tests. Their scenarios are recorded as
+  unverified in the runbook (§4b, "Verification still open").
+- **Final logged-out check:** 132 of 132 requests blocked or sent to the Access login, on production, the
+  `access-test` preview alias and both placeholder deployment addresses.
+- **Prepared:**
+  - the upload (runbook §5);
+  - the post-deployment verification (§6–§7);
+  - adding testers (§8);
+  - the 30-day session change (§3a).
+- **Preserved, unchanged:** every content-review and permissions requirement. All 19 release blockers stay open. The
+  register (180 items), the gating matrix and the permissions inventory still apply. The gating matrix's §H items
+  ("Reviewed before anyone has access") are still listed as required before testers who are not reviewers. Inviting
+  testers before they are done is the owner's decision; this document does not record them as satisfied.
+
 **Remaining roadmap** (none started):
 
 | Milestone | Scope | Main inputs |

@@ -1,6 +1,6 @@
 # Deployment runbook: Stage A reviewer preview on Cloudflare Pages (F5B, 2026-12-01)
 
-**Status (F5C Checkpoint 5, 2026-12-01):** the account, the project, Access and two harmless placeholders exist and are verified (§2–§4). **The application itself has not been uploaded.** The second-address Access tests (§4b) are the last check before the upload. Each step
+**Status (F5C final, 2026-12-01):** the account, the project, Access and two harmless placeholders exist and are verified (§2–§4). The final logged-out check passed: 132 of 132 requests were blocked on all four addresses. **The application itself has not been uploaded.** By the owner's decision, the second-address tests (§4b) were skipped, and their scenarios are recorded as unverified. The upload (§5) waits only for the owner's approval. Each step
 below is for the owner, after approval. Provider steps follow Cloudflare's documentation as read on 2026-12-01
 (sources in `docs/hosting-and-preview-plan.md`). Dashboard labels change, so follow the meaning when a label differs.
 
@@ -112,11 +112,21 @@ The dashboard labels differ from Cloudflare's older documentation. This is what 
 
 ### 3a. Session duration
 
-- **Stage A (reviewer preview):** 24 hours, as tested in F5C.
-- **Owner preference before beta invitations:** 30 days, to reduce sign-in friction. Cloudflare allows up to one
-  month. Change it only by owner decision.
+- **Owner-only deployment:** 24 hours, as tested in F5C.
+- **For the tester group (owner's decision):** 30 days, to reduce sign-in friction. Cloudflare allows up to one month.
 - **With 30-day sessions, removing an address is not enough.** The user's session must also be revoked (§9),
-  otherwise it continues for up to 30 days.
+  otherwise it continues for up to 30 days. This removal path was not tested with a second address (§4b).
+
+**To change it to 30 days** (owner, in the dashboard; labels may differ slightly):
+1. *Zero Trust* → *Access* → *Applications* → "catholic-companion - Cloudflare Pages" → **Edit** (or *Configure*).
+2. Find **Session Duration** (on the application's basic settings or overview) and choose **1 month**. Save.
+   - Change nothing else: not the hostnames, the policy, the login methods or the identity providers.
+3. *Zero Trust* → *Settings* → *Authentication*: note the **global session timeout**, which is the sign-in session on
+   `mute-violet-a165.cloudflareaccess.com`. Leave it as it is unless it is shorter than the application setting and
+   testers are asked for codes too often. Record what it shows.
+4. Run `check-access.mjs` (§4) on all four addresses afterwards. A session change must not open anything.
+5. Update `/privacy`, which currently says "up to 24 hours", in the same change, and redeploy (§10). It must not
+   promise a length that differs from the setting.
 
 **The allow-list lives only in Cloudflare.** Reviewers' addresses are never written into the repository
 (`docs/review/feedback-process.md` §6).
@@ -158,7 +168,29 @@ script checks that its body is that diagnostic and nothing else.
   for the preview (the team session carries over);
 - an address that is not on the list must not get in.
 
-## 4b. Second-address Access tests (F5C Checkpoint 5; before the upload)
+## 4b. Second-address Access tests (F5C Checkpoint 5; **skipped by owner decision**)
+
+**Owner decision (2026-12-01):** these extended tests are not run. The website stays a closed evaluation site for the
+owner's trusted group, under the existing Access protection.
+
+**What was verified instead:**
+- the final logged-out check: 132 of 132 requests blocked across production, the preview alias and both deployment
+  addresses;
+- the F5C browser check with the owner's address;
+- the F5C finding that the user-level **Revoke session** ends a signed-in session and the application-level token
+  revoke does not (§9; tested with the owner's own session).
+
+**Scenarios that remain unverified** (risk accepted by the owner; see §9 and "Verification still open"):
+1. An address that is not on the list receives no usable code.
+2. A second, temporarily allowed address can sign in on production and preview with one code.
+3. After removal from the policy *and* a user-level revoke, that address can no longer reach production, the preview
+   alias or a deployment address, and cannot get a new code.
+4. The owner's address keeps working after another user is removed.
+5. Natural session expiry (24 hours now, 30 days later).
+
+**Mitigation in place of the tests:** when removing anyone, always do both steps in §9, then check the *Users* list
+shows the session as revoked. If anything suggests a removed tester still has access, use the emergency withdrawal in
+§9. These steps can still be run at any time, as written below.
 
 Use a second email address that the owner controls (written here as *second address*). It is authorized **only
 temporarily** and is removed again in this procedure. Use a separate browser profile or private window for it, and
@@ -258,14 +290,24 @@ required before every invitation round and after any change to Access, domains o
 
 ## 8. Invite (owner; outside this repository)
 
-Send each reviewer:
-- the address;
-- their package;
-- the content version;
-- this sentence: "This is a reviewer preview for evaluation. It has not had qualified review and is not for personal
-  reliance."
+**Add an approved tester** (owner, in the dashboard; one person at a time, after §6 and §7 pass):
+1. *Zero Trust* → *Access* → *Applications* → "catholic-companion - Cloudflare Pages" → *Policies* → the Allow
+   policy → **Include → Emails**.
+2. Add the tester's **individual** address. Never use *Everyone*, an email-domain rule, or a group you do not
+   control. Save. Change nothing else.
+3. Keep the list of testers in the dashboard and your own records only, never in this repository.
+4. Optional: ask the tester to confirm that they could sign in, which is the check for §4b scenario 2.
+5. Run `check-access.mjs` (§4) after changing the policy.
 
-Sign-in is a one-time code sent to their own address.
+**Send each tester:**
+- the address, `https://catholic-companion.pages.dev`;
+- how to sign in: enter their own email address and type the one-time code Cloudflare emails them;
+- the content version (`git rev-parse --short HEAD` at upload);
+- this sentence: "This is a closed evaluation version. It has not had qualified review and is not for personal
+  reliance; it does not replace your parish, a priest, or professional help."
+- for qualified reviewers, also their package from `docs/review/packages/`.
+
+**Remove a tester:** both steps in §9, every time.
 
 ## 9. Revoke, roll back, withdraw
 
@@ -304,12 +346,12 @@ Sign-in is a one-time code sent to their own address.
   3. Redeploy.
 - **Dependencies:** `npm audit --omit=dev` before each deployment. Updates stay within the feature freeze.
 
-## Verification still open (updated at F5C Checkpoint 5)
+## Verification still open (updated at F5C final)
 
-1. **A non-allowed email address at sign-in:** §4b step 1. **Pending the owner's test.**
-2. **Removal plus revoke** of a signed-in, temporarily allowed second address: §4b steps 2–8. **Pending the owner's
-   test.**
-3. **Natural session expiry:** revisit after 24 hours without signing in. Expected: the login page.
+1. **A non-allowed email address at sign-in** (§4b scenario 1): **not verified; skipped by owner decision.**
+2. **Removal plus revoke** of a signed-in second address (§4b scenarios 2–4): **not verified; skipped by owner
+   decision.** The user-level revoke was verified only on the owner's own session.
+3. **Natural session expiry** (§4b scenario 5): not verified.
 4. **The real security headers, network requests and cookies**, on the uploaded application (§6, items 1 and 4).
    Then update `/privacy` if anything differs from what it says. This includes the separate sign-in session on the
    team domain.
@@ -318,9 +360,9 @@ Sign-in is a one-time code sent to their own address.
    each session. A token limited to *Cloudflare Pages: Edit* is preferable for routine uploads.
 
 **Session length:**
-- 24 hours during technical verification.
-- **Owner preference:** 30 days before beta invitations, **only after items 1–3 pass**, because a longer session makes
-  the user-level revoke essential.
+- 24 hours for the owner-only deployment.
+- **Owner decision:** 30 days for the tester group (§3a). Items 1–3 above were not tested first, by owner decision. A
+  longer session makes the user-level revoke in §9 essential.
 
 ## What can only be verified on the real deployment
 
