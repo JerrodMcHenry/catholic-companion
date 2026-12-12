@@ -7,6 +7,7 @@ import { bible, ccc } from "./refs";
 export const jesus: Topic[] = [
   {
     slug: "who-is-jesus",
+    core: 3,
     title: "Jesus Christ",
     question: "Who is Jesus?",
     alsoKnownAs: ["Jesus Christ", "Christology"],
@@ -46,10 +47,11 @@ export const jesus: Topic[] = [
       ],
     },
     resources: ["ncr-christology-101", "ca-god-became-man", "barron-reflection-jesus-person-of-god", "sheen-moral-universe", "video-schmitz-which-jesus", "video-barron-who-jesus-truly-is"],
-    related: ["divinity-of-jesus", "incarnation", "why-did-jesus-die", "resurrection", "what-did-jesus-teach"],
+    related: ["divinity-of-jesus", "incarnation", "why-did-jesus-die", "resurrection", "what-did-jesus-teach", "did-jesus-exist"],
   },
   {
     slug: "did-jesus-exist",
+    core: 2,
     title: "The Historical Jesus",
     question: "Did Jesus really exist?",
     alsoKnownAs: ["Historical Jesus"],
@@ -59,7 +61,7 @@ export const jesus: Topic[] = [
       "Yes: historians, including many who are not Christians, broadly accept that Jesus of Nazareth was a real Jewish teacher who was crucified under Pontius Pilate. Besides the New Testament, which includes letters written within a few decades of his death, ancient non-Christian writers such as the Roman historian Tacitus and the Jewish historian Josephus mention him.",
     explanation: [
       "The earliest Christian writings about Jesus are St. Paul's letters. Around the year 56, Paul passed on to the Corinthians a summary of the faith that he had himself received: that Christ died, was buried, rose, and appeared to many witnesses (1 Corinthians 15:3–8).",
-      "Roman and Jewish writers also mention him. Describing Nero's persecution of Christians, the historian Tacitus writes that “Christus, from whom the name had its origin, suffered the extreme penalty during the reign of Tiberius” under the procurator Pontius Pilate (Annals 15.44). The Jewish historian Josephus refers to James as “the brother of Jesus, who was called Christ” (Antiquities 20.9.1).",
+      "Roman and Jewish writers also mention him. Describing Nero's persecution of Christians, the historian Tacitus writes that “Christus, the founder of the name, had undergone the death penalty in the reign of Tiberius, by sentence of the procurator Pontius Pilatus” (Annals 15.44). The Jewish historian Josephus refers to James as “the brother of Jesus, who was called Christ” (Antiquities 20.9.1).",
       "Historians debate many details of Jesus' life, and accepting that he existed is not the same as believing that he is the Son of God. But the claim that Jesus never existed has very little support among scholars. (This paragraph summarizes historical evidence, not Church teaching.)",
       "Christian faith rests on the witness of the apostles handed on in the Church, but it is faith in someone who truly lived in history, “under Pontius Pilate,” as the Creed says.",
     ],
@@ -71,7 +73,7 @@ export const jesus: Topic[] = [
       scripture: [{ passage: "1 Corinthians 15:3–8", url: bible("1corinthians/15") }],
     },
     resources: ["ca-did-jesus-exist", "ca-four-reasons-jesus-existed", "ehrman-did-jesus-exist", "tacitus-annals-15", "video-akin-did-jesus-exist", "video-barron-historical-jesus"],
-    related: ["who-is-jesus", "resurrection", "divinity-of-jesus"],
+    related: ["who-is-jesus", "resurrection", "divinity-of-jesus", "was-jesus-crucified"],
     debate: {
       catholicPosition: {
         summary:
@@ -112,6 +114,7 @@ export const jesus: Topic[] = [
   },
   {
     slug: "incarnation",
+    core: 2,
     title: "The Incarnation",
     question: "Why did God become man?",
     alsoKnownAs: ["Incarnation", "The Word made flesh"],
@@ -139,6 +142,7 @@ export const jesus: Topic[] = [
   },
   {
     slug: "why-did-jesus-die",
+    core: 3,
     title: "The Cross",
     question: "Why did Jesus die on the cross?",
     alsoKnownAs: ["Atonement", "Redemption", "Paschal Mystery"],
@@ -168,10 +172,11 @@ export const jesus: Topic[] = [
       ],
     },
     resources: ["video-why-jesus-had-to-die", "ca-why-jesus-died", "athanasius-on-the-incarnation", "sheen-seven-last-words", "video-barron-why-jesus-die-way"],
-    related: ["incarnation", "resurrection", "who-is-jesus"],
+    related: ["incarnation", "resurrection", "who-is-jesus", "was-jesus-crucified", "how-are-we-saved"],
   },
   {
     slug: "was-jesus-crucified",
+    core: 2,
     title: "The Crucifixion",
     question: "Was Jesus really crucified?",
     alsoKnownAs: ["Crucifixion of Jesus", "Death of Jesus"],
@@ -244,6 +249,7 @@ export const jesus: Topic[] = [
   },
   {
     slug: "resurrection",
+    core: 2,
     title: "The Resurrection",
     question: "Did Jesus really rise from the dead?",
     alsoKnownAs: ["Resurrection", "Easter"],
@@ -266,7 +272,7 @@ export const jesus: Topic[] = [
       ],
     },
     resources: ["ca-resurrection-reasonable", "video-barron-resurrection", "video-pitre-empty-tomb", "video-pitre-1-corinthians-15", "barron-startlingly-good-news-resurrection"],
-    related: ["why-did-jesus-die", "did-jesus-exist", "who-is-jesus"],
+    related: ["why-did-jesus-die", "did-jesus-exist", "who-is-jesus", "was-jesus-crucified"],
     debate: {
       catholicPosition: {
         summary:
@@ -321,6 +327,7 @@ export const jesus: Topic[] = [
   },
   {
     slug: "what-did-jesus-teach",
+    core: 2,
     title: "The Teaching of Jesus",
     question: "What did Jesus teach?",
     alsoKnownAs: ["The Kingdom of God", "The Sermon on the Mount", "The Beatitudes"],

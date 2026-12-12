@@ -1,7 +1,7 @@
 # Historical and interreligious review
 
 **Package for:** A Church historian; a reader experienced in Catholic–Jewish relations (Passion and Holy Week items); readers from the traditions described (fairness, release item P1-9).
-**Priority:** High. **Items:** 10 (High 8; Medium 2); 1 block a private beta. **Estimated time:** 3–6 hours (planning estimate only).
+**Priority:** High. **Items:** 11 (High 8; Medium 3); 1 block a private beta. **Estimated time:** 3–6 hours (planning estimate only).
 **Status:** not started. This package is a request for review; it is not a review.
 **Content version:** the owner names the commit or date when sending this package; review that version (see `docs/review/feedback-process.md`).
 
@@ -33,6 +33,7 @@ Jewish–Catholic items: 6.9 (Passion studies: Palm Sunday A/B/C, Good Friday, L
 | 6.9 | High | If the Bible Study is in the beta / Yes | DL6B studies on the Passion (Palm Sunday A, B, C; Good Friday), Lent 3–5, and Ordinary Time readings about the Pharisees, the Temple and Israel | Jewish–Catholic sensitivity: the studies cite CCC 597–598 (no collective Jewish responsibility for Christ's death) and avoid hostile framing | Is every theme free of anti-Jewish framing? |
 | 6.5 | Medium | No / No (recommended) | /topic/polycarp-of-smyrna, /topic/perpetua-and-felicity, /topic/stephen-first-martyr (`content/topics/saints.ts`) | Dating and use of primary sources | Are the uncertainties stated correctly? |
 | 6.10 | Medium | No / No (recommended) | `/spiritual-journeys`, Holy Week and the Paschal Triduum (DL8) | The notice that the Passion must never be read as blaming the Jewish people (CCC 597–598), and the Passion links | Is the safeguard adequate? |
+| 6.11 | Medium | No / No (recommended) | `/topic/did-jesus-exist`, `/topic/faith-and-works`, `/topic/real-presence`, `/topic/council-of-nicaea` (NE3 Batch 0) (`content/topics/jesus.ts, content/topics/salvation.ts, content/topics/sacraments.ts, content/topics/index.ts`) | Tacitus now quoted in the Loeb translation the pages cite; the Joint Declaration's later associations (World Methodist Council 2006, Anglican Consultative Council 2016, World Communion of Reformed Churches 2017); the term transubstantiation dated to Lateran IV (1215); Socrates' account of the bishops at Nicaea checked and unchanged | Accurate and current? Is the Anglican act described correctly (“welcomed and affirmed its substance”)? |
 
 **Common questions for every item:** Is anything stated as Church teaching that is only opinion? Is anything inaccurate, unfair, or likely to mislead someone in distress? What exact correction do you recommend?
 

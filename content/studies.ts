@@ -106,3 +106,23 @@ export const lessonSequence = publishedSubjects.flatMap((subject) =>
   (subject.modules ?? []).flatMap((module) => module.lessons.map((lesson) => ({ subject, module, lesson }))),
 );
 export const findLesson = (slug: string) => lessonSequence.find((l) => l.lesson.slug === slug);
+
+// NE3 Batch 0: "Go deeper" on a topic page. The lessons that already name the topic among their related topics, most
+// relevant first: lessons whose title shares the topic's own words ("The Real Presence and Transubstantiation" for "The
+// Real Presence"), then lessons that list the topic first (their main subject), then the more introductory level, then
+// the curriculum's reading order. At most `limit`, so a topic page points to a few good next steps, not every lesson.
+const levelOrder: Record<Level, number> = { foundational: 0, intermediate: 1, advanced: 2, scholarly: 3 };
+const STOP = new Set(["the", "and", "for", "what", "who", "why", "how", "does", "did", "are", "its", "his", "her", "with", "from", "into", "about", "catholic", "catholics", "church", "god", "jesus"]);
+const words = (text: string) =>
+  new Set(text.toLowerCase().replace(/['’]s\b/g, "").split(/[^a-z]+/).filter((w) => w.length > 2 && !STOP.has(w)).map((w) => w.replace(/s$/, "")));
+export function lessonsForTopic(topicSlug: string, limit = 4, topicWords: string[] = []) {
+  const own = words([topicSlug.replace(/-/g, " "), ...topicWords].join(" "));
+  return lessonSequence
+    .map((entry, order) => {
+      const shared = [...words(`${entry.lesson.slug.replace(/-/g, " ")} ${entry.lesson.title}`)].filter((w) => own.has(w)).length;
+      return { ...entry, order, shared, position: (entry.lesson.related ?? []).indexOf(topicSlug) };
+    })
+    .filter((x) => x.position !== -1)
+    .sort((a, b) => b.shared - a.shared || a.position - b.position || levelOrder[a.lesson.level] - levelOrder[b.lesson.level] || a.order - b.order)
+    .slice(0, limit);
+}

@@ -6,6 +6,7 @@ import { bible, ccc } from "./refs";
 export const salvation: Topic[] = [
   {
     slug: "how-are-we-saved",
+    core: 4,
     title: "Salvation",
     question: "How are we saved?",
     alsoKnownAs: ["Salvation", "Justification", "Being saved"],
@@ -45,10 +46,11 @@ export const salvation: Topic[] = [
       documents: ["trent-session-6", "joint-declaration-justification"],
     },
     resources: ["ca-grace", "ca-assurance-of-salvation", "ca-eternal-security-akin", "methodist-articles-of-religion", "video-schmitz-faith-vs-works", "video-akin-have-you-been-saved", "ca-broussard-once-saved"],
-    related: ["what-is-grace", "faith-and-works", "baptism", "why-did-jesus-die", "salvation-of-non-christians"],
+    related: ["what-is-grace", "faith-and-works", "baptism", "why-did-jesus-die", "salvation-of-non-christians", "original-sin"],
   },
   {
     slug: "what-is-grace",
+    core: 3,
     title: "Grace",
     question: "What is grace?",
     alsoKnownAs: ["Sanctifying grace", "Actual grace", "State of grace"],
@@ -59,7 +61,7 @@ export const salvation: Topic[] = [
     explanation: [
       "God's own life: grace is “a participation in the life of God” that introduces us “into the intimacy of Trinitarian life” (CCC 1997). Peter writes that through God's promises we may come to share in the divine nature (2 Peter 1:4).",
       "Kinds of grace: sanctifying (or habitual) grace is “a stable and supernatural disposition that perfects the soul itself to enable it to live with God,” while actual graces are God's interventions at the beginning of conversion or along the way (CCC 2000). There are also sacramental graces proper to each sacrament and special graces, or charisms, given to build up the Church (CCC 2003).",
-      "Always first: even our preparation to receive grace “is already a work of grace” (CCC 2001). We cooperate, but “we are only collaborating with God who works, for his mercy has gone before us.”",
+      "Always first: even our preparation to receive grace “is already a work of grace” (CCC 2001). We cooperate, but, as St. Augustine wrote, “we are only collaborating with God who works, for his mercy has gone before us” (On Nature and Grace 31, quoted in CCC 2001).",
       "The state of grace: someone “in the state of grace” has sanctifying grace, the friendship with God that mortal sin destroys and the sacraments restore (CCC 1861). See “What is the difference between mortal and venial sin?”",
       "Merit is grace too: the Church can speak of the merit of good works only because God “has freely chosen to associate man with the work of his grace,” so that “our merits are God's gifts” (CCC 2008–2009).",
     ],
@@ -76,10 +78,11 @@ export const salvation: Topic[] = [
       documents: ["trent-session-6"],
     },
     resources: ["ca-grace", "video-ciy-262-grace", "video-ti-grace-justification"],
-    related: ["how-are-we-saved", "faith-and-works", "what-is-a-sacrament", "mortal-and-venial-sin", "augustine-of-hippo"],
+    related: ["how-are-we-saved", "faith-and-works", "what-is-a-sacrament", "mortal-and-venial-sin", "augustine-of-hippo", "original-sin"],
   },
   {
     slug: "faith-and-works",
+    core: 2,
     title: "Faith and Works",
     question: "Are we saved by faith or by works?",
     alsoKnownAs: ["Sola fide", "Justification by faith", "James 2:24"],
@@ -93,7 +96,7 @@ export const salvation: Topic[] = [
       "Paul and James: Jimmy Akin points out that the Council of Trent quotes James 2:24 not for how a person first comes to God but for how the justified grow in righteousness, “faith co-operating with good works” (Session 6, ch. 10), and that neither Trent's decree nor the Catechism's section on justification sums up Catholic teaching as “faith and works”; told without that explanation, the slogan suggests that Catholics think they must earn forgiveness, which the Church denies [cite:akin-faith-and-works]. Paul and James both appeal to Abraham (Romans 4:1–5; James 2:21–23): Paul to show that God's acceptance cannot be earned, James to show that genuine faith acts.",
       "What Trent condemned: its canon on faith alone rejects the view that “nothing else is required to co-operate” in obtaining justification, and that a person need not be “prepared and disposed by the movement of his own will” (Session 6, canon 9). That preparation is itself moved by God: Trent teaches that it begins from God's prevenient grace, “without any merits existing on their parts” (Session 6, ch. 5). Trent rejects “faith alone” in this sense, not every use of the phrase [cite:akin-faith-and-works]. It also rejects the view that a person “once justified can sin no more, nor lose grace” (canon 23). Catholics and Protestants have narrowed some disagreements since then, as the Joint Declaration shows, but differences remain over justification, merit, and assurance.",
       "Growth and merit: once justified, the faithful grow in grace through faith “co-operating with good works” (Trent, Session 6, ch. 10). Any merit belongs first to God's grace (CCC 2008–2011).",
-      "Common ground: the Catholic Church and the Lutheran World Federation declared that they agree on basic truths of the doctrine of justification (Joint Declaration 40), confessing together that God accepts us by grace alone, through faith in Christ's saving work, and not because of any merit of ours (15). They also noted remaining differences of emphasis, such as how Lutherans speak of faith alone and Catholics of the renewal of the person (Joint Declaration 25–27). The Declaration concerns Lutherans and Catholics; other Protestant churches are not parties to it.",
+      "Common ground: the Catholic Church and the Lutheran World Federation declared that they agree on basic truths of the doctrine of justification (Joint Declaration 40), confessing together that God accepts us by grace alone, through faith in Christ's saving work, and not because of any merit of ours (15). They also noted remaining differences of emphasis, such as how Lutherans speak of faith alone and Catholics of the renewal of the person (Joint Declaration 25–27). The Declaration was signed by Lutherans and Catholics in 1999. The World Methodist Council (2006) and the World Communion of Reformed Churches (2017) later formally associated themselves with it, and the Anglican Consultative Council welcomed and affirmed its substance (2016); other Protestant churches are not parties to it.",
       "An early witness: around 96, St. Clement of Rome wrote that Christians “are not justified by ourselves, nor by our own wisdom, or understanding, or godliness, or works which we have wrought in holiness of heart; but by that faith through which, from the beginning, Almighty God has justified all men” (1 Clement 32). In the next breath he asks whether we should therefore “become slothful in well-doing, and cease from the practice of love,” and answers: “God forbid,” urging Christians to “hasten with all energy and readiness of mind to perform every good work” (1 Clement 33). Catholics and Protestants both appeal to Clement; his letter shows the earliest Church holding together justification as God's gift and the call to good works done in love.",
     ],
     teaching: {
@@ -388,6 +391,7 @@ export const salvation: Topic[] = [
   },
   {
     slug: "salvation-of-non-christians",
+    core: 3,
     title: "Salvation of Non-Christians",
     question: "Can non-Christians be saved?",
     alsoKnownAs: ["Extra Ecclesiam nulla salus", "Invincible ignorance", "No salvation outside the Church"],

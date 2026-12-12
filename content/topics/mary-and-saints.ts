@@ -7,6 +7,7 @@ import { bible, ccc } from "./refs";
 export const maryAndSaints: Topic[] = [
   {
     slug: "who-is-mary",
+    core: 3,
     title: "Mary",
     question: "Who is Mary?",
     alsoKnownAs: ["Blessed Virgin Mary", "Our Lady", "Mother of Jesus"],
@@ -41,6 +42,7 @@ export const maryAndSaints: Topic[] = [
   },
   {
     slug: "why-honor-mary",
+    core: 2,
     title: "Honoring Mary",
     question: "Do Catholics worship Mary?",
     alsoKnownAs: ["Marian devotion", "Hyperdulia", "Veneration of Mary"],
@@ -71,7 +73,7 @@ export const maryAndSaints: Topic[] = [
       documents: ["lumen-gentium", "ad-caeli-reginam"],
     },
     resources: ["ca-saint-worship", "ca-mother-of-god-early", "staples-queen-of-heaven", "westminster-confession", "spc-mother-and-queen", "video-ciy-133-devotion-to-mary", "video-pitre-queen-mother", "video-barron-queenship-of-mary", "video-broussard-worship-mary"],
-    related: ["who-is-mary", "praying-to-saints", "praying-directly-to-god", "statues-and-images"],
+    related: ["who-is-mary", "praying-to-saints", "praying-directly-to-god", "statues-and-images", "mother-of-god", "immaculate-conception"],
     debate: {
       catholicPosition: {
         summary:
@@ -120,6 +122,7 @@ export const maryAndSaints: Topic[] = [
   },
   {
     slug: "mother-of-god",
+    core: 2,
     title: "Mother of God",
     question: "Why is Mary called the Mother of God?",
     alsoKnownAs: ["Theotokos", "Council of Ephesus", "God-bearer"],
@@ -148,7 +151,7 @@ export const maryAndSaints: Topic[] = [
       documents: ["council-of-ephesus", "lumen-gentium"],
     },
     resources: ["ca-mother-of-god-early", "spc-why-mother-of-god", "horn-mother-of-god-rebutted", "ignatius-ephesians", "alexander-epistles-arianism"],
-    related: ["who-is-mary", "divinity-of-jesus", "incarnation", "why-honor-mary"],
+    related: ["who-is-mary", "divinity-of-jesus", "incarnation", "why-honor-mary", "immaculate-conception"],
     debate: {
       catholicPosition: {
         summary:
@@ -195,6 +198,7 @@ export const maryAndSaints: Topic[] = [
   },
   {
     slug: "immaculate-conception",
+    core: 3,
     title: "The Immaculate Conception",
     question: "What is the Immaculate Conception?",
     alsoKnownAs: ["Mary conceived without sin", "Ineffabilis Deus", "1854 definition"],
@@ -229,7 +233,7 @@ export const maryAndSaints: Topic[] = [
       documents: ["ineffabilis-deus", "lumen-gentium"],
     },
     resources: ["ca-immaculate-conception-assumption", "justin-dialogue-trypho-100", "irenaeus-against-heresies-3-22", "aquinas-summa-iii-q27", "ce-immaculate-conception", "video-pitre-new-eve-immaculate-conception", "video-schmitz-immaculate-conception"],
-    related: ["who-is-mary", "mother-of-god", "baptism", "papal-infallibility", "bernadette-soubirous"],
+    related: ["who-is-mary", "mother-of-god", "baptism", "papal-infallibility", "bernadette-soubirous", "why-honor-mary"],
     debate: {
       catholicPosition: {
         summary:
@@ -420,6 +424,7 @@ export const maryAndSaints: Topic[] = [
   },
   {
     slug: "praying-to-saints",
+    core: 2,
     title: "Praying to the Saints",
     question: "Why do Catholics pray to saints?",
     alsoKnownAs: ["Intercession of the saints", "Patron saints", "Invocation of saints"],
@@ -433,7 +438,7 @@ export const maryAndSaints: Topic[] = [
       "Imitation and friendship: we honor the saints “not merely by the title of example” but because communion with them joins us more closely to Christ (CCC 957). Many Catholics choose patron saints whose lives connect with their own.",
       "What it is not: asking a saint's prayer is not worship, not a way around God, and not a claim that saints act by their own power. The Council of Trent taught that the saints “offer up their own prayers to God for men” and that it is good to ask their help in obtaining benefits from God “through His Son, Jesus Christ” (Session 25).",
       "Why not go straight to God? Catholics do, constantly. The question, and the objections many Protestants raise, are treated in “Why not just pray directly to God?”",
-      "More from Scripture and the early Church: in Revelation, an angel offers incense before God's throne, and its smoke rises to God together with the prayers of the saints (Revelation 8:4). Second Maccabees describes the prophet Jeremiah, long dead, as one who prays earnestly for the people and for the holy city (2 Maccabees 15:14); Protestants do not accept this book as Scripture, but it shows that some Jews before Christ believed the righteous dead pray for the living. Around 350, Cyril of Jerusalem taught the newly baptized that the Church commemorates “Patriarchs, Prophets, Apostles, Martyrs, that at their prayers and intercessions God would receive our petition” (Mystagogical Lecture 5.9).",
+      "More from Scripture and the early Church: in Revelation, an angel offers incense before God's throne, and its smoke rises to God together with the prayers of the saints (Revelation 8:4). Second Maccabees tells of a dream, “a kind of waking vision,” in which Judas Maccabeus saw the dead high priest Onias praying for the whole Jewish community, and the prophet Jeremiah, long dead, presented as one who prays earnestly for the people and for the holy city (2 Maccabees 15:11–14); Protestants do not accept this book as Scripture, but it shows that some Jews before Christ believed the righteous dead pray for the living. Around 350, Cyril of Jerusalem taught the newly baptized that the Church commemorates “Patriarchs, Prophets, Apostles, Martyrs, that at their prayers and intercessions God would receive our petition” (Mystagogical Lecture 5.9).",
     ],
     teaching: {
       catechism: [

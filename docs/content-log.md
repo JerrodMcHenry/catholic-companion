@@ -1777,3 +1777,31 @@ quiet prayer is documented as a gap.
 - the regional Ascension wording on Saint of the Day and the journeys;
 - Bible Study's default year from the calendar;
 - a Bible Study link in Praying with Scripture.
+
+## NE3 Batch 0: structure and verified corrections (2026-12-12)
+
+Evidence, sources and before-and-after wording: `docs/evidence/ne3-batch-0.md`. No topic changes status: every topic
+stays *Draft*, and nothing is reviewed.
+
+**Corrections** (each checked against the source named; internal inconsistency alone was not treated as proof):
+- `did-jesus-exist`: Tacitus, *Annals* 15.44, now quoted in the Loeb translation the page cites (LacusCurtius), as on
+  `was-jesus-crucified`. The earlier wording was the Church and Brodribb translation (Batch 1), attributed to the Loeb page.
+- `inspiration-of-scripture`: no longer promises "a separate topic on inerrancy"; it points to the paragraphs below.
+- `real-presence`: the term transubstantiation was already used at Lateran IV (1215); Trent confirmed it (CCC 1376).
+- `faith-and-works`: the Joint Declaration's later associations (World Methodist Council 2006, Anglican Consultative
+  Council 2016, World Communion of Reformed Churches 2017).
+- `mass-eucharistic-prayer`: "center and high point" (GIRM 78, USCCB), not "center and summit".
+- `what-is-the-magisterium`: CCC 888 calls bishops "authentic teachers"; priests are their co-workers.
+- `what-happens-at-mass`: Justin Martyr cited (*First Apology* 65–67).
+- `praying-to-saints`: 2 Maccabees 15 presented as Judas's dream or waking vision (verses 11–14).
+- `what-is-grace`: the quotation in CCC 2001 attributed to St. Augustine (*On Nature and Grace* 31).
+- Duplicate references removed: `original-sin` (Romans 5:12–21; Genesis 3:1–24, which repeated Genesis 3),
+  `problem-of-evil` (*Salvifici Doloris*), `confirmation` (canon law on the Eucharist).
+
+**Checked and unchanged:** `council-of-nicaea` (Socrates, *Ecclesiastical History* 1.8: five refused, Eusebius of
+Nicomedia and Theognis later accepted); `faith-and-science` (*Communion and Stewardship* 70).
+
+**Carried forward:** `unanswered-prayer` (Gethsemane; pastoral review first, Batch 9); `why-honor-mary` (*Mater Populi
+Fidelis*, Batch 7).
+
+**Review items added:** 2.24 (theologian) and 6.11 (historian) in `docs/review-packages.md`.

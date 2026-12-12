@@ -38,6 +38,7 @@ export const foundations: Topic[] = [
   },
   {
     slug: "what-does-catholic-mean",
+    core: 4,
     title: "The Word “Catholic”",
     question: "What does “Catholic” mean?",
     alsoKnownAs: ["Catholicity", "Universal Church"],
@@ -56,7 +57,7 @@ export const foundations: Topic[] = [
       scripture: [{ passage: "Matthew 28:19–20", url: bible("matthew/28") }],
     },
     resources: ["ca-catholic-akin", "video-ciy-117-church-catholic"],
-    related: ["are-catholics-christians", "what-is-the-church", "what-do-catholics-believe"],
+    related: ["are-catholics-christians", "what-is-the-church", "what-do-catholics-believe", "did-jesus-found-a-church", "apostolic-succession"],
   },
   {
     slug: "are-catholics-christians",
@@ -155,6 +156,7 @@ export const foundations: Topic[] = [
   },
   {
     slug: "what-is-faith",
+    core: 2,
     title: "Faith",
     question: "What is faith?",
     alsoKnownAs: ["Theological virtue of faith"],
@@ -186,7 +188,7 @@ export const foundations: Topic[] = [
       documents: ["lumen-fidei", "dei-verbum"],
     },
     resources: ["video-aquinas101-faith-reason", "wof-i-believe", "schmitz-struggling-to-believe", "video-schmitz-question-faith"],
-    related: ["divine-revelation", "what-do-catholics-believe", "what-is-the-creed", "what-is-truth"],
+    related: ["divine-revelation", "what-do-catholics-believe", "what-is-the-creed", "what-is-truth", "does-god-exist"],
   },
   {
     slug: "salvation-history",
@@ -236,6 +238,7 @@ export const foundations: Topic[] = [
   },
   {
     slug: "divine-revelation",
+    core: 2,
     title: "Divine Revelation",
     question: "How has God revealed himself?",
     alsoKnownAs: ["Divine revelation", "Public revelation", "Private revelation"],
@@ -263,7 +266,7 @@ export const foundations: Topic[] = [
       documents: ["dei-verbum"],
     },
     resources: ["ca-revelation-public-private", "video-spi-divine-revelation", "video-ciy-9-fullness-revelation", "video-ciy-11-sources-revelation"],
-    related: ["what-is-sacred-tradition", "inspiration-of-scripture", "what-is-faith", "sola-scriptura", "what-is-truth", "francisco-and-jacinta-marto"],
+    related: ["what-is-sacred-tradition", "inspiration-of-scripture", "what-is-faith", "sola-scriptura", "what-is-truth", "francisco-and-jacinta-marto", "salvation-history"],
   },
   {
     slug: "what-is-the-catechism",

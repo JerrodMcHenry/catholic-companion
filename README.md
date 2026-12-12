@@ -33,7 +33,7 @@ The unit tests and content checks run TypeScript directly, which needs **Node.js
 ```bash
 npm test               # unit tests: search, citations, bookmarks, crisis detection, held recordings (source files)
 npm run build          # needed first for the generated-file parts of the checks below
-npm run check          # all thirteen content checks, in order:
+npm run check          # all fifteen content checks, in order:
 npm run check:safety   #   search safety: crisis support levels, abuse or danger searches never lead to martyr, warfare or grief pages, and search privacy (no query in the address)
 npm run check:held     #   held recordings absent from the registry, pages, collections, search, Saved items and generated files
 npm run check:saints   #   Mary, Saints & Martyrs: names, shared-profile anchors, collections, statuses, Marian content, URLs
@@ -47,6 +47,8 @@ npm run check:bible-study # Liturgical Bible Study selection and sources
 npm run check:devotions   # novenas and devotions, and their dates
 npm run check:journeys    # spiritual journeys and their dates
 npm run check:scripture   # Scripture links (structural)
+npm run check:navigation  # the seven destinations, reflow rules, preserved anchors and crisis notices on the built pages
+npm run check:depth       # NE3: the teaching shown open, paragraph anchors and links into topics, Go deeper lessons, Batch 0 corrections
 npm run review:register   # regenerate docs/review (register, packages) from docs/review-packages.md
 ```
 

@@ -630,7 +630,7 @@ export const massParts: Topic[] = [
     summary:
       "The Eucharistic Prayer opens with an ancient dialogue. The priest says “The Lord be with you,” “Lift up your hearts,” and “Let us give thanks to the Lord our God,” and the people answer “And with your spirit,” “We lift them up to the Lord,” and “It is right and just.” The priest then prays the Preface, giving thanks to the Father for the work of salvation.",
     explanation: [
-      "Why: the Eucharistic Prayer is the center and summit of the Mass, a prayer of thanksgiving and sanctification. In the dialogue, the priest invites the people to lift up their hearts to the Lord in prayer and thanksgiving and unites them with himself in the prayer he addresses to God the Father (GIRM 78). The word “Eucharist” itself means thanksgiving.",
+      "Why: the Eucharistic Prayer is the center and high point of the Mass, a prayer of thanksgiving and sanctification. In the dialogue, the priest invites the people to lift up their hearts to the Lord in prayer and thanksgiving and unites them with himself in the prayer he addresses to God the Father (GIRM 78). The word “Eucharist” itself means thanksgiving.",
       "The dialogue leads straight into the Preface, the priest's prayer of thanksgiving that changes with the day and season, explained in the next part (GIRM 79; CCC 1352).",
       "In Scripture: the Book of Lamentations calls the people to lift up their hearts, along with their hands, to God in heaven (Lamentations 3:41).",
       "Everyone stands. The priest extends and raises his hands during the dialogue (GIRM 148).",
@@ -699,13 +699,14 @@ export const massParts: Topic[] = [
   },
   {
     slug: "mass-eucharistic-prayer",
+    core: 1,
     title: "The Eucharistic Prayer",
     question: "What is the Eucharistic Prayer?",
     alsoKnownAs: ["Anaphora", "Canon of the Mass", "Roman Canon"],
     category: "mass",
     keywords: ["Eucharistic Prayer", "anaphora", "Roman Canon", "Eucharistic Prayer II", "Eucharistic Prayer III", "different Eucharistic Prayers", "doxology", "heart of the Mass", "why kneel", "bells at Mass", "in persona Christi"],
     summary:
-      "The Eucharistic Prayer is the center and summit of the Mass: the great prayer of thanksgiving and consecration that the priest addresses to God the Father, through Christ, in the Holy Spirit. In it, the bread and wine become the Body and Blood of Christ, and the Church offers Christ's sacrifice to the Father. The priest alone says it, by virtue of his ordination; the people pray it with him in faith and silence and join in its acclamations.",
+      "The Eucharistic Prayer is the center and high point of the Mass: the great prayer of thanksgiving and consecration that the priest addresses to God the Father, through Christ, in the Holy Spirit. In it, the bread and wine become the Body and Blood of Christ, and the Church offers Christ's sacrifice to the Father. The priest alone says it, by virtue of his ordination; the people pray it with him in faith and silence and join in its acclamations.",
     explanation: [
       "Its parts: the instruction on the Mass names its chief elements: thanksgiving (the Preface); the acclamation (Holy, Holy, Holy); the epiclesis, calling down the Holy Spirit; the institution narrative and consecration; the anamnesis, or memorial; the offering; the intercessions; and the final doxology with the people's Amen (GIRM 79; CCC 1352–1355). Each has its own page in “The Mass, step by step.”",
       "One prayer, several forms: these elements belong to every Eucharistic Prayer, but not always in the same order. In Eucharistic Prayers II, III, and IV the Holy Spirit is invoked on the gifts before the consecration and on the communicants after it, and the intercessions follow the consecration; the Roman Canon places some intercessions and a list of saints before the consecration; and some liturgical traditions put the epiclesis after the anamnesis (CCC 1353). The pages on each part follow the order of Eucharistic Prayers II–IV and note the differences.",
@@ -762,6 +763,7 @@ export const massParts: Topic[] = [
   },
   {
     slug: "mass-consecration",
+    core: 2,
     title: "The Consecration",
     question: "What happens at the consecration?",
     alsoKnownAs: ["Institution narrative", "Words of institution", "Elevation"],
@@ -790,7 +792,7 @@ export const massParts: Topic[] = [
       documents: ["girm", "usccb-real-presence", "mysterium-fidei"],
     },
     resources: ["ec-transubstantiation", "video-barron-real-presence", "stpaul-re-presentation-of-calvary", "video-fessio-consecration"],
-    related: ["real-presence", "mass-eucharistic-prayer", "mass-mystery-of-faith", "mass-genuflection"],
+    related: ["real-presence", "mass-eucharistic-prayer", "mass-mystery-of-faith", "mass-genuflection", "mass-as-sacrifice"],
   },
   {
     slug: "mass-mystery-of-faith",

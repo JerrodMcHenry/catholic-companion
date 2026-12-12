@@ -6,6 +6,7 @@ import { bible, ccc } from "./refs";
 export const bibleTopics: Topic[] = [
   {
     slug: "what-is-the-bible",
+    core: 2,
     title: "The Bible",
     question: "What is the Bible?",
     alsoKnownAs: ["Sacred Scripture", "Holy Bible", "Word of God", "Old and New Testaments"],
@@ -37,10 +38,11 @@ export const bibleTopics: Topic[] = [
       documents: ["dei-verbum", "verbum-domini"],
     },
     resources: ["ca-how-to-read-the-bible", "video-bible-in-10-minutes", "ascension-bible-in-a-year"],
-    related: ["catholic-bible-books", "inspiration-of-scripture", "how-to-read-the-bible", "where-to-start-reading-the-bible", "what-is-sacred-tradition"],
+    related: ["catholic-bible-books", "inspiration-of-scripture", "how-to-read-the-bible", "where-to-start-reading-the-bible", "what-is-sacred-tradition", "salvation-history"],
   },
   {
     slug: "catholic-bible-books",
+    core: 1,
     title: "The Books of the Catholic Bible",
     question: "Why do Catholic Bibles have more books?",
     alsoKnownAs: ["Deuterocanon", "Deuterocanonical books", "Apocrypha", "Biblical canon"],
@@ -71,7 +73,7 @@ export const bibleTopics: Topic[] = [
       documents: ["dei-verbum", "trent-session-4", "council-of-carthage-419", "florence-decree-copts"],
     },
     resources: ["ca-council-that-wasnt", "akin-jerome-deuterocanonicals", "athanasius-festal-letter-39", "jerome-vulgate-prefaces", "jerome-against-rufinus-2", "westminster-confession", "video-akin-deuterocanon-canonized"],
-    related: ["what-is-the-bible", "sola-scriptura", "what-is-sacred-tradition", "which-bible-translation"],
+    related: ["what-is-the-bible", "sola-scriptura", "what-is-sacred-tradition", "which-bible-translation", "inspiration-of-scripture"],
     debate: {
       catholicPosition: {
         summary:
@@ -120,18 +122,19 @@ export const bibleTopics: Topic[] = [
   },
   {
     slug: "inspiration-of-scripture",
+    core: 3,
     title: "The Inspiration of Scripture",
     question: "How is the Bible the word of God?",
     alsoKnownAs: ["Inspiration", "Biblical inspiration", "God as author of Scripture"],
     category: "bible",
-    keywords: ["inspiration", "inspired by God", "God-breathed", "who wrote the Bible", "human authors", "did God dictate the Bible", "2 Timothy 3:16", "without error", "inerrancy", "word of God in human words", "inerrancy", "errors in the Bible", "contradictions in the Bible", "Dei Verbum 11"],
+    keywords: ["inspiration", "inspired by God", "God-breathed", "who wrote the Bible", "human authors", "did God dictate the Bible", "2 Timothy 3:16", "without error", "inerrancy", "word of God in human words", "errors in the Bible", "contradictions in the Bible", "Dei Verbum 11"],
     summary:
       "Catholics believe God is the author of Sacred Scripture because he inspired its human authors. God did not simply dictate: he chose people who used their own abilities, styles, and knowledge, and acted in and through them so that, as true authors, they wrote what he wanted written. For this reason the Bible teaches, firmly and without error, the truth God wanted put into it for the sake of our salvation.",
     explanation: [
       "God and human authors together: the Second Vatican Council taught that the books of both Testaments, “whole and entire, with all their parts,” are sacred because they were written under the inspiration of the Holy Spirit and “have God as their author” (CCC 105, quoting Dei Verbum 11). God chose human writers who used their own abilities, so that, “as true authors”, they wrote everything God wanted written, and nothing more (CCC 106).",
       "Not dictation: inspiration does not erase the writers' personalities. Luke researched his Gospel carefully (Luke 1:1–4); Paul wrote letters to real churches with real problems. Their human styles and literary forms are part of how God speaks (CCC 109–110).",
       "In Scripture itself: Paul writes that all Scripture is inspired by God and useful for teaching, for correcting error, for setting things right, and for training in righteousness (2 Timothy 3:16). Peter explains that prophecy came as people, carried along by the Holy Spirit, spoke from God (2 Peter 1:21).",
-      "Without error: since what the inspired authors assert is asserted by the Holy Spirit, the books of Scripture teach “firmly, faithfully, and without error” the truth that God wanted them to contain “for the sake of our salvation” (CCC 107, quoting Dei Verbum 11). How to understand this, especially in passages that raise questions of history or science, is the subject of a separate topic on inerrancy, and depends on reading each text according to its literary form (CCC 110).",
+      "Without error: since what the inspired authors assert is asserted by the Holy Spirit, the books of Scripture teach “firmly, faithfully, and without error” the truth that God wanted them to contain “for the sake of our salvation” (CCC 107, quoting Dei Verbum 11). How to understand this, especially in passages that raise questions of history or science, is taken up below, and depends on reading each text according to its literary form (CCC 110).",
       "Living and active: because it is God's word, Scripture is not only a record of the past. Hebrews calls the word of God living and active (Hebrews 4:12), and in it the Father in heaven comes lovingly to meet his children and speaks with them (Dei Verbum 21).",
       "How far does inerrancy extend? Dei Verbum 11 teaches that Scripture teaches “firmly, faithfully, and without error” the truth God wished it to contain “for the sake of our salvation” (CCC 107). Interpreters disagree about that last phrase. Some read it as limiting inerrancy to matters of faith and morals; others read it as describing the saving purpose of all Scripture, so that whatever the sacred authors truly assert is without error. Earlier teaching rejected restricting inspiration to faith and morals: Pope Leo XIII taught that it is entirely wrong, and not permitted, either to limit inspiration to certain parts of Scripture or to admit that the sacred writer erred (Providentissimus Deus 20). What the Church plainly teaches is that the books are inspired “whole and entire, with all their parts” and that what the authors assert is asserted by the Holy Spirit (CCC 105, 107).",
       "Apparent errors and contradictions: much depends on the kind of writing. Truth is expressed in different ways in history, prophecy, poetry, and other forms of writing (Dei Verbum 12; CCC 110). Poetry, parables, round numbers, ancient ways of describing nature, and Gospel accounts that tell the same events differently are not errors in what the author meant to assert. Catholics are free to study genuine difficulties honestly, reading each text according to its literary form and within the whole of Scripture and Tradition (CCC 109–113).",
@@ -152,10 +155,11 @@ export const bibleTopics: Topic[] = [
       documents: ["dei-verbum", "verbum-domini", "providentissimus-deus"],
     },
     resources: ["ca-how-to-read-the-bible", "video-pitre-biblical-inerrancy", "video-ciy-14-eternal-word"],
-    related: ["what-is-the-bible", "how-to-read-the-bible", "divine-revelation", "what-is-sacred-tradition"],
+    related: ["what-is-the-bible", "how-to-read-the-bible", "divine-revelation", "what-is-sacred-tradition", "catholic-bible-books", "sola-scriptura"],
   },
   {
     slug: "how-to-read-the-bible",
+    core: 2,
     title: "Reading the Bible as a Catholic",
     question: "How should Catholics read the Bible?",
     alsoKnownAs: ["Senses of Scripture", "Biblical interpretation", "Exegesis", "Literal and spiritual sense"],
@@ -180,7 +184,7 @@ export const bibleTopics: Topic[] = [
       documents: ["dei-verbum", "verbum-domini"],
     },
     resources: ["ca-how-to-read-the-bible", "ascension-bible-in-a-year", "video-schmitz-pray-bible"],
-    related: ["what-is-the-bible", "inspiration-of-scripture", "where-to-start-reading-the-bible", "sola-scriptura"],
+    related: ["what-is-the-bible", "inspiration-of-scripture", "where-to-start-reading-the-bible", "sola-scriptura", "salvation-history"],
   },
   {
     slug: "which-bible-translation",

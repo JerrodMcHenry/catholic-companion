@@ -1,7 +1,7 @@
 # Doctrinal review (theologian or qualified catechist)
 
 **Package for:** A Catholic theologian (licentiate or doctorate) or an experienced diocesan catechist; a second theologian for spiritual or moral theology where marked.
-**Priority:** High. **Items:** 23 (High (sacramental or obligation) 3; High 13; Medium 7); 0 block a private beta. **Estimated time:** 6–12 hours (planning estimate only).
+**Priority:** High. **Items:** 24 (High (sacramental or obligation) 3; High 13; Medium 8); 0 block a private beta. **Estimated time:** 6–12 hours (planning estimate only).
 **Status:** not started. This package is a request for review; it is not a review.
 **Content version:** the owner names the commit or date when sending this package; review that version (see `docs/review/feedback-process.md`).
 
@@ -46,6 +46,7 @@ Confirm that original Catholic Companion explanations state Church teaching accu
 | 2.18 | Medium | No / No (recommended) | `/topic/christmas`, `/topic/epiphany`, `/topic/ascension`, `/topic/pentecost` (DL9) (`content/topics/church-year.ts`) | Four concise foundational topics (summaries and explanations), written from the Universal Norms and the Catechism | Accurate, balanced and suitable for beginners? |
 | 2.20 | Medium | No / No (recommended) | `/topic/gifts-of-the-holy-spirit` (F3D) (`content/topics/god.ts`) | The seven gifts, the twelve fruits, charisms, talents and vocation, and the discernment of charisms (including the caution about unusual experiences) | Accurate and pastorally safe? |
 | 2.23 | Medium | No / No (recommended) | `/topic/carlo-acutis`, `/topic/chiara-badano`, `/topic/pier-giorgio-frassati`, `/topic/teresa-of-calcutta`, `/topic/therese-of-lisieux`, `/topic/thomas-aquinas`, `/topic/augustine-of-hippo`, `/topic/monica`, `/topic/why-did-god-create-us`, `/topic/discovering-your-vocation` (F5C Checkpoint 6) (`content/topics/saints.ts`) | Saints’ sayings: 6 now attributed paraphrases in the profile text; 5 now our own translations from the French or Latin originals | Are the paraphrases and translations accurate, and fairly attributed? |
+| 2.24 | Medium | No / No (recommended) | `/topic/real-presence`, `/topic/what-is-the-magisterium`, `/topic/what-is-grace`, `/topic/praying-to-saints`, `/topic/inspiration-of-scripture`, `/topic/mass-eucharistic-prayer`, `/topic/what-happens-at-mass`, and the 54 topics whose first paragraphs are now shown open (NE3 Batch 0) (`content/topics/sacraments.ts, content/topics/church.ts, content/topics/salvation.ts, content/topics/mary-and-saints.ts, content/topics/bible.ts, content/topics/mass-parts.ts`) | Seven wording corrections, each verified against its source; and, per topic, which paragraphs are shown open as “what the Church teaches and why” (list and sources in `docs/evidence/ne3-batch-0.md`) | Is each corrected sentence accurate and fairly weighted? On each topic, do the paragraphs shown open state the teaching and its reasons, without giving secondary material the weight of doctrine? |
 
 **Common questions for every item:** Is anything stated as Church teaching that is only opinion? Is anything inaccurate, unfair, or likely to mislead someone in distress? What exact correction do you recommend?
 

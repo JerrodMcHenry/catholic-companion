@@ -6,6 +6,7 @@ import { bible, ccc } from "./refs";
 export const faithAndReason: Topic[] = [
   {
     slug: "what-is-truth",
+    core: 2,
     title: "What Is Truth?",
     question: "What is truth, and how can we know it?",
     alsoKnownAs: ["Objective truth", "Faith and reason", "Relativism"],
@@ -45,6 +46,7 @@ export const faithAndReason: Topic[] = [
   },
   {
     slug: "does-god-exist",
+    core: 2,
     title: "Does God Exist?",
     question: "Does God exist?",
     alsoKnownAs: ["Arguments for God", "Natural theology", "The Five Ways", "Cosmological argument"],
@@ -137,6 +139,7 @@ export const faithAndReason: Topic[] = [
   },
   {
     slug: "faith-and-science",
+    core: 1,
     title: "Faith and Science",
     question: "Are faith and science in conflict?",
     alsoKnownAs: ["Science and religion", "Faith and reason"],
@@ -199,6 +202,7 @@ export const faithAndReason: Topic[] = [
   },
   {
     slug: "creation-and-evolution",
+    core: 2,
     title: "Creation and Evolution",
     question: "Can Catholics accept evolution?",
     alsoKnownAs: ["Humani Generis", "Evolution and the Church"],

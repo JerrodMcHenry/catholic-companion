@@ -223,13 +223,14 @@ export const sacraments: Topic[] = [
         { passage: "Acts 19:1–7", url: bible("acts/19") },
         { passage: "Hebrews 6:1–2", url: bible("hebrews/6") },
       ],
-      documents: ["canon-law-eucharist", "canon-law-eucharist"],
+      documents: ["canon-law-eucharist"],
     },
     resources: ["video-cc-confirmation", "loyola-seven-sacraments", "ca-confirmation-tract", "tertullian-on-baptism", "cyril-mystagogic-3", "video-ascension-confirmation-effects"],
     related: ["who-is-the-holy-spirit", "baptism", "seven-sacraments", "how-to-become-catholic", "gifts-of-the-holy-spirit"],
   },
   {
     slug: "what-is-the-eucharist",
+    core: 3,
     title: "The Eucharist",
     question: "What is the Eucharist?",
     alsoKnownAs: ["Holy Communion", "Blessed Sacrament", "Lord's Supper", "Breaking of the bread"],
@@ -259,10 +260,11 @@ export const sacraments: Topic[] = [
       documents: ["sacrosanctum-concilium", "ecclesia-de-eucharistia", "usccb-real-presence"],
     },
     resources: ["video-cc-eucharist-101", "ca-christ-in-the-eucharist", "video-barron-real-presence", "video-pitre-passover-last-supper", "video-pitre-john-6"],
-    related: ["real-presence", "mass-as-sacrifice", "who-can-receive-communion", "what-happens-at-mass", "mass-communion", "thanking-god-for-blessings"],
+    related: ["real-presence", "mass-as-sacrifice", "who-can-receive-communion", "what-happens-at-mass", "mass-communion", "thanking-god-for-blessings", "fathers-on-the-eucharist", "eucharistic-adoration"],
   },
   {
     slug: "real-presence",
+    core: 3,
     title: "The Real Presence",
     question: "What is the Real Presence of Jesus in the Eucharist?",
     alsoKnownAs: ["Transubstantiation", "Eucharistic presence"],
@@ -287,7 +289,7 @@ export const sacraments: Topic[] = [
       "Catholics believe that in the Eucharist the bread and wine truly become the Body and Blood of Jesus Christ, not merely a symbol of him. Although they still look and taste like bread and wine, Christ himself is present, whole and entire: body, blood, soul, and divinity. This is why the Church calls the Eucharist “the source and summit of the Christian life.”",
     explanation: [
       "Jesus is present to his Church in many ways: in Scripture, in prayer, in the poor, and in all the sacraments. But the Church teaches that he is present “most especially” in the Eucharist (CCC 1373). This presence is called “real” not because the others are unreal, but because it is presence in the fullest sense: Christ is “truly, really, and substantially” present.",
-      "The Council of Trent named this change transubstantiation. At the consecration, the whole substance of the bread and wine becomes the substance of Christ’s Body and Blood, while the appearances of bread and wine remain. Christ stays present as long as those appearances remain, and he is wholly present in every part.",
+      "The Church calls this change transubstantiation, a name the Council of Trent confirmed as fitting and proper (CCC 1376); the word was already in use at the Fourth Lateran Council in 1215. At the consecration, the whole substance of the bread and wine becomes the substance of Christ’s Body and Blood, while the appearances of bread and wine remain. Christ stays present as long as those appearances remain, and he is wholly present in every part.",
       "Catholics root this belief in the words of Jesus, who called himself the living bread come down from heaven and said that the bread he would give is his own flesh, given for the life of the world (John 6:51), and in his words at the Last Supper, when he called the bread his body given for his disciples (1 Corinthians 11:24). St. Paul warns that anyone who eats without recognizing the body of the Lord brings judgment on himself (1 Corinthians 11:29).",
       "Because Christ is present, Catholics genuflect toward the tabernacle, where the Eucharist is kept, spend time in prayer before it in adoration, and prepare carefully before receiving Communion.",
       "The blood of the covenant: at Sinai, Moses sealed God's covenant with sacrificial blood, sprinkling the people and calling it the blood of the covenant the Lord had made with them (Exodus 24:8). At the Last Supper, Jesus echoes those words over the cup, calling it his blood of the covenant, poured out for many (Mark 14:24).",
@@ -311,7 +313,7 @@ export const sacraments: Topic[] = [
       documents: ["usccb-real-presence", "ecclesia-de-eucharistia"],
     },
     resources: ["video-cc-real-presence", "video-bith-real-presence", "ca-christ-in-the-eucharist", "video-barron-real-presence", "pitre-jewish-roots-mass", "video-barron-really-truly-present", "video-akin-john-6-63", "video-godsplaining-eucharist-doctrine", "video-pitre-john-6"],
-    related: ["what-is-the-eucharist", "mass-as-sacrifice", "mass-consecration", "what-happens-at-mass", "how-to-become-catholic"],
+    related: ["what-is-the-eucharist", "mass-as-sacrifice", "mass-consecration", "what-happens-at-mass", "how-to-become-catholic", "fathers-on-the-eucharist", "eucharistic-adoration"],
     debate: {
       catholicPosition: {
         summary:
@@ -366,6 +368,7 @@ export const sacraments: Topic[] = [
   },
   {
     slug: "mass-as-sacrifice",
+    core: 2,
     title: "The Mass as Sacrifice",
     question: "Is the Mass a sacrifice?",
     alsoKnownAs: ["Sacrifice of the Mass", "Eucharistic sacrifice", "Holy Sacrifice of the Mass", "Re-presentation of Calvary"],
@@ -403,7 +406,7 @@ export const sacraments: Topic[] = [
       documents: ["ecclesia-de-eucharistia", "trent-session-22", "sacrosanctum-concilium"],
     },
     resources: ["stpaul-re-presentation-of-calvary", "ca-early-church-sacrifice", "didache", "luther-babylonian-captivity", "hahn-eucharist-new-testament", "video-barron-sacrifice-covenant-banquet", "video-broussard-re-crucify", "video-pitre-passover-last-supper"],
-    related: ["what-is-the-eucharist", "why-did-jesus-die", "mass-eucharistic-prayer", "real-presence", "mass-in-scripture", "mass-prayer-over-the-offerings"],
+    related: ["what-is-the-eucharist", "why-did-jesus-die", "mass-eucharistic-prayer", "real-presence", "mass-in-scripture", "mass-prayer-over-the-offerings", "mass-consecration"],
     debate: {
       catholicPosition: {
         summary:
@@ -452,6 +455,7 @@ export const sacraments: Topic[] = [
   },
   {
     slug: "eucharistic-adoration",
+    core: 1,
     title: "Eucharistic Adoration",
     question: "What is Eucharistic Adoration?",
     alsoKnownAs: ["Adoration", "Benediction", "Holy hour", "Exposition of the Blessed Sacrament"],
@@ -485,6 +489,7 @@ export const sacraments: Topic[] = [
   },
   {
     slug: "who-can-receive-communion",
+    core: 1,
     title: "Who Can Receive Communion",
     question: "Who can receive Communion?",
     alsoKnownAs: ["Can non-Catholics receive Communion?", "Communion guidelines", "Intercommunion", "Worthy reception"],
@@ -513,7 +518,7 @@ export const sacraments: Topic[] = [
       documents: ["usccb-communion-guidelines", "canon-law-eucharist", "canon-law-sacraments", "unitatis-redintegratio"],
     },
     resources: ["ec-disposed-to-receive", "video-schmitz-non-catholics-communion"],
-    related: ["how-to-receive-communion", "non-catholics-at-mass", "mortal-and-venial-sin", "confession", "what-is-the-eucharist"],
+    related: ["how-to-receive-communion", "non-catholics-at-mass", "mortal-and-venial-sin", "confession", "what-is-the-eucharist", "real-presence"],
     debate: {
       catholicPosition: {
         summary:

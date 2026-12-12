@@ -41,6 +41,7 @@ export const creationTopics: Topic[] = [
   },
   {
     slug: "creation",
+    core: 3,
     title: "Creation",
     question: "Did God create the world?",
     alsoKnownAs: ["Creation from nothing", "Creatio ex nihilo", "God the Creator"],
@@ -73,6 +74,7 @@ export const creationTopics: Topic[] = [
   },
   {
     slug: "original-sin",
+    core: 4,
     title: "Original Sin",
     question: "What is original sin?",
     alsoKnownAs: ["The Fall", "Concupiscence"],
@@ -103,14 +105,12 @@ export const creationTopics: Topic[] = [
         { passage: "Genesis 3", url: bible("genesis/3") },
         { passage: "Romans 5:12–21", url: bible("romans/5") },
         { passage: "Genesis 2:15–25", url: bible("genesis/2") },
-        { passage: "Genesis 3:1–24", url: bible("genesis/3") },
-        { passage: "Romans 5:12–21", url: bible("romans/5") },
         { passage: "1 Corinthians 15:21–22", url: bible("1corinthians/15") },
         { passage: "Romans 7:14–25", url: bible("romans/7") },
       ],
       documents: ["humani-generis", "trent-session-5"],
     },
     resources: ["irenaeus-against-heresies-3-18", "ca-catholics-right-original-sin", "video-broussard-born-sinners", "video-ti-original-sin", "video-ti-adam-and-eve", "video-ciy-56-first-sin"],
-    related: ["baptism", "creation-and-evolution", "immaculate-conception", "why-did-jesus-die"],
+    related: ["baptism", "creation-and-evolution", "immaculate-conception", "why-did-jesus-die", "how-are-we-saved", "what-is-grace", "salvation-history"],
   },
 ];

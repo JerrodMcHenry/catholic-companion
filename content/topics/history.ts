@@ -150,6 +150,7 @@ export const historyTopics: Topic[] = [
   },
   {
     slug: "council-of-nicaea",
+    core: 2,
     title: "The Council of Nicaea",
     question: "What happened at the Council of Nicaea?",
     alsoKnownAs: ["Arianism", "First Council of Nicaea", "Nicene Creed of 325"],
@@ -180,7 +181,7 @@ export const historyTopics: Topic[] = [
       documents: ["nicaea-325", "constantinople-381"],
     },
     resources: ["britannica-nicaea", "athanasius-on-the-incarnation", "eusebius-life-of-constantine-3", "socrates-ecclesiastical-history-1", "video-ewtn-nicene-creed-1700", "video-bith-nicene-creed"],
-    related: ["divinity-of-jesus", "what-is-the-trinity", "what-is-the-creed", "trinity-in-scripture"],
+    related: ["divinity-of-jesus", "what-is-the-trinity", "what-is-the-creed", "trinity-in-scripture", "who-is-the-holy-spirit"],
   },
   {
     slug: "great-schism",

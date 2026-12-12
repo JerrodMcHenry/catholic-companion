@@ -136,6 +136,10 @@ export type Topic = {
   keywords: string[]; // Synonyms and everyday wording, for search.
   summary: string; // The short, beginner-friendly answer.
   explanation?: string[]; // Optional paragraphs behind "Learn more".
+  // NE3 Batch 0: how many of the first explanation paragraphs are shown open, beneath the short answer, because they
+  // state what the Church teaches and why. The rest stay under "Learn more". Set per topic after reading it; unset
+  // keeps the earlier presentation (everything under "Learn more").
+  core?: number;
   teaching: {
     catechism?: { paragraphs: string; url: string }[];
     scripture?: { passage: string; url: string }[];

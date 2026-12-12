@@ -6,6 +6,7 @@ import { bible, ccc } from "./refs";
 export const mass: Topic[] = [
   {
     slug: "what-happens-at-mass",
+    core: 1,
     title: "The Mass",
     question: "What happens during Mass?",
     alsoKnownAs: ["Parts of the Mass", "Structure of the Mass", "Order of Mass"],
@@ -27,7 +28,7 @@ export const mass: Topic[] = [
     summary:
       "The Mass is the Church’s central act of worship. Catholics gather to hear God’s word and to celebrate the Eucharist, as Jesus commanded at the Last Supper. It has two main parts: the Liturgy of the Word, with readings from the Bible and a homily, and the Liturgy of the Eucharist, in which bread and wine are offered and become the Body and Blood of Christ, and the faithful receive Communion. Short opening and closing rites frame these two parts.",
     explanation: [
-      "The basic shape of the Mass is very old. Around the year 155, St. Justin Martyr described Christians gathering on Sunday to hear the writings of the apostles and prophets, pray together, and share the Eucharist, an outline the Church still follows today.",
+      "The basic shape of the Mass is very old. Around the year 155, St. Justin Martyr described Christians gathering on Sunday to hear the writings of the apostles and prophets, pray together, and share the Eucharist (First Apology 65–67), an outline the Church still follows today.",
       "The Introductory Rites gather the people: an entrance procession, the Sign of the Cross, a greeting, a moment to acknowledge our sins and ask for God’s mercy, the Gloria on most Sundays, and an opening prayer.",
       "In the Liturgy of the Word on Sundays, there is a first reading, usually from the Old Testament; a psalm; a second reading from the New Testament; and a reading from one of the Gospels. The priest or deacon then preaches a homily, and the people profess their faith in the Creed and pray for the needs of the Church and the world.",
       "In the Liturgy of the Eucharist, bread and wine are brought to the altar. In the Eucharistic Prayer, the heart of the Mass, the priest gives thanks to God and repeats the words of Jesus at the Last Supper. After the Lord’s Prayer and the sign of peace, Catholics who are prepared receive Communion. The Mass ends with a blessing and a sending forth into the world.",
@@ -47,7 +48,7 @@ export const mass: Topic[] = [
       documents: ["sacrosanctum-concilium", "girm"],
     },
     resources: ["video-cc-the-mass", "usccb-order-of-mass", "video-mass-explained-arlington", "wof-what-is-happening-at-mass", "video-mass-pitre", "ec-walk-through-the-mass"],
-    related: ["first-time-at-mass", "mass-postures", "mass-responses", "mass-in-scripture", "real-presence", "how-to-receive-communion"],
+    related: ["first-time-at-mass", "mass-postures", "mass-responses", "mass-in-scripture", "real-presence", "how-to-receive-communion", "mass-as-sacrifice", "why-go-to-mass-on-sunday"],
   },
   {
     slug: "first-time-at-mass",
@@ -76,6 +77,7 @@ export const mass: Topic[] = [
   },
   {
     slug: "why-go-to-mass-on-sunday",
+    core: 1,
     title: "Sunday Mass",
     question: "Why do Catholics go to Mass every Sunday?",
     alsoKnownAs: ["Sunday obligation", "Lord's Day"],
@@ -105,10 +107,11 @@ export const mass: Topic[] = [
       documents: ["dies-domini", "canon-law-sunday"],
     },
     resources: ["wof-come-back-to-mass", "video-schmitz-sunday-obligation"],
-    related: ["what-happens-at-mass", "resurrection", "mortal-and-venial-sin", "real-presence"],
+    related: ["what-happens-at-mass", "resurrection", "mortal-and-venial-sin", "real-presence", "mass-as-sacrifice"],
   },
   {
     slug: "mass-in-scripture",
+    core: 2,
     title: "The Mass in the Bible",
     question: "Where is the Mass in the Bible?",
     alsoKnownAs: ["Biblical roots of the Mass", "Breaking of the bread"],

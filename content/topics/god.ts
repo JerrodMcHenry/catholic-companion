@@ -6,6 +6,7 @@ import { bible, ccc } from "./refs";
 export const god: Topic[] = [
   {
     slug: "who-is-god",
+    core: 3,
     title: "God",
     question: "Who is God?",
     alsoKnownAs: ["The one God", "Divine nature"],
@@ -27,10 +28,11 @@ export const god: Topic[] = [
       ],
     },
     resources: ["ca-one-true-god", "video-schmitz-why-god-loves-you", "video-barron-who-is-god"],
-    related: ["what-is-the-trinity", "who-is-jesus", "problem-of-evil"],
+    related: ["what-is-the-trinity", "who-is-jesus", "problem-of-evil", "does-god-exist", "divine-revelation"],
   },
   {
     slug: "what-is-the-trinity",
+    core: 4,
     title: "The Holy Trinity",
     question: "What is the Trinity?",
     alsoKnownAs: ["Holy Trinity", "Triune God", "Blessed Trinity"],
@@ -52,10 +54,11 @@ export const god: Topic[] = [
       ],
     },
     resources: ["ca-explaining-the-trinity", "ca-early-church-trinity", "video-ciy-36-trinity", "video-barron-trinity-sermon"],
-    related: ["who-is-god", "who-is-the-holy-spirit", "divinity-of-jesus"],
+    related: ["who-is-god", "who-is-the-holy-spirit", "divinity-of-jesus", "trinity-in-scripture", "council-of-nicaea"],
   },
   {
     slug: "trinity-in-scripture",
+    core: 4,
     title: "The Trinity in Scripture",
     question: "Is the Trinity in the Bible?",
     alsoKnownAs: ["Biblical basis of the Trinity"],
@@ -170,6 +173,7 @@ export const god: Topic[] = [
   },
   {
     slug: "who-is-the-holy-spirit",
+    core: 4,
     title: "The Holy Spirit",
     question: "Who is the Holy Spirit?",
     alsoKnownAs: ["Paraclete", "Advocate", "Holy Ghost", "Spirit of truth"],
@@ -196,7 +200,7 @@ export const god: Topic[] = [
       documents: ["dominum-et-vivificantem"],
     },
     resources: ["ca-who-is-the-holy-spirit", "ca-divinity-of-the-holy-spirit", "video-schmitz-holy-spirit-does", "video-ciy-97-holy-spirit"],
-    related: ["what-is-the-trinity", "who-is-jesus", "what-is-the-church", "gifts-of-the-holy-spirit"],
+    related: ["what-is-the-trinity", "who-is-jesus", "what-is-the-church", "gifts-of-the-holy-spirit", "trinity-in-scripture"],
     debate: {
       catholicPosition: {
         summary:

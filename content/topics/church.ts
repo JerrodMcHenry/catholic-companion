@@ -43,10 +43,11 @@ export const church: Topic[] = [
       documents: ["lumen-gentium", "vos-estis-lux-mundi", "letter-to-the-people-of-god"],
     },
     resources: ["usccb-how-to-report-abuse", "usccb-victim-assistance", "catholic-bishop-abuse-reporting", "catholicculture-church-not-christ", "loyola-jesus-head-of-the-church", "video-schmitz-straight-to-jesus", "video-ciy-107-origin-church"],
-    related: ["did-jesus-found-a-church", "what-is-the-pope", "bishops-priests-deacons", "what-is-sacred-tradition", "what-does-catholic-mean"],
+    related: ["did-jesus-found-a-church", "what-is-the-pope", "bishops-priests-deacons", "what-is-sacred-tradition", "what-does-catholic-mean", "apostolic-succession", "what-is-the-magisterium"],
   },
   {
     slug: "what-is-sacred-tradition",
+    core: 2,
     title: "Sacred Tradition",
     question: "What is Sacred Tradition?",
     alsoKnownAs: ["Apostolic Tradition", "Tradition and traditions"],
@@ -77,10 +78,11 @@ export const church: Topic[] = [
       documents: ["dei-verbum"],
     },
     resources: ["ca-scripture-and-tradition", "irenaeus-against-heresies-3-4", "basil-on-the-holy-spirit", "video-ascension-scripture-and-tradition", "video-ciy-scripture-tradition-cavins"],
-    related: ["sola-scriptura", "what-is-the-bible", "divine-revelation", "what-is-dogma"],
+    related: ["sola-scriptura", "what-is-the-bible", "divine-revelation", "what-is-dogma", "inspiration-of-scripture", "catholic-bible-books"],
   },
   {
     slug: "what-is-the-pope",
+    core: 4,
     title: "The Pope",
     question: "What is the pope?",
     alsoKnownAs: ["Papacy", "Bishop of Rome", "Successor of Peter", "Vicar of Christ"],
@@ -108,6 +110,7 @@ export const church: Topic[] = [
   },
   {
     slug: "bishops-priests-deacons",
+    core: 4,
     title: "Bishops, Priests, and Deacons",
     question: "What do bishops, priests, and deacons do?",
     alsoKnownAs: ["Holy Orders", "Ordination", "Priesthood", "Clergy", "Hierarchy"],
@@ -162,6 +165,7 @@ export const church: Topic[] = [
   },
   {
     slug: "what-is-the-magisterium",
+    core: 3,
     title: "The Magisterium",
     question: "Who teaches with authority in the Church?",
     alsoKnownAs: ["Magisterium", "Teaching office of the Church", "Ordinary and extraordinary Magisterium"],
@@ -170,7 +174,7 @@ export const church: Topic[] = [
     summary:
       "The Magisterium is the Church's living teaching office: the pope and the bishops in communion with him, who have the task of authentically interpreting God's word, handed on in Scripture and Tradition. It is not above the word of God but serves it, teaching only what has been handed on. Catholics believe Christ gave this office so that the faith would be preserved without error.",
     explanation: [
-      "Who: Christ entrusted the task of authentically interpreting the word of God to the bishops in communion with the successor of Peter, the bishop of Rome (CCC 85). Bishops, with priests as co-workers, are “authentic teachers” of the apostolic faith (CCC 888).",
+      "Who: Christ entrusted the task of authentically interpreting the word of God to the bishops in communion with the successor of Peter, the bishop of Rome (CCC 85). Bishops are “authentic teachers” of the apostolic faith, and priests are their co-workers in preaching the Gospel (CCC 888).",
       "A servant of the word: “this Magisterium is not superior to the Word of God, but is its servant. It teaches only what has been handed on to it” (CCC 86, quoting Dei Verbum 10). It listens to the word, guards it, and explains it faithfully.",
       "Why: its mission is to keep God's people in the truth that sets them free and to guarantee “the objective possibility of professing the true faith without error” (CCC 890). Jesus told the disciples he sent that whoever listens to them listens to him (Luke 10:16; CCC 87).",
       "Different levels: the Magisterium teaches infallibly when the pope defines a doctrine ex cathedra, when an ecumenical council defines it with the pope, or when the bishops throughout the world agree that a doctrine is to be held definitively (CCC 891; see “What is papal infallibility?”). Much of its teaching is ordinary and not defined; Catholics give it “religious assent,” a real but distinct response from the assent of faith (CCC 892). How to tell these levels apart is explained in “What is a dogma?”",
@@ -190,7 +194,7 @@ export const church: Topic[] = [
       documents: ["dei-verbum", "lumen-gentium", "professio-fidei"],
     },
     resources: ["ca-infallible-teachings", "ca-dogma", "ca-who-decides-what-catholics-believe", "ca-know-gods-truth-without-church"],
-    related: ["what-is-dogma", "papal-infallibility", "sola-scriptura", "what-is-sacred-tradition", "apostolic-succession"],
+    related: ["what-is-dogma", "papal-infallibility", "sola-scriptura", "what-is-sacred-tradition", "apostolic-succession", "what-is-the-church", "bishops-priests-deacons"],
   },
   {
     slug: "catholic-and-protestant-differences",

@@ -179,8 +179,8 @@ These add to the project's standing rules:
 | Phase | Scope | Status |
 |---|---|---|
 | NE1 | Navigation and discoverability | Approved after the owner's personal review |
-| NE2 | Prayer experience | Checkpoint 1 audit approved (`docs/ne2-prayer-audit.md`); R1–R10 approved for implementation |
-| NE3 | **Understanding the Why:** deeper biblical, theological, philosophical and historical explanations | Not started |
+| NE2 | Prayer experience | R1–R10 implemented and approved (`docs/ne2-prayer-audit.md`, `docs/evidence/ne2-prayer.md`) |
+| NE3 | **Understanding the Why:** deeper biblical, theological, philosophical and historical explanations | Audit and standard approved (`docs/ne3-depth-audit.md`, `docs/ne3-standard.md`); Batch 0 (structure) implemented, awaiting the owner's review; Batches 1–9 not started |
 | NE4A | **Salvation History:** the unified biblical story from Creation through Jesus Christ and the Apostolic Church (2.1) | Not started |
 | NE4B | **The Story of Sacred Scripture:** historical introductions to all 73 books of the Catholic Bible (2.4) | Not started |
 | NE4C | **How We Got the Bible:** inspiration, apostolic Tradition, composition, canon formation, Church Fathers, councils, manuscripts, translations and preservation (2.5) | Not started |

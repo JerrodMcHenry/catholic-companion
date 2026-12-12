@@ -8,6 +8,7 @@ import { bible, ccc } from "./refs";
 export const apologeticsTopics: Topic[] = [
   {
     slug: "sola-scriptura",
+    core: 2,
     title: "Sola Scriptura",
     question: "Is the Bible the only authority?",
     alsoKnownAs: ["Sola Scriptura", "Scripture alone", "Bible alone"],
@@ -112,6 +113,7 @@ export const apologeticsTopics: Topic[] = [
   },
   {
     slug: "divinity-of-jesus",
+    core: 2,
     title: "The Divinity of Jesus",
     question: "Is Jesus truly God?",
     alsoKnownAs: ["Divinity of Christ", "Deity of Christ", "Incarnation"],
@@ -168,7 +170,7 @@ export const apologeticsTopics: Topic[] = [
       documents: ["dominus-iesus"],
     },
     resources: ["ca-jesus-is-god", "ca-god-of-the-jws", "ca-divinity-mark-broussard", "video-pitre-did-jesus-claim-god", "podcast-akin-trial-son-of-man", "pliny-letters-10-96", "augustine-on-the-trinity-1"],
-    related: ["sola-scriptura", "real-presence"],
+    related: ["sola-scriptura", "real-presence", "who-is-jesus", "incarnation"],
     debate: {
       perspectives: [
         {
@@ -293,7 +295,7 @@ export const apologeticsTopics: Topic[] = [
         { passage: "Romans 8:18–28", url: bible("romans/8") },
         { passage: "Revelation 21:1–5", url: bible("revelation/21") },
       ],
-      documents: ["salvifici-doloris", "salvifici-doloris"],
+      documents: ["salvifici-doloris"],
     },
     resources: ["ca-problem-of-evil", "augustine-enchiridion", "aquinas-summa-i-q2", "ca-horn-horrible-suffering", "barron-should-suffering-shake-our-faith", "sheen-seven-last-words", "schmitz-why-god-allows-evil"],
     related: ["divinity-of-jesus", "satan-and-demons", "coping-with-grief", "unanswered-prayer"],
@@ -358,6 +360,7 @@ export const apologeticsTopics: Topic[] = [
   },
   {
     slug: "did-jesus-found-a-church",
+    core: 3,
     title: "Did Jesus Found a Church?",
     question: "Did Jesus found a Church?",
     alsoKnownAs: ["Founding of the Church", "Ecclesiology", "Visible Church"],
@@ -421,6 +424,7 @@ export const apologeticsTopics: Topic[] = [
   },
   {
     slug: "peter-the-rock",
+    core: 2,
     title: "Peter the Rock",
     question: "Did Jesus make Peter the leader of the apostles?",
     alsoKnownAs: ["Petrine primacy", "Matthew 16:18", "Papacy in Scripture", "The pope in the Bible", "Keys of the kingdom", "Papal primacy"],
@@ -538,6 +542,7 @@ export const apologeticsTopics: Topic[] = [
   },
   {
     slug: "papal-infallibility",
+    core: 2,
     title: "Papal Infallibility",
     question: "What is papal infallibility?",
     alsoKnownAs: ["Ex cathedra", "Infallibility", "Infallible papal teaching", "Pastor Aeternus"],
@@ -624,6 +629,7 @@ export const apologeticsTopics: Topic[] = [
   },
   {
     slug: "apostolic-succession",
+    core: 2,
     title: "Apostolic Succession",
     question: "What is apostolic succession?",
     alsoKnownAs: ["Succession of bishops", "Apostolicity", "Laying on of hands"],

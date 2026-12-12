@@ -6,6 +6,10 @@ import { DebateSections, Fathers } from "@/components/debate";
 import { SaveButton } from "@/components/save-button";
 import { ProfileFacts, ProfileLessons, ProfilePeople, YoungMartyrNote } from "@/components/profile";
 import { Segments } from "@/components/segments";
+import { OpenOnHash } from "@/components/open-on-hash";
+import { lessonsForTopic } from "@/content/studies";
+import { levelLabel } from "@/content/types";
+import { explanationAnchors, splitExplanation, TOPIC_PAGE_IDS } from "@/lib/explanation";
 import { EXAMINATION_HREF, examinationTopics } from "@/content/examination";
 import { cite, commonArguments, getCategory, getTopic, massNeighbors, massSections, resourcesFor, topics, topicsFor } from "@/content";
 
@@ -67,6 +71,14 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
   const isMedia = (type: string) => type === "video" || type === "podcast";
   const media = resourcesFor(topic.resources).filter((r) => isMedia(r.type));
   const reading = resourcesFor(topic.resources).filter((r) => !isMedia(r.type));
+  // NE3 Batch 0. Labelled paragraphs get stable anchors; the first `core` paragraphs (what the Church teaches and why)
+  // are shown open, and the rest stay under "Learn more".
+  const paragraphs = topic.explanation ?? [];
+  const anchors = explanationAnchors(paragraphs, [...TOPIC_PAGE_IDS, ...(topic.profile?.people ?? []).flatMap((p) => [p.id, `${p.id}-name`])]);
+  const explanation = splitExplanation(paragraphs.map((text, i) => ({ text, id: anchors[i] })), topic.core);
+  // "Go deeper": Advanced Catholic Studies lessons that already name this topic. Not on crisis-support pages, where
+  // the page is meant to comfort and guide rather than to send someone into a course.
+  const deeperLessons = topic.support === "crisis" ? [] : lessonsForTopic(topic.slug, 4, [topic.title, ...(topic.alsoKnownAs ?? [])]);
 
   return (
     <article className="mx-auto max-w-[44rem]">
@@ -141,8 +153,18 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
         </div>
       )}
 
-      {topic.explanation && (
-        <details className="group mt-8 rounded-2xl border border-line bg-card">
+      {explanation.open.length > 0 && (
+        <section id="explanation" aria-label="Explanation" className="mt-8 scroll-mt-6 space-y-5 text-lg leading-[1.7] text-ink">
+          {explanation.open.map(({ text, id }, i) => (
+            <p key={i} id={id} className={id && "scroll-mt-6"}>
+              <Segments segments={cite(text)} />
+            </p>
+          ))}
+        </section>
+      )}
+
+      {explanation.more.length > 0 && (
+        <details id="learn-more" className={`group ${explanation.open.length > 0 ? "mt-6" : "mt-8"} rounded-2xl border border-line bg-card`}>
           <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 font-semibold text-accent hover:bg-tint">
             <span className="group-open:hidden">Learn more</span>
             <span className="hidden group-open:inline">Show less</span>
@@ -151,14 +173,16 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
             </svg>
           </summary>
           <div className="space-y-5 border-t border-line px-5 pt-5 pb-6 text-lg leading-[1.7] text-ink sm:px-6">
-            {topic.explanation.map((paragraph, i) => (
-              <p key={i}>
-                <Segments segments={cite(paragraph)} />
+            {explanation.more.map(({ text, id }, i) => (
+              <p key={i} id={id} className={id && "scroll-mt-6"}>
+                <Segments segments={cite(text)} />
               </p>
             ))}
           </div>
         </details>
       )}
+      {/* A link to a paragraph under "Learn more" opens it. */}
+      {explanation.more.some((p) => p.id) && <OpenOnHash />}
 
       {topic.profile && <ProfilePeople profile={topic.profile} />}
       {topic.profile && <ProfileLessons profile={topic.profile} />}
@@ -240,6 +264,20 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
         <section aria-labelledby="deeper" className="mt-12">
           <SectionTitle id="deeper">Recommended resources</SectionTitle>
           <ResourceList resources={reading} />
+        </section>
+      )}
+
+      {deeperLessons.length > 0 && (
+        <section aria-labelledby="go-deeper" className="mt-12">
+          <SectionTitle id="go-deeper">Go deeper</SectionTitle>
+          <p className="-mt-1 mb-4 text-ink-soft">Lessons from Advanced Catholic Studies that take this question further.</p>
+          <ul className="space-y-3">
+            {deeperLessons.map(({ subject, lesson }) => (
+              <li key={lesson.slug}>
+                <CardLink href={`/learn/studies/${subject.slug}/${lesson.slug}`} eyebrow={`${levelLabel[lesson.level]} · ${subject.title}`} title={lesson.title} />
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 
