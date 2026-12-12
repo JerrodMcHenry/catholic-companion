@@ -72,7 +72,7 @@ export default function JourneyPage() {
   const massGuide = resourcesFor([MASS_RESPONSES_GUIDE])[0];
   return (
     <div className="measure mx-auto max-w-4xl">
-      <BackLink href="/explore" label="Discover" />
+      <BackLink href="/learn" label="Learn the Faith" />
       <h1 className="type-h1 mt-3 text-ink sm:mt-4">Journey to Catholicism</h1>
       <p className="mt-2 max-w-2xl leading-relaxed text-ink-soft sm:mt-3 sm:text-lg">
         Thinking about becoming Catholic, or already preparing in OCIA, the parish preparation for adults? Practical steps,
@@ -84,7 +84,10 @@ export default function JourneyPage() {
         <h2 id="where-title" className="sr-only">
           Where are you right now?
         </h2>
-        <ul className="grid gap-2.5 md:grid-cols-3 md:gap-3">
+        {/* Reflow (2026-12-12): three across only while each card has room at the current text size (the list 42rem
+            wide, which is exactly 768px and up at the standard text size); with enlarged text they stack. */}
+        <div className="@container">
+        <ul className="grid gap-2.5 @min-[42rem]:grid-cols-3 @min-[42rem]:gap-3">
           <li>
             <StartCard href="/learn/foundations" title="I'm curious about Catholicism" description="Learn the faith step by step in Foundations. No commitment." icon={icons.curious} feature />
           </li>
@@ -95,6 +98,7 @@ export default function JourneyPage() {
             <StartCard href="#ocia" title="I'm currently in OCIA" description="Review and prepare between sessions." icon={icons.ocia} />
           </li>
         </ul>
+        </div>
       </section>
 
       <section aria-labelledby="today-title" className="mt-6 rounded-2xl bg-tint px-5 py-4">
@@ -196,20 +200,20 @@ export default function JourneyPage() {
       <section id="new-catholic" aria-labelledby="new-catholic-title" className="mt-12 scroll-mt-6">
         <SectionTitle id="new-catholic-title">After you’re received</SectionTitle>
         <p className="-mt-2 mb-5 leading-relaxed text-ink-soft">
-          Becoming Catholic is a beginning. These are the first habits of Catholic life; Live the Faith and Faith & Life carry on
+          Becoming Catholic is a beginning. These are the first habits of Catholic life; Live the Faith and Pray carry on
           from here.
         </p>
         <NumberedTopics slugs={afterReceived} />
         <ul className="mt-4 grid gap-3 md:grid-cols-2">
           <li>
-            <GuideCard href="/live" title="Live the Faith" description="The Mass, the sacraments, prayer, and daily Catholic life." icon={icons.considering} />
+            <GuideCard href="/live" title="Live the Faith" description="Every season of life, the moral life, Mass, Confession and your parish." icon={icons.considering} />
           </li>
           <li>
             <GuideCard
-              href="/life"
-              title="Faith & Life"
-              description="Hope and guidance for what you are going through."
-              icon={<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />}
+              href="/prayer"
+              title="Pray"
+              description="The Rosary, novenas, and prayers for the morning, the day and the evening."
+              icon={<path d="M12 2.5c1.6 1.5 1.6 3.2 0 4.5-1.6-1.3-1.6-3 0-4.5zM9 10h6v11H9zM6 21h12" />}
             />
           </li>
         </ul>

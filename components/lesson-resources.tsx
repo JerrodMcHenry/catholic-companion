@@ -4,6 +4,7 @@
 
 import { CardLink } from "@/components/cards";
 import { SaveButton } from "@/components/save-button";
+import { saveRow, saveRowMain } from "@/components/save-row";
 import { resourcesFor } from "@/content";
 import type { LessonResource } from "@/content/studies";
 import { levelLabel, mediaReviewLabel, perspectiveLabel, resourceLabel, rightsLabel, type Resource } from "@/content/types";
@@ -33,8 +34,8 @@ export function LessonResources({ items }: { items: LessonResource[] }) {
           .join(" · ");
         return (
           <li key={item.id}>
-            <div className="flex gap-2">
-              <div className="min-w-0 flex-1">
+            <div className={saveRow}>
+              <div className={saveRowMain}>
                 <CardLink
                   href={r.url}
                   external

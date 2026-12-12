@@ -1,57 +1,190 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BackLink, GuideCard } from "@/components/cards";
+import { GuideCard, SectionTitle } from "@/components/cards";
+import { quickLink as topic } from "@/components/quick-link";
 
 export const metadata: Metadata = {
   title: "Learn the Faith",
-  description: "Learn the Catholic faith step by step, from the basics to university-level study. Free, self-paced, no tests.",
+  description: "Learn what the Catholic Church teaches and why: becoming Catholic and OCIA, Catholic Foundations, Scripture and Tradition, the Mass and sacraments, Church history, Mary and the saints, and Advanced Catholic Studies.",
 };
 
-// Learn the Faith (called "Educational Paths" before F3B; the route /learn is unchanged): the two ways to learn the faith in order. Foundations uses the topics in this app; Advanced
-// Catholic Studies guides learners to the best free and optional resources. No accounts, tests or tracking.
+// Learn the Faith (NE1, 2026-12-11): the primary destination for Catholic education. It brings together what Discover
+// (/explore) and the earlier two-card Learn page offered; /explore renders this same page, so old links, bookmarks
+// and its anchors (#start, #understand, #questions, #deeper) keep working. Every card leads to an existing page.
 
 const icons = {
-  foundations: <path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1v13c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6.5v13" />,
-  studies: <path d="M2.5 9 12 4.5 21.5 9 12 13.5zM6.5 11v5c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-5M21.5 9v6" />,
+  start: <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14" />,
+  learn: <path d="M2.5 9 12 4.5 21.5 9 12 13.5zM6.5 11v5c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-5M21.5 9v6" />,
+  beliefs: <path d="M12 3v18M7 8h10" />,
+  saints: (
+    <>
+      <path d="M8 4.5c1-1 7-1 8 0M7 4.8c-.3.7.2 1.5 1.4 2M17 4.8c.3.7-.2 1.5-1.4 2" />
+      <circle cx="12" cy="10" r="3" />
+      <path d="M6 21v-1.5a6 6 0 0 1 12 0V21" />
+    </>
+  ),
+  questions: <path d="M3.5 4.5h11v8H8l-4.5 3.5zM14.5 8.5h6v8.5L17 14.5h-5V12.5" />,
+  bible: <path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1v13c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6.5v13" />,
+  history: <path d="M12 2.5v4M10 4.5h4M5.5 21V11L12 6.5l6.5 4.5v10M3 21h18M10 21v-3.5a2 2 0 0 1 4 0V21" />,
+  mass: <path d="M6.5 3h11c0 4.7-2.4 7.5-5.5 7.5S6.5 7.7 6.5 3zM12 10.5V18M8 21h8M9.5 18h5" />,
+  studies: <path d="M4 4h4v16H4zM10 4h4v16h-4zM15.6 4.8l3.8-1 3.4 15.4-3.8 1z" />,
 };
+
+function Section({ id, title, intro, children }: { id: string; title: string; intro: string; children: React.ReactNode }) {
+  return (
+    <section aria-labelledby={`${id}-title`} id={id} className="mt-12 scroll-mt-6">
+      <SectionTitle id={`${id}-title`}>{title}</SectionTitle>
+      <p className="-mt-2 mb-4 max-w-2xl text-ink-soft">{intro}</p>
+      {children}
+    </section>
+  );
+}
 
 export default function LearnPage() {
   return (
-    <div className="mx-auto max-w-3xl">
-      <BackLink href="/explore" label="Discover" />
-      <h1 className="type-h1 mt-4 text-ink">Learn the Faith</h1>
-      <p className="mt-3 leading-relaxed text-ink-soft sm:text-lg">
-        Learn the Catholic faith in order, at your own pace. Follow a path from beginning to end, or open any part that interests you.
+    <div className="mx-auto max-w-5xl">
+      <h1 className="type-h1 text-ink">Learn the Faith</h1>
+      <p className="mt-3 max-w-2xl text-ink-soft sm:text-lg">
+        What the Catholic Church believes and why: through Scripture, Tradition, history, reason, and the teaching of the
+        Church. Learn step by step, or open any question that interests you.
       </p>
 
-      <ul className="mt-8 space-y-3">
-        <li>
-          <GuideCard
-            level={2}
-            href="/learn/foundations"
-            title="Foundations of the Catholic Faith"
-            description="Start here if you are new, curious, returning, or want a firmer foundation: ten short units on what Catholics believe, how they worship, pray and live."
-            icon={icons.foundations}
-            feature
-          />
-        </li>
-        <li>
-          <GuideCard
-            level={2}
-            href="/learn/studies"
-            title="Advanced Catholic Studies"
-            description="A structured guide to Catholic philosophy and theology, from college to graduate level, built on primary sources and free scholarship. All seventeen subjects are available as a first edition, not yet reviewed by qualified scholars."
-            icon={icons.studies}
-          />
-        </li>
-      </ul>
+      {/* Three starting points, each for a different person and leading to a different place. */}
+      <Section id="start" title="Start Here" intro="Wherever you are coming from, begin here.">
+        {/* Columns follow the text size (2026-12-12, reflow): 45rem is exactly 768px and up at the standard text size. */}
+        <div className="@container">
+        <ul className="grid gap-3 @min-[45rem]:grid-cols-3">
+          <li>
+            <GuideCard
+              href="/topic/what-do-catholics-believe"
+              title="New here? Start here"
+              description="Exploring Catholicism for the first time? The Catholic faith in a nutshell, a few minutes' read, with a path to every question."
+              icon={icons.beliefs}
+              feature
+            />
+          </li>
+          <li>
+            <GuideCard
+              href="/start"
+              title="Journey to Catholicism & OCIA"
+              description="Considering becoming Catholic, or preparing in OCIA (the parish preparation for adults)? Practical steps and a companion for your sessions."
+              icon={icons.start}
+              links={[
+                { href: "/start#ocia", label: "OCIA companion" },
+                { href: "/category/becoming-catholic", label: "Becoming Catholic" },
+              ]}
+            />
+          </li>
+          <li>
+            <GuideCard
+              href="/learn/foundations"
+              title="Catholic Foundations"
+              description="Learning step by step: ten short units on what Catholics believe, and how they worship, pray and live. Free, self-paced, no tests."
+              icon={icons.learn}
+            />
+          </li>
+        </ul>
+        </div>
+      </Section>
 
-      <div className="mt-8 rounded-2xl bg-tint px-5 py-5 leading-relaxed">
-        <h2 className="font-semibold text-ink">How these paths work</h2>
+      <Section id="understand" title="Understand the Catholic Faith" intro="What the Church believes, where it comes from, how Catholics worship, and the people who lived it.">
+        <div className="@container">
+        <ul className="grid gap-3 @min-[45rem]:grid-cols-2">
+          <li>
+            <GuideCard
+              href="/category/beliefs"
+              title="What Catholics Believe"
+              description="God, Jesus Christ, the Holy Spirit, the Church, salvation, and eternal life."
+              icon={icons.beliefs}
+              links={[topic("who-is-jesus", "Jesus Christ"), topic("what-is-the-trinity", "The Trinity"), topic("how-are-we-saved", "Salvation"), { href: "/category/church", label: "The Church" }]}
+            />
+          </li>
+          <li>
+            <GuideCard
+              href="/category/bible"
+              title="The Bible & Sacred Tradition"
+              description="How God speaks through Scripture and Tradition, and how to read the Bible."
+              icon={icons.bible}
+              links={[topic("what-is-sacred-tradition", "Sacred Tradition"), topic("catholic-bible-books", "The Catholic Bible"), topic("where-to-start-reading-the-bible", "Where to start reading")]}
+            />
+          </li>
+          <li>
+            <GuideCard
+              href="/category/sacraments"
+              title="The Mass & the Sacraments"
+              description="What the sacraments are, what happens at Mass, and why the Eucharist is the center of Catholic life."
+              icon={icons.mass}
+              links={[
+                topic("what-happens-at-mass", "The Mass, step by step"),
+                { href: "/category/mass", label: "The Mass" },
+                topic("seven-sacraments", "All seven sacraments"),
+                topic("what-is-the-eucharist", "The Eucharist"),
+              ]}
+            />
+          </li>
+          <li>
+            <GuideCard
+              href="/category/mary-and-the-saints"
+              title="Mary, Saints & Martyrs"
+              description="The Blessed Virgin Mary, and lives of faith, courage and holiness throughout history."
+              icon={icons.saints}
+              links={[
+                // Each opens its collection on the category page (ids in content/saints.ts); every collection is linked.
+                { href: "/category/mary-and-the-saints#mary", label: "The Blessed Virgin Mary" },
+                { href: "/category/mary-and-the-saints#young-saints", label: "Young Saints & Martyrs" },
+                { href: "/category/mary-and-the-saints#martyrs", label: "Christian Martyrs" },
+                { href: "/category/mary-and-the-saints#understanding", label: "Understanding the Saints" },
+                { href: "/category/mary-and-the-saints#doctors", label: "Doctors of the Church" },
+                { href: "/category/mary-and-the-saints#modern", label: "Modern Saints" },
+              ]}
+            />
+          </li>
+          <li className="@min-[45rem]:col-span-2">
+            <GuideCard
+              href="/category/history"
+              title="The Early Church & Church History"
+              description="What the first Christians believed, and the councils and turning points since."
+              icon={icons.history}
+              links={[topic("early-church", "The early Church"), topic("who-are-the-church-fathers", "Church Fathers"), topic("council-of-nicaea", "Nicaea")]}
+            />
+          </li>
+        </ul>
+        </div>
+      </Section>
+
+      {/* The questions and objections themselves live in Defend the Faith; this keeps the old /explore#questions anchor. */}
+      <Section id="questions" title="Questions & Objections" intro="Honest answers for the curious, the skeptical, and those coming from another faith.">
+        <GuideCard
+          href="/apologetics"
+          title="Common Questions & Objections"
+          description="In Defend the Faith: the objections people most often raise, answered from Scripture, history, reason and Church teaching."
+          icon={icons.questions}
+          links={[{ href: "/apologetics#arguments", label: "All 41 objections" }, { href: "/category/faith-and-reason", label: "Faith & Reason" }, { href: "/apologetics#traditions", label: "Other traditions & religions" }]}
+        />
+      </Section>
+
+      <Section id="deeper" title="Go Deeper" intro="For study at a university level, with Sunday's Scripture, or in the Church's own sources.">
+        <div className="@container">
+        <ul className="grid gap-3 @min-[45rem]:grid-cols-3">
+          <li>
+            <GuideCard href="/learn/studies" title="Advanced Catholic Studies" description="A structured guide to Catholic philosophy and theology, from college to graduate level, built on primary sources and free scholarship." icon={icons.learn} />
+          </li>
+          <li>
+            <GuideCard href="/bible-study" title="Liturgical Bible Study" description="Study each Sunday's readings during the week." icon={icons.bible} />
+          </li>
+          <li>
+            <GuideCard href="/resources" title="Trusted Catholic Resources" description="Scripture, Church documents, the Church Fathers, books, articles, and videos." icon={icons.studies} />
+          </li>
+        </ul>
+        </div>
+      </Section>
+
+      <div className="mt-12 max-w-3xl rounded-2xl bg-tint px-5 py-5 leading-relaxed">
+        <h2 className="font-semibold text-ink">How the learning paths work</h2>
         <ul className="mt-2 list-disc space-y-1.5 pl-5 text-ink-soft marker:text-gold-ink">
           <li>Free and self-paced. There are no tests, assignments, grades, certificates, deadlines or accounts.</li>
           <li>Follow the suggested order, or explore any part on its own.</li>
-          <li>Completing a path is not a degree or an academic qualification.</li>
+          <li>Completing a path is not a degree or an academic qualification. All seventeen Advanced Studies subjects are a first edition, not yet reviewed by qualified scholars.</li>
           <li>
             Thinking about becoming Catholic? The practical steps and the OCIA companion are in{" "}
             <Link href="/start" className="font-medium text-accent underline underline-offset-2">Journey to Catholicism</Link>.

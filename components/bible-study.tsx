@@ -331,14 +331,15 @@ export function BrowseStudies({ pray }: { pray: PrayLinks }) {
   };
   return (
     <div className="space-y-4">
+      {/* Reflow (2026-12-12): a select is as wide as its longest option; on a narrow screen it may be narrower. */}
       <div className="flex flex-wrap gap-4">
-        <label className="flex flex-col gap-1">
+        <label className="flex min-w-0 max-w-full flex-col gap-1">
           <span className="font-semibold text-ink">Season</span>
-          <select value={group} onChange={(e) => setGroup(e.target.value as BrowseGroup)} className="min-h-11 rounded-xl border border-line bg-card px-3 text-ink">
+          <select value={group} onChange={(e) => setGroup(e.target.value as BrowseGroup)} className="min-h-11 max-w-full rounded-xl border border-line bg-card px-3 text-ink">
             {BROWSE_GROUPS.map((g) => <option key={g.id} value={g.id}>{g.label}</option>)}
           </select>
         </label>
-        <label className="flex flex-col gap-1">
+        <label className="flex min-w-0 max-w-full flex-col gap-1">
           <span className="font-semibold text-ink">Sunday cycle</span>
           <select value={cycle} onChange={(e) => setCycle(e.target.value as Cycle | "all")} className="min-h-11 rounded-xl border border-line bg-card px-3 text-ink">
             <option value="all">All years</option>

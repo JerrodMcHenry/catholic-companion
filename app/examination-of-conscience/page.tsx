@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CardLink, MediaList, PdfGuide, SectionTitle } from "@/components/cards";
 import { PrayerCard } from "@/components/prayer";
 import { SaveButton } from "@/components/save-button";
+import { saveRow, saveRowMain } from "@/components/save-row";
 import { getTopic, resourcesFor } from "@/content";
 import { dailyExamen, examGroups, examinationTopics } from "@/content/examination";
 import { prayers } from "@/content/prayers";
@@ -36,8 +37,8 @@ const cards = (slugs: string[]) => (
 function Examination({ r }: { r: Resource }) {
   if (r.format === "PDF") return <PdfGuide resource={r} />;
   return (
-    <div className="flex gap-2">
-      <div className="min-w-0 flex-1">
+    <div className={saveRow}>
+      <div className={saveRowMain}>
         <CardLink href={r.url} external eyebrow={`Web page · ${r.source}`} title={r.title} description={r.note} />
       </div>
       <SaveButton kind="resource" id={r.id} title={r.title} compact />
@@ -121,6 +122,14 @@ export default function ExaminationPage() {
       </Part>
 
       <Part id="confession" title="Preparing for Confession">
+        {/* NE2 (owner-approved): straight to the three things people look for; the guidance below is unchanged. */}
+        <nav aria-label="Prepare for Confession" className="rounded-2xl border border-line bg-card p-4 sm:p-5">
+          <ol className="flex flex-wrap gap-2">
+            {[["#choose", "1. Choose an examination"], ["#prayer-act-of-contrition", "2. The Act of Contrition"], ["/topic/how-to-go-to-confession", "3. How to go to Confession"]].map(([href, l]) => (
+              <li key={href}>{href.startsWith("/") ? <Link href={href} className="inline-flex min-h-11 items-center rounded-full border border-line bg-page px-4 font-medium text-accent hover:border-gold">{l}</Link> : <a href={href} className="inline-flex min-h-11 items-center rounded-full border border-line bg-page px-4 font-medium text-accent hover:border-gold">{l}</a>}</li>
+            ))}
+          </ol>
+        </nav>
         <p>Preparing has four parts, all held together by trust in God&apos;s mercy:</p>
         <ol className="list-decimal space-y-2 pl-6">
           <li><strong>Pray.</strong> Ask the Holy Spirit to help you see your sins honestly and without fear.</li>

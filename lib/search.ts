@@ -13,6 +13,10 @@ export type SearchEntry = {
   fields: [text: string, weight: number][]; // Searchable text; higher weight is a stronger signal.
   // How the entry behaves when a search triggers crisis guidance (see crisisResults in lib/crisis.ts).
   safety?: "avoid-in-crisis" | "grief" | "abuse-help" | "partner-abuse";
+  // A small extra preference when the whole query is exactly one of this entry's names (title or alias), so that
+  // searching a prayer's name opens the prayer itself rather than the page about it (NE2). Questions with more words
+  // ("what does the Our Father mean") are not exact matches and rank as before.
+  exact?: number;
 };
 
 export type SearchResult = { entry: SearchEntry; score: number };
@@ -131,7 +135,7 @@ export function search({ items, vocabulary }: SearchIndex, query: string): Searc
     let bonus = 0;
     for (const field of item.fields) {
       if (field.weight < WEIGHT.alias) continue; // Phrase bonuses only for titles, questions, and alternative names.
-      if (field.text === phrase || withoutArticle(field.text) === withoutArticle(phrase)) bonus = Math.max(bonus, 60);
+      if (field.text === phrase || withoutArticle(field.text) === withoutArticle(phrase)) bonus = Math.max(bonus, 60 + (item.entry.exact ?? 0));
       else if (phrase.length >= 4 && field.text.includes(phrase)) bonus = Math.max(bonus, 20);
     }
     ranked.push({ entry: item.entry, score: base + bonus, base });

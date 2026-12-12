@@ -45,9 +45,9 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
   const category = getCategory(topic.category)!;
   // Debate topics filed under Learn (the sacraments, the Mass, the Bible) go back to their own category.
   const back = topic.debate && category.pillar === "apologetics"
-    ? { href: "/apologetics", label: "Common Questions" }
+    ? { href: "/apologetics", label: "Defend the Faith" }
     : category.pillar === "life"
-      ? { href: "/life", label: "Faith & Life" } // Faith & Life topics return to the experience they came from.
+      ? { href: "/life", label: "Every Season of Life" } // Faith & Life topics return to the experience they came from (within Live, NE1).
       : { href: `/category/${category.slug}`, label: category.title };
   const { catechism = [], scripture = [], documents = [] } = topic.teaching;
   // A saint's plain name ("Carlo Acutis" for "St. Carlo Acutis") helps search but is not worth showing as another name.
@@ -70,7 +70,7 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
 
   return (
     <article className="mx-auto max-w-[44rem]">
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <BackLink {...back} />
         <SaveButton kind="topic" id={topic.slug} title={topic.question} />
       </div>

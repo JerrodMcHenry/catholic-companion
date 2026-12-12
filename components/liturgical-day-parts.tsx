@@ -195,7 +195,7 @@ export function StatusNotice({ status }: { status: CalendarDay["status"] }) {
       </div>
     );
   return (
-    <p className="inline-flex items-start gap-2 rounded-2xl border border-line bg-card px-3 py-1.5 text-base text-ink-soft">
+    <p className="inline-flex max-w-full items-start gap-2 rounded-2xl border border-line bg-card px-3 py-1.5 text-base text-ink-soft">
       <svg {...check} className="mt-1 size-4 shrink-0 text-accent"><path d="M20 6 9 17l-5-5" /></svg>
       Checked automatically against the U.S. bishops&apos; published calendar (not reviewed by a liturgist)
     </p>

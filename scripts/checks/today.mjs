@@ -32,9 +32,16 @@ ok(/^https:\/\/www\.wordonfire\.org\/reflections\/$/.test(T.dailyReflection.url)
 
 // Navigation and pages.
 const nav = readFileSync(`${R}/components/nav.tsx`, "utf8");
-ok(/id: "today"[\s\S]*?href: "\/today"/.test(nav) && !/id: "live"/.test(nav), "navigation: Today should replace Live the Faith as a destination");
+// NE1 (2026-12-11) with the owner's correction of 2026-12-12: seven destinations, Home, Today, Learn, Defend, Pray,
+// Live and Spiritual Warfare. Today is its own destination, second as before NE1, and its pages and the calendar are marked under it; Pray
+// stays a separate destination that links /today without repeating its card; the homepage keeps the card (below).
 const ids = [...nav.matchAll(/\bid: "(\w+)", label:|^\s{4}id: "(\w+)",$/gm)].map((m) => m[1] ?? m[2]);
-ok(JSON.stringify(ids) === JSON.stringify(["home", "today", "discover", "life", "warfare"]), `navigation order: ${ids}`);
+ok(/id: "today"[\s\S]*?href: "\/today"/.test(nav), "navigation: Today must be a destination");
+ok(JSON.stringify(ids) === JSON.stringify(["home", "today", "learn", "defend", "pray", "live", "warfare"]), `navigation order: ${ids}`);
+const { routeDestination } = await import(`${R}/content/navigation.ts`);
+ok(routeDestination.today === "today" && routeDestination["liturgical-calendar"] === "today", "navigation: Today and the calendar should be marked under Today");
+const prayHub = readFileSync(`${R}/app/prayer/page.tsx`, "utf8");
+ok(!prayHub.includes("<TodayCard") && prayHub.includes('href="/today"'), "Pray must link /today and not repeat the Today card (separate destinations)");
 const todayPage = readFileSync(`${R}/app/today/page.tsx`, "utf8");
 ok(todayPage.includes('href="/live"') && /how-to-go-to-confession/.test(todayPage) && /what-happens-at-mass/.test(todayPage), "Today must link Live the Faith, the Mass and Confession");
 for (const id of ["morning", "walking", "evening", "study"]) ok(todayPage.includes(`id="${id}"`), `Today section ${id} missing`);

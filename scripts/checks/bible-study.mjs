@@ -200,7 +200,8 @@ ok(/has not yet had theological review/.test(hubCode), "the original framing is 
 ok(/Optional paid resources/.test(hubCode) && /catholic-productions-mass-readings-explained/.test(hubCode), "paid resources are separate and optional");
 ok(/readingsPage\.date <= today/.test(hubCode), "browsing shows a dated USCCB page only for a date that has passed");
 ok(/<TodayStudy/.test(read("app/today/page.tsx")) && read("components/today.tsx").includes('href="/bible-study#this-sunday"'), "Today links This Sunday's study (F3C: from This Week's Bible Study)");
-ok(/href[:=] ?"\/bible-study"/.test(read("app/explore/page.tsx")), "Discover links the hub (F3C: from Go Deeper)");
+ok(/href[:=] ?"\/bible-study"/.test(read("app/learn/page.tsx")), "Learn the Faith links the hub from Go Deeper (Discover until NE1; /explore renders the same page)");
+ok(/href[:=] ?"\/bible-study"/.test(read("app/prayer/page.tsx")), "Pray links the hub (Through the Church's year)");
 ok(read("app/topic/[slug]/page.tsx").includes('href="/bible-study"') && read("app/learn/studies/[subject]/page.tsx").includes('href="/bible-study"'), "Scripture topics and Advanced Studies link the hub");
 // F3D (approved): the homepage lists the Liturgical Bible Study once, among the learning paths; the card does not.
 ok((read("app/page.tsx").match(/"\/bible-study"/g) ?? []).length === 1 && !/bible-study/i.test(read("components/today-card.tsx")), "the homepage links the Bible Study once, as a learning path");

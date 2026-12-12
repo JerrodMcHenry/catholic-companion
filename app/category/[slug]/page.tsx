@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BackLink, CardLink, PdfGuide, SectionTitle, TopicList } from "@/components/cards";
-import { categories, getCategory, MASS_RESPONSES_GUIDE, massSections, resourcesFor, SAINTS_CATEGORY, saintCollections, topicsFor, topicsIn, type Category, type PillarId } from "@/content";
+import { categories, getCategory, MASS_RESPONSES_GUIDE, massSections, resourcesFor, SAINTS_CATEGORY, saintCollections, topicsFor, topicsIn, type Category } from "@/content";
+import { categoryDestination, destinationPage } from "@/content/navigation";
 
 export const dynamicParams = false; // Unknown categories are a 404.
 
@@ -14,10 +15,10 @@ export async function generateMetadata({ params }: PageProps<"/category/[slug]">
   return { title: getCategory((await params).slug)?.title };
 }
 
-// Each learning area belongs to one of the two main destinations, which its back link returns to.
-const live: PillarId[] = ["becoming", "mass", "sacraments", "live"];
-const backFor = (pillar: PillarId) =>
-  pillar === "life" ? { href: "/life", label: "Faith & Life" } : live.includes(pillar) ? { href: "/live", label: "Live the Faith" } : { href: "/explore", label: "Discover" };
+// A category page returns to the destination it belongs to (content/navigation.ts), the same one the navigation
+// highlights. Faith & Life topics have their own page within Live, Faith Through Every Season of Life (/life).
+const backFor = (slug: string) =>
+  slug === "faith-and-life" ? { href: "/life", label: "Every Season of Life" } : destinationPage[categoryDestination[slug]];
 
 const shield = (
   <svg aria-hidden="true" viewBox="0 0 24 24" className="size-12 shrink-0 text-feature-ink sm:size-14" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
@@ -25,7 +26,7 @@ const shield = (
   </svg>
 );
 
-// Spiritual Warfare is a primary destination: its ten topics in four groups, with the practical guides
+// Spiritual Warfare is a primary destination (a tab, as before NE1; restored 2026-12-12): its ten topics in four groups, with the practical guides
 // from elsewhere in the app (prayer, Confession, the Eucharist, virtue) linked at their own addresses.
 const warfareGroups = [
   {
@@ -88,7 +89,7 @@ function SaintsPage({ category }: { category: Category }) {
   const collections = saintCollections.filter((c) => c.groups.some((g) => g.slugs.length));
   return (
     <div className="mx-auto max-w-3xl">
-      <BackLink {...backFor(category.pillar)} />
+      <BackLink {...backFor(category.slug)} />
       <h1 className="type-h1 mt-4 text-ink">{category.title}</h1>
       <p className="mt-3 leading-relaxed text-ink-soft">{category.description}</p>
       <nav aria-label="Collections" className="mt-6">
@@ -149,7 +150,7 @@ export default async function CategoryPage({ params }: PageProps<"/category/[slu
 
   return (
     <div className="mx-auto max-w-3xl">
-      <BackLink {...backFor(category.pillar)} />
+      <BackLink {...backFor(category.slug)} />
       <h1 className="type-h1 mt-4 text-ink">{category.title}</h1>
       <p className="mt-3 leading-relaxed text-ink-soft">{category.description}</p>
 

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { SaveButton } from "@/components/save-button";
+import { saveRow, saveRowMain } from "@/components/save-row";
 import { mediaReviewLabel, profileLine, resourceLabel, resourceTypeLabel, type Resource, type Topic } from "@/content/types";
 
 const card =
@@ -77,8 +78,8 @@ export function ResourceList({ resources }: { resources: Resource[] }) {
   return (
     <ul className="space-y-3">
       {resources.map((r) => (
-        <li key={r.id} className="flex gap-2">
-          <div className="min-w-0 flex-1">
+        <li key={r.id} className={saveRow}>
+          <div className={saveRowMain}>
             <CardLink
               href={r.url}
               external
@@ -101,8 +102,8 @@ export function MediaList({ resources, compact = false }: { resources: Resource[
   return (
     <ul className="space-y-3">
       {resources.map((r) => (
-        <li key={r.id} className="flex gap-2">
-          <a href={r.url} target="_blank" rel="noopener noreferrer" className={`${card} min-w-0 flex-1`}>
+        <li key={r.id} className={saveRow}>
+          <a href={r.url} target="_blank" rel="noopener noreferrer" className={`${card} ${saveRowMain}`}>
             <span className={`${compact ? "hidden sm:flex" : "flex"} size-10 shrink-0 items-center justify-center rounded-lg bg-well text-accent`}>
               <svg {...icon} strokeWidth={1.7} className="size-6">
                 {r.type === "podcast" ? (
@@ -146,8 +147,8 @@ export function MediaList({ resources, compact = false }: { resources: Resource[
 export function GuidedRecording({ watch, listen, label }: { watch: Resource; listen?: Resource; label: string }) {
   const pill = "inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-page px-4 font-medium text-accent transition-colors hover:border-gold";
   return (
-    <div className="flex gap-2">
-      <div className="min-w-0 flex-1 rounded-xl border border-line bg-card px-4 py-3">
+    <div className={saveRow}>
+      <div className={`${saveRowMain} rounded-xl border border-line bg-card px-4 py-3`}>
         <span className="mb-1 block text-[0.8125rem] font-semibold tracking-wide text-gold-ink uppercase">
           {[watch.presenter, watch.source, watch.duration].filter(Boolean).join(" · ")}
         </span>
@@ -181,8 +182,10 @@ export function GuidedRecording({ watch, listen, label }: { watch: Resource; lis
 // the publisher, a short purpose, and a clear "Open PDF guide" action. It links to the publisher's own file.
 export function PdfGuide({ resource: r }: { resource: Resource }) {
   return (
-    <div className="flex gap-2">
-      <a href={r.url} target="_blank" rel="noopener noreferrer" className="flex min-w-0 flex-1 flex-col gap-3 rounded-2xl border border-feature-line bg-feature p-4 transition-colors hover:bg-feature-well sm:flex-row sm:items-center sm:gap-4 sm:p-5">
+    // Reflow (2026-12-12): one row from 640px only while it has room at the current text size (28rem, which follows
+    // enlarged text); otherwise stacked, as on phones.
+    <div className={`@container ${saveRow}`}>
+      <a href={r.url} target="_blank" rel="noopener noreferrer" className={`${saveRowMain} flex flex-col gap-3 rounded-2xl border border-feature-line bg-feature p-4 transition-colors hover:bg-feature-well sm:gap-4 sm:p-5 sm:@min-[28rem]:flex-row sm:@min-[28rem]:items-center`}>
         <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-feature-well text-feature-ink">
           <svg {...icon} strokeWidth={1.7} className="size-7">
             <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
@@ -196,7 +199,7 @@ export function PdfGuide({ resource: r }: { resource: Resource }) {
           <span className="block text-lg leading-snug font-semibold text-ink">{r.title}</span>
           {r.note && <span className="mt-1 block text-base leading-snug text-ink-soft">{r.note}</span>}
         </span>
-        <span className="inline-flex min-h-11 shrink-0 items-center gap-2 self-start rounded-full bg-accent px-4 font-medium text-on-accent sm:self-center">
+        <span className="inline-flex min-h-11 max-w-full shrink-0 items-center gap-2 self-start rounded-full bg-accent px-4 font-medium text-on-accent sm:@min-[28rem]:self-center">
           Open PDF guide
           <svg {...icon} className="size-4">
             <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
@@ -261,7 +264,7 @@ export function GuideCard({ href, title, description, icon: glyph, links, featur
             {glyph}
           </svg>
         </span>
-        <div className="min-w-0 flex-1 break-words">
+        <div className="min-w-0 flex-1 wrap-anywhere">
           <Heading className="text-lg leading-snug font-semibold text-ink">{title}</Heading>
           {description && <p className="mt-0.5 text-base leading-snug text-ink-soft">{description}</p>}
         </div>

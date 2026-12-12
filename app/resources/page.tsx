@@ -21,7 +21,7 @@ export default function ResourcesPage() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <BackLink href="/explore" label="Discover" />
+      <BackLink href="/learn" label="Learn the Faith" />
       <h1 className="type-h1 mt-4 text-ink">Resources</h1>
       <p className="mt-3 leading-relaxed text-ink-soft">
         Trusted sources, each linked directly to the original. Narrow the list by subject or format, or

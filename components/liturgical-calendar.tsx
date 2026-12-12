@@ -106,7 +106,7 @@ function DayDetail({ day }: { day: CalendarDay }) {
         <div className="@container">
           <Title raw={c.title} as="h3" className="type-h2 text-ink" />
           {/* Two columns only when this box is wide enough (a container query), so large text never squeezes the values (DL9). */}
-          <dl className="mt-3 grid gap-x-6 gap-y-2 break-words @md:grid-cols-[auto_minmax(0,1fr)]">
+          <dl className="mt-3 grid gap-x-6 gap-y-2 wrap-anywhere @md:grid-cols-[auto_minmax(0,1fr)]">
             {showRank && (
               <>
                 <dt className="font-semibold text-ink">Rank</dt>
@@ -342,23 +342,27 @@ export function LiturgicalCalendar() {
   const roving = focusDate && monthOf(focusDate).y === view.y && monthOf(focusDate).m === view.m ? focusDate : keyOf(view.y, view.m, 1);
 
   return (
-    <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:items-start">
+    // Reflow (2026-12-12): side by side from 1024px only while both columns have room at the current text size (48rem,
+    // which follows enlarged text); otherwise the day's details sit below the month, as on narrower screens.
+    <div className="@container/cal mt-6">
+    <div className="grid gap-8 lg:@min-[48rem]/cal:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:@min-[48rem]/cal:items-start">
       <p className="sr-only" role="status" aria-live="polite">{announce}</p>
-      <section aria-labelledby="cal-month" className="rounded-2xl border border-line bg-card p-3 sm:p-4">
-        <div className="flex items-center justify-between gap-2">
+      <section aria-labelledby="cal-month" className="min-w-0 rounded-2xl border border-line bg-card p-3 sm:p-4">
+        {/* Reflow (2026-12-12): the controls wrap onto further lines with enlarged text rather than widen the page. */}
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 id="cal-month" className="type-h2 text-ink">{MONTHS[view.m]} {view.y}</h2>
           <button type="button" className={button} onClick={goToday} disabled={!isSupported(today)}>Today</button>
         </div>
-        <div className="mt-3 flex items-center gap-2">
+        <div className="mt-3 flex flex-wrap items-center gap-2">
           <button type="button" className={button} onClick={() => showMonth(view.y, view.m - 1)} disabled={atStart} aria-label="Previous month">
             <svg {...icon} className="size-5"><path d="m15 6-6 6 6 6" /></svg>
           </button>
           <label className="sr-only" htmlFor="cal-m">Month</label>
-          <select id="cal-m" className={`${select} min-w-0 flex-1`} value={view.m} onChange={(e) => showMonth(view.y, Number(e.target.value))}>
+          <select id="cal-m" className={`${select} min-w-0 flex-1 basis-[7.5em]`} value={view.m} onChange={(e) => showMonth(view.y, Number(e.target.value))}>
             {MONTHS.map((m, i) => <option key={m} value={i}>{m}</option>)}
           </select>
           <label className="sr-only" htmlFor="cal-y">Year</label>
-          <select id="cal-y" className={`${select} min-w-0 flex-1`} value={view.y} onChange={(e) => showMonth(Number(e.target.value), view.m)}>
+          <select id="cal-y" className={`${select} min-w-0 flex-1 basis-[4.5em]`} value={view.y} onChange={(e) => showMonth(Number(e.target.value), view.m)}>
             {Array.from({ length: LAST_YEAR - FIRST_YEAR + 1 }, (_, i) => FIRST_YEAR + i).map((y) => <option key={y} value={y}>{y}</option>)}
           </select>
           <button type="button" className={button} onClick={() => showMonth(view.y, view.m + 1)} disabled={atEnd} aria-label="Next month">
@@ -368,7 +372,10 @@ export function LiturgicalCalendar() {
         {viewState === "error" && (
           <p className="mt-3 text-ink-soft">Colours and celebrations for {view.y} could not be loaded.</p>
         )}
-        <table ref={gridRef} className="mt-3 w-full table-fixed border-collapse text-center" aria-labelledby="cal-month" aria-busy={viewState === "loading"}>
+        {/* Reflow (2026-12-12): a calendar grid is a two-dimensional layout, so when seven columns cannot fit at the
+            current text size it scrolls sideways inside this box rather than widening the page; numbers never break. */}
+        <div className="mt-3 overflow-x-auto">
+        <table ref={gridRef} className="w-full min-w-[15.5em] table-fixed border-collapse text-center wrap-normal" aria-labelledby="cal-month" aria-busy={viewState === "loading"}>
           <thead>
             <tr>{WEEKDAYS.map(([s, l]) => <th key={s} scope="col" abbr={l} className="pb-1 text-sm font-semibold text-ink-soft">{s}</th>)}</tr>
           </thead>
@@ -404,6 +411,7 @@ export function LiturgicalCalendar() {
             ))}
           </tbody>
         </table>
+        </div>
         <p className="mt-3 text-base text-ink-soft">
           Each bar shows the day&apos;s liturgical colour; the selected day&apos;s details give its name. Use the arrow keys to
           move between days and Enter to choose one.
@@ -441,6 +449,7 @@ export function LiturgicalCalendar() {
           )}
         </div>
       </section>
+    </div>
     </div>
   );
 }

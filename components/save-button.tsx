@@ -48,7 +48,7 @@ export function SaveButton({ kind, id, title, compact, onToggle }: Props) {
         aria-label={`Save ${title}`}
         title={saved ? "Saved" : "Save"}
         onClick={toggle}
-        className={`flex w-12 shrink-0 items-center justify-center rounded-2xl border transition-colors ${state}`}
+        className={`flex min-h-11 w-12 shrink-0 items-center justify-center rounded-2xl border transition-colors ${state}`}
       >
         <BookmarkIcon filled={saved} />
       </button>

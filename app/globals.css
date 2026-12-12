@@ -132,6 +132,18 @@
 body {
   background: var(--color-page);
   color: var(--color-ink);
+  /* Reflow with enlarged text (2026-12-12): a word longer than its line may break rather than push the page wider than
+     the screen. Words break only when they cannot fit a line on their own, so text at ordinary sizes is unchanged. It
+     also lets text inside flex and grid items shrink to their space instead of widening them. */
+  overflow-wrap: anywhere;
+}
+
+/* Below 1024px the navigation bar is fixed to the bottom of the screen (up to two rows): keep anything scrolled to or
+   focused clear of it. */
+@media (width < 64rem) {
+  html {
+    scroll-padding-bottom: calc(8.5rem + env(safe-area-inset-bottom));
+  }
 }
 
 :focus-visible {

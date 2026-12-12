@@ -1,9 +1,8 @@
 import { SearchHandoffForm } from "@/components/search-handoff-form";
-import Link from "next/link";
 import { GuideCard, SectionTitle } from "@/components/cards";
+import { quickLink } from "@/components/quick-link";
 import { QuestionGrid, type Question } from "@/components/question-grid";
 import { TodayCard } from "@/components/today-card";
-import { OpenOnHash } from "@/components/open-on-hash";
 import { cite, commonArguments, getTopic, lifeGroups, resourcesFor } from "@/content";
 import { bible, ccc } from "@/content/topics/refs";
 
@@ -112,16 +111,17 @@ const questions: (Omit<Question, "deeper" | "answer" | "watch"> & { answer: stri
   },
 ];
 
-// F3D: the homepage states the app's purposes in order. Your Journey (learning paths, with Journey to Catholicism &
-// OCIA first), the Daily Catholic Companion, Understand & Defend Your Faith, Faith & Life, Life's Greatest Questions
-// and Find a Parish. Every card leads straight to an existing page.
+// NE1 (2026-12-11): the homepage welcomes, then offers the paths in the order of the destinations: Journey to
+// Catholicism & OCIA first, then Learn, Defend, Pray and Live; the Daily Catholic Companion; Life's Greatest Questions,
+// visible as eight compact questions (each answer opens on request); and Find a Parish. The most-asked objections are
+// direct links on the Defend card rather than a separate section, to keep the page short.
+// Every card leads straight to an existing page.
 const icons = {
   journey: <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14" />,
   learn: <path d="M2.5 9 12 4.5 21.5 9 12 13.5zM6.5 11v5c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-5M21.5 9v6" />,
   question: <path d="M3.5 4.5h11v8H8l-4.5 3.5zM14.5 8.5h6v8.5L17 14.5h-5V12.5" />,
-  bible: <path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1v13c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6.5v13" />,
-  studies: <path d="M4 4h4v16H4zM10 4h4v16h-4zM15.6 4.8l3.8-1 3.4 15.4-3.8 1z" />,
   heart: <path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" />,
+  pray: <path d="M12 2.5c1.6 1.5 1.6 3.2 0 4.5-1.6-1.3-1.6-3 0-4.5zM9 10h6v11H9zM6 21h12" />,
   parish: (
     <>
       <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" />
@@ -130,24 +130,52 @@ const icons = {
   ),
 };
 
-// Your Journey in the Catholic Faith: the learning paths, each with its own purpose.
+const objectionCount = commonArguments.reduce((n, g) => n + g.items.length, 0);
+
+// Your Journey in the Catholic Faith: one card for each destination after Home, each with a few direct links.
 const paths = [
-  { href: "/learn/foundations", title: "Catholic Foundations", description: "Ten short units in order: what Catholics believe, and how they worship, pray and live.", icon: icons.learn },
-  { href: "/apologetics", title: "Catholic Apologetics", description: "Common questions and objections, answered from Scripture, Tradition, history and reason.", icon: icons.question },
-  { href: "/learn/studies", title: "Advanced Catholic Studies", description: "College-level philosophy and theology, lesson by lesson.", icon: icons.studies },
-  { href: "/bible-study", title: "Liturgical Bible Study", description: "Prepare for Sunday by studying its readings during the week.", icon: icons.bible },
+  {
+    href: "/learn",
+    title: "Learn the Faith",
+    description: "What Catholics believe and why, step by step: Catholic Foundations, Scripture, the sacraments, and Advanced Catholic Studies.",
+    icon: icons.learn,
+    links: [
+      { href: "/learn/foundations", label: "Catholic Foundations" },
+      { href: "/learn/studies", label: "Advanced Catholic Studies" },
+      { href: "/bible-study", label: "Liturgical Bible Study" },
+    ],
+  },
+  {
+    href: "/apologetics",
+    title: "Defend the Faith",
+    description: "Common questions and objections, answered from Scripture, Tradition, history and reason.",
+    icon: icons.question,
+    // The six areas people most often ask about, each straight to its answer (the "Understand & Defend" cards before NE1).
+    links: [
+      ...[
+        ["sola-scriptura", "Scripture & Tradition"],
+        ["why-honor-mary", "Mary & the saints"],
+        ["faith-and-works", "Salvation"],
+        ["why-confess-to-a-priest", "Confession"],
+        ["apostolic-succession", "Church authority"],
+        ["real-presence", "The Eucharist"],
+      ].map(([slug, label]) => quickLink(slug, label)),
+      { href: "/apologetics#arguments", label: `All ${objectionCount} objections` },
+    ],
+  },
+  {
+    href: "/prayer",
+    title: "Pray",
+    description: "Begin praying now: prayers for the morning, the day and the evening, the treasured prayers of the Church, and novenas and devotions.",
+    icon: icons.pray,
+    links: [
+      { href: "/prayer/morning", label: "Morning prayer" },
+      { href: "/prayer/rosary", label: "The Rosary" },
+      { href: "/prayer/divine-mercy", label: "Divine Mercy Chaplet" },
+    ],
+  },
 ];
 
-// Understand & Defend Your Faith: six existing apologetics pages, one for each area people most often ask about.
-const defend = [
-  { slug: "sola-scriptura", area: "Scripture and Tradition" },
-  { slug: "why-honor-mary", area: "Mary and the saints" },
-  { slug: "faith-and-works", area: "Salvation" },
-  { slug: "why-confess-to-a-priest", area: "Confession" },
-  { slug: "apostolic-succession", area: "Church authority" },
-  { slug: "real-presence", area: "The Eucharist" },
-];
-const objectionCount = commonArguments.reduce((n, g) => n + g.items.length, 0);
 
 const lineIcon = { "aria-hidden": true, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
@@ -231,68 +259,36 @@ export default function HomePage() {
             { href: "/start#considering", label: "Considering becoming Catholic" },
           ]}
         />
-        <ul className="mt-3 grid gap-3 md:grid-cols-2">
+        {/* Columns follow the text size (2026-12-12, reflow): 45rem is exactly 768px and up at the standard text size. */}
+        <div className="@container">
+        <ul className="mt-3 grid gap-3 @min-[45rem]:grid-cols-3">
+          {/* #defend and #seasons: the homepage anchors from before NE1, kept for old links. */}
           {paths.map((d) => (
-            <li key={d.href}>
+            <li key={d.href} id={d.href === "/apologetics" ? "defend" : undefined} className="scroll-mt-6">
               <GuideCard {...d} />
             </li>
           ))}
+          <li id="seasons" className="scroll-mt-6 @min-[45rem]:col-span-3">
+            <GuideCard
+              href="/live"
+              title="Live the Faith"
+              description="God's love, mercy and hope in every season of life, in joy and in sorrow, and guidance for living the faith each day."
+              icon={icons.heart}
+              links={[{ href: "/life", label: "What’s on your heart?" }, ...lifeGroups.map((g) => ({ href: `/life#life-${g.id}`, label: g.title }))]}
+            />
+          </li>
         </ul>
+        </div>
       </section>
 
       {/* The Daily Catholic Companion (formerly Today with Christ): a compact card; the hero and search never wait for it. */}
       <TodayCard />
 
-      <section aria-labelledby="defend">
-        <SectionTitle id="defend">Understand &amp; Defend Your Faith</SectionTitle>
-        <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-          {defend.map(({ slug, area }) => (
-            <li key={slug}>
-              <GuideCard href={`/topic/${slug}`} title={getTopic(slug)!.question} description={area} icon={icons.question} />
-            </li>
-          ))}
-        </ul>
-        <p className="mt-4">
-          <Link href="/apologetics#arguments" className="inline-flex min-h-11 items-center gap-1 font-medium text-accent underline decoration-accent/45 underline-offset-4 hover:decoration-accent">
-            All {objectionCount} common questions and objections
-          </Link>
-        </p>
-      </section>
-
-      <section aria-labelledby="seasons">
-        <SectionTitle id="seasons">Faith Through Every Season of Life</SectionTitle>
-        <GuideCard
-          href="/life"
-          title="What’s on your heart?"
-          description="God's love, mercy and hope in joy and in sorrow: comfort, guidance and gratitude for whatever you are living through."
-          icon={icons.heart}
-          links={lifeGroups.map((g) => ({ href: `/life#life-${g.id}`, label: g.title }))}
-        />
-      </section>
-
-      {/* All eight questions and their answers, in one disclosure (F3D); a link to an answer opens it. */}
+      {/* NE1: Life's Greatest Questions, visible as eight compact questions; each answer opens on request. */}
       <section aria-labelledby="questions">
-        <OpenOnHash />
-        <details className="group rounded-2xl border border-line bg-card">
-          <summary className="flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl p-4 hover:bg-tint sm:gap-4 sm:p-5">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-well text-accent">
-              <svg {...lineIcon} className="size-6">
-                <circle cx="12" cy="12" r="8.5" />
-                <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.5M12 16.5h.01" />
-              </svg>
-            </span>
-            <span className="min-w-0 flex-1">
-              <h2 id="questions" className="type-h3 text-ink">Life&rsquo;s Greatest Questions</h2>
-              <span className="block text-base leading-snug text-ink-soft">God, purpose, Jesus, suffering, salvation, death and truth: eight short answers.</span>
-            </span>
-            <svg {...lineIcon} strokeWidth={2} className="size-5 shrink-0 text-gold-ink transition-transform group-open:rotate-90">
-              <path d="m9 6 6 6-6 6" />
-            </svg>
-          </summary>
-          <div className="px-3 pb-4 sm:px-5 sm:pb-5">
-            <QuestionGrid questions={grid} />
-          </div>
-        </details>
+        <SectionTitle id="questions">Life&rsquo;s Greatest Questions</SectionTitle>
+        <p className="-mt-2 mb-4 max-w-2xl text-ink-soft">God, purpose, Jesus, suffering, salvation, death and truth: choose a question for a short answer.</p>
+        <QuestionGrid questions={grid} />
       </section>
 
       <GuideCard href="/find-a-parish" title="Find a Parish" description="Catholic churches near you, for Mass, Confession and OCIA." icon={icons.parish} level={2} />

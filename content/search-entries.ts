@@ -21,7 +21,7 @@ import {
   traditions,
 } from "./index";
 import { ociaGroups } from "./journey";
-import { prayerCollections, prayers } from "./prayers";
+import { prayerCollections, prayerHref, prayers } from "./prayers";
 import { foundationsUnits } from "./learning";
 import { lessonSequence, publishedSubjects, studiesSubjects } from "./studies";
 import type { Topic } from "./types";
@@ -57,6 +57,26 @@ function profileWords(t: Topic) {
 }
 
 const groupLabel = { christian: "Christian tradition", religion: "Religion", worldview: "Worldview" };
+
+/** NE2: other names a prayer is searched by (each is matched exactly as an alternative name). */
+const prayerAliases: Record<string, string[]> = {
+  "our-father": ["Lord's Prayer", "Pater Noster", "Our Father prayer"],
+  "hail-mary": ["Ave Maria", "Hail Mary prayer"],
+  "glory-be": ["Glory Be to the Father", "Gloria Patri", "Glory Be prayer"],
+  "apostles-creed": ["Apostles' Creed", "Apostles Creed"],
+  "sign-of-the-cross": ["Sign of the Cross prayer"],
+  "act-of-contrition": ["Act of Contrition", "Act of Contrition prayer"],
+  memorare: ["Memorare prayer"],
+  "st-michael": ["St Michael prayer", "Saint Michael prayer", "St. Michael prayer", "Prayer to St Michael"],
+  "angel-of-god": ["Guardian Angel prayer", "Angel of God", "Angel of God prayer"],
+  "hail-holy-queen": ["Hail Holy Queen", "Salve Regina"],
+  angelus: ["Angelus", "Angelus prayer"],
+  "morning-offering": ["Morning Offering", "Morning Offering prayer"],
+  "eternal-rest": ["Eternal Rest", "Eternal rest grant unto them"],
+  "come-holy-spirit": ["Come Holy Spirit", "Come Holy Spirit prayer"],
+  "anima-christi": ["Anima Christi", "Soul of Christ"],
+  "grace-before-meals": ["Grace before Meals", "Bless us O Lord"],
+};
 
 /** F3B: targeted search corrections, as [entry, phrases, weight]. See the comment where they are applied. */
 export const searchCorrections: [href: string, phrases: string[], weight: number][] = [
@@ -198,16 +218,17 @@ export function searchEntries(): SearchEntry[] {
   });
 
   // Prayer Companion (DL3): the hub and each collection. A collection is found by its own name, its keywords and the
-  // titles of the prayers it contains; single prayers are not separate entries.
+  // titles of the prayers it contains. NE2 (owner-approved): each traditional prayer is also its own entry, opening at
+  // its text (below).
   entries.push({
     kind: "category",
-    title: "Prayer Companion",
+    title: "Pray",
     href: "/prayer",
     label: "Prayer",
-    description: "Learn to pray, and find prayers for every part of the day and every season of life.",
+    description: "Begin praying now: prayers for every part of the day, the Rosary, novenas and devotions, and every season of life.",
     fields: [
-      ["Prayer Companion", WEIGHT.title],
-      ["Catholic prayers; prayers; prayer book; how to pray; Catholic prayer; daily prayer; prayer guide", WEIGHT.alias],
+      ["Pray Prayer Companion", WEIGHT.title],
+      ["Catholic prayers; prayers; prayer book; how to pray; Catholic prayer; daily prayer; prayer guide; pray now; start praying", WEIGHT.alias],
       [prayerCollections.map((c) => c.title).join(" "), WEIGHT.summary],
     ],
   });
@@ -227,6 +248,32 @@ export function searchEntries(): SearchEntry[] {
       ],
       ...(c.slug === "seasons-of-life" ? { safety: "grief" as const } : {}),
       ...(c.slug === "spiritual-protection" ? { safety: "avoid-in-crisis" as const } : {}),
+    });
+  }
+
+  // NE2 (owner-approved): searching a prayer's exact name opens the prayer's text; a question about its meaning, history
+  // or purpose ("what does the Our Father mean", "why do Catholics pray to Mary") still reaches the teaching first, because
+  // these entries carry only the prayer's names (the `exact` preference applies to an exact name alone).
+  // Traditional texts only: the plain-language prayers written for Catholic Companion stay within their collections,
+  // with their pastoral framing. In a crisis search these entries are never shown (avoid-in-crisis): crisis results
+  // are unchanged.
+  for (const p of Object.values(prayers)) {
+    if (p.source === "original") continue;
+    const names = [p.title, p.title.replace(/\s*\(.*\)$/, ""), ...(/\(([^)]*)\)$/.exec(p.title)?.[1] ? [/\(([^)]*)\)$/.exec(p.title)![1]] : []), ...(prayerAliases[p.id] ?? [])];
+    entries.push({
+      kind: "category",
+      title: p.title,
+      href: prayerHref(p.id),
+      label: "Prayer",
+      description: p.when ?? "The text of the prayer, with its source.",
+      exact: 5,
+      safety: "avoid-in-crisis",
+      fields: [
+        [p.title, WEIGHT.title],
+        // Each name its own field, so an exact name is an exact match.
+        ...[...new Set(names.slice(1))].map((n): [string, number] => [n, WEIGHT.alias]),
+        ["prayer text words", WEIGHT.context],
+      ],
     });
   }
 
@@ -322,6 +369,19 @@ export function searchEntries(): SearchEntry[] {
     ],
   });
 
+  // NE1: the OCIA companion itself, so "OCIA companion" or "OCIA sessions" opens it rather than the top of /start.
+  entries.push({
+    kind: "category",
+    title: "OCIA Companion",
+    href: "/start#ocia",
+    label: "Journey to Catholicism",
+    description: "Review and prepare between your OCIA sessions: seven learning areas in the order many parishes follow.",
+    fields: [
+      ["OCIA Companion", WEIGHT.title],
+      ["OCIA sessions; OCIA classes; RCIA classes; OCIA learning; OCIA topics; OCIA review; preparing for OCIA", WEIGHT.alias],
+    ],
+  });
+
   // Learn the Faith (/learn; "Educational Paths" before F3B): the hub, Foundations and its units, and Advanced Catholic Studies. Unit and subject
   // names are matched as keywords, so a topic or category with the same name stays first.
   entries.push({
@@ -332,7 +392,7 @@ export function searchEntries(): SearchEntry[] {
     description: "Learn the Catholic faith step by step, from the basics to university-level study. Free, self-paced, no tests.",
     fields: [
       ["Learn the Faith", WEIGHT.title],
-      ["Educational Paths; Catholic education; study the Catholic faith; free Catholic courses; Catholic curriculum; learning path; self-paced Catholic study", WEIGHT.alias],
+      ["Educational Paths; Discover the Faith; Discover; Catholic education; study the Catholic faith; free Catholic courses; Catholic curriculum; learning path; self-paced Catholic study; what Catholics believe and why", WEIGHT.alias],
     ],
   });
   entries.push({
@@ -375,25 +435,51 @@ export function searchEntries(): SearchEntry[] {
 
   entries.push({
     kind: "category",
-    title: "Faith & Life",
+    title: "Faith Through Every Season of Life",
     href: "/life",
-    label: "Section",
+    label: "Live the Faith",
     description: "Hope and guidance for what you are going through, from grief to work, family, and purpose.",
     fields: [
-      ["Faith & Life", WEIGHT.title],
+      ["Faith Through Every Season of Life", WEIGHT.title],
+      ["Faith & Life; what's on your heart", WEIGHT.alias],
       [lifeGroups.map((g) => g.title).join(" "), WEIGHT.alias],
       ["hope guidance hardship blessings life struggles", WEIGHT.summary],
     ],
   });
 
+  // NE1: the two destinations without an entry of their own elsewhere (Learn, Pray and Faith & Life have one above).
+  entries.push({
+    kind: "category",
+    title: "Defend the Faith",
+    href: "/apologetics",
+    label: "Section",
+    description: "Common questions and objections, answered from Scripture, history, reason and Church teaching.",
+    fields: [
+      ["Defend the Faith", WEIGHT.title],
+      ["apologetics; Catholic apologetics; defend the Catholic faith; objections to Catholicism; answers to Protestant objections; Protestant objections; biblical foundations; historical foundations", WEIGHT.alias],
+    ],
+  });
+  entries.push({
+    kind: "category",
+    title: "Live the Faith",
+    href: "/live",
+    label: "Section",
+    description: "Every season of life, the moral life and virtue, spiritual warfare, Mass, Confession and your parish.",
+    fields: [
+      ["Live the Faith", WEIGHT.title],
+      ["living the Catholic faith; Catholic living; everyday Catholic life; Catholic daily life; parish life", WEIGHT.alias],
+    ],
+  });
+
   for (const p of pillars.filter((p) => p.id !== "life")) { // Faith & Life has its own entry above.
-    // Each section leads to the destination that now holds it (see docs/navigation-architecture.md).
+    // Each section leads to the destination that now holds it (NE1; see docs/navigation-architecture.md).
     const href =
       p.id === "apologetics" ? "/apologetics"
       : p.id === "resources" ? "/resources"
       : p.id === "spiritual-warfare" ? "/category/spiritual-warfare"
-      : ["becoming", "mass", "sacraments", "live"].includes(p.id) ? "/live"
-      : "/explore";
+      : p.id === "becoming" ? "/start"
+      : p.id === "live" ? "/live"
+      : "/learn";
     entries.push({
       kind: "category",
       title: p.subtitle ? `${p.title}: ${p.subtitle}` : p.title,

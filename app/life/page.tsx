@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { SearchHandoffForm } from "@/components/search-handoff-form";
 import Link from "next/link";
-import { GuideCard, SectionTitle } from "@/components/cards";
+import { BackLink, GuideCard, SectionTitle } from "@/components/cards";
 import { CrisisNotice } from "@/components/crisis-notice";
 import { getTopic, lifeGroups } from "@/content";
 
 export const metadata: Metadata = {
-  title: "Faith & Life",
+  title: "Faith Through Every Season of Life",
   description: "Whatever you're experiencing, discover God's love, wisdom, and hope: grief, hardship, emotions, family, work, mercy, and purpose.",
 };
 
@@ -95,7 +95,9 @@ function Prompts({ prompts }: { prompts: { prompt: string; slug: string }[] }) {
 export default function LifePage() {
   return (
     <div className="mx-auto max-w-5xl">
-      <h1 className="type-h1 text-ink">Faith Through Every Season of Life</h1>
+      {/* NE1: part of Live the Faith (the "Life" tab before). */}
+      <BackLink href="/live" label="Live the Faith" />
+      <h1 className="type-h1 mt-4 text-ink">Faith Through Every Season of Life</h1>
       <p className="mt-3 max-w-2xl text-ink-soft sm:text-lg">Whatever you&rsquo;re experiencing, discover God&rsquo;s love, wisdom, and hope.</p>
 
       <SearchHandoffForm role="search" aria-label="Search Catholic Companion" className="relative mt-6 max-w-2xl">
@@ -156,19 +158,23 @@ export default function LifePage() {
       <section aria-labelledby="support" className="mt-12">
         <SectionTitle id="support">Pray and find support</SectionTitle>
         <p className="-mt-2 mb-4 max-w-2xl text-ink-soft">You do not have to carry this alone. Pray with the Church, and let others walk with you.</p>
-        <ul className="grid gap-3 md:grid-cols-2">
+        {/* Columns follow the text size (2026-12-12, reflow): 45rem is exactly 768px and up at the standard text size. */}
+        <div className="@container">
+        <ul className="grid gap-3 @min-[45rem]:grid-cols-2">
           {support.map((s) => <li key={s.href}><GuideCard {...s} /></li>)}
         </ul>
+        </div>
       </section>
 
       <section aria-labelledby="more-help" className="mt-12">
         <SectionTitle id="more-help">Keep Exploring</SectionTitle>
-        <ul className="grid gap-3 md:grid-cols-3">
+        <div className="@container">
+        <ul className="grid gap-3 @min-[45rem]:grid-cols-3">
           <li>
             <GuideCard
-              href="/explore"
+              href="/learn"
               title="Questions about faith itself?"
-              description="Discover what Catholics believe about God, Jesus, and the Church, and why."
+              description="Learn the Faith: what Catholics believe about God, Jesus, and the Church, and why."
               icon={
                 <>
                   <circle cx="12" cy="12" r="8.5" />
@@ -179,9 +185,9 @@ export default function LifePage() {
           </li>
           <li>
             <GuideCard
-              href="/live"
-              title="Ready to pray and practice?"
-              description="Live the Faith: prayer, the sacraments, and everyday discipleship."
+              href="/prayer"
+              title="Ready to pray?"
+              description="Pray: the Rosary, novenas, and prayers for every part of the day."
               icon={<path d="M12 2.5v4M10 4.5h4M6 21V11l6-4.5 6 4.5v10M4 21h16M10 21v-4.5a2 2 0 0 1 4 0V21" />}
             />
           </li>
@@ -195,6 +201,7 @@ export default function LifePage() {
             />
           </li>
         </ul>
+        </div>
       </section>
     </div>
   );

@@ -4,7 +4,7 @@ import { BackLink, SectionTitle } from "@/components/cards";
 import { CrisisNotice } from "@/components/crisis-notice";
 import { PrayerBlock, RelatedCollections, SourceNotes } from "@/components/prayer";
 import { SaveButton } from "@/components/save-button";
-import { getPrayerCollection, prayerCollections } from "@/content/prayers";
+import { getPrayerCollection, prayerCollections, prayerLabel } from "@/content/prayers";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -39,7 +39,7 @@ export default async function PrayerCollectionPage({ params }: PageProps<"/praye
   if (!c) notFound();
   return (
     <div className="measure mx-auto max-w-4xl">
-      <BackLink href="/prayer" label="Prayer Companion" />
+      <BackLink href="/prayer" label="Pray" />
       <div className="mt-3 flex items-start justify-between gap-3 sm:mt-4">
         <h1 className="type-h1 text-ink">{c.title}</h1>
         <SaveButton kind="prayer" id={c.slug} title={c.title} />
@@ -48,6 +48,17 @@ export default async function PrayerCollectionPage({ params }: PageProps<"/praye
         {c.intro.map((p, i) => <p key={i}>{p}</p>)}
       </div>
       {c.notice === "seasons" && <CrisisNotice variant="brief" />}
+      {/* NE2: every prayer on the page, as links to its text (Essential Catholic Prayers). */}
+      {c.directory && (
+        <nav aria-labelledby="directory-title" className="mt-6 rounded-2xl border border-line bg-card p-4 sm:p-5">
+          <h2 id="directory-title" className="font-semibold text-ink">The prayers on this page</h2>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {[...new Set(c.sections.flatMap((s) => s.blocks.flatMap((b) => (b.kind === "prayers" ? b.ids : []))))].map((id) => (
+              <li key={id}><a href={`#prayer-${id}`} className="inline-flex min-h-11 items-center rounded-full border border-line bg-page px-4 font-medium text-accent hover:border-gold">{prayerLabel(id)}</a></li>
+            ))}
+          </ul>
+        </nav>
+      )}
       {c.sections.length > 2 && (
         <nav aria-label="On this page" className="mt-6">
           <ul className="flex flex-wrap gap-2">

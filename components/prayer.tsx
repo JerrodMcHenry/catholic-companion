@@ -3,20 +3,21 @@
 
 import { CardLink, GuidedRecording, MediaList, PdfGuide, ResourceList } from "@/components/cards";
 import { OpenOnHash } from "@/components/open-on-hash";
-import { PrayerToday, RosaryToday, type RosarySet } from "@/components/prayer-today";
+import { PrayerToday, RosaryDecades, RosaryToday, type RosarySet } from "@/components/prayer-today";
 import { getTopic, resourcesFor } from "@/content";
-import { mysteries, prayerSources, prayers, rosaryRecordings, stations, type Block, type Prayer } from "@/content/prayers";
+import { collectionLabel, mysteries, prayerSources, prayers, rosaryPrayAlong, rosaryRecordings, stations, type Block, type Prayer } from "@/content/prayers";
 import { bible } from "@/content/topics/refs";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 const NewTab = () => <span className="sr-only"> (opens in a new tab)</span>;
 
-/** One prayer, easy to read while praying: the text first, then its source in small print. */
-export function PrayerCard({ prayer: p }: { prayer: Prayer }) {
+/** One prayer, easy to read while praying: the text first, then its source in small print. `flat` (NE2): without its
+ *  own border and padding, for a prayer inside another card (the Rosary's steps), so the words keep the full width. */
+export function PrayerCard({ prayer: p, flat = false }: { prayer: Prayer; flat?: boolean }) {
   const src = prayerSources[p.source];
   const original = p.source === "original";
   return (
-    <article id={`prayer-${p.id}`} aria-labelledby={`prayer-${p.id}-title`} className="scroll-mt-6 rounded-2xl border border-line bg-card p-5 sm:p-6">
+    <article id={`prayer-${p.id}`} aria-labelledby={`prayer-${p.id}-title`} className={`scroll-mt-6 ${flat ? "border-t border-line pt-4" : "rounded-2xl border border-line bg-card p-5 sm:p-6"}`}>
       <h3 id={`prayer-${p.id}-title`} className="type-h3 text-ink">{p.title}</h3>
       {p.when && <p className="mt-1 text-base text-ink-soft">{p.when}</p>}
       <div className="mt-4 space-y-2 text-[1.1875rem] leading-[1.75] text-ink">
@@ -58,7 +59,8 @@ function TopicCards({ slugs }: { slugs: string[] }) {
     <ul className="grid gap-3 md:grid-cols-2">
       {slugs.map((s) => {
         const t = getTopic(s)!;
-        return <li key={s}><CardLink href={`/topic/${s}`} title={t.question} description={t.summary.match(/^.*?[.?!](\s|$)/)?.[0].trim()} /></li>;
+        // NE2: teaching is labelled "Learn", so it is told apart from prayers to pray.
+        return <li key={s}><CardLink href={`/topic/${s}`} eyebrow="Learn" title={t.question} description={t.summary.match(/^.*?[.?!](\s|$)/)?.[0].trim()} /></li>;
       })}
     </ul>
   );
@@ -89,36 +91,56 @@ function rosarySets(): RosarySet[] {
   }));
 }
 
-/** The Rosary step by step (F3C). Each step's prayers open in place; a prayer repeated in a later step links back to
- *  its text, so every prayer text appears once on the page (one id each). */
-function RosarySteps({ steps }: { steps: { text: string; prayers?: string[] }[] }) {
+/** A prayer's words alone, for a prayer already shown in full (with its source) earlier on the same page: the Rosary's
+ *  repeated prayers. No id, so each prayer keeps one anchor. */
+export function PrayerWords({ id, label }: { id: string; label?: string }) {
+  const p = prayers[id];
+  return (
+    <div>
+      <p className="font-semibold text-ink">{label ?? p.title}</p>
+      <div className="mt-1 space-y-2 text-[1.1875rem] leading-[1.75] text-ink">{p.text.map((line, i) => <p key={i}>{line}</p>)}</div>
+    </div>
+  );
+}
+
+/** The Rosary step by step (F3C; NE2, owner-approved). Every prayer is visible, with nothing to open: the first time a
+ *  prayer appears it is shown in full with its source (one id each); when it comes again its words are shown in place,
+ *  so no one praying has to scroll back. The decades step shows the five decades with their mysteries (RosaryDecades). */
+function RosarySteps({ steps }: { steps: { text: string; prayers?: string[]; decades?: true }[] }) {
   const seen = new Set<string>();
+  const decadeWords = (["our-father", "hail-mary", "glory-be"] as const).map((id) => ({ id, title: prayers[id].title, text: prayers[id].text }));
   return (
     <ol className="max-w-3xl space-y-4">
-      {steps.map((s, i) => (
-        <li key={i} className="flex gap-3 rounded-2xl border border-line bg-card p-4 sm:p-5">
-          <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-full bg-well font-semibold text-accent">{i + 1}</span>
-          <div className="min-w-0 flex-1 space-y-2">
-            <p className="text-ink"><span className="sr-only">Step {i + 1}: </span>{s.text}</p>
+      {steps.map((s, i) => {
+        const badge = <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-full bg-well font-semibold text-accent">{i + 1}</span>;
+        if (s.decades) {
+          // The decade prayers are shown in each decade below; they were shown in full in the opening steps.
+          for (const id of s.prayers ?? []) seen.add(id);
+          return (
+            <li key={i} id="decades" className="scroll-mt-6 space-y-4">
+              <div className="flex gap-3 rounded-2xl border border-line bg-card p-4 sm:p-5">
+                {badge}
+                <p className="min-w-0 flex-1 text-ink"><span className="sr-only">Step {i + 1}: </span>{s.text}</p>
+              </div>
+              <RosaryDecades sets={rosarySets()} words={decadeWords} />
+            </li>
+          );
+        }
+        return (
+          // The step's words beside its number; its prayers below at the card's full width, so they read easily on a phone.
+          <li key={i} className="space-y-4 rounded-2xl border border-line bg-card p-4 sm:p-5">
+            <div className="flex gap-3">
+              {badge}
+              <p className="min-w-0 flex-1 text-ink"><span className="sr-only">Step {i + 1}: </span>{s.text}</p>
+            </div>
             {s.prayers?.map((id) => {
-              const p = prayers[id];
-              if (seen.has(id)) {
-                return <p key={id}><a href={`#prayer-${id}`} className="inline-flex min-h-11 items-center font-medium text-accent underline">{p.title}: the text is above</a></p>;
-              }
+              if (seen.has(id)) return <div key={id} className="border-t border-line pt-4"><PrayerWords id={id} /></div>;
               seen.add(id);
-              return (
-                <details key={id} className="group rounded-xl border border-line bg-page">
-                  <summary className="flex min-h-11 cursor-pointer items-center gap-2 px-3 py-2 font-medium text-accent">
-                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="size-5 shrink-0 transition-transform group-open:rotate-90"><path d="m9 6 6 6-6 6" /></svg>
-                    {p.title}
-                  </summary>
-                  <div className="p-2 sm:p-3"><PrayerCard prayer={p} /></div>
-                </details>
-              );
+              return <PrayerCard key={id} prayer={prayers[id]} flat />;
             })}
-          </div>
-        </li>
-      ))}
+          </li>
+        );
+      })}
     </ol>
   );
 }
@@ -177,6 +199,15 @@ export function PrayerBlock({ block: b }: { block: Block }) {
       );
     case "rosary-today":
       return <RosaryToday sets={rosarySets()} />;
+    case "rosary-pray-along":
+      // NE2: the pray-along recordings where praying begins; a stable anchor (#pray-along) in the prerendered page.
+      return (
+        <div id="pray-along" className="scroll-mt-6 space-y-3 rounded-2xl border border-line bg-tint p-4 sm:p-5">
+          <p className="font-semibold text-ink">Pray along with a recording</p>
+          <MediaList resources={resourcesFor(rosaryPrayAlong)} />
+          <p className="text-base text-ink-soft">Bishop Barron&apos;s guided Rosary for the mysteries you choose is with the decades below, and today&apos;s is at the top of the page.</p>
+        </div>
+      );
     case "rosary-steps":
       return <RosarySteps steps={b.steps} />;
     case "stations":
@@ -203,7 +234,7 @@ export function PrayerBlock({ block: b }: { block: Block }) {
 export function RelatedCollections({ items }: { items: { slug: string; title: string; short: string }[] }) {
   return (
     <ul className="grid gap-3 md:grid-cols-2">
-      {items.map((c) => <li key={c.slug}><CardLink href={`/prayer/${c.slug}`} title={c.title} description={c.short} /></li>)}
+      {items.map((c) => <li key={c.slug}><CardLink href={`/prayer/${c.slug}`} eyebrow={collectionLabel[c.slug]} title={c.title} description={c.short} /></li>)}
     </ul>
   );
 }

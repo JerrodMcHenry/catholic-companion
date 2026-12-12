@@ -1,74 +1,63 @@
-# Navigation Architecture (2026-11-26)
+# Navigation Architecture (updated 2026-12-12, NE1 with the owner's correction)
 
-Catholic Companion has five primary destinations (Home, Discover, Faith & Life, Live the Faith, Spiritual Warfare; Faith & Life added 2026-11-26 at `/life`). Search and Saved are utilities in the header on every page.
+Catholic Companion has seven primary destinations, the same on every screen size: **Home, Today, Learn, Defend, Pray,
+Live and Spiritual Warfare**. NE1 first retired Today and Spiritual Warfare as tabs; after using it, the owner restored
+both (2026-12-12) and set the rule that no destination or feature is removed, consolidated or diminished without their
+explicit approval. Search and Saved are utilities in the header on every page. Evidence and measurements are in
+`docs/evidence/ne1-navigation.md`; the planning audit is `docs/next-evolution-audit.md`.
 
-| Destination | Route | Notes |
+| Destination | Route | Purpose |
 |---|---|---|
-| Home | `/` | The invitation: opening message, search, the eight questions, and three "Explore the Faith" cards. |
-| Discover | `/explore` | Existing route, repurposed (was "Learn the Faith"). Its first card is the featured Journey to Catholicism (`/start`). |
-| Live the Faith | `/live` | **The only new route.** No existing page grouped becoming Catholic, the Mass, the sacraments, prayer, and moral life. |
-| Spiritual Warfare | `/category/spiritual-warfare` | Existing category route, now a landing page with four groups. |
-| Search, Saved | `/search`, `/saved` | Unchanged. Header icons on phones; labeled links on desktop. |
+| Home | `/` | Welcome and search. Your Journey (Journey to Catholicism & OCIA, then Learn, Defend, Pray, Live). The Daily Catholic Companion card. Life's Greatest Questions (visible). Find a Parish |
+| Today | `/today` | The Daily Catholic Companion, unchanged from before NE1: the day's celebration, Mass readings, morning, daytime and evening prayer, the Rosary, the saint, the season and novenas, Sunday's Bible study, and living the faith. The Liturgical Calendar sits under it |
+| Learn | `/learn` | Journey to Catholicism & OCIA, Catholic Foundations, beliefs, Scripture & Tradition, the Mass & sacraments, Mary & the saints, Church history, Advanced Catholic Studies, Bible Study, Resources |
+| Defend | `/apologetics` | All 41 objections (visible), common questions, biblical and historical foundations, faith & reason, other traditions and religions, apologetics resources |
+| Pray | `/prayer` | The library of prayer: every prayer collection, novenas & devotions, Examination of Conscience, the Church's year, prayer in every season, spiritual protection. It links Today (a line under the title) but does not repeat its card: Today is the day, Pray is every prayer |
+| Live | `/live` | Faith Through Every Season of Life (`/life`), the moral life & holiness, a link to Spiritual Warfare, Mass, Confession & parish, everyday Catholic life |
+| Spiritual Warfare | `/category/spiritual-warfare` | Unchanged from before NE1, with its gold styling in the navigation; its page has no back link because it is a destination |
 
-Unchanged routes: every `/topic/*`, `/category/*`, `/apologetics`, `/apologetics/*`, `/start`, `/resources`, `/search`, `/saved`. No redirects were needed. Old `/explore#section` anchors still load `/explore` (the anchor no longer matches a section, so the page opens at the top).
+**Desktop (1024px and up):** wordmark (links Home), then the seven destinations as text links ("Spiritual Warfare" in
+full), then Search and Saved as icon buttons; one line from 1024px at the standard text size, wrapping with enlarged
+text as before NE1. **Below 1024px:** wordmark with Search and Saved in the header; the seven destinations in a bottom
+bar with icons and visible labels ("Warfare", read out as "Spiritual Warfare"). No tab is ever hidden, scrolled away,
+truncated or shrunk. The bar has three states, chosen by container queries in rem, which follow the text size:
+- **One row** (22.25rem and wider): a fixed bar. Every phone from about 356px at the standard text size.
+- **Two rows of four and three** (12.75–22.25rem): a fixed bar. For example 320px at the standard text size, or a phone
+  with text at 125–150%.
+- **In the page** (narrower than 12.75rem): when even two rows will not fit, for example a 390px phone at 200% text. A
+  fixed bar would cover a third of the screen or more, so the same navigation is drawn under the header, wrapping as
+  needed, and scrolls away with the page.
 
-**Desktop (1024px and up):** wordmark (links Home), Discover, Live the Faith, Spiritual Warfare (shield in soft-yellow accent), then Search and Saved.
-**Below 1024px:** header has the wordmark plus Search and Saved icons; a bottom bar has Home, Discover, Life, Practice, Warfare (screen readers hear "Faith & Life", "Practice (Live the Faith)", and "Spiritual Warfare"). **From 1024px:** the header lists all five destinations as text links, with Search and Saved as icon buttons, so the row fits on one line.
+The navigation follows the header in the page at every width, so it is read and tabbed to in the same place. A spacer at
+the end of the page keeps room for the fixed bar, and `scroll-padding-bottom` keeps scrolled-to and focused content
+clear of it.
 
-**Active state:** a topic or category is marked under the destination its own category belongs to (below). Journey to Catholicism (`/start`, formerly "Where to begin") is marked under Discover (2026-11-26). Find a Parish (`/find-a-parish`, 2026-11-27) is marked under Live the Faith. Search and Saved mark no destination.
+**Active state and back links:** `content/navigation.ts` is the single map.
+- `routeDestination` gives each page route its destination.
+- `categoryDestination` gives each topic category its destination.
+- A topic belongs to its category's destination, which is also where the category page's back link returns.
+- Search, Saved, Privacy and 404 highlight nothing.
+- `npm run check:navigation` verifies all of this on the built pages.
 
-## Category mapping
-
-| Category (topics) | Destination | Main path |
+| Destination | Routes | Categories |
 |---|---|---|
-| beliefs (29) | Discover | Discover → What Catholics Believe (11 quick links) |
-| church (12) | Discover | Discover → "The Church" quick link |
-| mary-and-the-saints (7) | Discover | Discover → Mary / Saints quick links → back link to the category |
-| bible (8) | Discover | Discover → The Bible & Sacred Tradition |
-| history (7) | Discover | Discover → The Early Church & Church History |
-| faith-and-reason (4) | Discover | Discover → Faith & Reason |
-| objections (5) | Discover | Discover → Common Questions & Objections (`/apologetics`) |
-| becoming-catholic (10) | Live the Faith | Essential Guides → Becoming Catholic |
-| mass (51) | Live the Faith | Essential Guides → Understanding the Mass (and step by step) |
-| sacraments (16) | Live the Faith | Grow → The Seven Sacraments; Confession is an Essential Guide |
-| prayer (7) | Live the Faith | Essential Guides → How to Pray; Grow → Prayer & Devotion |
-| morality (9) | Live the Faith | Grow → Living a Moral Life |
-| church-year (7) | Live the Faith | Grow → The Catholic Calendar |
-| catholic-life (3) | Live the Faith | Grow → Life as a Catholic |
-| spiritual-warfare (10) | Spiritual Warfare | Four groups on the landing page |
-| spiritual-life (0) | (none) | Empty category; its page still exists but, as before, is not linked. |
+| Today | `/today`, `/liturgical-calendar` | (none) |
+| Learn | `/learn`, `/explore` (alias), `/start`, `/bible-study`, `/resources` | beliefs, Church, Bible, history, Mary & the saints, sacraments, Mass, becoming Catholic |
+| Defend | `/apologetics/**` | objections, faith & reason |
+| Pray | `/prayer/**`, `/novenas-and-devotions`, `/spiritual-journeys`, `/examination-of-conscience` | prayer, Church year |
+| Live | `/live`, `/life`, `/find-a-parish` | morality, Catholic life, spiritual life, Faith & Life |
+| Spiritual Warfare | `/category/spiritual-warfare` | spiritual warfare |
 
-Other destinations: Common Questions & Objections (`/apologetics`, all 41 objections), tradition pages (`/apologetics/*`), Trusted Resources (`/resources`), and Where to begin (`/start`, three paths) are linked from Discover; the becoming and new-Catholic paths are also linked from Live the Faith.
+**Preserved URLs:**
+- Every route from before NE1 still exists.
+- `/explore` (Discover until NE1) renders the Learn page, with its anchors `#start`, `#understand`, `#questions` and
+  `#deeper`. It carries `noindex, follow` and needs no hosting redirect.
+- Section anchors kept: `/#defend`, `/#seasons`; `/apologetics#questions`, `#arguments`, `#traditions`, `#christians-title`; `/live#essentials`, `#grow`;
+  `/prayer#g-…`; `/life#life-…`; and all of `/start`'s anchors.
 
-Topics linked from more than one destination use their one canonical URL (for example `virtues`, `how-to-pray`, and `how-to-go-to-confession` appear on both Live the Faith and Spiritual Warfare).
-
-## Reachability (built site, rendered links only, search and saved pages not followed)
-
-- All 185 topics reachable from Home: 25 in one click, 79 in two, 81 in three; none deeper.
-- All 15 non-empty categories, all 9 tradition pages, all 41 objections (38 topics), all 10 Spiritual Warfare topics, and all seven sacraments reachable.
-- All 415 resource links appear on reachable pages.
-- `/start`, `/resources`, `/apologetics`: two clicks from Home.
-
-## User journeys (clicks counted from the home page, starting with the tab)
-
-| Journey | Start | Each target |
-|---|---|---|
-| Curious non-Catholic: Jesus, God's existence, Mary and the saints, Scripture and Tradition, early Church, objections | Discover | 2 clicks each |
-| Considering conversion: becoming Catholic, OCIA, finding a parish, the Mass, who can receive Communion | Live the Faith | 2 clicks each |
-| New Catholic: Confession, the Rosary, Mass responses, virtues, holy days | Live the Faith | 2 clicks each |
-| Struggling spiritually: temptation, capital sins, discernment, daily spiritual life, prayer, Confession, sacramentals | Spiritual Warfare | 2 clicks each |
-| Returning user: Saved; Trusted Resources | Header; Discover | 1 click; 2 clicks |
-
-
-## Find a Parish (2026-11-27)
-
-One new route, `/find-a-parish`, with no new navigation tab. Entry points, one per page:
-- **Homepage:** a single text link under "Explore the Faith".
-- **Discover:** a chip on the Journey to Catholicism card.
-- **Journey to Catholicism:** the "Need something today?" chip, which now opens the finder rather than the topic.
-- **OCIA companion:** in "OCIA stages and terms".
-- **Live the Faith:** a full-width card above "I'm in OCIA".
-- **The topic "How do I find a parish?":** a card under the short answer.
-- **Search:** an entry for "near me" phrasing.
-
-The topic still answers "how do I find a parish". See `docs/find-a-parish-plan.md`.
+**History:**
+- 2026-11-26: Home, Discover, Faith & Life, Live the Faith, Spiritual Warfare.
+- DL2: Today replaced Live the Faith as a tab.
+- NE1 (2026-12-11): Today, Discover, Life and Warfare were retired as tabs, in favour of Learn, Defend, Pray and Live.
+- 2026-12-12 (owner's correction): Today and Spiritual Warfare restored as destinations: Home, Today, Learn, Defend,
+  Pray, Live, Warfare.

@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Cormorant_Garamond, Inter } from "next/font/google";
-import { HeaderNav, TabBar, type Section, type SectionMap } from "@/components/nav";
-import { categories, topics, type PillarId } from "@/content";
+import { HeaderNav, TabBar, TabBarSpacer, type Section, type SectionMap } from "@/components/nav";
+import { categories, topics } from "@/content";
+import { categoryDestination } from "@/content/navigation";
 import "./globals.css";
 
 // Display face for the wordmark, page titles, major headings and featured Scripture (600 and 700 only, so strokes stay sturdy).
@@ -33,22 +34,9 @@ export const viewport: Viewport = {
   ],
 };
 
-// Which primary destination each learning area belongs to, for the navigation's active state.
-// A topic belongs to the section of its own category, even when other sections also link to it.
-const sectionOfPillar: Record<PillarId, Section> = {
-  discover: "discover",
-  scripture: "discover",
-  apologetics: "discover",
-  deeper: "discover",
-  resources: "discover",
-  becoming: "today",
-  mass: "today",
-  sacraments: "today",
-  live: "today",
-  life: "life",
-  "spiritual-warfare": "warfare",
-};
-const categorySection = Object.fromEntries(categories.map((c) => [c.slug, sectionOfPillar[c.pillar]]));
+// Which primary destination each topic category belongs to, for the navigation's active state (content/navigation.ts).
+// A topic belongs to the destination of its own category, even when other destinations also link to it.
+const categorySection: Record<string, Section> = Object.fromEntries(categories.map((c) => [c.slug, categoryDestination[c.slug]]));
 const sections: SectionMap = {
   categories: categorySection,
   topics: Object.fromEntries(topics.map((t) => [t.slug, categorySection[t.category]])),
@@ -78,11 +66,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <HeaderNav map={sections} />
           </div>
         </header>
+        {/* The navigation below 1024px: a bar fixed to the bottom of the screen, or in the page here when the text is too
+            large for the bar (components/nav.tsx). */}
+        <TabBar map={sections} />
         {/* The home page uses the full width; every other page sets its own 48rem reading column. */}
         <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 pt-8 sm:px-6 sm:pt-12">
           {children}
         </main>
-        <footer className="mx-auto w-full max-w-3xl px-4 pt-10 pb-28 text-center sm:px-6 lg:pb-10">
+        <footer className="mx-auto w-full max-w-3xl px-4 pt-10 pb-10 text-center sm:px-6">
           <span aria-hidden="true" className="text-2xl text-accent">
             ✠
           </span>
@@ -122,7 +113,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </p>
           </div>
         </footer>
-        <TabBar map={sections} />
+        <TabBarSpacer />
       </body>
     </html>
   );

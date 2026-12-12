@@ -139,7 +139,7 @@ export default function TodayPage() {
               { href: "/prayer/divine-mercy", title: "The Divine Mercy Chaplet", description: getPrayerCollection("divine-mercy")!.short },
               { href: "/prayer/through-the-day#short", title: "Short prayers", description: "A few words to turn to God at any moment." },
               collection("through-the-day", "More prayers through the day"),
-              { href: "/prayer", title: "The Prayer Companion", description: "Every prayer and devotion in one place." },
+              { href: "/prayer", title: "Pray", description: "Every prayer and devotion in one place." },
             ]}
           />
         </Time>
@@ -185,14 +185,14 @@ export default function TodayPage() {
             { href: "/topic/what-happens-at-mass", title: "The Mass, step by step" },
             { href: "/topic/how-to-go-to-confession", title: "How to go to Confession" },
             { href: EXAMINATION_HREF, title: "Examination of Conscience" },
-            { href: "/prayer", title: "Prayer Companion" },
+            { href: "/prayer", title: "Pray: every prayer and devotion" },
             { href: "/novenas-and-devotions", title: "Novenas and Devotions" },
             { href: "/spiritual-journeys", title: "Spiritual Journeys" },
             { href: "/liturgical-calendar", title: "Liturgical Calendar" },
             { href: "/find-a-parish", title: "Find a parish" },
           ]}
         />
-        <p><Link href="/live" className="inline-flex min-h-11 items-center font-medium text-accent underline">Every guide to living the faith: Mass, the sacraments, prayer and becoming Catholic</Link></p>
+        <p><Link href="/live" className="inline-flex min-h-11 items-center font-medium text-accent underline">Live the Faith: every season of life, the moral life, Mass, Confession and your parish</Link></p>
       </Part>
     </div>
   );

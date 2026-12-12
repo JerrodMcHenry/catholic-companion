@@ -4,6 +4,7 @@ import { CardLink, PdfGuide, ResourceList, SectionTitle } from "@/components/car
 import { CrisisNotice } from "@/components/crisis-notice";
 import { DevotionsNow } from "@/components/devotions-now";
 import { SaveButton } from "@/components/save-button";
+import { saveRow, saveRowMain } from "@/components/save-row";
 import { resourcesFor } from "@/content";
 import { circumstances, devotions, novenas, safeguards, seasonal, type Link_ } from "@/content/devotions";
 import type { Resource } from "@/content/types";
@@ -39,8 +40,8 @@ function Part({ id, title, children }: { id: string; title: string; children: Re
 function Guide({ r }: { r: Resource }) {
   if (r.format === "PDF") return <PdfGuide resource={r} />;
   return (
-    <div className="flex gap-2">
-      <div className="min-w-0 flex-1"><CardLink href={r.url} external eyebrow={`Web page · ${r.source}`} title={r.title} description={r.note} /></div>
+    <div className={saveRow}>
+      <div className={saveRowMain}><CardLink href={r.url} external eyebrow={`Web page · ${r.source}`} title={r.title} description={r.note} /></div>
       <SaveButton kind="resource" id={r.id} title={r.title} compact />
     </div>
   );
@@ -96,7 +97,7 @@ export default function NovenasAndDevotionsPage() {
         </p>
         <nav aria-label="On this page" className="mt-5">
           <ul className="flex flex-wrap gap-2">
-            {[["now", "Now"], ["what", "What they are"], ["life", "For life's circumstances"], ["year", "Through the year"], ["novenas", "Novenas"], ["devotions", "Devotions"]].map(([id, l]) => (
+            {[["now", "Now"], ["all", "All novenas and devotions"], ["what", "What they are"], ["life", "For life's circumstances"], ["year", "Through the year"], ["novenas", "Novenas"], ["devotions", "Devotions"]].map(([id, l]) => (
               <li key={id}><a href={`#${id}`} className="inline-flex min-h-11 items-center rounded-full border border-line bg-card px-4 font-medium text-accent hover:border-gold">{l}</a></li>
             ))}
           </ul>
@@ -105,6 +106,21 @@ export default function NovenasAndDevotionsPage() {
 
       <Part id="now" title="Now">
         <DevotionsNow />
+      </Part>
+
+      {/* NE2 (owner-approved): every novena and devotion near the top, each opening at its own entry below. The
+          explanations and guidance that follow are unchanged. */}
+      <Part id="all" title="All novenas and devotions">
+        <div className="space-y-4">
+          <div>
+            <p className={label}>Novenas</p>
+            <Chips links={novenas.map((n) => ({ href: `#novena-${n.id}`, label: n.name }))} />
+          </div>
+          <div>
+            <p className={label}>Devotions</p>
+            <Chips links={devotions.map((d) => ({ href: `#devotion-${d.id}`, label: d.name }))} />
+          </div>
+        </div>
       </Part>
 
       <Part id="what" title="What novenas and devotions are">

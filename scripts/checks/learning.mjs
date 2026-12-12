@@ -1,6 +1,6 @@
 // Educational Paths (E1) checks: every Foundations link resolves; the old /start#stage-1 … #stage-8 anchors still
-// exist and lead somewhere real; Journey to Catholicism keeps its practical sections and anchors; the Discover card
-// is in place; search finds the paths; Advanced Studies links no unfinished lesson. Run after `npm run build`:
+// exist and lead somewhere real; Journey to Catholicism keeps its practical sections and anchors; Learn the Faith
+// (and its /explore alias) is in place; search finds the paths; Advanced Studies links no unfinished lesson. Run after `npm run build`:
 // npm run check:learning
 import { existsSync, readFileSync } from "node:fs";
 const R = new URL("../../", import.meta.url).pathname.replace(/\/$/, "");
@@ -54,16 +54,20 @@ if (built) {
   ok(st.includes('href="/learn/foundations"'), "/start links Foundations");
   ok(!/Eight stages, each with a few essential questions/.test(st), "/start no longer repeats the learning sequence");
 
-  // 3. Discover (F3C): four intentions in order; three distinct starting points, each leading to a different place
-  // (a first look, the Journey to Catholicism, the Foundations course), then the beliefs.
-  const d = page("/explore");
-  const order = ["Start Your Journey", "New here? Start here", "Journey to Catholicism", "Learn the Faith", "Understand the Catholic Faith", "What Catholics Believe", "Questions, Doubts &amp; Objections", "Go Deeper"].map((t) => d.indexOf(`>${t}<`));
-  ok(order.every((i) => i > 0) && order.every((x, i) => i === 0 || order[i - 1] < x), `Discover: the F3C sections and starting points in order (${order})`);
+  // 3. Learn the Faith (NE1, 2026-12-11; Discover before): the F3C intentions in order, now on /learn; three distinct
+  // starting points, each leading to a different place (a first look, the Journey to Catholicism & OCIA, the
+  // Foundations course), then the beliefs. /explore is a compatibility alias that renders the same page, so its old
+  // anchors (#start, #understand, #questions, #deeper) still land on their sections.
+  const d = page("/learn");
+  const order = ["Start Here", "New here? Start here", "Journey to Catholicism &amp; OCIA", "Catholic Foundations", "Understand the Catholic Faith", "What Catholics Believe", "Questions &amp; Objections", "Go Deeper"].map((t) => d.indexOf(`>${t}<`));
+  ok(order.every((i) => i > 0) && order.every((x, i) => i === 0 || order[i - 1] < x), `Learn: the sections and starting points in order (${order})`);
   const cardHref = (title) => d.match(new RegExp(`href="([^"]+)"[^>]*>(?:(?!</a>)[\\s\\S])*?>${title.replace(/[?]/g, "\\$&")}<`))?.[1];
-  const starts = ["New here? Start here", "Journey to Catholicism", "Learn the Faith"].map(cardHref);
-  ok(JSON.stringify(starts) === JSON.stringify(["/topic/what-do-catholics-believe", "/start", "/learn/foundations"]), `Discover: the three starting points lead to different places: ${starts}`);
-  ok(!/>Educational Paths</.test(d), "Discover: the old name is gone");
-  for (const h of ["/learn", "/learn/foundations", "/learn/studies"]) ok(d.includes(`href="${h}"`) && resolves(h), `Discover links ${h}`);
+  const starts = ["New here? Start here", "Journey to Catholicism &amp; OCIA", "Catholic Foundations"].map(cardHref);
+  ok(JSON.stringify(starts) === JSON.stringify(["/topic/what-do-catholics-believe", "/start", "/learn/foundations"]), `Learn: the three starting points lead to different places: ${starts}`);
+  ok(!/>Educational Paths</.test(d) && !/>Discover the Faith</.test(d), "Learn: the old names are gone");
+  for (const h of ["/start#ocia", "/learn/foundations", "/learn/studies", "/bible-study", "/resources", "/apologetics", "/category/becoming-catholic", "/category/sacraments", "/category/mass"]) ok(d.includes(`href="${h}"`) && resolves(h), `Learn links ${h}`);
+  const alias = page("/explore");
+  ok(Boolean(alias) && ["start", "understand", "questions", "deeper"].every((id) => alias.includes(`id="${id}"`)) && alias.includes(">Learn the Faith<"), "/explore still renders, as Learn the Faith, with its old anchors");
   // F1-06 (F3B): the Sunday obligation and Holy Communion topics are part of Foundations, Unit 7.
   {
     const { foundationsUnits } = await import(`${R}/content/learning.ts`);
@@ -99,7 +103,9 @@ for (const [q, href] of [
   ["Advanced Catholic Studies", "/learn/studies"],
   ["educational paths", "/learn"],
   ["Journey to Catholicism", "/start"],
-  ["OCIA companion", "/start"],
+  ["OCIA companion", "/start#ocia"], // NE1: the companion itself on /start (the top of /start before)
+  ["Learn the Faith", "/learn"],
+  ["Discover the Faith", "/learn"], // the old name of the Learn destination
   ["how to become Catholic", "/topic/how-to-become-catholic"],
   ["who is God", "/topic/who-is-god"],
   ["Mary, Saints & Martyrs", "/category/mary-and-the-saints"],

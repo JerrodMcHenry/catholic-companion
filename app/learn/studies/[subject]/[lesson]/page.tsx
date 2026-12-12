@@ -55,7 +55,7 @@ export default async function LessonPage({ params }: PageProps<"/learn/studies/[
 
   return (
     <article className="mx-auto max-w-[44rem]">
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <BackLink href={`/learn/studies/${subject.slug}#${module.id}`} label={subject.title} />
         <SaveButton kind="lesson" id={lesson.slug} title={lesson.title} />
       </div>

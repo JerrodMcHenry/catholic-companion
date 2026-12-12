@@ -91,10 +91,12 @@ const glyphs = {
 
 /** One of the card's daily actions: an icon, a title, a short line, and a chevron (or the new-tab mark). */
 function Action({ href, title, detail, glyph, external }: { href: string; title: string; detail: React.ReactNode; glyph: React.ReactNode; external?: boolean }) {
-  const cls = "flex h-full min-h-14 items-center gap-3 rounded-xl border border-line bg-page px-4 py-3 transition-colors hover:border-gold hover:bg-tint";
+  // Reflow (2026-12-12): when the row is too narrow for its decorative icon as well as its words (a narrow phone with
+  // greatly enlarged text), the icon steps aside; the title, detail and arrow stay. A container query on the row itself.
+  const cls = "@container flex h-full min-h-14 items-center gap-3 rounded-xl border border-line bg-page px-4 py-3 transition-colors hover:border-gold hover:bg-tint";
   const body = (
     <>
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-well text-accent">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-well text-accent @max-[11rem]:hidden">
         <svg {...icon} className="size-6">{glyph}</svg>
       </span>
       <span className="min-w-0 flex-1">

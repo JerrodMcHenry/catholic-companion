@@ -37,10 +37,10 @@ export default async function TraditionPage({ params }: PageProps<"/apologetics/
 
   return (
     <div className="mx-auto max-w-3xl">
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <BackLink
           href={parent ? `/apologetics/${parent.slug}` : "/apologetics#traditions"}
-          label={parent ? parent.name : "Common Questions"}
+          label={parent ? parent.name : "Defend the Faith"}
         />
         <SaveButton kind="tradition" id={tradition.slug} title={tradition.name} />
       </div>

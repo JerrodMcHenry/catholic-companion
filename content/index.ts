@@ -12,6 +12,7 @@ import { lessonSequence, studiesOrder, studiesParts, studiesSubjects } from "./s
 import { collectionSlugs, doctorsOfTheChurch, SAINTS_CATEGORY, saintCollections } from "./saints";
 import { citationData, citeSegments } from "../lib/citations";
 import { resourceLabel, statusAbbreviation, type Tradition } from "./types";
+import { categoryDestination } from "./navigation";
 
 export { categories, collectionSlugs, commonArguments, commonQuestions, comparisonTopics, lifeGroups, pillars, resources, SAINTS_CATEGORY, saintCollections, topics, traditions };
 export type * from "./types";
@@ -195,6 +196,9 @@ for (const g of lifeGroups) {
   checkTopics(`Faith & Life group "${g.id}"`, g.prompts.map((p) => p.slug));
 }
 check(categoryBySlug.size === categories.length, "two categories share a slug");
+// NE1: every category belongs to exactly one primary destination, and only real categories are mapped.
+for (const c of categories) check(c.slug in categoryDestination, `category "${c.slug}" has no primary destination (content/navigation.ts)`);
+for (const slug of Object.keys(categoryDestination)) check(categoryBySlug.has(slug), `content/navigation.ts maps unknown category "${slug}"`);
 check(resourceById.size === resources.length, "two resources share an id");
 check(traditionBySlug.size === traditions.length, "two traditions share a slug");
 

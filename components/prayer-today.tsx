@@ -5,6 +5,7 @@
 // weekday rule shared with the homepage card and Today (lib/rosary.ts, Rosarium Virginis Mariae 38). Both are customs,
 // never obligations. Uses the shared date and the one annual calendar file (components/today-card.tsx); nothing is stored.
 
+import { useState } from "react";
 import { GuidedRecording } from "@/components/cards";
 import { useDay, useToday } from "@/components/today-card";
 import { mysteriesAnchor, rosaryFor, type MysterySet } from "@/lib/rosary";
@@ -68,10 +69,81 @@ export function RosaryToday({ sets }: { sets: RosarySet[] }) {
             Begin praying
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="size-5"><path d="m9 6 6 6-6 6" /></svg>
           </a>
-          <a href="#mysteries" className="inline-flex min-h-11 items-center rounded-full border border-line bg-page px-4 font-medium text-accent hover:border-gold">Choose another set</a>
+          <a href="#decades" className="inline-flex min-h-11 items-center rounded-full border border-line bg-page px-4 font-medium text-accent hover:border-gold">Choose another set</a>
         </div>
       </div>
       {s.watch && <GuidedRecording watch={s.watch} listen={s.listen} label={`Pray the ${s.set} Mysteries with Bishop Barron`} />}
+    </div>
+  );
+}
+
+const ORDINAL = ["First", "Second", "Third", "Fourth", "Fifth"];
+type Words = { id: string; title: string; text: string[] }[];
+
+/** The guided Rosary's five decades (NE2, owner-approved): the chosen set's mysteries in order, each with its Scripture
+ *  and the decade's prayers written out, so someone praying on a phone reads straight down: no panels to open, no
+ *  scrolling back. Today's set is chosen at first (the shared weekday rule); any set may be chosen. Bishop Barron's
+ *  guided recording for the chosen set sits above the decades; the other pray-along recording opens the steps. Nothing is counted, tracked or stored: the choice lasts only while the page is open. */
+export function RosaryDecades({ sets, words }: { sets: RosarySet[]; words: Words }) {
+  const today = useToday();
+  const todays = today ? rosaryFor(today).set : null;
+  // The set chosen on this visit, otherwise today's (known once the date is).
+  const [picked, setChosen] = useState<MysterySet | null>(null);
+  const chosen = picked ?? todays;
+  const s = sets.find((x) => x.set === chosen);
+  const [ourFather, hailMary, gloryBe] = words;
+  const chip = "inline-flex min-h-11 items-center rounded-full border px-4 font-medium transition-colors";
+  return (
+    <div className="space-y-4">
+      <div className="rounded-2xl border border-line bg-card p-4 sm:p-5">
+        <p className="font-semibold text-ink" id="decades-choose">The mysteries</p>
+        <ul className="mt-2 flex flex-wrap gap-2" aria-labelledby="decades-choose">
+          {sets.map((x) => (
+            <li key={x.set}>
+              <button
+                type="button"
+                aria-pressed={x.set === chosen}
+                onClick={() => setChosen(x.set)}
+                className={`${chip} ${x.set === chosen ? "border-accent bg-accent text-on-accent" : "border-line bg-page text-accent hover:border-gold"}`}
+              >
+                {x.set}{x.set === todays && <span className="ml-1.5 font-normal">(today)</span>}
+              </button>
+            </li>
+          ))}
+        </ul>
+        {!s && <p className="mt-3 text-base text-ink-soft">Choose a set to see each decade with its mystery. All four sets are also listed below.</p>}
+      </div>
+      {s && (
+        <>
+          {s.watch && <GuidedRecording watch={s.watch} listen={s.listen} label={`Pray the ${s.set} Mysteries with Bishop Barron`} />}
+          <h3 className="type-h3 text-ink" aria-live="polite">The {s.set} Mysteries</h3>
+          <ol className="space-y-4">
+            {s.items.map((m, i) => (
+              <li key={m.title}>
+                <section aria-labelledby={`decade-${i + 1}`} className="space-y-4 rounded-2xl border border-line bg-card p-4 sm:p-6">
+                  <div>
+                    <span className="block text-[0.8125rem] font-semibold tracking-wide text-gold-ink uppercase">{ORDINAL[i]} decade</span>
+                    <h4 id={`decade-${i + 1}`} className="type-h3 text-ink">{m.title}</h4>
+                    <p className="text-base text-ink-soft">
+                      {m.url ? <a href={m.url} {...ext} className="underline">{m.ref}<span className="sr-only"> (opens in a new tab)</span></a> : m.ref}
+                    </p>
+                  </div>
+                  {[[ourFather, ourFather.title], [hailMary, `${hailMary.title}, ten times`], [gloryBe, gloryBe.title]].map(([w, label]) => {
+                    const p = w as Words[number];
+                    return (
+                      <div key={p.id}>
+                        <p className="font-semibold text-ink">{label as string}</p>
+                        <div className="mt-1 space-y-2 text-[1.1875rem] leading-[1.75] text-ink">{p.text.map((line, k) => <p key={k}>{line}</p>)}</div>
+                      </div>
+                    );
+                  })}
+                </section>
+              </li>
+            ))}
+          </ol>
+          <p className="text-base text-ink-soft">The texts and their sources are given in full in the opening steps above.</p>
+        </>
+      )}
     </div>
   );
 }

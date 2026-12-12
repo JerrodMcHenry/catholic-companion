@@ -134,8 +134,12 @@ export type Block =
   | { kind: "today"; show: "angelus" }
   /** F3C: today's suggested mysteries with their Scripture and guided recording (the Rosary page). */
   | { kind: "rosary-today" }
+  // NE2: the pray-along recordings, at the start of praying the Rosary (rosaryPrayAlong).
+  | { kind: "rosary-pray-along" }
   /** F3C: the Rosary step by step; each step's prayers open in place (a prayer's text is shown once, then linked). */
-  | { kind: "rosary-steps"; steps: { text: string; prayers?: string[] }[] };
+  // decades: the step that prays the five decades; the guided Rosary shows them one after another with their mysteries
+  // and their prayers (NE2, components/prayer-today.tsx).
+  | { kind: "rosary-steps"; steps: { text: string; prayers?: string[]; decades?: true }[] };
 export type Section = { id: string; title: string; blocks: Block[] };
 export type PrayerCollection = {
   slug: string;
@@ -149,6 +153,8 @@ export type PrayerCollection = {
   scripture?: { passage: string; url: string }[];
   /** Pastoral or safety framing shown at the top. */
   notice?: "seasons" | "protection";
+  /** NE2: list every prayer on the page at its top, as links to the texts (Essential Prayers). */
+  directory?: true;
 };
 
 const T = (...paragraphs: string[]): Block => ({ kind: "text", paragraphs });
@@ -174,6 +180,8 @@ export const prayerCollections: PrayerCollection[] = [
         ] },
         { kind: "topics", slugs: ["how-to-pray", "what-is-prayer", "praying-directly-to-god"] },
       ] },
+      // NE2 (owner-approved): three prayers to pray now, the existing texts with their sources.
+      { id: "first-prayers", title: "Pray now: three prayers to begin with", blocks: [{ kind: "prayers", ids: ["our-father", "hail-mary", "glory-be"] }] },
       { id: "forms", title: "Three ways of praying", blocks: [
         T(
           "Vocal prayer uses words, our own or the Church's, said aloud or silently. Jesus himself taught a vocal prayer, the Our Father (CCC 2700–2704).",
@@ -297,6 +305,7 @@ export const prayerCollections: PrayerCollection[] = [
     slug: "essential-prayers",
     title: "Essential Catholic Prayers",
     short: "The prayers Catholics know by heart, with their sources.",
+    directory: true,
     keywords: ["Catholic prayers", "basic prayers", "common prayers", "Our Father", "Hail Mary", "Glory Be", "Apostles' Creed", "Nicene Creed", "Act of Faith", "Act of Hope", "Act of Charity", "Act of Love", "Act of Contrition", "Memorare", "Hail Holy Queen", "Come Holy Spirit", "St Michael prayer", "Guardian Angel prayer", "prayers to memorize"],
     intro: [
       "These prayers are a shared language of faith, used at Mass, in the Rosary and in daily life. The texts here come from public-domain editions, whose older wording (“Thee,” “Holy Ghost”) differs slightly from forms many use today; the Vatican's Compendium of the Catechism gives the common prayers in current English (linked below).",
@@ -334,20 +343,21 @@ export const prayerCollections: PrayerCollection[] = [
       // F3C: praying first (today's mysteries, then the steps), all four sets next, learning last.
       { id: "today", title: "Today's Rosary", blocks: [{ kind: "rosary-today" }] },
       { id: "how", title: "How to pray the Rosary", blocks: [
+        { kind: "rosary-pray-along" },
         T("A rosary has a crucifix, then one large bead, three small beads and a centerpiece; from there a loop of five decades, each a large bead followed by ten small beads. The beads only keep count, so your mind can rest on the mystery. Without beads, count on your fingers."),
         { kind: "rosary-steps", steps: [
           { text: "Holding the crucifix, make the Sign of the Cross and pray the Apostles' Creed.", prayers: ["sign-of-the-cross", "apostles-creed"] },
           { text: "On the first large bead, pray the Our Father.", prayers: ["our-father"] },
           { text: "On each of the next three small beads, pray a Hail Mary.", prayers: ["hail-mary"] },
           { text: "Pray the Glory Be.", prayers: ["glory-be"] },
-          { text: "Then pray five decades, one for each mystery. For each decade: announce the mystery (you may read its Scripture); on the large bead pray the Our Father; on the ten small beads pray ten Hail Marys while thinking about the mystery; then pray the Glory Be. Many add the short prayer associated with Fatima. One decade is one Our Father, ten Hail Marys and one Glory Be.", prayers: ["our-father", "hail-mary", "glory-be"] },
+          { text: "Then pray five decades, one for each mystery. For each decade: announce the mystery (you may read its Scripture); on the large bead pray the Our Father; on the ten small beads pray ten Hail Marys while thinking about the mystery; then pray the Glory Be. Many add the short prayer associated with Fatima. One decade is one Our Father, ten Hail Marys and one Glory Be.", prayers: ["our-father", "hail-mary", "glory-be"], decades: true },
           { text: "After the fifth decade, pray the Hail, Holy Queen and end with the Sign of the Cross.", prayers: ["hail-holy-queen", "sign-of-the-cross"] },
         ] },
         T("The prayer associated with Fatima and the customary closing prayers vary in wording; the U.S. bishops' guide below gives the forms used in the United States."),
       ] },
       { id: "mysteries", title: "All four sets of mysteries", blocks: [T("Any set may be prayed on any day. Open a set to see its five mysteries and their Scripture."), { kind: "mysteries" }] },
       { id: "understanding", title: "Understanding the Rosary", blocks: [
-        { kind: "resources", ids: ["usccb-rosary", "rosarium-virginis-mariae", "ca-how-to-pray-the-rosary", "video-barron-how-to-pray-rosary", "video-ascension-pray-rosary"] },
+        { kind: "resources", ids: ["usccb-rosary", "rosarium-virginis-mariae", "ca-how-to-pray-the-rosary", "video-barron-how-to-pray-rosary"] },
         { kind: "topics", slugs: ["the-rosary", "hail-mary", "why-honor-mary"] },
       ] },
     ],
@@ -365,18 +375,19 @@ export const prayerCollections: PrayerCollection[] = [
     sections: [
       { id: "how", title: "How the Chaplet is prayed", blocks: [
         T("The Chaplet is prayed on ordinary rosary beads and takes a few minutes."),
-        { kind: "steps", steps: [
-          "Begin with the Sign of the Cross, an Our Father, a Hail Mary and the Apostles' Creed.",
-          "On each large bead, a prayer offers to the Father the Body and Blood, Soul and Divinity of Jesus, in atonement for our sins and those of the whole world.",
-          "On each of the ten small beads, a short prayer asks the Father's mercy on us and on the whole world, for the sake of Jesus' sorrowful Passion.",
-          "After five decades, an ancient threefold prayer calling God holy, mighty and immortal asks his mercy, and the Sign of the Cross ends the Chaplet.",
-        ] },
+        // NE2 (owner-approved): the complete prayers and the pray-along recording first, for someone who wants to pray now.
         T("The exact words come from St Faustina's Diary, whose English translation is protected by copyright, so they are not reproduced here. The Marian Fathers, who hold those rights, give the full text and guidance at the link below."),
         { kind: "external", links: [
           { href: "https://www.thedivinemercy.org/message/devotions/chaplet", label: "How to pray the Chaplet (Marian Fathers of the Immaculate Conception)", note: "The full prayers, from the official promoters of the devotion." },
           { href: "https://www.vatican.va/content/john-paul-ii/en/homilies/2000/documents/hf_jp-ii_hom_20000430_faustina.html", label: "Homily at the canonization of St Faustina (John Paul II, 2000)", note: "Where the Pope declared the Second Sunday of Easter Divine Mercy Sunday." },
         ] },
         { kind: "resources", ids: ["video-ascension-pray-divine-mercy"] },
+        { kind: "steps", steps: [
+          "Begin with the Sign of the Cross, an Our Father, a Hail Mary and the Apostles' Creed.",
+          "On each large bead, a prayer offers to the Father the Body and Blood, Soul and Divinity of Jesus, in atonement for our sins and those of the whole world.",
+          "On each of the ten small beads, a short prayer asks the Father's mercy on us and on the whole world, for the sake of Jesus' sorrowful Passion.",
+          "After five decades, an ancient threefold prayer calling God holy, mighty and immortal asks his mercy, and the Sign of the Cross ends the Chaplet.",
+        ] },
       ] },
       { id: "passion", title: "Mercy and the Passion", blocks: [
         T("The Chaplet is a meditation on the Cross, where Christ gave himself up for our sins and from which he rose to make us right with God (Romans 4:25). It joins our prayer to his offering, and many pray it at three in the afternoon, the hour of his death. The Divine Mercy novena is part of the novenas collection planned for a later stage."),
@@ -568,6 +579,28 @@ export const prayerCollections: PrayerCollection[] = [
 ];
 
 export const getPrayerCollection = (slug: string) => prayerCollections.find((c) => c.slug === slug);
+
+/** NE2: the Rosary's pray-along recording beside the guided decades (moved up from "Understanding the Rosary"). */
+export const rosaryPrayAlong = ["video-ascension-pray-rosary"];
+
+const prayerIdsIn = (c: PrayerCollection) =>
+  c.sections.flatMap((s) => s.blocks.flatMap((b) => (b.kind === "prayers" ? b.ids : b.kind === "rosary-steps" ? b.steps.flatMap((x) => x.prayers ?? []) : [])));
+/** NE2: the page where a prayer's text lives for direct links and search: Essential Catholic Prayers when it is there,
+ *  otherwise the first collection that shows it. Lands on the text (#prayer-<id>). */
+export function prayerHref(id: string): string {
+  const home = getPrayerCollection("essential-prayers")!;
+  const c = prayerIdsIn(home).includes(id) ? home : prayerCollections.find((x) => prayerIdsIn(x).includes(id));
+  if (!c) throw new Error(`Content error: prayer ${id} is in no collection`);
+  return `/prayer/${c.slug}#prayer-${id}`;
+}
+/** A prayer's name as a short link label: "The Our Father (the Lord's Prayer)" → "Our Father". */
+export const prayerLabel = (id: string) => prayers[id].title.replace(/\s*\(.*\)$/, "").replace(/^The /, "");
+
+/** NE2: what a collection is for, shown on its cards so praying and learning are told apart. "Prayers": texts to pray
+ *  on the page. "Guided prayer": a way of praying whose words are linked or are your own. "Begin here": learning to pray. */
+export const collectionLabel: Record<string, "Prayers" | "Guided prayer" | "Begin here"> = Object.fromEntries(
+  prayerCollections.map((c) => [c.slug, c.slug === "learning-to-pray" ? "Begin here" : prayerIdsIn(c).length ? "Prayers" : "Guided prayer"]),
+);
 
 // ---- The Rosary's mysteries (Rosarium Virginis Mariae 19–21, 38; Scripture references) ------------------
 /** F3C: the source-verified guided recordings for each set, to watch and to listen (registry ids; content not yet

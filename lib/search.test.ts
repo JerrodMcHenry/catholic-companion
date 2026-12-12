@@ -105,3 +105,13 @@ test("an -ing form finds its base word, but short words are untouched", () => {
   assert.equal(search(idx, "king")[0]?.entry.title, "The King of kings");
   assert.equal(search(idx, "sing").length, 0); // "sing" is not shortened to "s"
 });
+
+test("an exact-name preference decides only exact matches (NE2: a prayer's name opens the prayer)", () => {
+  const about: SearchEntry = { kind: "topic", title: "What is the Our Father?", href: "/topic/our-father", label: "Prayer", fields: [["What is the Our Father?", WEIGHT.title], ["The Our Father", WEIGHT.title], ["meaning of the Lord's Prayer petitions", WEIGHT.summary]] };
+  const prayer: SearchEntry = { kind: "category", title: "The Our Father", href: "/prayer/essential-prayers#prayer-our-father", label: "Prayer", exact: 5, fields: [["The Our Father", WEIGHT.title], ["Lord's Prayer", WEIGHT.alias]] };
+  const index = buildIndex([about, prayer]);
+  assert.equal(search(index, "Our Father")[0].entry.href, prayer.href);
+  assert.equal(search(index, "Lord's Prayer")[0].entry.href, prayer.href);
+  // Not an exact name: the teaching page, which matches more of the question, stays first.
+  assert.equal(search(index, "meaning of the Our Father")[0].entry.href, about.href);
+});

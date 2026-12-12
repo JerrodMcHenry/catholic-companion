@@ -13,7 +13,7 @@ export default function NotFound() {
           <CardLink href="/" title="Home" />
         </li>
         <li>
-          <CardLink href="/explore" title="Discover the Faith" />
+          <CardLink href="/learn" title="Learn the Faith" />
         </li>
         <li>
           <CardLink href="/live" title="Live the Catholic Faith" />

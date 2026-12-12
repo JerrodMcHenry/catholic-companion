@@ -68,7 +68,7 @@ export function SavedList({ items }: { items: Record<string, SavedItem> }) {
               <CardLink href="/start" title="New to Catholicism? Begin the Journey to Catholicism" />
             </li>
             <li>
-              <CardLink href="/explore" title="Discover the Faith" />
+              <CardLink href="/learn" title="Learn the Faith" />
             </li>
             <li>
               <CardLink href="/live" title="Live the Catholic Faith" />
