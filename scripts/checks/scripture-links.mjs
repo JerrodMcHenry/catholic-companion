@@ -60,7 +60,8 @@ for (const [url, where] of links) {
   const [, book, chapter] = url.match(/\/bible\/([^/]+)(?:\/(.*))?$/) ?? [];
   ok(book in CHAPTERS, `${url}: unknown book identifier "${book}" (${where})`);
   ok(chapter !== undefined && /^\d+$/.test(chapter), `${url}: missing or non-numeric chapter (${where})`);
-  if (book in CHAPTERS && /^\d+$/.test(chapter ?? "")) ok(Number(chapter) >= 1 && Number(chapter) <= CHAPTERS[book], `${url}: ${book} has ${CHAPTERS[book]} chapters (${where})`);
+  // Chapter 0 is the USCCB's address for a book's introduction (NE3 Batch 5: the NABRE introductions to Tobit and Jonah).
+  if (book in CHAPTERS && /^\d+$/.test(chapter ?? "")) ok(Number(chapter) >= 0 && Number(chapter) <= CHAPTERS[book], `${url}: ${book} has ${CHAPTERS[book]} chapters (${where})`);
 }
 
 // 3. Visible references agree with their links ({ passage, url } pairs in topics, collections, the journeys, etc.).

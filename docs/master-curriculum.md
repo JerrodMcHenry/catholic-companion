@@ -167,7 +167,7 @@ The Church distinguishes three levels of teaching, set out in the Profession of 
 | Slug | Question | Also called | Lvl | Pri | Related | Notes |
 |---|---|---|---|---|---|---|
 | `what-do-catholics-believe` ✓ | What do Catholics believe, in a nutshell? | Deposit of faith | B | P1 | `what-is-the-creed`, `who-is-jesus` | Entry point for Start here |
-| `what-does-catholic-mean` ✓ | What does "Catholic" mean? | Catholicity, universal Church | B | P1 | `four-marks` |  |
+| `what-does-catholic-mean` ✓ | What does "Catholic" mean? | Catholicity, universal Church | B | P1 | `marks-of-the-church` |  |
 | `are-catholics-christians` ✓ | Are Catholics Christians? |  | B | P1 | `church-and-other-christians` | D: Protestantism |
 | `what-is-the-creed` ✓ | What is the Creed? | Nicene Creed, Apostles' Creed, symbol of faith | B | P1 | `mass-creed`, `council-of-nicaea` |  |
 | `what-is-faith` ✓ | What is faith? | Theological virtue of faith, assent | B | P1 | `faith-and-reason` |  |
@@ -247,7 +247,7 @@ The Church distinguishes three levels of teaching, set out in the Profession of 
 | `what-is-the-bible` ✓ | What is the Bible? | Sacred Scripture | B | P1 | `catholic-bible-books` | |
 | `catholic-bible-books` ✓ | Why do Catholic Bibles have more books? | Deuterocanon, Apocrypha, biblical canon | B | P1 | `sola-scriptura` | D: Protestantism |
 | `inspiration-of-scripture` ✓ | How is the Bible the word of God? | Inspiration | I | P1 | `inerrancy` | |
-| `inerrancy` | Can the Bible contain errors? | Inerrancy | I | P2 | `inspiration-of-scripture` | R |
+| `inerrancy` ✓ | Can the Bible contain errors? | Inerrancy | I | P2 | `inspiration-of-scripture` | R |
 | `how-to-read-the-bible` ✓ | How should Catholics read the Bible? | Senses of Scripture, exegesis | B | P1 | `lectio-divina` | |
 | `literal-or-figurative` | Do Catholics take the Bible literally? | Literal sense, genre | B | P2 | `how-to-read-genesis` | |
 | `old-and-new-testament` | How do the Old and New Testaments fit together? | Typology | I | P2 | `prophecy-fulfilled` | |
@@ -273,7 +273,7 @@ The Church distinguishes three levels of teaching, set out in the Profession of 
 |---|---|---|---|---|---|---|
 | `what-is-the-church` ✓ | What is the Church? | Body of Christ, People of God | B | P1 | `did-jesus-found-a-church` |  |
 | `did-jesus-found-a-church` ✓ | Did Jesus found a Church? | Ecclesiology | B | P1 | `peter-the-rock` | D: Protestantism |
-| `four-marks` | What does "one, holy, catholic, and apostolic" mean? | Marks of the Church | I | P2 | `what-does-catholic-mean` | |
+| `marks-of-the-church` ✓ | Why is the Church called one, holy, catholic and apostolic? | Marks of the Church, four marks, subsists in | I | P2 | `what-does-catholic-mean` | D: Protestantism, Eastern Orthodoxy; built in NE3 Batch 4, planned here as `four-marks` (no topic had that slug) |
 | `what-is-sacred-tradition` ✓ | What is Sacred Tradition? | Tradition vs. traditions | B | P1 | `sola-scriptura` |  |
 | `sola-scriptura` ✓ | Is the Bible the only authority? | Sola Scriptura | I | P1 | `what-is-sacred-tradition` | D: Protestantism; built |
 | `what-is-the-magisterium` ✓ | Who teaches with authority in the Church? | Magisterium | I | P1 | `what-is-dogma` | |
@@ -483,7 +483,7 @@ The Church distinguishes three levels of teaching, set out in the Profession of 
 | `church-in-america` | How did the Catholic Church come to America? | | I | P3 | | |
 | `modern-popes` | Who were the modern popes? | | I | P3 | `what-is-the-pope` | |
 | `church-and-slavery` | What has the Church taught about slavery? | | I | P3 | `human-life-dignity` | R |
-| `abuse-crisis` | How should we understand the clergy abuse crisis? | Sexual abuse, safeguarding | I | P2 | `why-stay-catholic` | D: all; R |
+| `abuse-crisis` ✓ | How should Catholics respond to the Church's abuse scandals? | Sexual abuse, safeguarding, reporting | I | P2 | `why-stay-catholic` | R; built in NE3 Batch 4 by the owner-authorized reorganization of the abuse material in `what-is-the-church` (no debate section: abuse is not treated as an apologetic problem) |
 | `eastern-catholic-churches` | Who are the Eastern Catholic Churches? | Byzantine, Maronite, Chaldean | I | P2 | `latin-and-eastern-catholics` | |
 
 ### 4.15 Church Fathers and Doctors
@@ -1019,8 +1019,8 @@ Generated from the **D** notes in the inventory (and the Traditions column of §
 
 <!-- generated: debate-index -->
 
-- **Protestantism** (46): `are-catholics-christians` ✓, `catholic-bible-books` ✓, `septuagint`, `did-the-church-hide-the-bible`, `did-jesus-found-a-church` ✓, `sola-scriptura` ✓, `peter-the-rock` ✓, `papal-infallibility` ✓, `apostolic-succession` ✓, `sacraments-in-scripture`, `infant-baptism` ✓, `real-presence` ✓, `mass-as-sacrifice` ✓, `who-can-receive-communion` ✓, `why-confess-to-a-priest` ✓, `priestly-celibacy`, `women-and-the-priesthood`, `why-honor-mary` ✓, `mother-of-god` ✓, `immaculate-conception` ✓, `perpetual-virginity`, `assumption`, `praying-to-saints` ✓, `relics`, `statues-and-images` ✓, `contraception`, `faith-and-works` ✓, `assurance-of-salvation`, `purgatory` ✓, `indulgences`, `end-times`, `constantine`, `inquisition`, `vatican-i`, `formation-of-the-canon`, `mass-in-scripture` ✓, `call-no-man-father`, `repetitive-prayer`, `revelation-and-rome`, `is-catholicism-pagan`, `church-wealth`, `praying-directly-to-god` ✓, `once-saved-always-saved`, `predestination`, `why-did-jesus-die` ✓, `eucharistic-adoration` ✓
-- **Eastern Orthodoxy** (12): `filioque`, `peter-the-rock` ✓, `papal-infallibility` ✓, `immaculate-conception` ✓, `purgatory` ✓, `great-schism` ✓, `vatican-i`, `primacy-and-supremacy`, `essence-energies`, `orthodox-sacraments`, `catholic-orthodox-reunion`, `real-presence` ✓
+- **Protestantism** (47): `are-catholics-christians` ✓, `catholic-bible-books` ✓, `septuagint`, `did-the-church-hide-the-bible`, `did-jesus-found-a-church` ✓, `marks-of-the-church` ✓, `sola-scriptura` ✓, `peter-the-rock` ✓, `papal-infallibility` ✓, `apostolic-succession` ✓, `sacraments-in-scripture`, `infant-baptism` ✓, `real-presence` ✓, `mass-as-sacrifice` ✓, `who-can-receive-communion` ✓, `why-confess-to-a-priest` ✓, `priestly-celibacy`, `women-and-the-priesthood`, `why-honor-mary` ✓, `mother-of-god` ✓, `immaculate-conception` ✓, `perpetual-virginity`, `assumption`, `praying-to-saints` ✓, `relics`, `statues-and-images` ✓, `contraception`, `faith-and-works` ✓, `assurance-of-salvation`, `purgatory` ✓, `indulgences`, `end-times`, `constantine`, `inquisition`, `vatican-i`, `formation-of-the-canon`, `mass-in-scripture` ✓, `call-no-man-father`, `repetitive-prayer`, `revelation-and-rome`, `is-catholicism-pagan`, `church-wealth`, `praying-directly-to-god` ✓, `once-saved-always-saved`, `predestination`, `why-did-jesus-die` ✓, `eucharistic-adoration` ✓
+- **Eastern Orthodoxy** (13): `filioque`, `peter-the-rock` ✓, `papal-infallibility` ✓, `immaculate-conception` ✓, `purgatory` ✓, `great-schism` ✓, `vatican-i`, `primacy-and-supremacy`, `essence-energies`, `orthodox-sacraments`, `catholic-orthodox-reunion`, `real-presence` ✓, `marks-of-the-church` ✓
 - **Oriental Orthodoxy** (2): `chalcedon-and-oriental-orthodoxy`, `real-presence` ✓
 - **Latter-day Saints** (4): `trinity-in-scripture` ✓, `early-church` ✓, `great-apostasy`, `book-of-mormon`
 - **Jehovah's Witnesses** (9): `trinity-in-scripture` ✓, `who-is-the-holy-spirit` ✓, `divinity-of-jesus` ✓, `human-soul`, `st-michael`, `hell` ✓, `early-church` ✓, `great-apostasy`, `who-goes-to-heaven`
@@ -1031,7 +1031,7 @@ Generated from the **D** notes in the inventory (and the Traditions column of §
 - **Sikhism** (2): `salvation-of-non-christians` ✓, `do-all-religions-lead-to-god` ✓
 - **Atheism** (18): `did-jesus-exist` ✓, `resurrection` ✓, `creation-and-evolution` ✓, `who-wrote-the-gospels`, `constantine`, `crusades`, `inquisition`, `galileo`, `does-god-exist` ✓, `cosmological-argument`, `design-argument`, `morality-without-god`, `faith-and-science` ✓, `miracles`, `problem-of-evil` ✓, `religion-and-violence`, `is-catholicism-pagan`, `church-wealth`
 - **Agnosticism** (3): `does-god-exist` ✓, `problem-of-evil` ✓, `hiddenness-of-god`
-- **All traditions** (4): `salvation-of-non-christians` ✓, `abuse-crisis`, `do-all-religions-lead-to-god` ✓, `why-stay-catholic`
+- **All traditions** (4): `salvation-of-non-christians` ✓, `abuse-crisis` ✓, `do-all-religions-lead-to-god` ✓, `why-stay-catholic`
 
 <!-- /generated -->
 
@@ -1263,15 +1263,15 @@ Generated from the inventory tables by `scripts/curriculum.mjs` (no dependencies
 | 4.2 God and the Holy Trinity | 12 | 4 | 4 | 4 | 3 | 0 | 5 |
 | 4.3 Jesus Christ | 16 | 7 | 7 | 2 | 5 | 0 | 9 |
 | 4.4 Creation and the Human Person (new) | 11 | 4 | 6 | 1 | 2 | 3 | 4 |
-| 4.5 Sacred Scripture | 21 | 6 | 12 | 3 | 5 | 1 | 7 |
-| 4.6 The Church, Sacred Tradition, and Church Authority | 19 | 10 | 8 | 1 | 5 | 1 | 10 |
+| 4.5 Sacred Scripture | 21 | 6 | 12 | 3 | 5 | 1 | 8 |
+| 4.6 The Church, Sacred Tradition, and Church Authority | 19 | 10 | 8 | 1 | 6 | 1 | 11 |
 | 4.7 The Seven Sacraments | 30 | 14 | 14 | 2 | 9 | 4 | 17 |
 | 4.9 Mary | 11 | 4 | 4 | 3 | 5 | 1 | 4 |
 | 4.10 Saints and Angels | 22 | 3 | 13 | 6 | 4 | 1 | 9 |
 | 4.11 Prayer and Spiritual Life | 25 | 7 | 10 | 8 | 0 | 2 | 11 |
 | 4.12 Catholic Moral Theology | 23 | 7 | 11 | 5 | 1 | 9 | 9 |
 | 4.13 Salvation and Eternal Life | 15 | 8 | 6 | 1 | 7 | 3 | 8 |
-| 4.14 Church History | 24 | 5 | 13 | 6 | 9 | 3 | 5 |
+| 4.14 Church History | 24 | 5 | 13 | 6 | 8 | 3 | 6 |
 | 4.15 Church Fathers and Doctors | 14 | 2 | 7 | 5 | 0 | 1 | 4 |
 | 4.16 Philosophy and Natural Theology | 17 | 3 | 9 | 5 | 8 | 0 | 4 |
 | 4.17 Catholic Social Teaching | 11 | 1 | 6 | 4 | 0 | 3 | 1 |
@@ -1283,7 +1283,7 @@ Generated from the inventory tables by `scripts/curriculum.mjs` (no dependencies
 | 5 Holy Mass (themes and parts) | 65 | 51 | 9 | 5 | 1 | 3 | 51 |
 | 6.3 Comparison questions | 6 | 4 | 2 | 0 | 1 | 3 | 4 |
 | 7.2 Apologetics-only questions | 27 | 2 | 16 | 9 | 27 | 11 | 2 |
-| **Total** | **487** | **168** | **237** | **82** | **93** | **57** | **249** |
+| **Total** | **487** | **168** | **237** | **82** | **93** | **57** | **252** |
 
 <!-- /generated: counts -->
 

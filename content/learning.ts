@@ -60,7 +60,7 @@ export const foundationsUnits: FoundationsUnit[] = [
     essential: ["what-is-the-church", "did-jesus-found-a-church", "apostolic-succession", "what-is-sacred-tradition"],
     deeper: [
       "peter-the-rock", "what-is-the-pope", "what-is-the-magisterium", "early-church", "who-are-the-church-fathers",
-      "council-of-nicaea", "church-history-overview", "what-does-catholic-mean", "catholic-and-protestant-differences", "catholic-and-orthodox-differences",
+      "council-of-nicaea", "church-history-overview", "what-does-catholic-mean", "marks-of-the-church", "catholic-and-protestant-differences", "catholic-and-orthodox-differences",
     ],
     questions: ["are-catholics-christians", "papal-infallibility"],
     readAlongside: [

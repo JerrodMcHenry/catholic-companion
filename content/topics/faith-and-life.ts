@@ -172,7 +172,7 @@ export const faithAndLife: Topic[] = [
       ],
     },
     resources: ["schmitz-forgiveness-sets-free", "usccb-how-to-report-abuse"],
-    related: ["are-my-feelings-sinful", "our-father", "capital-sins", "confession", "what-is-the-church", "does-god-still-love-me", "stephen-first-martyr"],
+    related: ["are-my-feelings-sinful", "our-father", "capital-sins", "confession", "what-is-the-church", "abuse-crisis", "does-god-still-love-me", "stephen-first-martyr"],
   },
   {
     slug: "money-worries-and-job-loss",

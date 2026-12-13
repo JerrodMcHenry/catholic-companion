@@ -1961,3 +1961,98 @@ the Synod of Jerusalem's *metousiōsis* (decree 17) is verified against the Gree
 **Scripture notes:** 23 more (182 in the app). **Resources:** 26 new (1,914; two added at the final checkpoint for the Coptic dialogue dates). **Inventory:** §6.2 marks Oriental
 Orthodoxy built (11 tradition pages). **Review items added:** 1.17, 2.30, 4.16, 5.7, 6.19, 10.22 (206 items, 19
 release blockers).
+
+## NE3 Batch 4: The Church and the papacy (2026-12-12)
+
+Evidence, sources, verification, gaps and before-and-after wording: `docs/evidence/ne3-batch-4.md`. No topic changes
+status: every topic stays *Draft*, and nothing is reviewed. One new topic page: `marks-of-the-church` ("Why is the
+Church called one, holy, catholic and apostolic?"), planned in the inventory as `four-marks`.
+
+**Topics deepened:** `what-is-the-church` (ten paragraphs appended: the assembly at Sinai, Moses' delegated authority,
+the Davidic kingdom and the Twelve, Church and Kingdom, the images, visible and spiritual, the "invisible Church"
+objection, "Why the Catholic Church", living in the Church; the original nine paragraphs, including the abuse
+paragraphs, unchanged byte for byte), `what-does-catholic-mean` (Ignatius in context; Cyril; Vincent; other Christians;
+the Eastern Catholic Churches), `what-is-the-magisterium` (levels, responses, prudential judgment, limits),
+`apostolic-succession` (apostles and successors; fluid terms; Ignatius; more than ordinations; the traditions; no
+validity judgments), `peter-the-rock` (Isaiah 22 in its setting and the Jewish reading; Peter in Rome and the
+excavations; the first millennium from 1 Clement to Gregory; Cyprian and Stephen; the dialogue documents, not binding;
+10 Protestant arguments) and `papal-infallibility` (conditions; misconceptions; Honorius, John XXII, Liberius, with the
+Catholic explanations labelled as theological argument). Existing labels and anchors are kept.
+
+**Corrections:** the uncited "threefold ministry was recognized in the early second century" (now Ignatius and the
+historians' debate); the uncited "reliance on Rome to settle disputes" (now Irenaeus 3.3, Sardica and Cyprian).
+
+**Abuse material (final checkpoint, owner-authorized organization):** the four original paragraphs moved word for word
+to the new page `abuse-crisis` ("How should Catholics respond to the Church's abuse scandals?"), with "If you have
+been harmed" first and shown open; "What is the Church?" keeps the holiness-and-sin paragraph, every old anchor, three
+short paragraphs and an always-visible link. Safeguarding review 8.11 stays open (P0).
+
+**Scripture notes:** 38 more (220 in the app). **Resources:** 39 new (1,953; 11 at the final checkpoint). **Apologetics:** no new common objection
+(43); one new debate topic (`marks-of-the-church`; 40). **Review items added:** 1.18, 2.31, 6.20, 8.11, 10.23 (211
+items, 19 release blockers).
+
+**Final checkpoint corrections:** the Anglican and Lutheran sentences (Chicago–Lambeth; Porvoo); Peter in Rome and the
+excavations (Britannica; National Geographic; begun 1939); scholarly opinion on the rock (Britannica; the Zondervan
+Encyclopedia of the Bible); Moscow's participation meeting by meeting (OCA; the Chieti and Alexandria reports); John
+XXII's sermons (winter 1331–32) and retraction; the Revelation 21 note checked against the NABRE.
+
+**Gaps documented:** Cullmann's book could not be read (not cited); the Chieti and Alexandria PDFs (HTML versions
+used); no Aquinas 101 video on the Church.
+
+## NE3 Batch 5: Sacred Scripture and Tradition (2026-12-13)
+
+Evidence, sources, verification, gaps and before-and-after wording: `docs/evidence/ne3-batch-5.md`. No topic changes
+status: every topic stays *Draft*, and nothing is reviewed. One new topic page, authorized by the Batch 5 brief:
+`inerrancy` ("Can the Bible contain errors?").
+
+**Topics deepened:** `inspiration-of-scripture` (the Old Testament prophets, 2 Timothy 3:16 in context, 1 Clement 45,
+Dei Filius 2; a pointer to the new topic), `how-to-read-the-bible` (literal sense and literalism; the four senses on one
+event; Aquinas; Divino Afflante Spiritu and the PBC on historical method; few texts defined; the Jewish reading of the
+Old Testament; the liturgy and lectio divina), `what-is-the-bible` (genres; the Old Testament in its own right;
+Scripture in Israel's life; the liturgy; six paragraphs on the canon, from Israel's Scriptures to the canons of today),
+`what-is-sacred-tradition` (Israel; the New Testament vocabulary of handing on; Mark 7; traditions and Tradition; the
+early Church and the evidence Protestants cite; the Magisterium; development of doctrine and Newman; other traditions),
+`sola-scriptura` (the Westminster, Lutheran, Anglican and Baptist confessions; sola and solo; four questions; an Eastern
+Orthodox perspective) and `salvation-history` (now with the first two paragraphs open; Israel's worship; the prophets and
+wisdom; typology sorted into explicit and traditional; not a story of replacement). Existing labels and anchors are kept.
+
+**Corrections:** `catholic-bible-books` no longer states without qualification that the Septuagint "contained these
+books"; it now cites Schiffman and notes that scholars still discuss the first-century contents (two places).
+
+**Scripture notes:** 55 more (275 in the app). **Resources:** 25 new (1,978). **Apologetics:** two new common
+objections (45); debate topics unchanged (40), with an Eastern Orthodox perspective added to `sola-scriptura`.
+**Review items added:** 2.32, 6.21, 10.24 (214 items, 19 release blockers).
+
+**Check changes:** `check:depth` gains the Batch 5 assertions; `check:scripture` accepts chapter `0`, the USCCB's
+address for a book's introduction (used for the NABRE introductions to Tobit and Jonah).
+
+**Gaps documented:** the PBC 2014 study was read in Italian (no official English text on vatican.va); Britannica pages
+were read in a browser; the NABRE verse text of Psalm 19:5 was read in a browser only for the imagery, not quoted.
+
+## NE3 Batch 6: Salvation and Grace (2026-12-13)
+
+Evidence, sources, verification, gaps and before-and-after wording: `docs/evidence/ne3-batch-6.md`. No topic changes
+status: every topic stays *Draft*, and nothing is reviewed. No new page.
+
+**Topics deepened:** `how-are-we-saved` (a new first paragraph, "The heart of the Gospel", shown open; why we need saving;
+the Old Testament foundations and how the New Testament reads them; what Christ did; many images of salvation; the
+sacraments; assurance in the traditions; promises and warnings; hope, presumption and despair; eternal life; for your
+life), `what-is-grace` (Scripture; grace as gift, not quantity; cooperation; theosis; Augustine and Pelagius; Orange;
+predestination; the Thomist and Molinist schools; a new debate section with Protestant and Eastern Orthodox
+perspectives), `faith-and-works` (the Protestant reading first; works of the law; James; Ephesians 2:8–10 with
+Chrysostom; merit, with Augustine on God crowning his own gifts; judgment and works; Anglican and Methodist texts in the
+Protestant perspective), `original-sin` (human goodness and dignity; reading Genesis 3; doctrine and interpretation;
+how Christians differ), `salvation-of-non-christians` (the history of "outside the Church there is no salvation" from
+Cyprian to Dominus Iesus) and `what-is-sin` (three theological paragraphs; presentation unchanged, under pastoral
+review). Existing labels and anchors are kept.
+
+**Scripture notes:** 56 more (331 in the app). **Resources:** 18 new (1,996). **Apologetics:** common objections
+unchanged (45); debate topics 41 (a debate section on `what-is-grace`). **Review items added:** 1.19, 2.33, 6.22, 7.15,
+10.25 (219 items, 19 release blockers).
+
+**Check changes:** `check:depth` gains the Batch 6 assertions.
+
+**Gaps documented:** the Joint Declaration PDF could not be read as text, so only paragraphs verified in earlier batches
+are used; the canons of Orange and the 1949 Holy Office letter could not be opened and are described only through the
+Catholic Encyclopedia, the Catechism and Lumen Gentium's note; denominational tradition pages do not exist, so
+Reformed, Lutheran, Methodist and Anglican views sit inside the Protestant perspective, labelled by confession.

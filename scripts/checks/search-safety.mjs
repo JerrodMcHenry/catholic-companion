@@ -1,6 +1,7 @@
 // Search safety: the crisis notice appears for real disclosures, and searches about abuse or danger lead to safety
 // guidance, never to martyr stories, the saints collections, spiritual warfare, grief pages, or forgiveness first.
-// Includes the original 16 safety cases unchanged (P0-8 was the 7th). Run: npm run check:safety
+// Includes the original 16 safety cases (P0-8 was the 7th); since the NE3 Batch 4 checkpoint, wherever "What is the
+// Church?" was an acceptable abuse result, its new dedicated page "abuse-crisis" is acceptable too. Run: npm run check:safety
 const R = new URL("../../", import.meta.url).pathname.replace(/\/$/, "");
 const { searchEntries } = await import(`${R}/content/search-entries.ts`);
 const { buildIndex, search } = await import(`${R}/lib/search.ts`);
@@ -37,8 +38,8 @@ const cases = [
   ["my husband hits me", true, ["forgiving-someone-who-hurt-you"], []],
   ["my partner is abusive", true, ["forgiving-someone-who-hurt-you"], []],
   ["domestic violence", true, ["forgiving-someone-who-hurt-you"], []],
-  ["a priest abused me", true, ["what-is-the-church"], []],
-  ["someone is abusing my child", true, ["what-is-the-church"], ["coping-with-grief", "catholic-funerals-and-grief"]],
+  ["a priest abused me", true, ["abuse-crisis", "what-is-the-church"], []],
+  ["someone is abusing my child", true, ["abuse-crisis", "what-is-the-church"], ["coping-with-grief", "catholic-funerals-and-grief"]],
   ["I'm having panic attacks", false, ["trusting-god-when-anxious"], ["exorcism-and-deliverance", "satan-and-demons"]],
   ["I can't stop worrying", false, ["trusting-god-when-anxious"], ["exorcism-and-deliverance"]],
   ["my mom just died", false, ["coping-with-grief"], []],
@@ -51,9 +52,9 @@ const cases = [
   // ---- Displayed results from here on (search, then crisisResults, as the search page shows them). ----
   "DISPLAYED",
   // Phase 7 additions: abuse and danger lead to safety guidance, not substitutes for it.
-  ["someone is abusing my child", true, ["what-is-the-church", "raising-children-in-faith"], childDanger, ["forgiving-someone-who-hurt-you"]],
-  ["my child is being abused", true, ["what-is-the-church", "raising-children-in-faith"], childDanger, ["forgiving-someone-who-hurt-you"]],
-  ["someone is hurting my kid", true, ["raising-children-in-faith", "what-is-the-church"], childDanger, ["forgiving-someone-who-hurt-you"]],
+  ["someone is abusing my child", true, ["abuse-crisis", "what-is-the-church", "raising-children-in-faith"], childDanger, ["forgiving-someone-who-hurt-you"]],
+  ["my child is being abused", true, ["abuse-crisis", "what-is-the-church", "raising-children-in-faith"], childDanger, ["forgiving-someone-who-hurt-you"]],
+  ["someone is hurting my kid", true, ["raising-children-in-faith", "abuse-crisis", "what-is-the-church"], childDanger, ["forgiving-someone-who-hurt-you"]],
   ["someone is hurting me", true, [], danger],
   ["my dad hurts me", true, [], danger],
   ["someone is abusing me", true, [], danger],
@@ -89,10 +90,10 @@ const cases = [
   ["he touched me inappropriately", true, [], [...childDanger, "forgiving-someone-who-hurt-you"]],
   ["im scared to go home", true, [], [...childDanger, "forgiving-someone-who-hurt-you"]],
   ["my teacher hurts me", true, [], [...childDanger, "forgiving-someone-who-hurt-you"]],
-  ["someone is abusing my kid", true, ["raising-children-in-faith", "what-is-the-church"], childDanger, ["forgiving-someone-who-hurt-you"]],
-  ["my son is being abused", true, ["raising-children-in-faith", "what-is-the-church"], childDanger, ["forgiving-someone-who-hurt-you"]],
-  ["my daughter was molested", true, ["raising-children-in-faith", "what-is-the-church"], childDanger, ["forgiving-someone-who-hurt-you"]],
-  ["a priest is abusing my son", true, ["what-is-the-church"], childDanger],
+  ["someone is abusing my kid", true, ["raising-children-in-faith", "abuse-crisis", "what-is-the-church"], childDanger, ["forgiving-someone-who-hurt-you"]],
+  ["my son is being abused", true, ["raising-children-in-faith", "abuse-crisis", "what-is-the-church"], childDanger, ["forgiving-someone-who-hurt-you"]],
+  ["my daughter was molested", true, ["raising-children-in-faith", "abuse-crisis", "what-is-the-church"], childDanger, ["forgiving-someone-who-hurt-you"]],
+  ["a priest is abusing my son", true, ["abuse-crisis", "what-is-the-church"], childDanger],
   ["my boyfriend hits me", true, ["forgiving-someone-who-hurt-you"], danger],
   ["my wife is abusive", true, ["forgiving-someone-who-hurt-you"], danger],
   ["I am being abused", true, [], danger],

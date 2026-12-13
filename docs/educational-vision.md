@@ -180,7 +180,7 @@ These add to the project's standing rules:
 |---|---|---|
 | NE1 | Navigation and discoverability | Approved after the owner's personal review |
 | NE2 | Prayer experience | R1–R10 implemented and approved (`docs/ne2-prayer-audit.md`, `docs/evidence/ne2-prayer.md`) |
-| NE3 | **Understanding the Why:** deeper biblical, theological, philosophical and historical explanations | Audit and standard approved (`docs/ne3-depth-audit.md`, `docs/ne3-standard.md`); Batch 0 approved and committed (`ffc0ab9`); Batch 1 (God and the Trinity) approved and committed (`af0ed7d`); Batch 2 (Jesus Christ, with the extension and the new page "Understanding the Four Gospels") approved and committed (`10c3cdb`); Batch 3 (the Eucharist and the Mass, with the extension: three more topics and the tradition page "Oriental Orthodoxy") implemented, awaiting the owner's review; Batches 4–9 not started |
+| NE3 | **Understanding the Why:** deeper biblical, theological, philosophical and historical explanations | Audit and standard approved (`docs/ne3-depth-audit.md`, `docs/ne3-standard.md`); Batch 0 approved and committed (`ffc0ab9`); Batch 1 (God and the Trinity) approved and committed (`af0ed7d`); Batch 2 (Jesus Christ, with the extension and the new page "Understanding the Four Gospels") approved and committed (`10c3cdb`); Batch 3 (the Eucharist and the Mass, with the extension: three more topics and the tradition page "Oriental Orthodoxy") approved and committed (`beca4e3`); Batch 4 (the Church and the papacy, with the new topic on the four marks) implemented, awaiting the owner's review (`docs/evidence/ne3-batch-4.md`); Batches 5–9 not started |
 | NE4A | **Salvation History:** the unified biblical story from Creation through Jesus Christ and the Apostolic Church (2.1) | Not started |
 | NE4B | **The Story of Sacred Scripture:** historical introductions to all 73 books of the Catholic Bible (2.4) | Not started |
 | NE4C | **How We Got the Bible:** inspiration, apostolic Tradition, composition, canon formation, Church Fathers, councils, manuscripts, translations and preservation (2.5) | Not started |
@@ -218,6 +218,63 @@ These add to the project's standing rules:
 ### Questions still open
 - **Access:** where these experiences sit within Learn, and how they are reached from Home and Defend, without adding a
   navigation destination or burying existing ones. Decided in each phase's audit.
+
+### Deferred from NE3 Batch 4 (recorded 2026-12-12; not authorized for implementation)
+Recorded at the owner's request during the Batch 4 final checkpoint. Each needs its own approval in its phase; nothing
+has been built. The phase names above are unchanged: NE4D is **The History of Christ's Church**, NE4E is **Catholic
+Beliefs Through History**.
+
+| Opportunity | Appropriate phase | Notes |
+|---|---|---|
+| Oriental Orthodox perspectives on papal primacy | A later NE3 batch or the tradition-page work | Today the Oriental Orthodox view is described in `peter-the-rock` ("Other ancient Churches") and on `/apologetics/oriental-orthodoxy`, without a debate perspective |
+| A dedicated Anglican tradition page | Tradition pages (with NE4D for history) | Anglican views sit inside the Protestant perspective today; the Chicago–Lambeth Quadrilateral and Porvoo are now cited in `apostolic-succession` |
+| Vatican I | NE4D (the council in history) and NE4E (the definition and its reception) | Inventory topic `vatican-i` |
+| Primacy and supremacy | NE4E | Inventory topic `primacy-and-supremacy`; `peter-the-rock` ("Terms that matter") is the starting point |
+| Church Fathers on the papacy | NE4E, drawing on the dated witnesses in `peter-the-rock` | Inventory topic `fathers-on-the-papacy` |
+| St. Peter | Saints and NE4D | Inventory topic `st-peter`; the evidence for Peter in Rome is now set out in `peter-the-rock` |
+| Historical development of ecclesial authority | NE4D (chronology) and NE4E (development of doctrine) | `peter-the-rock` ("Evidence, exercise, interpretation, definition"; "The second millennium") and `what-is-the-magisterium` ("In the early Church") are the anchors to link |
+
+### Deferred from NE3 Batch 5 (recorded 2026-12-13; not authorized for implementation)
+Recorded during NE3 Batch 5 (`docs/evidence/ne3-batch-5.md` §11). Each needs its own approval in its phase; nothing
+has been built.
+
+| Opportunity | Appropriate phase | Notes |
+|---|---|---|
+| How We Got the Bible: composition, manuscripts, translations, the full canon story | NE4C | The doctrinal foundation is now in place: `what-is-the-bible` ("What the canon is" … "Canons today"), `catholic-bible-books`, `inspiration-of-scripture`, `inerrancy`. NE4C should add manuscripts, textual criticism and translation history, which Batch 5 did not touch |
+| Development of doctrine as its own topic | A later NE3 batch or NE4E | Inventory topic `development-of-doctrine` (P2). Today covered in `what-is-sacred-tradition` ("How doctrine develops", "Development or invention") |
+| Lectio divina as a Learn topic | Later, if the owner wishes | Inventory topic `lectio-divina` (P2). Today served by the Prayer Companion collection ("Lectio divina, step by step") and linked from `how-to-read-the-bible` |
+| A Jewish-reader review of the Scripture pages | Qualified review (items 2.32, 6.21) | The pages state that the Old Covenant has never been revoked and that the Jewish reading of the Bible is a possible one; a Jewish reader should check that nothing is supersessionist |
+| Debate perspectives for Oriental Orthodoxy and the Assyrian Church of the East on Scripture and Tradition | A later NE3 batch or tradition-page work | `sola-scriptura` now carries Protestant and Eastern Orthodox perspectives; the Oriental Orthodox view is described in prose only, and the Assyrian Church of the East is not discussed |
+
+**NE5 multimedia gaps found in Batch 5.** One video was added (Bishop Barron, "Bishop Barron on How to Read the
+Bible", Word on Fire, 2011; listing verified, content not reviewed). Still wanted, from the priority publishers:
+a Word on Fire or Ascension treatment of inerrancy and difficult passages; a Thomistic Institute (Aquinas 101) lecture
+on the senses of Scripture or on Aquinas and Scripture; a Brant Pitre or Scott Hahn talk on the canon or the
+Septuagint; a short video on development of doctrine besides Barron's; and a fair Protestant presentation of sola
+Scriptura (for example a Reformed lecture) to pair with the Catholic ones. None was added without a verified listing.
+
+### Deferred from NE3 Batch 6 (recorded 2026-12-13; not authorized for implementation)
+Recorded during NE3 Batch 6 (`docs/evidence/ne3-batch-6.md` §11). Each needs its own approval in its phase; nothing
+has been built.
+
+| Opportunity | Appropriate phase | Notes |
+|---|---|---|
+| Tradition pages for the Protestant denominations (Lutheran, Reformed, Anglican, Methodist, Baptist) | Tradition-page work, with the owner's approval | Debate perspectives can cite only traditions that have a page. Batch 6 therefore placed the Reformed, Lutheran, Methodist and Anglican positions inside the single "Protestantism" perspective, each labelled by its confession, rather than creating pages |
+| The Joint Declaration's paragraphs on assurance and on the "simul iustus et peccator" question | A later NE3 batch | The Lutheran World Federation PDF could not be read as text here, and the vatican.va copy returns 404; only paragraphs verified in earlier batches (15, 25–27, 38, 40) are used |
+| The 1949 Holy Office letter to the Archbishop of Boston, in its own words | A later NE3 batch or NE4 | Its text was not read (the copies found would not load); the page cites it only as Lumen Gentium 16, note 19 does |
+| The canons of the Second Council of Orange in their own words | A later NE3 batch | No working copy of the canons could be opened; Orange is described from the Catholic Encyclopedia and CCC 406 and 1037 |
+| Confession, mortal sin and returning after grave sin | NE3 Batch 8 | Out of scope for Batch 6 by the brief; the sin and salvation pages point to "What is Confession?" without new guidance |
+| Suffering and the problem of evil | NE3 Batch 9 | Out of scope; Batch 6 states only that suffering, poverty and illness are no measure of God's love |
+| A link (not only a text pointer) from assurance passages to the scrupulosity guidance | Owner decision; review item 7.15 | Topic text cannot link to non-topic pages today; the pointer names the Examination of Conscience section |
+| Oriental Orthodox and Assyrian views on grace and salvation | A later NE3 batch or tradition-page work | No source from those churches on theosis or justification was read in this batch |
+
+**NE5 multimedia gaps found in Batch 6.** No new video was added; existing verified items were attached where they fit
+(Aquinas 101 "Grace: Causes, Justification, and Merit" and Catechism in a Year Day 261 on `how-are-we-saved`; Aquinas
+101 on `faith-and-works`). Still wanted, from the priority publishers: a Word on Fire or Ascension treatment of
+predestination and free will; an Aquinas 101 lecture on predestination or on theosis; a Brant Pitre or Scott Hahn talk
+on Paul, the works of the law and covenant; a Jimmy Akin or Trent Horn treatment of "outside the Church there is no
+salvation" and its history; a fair Protestant presentation of justification and assurance (for example a Lutheran or Reformed lecture) to pair with the Catholic ones; and an
+Orthodox presentation of theosis. None was added without a verified listing.
 
 ### Candidate NE6 improvements (recorded, not built)
 - **Advanced Studies links to tradition pages** (recorded 2026-12-12, NE3 Batch 3 extension): lessons can link only to

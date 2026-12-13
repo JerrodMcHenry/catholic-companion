@@ -588,7 +588,7 @@ export function searchEntries(): SearchEntry[] {
     "/spiritual-journeys", // Nor are seasonal journeys.
   ]);
   const grief = new Set(["coping-with-grief", "catholic-funerals-and-grief", "what-happens-when-we-die"].map((s) => `/topic/${s}`));
-  const abuseHelp = new Set(["what-is-the-church", "raising-children-in-faith"].map((s) => `/topic/${s}`));
+  const abuseHelp = new Set(["abuse-crisis", "what-is-the-church", "raising-children-in-faith"].map((s) => `/topic/${s}`));
   const safetyOf = (href: string): SearchEntry["safety"] => {
     const base = href.split("#")[0];
     if (avoid.has(base)) return "avoid-in-crisis";

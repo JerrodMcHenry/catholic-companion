@@ -194,6 +194,131 @@ ok(Boolean(OO?.overview?.length) && ["Armenian", "Coptic", "Ethiopian", "Eritrea
 ok(/They reject the label “Monophysite” as inaccurate/.test(OO.overview.join(" ")) && /have not restored full communion/.test(OO.overview.join(" ")) && /distinct from the Eastern Orthodox Churches/.test(OO.overview.join(" ")), "oriental-orthodoxy: no Monophysite label, no claim of full communion, not confused with Eastern Orthodoxy");
 ok(!/spotless Victim but also learn to offer themselves/.test(site), "GIRM 79 is quoted in the USCCB edition the site cites");
 
+// Batch 4 (the Church and the papacy). Sources: docs/evidence/ne3-batch-4.md.
+// The abuse material (owner-authorized reorganization, NE3 Batch 4 final checkpoint). The four original paragraphs of
+// "What is the Church?" on the abuse crisis, accountability, help and reporting, and the Church's holiness and its
+// members' conduct, as they were at beca4e3, now open the dedicated page word for word, with "If you have been harmed"
+// first and shown open. The overview keeps its presentation (no `core`, no Scripture notes), keeps every old anchor
+// and "The Church's claims and its members' conduct" word for word, and links to the dedicated page where it is
+// always visible (checked in the built pages below).
+const { createHash } = await import("node:crypto");
+const sha = (t) => createHash("sha256").update(t).digest("hex");
+const ORIGINAL = { crisis: "4f66d96046dc25ee795a3d10aacff5cb86b97f4de1911db1c05f7eded09f2ee3", accountability: "59a2dde2fcf4dcccba0fcd3cdc710591be0fe8676951de8ea4c5631877351d40", harmed: "4477fe7cf53bfef41c120c7723740632e34f5948dc13871de78c44a2f1962535", claims: "02be898a73f72a3c789fc63206522987f3bf8a158cfe9d1d873e5791c4c7cb5b" };
+const REPORTING = ["usccb-how-to-report-abuse", "usccb-victim-assistance", "catholic-bishop-abuse-reporting"];
+const abuse = topic("abuse-crisis");
+const church = topic("what-is-the-church");
+ok(abuse && JSON.stringify((abuse.explanation ?? []).slice(0, 4).map(sha)) === JSON.stringify([ORIGINAL.harmed, ORIGINAL.crisis, ORIGINAL.accountability, ORIGINAL.claims]), "abuse-crisis: the four original abuse paragraphs open the page word for word, help and reporting first");
+ok(abuse?.core === 1 && !abuse.support, "abuse-crisis: \"If you have been harmed\" is shown open, not only under Learn more");
+ok(REPORTING.every((id) => (abuse?.resources ?? []).includes(id)) && ["vos-estis-lux-mundi", "letter-to-the-people-of-god"].every((id) => abuse.teaching.documents.includes(id)), "abuse-crisis: the reporting resources and documents are kept");
+ok(/If you have been harmed, or someone is in danger, start with the first paragraph below/.test(abuse?.summary ?? ""), "abuse-crisis: the short answer points to help first");
+ok(church.core === undefined && !(church.teaching.scripture ?? []).some((r) => r.note), "what-is-the-church: presentation unchanged (no core, no Scripture notes)");
+ok((church.explanation ?? []).map(sha).includes(ORIGINAL.claims), "what-is-the-church: \"The Church's claims and its members' conduct\" is kept word for word");
+ok(REPORTING.every((id) => (church.resources ?? []).includes(id)) && ["vos-estis-lux-mundi", "letter-to-the-people-of-god"].every((id) => church.teaching.documents.includes(id)), "what-is-the-church: the reporting resources and documents are kept");
+ok(church.related[0] === "abuse-crisis" && (topic("marks-of-the-church").related ?? []).includes("abuse-crisis"), "the dedicated page is the first related topic of the overview and is linked from the marks page");
+ok(/is the first thing on “How should Catholics respond to the Church's abuse scandals\?”/.test(all("what-is-the-church")) && /Justice for survivors, accountability and lasting reform are owed/.test(all("what-is-the-church")) && /That belief is no excuse for abuse or for protecting abusers/.test(all("what-is-the-church")), "what-is-the-church: sin, failure, justice and accountability are acknowledged, and help is one step away");
+ok(C.topics.length && (await import(`${R}/content/topics/index.ts`)).commonArguments.flatMap((g) => g.items).some((x) => x.slug === "abuse-crisis"), "Apologetics: the cover-up objection leads to the dedicated page");
+const BATCH4 = ["marks-of-the-church", "what-does-catholic-mean", "what-is-the-magisterium", "apostolic-succession", "peter-the-rock", "papal-infallibility"];
+for (const slug of BATCH4) ok((topic(slug)?.teaching.scripture ?? []).every((r) => r.note), `${slug}: every Scripture reference has a note`);
+const KEEP4 = {
+  "what-is-the-church": ["the-abuse-crisis", "accountability-and-repentance", "if-you-have-been-harmed", "the-churchs-claims-and-its-members-conduct", "a-personal-relationship-and-the-church"],
+  "what-is-the-magisterium": ["who", "a-servant-of-the-word", "why", "different-levels", "scripture-tradition-magisterium"],
+  "apostolic-succession": ["in-the-new-testament", "why-it-matters", "early-witnesses", "succession-and-teaching-go-together", "registers-of-bishops"],
+  "peter-the-rock": ["the-key-passages", "the-keys", "what-is-explicit-and-what-is-inferred", "peter-among-the-apostles", "successors", "the-orthodox-view"],
+  "papal-infallibility": ["the-definition", "what-it-is-not", "part-of-a-larger-gift", "examples", "scripture", "other-christians"],
+};
+for (const [slug, ids] of Object.entries(KEEP4)) { const have = E.explanationAnchors(topic(slug).explanation ?? []); for (const id of ids) ok(have.includes(id), `${slug}#${id}: an anchor from before Batch 4 is kept`); }
+for (const slug of ["what-does-catholic-mean", "what-is-the-magisterium", "apostolic-succession", "peter-the-rock", "papal-infallibility"]) ok(topic(slug).core === C.topics.find((t) => t.slug === slug).core && [4, 3, 2, 2, 2][["what-does-catholic-mean", "what-is-the-magisterium", "apostolic-succession", "peter-the-rock", "papal-infallibility"].indexOf(slug)] === topic(slug).core, `${slug}: the paragraphs shown open before Batch 4 stay open`);
+const CH = all("what-is-the-church");
+ok(["The assembly at Sinai: ", "Moses shares his authority: ", "Priests, kings and the Twelve: ", "The Church and the Kingdom: ", "What Jesus gave his community: ", "Body, people, temple and bride: ", "Visible and spiritual: ", "Is the true Church invisible: ", "Why the Catholic Church: ", "Living in the Church: "].every((l) => CH.includes(l)), "what-is-the-church: Israel, the Kingdom, the images, the visible Church and the Catholic claim are covered");
+ok(/not a people that replaces Israel/.test(CH) && /a pattern, not a proof/.test(CH) && /are not simply the same thing/.test(CH), "what-is-the-church: Israel is not replaced; Old Testament patterns are not proofs; Church and Kingdom are distinguished");
+const MK = all("marks-of-the-church");
+ok(["One: ", "Division without denial: ", "Subsists in: ", "Holy: ", "Holiness and sin: ", "Catholic: ", "Apostolic: ", "Why the four belong together: ", "How other Christians read the Creed: ", "Living the marks: "].every((l) => MK.includes(l)), "marks-of-the-church: each mark, the divisions, subsists in, the other Christians and the four together are covered");
+ok(/does not deny that other Christians believe in Christ/.test(MK) && /never excuses them/.test(MK) && /How should Catholics respond to the Church's abuse scandals\?/.test(MK) && /the Church does not teach that Israel has been discarded/.test(MK), "marks-of-the-church: faith outside the Church is acknowledged; abuse is not minimized and points to the overview; Israel is respected");
+ok(/Ignatius in context: /.test(all("what-does-catholic-mean")) && /not using the name of a denomination/.test(all("what-does-catholic-mean")), "what-does-catholic-mean: Ignatius is read in context, and the term is distinguished from the name");
+const MG = all("what-is-the-magisterium");
+ok(["Extraordinary and ordinary: ", "Three kinds of response: ", "Prudential judgment: ", "Limits: ", "In the early Church: "].every((l) => MG.includes(l)) && /might not be free from all deficiencies/.test(MG), "what-is-the-magisterium: levels of teaching, prudential judgment and limits are explained");
+const AS = all("apostolic-succession");
+ok(["Apostles and successors: ", "Matthias: ", "Presbyters and overseers: ", "Timothy and Titus: ", "One bishop in each church: ", "More than a chain of ordinations: ", "How Christians differ: "].every((l) => AS.includes(l)) && /describe the same people/.test(AS) && /this page makes none/.test(AS), "apostolic-succession: fluid terms, the unique apostles, more than ordinations, other Christians, no new validity judgments");
+ok(!/threefold ministry was recognized in the early second century/.test(JSON.stringify(topic("apostolic-succession"))), "apostolic-succession: the unsourced claim about the threefold ministry is replaced by the evidence of Ignatius");
+ok(!/Most historians accept|Many interpreters, Protestant as well as Catholic|No early tradition places|no early tradition places|no longer takes part/.test(JSON.stringify(topic("peter-the-rock"))) && !/the day before his death|late in his reign/.test(JSON.stringify(topic("papal-infallibility"))) && !/regard the historic episcopate as part of the Church's order/.test(all("apostolic-succession")), "Batch 4 checkpoint: the unsupported generalisations are replaced");
+ok(/begun in 1939/.test(all("peter-the-rock")) && /At Chieti \(2016\) every Orthodox Church except the Patriarchate of Bulgaria/.test(all("peter-the-rock")) && /winter of 1331–32/.test(all("papal-infallibility")) && /Porvoo/.test(all("apostolic-succession")) && /Chicago–Lambeth Quadrilateral/.test(all("apostolic-succession")), "Batch 4 checkpoint: the verified wording is in place");
+const PR = all("peter-the-rock");
+ok(["Isaiah 22 in its setting: ", "Jewish readings: ", "From Isaiah to Matthew: ", "Rock in Aramaic and Greek: ", "Peter's failures: ", "Peter in Acts: ", "Peter in Rome: ", "The excavations: ", "A cumulative case: ", "Rome in the first centuries: ", "Cyprian and Stephen: ", "Leo and Chalcedon: ", "Gregory and the universal bishop: ", "The second millennium: ", "Evidence, exercise, interpretation, definition: ", "Terms that matter: ", "Dialogue documents: ", "Other ancient Churches: "].every((l) => PR.includes(l)), "peter-the-rock: Isaiah 22, Peter in Rome, the early testimony, the history and the dialogues are covered");
+ok(/not a prediction of the papacy/.test(PR) && /does not settle the question of the papacy either way/.test(PR) && /They are not binding doctrine for either side/.test(PR) && /was not exercised in the same way in every century/.test(PR), "peter-the-rock: no prophecy of the papacy, no word-study proof, dialogue texts are not doctrine, no uniform exercise claimed");
+ok((topic("peter-the-rock").debate?.perspectives.find((p) => p.tradition === "protestantism")?.arguments ?? []).length >= 10, "peter-the-rock: the common Protestant objections are answered");
+const PI = all("papal-infallibility");
+ok(["The conditions: ", "Not impeccability: ", "Common misunderstandings: ", "Honorius: ", "How Catholics answer the case of Honorius: ", "John XXII: ", "Liberius: ", "Teaching and explanation: "].every((l) => PI.includes(l)) && /These explanations are theological arguments, not definitions of the Church\./.test(PI), "papal-infallibility: conditions, misconceptions and the hard cases, with apologetic explanation kept distinct");
+ok(!/reliance on Rome to settle disputes/.test(JSON.stringify(topic("papal-infallibility"))), "papal-infallibility: the uncited claim about reliance on Rome is replaced by cited examples");
+
+// Batch 5 (Sacred Scripture and Tradition). Sources: docs/evidence/ne3-batch-5.md.
+const BATCH5 = ["inerrancy", "inspiration-of-scripture", "how-to-read-the-bible", "what-is-the-bible", "what-is-sacred-tradition", "sola-scriptura", "salvation-history"];
+for (const slug of BATCH5) ok((topic(slug)?.teaching.scripture ?? []).every((r) => r.note), `${slug}: every Scripture reference has a note`);
+const KEEP5 = {
+  "what-is-sacred-tradition": ["one-source-two-ways-of-handing-it-on", "early-witnesses", "where-other-christians-differ"],
+  "sola-scriptura": ["common-ground", "the-canon-question", "faith-before-the-new-testament-was-complete", "the-churchs-role", "reading-2-timothy-3-in-context", "the-bereans"],
+  "what-is-the-bible": ["gods-word-in-human-words", "two-testaments", "the-gospels", "scripture-and-tradition", "for-everyone"],
+  "inspiration-of-scripture": ["god-and-human-authors-together", "not-dictation", "in-scripture-itself", "without-error", "living-and-active", "apparent-errors-and-contradictions"],
+  "how-to-read-the-bible": ["the-human-authors-meaning", "three-guides-from-the-church", "the-senses-of-scripture", "not-alone", "pray-it"],
+  "salvation-history": ["creation-and-the-fall", "covenants", "the-prophets-and-a-new-covenant", "jesus-christ", "death-resurrection-pentecost-and-the-church", "the-end-of-the-story", "how-the-testaments-fit-together", "where-salvation-fits"],
+  "catholic-bible-books": ["what-catholics-believe", "early-witnesses", "the-early-doubts-honestly-told", "where-protestants-differ", "why-it-matters", "before-trent"],
+};
+for (const [slug, ids] of Object.entries(KEEP5)) { const have = E.explanationAnchors(topic(slug).explanation ?? []); for (const id of ids) ok(have.includes(id), `${slug}#${id}: an anchor from before Batch 5 is kept`); }
+for (const [slug, core] of [["what-is-sacred-tradition", 2], ["sola-scriptura", 2], ["what-is-the-bible", 2], ["inspiration-of-scripture", 3], ["how-to-read-the-bible", 2], ["salvation-history", 2], ["inerrancy", 2]]) ok(topic(slug)?.core === core, `${slug}: ${core} paragraphs shown open`);
+const IN = all("inerrancy");
+ok(topic("inerrancy")?.category === "bible" && topic("inerrancy")?.question === "Can the Bible contain errors?", "inerrancy: the authorized topic exists in the Bible category");
+ok(["What the Church teaches: ", "Why the kind of writing matters: ", "The wording of Dei Verbum 11: ", "How far it reaches: ", "Not dictation: ", "Science and nature: ", "History and the Gospels: ", "Kinds of writing: ", "Hard passages: ", "Copies and translations: ", "Other Christians: "].every((l) => IN.includes(l)), "inerrancy: teaching, genre, the wording of Dei Verbum 11, dictation, science, history, genre, hard passages and other Christians are covered");
+ok(/not an official declaration of the Church's Magisterium/.test(IN) && /remains a theological discussion/.test(IN) && /This is the Church's doctrine/.test(IN), "inerrancy: doctrine is distinguished from a study document and from theological discussion");
+const HR = all("how-to-read-the-bible");
+ok(["The literal sense is not literalism: ", "One event, four senses: ", "Responsible, not arbitrary: ", "Scholarship and faith: ", "Few verses are defined: ", "Reading the Old Testament: ", "With the Church's prayer: "].every((l) => HR.includes(l)) && /indispensable method/.test(HR) && /a possible one/.test(HR), "how-to-read-the-bible: literal sense, senses, scholarship, defined texts and the Jewish reading are covered");
+const WB = all("what-is-the-bible");
+ok(["A library of many kinds: ", "The Old Testament in its own right: ", "Scripture in Israel's life: ", "In the liturgy and in prayer: ", "What the canon is: ", "How Israel's Scriptures were gathered: ", "How the New Testament was recognized: ", "Councils and popes: ", "Not Nicaea: ", "Canons today: "].every((l) => WB.includes(l)), "what-is-the-bible: genres, Israel, liturgy and the history of the canon are covered");
+ok(/no evidence at all/.test(WB) && /not ecumenical councils/.test(WB) && /None of its twenty canons/.test(WB) && /Peshitta/.test(WB) && /First Book of Enoch/.test(WB) && /never been revoked/.test(WB), "what-is-the-bible: no Jamnia or Nicaea myth, regional councils labelled, canons not uniform, the Old Covenant not revoked");
+ok(!/Septuagint, which contained these books/.test(JSON.stringify(topic("catholic-bible-books"))), "catholic-bible-books: the unhedged claim about the Septuagint's contents is replaced");
+const TR = all("what-is-sacred-tradition");
+ok(["In the Old Testament: ", "Handing on, in the New Testament: ", "Jesus and the tradition of the elders: ", "Not every old practice is apostolic: ", "In the early Church: ", "Evidence Protestants cite: ", "Scripture, Tradition and the Magisterium: ", "How doctrine develops: ", "Development or invention: ", "Other traditions: "].every((l) => TR.includes(l)), "what-is-sacred-tradition: Israel, the New Testament, Mark 7, traditions, the Fathers, the Magisterium and development are covered");
+ok(/not the same thing as the apostolic Tradition/.test(TR) && /not defined Church teaching/.test(TR) && /not a source of new revelation/.test(TR) && /Papias had misunderstood/.test(TR), "what-is-sacred-tradition: Jewish tradition is not equated with apostolic Tradition; Newman is theology; the Magisterium is not a source; difficult evidence is included");
+const SS = all("sola-scriptura");
+ok(["What the Reformers meant: ", "Sola, not solo: ", "Scripture's own claims: ", "Inspiration and authority: ", "Who interprets: ", "Tradition and the word: "].every((l) => SS.includes(l)) && /not something one verse settles/.test(SS), "sola-scriptura: the confessions, sola and solo, and the main questions are covered, with no single-verse proof");
+ok(["protestantism", "eastern-orthodoxy"].every((x) => (topic("sola-scriptura").debate?.perspectives ?? []).some((p) => p.tradition === x)) && ["westminster-confession", "formula-of-concord", "anglican-articles-of-religion", "second-london-confession", "baptist-faith-message"].every((id) => topic("sola-scriptura").debate.perspectives[0].sources.includes(id)), "sola-scriptura: Protestant confessions and the Orthodox view are cited from their own sources");
+const SH = all("salvation-history");
+ok(["Israel's worship remembers: ", "The prophets and the wisdom books: ", "Figures of Christ, sorted: ", "Not a story of replacement: "].every((l) => SH.includes(l)) && /Explicit in the New Testament/.test(SH) && /Traditional readings developed later/.test(SH), "salvation-history: liturgy, prophets, wisdom, labelled typology and no replacement theology");
+
+// Batch 6 (Salvation and Grace). Sources: docs/evidence/ne3-batch-6.md. "What is sin?" stays on the KEEP list (no
+// `core`, no Scripture notes); only theological paragraphs were added there, under pastoral review.
+const BATCH6 = ["how-are-we-saved", "what-is-grace", "faith-and-works", "original-sin", "salvation-of-non-christians"];
+for (const slug of BATCH6) ok((topic(slug)?.teaching.scripture ?? []).every((r) => r.note), `${slug}: every Scripture reference has a note`);
+const KEEP6 = {
+  "how-are-we-saved": ["gods-initiative", "through-christ", "more-than-a-verdict", "a-response-of-love", "where-protestants-differ-among-themselves", "reading-the-key-passages", "confidence-without-presumption"],
+  "what-is-grace": ["gods-own-life", "kinds-of-grace", "always-first", "the-state-of-grace", "merit-is-grace-too"],
+  "faith-and-works": ["not-by-works", "faith-working-through-love", "paul-and-james", "what-trent-condemned", "growth-and-merit", "common-ground", "an-early-witness"],
+  "original-sin": ["the-first-sin", "passed-on-to-all", "not-personal-guilt", "the-remedy", "settled-teaching-and-open-questions", "the-beginning", "what-genesis-teaches", "adam-and-christ", "contracted-not-committed", "effects-of-the-fall"],
+  "salvation-of-non-christians": ["all-salvation-comes-through-christ", "those-who-do-not-know", "still-by-grace", "mission-remains"],
+  "what-is-sin": ["what-sin-is", "against-god", "kinds-of-sin", "sin-is-never-only-private", "mercy"],
+};
+for (const [slug, ids] of Object.entries(KEEP6)) { const have = E.explanationAnchors(topic(slug).explanation ?? []); for (const id of ids) ok(have.includes(id), `${slug}#${id}: an anchor from before Batch 6 is kept`); }
+for (const [slug, core] of [["how-are-we-saved", 5], ["what-is-grace", 3], ["faith-and-works", 2], ["original-sin", 4], ["salvation-of-non-christians", 3]]) ok(topic(slug)?.core === core, `${slug}: ${core} paragraphs shown open`);
+ok(/^The heart of the Gospel: salvation begins with God's love/.test(topic("how-are-we-saved")?.explanation[0] ?? ""), "how-are-we-saved: the Gospel of God's love comes first and is shown open");
+const HS = all("how-are-we-saved");
+ok(["Why we need saving: ", "Prepared in Israel: ", "Promises of a new heart: ", "How the New Testament reads them: ", "What Christ did: ", "Many images, one mystery: ", "Through the sacraments: ", "Assurance and the traditions: ", "Promises and warnings together: ", "Hope, presumption and despair: ", "Eternal life: ", "For your life: "].every((l) => HS.includes(l)), "how-are-we-saved: Israel, Christ, the images of salvation, the sacraments, assurance, hope and eternal life are covered");
+ok(/not a religion of earning God's favor/.test(HS) && /has never been revoked/.test(HS) && /traditional typology/.test(HS) && /the Father and the Son are never set against each other/.test(HS) && /not magic/.test(HS), "how-are-we-saved: no caricature of Israel; layers of reading distinguished; Father and Son not opposed; sacraments not mechanical");
+ok(/does not say whether any particular person is saved/.test(HS) && /If examining your conscience makes you anxious/.test(HS) && /are no measure of God's love/.test(HS), "how-are-we-saved: no judgment of individuals; the existing scrupulosity guidance is pointed to; suffering is not a sign of lacking grace");
+const GR = all("what-is-grace");
+ok(["Grace in Scripture: ", "Not a thing or a currency: ", "Cooperation, not competition: ", "Sharing in God's life: ", "Augustine and Pelagius: ", "Orange and the beginning of faith: ", "Freedom and predestination: ", "Two schools, one faith: "].every((l) => GR.includes(l)), "what-is-grace: Scripture, cooperation, deification, Pelagius, Orange, predestination and the schools are covered");
+ok(/not by nature, but by the gift of grace/.test(GR) && /God predestines no one to go to hell/.test(GR) && /not doctrines Catholics must hold/.test(GR) && /not an independent contribution/.test(GR) && /a regional synod at Orange/.test(GR), "what-is-grace: theosis is not becoming God by nature; no predestination to hell; schools are not doctrine; cooperation is not a rival contribution; Orange is labelled regional");
+ok(["protestantism", "eastern-orthodoxy"].every((x) => (topic("what-is-grace").debate?.perspectives ?? []).some((p) => p.tradition === x)) && ["westminster-confession", "formula-of-concord-ep11", "methodist-articles-of-religion"].every((id) => topic("what-is-grace").debate.perspectives[0].sources.includes(id)), "what-is-grace: Reformed, Lutheran, Methodist and Orthodox views are cited from their own sources");
+const FW = all("faith-and-works");
+ok(["The Protestant reading, stated fairly: ", "Works of the law: ", "Reading James in context: ", "Reading Ephesians 2 whole: ", "Merit rightly understood: ", "Judgment and works: "].every((l) => FW.includes(l)), "faith-and-works: the Protestant reading first, the works of the law, James, Ephesians 2, merit and judgment are covered");
+ok(/do not answer by claiming that Paul rejected only circumcision and food laws/.test(FW) && /James is not teaching salvation apart from grace/.test(FW) && /He is crowning His own gifts, not your deservings/.test(FW) && /not a scale on which good deeds are weighed/.test(FW), "faith-and-works: no 'ceremonial works only' argument; James read with grace; Augustine quoted accurately; merit is not transactional");
+ok(["anglican-articles-of-religion", "methodist-articles-of-religion", "formula-of-concord-ep3"].every((id) => topic("faith-and-works").debate?.perspectives[0].sources.includes(id)), "faith-and-works: Anglican, Methodist and Lutheran texts are cited in their own words");
+const OS = all("original-sin");
+ok(["Made good first: ", "Reading Genesis 3: ", "Doctrine and interpretation: ", "How Christians differ: "].every((l) => OS.includes(l)) && /has not been totally corrupted/.test(OS) && /does not imply that the act of conception is sinful/.test(JSON.stringify(topic("original-sin").teaching.scripture)) && /remains a question for theologians/.test(OS), "original-sin: goodness and dignity kept, no personal guilt of infants, doctrine distinguished from interpretation, other Christians from their sources");
+const NC = all("salvation-of-non-christians");
+ok(["Where the saying comes from: ", "Strong medieval statements: ", "Invincible ignorance: ", "The Second Vatican Council: ", "Other Christians: ", "Holding both truths: "].every((l) => NC.includes(l)), "salvation-of-non-christians: the history of the saying, from Cyprian to Dominus Iesus, is covered");
+ok(/does not pronounce on any individual's eternal destiny/.test(NC) && /Membership guarantees nothing by itself/.test(NC) && /non-Catholics are not all condemned/.test(NC) && /religions are not all equal/.test(NC) && /does not hide them/.test(NC), "salvation-of-non-christians: no individual judgments; membership guarantees nothing; not all condemned; not all equal; hard texts not hidden");
+const SN = all("what-is-sin");
+ok(topic("what-is-sin").core === undefined && !(topic("what-is-sin").teaching.scripture ?? []).some((r) => r.note) && ["In the light of God's love: ", "David and Nathan: ", "Grace greater than sin: "].every((l) => SN.includes(l)), "what-is-sin: presentation unchanged; only theological paragraphs added");
+ok(!/grave matter/i.test(JSON.stringify(topic("what-is-sin").explanation.slice(-1))) && !/mortal sin/i.test(SN.slice(SN.indexOf("In the light of God's love: "), SN.indexOf("In the light of God's love: ") + 600)), "what-is-sin: the new paragraphs deepen theology and hope, not lists of grave matter");
+
 // Corrections (Batch 0). Each is documented with its source in docs/evidence/ne3-batch-0.md.
 const tacitus = "“Christus, the founder of the name, had undergone the death penalty in the reign of Tiberius, by sentence of the procurator Pontius Pilatus”";
 ok(all("did-jesus-exist").includes(tacitus) && all("was-jesus-crucified").includes(tacitus), "Tacitus is quoted in the Loeb translation the pages cite (LacusCurtius)");
@@ -237,6 +362,16 @@ if (existsSync(`${OUT}/topic`)) {
     const ls = t.support === "crisis" ? [] : S.lessonsForTopic(t.slug, 4, [t.title, ...(t.alsoKnownAs ?? [])]);
     ok(ls.length > 0 === h.includes('id="go-deeper"'), `/topic/${t.slug}: Go deeper shown only when there are lessons${t.support ? " (never on crisis-support pages)" : ""}`);
     for (const l of ls) ok(h.includes(`href="/learn/studies/${l.subject.slug}/${l.lesson.slug}"`) && page(`/learn/studies/${l.subject.slug}/${l.lesson.slug}`), `/topic/${t.slug}: Go deeper links to a built lesson (${l.lesson.slug})`);
+  }
+  // The abuse material (Batch 4 checkpoint): help is reachable without opening anything.
+  const ch = page("/topic/what-is-the-church"), ab = page("/topic/abuse-crisis");
+  if (ch && ab) {
+    const card = ch.indexOf('href="/topic/abuse-crisis"');
+    ok(card > 0 && card < ch.indexOf('id="learn-more"'), "/topic/what-is-the-church: the link to help and reporting is outside Learn more, before it");
+    const harmedAt = ab.indexOf('id="if-you-have-been-harmed"');
+    ok(harmedAt > 0 && harmedAt > ab.indexOf('id="explanation"') && harmedAt < ab.indexOf('id="learn-more"'), "/topic/abuse-crisis: \"If you have been harmed\" is open, before Learn more");
+    for (const r of C.resourcesFor(REPORTING)) ok(r && ab.includes(`href="${r.url}"`) && ch.includes(`href="${r.url}"`), `the reporting resource ${r?.id} is linked on both pages`);
+    for (const id of ["the-abuse-crisis", "accountability-and-repentance", "if-you-have-been-harmed", "the-churchs-claims-and-its-members-conduct"]) ok(idCount(ch, id) === 1 && idCount(ab, id) === 1, `#${id} exists on both pages`);
   }
   // Every link anywhere in the built site that points into a topic lands on an existing id.
   const walk = (d) => readdirSync(d).flatMap((f) => { const p = `${d}/${f}`; return statSync(p).isDirectory() ? walk(p) : p.endsWith(".html") ? [p] : []; });

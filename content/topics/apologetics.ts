@@ -28,6 +28,7 @@ export const apologeticsTopics: Topic[] = [
       "2 Timothy 3:16",
       "traditions of men",
       "canon of Scripture", "who decided the Bible", "table of contents",
+      "solo scriptura", "perspicuity", "clarity of Scripture", "Westminster Confession", "Thirty-Nine Articles", "Formula of Concord", "Baptist confession", "Bereans", "John 10:35", "Scripture interprets Scripture", "who interprets the Bible",
     ],
     summary:
       "Many Protestants hold that Scripture alone is the final, infallible authority for Christian faith. Catholics also receive the Bible as the inspired word of God, but believe God’s revelation is handed on in two ways, through Sacred Scripture and Sacred Tradition, and that the Church’s teaching office serves both by interpreting them faithfully.",
@@ -38,6 +39,12 @@ export const apologeticsTopics: Topic[] = [
       "The Church’s role: Paul calls the Church of the living God the pillar and bulwark of the truth (1 Timothy 3:15), and he tells the Thessalonians to hold on to the traditions they received from the apostles, whether by spoken word or by letter (2 Thessalonians 2:15). The Church teaches that its teaching office “is not superior to the Word of God, but is its servant” (CCC 86, drawing on Dei Verbum 10).",
       "Reading 2 Timothy 3 in context: this is the passage most often cited for Scripture alone. Joe Heschmeyer points out that Paul calls Scripture useful (“profitable,” in older translations) for teaching and correction, which is not the same as calling it the only thing needed, and that the Scriptures Timothy had known since childhood were the Old Testament (2 Timothy 3:15–17). If the passage meant that those Scriptures were sufficient by themselves, it would prove too much, since Paul was at that moment writing new Scripture [cite:heschmeyer-seven-verses-sola-scriptura].",
       "The Bereans: Luke praises the Jews of Beroea for receiving Paul's message eagerly and searching the Scriptures every day to see whether it was true (Acts 17:11). Protestants see here a model of testing all teaching by Scripture. Heschmeyer agrees that it is good to check whether a teaching has biblical support, but notes that what the Bereans then accepted, that Jesus of Nazareth is the Messiah and has risen, was new apostolic preaching that their Scriptures could support but did not contain. His distinction: a teaching that contradicts Scripture must be rejected, but a teaching that is simply not written in it is not thereby false [cite:heschmeyer-seven-verses-sola-scriptura].",
+      "What the Reformers meant: classical Protestantism does not reject all tradition. The Westminster Confession (1646) holds that the whole counsel of God needed for salvation is either set down in Scripture or deduced from it “by good and necessary consequence,” and that nothing is to be added by new revelations or human traditions; it also acknowledges that the Spirit's inward illumination is needed, and that some matters of worship and church government are ordered by “Christian prudence” (1.6) [cite:westminster-confession]. What is necessary for salvation, it says, is set out clearly enough that the learned and unlearned alike can grasp it by ordinary means (1.7: the clarity, or perspicuity, of Scripture), and the supreme judge of controversies is the Holy Spirit speaking in Scripture (1.10). Lutherans confess the prophetic and apostolic Scriptures as “the sole rule and standard” for judging all teaching, while receiving the ancient creeds as witnesses to it (Formula of Concord, Epitome, Rule and Norm) [cite:formula-of-concord]. The Anglican Articles say that Scripture contains all things necessary to salvation, and also give the Church authority in controversies of faith, provided it ordains nothing contrary to Scripture (Articles 6 and 20) [cite:anglican-articles-of-religion]. Baptists confess Scripture as “the only sufficient, certain, and infallible rule” of saving knowledge, faith and obedience (Second London Confession, 1689, 1.1) [cite:second-london-confession], and the Baptist Faith and Message (2000) calls it “the supreme standard” by which creeds and opinions are tried [cite:baptist-faith-message].",
+      "Sola, not solo: some Reformed writers insist that the Reformers' principle differs from treating each believer's private reading as the only authority. Keith Mathison calls that individualist view “solo scriptura” and argues that the Reformation doctrine read Scripture in and by the Church, within the ancient rule of faith, giving the Church and the creeds a real though subordinate authority [cite:mathison-solo-scriptura]. A fair Catholic response engages this classical doctrine, not a caricature of it.",
+      "Scripture's own claims: does Scripture teach its own exclusive sufficiency? Protestants point to 2 Timothy 3:16–17, where Scripture equips the man of God for every good work; to Jesus' words that “the scripture cannot be broken” (John 10:35, in the King James wording); and to the Bereans (Acts 17:11). Catholics agree that these texts teach Scripture's inspiration, authority and usefulness. They answer that none of them says Scripture is the only infallible rule: in John 10 Jesus argues from Psalm 82 that Scripture's word stands, which affirms its authority without excluding other authority, and the principle “Scripture alone” is not itself stated in Scripture. Protestants reply that Scripture alone is God-breathed, and that no other authority now has that status. On both sides this is a cumulative argument, not something one verse settles.",
+      "Inspiration and authority: does inspiration make Scripture the only infallible authority? Inspiration shows that Scripture is God's word without error; it does not by itself show that God has given no other sure means of handing on his word. Catholics point to the apostles' preaching, which the Thessalonians received as the word of God and not a merely human word, before any letter was written (1 Thessalonians 2:13), and to Christ's promise that the Spirit would guide his disciples (John 16:13). Protestants answer that the apostles' oral teaching was not a separate body of doctrine and that, after the apostles, only Scripture is certainly inspired. Both sides appeal to the early Church; see “What is Sacred Tradition?”, which also sets out the patristic texts each side cites.",
+      "Who interprets: the Westminster Confession holds that the infallible rule of interpretation is Scripture itself, the clearer passages explaining the less clear (1.9). Catholics agree that Scripture must be read as a whole (CCC 112), but note that 2 Peter warns that some things in Paul's letters are hard to understand and can be twisted (2 Peter 3:16), and that the early controversies turned on rival readings of the same Scriptures. Around 434, Vincent of Lérins listed Novatian, Sabellius, Arius and others and concluded that Scripture must be read with the Church's understanding, because it seemed capable of as many interpretations as there were interpreters (Commonitorium 2.5) [cite:vincent-commonitorium]. The Catholic answer is the Church's teaching office in service of the word (Dei Verbum 10). Protestants answer that every human authority, councils included, may err (Westminster Confession 31.3), so Scripture must remain the final judge.",
+      "Tradition and the word: does the Catholic Church place tradition above God's word? Catholics answer no: the Magisterium “is not above the word of God, but serves it” (Dei Verbum 10), and Sacred Tradition is not a second message but the same word of God handed on (CCC 81). Human traditions, including Church customs, can be reformed (CCC 83). Protestants respond that particular Catholic doctrines go beyond what Scripture can show, and that the confessions forbid adding to Scripture “traditions of men” (Westminster Confession 1.6). Catholics reply that what the Church proposes as revealed is drawn from the one deposit and agrees with Scripture. The disagreement is real, and each side owes the other a fair statement of its view.",
     ],
     teaching: {
       catechism: [
@@ -46,16 +53,20 @@ export const apologeticsTopics: Topic[] = [
         { paragraphs: "120", url: ccc("__PR") },
       ],
       scripture: [
-        { passage: "2 Thessalonians 2:15", url: bible("2thessalonians/2") },
-        { passage: "2 Timothy 2:2", url: bible("2timothy/2") },
-        { passage: "2 Timothy 3:14–17", url: bible("2timothy/3") },
-        { passage: "John 16:12–13", url: bible("john/16") },
-        { passage: "1 Timothy 3:14–15", url: bible("1timothy/3") },
+        { passage: "2 Thessalonians 2:15", url: bible("2thessalonians/2"), note: "Paul tells the Thessalonians to hold fast to the traditions they were taught, by an oral statement or by letter; the NABRE notes tie it to the confusion over a supposed message and letter in 2:2. Catholics cite it for apostolic teaching given orally as well as in writing (Dei Verbum 8); Protestants answer that the content of that oral teaching is now found in Scripture." },
+        { passage: "2 Timothy 2:2", url: bible("2timothy/2"), note: "Timothy is to entrust what he heard from Paul to faithful people who will teach others. The NABRE note stresses safeguarding the faith and passing it on through trustworthy people. Catholics read it as a picture of transmission through the Church's ministers; it does not by itself say what is transmitted beyond Scripture." },
+        { passage: "2 Timothy 3:14–17", url: bible("2timothy/3"), note: "Amid false teaching, Timothy is to remain with what he learned and with the sacred writings, Israel's Scriptures, known since childhood. The NABRE note calls 3:16 the classic text on inspiration. Protestants read 3:17 as teaching Scripture's sufficiency; Catholics read it as teaching Scripture's usefulness, noting that the same letter tells Timothy to hand on what he heard (2:2)." },
+        { passage: "John 16:12–13", url: bible("john/16"), note: "At the Last Supper Jesus promises that the Spirit of truth will guide the disciples to all truth. Spoken first to the apostles; Catholics also read it of the Spirit's continuing guidance of the Church (CCC 91), while Protestants stress the Spirit's work through Scripture." },
+        { passage: "1 Timothy 3:14–15", url: bible("1timothy/3"), note: "Paul writes so that Timothy will know how to behave in God's household, the church of the living God, the pillar and foundation of the truth. Catholics cite it for the Church's role in upholding revealed truth; Protestants answer that the Church upholds the truth by proclaiming Scripture." },
+        { passage: "John 10:31–39", url: bible("john/10"), note: "Accused of blasphemy, Jesus cites Psalm 82, where, the NABRE note explains, judges are called “gods.” His argument assumes that Scripture's word cannot be annulled. Protestants cite it for Scripture's binding authority, which Catholics also affirm; the passage does not address other authorities." },
+        { passage: "Acts 17:10–12", url: bible("acts/17"), note: "In the synagogue at Beroea, Jews received Paul's message eagerly and examined the Scriptures daily to see whether it was so, and many believed. Protestants see a model of testing teaching by Scripture; Catholics agree, and note that what they accepted was new apostolic preaching about Jesus." },
+        { passage: "Mark 7:1–13", url: bible("mark/7"), note: "Jesus rejects the use of a qorban vow, part of the tradition of the elders, to evade the commandment to honour one's parents. Both Protestants and Catholics hold that no human tradition may void God's command; they differ over whether apostolic Tradition is a human tradition in this sense (CCC 83)." },
+        { passage: "1 Thessalonians 2:13", url: bible("1thessalonians/2"), note: "Paul thanks God that the Thessalonians received his preaching not as a human word but as the word of God at work in them. Apostolic preaching was God's word before Paul's letters were written; Catholics cite it for oral apostolic tradition." },
       ],
       documents: ["dei-verbum"],
     },
-    resources: ["ca-scripture-and-tradition", "heschmeyer-seven-verses-sola-scriptura", "eusebius-church-history-3", "irenaeus-against-heresies-3-4"],
-    related: ["catholic-bible-books", "what-is-sacred-tradition", "how-to-read-the-bible"],
+    resources: ["ca-scripture-and-tradition", "heschmeyer-seven-verses-sola-scriptura", "eusebius-church-history-3", "irenaeus-against-heresies-3-4", "mathison-solo-scriptura", "anglican-articles-of-religion", "second-london-confession", "baptist-faith-message", "westminster-confession", "formula-of-concord", "vincent-commonitorium", "oca-holy-tradition", "oca-bible", "cyril-catechetical-lecture-4", "athanasius-against-heathen"],
+    related: ["catholic-bible-books", "what-is-sacred-tradition", "how-to-read-the-bible", "what-is-the-bible", "inerrancy", "what-is-the-magisterium", "papal-infallibility"],
     debate: {
       perspectives: [
         {
@@ -87,7 +98,24 @@ export const apologeticsTopics: Topic[] = [
               authority: "apologetic-argument",
             },
           ],
-          sources: ["westminster-confession", "formula-of-concord"],
+          sources: ["westminster-confession", "formula-of-concord", "anglican-articles-of-religion", "second-london-confession", "baptist-faith-message"],
+        },
+        {
+          tradition: "eastern-orthodoxy",
+          position:
+            "Orthodox Christians receive Holy Scripture within Holy Tradition, the ongoing life of the Church guided by the Holy Spirit. The Orthodox Church in America describes the Bible as holding first place among the elements of Tradition, followed by the liturgy, the dogmatic decisions of councils, the Fathers, the lives of the saints, the canons and the icons, all organically linked. Orthodox Christians therefore reject Scripture alone; they also reject the Catholic understanding of the papal teaching office.",
+          variations:
+            "Orthodox writers stress that Tradition is a single living whole rather than a second source beside Scripture. The Orthodox Church counts among the books of the Old Testament those that others call apocryphal.",
+          arguments: [
+            {
+              claim:
+                "Tradition is the life of the whole Church in the Spirit, expressed above all in its councils and worship; it does not depend on a single visible teaching authority, and later Western definitions went beyond the common Tradition.",
+              response:
+                "Catholics agree that Tradition is the Church's living memory in the Spirit (CCC 113) and value the Orthodox witness to the councils, the Fathers and the liturgy, much of which they share. They hold that Christ also gave Peter and his successors a role in the whole Church's unity of faith, and that the later definitions develop what was received. This is where the two traditions differ; see “What is papal infallibility?”.",
+              authority: "apologetic-argument",
+            },
+          ],
+          sources: ["oca-holy-tradition", "oca-bible"],
         },
       ],
       catholicPosition: {
@@ -512,7 +540,7 @@ export const apologeticsTopics: Topic[] = [
     question: "Did Jesus make Peter the leader of the apostles?",
     alsoKnownAs: ["Petrine primacy", "Matthew 16:18", "Papacy in Scripture", "The pope in the Bible", "Keys of the kingdom", "Papal primacy"],
     category: "church",
-    keywords: ["Peter the rock", "you are Peter", "upon this rock", "keys of the kingdom", "Isaiah 22", "feed my sheep", "Petros petra", "first pope", "primacy of Peter", "is the pope in the Bible", "Cephas", "strengthen your brothers"],
+    keywords: ["Peter the rock", "you are Peter", "upon this rock", "keys of the kingdom", "Isaiah 22", "feed my sheep", "Petros petra", "first pope", "primacy of Peter", "is the pope in the Bible", "Cephas", "strengthen your brothers", "Peter in Rome", "was Peter in Rome", "tomb of St. Peter", "Shebna", "Eliakim", "Cyprian and Stephen", "universal bishop", "primacy of honor"],
     summary:
       "Catholics believe Jesus made Peter the visible head of the apostles and the rock on which he built his Church, giving him the keys of the kingdom and the charge to strengthen his brothers and feed Christ's sheep. They believe this office continues in Peter's successors, the bishops of Rome. Protestants generally read the “rock” as Peter's confession of faith or Christ himself and see no continuing office; the Orthodox honor Peter's primacy but understand Rome's role differently.",
     explanation: [
@@ -522,27 +550,49 @@ export const apologeticsTopics: Topic[] = [
       "Peter among the apostles: Peter is named first in every list of the apostles, and Matthew says explicitly that the first was Simon, called Peter (Matthew 10:2). He speaks for the Twelve (Matthew 16:16; John 6:68), preaches first at Pentecost (Acts 2), and is sent to the first Gentile household and orders them baptized (Acts 10). At the council in Jerusalem he speaks decisively for receiving Gentiles without circumcision (Acts 15:7–11), and James then proposes the council's decision (Acts 15:13–21). Christ “made Simon alone… the ‘rock’ of his Church,” and the office of binding and loosing was also given to the college of apostles united to its head (CCC 881).",
       "Successors: Catholics believe this office, like the apostles' office of shepherding, is permanent and continues in the bishop of Rome, “the perpetual and visible source and foundation of the unity both of the bishops and of the whole company of the faithful” (CCC 882). The First Vatican Council defined this primacy as a dogma in 1870 (Pastor Aeternus).",
       "The Orthodox view: Orthodox Christians honor Peter and agree that Rome held first place among the churches in the first millennium, but understand that primacy differently; their view and the Catholic responses are set out below. St. John Paul II invited other Christians into a patient dialogue, as brothers and sisters, on how the primacy is exercised (Ut Unum Sint 95–96).",
+      "Isaiah 22 in its setting: Isaiah 22:15–25 is an oracle against Shebna, master of the palace under King Hezekiah in the late eighth century BC, who was carving himself a grand tomb. God says Shebna will be thrown out of office, and that Eliakim son of Hilkiah will be clothed with his robe and sash, given his authority, called a father to Jerusalem and Judah, and given the key of the house of David, so that what he opens no one will shut and what he shuts no one will open. Later Isaiah shows Eliakim as master of the palace and Shebna as scribe (Isaiah 36:3). The NABRE notes add that a tomb inscription found at Silwan, near Jerusalem, is probably Shebna's, and that the closing verses announce that Eliakim too would fail (22:24–25). The oracle concerns a royal official of its own time; it is not a prediction of the papacy.",
+      "Jewish readings: the ancient Aramaic paraphrase of the prophets, the Targum, reads the key as authority over the sanctuary and the government of the house of David, and the medieval commentator Rashi follows it [cite:targum-isaiah-22]. Jewish tradition reads the passage within the history of Hezekiah's court.",
+      "From Isaiah to Matthew: the NABRE notes judge that the image of the keys in Matthew 16:19 probably comes from Isaiah 22, where the steward receives the key of the house of David. That is a reading of the background, widely shared by scholars. Catholics then add an interpretation: Jesus, the Son of David, gives the keys of the kingdom to a chief steward, an office that, like the steward's, outlasts its holder. Seeing Eliakim as a figure of Peter is typology, a further step that faith takes and the text of Isaiah does not state.",
+      "Rock in Aramaic and Greek: Jesus probably spoke Aramaic, in which Peter's name, Kepha, and the word for rock are the same; John and Paul keep the Aramaic name as Cephas (John 1:42; Galatians 2:9). The NABRE notes judge that the Greek petros and petra probably mean the same here, the masculine form being used because it is a man's name. Britannica's article on Peter reports that the great majority of scholars today take the name to refer to Peter himself, rather than to Christ or to Peter's faith [cite:britannica-peter-interpretations]; the evangelical Encyclopedia of the Bible (Zondervan), for example, concludes that Jesus apparently meant that Peter is the rock [cite:zondervan-encyclopedia-peter]. Agreeing on that point is not agreeing with the Catholic case as a whole: whether Peter's role passed to successors, and to the bishop of Rome in particular, are further questions that the word study cannot answer. The wording alone does not settle the question of the papacy either way.",
+      "Peter's failures: the Gospels do not hide Peter's weakness. Right after the promise, Jesus rebukes him as Satan for resisting the way of the cross (Matthew 16:21–23); he sinks when he doubts (Matthew 14:28–31); he denies Jesus three times (Mark 14:66–72). Jesus prays that his faith will not fail and tells him, once he has turned back, to strengthen his brothers (Luke 22:31–32); after the Resurrection he three times asks Peter's love and entrusts his sheep to him (John 21:15–17), which the NABRE notes read as Peter's rehabilitation. Peter's role rests on Christ's choice and prayer, not on Peter's merit.",
+      "Peter in Acts: Peter leads the choice of Matthias (Acts 1:15–26), preaches at Pentecost (Acts 2), speaks for the apostles before the council in Jerusalem (Acts 4–5), and opens the mission to the Gentiles with Cornelius (Acts 10–11); the NABRE notes link Luke 22:32 with this prominence of Peter in the first half of Acts. After Peter leaves Jerusalem (Acts 12:17), James leads the church there (Acts 15:13; 21:18; Galatians 2:9), and Paul's mission takes over the story.",
+      "Peter in Rome: the New Testament does not narrate Peter's journey to Rome or his death. 1 Peter is sent from “Babylon” (1 Peter 5:13), which the NABRE notes identify as a code name for Rome, as in Revelation, and John 21:18–19 alludes to the death by which Peter would glorify God. Around 96, 1 Clement, written from Rome, recalls Peter's many labours and martyrdom alongside Paul's (1 Clement 5). Around 110, Ignatius tells the Romans that he does not command them as Peter and Paul did (Romans 4). Around 180, Irenaeus says the church of Rome was founded by Peter and Paul (Against Heresies 3.3). Around 200, a Roman Christian named Gaius pointed to the “trophies” of the apostles at the Vatican and on the Ostian Way (quoted in Eusebius, Church History 2.25). This is early testimony rather than proof. Britannica's historical survey judges that by the end of the first century there was a tradition that Peter had lived in Rome, and that these sources lead many scholars to accept Rome as the place of his martyrdom and Nero's reign as the time [cite:britannica-peter-rome]. The same survey notes that the claims that Peter founded the Roman church or served as its first bishop rest on evidence from the middle or late second century and are disputed, and that the tradition of a twenty-five-year episcopate is probably no earlier than the third century. Catholic tradition counts Peter as the first bishop of Rome; historians weigh that tradition separately from the earlier testimony to his presence and death there.",
+      "The excavations: excavations beneath St. Peter's Basilica, begun in 1939 under Pope Pius XII, uncovered a Roman cemetery and, directly under the high altar, a small shrine with two niches against a red-stuccoed wall, which the excavators identified with the “trophy” Gaius mentioned [cite:natgeo-peter-tomb]. In 1950 Pius XII announced that Peter's tomb had been found; in 1968 Pope Paul VI said that bones found there had been identified in a way he judged convincing, while acknowledging that research would continue [cite:paul-vi-audience-1968-06-26]. Scholars remain divided: some are convinced the bones are Peter's and others are not, and archaeology has not settled with certainty where his grave lay [cite:britannica-peter-rome]. The evidence for Peter's martyrdom in Rome comes from the early writings above, not from the bones.",
+      "A cumulative case: Catholics do not rest the papacy on one verse. They point to the name Rock and the keys (Matthew 16), the charge to strengthen the brothers and feed the sheep (Luke 22; John 21), Peter's leadership in Acts, his place first in every list, his death in Rome, and the early sense that the Roman church held a special place among the churches. Each piece can be disputed; Catholics hold that together, read within Tradition, they show a Petrine office meant to last. Others weigh the same evidence differently, as the objections below show.",
+      "Rome in the first centuries: around 96 the church of Rome wrote to settle a dispute in Corinth, where presbyters had been removed, and asked to be obeyed as speaking through the Holy Spirit (1 Clement 1, 44, 59, 63); the letter does not name its author or mention a bishop. Around 190 Pope Victor tried to cut off the churches of Asia over the date of Easter, and other bishops, Irenaeus among them, rebuked him (Eusebius, Church History 5.24). Around 256 Cyprian of Carthage resisted Pope Stephen over baptism by heretics (see below). The Western Council of Sardica (343) allowed a condemned bishop to appeal to the bishop of Rome, who could order a new hearing (canons 3–5). These episodes show both a recognized Roman role and real resistance to it.",
+      "Cyprian and Stephen: Cyprian wrote that Christ built the Church on Peter to show its unity (The Unity of the Church 4). That chapter survives in two forms. One gives all the apostles equal power while setting forth unity “as beginning from one”; the other speaks of a primacy given to Peter and of the chair of Peter, and the Catholic Encyclopedia reports that both forms were generally held to be Cyprian's own [cite:ce-cyprian]. Yet when Pope Stephen ruled that converts baptized by heretics should not be baptized again, Cyprian and the African bishops refused; Cyprian wrote of Stephen's “error,” and Firmilian of Caesarea mocked him for boasting of the succession from Peter (Letters 73, 74). The quarrel ended without resolution when Stephen died in 257, and the Church later accepted Stephen's position, which Augustine defended. Catholics read the episode as showing both Rome's claim and its contested reception; Orthodox and Protestant readers see in it evidence that the early Church did not accept universal papal jurisdiction.",
+      "Leo and Chalcedon: Pope Leo the Great (440–461) taught that Peter's work continues in his successors (Sermon 3). At the Council of Chalcedon (451) the bishops acclaimed his letter on Christ: “Peter has spoken thus through Leo,” adding that Leo and Cyril taught the same. The same council's canon 28 gave Constantinople privileges next after Rome on the ground that it was the imperial city; Leo's legates protested, and Leo refused to accept the canon, insisting on the privileges set at Nicaea (Letters 104, 105). Catholics see Petrine authority recognized; Orthodox see a letter received because a council judged it orthodox, and note that the East kept canon 28.",
+      "Gregory and the universal bishop: Pope Gregory the Great (590–604) rebuked the patriarch of Constantinople for calling himself “universal” bishop, and refused the title when it was offered to him: “my honour is the honour of the universal Church” (Register 5.18, 5.20, 8.30). He also wrote that the care of the whole Church was committed to Peter. Orthodox writers cite Gregory against later papal claims; the First Vatican Council quoted his words on honour to show that papal primacy strengthens the bishops rather than replacing them (Pastor Aeternus, ch. 3).",
+      "The second millennium: from the eleventh century, the papacy's authority in the West grew greatly, while East and West drifted apart and finally divided; Gregory VII's Dictatus Papae (1075) shows how far some claims went. During the Great Western Schism, the Council of Constance (1414–1418) held that a general council has authority over the pope, a view later popes and councils rejected. The First Vatican Council (1870) defined the pope's primacy of jurisdiction and his infallibility; the joint Catholic–Orthodox commission notes that its teaching on the bishops was never completed because the council was interrupted by war (Alexandria 3.5). The Second Vatican Council placed that teaching within the college of bishops, which with its head shares supreme authority over the Church (Lumen Gentium 22).",
+      "Evidence, exercise, interpretation, definition: historians distinguish what the sources show, how primacy was actually exercised, how it was interpreted, and what was finally defined. These are not the same, and primacy was not exercised in the same way in every century. Catholic teaching does not claim that the early bishops of Rome acted like modern popes, or that the Fathers used the terms of the First Vatican Council. It claims that the Petrine office existed from the beginning, and that its understanding and exercise developed.",
+      "Terms that matter: Christians who discuss primacy distinguish a primacy of honor, a place of first rank; a primacy of authority, a real role in maintaining unity and settling disputes; universal jurisdiction, ordinary and immediate power over every Church, as defined by the First Vatican Council; and conciliarity or synodality, the bishops' shared responsibility, exercised in councils. Catholic and Orthodox theologians in official dialogue agree that primacy and synodality depend on each other, and that Rome held the first place in the first millennium; they disagree about the bishop of Rome's prerogatives (Ravenna 41, 43; Chieti 15–16).",
+      "Dialogue documents: the Ravenna (2007), Chieti (2016) and Alexandria (2023) documents were agreed by the Joint International Commission for Theological Dialogue between the Catholic Church and the Orthodox Church. They are not binding doctrine for either side. Participation differed from meeting to meeting. At Ravenna (2007) the Moscow Patriarchate's delegation withdrew from the meeting over the presence of a delegation from the Estonian Orthodox Church associated with Constantinople [cite:oca-kishkovsky-ravenna], and Moscow later published its own critique of the document's section on universal primacy (2013). At Chieti (2016) every Orthodox Church except the Patriarchate of Bulgaria was represented, Moscow included, and the delegation of the Georgian Patriarchate recorded its disagreement with some paragraphs [cite:chieti-2016-communique]. At Alexandria (2023) ten Orthodox Churches were represented; the Patriarchates of Moscow, Antioch, Serbia and Bulgaria were not among them [cite:alexandria-2023-communique]. Alexandria concluded that for Roman Catholics synodality is not merely consultative, and for Orthodox primacy is not merely honorific (5.1). In 2024 the Dicastery for Promoting Christian Unity published a study document, The Bishop of Rome, summarizing these and other dialogues on the papacy.",
+      "Other ancient Churches: the Oriental Orthodox Churches, the Coptic, Ethiopian, Eritrean, Syriac, Armenian and Malankara Churches, separated from both Rome and Constantinople after Chalcedon, and the Assyrian Church of the East separated earlier still. They are distinct from the Eastern Orthodox and from each other, and none accepts papal jurisdiction; the head of the Coptic Church himself bears the title Pope of Alexandria. Their views of primacy are described on their own pages, beginning with Oriental Orthodoxy.",
+      "The Orthodox view continued: the dialogue's Chieti document records that in the West the bishop of Rome's primacy came to be understood, especially from the fourth century, with reference to Peter, and that this understanding was not adopted in the East, which read the Scriptures and the Fathers differently (Chieti 16).",
     ],
     teaching: {
       catechism: [
         { paragraphs: "552–553", url: ccc("__P1L") },
         { paragraphs: "765", url: ccc("__P27") },
-        { paragraphs: "880–882", url: ccc("__P2A") },
+        { paragraphs: "880–887", url: ccc("__P2A") },
       ],
       scripture: [
-        { passage: "Matthew 16:13–19", url: bible("matthew/16") },
-        { passage: "Isaiah 22:15–25", url: bible("isaiah/22") },
-        { passage: "Luke 22:31–32", url: bible("luke/22") },
-        { passage: "John 21:15–17", url: bible("john/21") },
-        { passage: "Acts 15:1–21", url: bible("acts/15") },
-        { passage: "Revelation 3:7", url: bible("revelation/3") },
-        { passage: "John 1:42", url: bible("john/1") },
-        { passage: "Matthew 10:1–4", url: bible("matthew/10") },
+        { passage: "Matthew 16:13–19", url: bible("matthew/16"), note: "Peter confesses Jesus as Messiah and Son of the living God; Jesus calls this a revelation from the Father, names him Rock, and promises to build his Church on that rock and give him the keys. The NABRE notes say Peter is made the rock, and that the promise of the keys is to Peter alone." },
+        { passage: "Isaiah 22:15–25", url: bible("isaiah/22"), note: "An oracle in Hezekiah's reign: Shebna is removed as master of the palace, and Eliakim receives his robe, authority and the key of the house of David. The NABRE notes call the key a symbol of authority and add that Eliakim too later failed. Its use for Peter is Catholic interpretation of Matthew's background, not the oracle's own meaning." },
+        { passage: "Luke 22:31–32", url: bible("luke/22"), note: "Satan has demanded to sift all the disciples (the Greek “you” is plural), but Jesus prays for Simon that his faith may not fail, and tells him, once he has turned back, to strengthen his brothers. The NABRE notes link this to Peter's leading role in the first half of Acts." },
+        { passage: "John 21:15–17", url: bible("john/21"), note: "Three times the risen Jesus asks Peter whether he loves him and three times tells him to feed or tend his sheep. The NABRE notes read it as Peter's rehabilitation after his threefold denial and mention that the First Vatican Council cited it for Peter's role as shepherd of the whole flock." },
+        { passage: "Acts 15:1–21", url: bible("acts/15"), note: "At the Jerusalem meeting Peter argues from the conversion of Cornelius that Gentiles need not be circumcised, and James, the leader of the Jerusalem church, proposes the decree. The NABRE notes suggest Luke may have combined two occasions. Catholics and others weigh Peter's and James's roles differently." },
+        { passage: "Revelation 3:7", url: bible("revelation/3"), note: "The risen Christ speaks as the one who holds the key of David, who opens and no one shuts. It applies Isaiah 22:22 to Christ himself; Catholics answer that the king's keys can be entrusted to a steward without the king losing them." },
+        { passage: "John 1:42", url: bible("john/1"), note: "When Andrew brings his brother to Jesus, Jesus says Simon will be called Cephas, which is translated Peter. It shows the Aramaic name behind the Greek, the same word as rock." },
+        { passage: "Matthew 10:1–4", url: bible("matthew/10"), note: "Matthew lists the Twelve, naming Simon, called Peter, as first. The NABRE notes say the number recalls the twelve tribes of Israel, and that this is the only place Matthew calls them apostles, those who are sent." },
+        { passage: "Galatians 2:1–14", url: bible("galatians/2"), note: "Paul describes his meeting with James, Cephas and John, the reputed pillars, and later rebuking Cephas at Antioch for withdrawing from table fellowship with Gentile believers. The NABRE notes describe this as Peter's inconsistency toward the gospel, not a dispute about doctrine." },
+        { passage: "1 Peter 5:12–14", url: bible("1peter/5"), note: "The letter sends greetings from the chosen one at Babylon and from Mark. The NABRE notes explain that Babylon is a code name for Rome, as in Revelation, and that Mark was traditionally a disciple of Peter at Rome." },
+        { passage: "Matthew 18:15–20", url: bible("matthew/18"), note: "Instructions for correcting a member who sins, ending with binding and loosing given to the disciples. The NABRE notes report that many scholars read this as extending to all what was given to Peter, while the different context suggests excommunication is meant here." },
       ],
-      documents: ["lumen-gentium", "vatican-i-pastor-aeternus", "ut-unum-sint", "ravenna-document"],
+      documents: ["lumen-gentium", "vatican-i-pastor-aeternus", "ut-unum-sint", "ravenna-document", "st-chieti-2016", "alexandria-2023", "st-cdf-primacy-1998", "st-bishop-of-rome-2024"],
     },
-    resources: ["ca-peter-and-the-papacy", "ca-what-catholics-believe-about-the-pope", "akin-continuing-papacy", "ca-keys-of-david", "ignatius-romans", "video-pitre-papacy-keys", "video-ray-peter-rock-keys-chair"],
-    related: ["what-is-the-pope", "papal-infallibility", "apostolic-succession", "catholic-and-orthodox-differences"],
+    resources: ["ca-peter-and-the-papacy", "ca-what-catholics-believe-about-the-pope", "akin-continuing-papacy", "ca-keys-of-david", "ignatius-romans", "video-pitre-papacy-keys", "video-ray-peter-rock-keys-chair", "video-barron-church-built-on-rock", "video-horn-heschmeyer-bishop-of-rome", "targum-isaiah-22", "paul-vi-audience-1968-06-26", "ce-cyprian", "clement-1-corinthians", "eusebius-church-history-2", "eusebius-church-history-5", "council-of-sardica", "cyprian-unity", "cyprian-letter-73", "firmilian-letter-74", "st-leo-sermon-3", "st-npnf-chalcedon", "leo-letter-104", "leo-letter-105", "gregory-register-5-18", "gregory-register-5-20", "gregory-register-8-30", "jerome-against-jovinianus-1", "jerome-letter-15", "augustine-letter-53", "augustine-tractate-john-124", "st-dictatus-papae", "bk-brown-peter-nt", "britannica-peter-interpretations", "zondervan-encyclopedia-peter", "britannica-peter-rome", "natgeo-peter-tomb", "oca-kishkovsky-ravenna", "chieti-2016-communique", "alexandria-2023-communique"],
+    related: ["what-is-the-pope", "papal-infallibility", "apostolic-succession", "catholic-and-orthodox-differences", "great-schism", "marks-of-the-church"],
     debate: {
       catholicPosition: {
         summary:
@@ -555,7 +605,7 @@ export const apologeticsTopics: Topic[] = [
           position:
             "Christ alone is the head and foundation of the Church. Many Protestants read the “rock” of Matthew 16:18 as Peter's confession that Jesus is the Christ, or as Christ himself, and note that Paul calls Christ the only foundation (1 Corinthians 3:11). Even those who accept that Peter was a leader among the apostles deny that his role passed to the bishops of Rome. The Westminster Confession states: “There is no other head of the church but the Lord Jesus Christ. Nor can the pope of Rome, in any sense, be head thereof” (25.6).",
           variations:
-            "Protestants agree in rejecting the papacy's claim to universal jurisdiction, but they differ on how to read Matthew 16 and on whether any ministry of unity is desirable. Dialogue continues: the Lutheran–Catholic Joint Declaration lists ecclesial authority and ministry among questions still needing clarification (43), and St. John Paul II invited other Christians into dialogue on how the papal primacy is exercised (Ut Unum Sint 95–96).",
+            "Protestants agree in rejecting the papacy's claim to universal jurisdiction, but they differ on how to read Matthew 16 and on whether any ministry of unity is desirable. The Anglican Thirty-Nine Articles say that the Church of Rome has erred in matters of faith and that the bishop of Rome has no jurisdiction in England (Articles XIX, XXXVII); the Lutheran Smalcald Articles reject the pope's claim to be head of all Christendom by divine right (Part II, Article IV). Dialogue continues: the Lutheran–Catholic Joint Declaration lists ecclesial authority and ministry among questions still needing clarification (43), and St. John Paul II invited other Christians into dialogue on how the papal primacy is exercised (Ut Unum Sint 95–96).",
           arguments: [
             {
               claim: "In Greek, Peter is “Petros” and rock is “petra”: different words, so Jesus built the Church on Peter's faith, not on Peter.",
@@ -575,15 +625,57 @@ export const apologeticsTopics: Topic[] = [
                 "Catholics point to the succession of the royal steward in Isaiah 22, to Christ's promise that the Church would last, and to early writers such as Irenaeus, who traced the succession of the bishops of Rome, and Cyprian, who saw in Peter the origin of the Church's unity (Against Heresies 3.3; The Unity of the Church 4). The historical argument is debated, as the Ravenna Document acknowledges.",
               authority: "apologetic-argument",
             },
+            {
+              claim: "Peter was only one apostle among equals; James, Cephas and John were all called pillars (Galatians 2:9).",
+              response:
+                "Catholics agree that all the apostles shared one apostolic office, and that bishops are not delegates of the pope (CCC 880, 895). The question is whether one among them was also given a distinct role of strengthening and shepherding the others; Catholics see it in Luke 22:32, John 21:15–17 and Peter's place first in every list. St. Jerome held both together: the Church is founded on all the apostles, yet one is chosen as head “so that when a head has been appointed, there may be no occasion for schism” (Against Jovinianus 1.26).",
+              authority: "apologetic-argument",
+            },
+            {
+              claim: "In Matthew 18:18 Jesus gives the power to bind and loose to all the disciples, so Matthew 16 gives Peter nothing special.",
+              response:
+                "Catholic teaching agrees that binding and loosing was also given to the college of apostles united with its head (CCC 881; Lumen Gentium 22). The keys, however, are promised to Peter alone. The NABRE notes report both readings: many scholars think Matthew 18:18 extends to all what was given to Peter, while the different context suggests that 18:18 concerns excommunication; either way, they note, the promise of the keys is to Peter alone.",
+              authority: "apologetic-argument",
+            },
+            {
+              claim: "Paul rebuked Peter publicly at Antioch (Galatians 2:11–14), which shows Peter had no authority over the other apostles.",
+              response:
+                "The incident concerned Peter's conduct, withdrawing from table fellowship with Gentile believers under pressure, not a teaching; Paul accuses him of acting against the truth of the gospel he himself held. Catholics agree that a pope can act wrongly and be rightly corrected. The same letter says Paul went to Jerusalem to visit Cephas and stayed with him fifteen days (Galatians 1:18).",
+              authority: "apologetic-argument",
+            },
+            {
+              claim: "James, not Peter, presided at the council of Jerusalem and gave the decision (Acts 15:13–21).",
+              response:
+                "Acts presents Peter speaking first on the principle, from his experience with Cornelius, after which the assembly fell silent; James, the leader of the Jerusalem church, then proposed the practical decree (Acts 15:7–21). Catholics see a council acting together, in which Peter's word on the question of faith was decisive and the local leader's role was respected. The narrative is brief, and the NABRE notes suggest it may combine two occasions, so both readings are interpretations.",
+              authority: "apologetic-argument",
+            },
+            {
+              claim: "Scripture never calls Peter “pope” or bishop of Rome.",
+              response:
+                "That is true. “Pope,” meaning father, became a title of the bishops of Rome later, and was also used of other bishops; the patriarch of the Coptic Church is still called Pope of Alexandria. Catholics do not claim the title is biblical; they claim the office is: what Christ gave Peter, continued in his successors. Other words used to state Christian belief, such as “Trinity,” are also later than Scripture.",
+              authority: "apologetic-argument",
+            },
+            {
+              claim: "It is uncertain that Peter was ever in Rome.",
+              response:
+                "The New Testament does not narrate it, but 1 Peter is sent from “Babylon,” a code name for Rome (1 Peter 5:13), and 1 Clement (about 96), Ignatius (about 110), Irenaeus (about 180) and Gaius (about 200) all connect Peter with Rome (1 Clement 5; Ignatius, Romans 4; Against Heresies 3.3; Eusebius, Church History 2.25). On the strength of these sources many scholars accept that Peter was martyred in Rome under Nero; whether he founded the Roman church or served as its first bishop is disputed, and archaeology has not settled where he was buried.",
+              authority: "apologetic-argument",
+            },
+            {
+              claim: "Even if Peter led the apostles, later papal claims to universal power grew out of medieval politics, not the Gospel.",
+              response:
+                "Catholics agree that papal authority was at times exercised in worldly and excessive ways, and that much in medieval claims was never defined as doctrine. What was defined in 1870 is the pope's primacy and infallibility; the Second Vatican Council set it within the college of bishops (Lumen Gentium 22), and the Congregation for the Doctrine of the Faith stresses that the pope is subject to the word of God and “does not make arbitrary decisions” (The Primacy of the Successor of Peter 7). Whether the defined doctrine is a legitimate development is the real question, and it remains under dialogue.",
+              authority: "apologetic-argument",
+            },
           ],
-          sources: ["westminster-confession"],
+          sources: ["westminster-confession", "st-thirty-nine-articles", "smalcald-articles-2-4"],
         },
         {
           tradition: "eastern-orthodoxy",
           position:
             "Orthodox Christians honor Peter as the first of the apostles and agree that in the first millennium the bishop of Rome held the first place among the Churches. They deny that this was a primacy of universal jurisdiction. In the words of the Orthodox Church in America, the early councils, “while acknowledging the Pope as the ‘first among equals,’ in no way envision the Bishop of Rome's ‘primacy of honor’ as a ‘supremacy of jurisdiction.’” From the Orthodox perspective, papal claims to jurisdiction over all the Churches were the chief cause of the separation of East and West.",
           variations:
-            "Orthodox Churches agree in rejecting papal supremacy but describe primacy among themselves differently. In an official position prepared at the request of its Holy Synod (2013), the Moscow Patriarchate holds that the primacy of honour once held by Rome passed to the Patriarch of Constantinople “as the first among equal Primates of Local Orthodox Churches,” carrying no powers of governance over the whole Church, and it disagreed with the Ravenna Document's section on primacy at the universal level. In January 2014, Metropolitan Elpidophoros of Bursa, a hierarch of the Ecumenical Patriarchate and professor of theology, replied that the Ecumenical Patriarch is “first without equals” (primus sine paribus). Each text speaks from one Church's side of a continuing disagreement, not for all Orthodoxy.",
+            "Orthodox Churches agree in rejecting papal supremacy but describe primacy among themselves differently. In an official position prepared at the request of its Holy Synod (2013), the Moscow Patriarchate holds that the primacy of honour once held by Rome passed to the Patriarch of Constantinople “as the first among equal Primates of Local Orthodox Churches,” carrying no powers of governance over the whole Church, and it disagreed with the Ravenna Document's section on primacy at the universal level. In January 2014, Metropolitan Elpidophoros of Bursa, a hierarch of the Ecumenical Patriarchate and professor of theology, replied that the Ecumenical Patriarch is “first without equals” (primus sine paribus). Each text speaks from one Church's side of a continuing disagreement, not for all Orthodoxy. The joint commission's Chieti document (2016) records that the Western understanding of Rome's primacy with reference to Peter “was not adopted in the East” (16), and its Alexandria document (2023) concludes that for Roman Catholics synodality is not merely consultative and for Orthodox primacy is not merely honorific (5.1). These dialogue texts are not binding on either Church.",
           arguments: [
             {
               claim: "The early Church knew a primacy of honor, not of jurisdiction; the councils' canons give the bishop of Rome no authority over other Churches.",
@@ -596,6 +688,12 @@ export const apologeticsTopics: Topic[] = [
               response:
                 "Catholics agree that Christ is the head of the Church and that the Eucharist makes the Church. They hold that Christ also gave the Church a visible principle of unity in Peter and his successors (CCC 882). St. John Paul II acknowledged the difficulties the papacy has caused other Christians and committed himself to seeking a way of exercising the primacy that gives up nothing essential to its mission yet is open to a new situation (Ut Unum Sint 95).",
               authority: "doctrine",
+            },
+            {
+              claim: "Pope Gregory the Great himself rejected the title “universal bishop,” which condemns the later papacy.",
+              response:
+                "Gregory rejected the title because it seemed to make one bishop the only true bishop and the others not; he wrote that his honour was “the honour of the universal Church” and the strength of his brothers (Register 8.30). Yet he also wrote that the care of the whole Church was committed to Peter (Register 5.20). The First Vatican Council quoted Gregory to show that papal primacy supports the bishops' own authority rather than replacing it (Pastor Aeternus, ch. 3). Orthodox readers see in Gregory a stronger rejection of later claims.",
+              authority: "apologetic-argument",
             },
           ],
           sources: ["oca-qa-pope-unity", "oca-great-schism", "mospat-primacy-2013", "first-without-equals"],
@@ -617,8 +715,44 @@ export const apologeticsTopics: Topic[] = [
         {
           name: "St. Cyprian of Carthage",
           work: "The Unity of the Church, Chapter 4 (c. 251)",
-          note: "Quotes Matthew 16:18–19 and John 21 and says Christ gave all the apostles equal power while setting forth unity “as beginning from one.”",
+          note: "Quotes Matthew 16:18–19 and John 21 and says Christ gave all the apostles equal power while setting forth unity “as beginning from one.” A second form of the chapter speaks of a primacy given to Peter; Cyprian also resisted Pope Stephen over baptism by heretics.",
           url: "https://www.newadvent.org/fathers/050701.htm",
+        },
+        {
+          name: "St. Clement of Rome",
+          work: "Letter to the Corinthians, Chapters 1, 5, 44 and 63 (c. 96)",
+          note: "The church of Rome writes to restore presbyters removed at Corinth and asks to be obeyed as speaking through the Holy Spirit; it recalls Peter's martyrdom. The letter names no author or bishop; whether it shows Roman authority or brotherly concern is debated.",
+          url: "https://www.newadvent.org/fathers/1010.htm",
+        },
+        {
+          name: "Tertullian",
+          work: "The Prescription Against Heretics, Chapter 36 (c. 200)",
+          note: "Calls the church of Rome happy because the apostles poured out their doctrine there with their blood, and Peter suffered a death like his Lord's.",
+          url: "https://www.newadvent.org/fathers/0311.htm",
+        },
+        {
+          name: "St. Jerome",
+          work: "Letter 15, to Pope Damasus (c. 376)",
+          note: "Caught in a dispute at Antioch, Jerome writes that he communicates with the chair of Peter, which he calls the rock on which the Church is built.",
+          url: "https://www.newadvent.org/fathers/3001015.htm",
+        },
+        {
+          name: "St. Augustine",
+          work: "Letter 53 (c. 400)",
+          note: "Lists the bishops of Rome in succession from Peter to Anastasius to show the Donatists that their party has no place in that line. Elsewhere he reads the rock as Christ, whom Peter confessed, while saying the Church received the keys in Peter's person (Tractates on John 124.5); his writings support more than one reading.",
+          url: "https://www.newadvent.org/fathers/1102053.htm",
+        },
+        {
+          name: "St. Leo the Great",
+          work: "Sermon 3 (c. 440s)",
+          note: "Teaches that Peter has not abandoned the helm of the Church and that his work continues in his successors.",
+          url: "https://www.newadvent.org/fathers/360303.htm",
+        },
+        {
+          name: "St. Gregory the Great",
+          work: "Register, Book 8, Letter 30 (598)",
+          note: "Refuses to be called “universal pope,” saying his honour is the honour of the universal Church and the strength of his brothers. Catholics and Orthodox read his position differently.",
+          url: "https://www.newadvent.org/fathers/360208030.htm",
         },
       ],
     },
@@ -630,7 +764,7 @@ export const apologeticsTopics: Topic[] = [
     question: "What is papal infallibility?",
     alsoKnownAs: ["Ex cathedra", "Infallibility", "Infallible papal teaching", "Pastor Aeternus"],
     category: "church",
-    keywords: ["papal infallibility", "is the pope infallible", "can the pope make mistakes", "ex cathedra", "infallible", "does the pope sin", "First Vatican Council", "Vatican I", "how many infallible statements", "Immaculate Conception", "Assumption"],
+    keywords: ["papal infallibility", "is the pope infallible", "can the pope make mistakes", "ex cathedra", "infallible", "does the pope sin", "First Vatican Council", "Vatican I", "how many infallible statements", "Immaculate Conception", "Assumption", "Honorius", "Pope Honorius", "John XXII", "Liberius", "has a pope taught heresy", "can the pope be wrong", "impeccability"],
     summary:
       "Papal infallibility does not mean the pope cannot sin or never makes mistakes. It means that when the pope, as shepherd and teacher of all Christians, solemnly defines a doctrine of faith or morals to be held by the whole Church, the Holy Spirit protects that definition from error. Such definitions are rare. The same gift belongs to the bishops together with the pope, especially in an ecumenical council.",
     explanation: [
@@ -640,6 +774,14 @@ export const apologeticsTopics: Topic[] = [
       "Examples: the two clearest papal definitions are the Immaculate Conception (1854) and the Assumption of Mary (1950) (CCC 491, 966).",
       "Scripture: Catholics see the basis in Christ's prayer that Peter's faith would not fail (Luke 22:32), his promise that the Spirit would guide the apostles into all the truth (John 16:13), and the Church as the pillar and bulwark of the truth (1 Timothy 3:15).",
       "Other Christians: the Orthodox Churches and most Protestant churches do not accept papal infallibility. Their views and the Catholic responses are set out below.",
+      "The conditions: the First Vatican Council's definition contains specific conditions. The pope must speak ex cathedra, that is, in the exercise of his office as shepherd and teacher of all Christians and by his supreme apostolic authority; he must define a doctrine; the doctrine must concern faith or morals; and it must be one to be held by the whole Church (Pastor Aeternus, ch. 4). If any condition is missing, the statement is not an infallible papal definition, however much respect it deserves.",
+      "Not impeccability: infallibility concerns certain acts of teaching, not a pope's conduct. A pope can sin, govern badly, make poor appointments, hold mistaken private opinions, and misjudge political or scientific questions. Popes go to Confession like other Catholics. Their ordinary teaching, which is not infallible, still calls for “religious submission of mind and will” (Lumen Gentium 25), and the Church distinguishes such teaching from prudential judgments on practical matters (see “Who teaches with authority in the Church?”).",
+      "Common misunderstandings: infallibility does not mean that popes cannot sin; that everything a pope says or writes is infallible; that a pope can reveal new doctrine, since the Holy Spirit was promised to Peter's successors not to make known new doctrine but to guard and explain the deposit of faith (Pastor Aeternus, ch. 4); that a pope's political opinions bind Catholics as dogma; or that popes have never been wrong. The hard cases below show why the conditions matter.",
+      "Honorius: Pope Honorius I (625–638), answering Patriarch Sergius of Constantinople, wrote approvingly of speaking of one will in Christ, a position later condemned as Monothelitism. The Third Council of Constantinople (680–681) anathematized “Honorius who was some time Pope of Old Rome” by name, together with Sergius and others, and Pope Leo II, confirming the council, condemned Honorius for failing to uphold the apostolic tradition and allowing its purity to be stained (one Latin text says he tried to stain it) [cite:ce-honorius].",
+      "How Catholics answer the case of Honorius: Catholic theologians, including the Catholic Encyclopedia's article, argue that his letters were replies to a particular question, not definitions binding the whole Church, so they do not meet Vatican I's conditions; that his fault lay in negligence and ambiguous language rather than a defined error; and that he was condemned for failing in his duty to suppress heresy. Not every Catholic historian has classified the letter the same way. These explanations are theological arguments, not definitions of the Church. Orthodox and Protestant writers often cite Honorius as evidence that a pope can teach error and be judged by a council.",
+      "John XXII: in four sermons preached in the winter of 1331–32, Pope John XXII (1316–1334) argued that the souls of the blessed would not have the full vision of God until the resurrection and the Last Judgment, a view he had already set out in writing before he became pope [cite:britannica-john-xxii] [cite:ce-john-xxii]. Many theologians opposed it. In December 1333 the theologians of Paris, deciding the other way, pointed out that the pope had given no decision but only advanced his personal opinion; in January 1334 he declared in consistory that he had not intended to decide the question; and before his death in December 1334 he withdrew his opinion. His successor Benedict XII defined that the souls of the blessed see God before the Last Judgment (Benedictus Deus, 1336). Catholics note that John preached a personal theological opinion and never defined it, so the case falls outside the conditions for infallibility; critics note that a pope publicly preached an error.",
+      "Liberius: Pope Liberius (352–366) was exiled for refusing to condemn Athanasius. Athanasius reports that after two years, under threat of death, Liberius signed; what exactly he signed is disputed [cite:ce-liberius]. Catholics hold that an act signed under duress defines nothing for the Church; critics see a pope yielding to error.",
+      "Teaching and explanation: what the Church teaches is the definition of the First Vatican Council and its conditions, received by the Second (Lumen Gentium 25). How particular historical cases fit that definition is a matter of historical and theological argument. Catholics should present those arguments as arguments, and should acknowledge what they show about the failures of individual popes.",
     ],
     teaching: {
       catechism: [
@@ -647,15 +789,15 @@ export const apologeticsTopics: Topic[] = [
         { paragraphs: "85–87", url: ccc("__PM") },
       ],
       scripture: [
-        { passage: "Luke 22:31–32", url: bible("luke/22") },
-        { passage: "John 16:12–13", url: bible("john/16") },
-        { passage: "Matthew 16:18–19", url: bible("matthew/16") },
-        { passage: "1 Timothy 3:15", url: bible("1timothy/3") },
+        { passage: "Luke 22:31–32", url: bible("luke/22"), note: "Jesus prays for Simon that his faith may not fail, and tells him, once he has turned back, to strengthen his brothers. In context it follows the disciples' quarrel about greatness and precedes Peter's denial. The First Vatican Council read it as a promise to Peter and his successors; the NABRE notes link it to Peter's leadership in Acts." },
+        { passage: "John 16:12–13", url: bible("john/16"), note: "At the Last Supper Jesus promises the disciples that the Spirit of truth will guide them into all truth. The promise is made to the apostles; Catholics believe it continues in the Church, which is kept in the truth without receiving new revelation (Dei Verbum 8, 10)." },
+        { passage: "Matthew 16:18–19", url: bible("matthew/16"), note: "Jesus promises that the gates of the netherworld will not prevail against the Church built on the rock, and gives Peter the keys. The NABRE notes explain binding and loosing from rabbinic usage as authoritative teaching and the imposing or lifting of a ban." },
+        { passage: "1 Timothy 3:14–16", url: bible("1timothy/3"), note: "Paul writes so that Timothy may know how to behave in the household of God, the Church of the living God, the pillar and ground of the truth, and then quotes an early hymn about Christ. Catholics see in it the Church's role in keeping the truth; the verse does not speak of the pope." },
       ],
-      documents: ["vatican-i-pastor-aeternus", "lumen-gentium", "professio-fidei"],
+      documents: ["vatican-i-pastor-aeternus", "lumen-gentium", "professio-fidei", "st-npnf-constantinople-iii", "st-benedictus-deus"],
     },
-    resources: ["ca-infallible-teachings", "ca-peter-and-the-papacy", "video-akin-infallibility-scripture", "video-bith-pope-infallible", "video-hahn-infallibility"],
-    related: ["what-is-the-magisterium", "what-is-dogma", "what-is-the-pope", "peter-the-rock"],
+    resources: ["ca-infallible-teachings", "ca-peter-and-the-papacy", "video-akin-infallibility-scripture", "video-bith-pope-infallible", "video-hahn-infallibility", "ce-honorius", "ce-john-xxii", "ce-liberius", "st-newman-norfolk-9", "council-of-sardica", "alexandria-2023", "britannica-john-xxii"],
+    related: ["what-is-the-magisterium", "what-is-dogma", "what-is-the-pope", "peter-the-rock", "marks-of-the-church"],
     debate: {
       catholicPosition: {
         summary:
@@ -679,7 +821,13 @@ export const apologeticsTopics: Topic[] = [
             {
               claim: "Infallibility was invented in 1870; the early Church knew nothing of it.",
               response:
-                "Catholics hold that 1870 defined, rather than invented, the belief, which they see in the early Church's reliance on Rome to settle disputes and in the conviction that the Church cannot fail in the faith (Matthew 16:18; Luke 22:32). Historians on both sides debate how this developed, and the Ravenna Document notes that the bishop of Rome's prerogatives were understood in different ways even in the first millennium.",
+                "Catholics hold that 1870 defined, rather than invented, the belief. They point to the conviction that the Church cannot fail in the faith (Matthew 16:18; Luke 22:32), to Irenaeus's statement that every church must agree with the church of Rome (Against Heresies 3.3), and to appeals made to Rome in disputes, such as those the Council of Sardica allowed (343). Those appeals were not always accepted: Cyprian, for example, resisted Pope Stephen. Historians on both sides debate how this developed, and the Ravenna Document notes that the bishop of Rome's prerogatives were understood in different ways even in the first millennium.",
+              authority: "apologetic-argument",
+            },
+            {
+              claim: "Pope Honorius was condemned as a heretic by an ecumenical council, so popes can teach heresy.",
+              response:
+                "Catholics accept that the Third Council of Constantinople condemned Honorius and that Pope Leo II confirmed the condemnation. They argue that Honorius's letters were not definitions addressed to the whole Church, so they fall outside the First Vatican Council's conditions, and that he was condemned chiefly for failing to oppose heresy. This is a historical and theological argument, not a teaching of the Church, and it is disputed.",
               authority: "apologetic-argument",
             },
           ],
@@ -717,7 +865,7 @@ export const apologeticsTopics: Topic[] = [
     question: "What is apostolic succession?",
     alsoKnownAs: ["Succession of bishops", "Apostolicity", "Laying on of hands"],
     category: "church",
-    keywords: ["apostolic succession", "bishops successors of the apostles", "laying on of hands", "ordination", "unbroken line", "valid orders", "Clement of Rome", "Irenaeus", "Timothy and Titus", "apostolic church"],
+    keywords: ["apostolic succession", "bishops successors of the apostles", "laying on of hands", "ordination", "unbroken line", "valid orders", "Clement of Rome", "Irenaeus", "Timothy and Titus", "apostolic church", "Matthias", "presbyter and bishop", "episkopos", "Ignatius of Antioch bishops"],
     summary:
       "Apostolic succession is the handing on of the apostles' mission and authority, through the laying on of hands, to the bishops who succeed them. Catholics believe it links today's bishops to the apostles in an unbroken line, so that the Church keeps the apostles' teaching, sacraments, and pastoral care until Christ returns. Many Protestants understand apostolic succession as faithfulness to the apostles' teaching rather than an unbroken line of bishops.",
     explanation: [
@@ -726,23 +874,35 @@ export const apologeticsTopics: Topic[] = [
       "Early witnesses: around the year 96, St. Clement of Rome wrote that the apostles appointed bishops and deacons and gave instructions that when these died, “other approved men should succeed them in their ministry” (1 Clement 42, 44). Around 180, St. Irenaeus answered false teachers by pointing to the succession of bishops in the churches founded by the apostles (Against Heresies 3.3).",
       "Succession and teaching go together: succession is not a guarantee of personal holiness, nor a mere list of names. It serves the faithful handing on of the apostles' teaching and sacraments (CCC 857). The Catholic Church recognizes valid apostolic succession, and so true sacraments, in the Orthodox Churches (CCC 838, 1399).",
       "Registers of bishops: around 200, Tertullian challenged heretics to show a succession like that of the apostolic churches, “as the church of Smyrna, which records that Polycarp was placed therein by John; as also the church of Rome, which makes Clement to have been ordained in like manner by Peter” (Prescription Against Heretics 32).",
+      "Apostles and successors: the apostles were unique. They were the chosen witnesses of the risen Lord and the foundation stones of the Church, and that part of their office cannot be handed on (CCC 860). Bishops are not new apostles. What continues is the apostles' pastoral charge to teach, sanctify and govern, which they entrusted to others so that it would last to the end of time (CCC 861–862).",
+      "Matthias: after Judas's death, Peter told about a hundred and twenty gathered believers that someone must take his office. The candidates had to have been with Jesus from John's baptism to the Ascension, so as to be a witness of the Resurrection; the community put forward two, prayed, and cast lots, and Matthias was counted with the eleven (Acts 1:15–26). The NABRE notes suggest that the number twelve, recalling the twelve tribes, required the replacement. Catholics see here that an apostolic office continues after its holder; the requirement of having seen the risen Jesus also shows what could not be handed on later.",
+      "Presbyters and overseers: Paul and Barnabas appointed presbyters in each church they founded (Acts 14:23); Paul told the presbyters of Ephesus that the Holy Spirit had made them overseers (episkopoi) to shepherd the Church of God (Acts 20:17, 28); and Philippians is addressed to the overseers and deacons there (Philippians 1:1). In these texts “presbyter” and “overseer” describe the same people, as the NABRE notes say of Titus 1:5–7 and Acts 20, and at Philippi and Ephesus there was more than one overseer. The NABRE notes add that episkopos came to mean the bishop who heads a local church only from the second century.",
+      "Timothy and Titus: the Pastoral Letters show Paul's delegates with authority over the local presbyters. Timothy received a gift through the laying on of hands, is to guard what was entrusted to him, and is to hand on what he heard to faithful people able to teach others (1 Timothy 4:14; 2 Timothy 1:6, 14; 2:2); he is given qualifications for overseers and deacons (1 Timothy 3:1–13). Titus is to appoint presbyters in every town (Titus 1:5–9). Many scholars date these letters after Paul's lifetime; either way, they show early concern to hand on teaching faithfully through appointed ministers. The NABRE notes connect the laying on of hands with Moses' commissioning of Joshua (Numbers 27:18–23).",
+      "One bishop in each church: around 110, Ignatius of Antioch writes to churches in Asia Minor that each have one bishop, with presbyters and deacons, and urges unity around them: the bishop presides “in the place of God,” the presbyters in the place of the council of the apostles (Magnesians 6), and without these three orders “there is no Church” (Trallians 3). His letter to the Romans mentions no bishop, and historians debate how quickly a single presiding bishop became the pattern everywhere. Catholics hold that the shape of the ministry developed while the apostles' authority was handed on, as 1 Clement already shows around 96.",
+      "More than a chain of ordinations: Catholic teaching does not reduce succession to an unbroken series of hand-layings. Bishops receive the apostolic office within the communion of the Church, in the college of bishops united with the successor of Peter, and they hand on the apostles' faith together with their ministry (CCC 857, 861–862). Apostolic succession is one of the visible bonds of the Church's unity, alongside one faith and common sacraments (CCC 815). For the same reason, succession does not guarantee that every bishop teaches rightly or lives well.",
+      "How Christians differ: the Eastern Orthodox and Oriental Orthodox Churches, and the Assyrian Church of the East, have kept the succession of bishops and hold it to be essential, understanding it within the local Church gathered around its bishop at the Eucharist. The Catholic Church calls these Churches true particular Churches because they have kept apostolic succession, the priesthood and the Eucharist (CDF, Responses 2007, question 4; CCC 838). The Anglican Communion names “the Historic Episcopate, locally adapted” among the four essentials it brings to the search for Christian unity (the Chicago–Lambeth Quadrilateral, 1886 and 1888) [cite:chicago-lambeth-quadrilateral]; its member churches are autonomous, and the Quadrilateral itself allows the way the episcopate is administered to differ from place to place. Lutheran churches differ from one another. Within the Porvoo Communion, the churches of Sweden and Finland, like the Anglican churches, kept the historic succession of bishops, while the churches of Denmark, Norway and Iceland kept the episcopal office but at the Reformation continued it through ordination by priests [cite:porvoo-statement-introduction]; the Porvoo Common Statement (1992) treats the historic succession as a sign of continuity that does not by itself guarantee fidelity (51–53) [cite:porvoo-common-statement]. These are the practices of particular churches, not of Lutheranism as a whole: the Augsburg Confession says that agreement in the teaching of the Gospel and the administration of the sacraments is enough for the Church's true unity (Article VII). Reformed, Baptist and most evangelical churches understand apostolicity as fidelity to the apostles' teaching in Scripture, under elders or congregations. Questions about the validity of particular ordinations outside the Catholic Church are matters for the Church's own judgment; this page makes none.",
     ],
     teaching: {
       catechism: [
         { paragraphs: "77", url: ccc("__PK") },
-        { paragraphs: "838, 857–862", url: ccc("__P29") },
+        { paragraphs: "815, 838, 857–862", url: ccc("__P29") },
         { paragraphs: "1399", url: ccc("__P42") },
       ],
       scripture: [
-        { passage: "Acts 1:15–26", url: bible("acts/1") },
-        { passage: "2 Timothy 1:6; 2:2", url: bible("2timothy/2") },
-        { passage: "Titus 1:5", url: bible("titus/1") },
-        { passage: "Luke 10:16", url: bible("luke/10") },
+        { passage: "Acts 1:15–26", url: bible("acts/1"), note: "Peter leads the believers in choosing a replacement for Judas from those who had accompanied Jesus throughout his ministry, to be a witness of the Resurrection. The NABRE notes connect the replacement with the symbolism of the twelve tribes and present the Twelve as a body of divinely mandated witnesses." },
+        { passage: "2 Timothy 1:6; 2:2", url: bible("2timothy/2"), note: "Paul reminds Timothy of the gift he received through the laying on of Paul's hands, and tells him to entrust what he heard to faithful people able to teach others. The NABRE notes call the gift the grace of an ecclesiastical office and stress the faithful handing on of teaching." },
+        { passage: "Titus 1:5–9", url: bible("titus/1"), note: "Titus is told to appoint presbyters in every town and is given their qualifications. The NABRE notes point out that here, as in Acts 20, the words presbyter and overseer (bishop) refer to the same people." },
+        { passage: "Luke 10:16", url: bible("luke/10"), note: "Jesus tells the disciples he sends that whoever listens to them listens to him. In context it concerns the mission of the seventy-two; the Catechism applies it to the apostles' successors (CCC 862)." },
+        { passage: "Acts 14:21–23", url: bible("acts/14"), note: "On their first missionary journey Paul and Barnabas appoint presbyters in each church, with prayer and fasting. The NABRE notes say the communities received their own leaders, on the model of the Jerusalem church." },
+        { passage: "Acts 20:17–38", url: bible("acts/20"), note: "Paul's farewell to the presbyters of Ephesus, whom the Holy Spirit has made overseers to shepherd the Church of God; he warns them to guard the flock after he leaves. The NABRE notes present it as Paul's last testament and refer to the note on Philippians 1:1 for the term overseer." },
+        { passage: "Philippians 1:1", url: bible("philippians/1"), note: "Paul greets the church at Philippi with its overseers and ministers (deacons). The NABRE notes explain that episkopos came to mean the bishop heading a local church in the second century; at Philippi there were several overseers, and their exact role is uncertain." },
+        { passage: "1 Timothy 3:1–13", url: bible("1timothy/3"), note: "The qualifications for an overseer (bishop) and for deacons. The NABRE notes observe that the presbyter-bishops of the Pastoral Letters lack some functions reserved to Paul and Timothy, a sign of a ministry still taking shape." },
+        { passage: "1 Timothy 4:14", url: bible("1timothy/4"), note: "Timothy is not to neglect the gift given him with the laying on of hands by the presbyters. The NABRE notes connect the gesture with Moses' commissioning of Joshua (Numbers 27:18–23) and with the installation of the Seven and of Paul and Barnabas (Acts 6:6; 13:3)." },
       ],
-      documents: ["lumen-gentium", "dei-verbum"],
+      documents: ["lumen-gentium", "dei-verbum", "st-cdf-responses-2007"],
     },
-    resources: ["ca-early-apostolic-succession", "ca-bishop-priest-deacon", "tertullian-prescription", "video-pitre-apostolic-succession-acts-14", "video-staples-apostolic-succession"],
-    related: ["bishops-priests-deacons", "peter-the-rock", "did-jesus-found-a-church", "what-is-the-magisterium"],
+    resources: ["ca-early-apostolic-succession", "ca-bishop-priest-deacon", "tertullian-prescription", "video-pitre-apostolic-succession-acts-14", "video-staples-apostolic-succession", "video-ciy-120-apostolic-church", "clement-1-corinthians", "ignatius-magnesians", "ignatius-trallians", "irenaeus-against-heresies-3-3", "st-thirty-nine-articles", "chicago-lambeth-quadrilateral", "porvoo-common-statement", "porvoo-statement-introduction"],
+    related: ["bishops-priests-deacons", "peter-the-rock", "did-jesus-found-a-church", "what-is-the-magisterium", "marks-of-the-church"],
     debate: {
       catholicPosition: {
         summary:
@@ -766,11 +926,11 @@ export const apologeticsTopics: Topic[] = [
             {
               claim: "The New Testament uses “bishop” and “presbyter” interchangeably and does not describe a single bishop over each church.",
               response:
-                "Catholics acknowledge that New Testament terminology is fluid and that historians debate how quickly a single bishop presided in every church, as “What do bishops, priests, and deacons do?” notes. They hold that the apostles' authority was nonetheless handed on, as 1 Clement shows, and that the threefold ministry was recognized in the early second century.",
+                "Catholics acknowledge that New Testament terminology is fluid and that historians debate how quickly a single bishop presided in every church, as “What do bishops, priests, and deacons do?” notes. They hold that the apostles' authority was nonetheless handed on, as 1 Clement shows around 96, and they note that Ignatius of Antioch, around 110, writes to churches in Asia Minor each led by one bishop with presbyters and deacons (Magnesians 6; Trallians 3). His letter to Rome mentions no bishop, and historians still debate how quickly that pattern spread everywhere.",
               authority: "apologetic-argument",
             },
           ],
-          sources: ["augsburg-confession", "apology-augsburg-confession"],
+          sources: ["augsburg-confession", "apology-augsburg-confession", "st-thirty-nine-articles"],
         },
       ],
       fathers: [
@@ -785,6 +945,12 @@ export const apologeticsTopics: Topic[] = [
           work: "Against Heresies, Book 3, Chapter 3 (c. 180)",
           note: "Points to the succession of bishops from the apostles as the safeguard of apostolic teaching.",
           url: "https://www.newadvent.org/fathers/0103303.htm",
+        },
+        {
+          name: "St. Ignatius of Antioch",
+          work: "Letters to the Magnesians (Chapter 6) and the Trallians (Chapter 3) (about 110)",
+          note: "Describes churches each led by a bishop, with presbyters and deacons, and says that without them there is no Church. His letter to the Romans, by contrast, mentions no bishop of Rome.",
+          url: "https://www.newadvent.org/fathers/0105.htm",
         },
       ],
     },

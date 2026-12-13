@@ -120,14 +120,18 @@ export const morality: Topic[] = [
       "Sin is a free choice to do what is wrong: an offense against God and a failure in genuine love for God and neighbor. It harms the sinner and other people as well as offending God. Catholics distinguish original sin, which we inherit, from the personal sins we commit, and mortal from venial sin. Above all, the Church teaches that God's mercy is greater than any sin.",
     explanation: [
       "What sin is: “Sin is an offense against reason, truth, and right conscience; it is failure in genuine love for God and neighbor caused by a perverse attachment to certain goods. It wounds the nature of man and injures human solidarity” (CCC 1849).",
+      "In the light of God's love: sin can only be understood in relation to God. The Catechism says that only in that relationship is sin unmasked as humanity's rejection of God, and that without Revelation we are tempted to explain it away as a developmental flaw, a psychological weakness or a social failure; in the light of God's plan it is seen as an abuse of the freedom he gives us so that we can love him and one another (CCC 386–387).",
       "Against God: the psalmist confesses that he has sinned against God, against God alone, and has done what is evil in his sight (Psalm 51:6). Sin turns our hearts away from God's love (CCC 1850).",
+      "David and Nathan: Scripture shows how God brings sin to light in order to heal it. The prophet Nathan tells King David a story about a rich man who takes a poor man's only lamb; David is outraged, and Nathan answers, “Thou art the man” (2 Samuel 12:7, KJV). David confesses, and hears that the LORD has taken away his sin (2 Samuel 12:13). Psalm 51, whose heading links it to this moment, asks God not only to wipe away sin but to create a clean heart.",
       "Kinds of sin: personal sins can be in thought, word, deed, or omission, and “the root of sin is in the heart of man, in his free will” (CCC 1853). Original sin is different: it is not a personal act but a condition we are born into (see “What is original sin?”). The difference between mortal and venial sin is explained in “What is the difference between mortal and venial sin?”",
       "Sin is never only private: sin “makes men accomplices of one another,” and personal sins can give rise to “structures of sin” in society (CCC 1869).",
       "Mercy: “The Gospel is the revelation in Jesus Christ of God's mercy to sinners” (CCC 1846). St. Paul writes that where sin increased, grace became even more abundant (Romans 5:20). Christ forgives sins in the sacrament of Confession.",
+      "Grace greater than sin: God does not show us our sin to crush us. The Catechism compares him to a physician who examines the wound before treating it: grace uncovers sin in order to convert the heart, and the conviction of sin becomes the start of a new gift of grace and love, “the gift of the truth of conscience and the gift of the certainty of redemption” (CCC 1848). St. Augustine wrote that God “created us without us: but he did not will to save us without us” (CCC 1847): his mercy invites our response.",
     ],
     teaching: {
       catechism: [
-        { paragraphs: "1846", url: ccc("__P69") },
+        { paragraphs: "386–387", url: ccc("__P1C") },
+        { paragraphs: "1846–1848", url: ccc("__P69") },
         { paragraphs: "1849–1850", url: ccc("__P6A") },
         { paragraphs: "1853", url: ccc("__P6B") },
         { paragraphs: "1869", url: ccc("__P6D") },
@@ -136,6 +140,7 @@ export const morality: Topic[] = [
         { passage: "Psalm 51", url: bible("psalms/51") },
         { passage: "Romans 5:20–21", url: bible("romans/5") },
         { passage: "1 John 1:8–9", url: bible("1john/1") },
+        { passage: "2 Samuel 12:1–13", url: bible("2samuel/12") },
       ],
       documents: ["reconciliatio-et-paenitentia"],
     },

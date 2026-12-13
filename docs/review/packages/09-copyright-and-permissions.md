@@ -1,7 +1,7 @@
 # Copyright and permissions review
 
 **Package for:** A copyright attorney or experienced permissions professional; the rights holders themselves for inquiries (the owner sends them).
-**Priority:** High (public release); not a beta blocker behind access control. **Items:** 22 (High (sacramental or obligation) 1; High 14; Medium 6; Low 1); 0 block a private beta. **Estimated time:** 6–11 hours (planning estimate only).
+**Priority:** High (public release); not a beta blocker behind access control. **Items:** 25 (High (sacramental or obligation) 1; High 17; Medium 6; Low 1); 0 block a private beta. **Estimated time:** 7–13 hours (planning estimate only).
 **Status:** not started. This package is a request for review; it is not a review.
 **Content version:** the owner names the commit or date when sending this package; review that version (see `docs/review/feedback-process.md`).
 
@@ -38,6 +38,9 @@ Start with `docs/permissions-inventory.md` ("F4A reconciliation" and the drafts 
 | 10.19 | High | No / Yes | New Scripture paraphrases and notes (NE3 Batch 2) | The five Batch 2 topics; `docs/evidence/ne3-batch-2.md` (“Permissions”) | Are any paraphrases too close to the NABRE? Are the remaining quotations acceptable? |
 | 10.20 | High | No / Yes | New Scripture paraphrases and notes (NE3 Batch 2 extension) | `what-did-jesus-teach`, `divinity-of-jesus`, `ascension`, `understanding-the-four-gospels`; `docs/evidence/ne3-batch-2.md` (“Permissions”) | Are any paraphrases too close to the NABRE? Are the remaining quotations acceptable? |
 | 10.21 | High | No / Yes | New Scripture paraphrases and notes (NE3 Batch 3) | The six Batch 3 topics; `docs/evidence/ne3-batch-3.md` ("Permissions") | Are any paraphrases too close to the NABRE? Are the remaining quotations acceptable? |
+| 10.23 | High | No / Yes | New paraphrases and quotations (NE3 Batch 4) | The seven Batch 4 topics; `docs/evidence/ne3-batch-4.md` ("Permissions") | Are the remaining quotations acceptable? Is any paraphrase too close to the NABRE? |
+| 10.24 | High | No / Yes | New paraphrases and quotations (NE3 Batch 5) | The seven Batch 5 topics and the hedge on `catholic-bible-books`; `docs/evidence/ne3-batch-5.md` ("Permissions") | Are the remaining quotations acceptable? Is any paraphrase too close to the NABRE? |
+| 10.25 | High | No / Yes | New paraphrases and quotations (NE3 Batch 6) | The six Batch 6 topics; `docs/evidence/ne3-batch-6.md` ("Permissions") | Are the remaining quotations acceptable? Is any paraphrase too close to the NABRE? |
 | 10.7 | Medium | No / No (recommended) | Teresa of Calcutta's name and words (`content/topics/saints.ts`) | /topic/teresa-of-calcutta | Is this acceptable? Draft C |
 | 10.8 | Medium | No / No (recommended) | Other traditions' texts (Qur'an translations, LDS, Watchtower, OCA and others) | Debate sections; tradition pages | Acceptable? |
 | 10.10 | Medium | No / No (recommended) | Recordings and printable PDFs | 365 recordings; 4 guides | Confirm that linking needs no permission |

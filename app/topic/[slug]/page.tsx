@@ -149,6 +149,13 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
         </div>
       )}
 
+      {/* NE3 Batch 4: the abuse material has its own page; the overview links to it where it is always visible. */}
+      {topic.slug === "what-is-the-church" && (
+        <div className="mt-6">
+          <CardLink href="/topic/abuse-crisis" eyebrow="Abuse in the Church" title="Help, reporting and accountability" description="If you have been harmed, start here: where to get help and how to report abuse, then the Church's failures and the accountability it owes." />
+        </div>
+      )}
+
       {topic.slug === "finding-a-parish" && (
         <div className="mt-6">
           <CardLink href="/find-a-parish" eyebrow="Find a Parish" title="Find a Catholic church near you" description="Search by your current location, city, or postal code, with a map and directions." />

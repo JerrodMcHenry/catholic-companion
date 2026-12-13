@@ -5,8 +5,13 @@ is approved and committed (`ffc0ab9`; `docs/evidence/ne3-batch-0.md`). Batch 1 i
 `docs/evidence/ne3-batch-1.md`). Batch 2 (five topics, then the owner-authorized extension with
 three more topics and the new page "Understanding the Four Gospels") is approved and committed (`10c3cdb`;
 `docs/evidence/ne3-batch-2.md`). Batch 3 (the Eucharist and the Mass: six topics, then the owner-authorized extension with three more topics
-and the new tradition page "Oriental Orthodoxy") is implemented locally and awaits the owner's review (`docs/evidence/ne3-batch-3.md`). Batches 4–9 are **not started**; each one needs the
-owner's approval before it begins.
+and the new tradition page "Oriental Orthodoxy") is approved and committed (`beca4e3`; `docs/evidence/ne3-batch-3.md`).
+Batch 4 (the Church and the papacy: six topics, the new topic on the four marks, and at its final checkpoint the
+owner-authorized page on the abuse material) is approved by the owner and not yet committed (`docs/evidence/ne3-batch-4.md`). Batch 5 (Sacred Scripture and Tradition: six topics and the
+authorized new topic "Can the Bible contain errors?", `inerrancy`) is approved by the owner and not yet committed
+(`docs/evidence/ne3-batch-5.md`). Batch 6 (Salvation and Grace: six topics, no new page) is implemented locally and
+awaits the owner's review (`docs/evidence/ne3-batch-6.md`). Batches 7–9 are **not started**; each one needs the owner's
+approval before it begins.
 
 **What approval means here.** Three kinds of approval are kept apart:
 - **Development approval** (the owner): authorises a defined batch or checkpoint to be built, and accepts it after
@@ -115,9 +120,9 @@ owner's approval before the next batch. Batch size is 4–7 topics.
 |---|---|---|---|
 | **0** | Structure: the reasoning shown open, Go deeper, related topics, anchors, verified corrections, this document | Priority topics | **Approved and committed** (`ffc0ab9`) |
 | 1 | God and the Trinity | `who-is-god`, `what-is-the-trinity`, `who-is-the-holy-spirit`, `divine-revelation`; Old Testament additions to `trinity-in-scripture`; `does-god-exist` (added by the owner) | **Approved and committed** (`af0ed7d`; `docs/evidence/ne3-batch-1.md`). Introduced the optional Scripture note (D2) |
-| 2 | Jesus Christ and the Four Gospels | `why-did-jesus-die`, `incarnation`, `who-is-jesus`, `resurrection`, `did-jesus-exist`; extension (owner-authorized): `what-did-jesus-teach`, `divinity-of-jesus`, `ascension` and the new page `understanding-the-four-gospels` | **Implemented, awaiting the owner's review** (`docs/evidence/ne3-batch-2.md`, Parts I and II) |
-| 3 | The Eucharist and the Mass | `what-is-the-eucharist`, `mass-in-scripture`, `real-presence`, `fathers-on-the-eucharist`, `what-happens-at-mass`, `why-go-to-mass-on-sunday` | May split into 3a and 3b |
-| 4 | The Church and the papacy | `what-is-the-church` (D5, after review), `what-does-catholic-mean`, `what-is-the-magisterium`, `apostolic-succession`, `peter-the-rock`, `papal-infallibility`; new topic: the Four Marks | Heavy historical review. Honorius; Cyprian and Stephen |
+| 2 | Jesus Christ and the Four Gospels | `why-did-jesus-die`, `incarnation`, `who-is-jesus`, `resurrection`, `did-jesus-exist`; extension (owner-authorized): `what-did-jesus-teach`, `divinity-of-jesus`, `ascension` and the new page `understanding-the-four-gospels` | **Approved and committed** (`10c3cdb`; `docs/evidence/ne3-batch-2.md`, Parts I and II) |
+| 3 | The Eucharist and the Mass | `what-is-the-eucharist`, `mass-in-scripture`, `real-presence`, `fathers-on-the-eucharist`, `what-happens-at-mass`, `why-go-to-mass-on-sunday` | **Approved and committed** (`beca4e3`; `docs/evidence/ne3-batch-3.md`, with the extension, Part II) |
+| 4 | The Church and the papacy | `what-is-the-church` (D5, after review), `what-does-catholic-mean`, `what-is-the-magisterium`, `apostolic-succession`, `peter-the-rock`, `papal-infallibility`; new topic: the Four Marks | Heavy historical review. Honorius; Cyprian and Stephen. **Implemented, awaiting the owner's review** (`docs/evidence/ne3-batch-4.md`); the new topic is `marks-of-the-church`; at the final checkpoint the owner authorized moving the abuse material to its own page, `abuse-crisis` (organization only; safeguarding review 8.11 stays open at P0) |
 | 5 | Scripture and Tradition | `what-is-sacred-tradition`, `sola-scriptura`, `what-is-the-bible`, `inspiration-of-scripture`, `how-to-read-the-bible`, `salvation-history`; new topic: Inspiration and Inerrancy | Canon history goes to NE4C, with a link |
 | 6 | Salvation and grace | `what-is-grace`, `what-is-sin`, `original-sin`, `how-are-we-saved`, `salvation-of-non-christians`, `faith-and-works` | The history of *extra ecclesiam* |
 | 7 | Mary | `who-is-mary`, `mother-of-god`, `why-honor-mary`, `praying-to-saints`; new topics: the Assumption, the Perpetual Virginity | Include *Mater Populi Fidelis* (2025) on Marian titles |
