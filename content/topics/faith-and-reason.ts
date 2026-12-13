@@ -58,7 +58,12 @@ export const faithAndReason: Topic[] = [
       "What the Church teaches: the First Vatican Council taught that God “can be known with certainty from the created world by the natural light of human reason” (CCC 36, drawing on Dei Filius 2). St. Paul writes that God's invisible qualities, his eternal power and divine nature, can be clearly seen and understood through the things he has made (Romans 1:20).",
       "Not laboratory proofs: these are proofs “not in the sense of proofs in the natural sciences, but rather in the sense of ‘converging and convincing arguments’” (CCC 31). They are philosophical arguments about why anything exists at all, not scientific experiments or measurements.",
       "Arguments from the world: “starting from movement, becoming, contingency, and the world's order and beauty, one can come to a knowledge of God” (CCC 32). These are cosmological arguments: they reason from the fact that the things around us are changing and dependent, and could have not existed, to a first cause that depends on nothing. St. Thomas Aquinas set out five “ways,” beginning with change: nothing passes from potential to actual except by something already actual (Summa Theologiae I, q. 2, a. 3). Bishop Robert Barron regards the argument from contingency as the most fundamental. We, a tree, even the solar system all depend on other things in order to exist, and explaining dependent things only by other dependent things never completes the explanation. So there must finally be a reality whose very nature is to exist, which is what the Catholic tradition, following Aquinas, means by God. On this view God is not one cause competing with others inside the universe but the ground of the existence of everything, which is why the sciences, which study things within the universe, could never rule him out [cite:barron-sciences-never-disprove-god]. Not every philosopher accepts that an endless chain of dependent causes is impossible; see the objections below.",
+      "The First Way, step by step: Aquinas begins from something no one doubts: things change. (1) To change is to go from what something could be to what it actually is, as cold water that could be hot becomes hot. Philosophers call these potential and act. (2) Nothing gives itself what it does not yet have, so whatever changes is changed by something else that is already actual in the relevant way: the water is heated by the fire. (3) If that changer is itself being changed while it acts, it too depends on another here and now. (4) This series of changers cannot go on without end, because every member only passes on a power it does not have of itself; Aquinas's example is a staff that moves something only because a hand moves the staff. (5) So there must be a first changer that is not itself changed by anything: pure actuality, with no unrealized potential, “and this everyone understands to be God” (Summa Theologiae I, q. 2, a. 3). The argument is philosophical: its premises come from ordinary experience and its steps from reasoning, not from Scripture or from a scientific experiment.",
+      "Two kinds of series: the fourth step is easily misunderstood. Aquinas is not mainly reasoning back through time, from today to the beginning of the universe. Philosophers distinguish a series in time, such as grandparent, parent and child, where the child goes on living after the parent dies, from an essentially ordered series, in which each member acts only while it is being acted on, as the hand moves the staff that moves the stone. Aquinas himself held that an endless series of the first kind cannot be ruled out by reason: he believed by faith that the world had a beginning, and wrote that “by no demonstration can it be proved” (Summa Theologiae I, q. 46, a. 2). What he denies is an endless series of the second kind. A chain made only of borrowed power, however long, explains nothing unless something has that power without borrowing it. Nor does he claim that everything needs a cause: only what changes, or what depends on something else in order to exist.",
+      "What the arguments show, and what they do not: if they succeed, arguments like these reach a first cause that is unchanging, depends on nothing and is the source of everything else. Aquinas then spends further questions arguing that such a being must be simple, perfect, good, infinite, eternal and one (Summa Theologiae I, qq. 3–11). The arguments do not show that God is Father, Son and Holy Spirit, that he became man, or that he forgives sins. Those truths are known only because God has revealed them. Aquinas calls what reason can prove about God “preambles to the articles” of faith, not the faith itself (Summa Theologiae I, q. 2, a. 2), and he warns that whoever tries to prove the Trinity by natural reason “derogates from faith” (I, q. 32, a. 1). Nor are these scientific results. Science studies how things in the world change; these arguments ask why there is anything that changes and exists at all, which every experiment takes for granted.",
       "Arguments from the person: our openness to truth and beauty, our sense of moral goodness, our freedom and conscience, and our longing for the infinite also lead people to ask about God (CCC 33). One version is the argument from desire: natural desires, such as hunger or thirst, correspond to something real that can satisfy them, and every person longs for a complete happiness that nothing in this world can give; so, the argument concludes, something real must answer that longing, and this is what people call God. Bishop Barron defends it against the charge of wishful thinking by distinguishing natural desires from invented ones, like the wish to fly [cite:barron-argument-from-desire].",
+      "Wisdom 13 in context: the Book of Wisdom, written in Greek by a Jewish author, probably in Alexandria, about fifty years before Christ according to the introduction in the NABRE (older scholarship proposed earlier dates; the exact date is debated), criticizes people who admired fire, wind, the stars and the sea and took them for gods. Seeing the beauty of created things, they should have recognized the one who made them: from the greatness and beauty of creatures, the author says, their Creator is seen by analogy (Wisdom 13:5). The author even says their fault is less than others', because they were seeking God (Wisdom 13:6), yet they should have found the Lord of these things (Wisdom 13:9). It is a Jewish argument against idolatry, not a philosophical treatise, but it shows that Scripture itself expects creation to point beyond itself.",
+      "Romans 1 in context: St. Paul's words that God's eternal power and divinity can be perceived in what he has made (Romans 1:19–20) open an argument that runs through the first chapters of Romans: Gentiles and Jews alike have sinned and need the Gospel (Romans 3:23). People are without excuse, Paul says, because they knew God yet did not honor him, and turned to images instead (Romans 1:20–23); the passage closely echoes Wisdom 13. The First Vatican Council drew on these words when it taught that God can be known by reason (CCC 36). Paul is not setting out a proof, and he speaks of humanity as a whole; he is not passing judgment on any individual who doubts.",
       "Reason and faith: the world and the person point to “a reality which is the first cause and final end of all things” (CCC 34). Such arguments “can predispose one to faith,” but to know God personally we rely on his revelation (CCC 35). The Church also recognizes that in our actual condition people meet “many difficulties in coming to know God by the light of reason alone” (CCC 37).",
       "Atheism and agnosticism are not a single position, and the arguments for God are disputed among philosophers. Their views and the Catholic responses are set out below.",
     ],
@@ -68,14 +73,30 @@ export const faithAndReason: Topic[] = [
         { paragraphs: "36–37", url: ccc("__PB") },
       ],
       scripture: [
-        { passage: "Romans 1:19–20", url: bible("romans/1") },
-        { passage: "Wisdom 13:1–9", url: bible("wisdom/13") },
-        { passage: "Acts 17:22–28", url: bible("acts/17") },
-        { passage: "Psalm 19:2–5", url: bible("psalms/19") },
+        {
+          passage: "Romans 1:19–20",
+          url: bible("romans/1"),
+          note: "Part of Paul's argument that all people, Gentiles and Jews, need the Gospel. He says God's power and divinity can be perceived in creation, so those who turned to idols are without excuse. The First Vatican Council drew on it for its teaching on reason (CCC 36).",
+        },
+        {
+          passage: "Wisdom 13:1–9",
+          url: bible("wisdom/13"),
+          note: "A Jewish critique of nature worship, written in Greek, probably in Alexandria, about fifty years before Christ: from the greatness and beauty of creatures their Creator is seen by analogy. Paul's words in Romans 1 echo it.",
+        },
+        {
+          passage: "Acts 17:22–28",
+          url: bible("acts/17"),
+          note: "Paul in Athens, as Luke tells it, starts from the Athenians' own altar to an unknown god and their own poets, and argues that the Creator is near to everyone. A model of reasoning with people who do not share the Bible.",
+        },
+        {
+          passage: "Psalm 19:2–5",
+          url: bible("psalms/19"),
+          note: "A hymn: the heavens declare the glory of God. Poetry and praise, not an argument, but it expresses the biblical conviction that creation speaks of its Maker.",
+        },
       ],
       documents: ["vatican-i-dei-filius", "fides-et-ratio"],
     },
-    resources: ["aquinas-summa-i-q2", "sep-cosmological", "kreeft-can-you-prove-god", "barron-sciences-never-disprove-god", "barron-argument-from-desire", "video-barron-why-believe-in-god", "video-ascension-prove-god-exists", "video-ti-five-ways", "video-barron-scientism-god"],
+    resources: ["aquinas-summa-i-q2", "aquinas-summa-i-q32", "sep-cosmological", "kreeft-can-you-prove-god", "barron-sciences-never-disprove-god", "barron-argument-from-desire", "video-barron-why-believe-in-god", "video-ascension-prove-god-exists", "video-ti-five-ways", "video-barron-scientism-god"],
     related: ["problem-of-evil", "who-is-god", "faith-and-science", "creation", "what-is-truth", "thomas-aquinas"],
     debate: {
       catholicPosition: {
@@ -95,6 +116,12 @@ export const faithAndReason: Topic[] = [
               claim: "If everything needs a cause, what caused God?",
               response:
                 "The cosmological arguments do not claim that everything needs a cause, but that whatever is changeable or dependent, and could have not existed, depends on something else. Their conclusion is a reality that is not dependent, “Being itself, which alone is without origin or end” (CCC 34). Whether the reasoning succeeds is debated among philosophers.",
+              authority: "apologetic-argument",
+            },
+            {
+              claim: "An endless chain of causes needs no first cause: each link is explained by the one before it.",
+              response:
+                "Aquinas agreed that reason cannot rule out an endless series in time (Summa Theologiae I, q. 46, a. 2). His argument concerns causes acting here and now, each of which acts only because another is acting on it, like a hand moving a staff. Such a chain, however long, has no power of its own unless something has that power without receiving it. Critics, following David Hume, reply that once the cause of each member of a series has been given, the whole is “sufficiently explained in explaining the cause of the parts” (Dialogues Concerning Natural Religion, Part IX). Thomists answer that this holds for a series in time but not for a chain of causes acting here and now; the debate continues among philosophers.",
               authority: "apologetic-argument",
             },
             {

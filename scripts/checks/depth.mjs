@@ -68,9 +68,44 @@ for (const t of C.topics) {
 }
 ok(C.topics.some((t) => (t.related ?? []).includes("salvation-history")), "salvation-history is linked from other topics");
 
-// Corrections (Batch 0). Each is documented with its source in docs/evidence/ne3-batch-0.md.
+// Text of a topic (summary and explanation), and of every topic, for the correction checks below.
 const all = (slug) => [topic(slug).summary, ...(topic(slug).explanation ?? [])].join(" ");
 const site = JSON.stringify(C.topics);
+
+// Scripture notes (NE3 D2, from Batch 1): optional, written one by one, short, never on the pastoral pages until
+// pastoral review, and each gives its passage a unique anchor on the page.
+const MAX_NOTE_WORDS = 70;
+let noteCount = 0;
+for (const t of C.topics) {
+  const refs = t.teaching.scripture ?? [];
+  const noted = refs.filter((r) => r.note !== undefined);
+  noteCount += noted.length;
+  if (noted.length) ok(!t.support && !KEEP.includes(t.slug), `${t.slug}: no Scripture notes on crisis-support or pastoral pages`);
+  for (const r of noted) {
+    ok(r.note.trim().length > 0 && words(r.note) <= MAX_NOTE_WORDS, `${t.slug}: the note on ${r.passage} is 1–${MAX_NOTE_WORDS} words (${words(r.note)})`);
+    ok(!r.note.includes(r.passage + ":"), `${t.slug}: the note on ${r.passage} does not just repeat its reference`);
+  }
+  const ids = noted.map((r) => `scripture-${E.slugify(r.passage)}`);
+  const labels = E.explanationAnchors(t.explanation ?? []).filter(Boolean);
+  ok(new Set(ids).size === ids.length && ids.every((id) => !labels.includes(id) && !E.TOPIC_PAGE_IDS.includes(id)), `${t.slug}: Scripture note anchors are unique on the page`);
+}
+
+// Batch 1 (God and the Trinity). Each item is documented with its source in docs/evidence/ne3-batch-1.md.
+const BATCH1 = ["does-god-exist", "who-is-god", "what-is-the-trinity", "who-is-the-holy-spirit", "divine-revelation", "trinity-in-scripture"];
+for (const slug of BATCH1) {
+  const t = topic(slug);
+  ok((t.teaching.scripture ?? []).some((r) => r.note), `${slug}: Batch 1 topic has Scripture notes`);
+}
+ok(/essentially ordered series/.test(all("does-god-exist")) && /q\. 46, a\. 2/.test(all("does-god-exist")), "does-god-exist: the First Way distinguishes essentially ordered series from series in time (Aquinas, ST I q. 46 a. 2)");
+ok(!/Aquinas[^.]*argues that everything (has|needs) a cause/.test(all("does-god-exist")), "does-god-exist: Aquinas is not said to argue that everything has a cause");
+ok(/Wisdom 13 in context: /.test(all("does-god-exist")) && /Romans 1 in context: /.test(all("does-god-exist")), "does-god-exist: Wisdom 13 and Romans 1 are read in context");
+ok(!/one name for three/.test(all("trinity-in-scripture")) && /“not in their names,”/.test(all("trinity-in-scripture")), "trinity-in-scripture: the single “name” is the Catechism's reading (CCC 233), not a grammatical proof");
+ok(/do not describe a second divine person/.test(all("trinity-in-scripture")) && /not the original sense/.test(all("trinity-in-scripture")), "trinity-in-scripture: Old Testament Word, Wisdom and Spirit are read in their own setting first");
+ok(!/the Lord, the giver of life/.test(site), "CCC 245 is quoted as “the Lord and giver of life”");
+ok(/Not three gods: /.test(all("what-is-the-trinity")) && /Not three roles: /.test(all("what-is-the-trinity")) && /Not parts, and not a lesser God: /.test(all("what-is-the-trinity")), "what-is-the-trinity: tritheism, modalism, partialism and subordinationism are answered");
+ok(/Pneumatomachi/.test(all("who-is-the-holy-spirit")) && /\(381\)/.test(all("who-is-the-holy-spirit")), "who-is-the-holy-spirit: the Council of Constantinople (381) is explained");
+
+// Corrections (Batch 0). Each is documented with its source in docs/evidence/ne3-batch-0.md.
 const tacitus = "“Christus, the founder of the name, had undergone the death penalty in the reign of Tiberius, by sentence of the procurator Pontius Pilatus”";
 ok(all("did-jesus-exist").includes(tacitus) && all("was-jesus-crucified").includes(tacitus), "Tacitus is quoted in the Loeb translation the pages cite (LacusCurtius)");
 ok(!site.includes("suffered the extreme penalty"), "no second Tacitus translation credited to the same source");
@@ -100,6 +135,7 @@ if (existsSync(`${OUT}/topic`)) {
     pagesChecked++;
     const people = (t.profile?.people ?? []).flatMap((p) => [p.id, `${p.id}-name`]);
     for (const id of E.explanationAnchors(t.explanation ?? [], [...E.TOPIC_PAGE_IDS, ...people]).filter(Boolean)) ok(idCount(h, id) === 1, `/topic/${t.slug}#${id} exists exactly once`);
+    for (const r of (t.teaching.scripture ?? []).filter((x) => x.note)) ok(idCount(h, `scripture-${E.slugify(r.passage)}`) === 1, `/topic/${t.slug}: the note on ${r.passage} is shown, with its anchor`);
     const n = (t.explanation ?? []).length;
     if (t.core) {
       const open = h.slice(h.indexOf('id="explanation"'), h.indexOf("</section>", h.indexOf('id="explanation"')));
@@ -127,5 +163,5 @@ if (existsSync(`${OUT}/topic`)) {
 }
 
 console.log(problems.length ? problems.join("\n") : "Educational depth checks passed");
-console.log(`${checks - problems.length}/${checks} educational depth checks passed (${withCore.length} topics with the teaching shown open, ${anchorCount} paragraph anchors, ${deeperTopics} topics with Go deeper, ${pagesChecked} topic pages and ${linksChecked} links into topics checked in the build)`);
+console.log(`${checks - problems.length}/${checks} educational depth checks passed (${withCore.length} topics with the teaching shown open, ${anchorCount} paragraph anchors, ${noteCount} Scripture notes, ${deeperTopics} topics with Go deeper, ${pagesChecked} topic pages and ${linksChecked} links into topics checked in the build)`);
 if (problems.length) process.exit(1);

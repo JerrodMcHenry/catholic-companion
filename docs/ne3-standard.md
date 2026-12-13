@@ -1,8 +1,19 @@
 # NE3: Understanding the Why. The approved educational standard and batch plan (2026-12-12)
 
 **Status:** approved by the owner on 2026-12-12, after the NE3 Checkpoint 1 audit (`docs/ne3-depth-audit.md`). Batch 0
-is implemented and awaiting the owner's review (`docs/evidence/ne3-batch-0.md`). Batches 1–9 are **not started**; each
-one needs the owner's approval before it begins.
+is approved and committed (`ffc0ab9`; `docs/evidence/ne3-batch-0.md`). Batch 1 is implemented locally and awaits the
+owner's review (`docs/evidence/ne3-batch-1.md`). Batches 2–9 are **not started**; each one needs the owner's approval
+before it begins.
+
+**What approval means here.** Three kinds of approval are kept apart:
+- **Development approval** (the owner): authorises a defined batch or checkpoint to be built, and accepts it after
+  personal review. The owner has approved NE3, this standard and the roadmap in `docs/educational-vision.md` §6.
+- **Qualified review** (theologians, historians, pastors and other reviewers in `docs/review-packages.md`): not yet
+  started for any NE3 batch. Owner approval does not close or downgrade any review item.
+- **Public-release approval:** governed by `docs/release-readiness.md`; unchanged by NE3.
+
+Approval covers the defined roadmap and each individually authorised checkpoint, not unrestricted development. The
+feature-freeze protections (`docs/feature-freeze.md`) still apply to everything outside it.
 
 **Read with:** `docs/educational-vision.md` (mission, standards, roadmap) and `docs/ne3-depth-audit.md` (the findings).
 
@@ -99,8 +110,8 @@ owner's approval before the next batch. Batch size is 4–7 topics.
 
 | Batch | Scope | Topics | Notes |
 |---|---|---|---|
-| **0** | Structure: the reasoning shown open, Go deeper, related topics, anchors, verified corrections, this document | Priority topics | **Done, awaiting review** |
-| 1 | God and the Trinity | `who-is-god`, `what-is-the-trinity`, `who-is-the-holy-spirit`, `divine-revelation`; Old Testament additions to `trinity-in-scripture` | |
+| **0** | Structure: the reasoning shown open, Go deeper, related topics, anchors, verified corrections, this document | Priority topics | **Approved and committed** (`ffc0ab9`) |
+| 1 | God and the Trinity | `who-is-god`, `what-is-the-trinity`, `who-is-the-holy-spirit`, `divine-revelation`; Old Testament additions to `trinity-in-scripture`; `does-god-exist` (added by the owner) | **Implemented, awaiting the owner's review** (`docs/evidence/ne3-batch-1.md`). Introduced the optional Scripture note (D2) |
 | 2 | Jesus Christ | `why-did-jesus-die`, `incarnation`, `who-is-jesus`, `resurrection`, `did-jesus-exist` | |
 | 3 | The Eucharist and the Mass | `what-is-the-eucharist`, `mass-in-scripture`, `real-presence`, `fathers-on-the-eucharist`, `what-happens-at-mass`, `why-go-to-mass-on-sunday` | May split into 3a and 3b |
 | 4 | The Church and the papacy | `what-is-the-church` (D5, after review), `what-does-catholic-mean`, `what-is-the-magisterium`, `apostolic-succession`, `peter-the-rock`, `papal-infallibility`; new topic: the Four Marks | Heavy historical review. Honorius; Cyprian and Stephen |

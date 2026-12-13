@@ -180,7 +180,7 @@ These add to the project's standing rules:
 |---|---|---|
 | NE1 | Navigation and discoverability | Approved after the owner's personal review |
 | NE2 | Prayer experience | R1–R10 implemented and approved (`docs/ne2-prayer-audit.md`, `docs/evidence/ne2-prayer.md`) |
-| NE3 | **Understanding the Why:** deeper biblical, theological, philosophical and historical explanations | Audit and standard approved (`docs/ne3-depth-audit.md`, `docs/ne3-standard.md`); Batch 0 (structure) implemented, awaiting the owner's review; Batches 1–9 not started |
+| NE3 | **Understanding the Why:** deeper biblical, theological, philosophical and historical explanations | Audit and standard approved (`docs/ne3-depth-audit.md`, `docs/ne3-standard.md`); Batch 0 approved and committed (`ffc0ab9`); Batch 1 (God and the Trinity) implemented, awaiting the owner's review; Batches 2–9 not started |
 | NE4A | **Salvation History:** the unified biblical story from Creation through Jesus Christ and the Apostolic Church (2.1) | Not started |
 | NE4B | **The Story of Sacred Scripture:** historical introductions to all 73 books of the Catholic Bible (2.4) | Not started |
 | NE4C | **How We Got the Bible:** inspiration, apostolic Tradition, composition, canon formation, Church Fathers, councils, manuscripts, translations and preservation (2.5) | Not started |
@@ -210,6 +210,10 @@ These add to the project's standing rules:
 - Theological and historical content enters the review register, and nothing is called reviewed until qualified
   reviewers have reviewed it.
 - **Not to begin until the owner authorises it.**
+- **Approval on record (2026-12-12):** the owner has approved NE3 and this roadmap. That is development approval for
+  the defined roadmap and for each checkpoint the owner individually authorises, not unrestricted development; the
+  feature-freeze protections still apply outside it. It is neither qualified review nor approval for public release,
+  and it closes or downgrades no review or release requirement.
 
 ### Questions still open
 - **Access:** where these experiences sit within Learn, and how they are reached from Home and Defend, without adding a

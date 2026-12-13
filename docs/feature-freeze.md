@@ -2,6 +2,23 @@
 
 **Status:** proposed baseline after the F3D final closeout, awaiting the owner's approval and commit. This document describes what exists; it is not an approval of the content. No qualified theological, pastoral, clinical, liturgical, canonical, legal or human accessibility review has taken place.
 
+**Update (2026-12-12, NE3 Batch 1).** The owner committed this baseline (`60706a7`, 2026-12-01) and has since approved
+the educational roadmap NE1–NE6 (`docs/educational-vision.md` §6) and NE3 (`docs/ne3-standard.md`) as explicit
+exceptions to §1. **The freeze is not lifted.** Approval covers that defined roadmap and each checkpoint the owner
+individually authorises, not unrestricted development; everything else in §1 still needs a new, explicit approval.
+Owner approval is development approval only: it is not qualified review and not approval for public release, and it
+closes or downgrades nothing in §3. The §2 counts are the 2026-12-01 baseline; changes since then, counted from the
+code on 2026-12-12:
+
+| Area | 2026-12-01 | 2026-12-12 | Changed by |
+|---|---|---|---|
+| Unit tests | 106 | 111 | NE1–NE2 (`3df5b89`) and NE3 Batch 0 (`ffc0ab9`) |
+| Content check suites | 13 | 15 (adds `check:navigation`, `check:depth`) | NE1–NE2, NE3 Batch 0 |
+| Review register | 176 items, 19 release blockers | 187 items, 19 release blockers, none closed | NE1–NE2, NE3 Batches 0–1 |
+| Resources | 1,829 | 1,838 | NE3 Batch 1 (9 public-domain primary sources) |
+| Topics | 248 | 248 (none added; NE3 deepens existing topics) | — |
+| Built pages | — | 544 HTML pages in the export (`export:verify`) | — |
+
 ## 1. What is frozen
 
 Substantive feature development stops at this baseline.

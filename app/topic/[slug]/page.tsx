@@ -9,7 +9,7 @@ import { Segments } from "@/components/segments";
 import { OpenOnHash } from "@/components/open-on-hash";
 import { lessonsForTopic } from "@/content/studies";
 import { levelLabel } from "@/content/types";
-import { explanationAnchors, splitExplanation, TOPIC_PAGE_IDS } from "@/lib/explanation";
+import { explanationAnchors, slugify, splitExplanation, TOPIC_PAGE_IDS } from "@/lib/explanation";
 import { EXAMINATION_HREF, examinationTopics } from "@/content/examination";
 import { cite, commonArguments, getCategory, getTopic, massNeighbors, massSections, resourcesFor, topics, topicsFor } from "@/content";
 
@@ -54,6 +54,8 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
       ? { href: "/life", label: "Every Season of Life" } // Faith & Life topics return to the experience they came from (within Live, NE1).
       : { href: `/category/${category.slug}`, label: category.title };
   const { catechism = [], scripture = [], documents = [] } = topic.teaching;
+  const notedScripture = scripture.filter((ref) => ref.note);
+  const plainScripture = scripture.filter((ref) => !ref.note);
   // A saint's plain name ("Carlo Acutis" for "St. Carlo Acutis") helps search but is not worth showing as another name.
   const plainName = topic.title.replace(/^(Sts?|Bl|Ven)\. /, "");
   const alsoKnownAs = (topic.alsoKnownAs ?? []).filter((a) => !topic.profile || a !== plainName);
@@ -215,8 +217,25 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
             {scripture.length > 0 && (
               <div>
                 <h3 className="mb-3 font-semibold text-ink">In Scripture</h3>
+                {/* NE3: passages with a note are listed first, each with its note; the rest stay as links. */}
+                {notedScripture.length > 0 && (
+                  <ul className={`space-y-4 ${plainScripture.length > 0 ? "mb-4" : ""}`}>
+                    {notedScripture.map((ref) => (
+                      <li key={ref.passage} id={`scripture-${slugify(ref.passage)}`} className="scroll-mt-6">
+                        <a href={ref.url} target="_blank" rel="noopener noreferrer" className={refLink}>
+                          {ref.passage}
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        </a>
+                        <p className="mt-2 text-base leading-relaxed text-ink-soft">
+                          <Segments segments={cite(ref.note!)} />
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {plainScripture.length > 0 && (
                 <ul className="flex flex-wrap gap-2">
-                  {scripture.map((ref) => (
+                  {plainScripture.map((ref) => (
                     <li key={ref.passage}>
                       <a href={ref.url} target="_blank" rel="noopener noreferrer" className={refLink}>
                         {ref.passage}
@@ -225,6 +244,7 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
                     </li>
                   ))}
                 </ul>
+                )}
               </div>
             )}
             {fathers && <Fathers fathers={fathers} />}

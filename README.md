@@ -48,7 +48,7 @@ npm run check:devotions   # novenas and devotions, and their dates
 npm run check:journeys    # spiritual journeys and their dates
 npm run check:scripture   # Scripture links (structural)
 npm run check:navigation  # the seven destinations, reflow rules, preserved anchors and crisis notices on the built pages
-npm run check:depth       # NE3: the teaching shown open, paragraph anchors and links into topics, Go deeper lessons, Batch 0 corrections
+npm run check:depth       # NE3: the teaching shown open, paragraph anchors and links into topics, Go deeper lessons, Scripture notes, Batch 0–1 corrections
 npm run review:register   # regenerate docs/review (register, packages) from docs/review-packages.md
 ```
 

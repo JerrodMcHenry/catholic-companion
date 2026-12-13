@@ -1,6 +1,9 @@
 # NE3 Batch 0: structure, links, anchors and verified corrections (2026-12-12)
 
-**Status:** implemented locally, awaiting the owner's review. Nothing is staged, committed, pushed or deployed.
+**Status:** approved by the owner after personal review, and committed by the owner (`ffc0ab9`). This is development
+approval only: it is not qualified theological, pastoral or historical review, and not approval for public release.
+The Batch 0 register items (2.24, 6.11) remain open. *(Corrected in NE3 Batch 1, 2026-12-12; this line first read
+"implemented locally, awaiting the owner's review".)*
 - **Scope:** Batch 0 as authorised by the owner on 2026-12-12 (`docs/ne3-standard.md`). No substantive expansion of
   doctrinal explanations; no new topics; no NE4 or NE5 work.
 - **Method:** Claude made the changes. Primary sources were fetched and read by Claude's web-fetch passes, and every

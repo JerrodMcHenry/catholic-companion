@@ -1805,3 +1805,41 @@ Nicomedia and Theognis later accepted); `faith-and-science` (*Communion and Stew
 Fidelis*, Batch 7).
 
 **Review items added:** 2.24 (theologian) and 6.11 (historian) in `docs/review-packages.md`.
+
+## NE3 Batch 1: God and the Holy Trinity (2026-12-12)
+
+Evidence, sources, verification and before-and-after wording: `docs/evidence/ne3-batch-1.md`. No topic changes status:
+every topic stays *Draft*, and nothing is reviewed.
+
+**Topics deepened:** `does-god-exist`, `who-is-god`, `what-is-the-trinity`, `who-is-the-holy-spirit`,
+`divine-revelation`, `trinity-in-scripture`. Existing labels, anchors and short answers are kept. The open text stays
+within the 250-word limit.
+
+**What is new:**
+- **The First Way:** set out step by step. Essentially ordered series are distinguished from series in time (Aquinas,
+  ST I q. 46 a. 2).
+- **Old Testament foundations:** Creation, Abraham, Moses, the Shema, Wisdom, the Word and the Spirit, each read in its
+  own setting first. Wisdom 13 and Romans 1 are read in context.
+- **Errors answered:** tritheism, modalism, partialism and subordinationism.
+- **History:** from the second-century witnesses to Nicaea (325) and Constantinople (381). Development of doctrine.
+- **The filioque:** the Orthodox position paraphrased with attribution.
+- **Scripture notes:** 39 (decision D2), each marking explicit teaching, interpretation, typology or context.
+
+**Corrections:**
+- `trinity-in-scripture`: Matthew 28:19 no longer says "one name for three". The single name is the Catechism's reading
+  (CCC 233), not a grammatical proof.
+- CCC 245 is quoted as "the Lord and giver of life".
+
+**Scripture:** NABRE wording is paraphrased under the existing policy; what remains quoted is listed in the evidence
+file (§5).
+
+**Final source verification (owner-requested, 2026-12-12):** all 45 Scripture chapters that automated fetch could not
+reach were read on bible.usccb.org in a normal browser, with the NABRE notes and the Wisdom, Isaiah, Ezekiel and Jeremiah
+introductions. The 2003 filioque statement was read in its official text. Six corrections: Psalm 33:6 ("everything in
+them"), John 17:24 (the Spirit as love marked as the tradition's reading), the Joel 3 note, the Genesis 1 note, the
+Wisdom date (NABRE introduction: about fifty years before Christ), and the filioque paragraph (history, the addition and
+the theology separated; the agreed statement presented as a non-binding recommendation). Details:
+`docs/evidence/ne3-batch-1.md` §10.
+
+**Review items added:** 2.25 (theologian), 2.26 (philosopher, with the theologian), 6.12 (historian), 6.13 (ecumenical
+and interreligious readers) and 10.18 (permissions) in `docs/review-packages.md`.

@@ -246,11 +246,16 @@ export const foundations: Topic[] = [
     keywords: ["revelation", "how do we know God", "word of God", "Scripture and Tradition", "private revelation", "apparitions", "visions"],
     summary:
       "Catholics believe we can know that God exists through reason and the world he made, but that God has also chosen to reveal himself and his plan, step by step, through words and deeds in the history of Israel and fully in Jesus Christ. Christ is God's complete Word, so no new public revelation is expected before his return. Revelation is handed on through Sacred Scripture and Sacred Tradition.",
+    // NE3 Batch 1 (2026-12-12): deepened to the NE3 standard. Sources and wording checks: docs/evidence/ne3-batch-1.md.
     explanation: [
-      "By natural reason, people can come to know God with certainty from the things he has made. But God's inner life and his plan to save us are beyond what we could discover on our own, so he revealed them.",
-      "God revealed himself gradually: to our first parents, in his covenant with Noah, through Abraham and the people of Israel, and through the prophets. In Jesus Christ that revelation reaches its fullness: God, who once spoke through the prophets in many partial ways, has now spoken to us through his Son (Hebrews 1:1–2).",
-      "Revelation is complete, but it has not been made completely explicit; the Church keeps growing in its understanding over the centuries.",
-      "So-called private revelations, including those the Church has recognized, can help people live the faith more fully in a particular time. But they do not belong to the deposit of faith, and they do not improve on or complete Christ's revelation.",
+      "Two ways of knowing God: by natural reason, people can come to know God with certainty from the things he has made (First Vatican Council, Dei Filius 2; CCC 36). But God's inner life and his plan to save us are beyond what we could discover on our own, so he revealed them (CCC 50). Revelation also teaches truths that reason could reach in principle, so that everyone can know them readily, with firm certainty and with no mixture of error (CCC 38).",
+      "God revealed himself gradually: to our first parents, in his covenant with Noah, through Abraham and the people of Israel, and through the prophets. He taught by “deeds and words having an inner unity” (Dei Verbum 2): what he did, such as freeing Israel from Egypt, explained by what he said through Moses and the prophets. In Jesus Christ that revelation reaches its fullness: God, who once spoke through the prophets in many partial ways, has now spoken to us through his Son (Hebrews 1:1–2).",
+      "Why God reveals himself: revelation is not first a body of information but an invitation. The Second Vatican Council says that through it the invisible God, out of the abundance of his love, speaks to human beings as friends and lives among them, to invite them into fellowship with himself (Dei Verbum 2). Revelation is God giving himself, not only facts about himself (CCC 51–53).",
+      "The covenants: the Old Testament tells this history as a series of covenants, each deepening the one before (CCC 54–64): with Noah and every living creature (Genesis 9:8–17); with Abraham and his descendants (Genesis 15; 17); with Israel at Sinai, where God gives the Law (Exodus 19–24); with David and his house (2 Samuel 7); and, through the prophets, the promise of a new covenant written on the heart (Jeremiah 31:31–34). In their own setting these are real commitments between God and his people. Christians read them as stages that lead to Christ, who at the Last Supper calls the cup of his blood the new covenant (Luke 22:20). The whole story is told in “What is salvation history?”.",
+      "Christ, the fullness of revelation: Jesus does not only bring a message about God; he is God's Word made flesh (John 1:14). No one has ever seen God, John says, but the only Son, who is God and is closest to the Father, has made him known (John 1:18). St. John of the Cross, quoted by the Catechism, says that in giving us his Son, his only Word, God spoke everything to us at once (CCC 65). So the Church teaches that “we now await no further new public revelation” before Christ comes in glory (Dei Verbum 4; CCC 66).",
+      "Complete, but not fully explicit: revelation is complete, but it has not been made completely explicit; the Church keeps growing in its understanding over the centuries (CCC 66). The Council put it this way: “there is a growth in the understanding of the realities and the words which have been handed down” (Dei Verbum 8). That growth is understanding of what was given, not new revelation; how it happens is taken up in “What is Sacred Tradition?”.",
+      "The response of faith: God's self-gift asks for a personal answer. To God who reveals, we owe “the obedience of faith” (Dei Verbum 5, drawing on Romans 16:26), by which a person freely commits his whole self to God (Dei Verbum 5; CCC 143). Faith is a free response, never forced (CCC 160).",
+      "Private revelations: so-called private revelations, including those the Church has recognized, can help people live the faith more fully in a particular time. But they do not belong to the deposit of faith, and they do not improve on or complete Christ's revelation.",
     ],
     teaching: {
       catechism: [
@@ -258,12 +263,36 @@ export const foundations: Topic[] = [
         { paragraphs: "51–53", url: ccc("__PF") },
         { paragraphs: "54–64", url: ccc("__PG") },
         { paragraphs: "65–67", url: ccc("__PH") },
+        { paragraphs: "36–38", url: ccc("__PB") },
       ],
       scripture: [
-        { passage: "Hebrews 1:1–2", url: bible("hebrews/1") },
-        { passage: "John 1:18", url: bible("john/1") },
+        {
+          passage: "Hebrews 1:1–2",
+          url: bible("hebrews/1"),
+          note: "The opening of Hebrews contrasts God's partial and varied speaking through the prophets with his speaking “in these last days” through the Son. Explicit teaching that Christ is God's final word, the basis of CCC 65.",
+        },
+        {
+          passage: "John 1:18",
+          url: bible("john/1"),
+          note: "The last verse of John's prologue: no one has seen God, but the only Son, himself called “God” here, who is closest to the Father, has made him known. The NABRE note explains that it follows the earliest manuscripts here.",
+        },
+        {
+          passage: "Genesis 9:8–17",
+          url: bible("genesis/9"),
+          note: "God's covenant with Noah and with every living creature, sealed with the rainbow: the first covenant in Scripture, and it embraces all humanity, not only Israel (CCC 56–58).",
+        },
+        {
+          passage: "Exodus 19:3–8",
+          url: bible("exodus/19"),
+          note: "At Sinai God offers Israel a covenant: if they obey, they will be his own special people, a kingdom of priests. The people promise to do all that the LORD has said. Revelation calls for a response.",
+        },
+        {
+          passage: "Jeremiah 31:31–34",
+          url: bible("jeremiah/31"),
+          note: "Spoken to a people facing exile, the promise of a new covenant written on the heart. Hebrews 8:8–12 quotes it as fulfilled in Christ, an explicit New Testament reading.",
+        },
       ],
-      documents: ["dei-verbum"],
+      documents: ["dei-verbum", "vatican-i-dei-filius"],
     },
     resources: ["ca-revelation-public-private", "video-spi-divine-revelation", "video-ciy-9-fullness-revelation", "video-ciy-11-sources-revelation"],
     related: ["what-is-sacred-tradition", "inspiration-of-scripture", "what-is-faith", "sola-scriptura", "what-is-truth", "francisco-and-jacinta-marto", "salvation-history"],

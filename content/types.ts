@@ -142,7 +142,10 @@ export type Topic = {
   core?: number;
   teaching: {
     catechism?: { paragraphs: string; url: string }[];
-    scripture?: { passage: string; url: string }[];
+    // NE3 (D2): an optional note says what the passage means in its own context and why it matters here, marking
+    // where the link is Catholic interpretation or typology rather than the text's explicit teaching. Written one by
+    // one, never generated; a reference without a note is shown as before.
+    scripture?: { passage: string; url: string; note?: string }[];
     documents?: string[]; // Resource ids of official Church documents.
   };
   resources?: string[]; // Resource ids, best first.
