@@ -359,6 +359,8 @@ export const prayerCollections: PrayerCollection[] = [
       { id: "understanding", title: "Understanding the Rosary", blocks: [
         { kind: "resources", ids: ["usccb-rosary", "rosarium-virginis-mariae", "ca-how-to-pray-the-rosary", "video-barron-how-to-pray-rosary"] },
         { kind: "topics", slugs: ["the-rosary", "hail-mary", "why-honor-mary"] },
+        // NE3 Batch 7 amendment: the history and meaning stay on the teaching page, one clear link away from the praying.
+        { kind: "external", links: [{ href: "/topic/the-rosary#history-at-a-glance", label: "The history and meaning of the Rosary", note: "How the Rosary grew over the centuries, why each part is there, and answers to common questions." }] },
       ] },
     ],
     catechism: [{ paragraphs: "971", url: ccc("__P2C") }, { paragraphs: "2676–2678", url: ccc("__P9F") }, { paragraphs: "2708", url: ccc("__P9L") }],

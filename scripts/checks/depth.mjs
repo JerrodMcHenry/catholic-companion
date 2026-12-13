@@ -319,6 +319,56 @@ const SN = all("what-is-sin");
 ok(topic("what-is-sin").core === undefined && !(topic("what-is-sin").teaching.scripture ?? []).some((r) => r.note) && ["In the light of God's love: ", "David and Nathan: ", "Grace greater than sin: "].every((l) => SN.includes(l)), "what-is-sin: presentation unchanged; only theological paragraphs added");
 ok(!/grave matter/i.test(JSON.stringify(topic("what-is-sin").explanation.slice(-1))) && !/mortal sin/i.test(SN.slice(SN.indexOf("In the light of God's love: "), SN.indexOf("In the light of God's love: ") + 600)), "what-is-sin: the new paragraphs deepen theology and hope, not lists of grave matter");
 
+// NE3 Batch 7 (the Blessed Virgin Mary, with the history and meaning of the Rosary): docs/evidence/ne3-batch-7.md.
+// The Marian snapshot (check:saints) keeps every earlier Marian paragraph word for word; here only what Batch 7 added.
+const BATCH7 = ["who-is-mary", "why-honor-mary", "mother-of-god", "immaculate-conception", "perpetual-virginity", "assumption", "praying-to-saints", "the-rosary"];
+for (const slug of BATCH7) ok((topic(slug)?.teaching.scripture ?? []).every((r) => r.note), `${slug}: every Scripture reference has a note`);
+const KEEP7 = {
+  "who-is-mary": ["in-the-gospels", "what-the-church-teaches-about-her", "model-and-mother", "two-early-explanations", "the-assumption"],
+  "why-honor-mary": ["honor-not-adoration", "why-honor-her", "praying-with-mary", "she-points-to-jesus", "queen-of-heaven", "other-christians"],
+  "mother-of-god": ["a-title-about-jesus", "not-the-source-of-god", "why-it-was-defined", "mothers-bear-persons", "before-ephesus"],
+  "immaculate-conception": ["the-definition", "mary-needed-a-savior", "why", "not-the-virgin-birth", "east-and-west", "the-new-eve", "the-ark-of-the-covenant", "what-typology-shows-and-what-it-does-not", "a-debated-doctrine-that-developed"],
+  "praying-to-saints": ["asking-for-prayer", "why-the-saints-can-pray-for-us", "imitation-and-friendship", "what-it-is-not", "more-from-scripture-and-the-early-church"],
+  "the-rosary": ["the-mysteries", "which-day", "contemplation-not-mere-repetition", "local-customs", "devotions-like-this-are-recommended-not-required"],
+  "hail-mary": ["the-traditional-text", "from-scripture", "mother-of-god", "pray-for-us-sinners", "centered-on-christ"],
+};
+for (const [slug, ids] of Object.entries(KEEP7)) { const have = E.explanationAnchors(topic(slug).explanation ?? []); for (const id of ids) ok(have.includes(id), `${slug}#${id}: an anchor from before Batch 7 is kept`); }
+for (const [slug, core] of [["who-is-mary", 3], ["why-honor-mary", 2], ["mother-of-god", 2], ["immaculate-conception", 3], ["praying-to-saints", 2], ["perpetual-virginity", 2], ["assumption", 2]]) ok(topic(slug)?.core === core, `${slug}: ${core} paragraphs shown open`);
+ok(topic("the-rosary")?.core === undefined && topic("hail-mary")?.core === undefined && /^How to pray it/.test(topic("the-rosary").explanation[0]), "the-rosary and hail-mary: presentation unchanged; the how-to comes first");
+// The two authorized topics.
+ok(topic("perpetual-virginity")?.category === "mary-and-the-saints" && topic("perpetual-virginity")?.question === "Was Mary always a virgin?", "perpetual-virginity: the authorized topic exists among the Marian topics");
+ok(topic("assumption")?.category === "mary-and-the-saints" && topic("assumption")?.question === "What is the Assumption?", "assumption: the authorized topic exists among the Marian topics");
+const PV7 = all("perpetual-virginity");
+ok(["What the Church teaches: ", "Not a judgment on marriage: ", "The brothers and sisters of Jesus: ", "Three ancient explanations: ", "Until and firstborn: ", "Mother and disciple at the cross: ", "Honest about the evidence: ", "Early witnesses: "].every((l) => PV7.includes(l)), "perpetual-virginity: the brothers, “until,” “firstborn,” John 19, the evidence and the early witnesses are covered");
+ok(/no argument from language settles the question/.test(PV7) && /does not imply that married intimacy is impure or sinful/.test(PV7) && /an inference, not a proof/.test(PV7) && /has not defined which explanation/.test(PV7) && /Tertullian wrote that Mary was a virgin as regards a husband but not as regards childbirth/.test(PV7), "perpetual-virginity: no single linguistic proof; marriage not disparaged; inferences labelled; evidence that does not fit is shown");
+const AS7 = all("assumption");
+ok(["What was defined: ", "Whether Mary died: ", "What Scripture says and does not say: ", "The early record: ", "Legends and the faith: ", "The feast in East and West: ", "Tombs and relics: "].every((l) => AS7.includes(l)), "assumption: the definition, death, Scripture, the early record, the apocrypha, the liturgy and relics are covered");
+ok(/having completed the course of her earthly life/.test(AS7) && /Catholics may hold either view/.test(AS7) && /Scripture does not narrate the Assumption/.test(AS7) && /Their details are legendary/.test(AS7) && /neither a tomb nor the absence of relics can prove it/.test(AS7) && /“rather free”/.test(AS7), "assumption: death left open; Scripture's silence, the legends and the limits of relics stated; texts not presented as proofs");
+ok(["protestantism", "eastern-orthodoxy"].every((x) => (topic("assumption").debate?.perspectives ?? []).some((p) => p.tradition === x)), "assumption: Protestant and Orthodox views are set out");
+// Biblical setting, typology and the Jewish reading.
+const WM7 = all("who-is-mary");
+ok(["A woman of Israel: ", "What Scripture tells us, and what it does not: ", "A disciple, not a passive instrument: ", "Reading the Old Testament with Mary in view: ", "The woman and her offspring: ", "A virgin shall conceive: ", "Daughter of Zion: ", "The woman clothed with the sun: "].every((l) => WM7.includes(l)), "who-is-mary: Mary in Israel, Scripture's limits, discipleship and the Old Testament readings are covered");
+ok(/are not historical record/.test(WM7) && /not facts/.test(WM7) && /does not by itself specify virginity/.test(WM7) && /“a possible one”/.test(WM7) && /not a replacement for it/.test(WM7) && /not on the Vulgate's pronoun/.test(WM7), "who-is-mary: legend and estimate labelled; 'almah and parthenos explained; the Jewish reading respected; no replacement theology");
+// Mater Populi Fidelis (2025) and the titles.
+const WH7 = all("why-honor-mary");
+ok(/“it is always inappropriate to use the title ‘Co-redemptrix’ to define Mary's cooperation,”/.test(WH7) && /“special prudence”/.test(WH7) && /only in a subordinate sense/.test(WH7) && /not a priestly mediation/.test(WH7) && /Mary, the first of the redeemed, could not have been the mediatrix of the grace she herself received/.test(WH7), "why-honor-mary: Co-redemptrix, Mediatrix and Mediatrix of All Graces follow Mater Populi Fidelis");
+const titles = (topic("why-honor-mary").debate?.perspectives ?? []).flatMap((p) => p.arguments).find((a) => /Mediatrix/.test(a.claim));
+ok(titles && /Mater Populi Fidelis 22, 24–25/.test(titles.response) && !/^The Church uses these titles but/.test(titles.response), "why-honor-mary: the debate answer on Mary's titles is corrected to Mater Populi Fidelis");
+ok(C.topics.filter((t) => /Co-?redemptrix/i.test(JSON.stringify(t))).every((t) => t.slug === "why-honor-mary"), "no topic but why-honor-mary names the title Co-redemptrix, and that one explains why it is not used");
+ok(/do not become objects of faith/.test(WH7) && /no Catholic is required to believe an apparition/.test(WH7) && /does not rest|not a review of particular prayers/.test(WH7), "why-honor-mary: apparitions are not required belief (CCC 67; 2024 Norms); the note is not presented as a review of prayers");
+// The divine motherhood, the Immaculate Conception and intercession.
+const MG7 = all("mother-of-god");
+ok(/“recognize the legitimacy and rightness of these expressions of the same faith”/.test(MG7) && /Its date is disputed/.test(MG7) && /cannot be relied on as evidence from before Ephesus/.test(MG7) && /Historians still debate how far Nestorius himself held/.test(MG7), "mother-of-god: the Assyrian Church is not called Nestorian; Sub tuum's date is uncertain; Nestorius treated fairly");
+const IC7 = all("immaculate-conception");
+ok(/The word does not by itself prove the dogma/.test(IC7) && /He was speaking of personal sins/.test(IC7) && /“since up to this time there has been no decision/.test(IC7), "immaculate-conception: kecharitōmenē not a proof; Augustine in context; the debate before 1854 stated");
+const PS7 = all("praying-to-saints");
+ok(/not all-knowing or present everywhere/.test(PS7) && /such explanations are theology, not doctrine/.test(PS7) && /does not say that these witnesses pray for us/.test(PS7) && /Jesus is reluctant or distant/.test(PS7), "praying-to-saints: no omniscience; speculation is not doctrine; Hebrews 12 not overstated; Jesus is not reluctant");
+// The Rosary amendment: history behind the teaching page, kept apart from the praying.
+const RO7 = all("the-rosary");
+ok(["History at a glance: ", "Rooted in Scripture: ", "Why each part is there: ", "Centered on Christ: ", "Counting prayers: ", "The psalter of the unlettered: ", "The Hail Mary grows: ", "Meditating on the mysteries: ", "Saint Dominic and the tradition: ", "Alan de la Roche and the confraternities: ", "Lepanto and the feast: ", "Leo XIII and the modern Rosary: ", "Paul VI and John Paul II: ", "The Rosary today: ", "No guarantees: ", "A later development: ", "Not instead of Jesus: "].every((l) => RO7.includes(l)), "the-rosary: its history, structure, meaning and the common objections are covered");
+ok(/was not given all at once/.test(RO7) && /“are not to be regarded as historical/.test(RO7) && /Catholics are free to weigh the historical question/.test(RO7) && /are not Church teaching/.test(RO7) && /the apostles did not pray the Rosary/.test(RO7) && /not hostility toward any people/.test(RO7), "the-rosary: not presented as fully formed in the thirteenth century; tradition and history kept apart; no guarantees; no hostility");
+ok(/Its history and its place in the Rosary/.test(all("hail-mary")), "hail-mary: its history is told and linked");
+
 // Corrections (Batch 0). Each is documented with its source in docs/evidence/ne3-batch-0.md.
 const tacitus = "“Christus, the founder of the name, had undergone the death penalty in the reign of Tiberius, by sentence of the procurator Pontius Pilatus”";
 ok(all("did-jesus-exist").includes(tacitus) && all("was-jesus-crucified").includes(tacitus), "Tacitus is quoted in the Loeb translation the pages cite (LacusCurtius)");

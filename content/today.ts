@@ -99,7 +99,7 @@ export const reflectionOrder = [
 /** Celebrations that are not of a saint but point to an existing topic (Marian days, the angels, All Saints). */
 export const celebrationTopics: Record<string, string> = {
   "our-lady-of-lourdes": "who-is-mary", "our-lady-of-fatima": "who-is-mary", "visitation": "who-is-mary",
-  "our-lady-of-mount-carmel": "who-is-mary", "dedication-st-mary-major": "who-is-mary", "assumption": "who-is-mary",
+  "our-lady-of-mount-carmel": "who-is-mary", "dedication-st-mary-major": "who-is-mary", "assumption": "assumption",
   "queenship-of-mary": "who-is-mary", "nativity-of-mary": "who-is-mary", "holy-name-of-mary": "who-is-mary",
   "our-lady-of-sorrows": "who-is-mary", "our-lady-of-the-rosary": "the-rosary", "presentation-of-mary": "who-is-mary",
   "immaculate-conception": "immaculate-conception", "our-lady-of-loreto": "who-is-mary", "our-lady-of-guadalupe": "juan-diego",

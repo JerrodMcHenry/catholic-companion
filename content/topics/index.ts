@@ -83,8 +83,9 @@ export const commonArguments: { group: string; items: { claim: string; slug: str
       { claim: "Catholics worship the saints, and praying to them is unbiblical.", slug: "praying-to-saints" },
       { claim: "Jesus is the only mediator, so asking saints to pray for us is wrong.", slug: "praying-directly-to-god" },
       { claim: "Catholics worship statues and idols.", slug: "statues-and-images" },
-      { claim: "Mary had other children.", slug: "who-is-mary" },
+      { claim: "Mary had other children.", slug: "perpetual-virginity" },
       { claim: "The Immaculate Conception is unbiblical.", slug: "immaculate-conception" },
+      { claim: "The Assumption of Mary is not in the Bible.", slug: "assumption" },
     ],
   },
   {

@@ -40,7 +40,7 @@ export const saintCollections: SaintCollection[] = [
     title: "The Blessed Virgin Mary",
     intro:
       "Who Mary is, and why Catholics honor her while always pointing to her Son. Fátima and Lourdes are approved private revelations: they add nothing to the faith, and no Catholic is required to believe in them.",
-    groups: [{ slugs: ["who-is-mary", "why-honor-mary", "mother-of-god", "immaculate-conception", "bernadette-soubirous", "francisco-and-jacinta-marto"] }],
+    groups: [{ slugs: ["who-is-mary", "why-honor-mary", "mother-of-god", "immaculate-conception", "perpetual-virginity", "assumption", "bernadette-soubirous", "francisco-and-jacinta-marto"] }],
   },
   {
     id: "understanding",

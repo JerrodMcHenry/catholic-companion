@@ -1,7 +1,7 @@
 # Liturgical and canonical review
 
 **Package for:** A liturgist or diocesan worship office (package 4) and a canon lawyer (package 5).
-**Priority:** High (sacramental and obligations). **Items:** 23 (High (sacramental or obligation) 9; Medium 13; Low 1); 0 block a private beta. **Estimated time:** 5–10 hours (planning estimate only).
+**Priority:** High (sacramental and obligations). **Items:** 24 (High (sacramental or obligation) 9; Medium 13; Low 2); 0 block a private beta. **Estimated time:** 5–10 hours (planning estimate only).
 **Status:** not started. This package is a request for review; it is not a review.
 **Content version:** the owner names the commit or date when sending this package; review that version (see `docs/review/feedback-process.md`).
 
@@ -52,6 +52,7 @@ Confirm the U.S. liturgical calendar, obligations and penance, sacramental eligi
 | 5.5 | Medium | No / No (recommended) | /topic/canonization (`content/topics/mary-and-saints.ts`) | The cause process (five-year wait; martyrs and miracles) | Correct? |
 | 5.7 | Medium | No / No (recommended) | `/topic/eucharistic-adoration` (NE3 Batch 3 extension) (`content/topics/sacraments.ts`) | The canons on reservation, the tabernacle, the sanctuary lamp, exposition, Benediction and processions (canons 934–944), paraphrased; the tabernacle's placement (Sacramentum Caritatis 69, the bishop's judgment) | Are the canons summarized correctly, without adding obligations? |
 | 4.11 | Low | No / No (recommended) | `lib/devotions.ts` (DL7) | Novena timing: the movable feasts from the calendar; fixed dates kept when a celebration is transferred or not kept (St. Joseph on March 20, 2028; St. Monica and St. Thérèse in 2028; Sts. Simon and Jude in 2029); the liturgy/custom labels | Should a novena follow a transferred solemnity? Are the liturgy and custom labels right? |
+| 4.17 | Low | No / No (recommended) | `/topic/the-rosary` ("Why each part is there", "Lepanto and the feast", "Paul VI and John Paul II"), `/topic/assumption` ("The feast in East and West"), `/topic/who-is-mary` ("The woman clothed with the sun"), `/prayer/rosary` (one added link, "The history and meaning of the Rosary", in "Understanding the Rosary") (NE3 Batch 7) (`content/topics/prayer.ts, content/topics/mary-and-saints.ts`) | The Rosary's parts and optional customs (RVM 29–35); the memorial of Our Lady of the Rosary (7 October) and its history from Pius V and Gregory XIII to Clement XI; the Assumption on 15 August and the Byzantine Dormition with its fast; the Revelation reading at Mass on the Assumption; the Rosary not to be recited during the liturgy (MC 48). The praying sections of `/prayer/rosary` are unchanged | Are the feast histories, the Lectionary reading and the description of the Rosary's parts accurate? Is the history link placed well on the prayer page? |
 
 **Common questions for every item:** Is anything stated as Church teaching that is only opinion? Is anything inaccurate, unfair, or likely to mislead someone in distress? What exact correction do you recommend?
 

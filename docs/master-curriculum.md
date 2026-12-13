@@ -339,8 +339,8 @@ The Church distinguishes three levels of teaching, set out in the Profession of 
 | `why-honor-mary` ✓ | Do Catholics worship Mary? | Marian devotion, hyperdulia | B | P1 | `praying-to-saints` | D: Protestantism |
 | `mother-of-god` ✓ | Why is Mary called the Mother of God? | Theotokos, Council of Ephesus | I | P1 | `divinity-of-jesus` | D: Protestantism |
 | `immaculate-conception` ✓ | What is the Immaculate Conception? | | I | P1 | `original-sin` | D: Protestantism, Eastern Orthodoxy |
-| `perpetual-virginity` | Was Mary always a virgin? | Brothers of Jesus | I | P2 | `virgin-birth` | D: Protestantism |
-| `assumption` | What is the Assumption? | Dormition | I | P2 | `immaculate-conception` | D: Protestantism |
+| `perpetual-virginity` ✓ | Was Mary always a virgin? | Brothers of Jesus | I | P2 | `virgin-birth` | D: Protestantism; built in NE3 Batch 7 |
+| `assumption` ✓ | What is the Assumption? | Dormition | I | P2 | `immaculate-conception` | D: Protestantism, Eastern Orthodoxy; built in NE3 Batch 7 |
 | `mary-in-scripture` | Where is Mary in the Bible? | | B | P2 | `who-is-mary` | |
 | `marian-apparitions` | What are Marian apparitions like Fatima and Lourdes? | Private revelation | B | P2 | `divine-revelation` | R (approval status of each) |
 | `mary-the-new-eve` | Why is Mary called the New Eve? | Marian typology | A | P3 | `mary-in-scripture` | |
@@ -1019,8 +1019,8 @@ Generated from the **D** notes in the inventory (and the Traditions column of §
 
 <!-- generated: debate-index -->
 
-- **Protestantism** (47): `are-catholics-christians` ✓, `catholic-bible-books` ✓, `septuagint`, `did-the-church-hide-the-bible`, `did-jesus-found-a-church` ✓, `marks-of-the-church` ✓, `sola-scriptura` ✓, `peter-the-rock` ✓, `papal-infallibility` ✓, `apostolic-succession` ✓, `sacraments-in-scripture`, `infant-baptism` ✓, `real-presence` ✓, `mass-as-sacrifice` ✓, `who-can-receive-communion` ✓, `why-confess-to-a-priest` ✓, `priestly-celibacy`, `women-and-the-priesthood`, `why-honor-mary` ✓, `mother-of-god` ✓, `immaculate-conception` ✓, `perpetual-virginity`, `assumption`, `praying-to-saints` ✓, `relics`, `statues-and-images` ✓, `contraception`, `faith-and-works` ✓, `assurance-of-salvation`, `purgatory` ✓, `indulgences`, `end-times`, `constantine`, `inquisition`, `vatican-i`, `formation-of-the-canon`, `mass-in-scripture` ✓, `call-no-man-father`, `repetitive-prayer`, `revelation-and-rome`, `is-catholicism-pagan`, `church-wealth`, `praying-directly-to-god` ✓, `once-saved-always-saved`, `predestination`, `why-did-jesus-die` ✓, `eucharistic-adoration` ✓
-- **Eastern Orthodoxy** (13): `filioque`, `peter-the-rock` ✓, `papal-infallibility` ✓, `immaculate-conception` ✓, `purgatory` ✓, `great-schism` ✓, `vatican-i`, `primacy-and-supremacy`, `essence-energies`, `orthodox-sacraments`, `catholic-orthodox-reunion`, `real-presence` ✓, `marks-of-the-church` ✓
+- **Protestantism** (47): `are-catholics-christians` ✓, `catholic-bible-books` ✓, `septuagint`, `did-the-church-hide-the-bible`, `did-jesus-found-a-church` ✓, `marks-of-the-church` ✓, `sola-scriptura` ✓, `peter-the-rock` ✓, `papal-infallibility` ✓, `apostolic-succession` ✓, `sacraments-in-scripture`, `infant-baptism` ✓, `real-presence` ✓, `mass-as-sacrifice` ✓, `who-can-receive-communion` ✓, `why-confess-to-a-priest` ✓, `priestly-celibacy`, `women-and-the-priesthood`, `why-honor-mary` ✓, `mother-of-god` ✓, `immaculate-conception` ✓, `perpetual-virginity` ✓, `assumption` ✓, `praying-to-saints` ✓, `relics`, `statues-and-images` ✓, `contraception`, `faith-and-works` ✓, `assurance-of-salvation`, `purgatory` ✓, `indulgences`, `end-times`, `constantine`, `inquisition`, `vatican-i`, `formation-of-the-canon`, `mass-in-scripture` ✓, `call-no-man-father`, `repetitive-prayer`, `revelation-and-rome`, `is-catholicism-pagan`, `church-wealth`, `praying-directly-to-god` ✓, `once-saved-always-saved`, `predestination`, `why-did-jesus-die` ✓, `eucharistic-adoration` ✓
+- **Eastern Orthodoxy** (14): `filioque`, `peter-the-rock` ✓, `papal-infallibility` ✓, `immaculate-conception` ✓, `purgatory` ✓, `great-schism` ✓, `vatican-i`, `primacy-and-supremacy`, `essence-energies`, `orthodox-sacraments`, `catholic-orthodox-reunion`, `real-presence` ✓, `marks-of-the-church` ✓, `assumption` ✓
 - **Oriental Orthodoxy** (2): `chalcedon-and-oriental-orthodoxy`, `real-presence` ✓
 - **Latter-day Saints** (4): `trinity-in-scripture` ✓, `early-church` ✓, `great-apostasy`, `book-of-mormon`
 - **Jehovah's Witnesses** (9): `trinity-in-scripture` ✓, `who-is-the-holy-spirit` ✓, `divinity-of-jesus` ✓, `human-soul`, `st-michael`, `hell` ✓, `early-church` ✓, `great-apostasy`, `who-goes-to-heaven`
@@ -1266,7 +1266,7 @@ Generated from the inventory tables by `scripts/curriculum.mjs` (no dependencies
 | 4.5 Sacred Scripture | 21 | 6 | 12 | 3 | 5 | 1 | 8 |
 | 4.6 The Church, Sacred Tradition, and Church Authority | 19 | 10 | 8 | 1 | 6 | 1 | 11 |
 | 4.7 The Seven Sacraments | 30 | 14 | 14 | 2 | 9 | 4 | 17 |
-| 4.9 Mary | 11 | 4 | 4 | 3 | 5 | 1 | 4 |
+| 4.9 Mary | 11 | 4 | 4 | 3 | 5 | 1 | 6 |
 | 4.10 Saints and Angels | 22 | 3 | 13 | 6 | 4 | 1 | 9 |
 | 4.11 Prayer and Spiritual Life | 25 | 7 | 10 | 8 | 0 | 2 | 11 |
 | 4.12 Catholic Moral Theology | 23 | 7 | 11 | 5 | 1 | 9 | 9 |
@@ -1283,7 +1283,7 @@ Generated from the inventory tables by `scripts/curriculum.mjs` (no dependencies
 | 5 Holy Mass (themes and parts) | 65 | 51 | 9 | 5 | 1 | 3 | 51 |
 | 6.3 Comparison questions | 6 | 4 | 2 | 0 | 1 | 3 | 4 |
 | 7.2 Apologetics-only questions | 27 | 2 | 16 | 9 | 27 | 11 | 2 |
-| **Total** | **487** | **168** | **237** | **82** | **93** | **57** | **252** |
+| **Total** | **487** | **168** | **237** | **82** | **93** | **57** | **254** |
 
 <!-- /generated: counts -->
 

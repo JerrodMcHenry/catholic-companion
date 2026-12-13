@@ -276,6 +276,29 @@ on Paul, the works of the law and covenant; a Jimmy Akin or Trent Horn treatment
 salvation" and its history; a fair Protestant presentation of justification and assurance (for example a Lutheran or Reformed lecture) to pair with the Catholic ones; and an
 Orthodox presentation of theosis. None was added without a verified listing.
 
+### Deferred from NE3 Batch 7 (recorded 2026-12-13; not authorized for implementation)
+Recorded during NE3 Batch 7 (`docs/evidence/ne3-batch-7.md`). Each needs its own approval in its phase; nothing has
+been built.
+
+| Opportunity | Appropriate phase | Notes |
+|---|---|---|
+| A full chronology of Marian doctrine and devotion (councils, feasts, definitions) | NE4E | The brief reserves the chronology for NE4E; Batch 7 gives only the dates each topic needs |
+| An Assyrian Church of the East perspective in debate sections | Tradition-page work, with the owner's approval | No tradition page exists, so the 1994 declaration is described in `mother-of-god`'s explanation |
+| Oriental Orthodox perspectives on the Marian topics, from their own sources | A later NE3 batch or tradition-page work | Only the 1984 Catholic–Syriac Orthodox declaration was used; no Oriental Orthodox Marian text was read |
+| Reformers' own statements on Mary (Luther, Zwingli, Calvin) | A later batch, with verified editions | Omitted because the quotations commonly circulated could not be verified in the sources available; confessional texts are used instead |
+| Denominational tradition pages (Lutheran, Reformed, Anglican, Baptist) | Tradition-page work | Their Marian views sit inside the Protestant perspective, labelled by confession |
+| The ARCIC Seattle statement on the Assumption and the Immaculate Conception in topic pages | A later NE3 batch | It is used in Advanced Studies; its paragraphs were not re-read for the topics |
+| Apparition profiles (Guadalupe, Lourdes, Fatima and others) | Owner decision | Out of scope by the brief; existing saint profiles are kept |
+| Links from topic text to the Rosary page's sections | NE6 | Topic text can link only to topics |
+
+**NE5 multimedia gaps found in Batch 7.** No new video was added; existing verified items stay attached (Barron, Akin,
+Catechism in a Year, Pitre, Schmitz, Broussard, Ascension, Staples). Still wanted, from the priority publishers: a
+treatment of *Mater Populi Fidelis* and the Marian titles (Barron, Akin or Heschmeyer); a talk on the history of the
+Rosary that separates history from tradition (a Dominican or Aquinas 101 source); Pitre or Hahn on Mary as the Ark and
+the queen mother, with the limits of those readings; an Aquinas 101 lecture on the Immaculate Conception and Scotus; a
+Horn or Heschmeyer treatment of the brothers of Jesus and Matthew 1:25; an Orthodox presentation of the Dormition; and a
+fair Protestant presentation of Mary to pair with the Catholic ones. None was added without a verified listing.
+
 ### Candidate NE6 improvements (recorded, not built)
 - **Advanced Studies links to tradition pages** (recorded 2026-12-12, NE3 Batch 3 extension): lessons can link only to
   topics (`related`), not to tradition pages such as `/apologetics/oriental-orthodoxy`, so the lesson "Churches of the

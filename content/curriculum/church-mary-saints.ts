@@ -210,7 +210,7 @@ export const churchMarySaints: Pick<StudiesSubject, "overview" | "prerequisites"
             { id: "st-damascene-exposition-4", role: "further", section: "Chapter 14", reviewed: "sections" },
             { id: "bk-brown-mary-nt", role: "book" },
           ],
-          related: ["mother-of-god", "who-is-mary"],
+          related: ["mother-of-god", "who-is-mary", "perpetual-virginity"],
         },
         {
           slug: "immaculate-conception-and-assumption",
@@ -243,7 +243,7 @@ export const churchMarySaints: Pick<StudiesSubject, "overview" | "prerequisites"
             { id: "shoemaker-dormition", role: "further", why: "A free, open-access scholarly study of the earliest traditions of Mary's Dormition and Assumption." },
             { id: "ce-immaculate-conception", role: "further" },
           ],
-          related: ["immaculate-conception", "who-is-mary", "why-honor-mary"],
+          related: ["immaculate-conception", "who-is-mary", "why-honor-mary", "assumption"],
         },
         {
           slug: "mary-in-the-church",

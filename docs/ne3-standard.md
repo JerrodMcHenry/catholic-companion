@@ -7,10 +7,12 @@ three more topics and the new page "Understanding the Four Gospels") is approved
 `docs/evidence/ne3-batch-2.md`). Batch 3 (the Eucharist and the Mass: six topics, then the owner-authorized extension with three more topics
 and the new tradition page "Oriental Orthodoxy") is approved and committed (`beca4e3`; `docs/evidence/ne3-batch-3.md`).
 Batch 4 (the Church and the papacy: six topics, the new topic on the four marks, and at its final checkpoint the
-owner-authorized page on the abuse material) is approved by the owner and not yet committed (`docs/evidence/ne3-batch-4.md`). Batch 5 (Sacred Scripture and Tradition: six topics and the
-authorized new topic "Can the Bible contain errors?", `inerrancy`) is approved by the owner and not yet committed
-(`docs/evidence/ne3-batch-5.md`). Batch 6 (Salvation and Grace: six topics, no new page) is implemented locally and
-awaits the owner's review (`docs/evidence/ne3-batch-6.md`). Batches 7–9 are **not started**; each one needs the owner's
+owner-authorized page on the abuse material), Batch 5 (Sacred Scripture and Tradition: six topics and the
+authorized new topic "Can the Bible contain errors?", `inerrancy`) and Batch 6 (Salvation and Grace: six topics, no
+new page) are approved and committed together (`9bc877b`; `docs/evidence/ne3-batch-4.md`, `-5.md`, `-6.md`). Batch 7
+(the Blessed Virgin Mary: five Marian topics deepened, the two authorized new topics `perpetual-virginity` and
+`assumption`, and the owner's Rosary amendment, placed in the existing `the-rosary`) is implemented locally and awaits
+the owner's review (`docs/evidence/ne3-batch-7.md`). Batches 8–9 are **not started**; each one needs the owner's
 approval before it begins.
 
 **What approval means here.** Three kinds of approval are kept apart:
@@ -123,15 +125,15 @@ owner's approval before the next batch. Batch size is 4–7 topics.
 | 2 | Jesus Christ and the Four Gospels | `why-did-jesus-die`, `incarnation`, `who-is-jesus`, `resurrection`, `did-jesus-exist`; extension (owner-authorized): `what-did-jesus-teach`, `divinity-of-jesus`, `ascension` and the new page `understanding-the-four-gospels` | **Approved and committed** (`10c3cdb`; `docs/evidence/ne3-batch-2.md`, Parts I and II) |
 | 3 | The Eucharist and the Mass | `what-is-the-eucharist`, `mass-in-scripture`, `real-presence`, `fathers-on-the-eucharist`, `what-happens-at-mass`, `why-go-to-mass-on-sunday` | **Approved and committed** (`beca4e3`; `docs/evidence/ne3-batch-3.md`, with the extension, Part II) |
 | 4 | The Church and the papacy | `what-is-the-church` (D5, after review), `what-does-catholic-mean`, `what-is-the-magisterium`, `apostolic-succession`, `peter-the-rock`, `papal-infallibility`; new topic: the Four Marks | Heavy historical review. Honorius; Cyprian and Stephen. **Implemented, awaiting the owner's review** (`docs/evidence/ne3-batch-4.md`); the new topic is `marks-of-the-church`; at the final checkpoint the owner authorized moving the abuse material to its own page, `abuse-crisis` (organization only; safeguarding review 8.11 stays open at P0) |
-| 5 | Scripture and Tradition | `what-is-sacred-tradition`, `sola-scriptura`, `what-is-the-bible`, `inspiration-of-scripture`, `how-to-read-the-bible`, `salvation-history`; new topic: Inspiration and Inerrancy | Canon history goes to NE4C, with a link |
-| 6 | Salvation and grace | `what-is-grace`, `what-is-sin`, `original-sin`, `how-are-we-saved`, `salvation-of-non-christians`, `faith-and-works` | The history of *extra ecclesiam* |
-| 7 | Mary | `who-is-mary`, `mother-of-god`, `why-honor-mary`, `praying-to-saints`; new topics: the Assumption, the Perpetual Virginity | Include *Mater Populi Fidelis* (2025) on Marian titles |
+| 5 | Scripture and Tradition | `what-is-sacred-tradition`, `sola-scriptura`, `what-is-the-bible`, `inspiration-of-scripture`, `how-to-read-the-bible`, `salvation-history`; new topic: Inspiration and Inerrancy | **Approved and committed** (`9bc877b`; `docs/evidence/ne3-batch-5.md`). Canon history goes to NE4C, with a link |
+| 6 | Salvation and grace | `what-is-grace`, `what-is-sin`, `original-sin`, `how-are-we-saved`, `salvation-of-non-christians`, `faith-and-works` | **Approved and committed** (`9bc877b`; `docs/evidence/ne3-batch-6.md`). The history of *extra ecclesiam* |
+| 7 | Mary | `who-is-mary`, `mother-of-god`, `why-honor-mary`, `praying-to-saints`; new topics: the Assumption, the Perpetual Virginity | **Implemented, awaiting the owner's review** (`docs/evidence/ne3-batch-7.md`; with the owner's Rosary amendment, placed in `the-rosary`). Include *Mater Populi Fidelis* (2025) on Marian titles |
 | 8 | Confession | `confession`, `why-confess-to-a-priest`, `mortal-and-venial-sin` | **Pastoral review first** |
 | 9 | Suffering and evil | `problem-of-evil` | **Pastoral review first** |
 
 **Carried forward from Batch 0** (verified but not changed, because they are teaching or pastoral changes):
 - `unanswered-prayer`: Gethsemane and Hebrews 5:7 (Batch 9, pastoral review first).
-- `why-honor-mary`: the Mediatrix title and *Mater Populi Fidelis* 22–24 (Batch 7).
+- `why-honor-mary`: the Mediatrix title and *Mater Populi Fidelis* 22–24 (Batch 7). Done in Batch 7: the debate answer on Mary's titles is corrected and the titles are explained (`docs/evidence/ne3-batch-7.md`).
 - The other "to verify" items in the audit (§7.1) go to the batch that owns their topic.
 
 ## 4. Integration with NE4

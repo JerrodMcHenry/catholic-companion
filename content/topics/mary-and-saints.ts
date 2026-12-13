@@ -23,22 +23,38 @@ export const maryAndSaints: Topic[] = [
       "Did Mary have other children? In Mark's Gospel, Jesus' neighbors name James, Joses, Judas, and Simon as his brothers and mention his sisters (Mark 6:3). The Church teaches that Mary remained a virgin (CCC 499) and reads these passages as referring to Jesus' relatives: James and Joseph are elsewhere called sons of another Mary, whom Matthew distinguishes from the mother of Jesus (Matthew 27:56; 28:1), and the Catechism explains that they are “close relations of Jesus, according to an Old Testament expression” (CCC 500; compare Genesis 13:8). The passages themselves do not settle the question; this is how the Church has understood them. In the fourth century Helvidius argued, citing Tertullian, that Mary had later children; St. Jerome answered him, while Damasus was pope, that the “brethren” were kinsmen (Against Helvidius). Matthew 1:25 says that Joseph did not have relations with Mary until she gave birth; but the Greek word for “until” (heōs) describes what happened up to a point without implying what happened afterward, as the NABRE's own note on the verse points out. At the cross Jesus entrusted his mother to the beloved disciple (John 19:26–27), which Catholics find hard to explain if she had other sons, though this is an inference rather than a proof.",
       "Two early explanations: Christians who held that Mary remained a virgin did not all explain the “brothers” the same way. Around 250, Origen reported that some, following the Gospel of Peter or the Book of James, held that they were Joseph's sons by an earlier wife (Commentary on Matthew 10.17); St. Jerome, about 383, argued that they were cousins or other kinsmen. Jimmy Akin notes that the Protoevangelium of James, from around the middle of the second century, is the earliest record of the stepbrother view. He finds some support for the cousin view in the fact that Aramaic has no word for “cousin,” but calls the suggestion that “brother” and “sister” were used to mean cousin “somewhat speculative” [cite:akin-fathers-perpetual-virginity]. The Church teaches that Mary remained a virgin (CCC 499–500); it has not defined which explanation of the “brothers” is correct.",
       "The Assumption: in 1950 Pope Pius XII defined that Mary, “when the course of her earthly life was finished, was taken up body and soul into heavenly glory” (CCC 966, quoting the Second Vatican Council's restatement of the definition, Munificentissimus Deus 44). The definition leaves open whether her earthly life ended in death; a Byzantine hymn quoted in the Catechism speaks of her “Dormition,” her falling asleep (CCC 966). Scripture does not narrate the Assumption. Pius XII held that the case for it rests ultimately on Scripture (Munificentissimus Deus 38), while acknowledging that theologians and preachers had been “rather free” in applying particular texts to it (Munificentissimus Deus 26). He rested the definition chiefly on the Church's shared belief and teaching (Munificentissimus Deus 12) and saw it as the completion of Christ's victory over sin and death, in which Mary, the new Eve, shares (Munificentissimus Deus 39). The early record should be stated honestly. Late in the fourth century St. Epiphanius wrote that he could find no authoritative tradition about how Mary's life ended: he would say neither that she remained immortal nor that she died (Panarion 78.11.4, as discussed by Stephen Shoemaker). Shoemaker, a historian of these traditions, finds the first four centuries largely silent on the subject, with what little evidence there is suggesting that Mary died, and shows that narratives and feasts of her Dormition and Assumption entered the mainstream of the Church in the late fifth and sixth centuries, though he argues that the traditions existed in some form before then (Ancient Traditions of the Virgin Mary's Dormition and Assumption, 2002). Catholics believe it as part of the faith handed down, not as something proven from early documents. The Church calls it “a singular participation in her Son's Resurrection and an anticipation of the resurrection of other Christians” (CCC 966).",
+      // NE3 Batch 7: added paragraphs (the paragraphs above are kept word for word; docs/evidence/ne3-batch-7.md).
+      "A woman of Israel: Mary (in Hebrew, Miriam) was a Jewish woman of Nazareth in Galilee, betrothed to Joseph, a descendant of David (Luke 1:26–27; Matthew 1:18). Betrothal was a binding first stage of marriage, before the couple lived together. The Gospels show the family keeping the Law of Moses: Jesus was circumcised on the eighth day, Mary and Joseph presented him in the Temple with the offering the Law allowed to the poor, a pair of doves or young pigeons, and they went up to Jerusalem every year for Passover (Luke 2:21–24, 41; compare Leviticus 12:8). Her song of praise, the Magnificat (Luke 1:46–55), is woven from Israel's Scriptures and echoes the song of Hannah, the mother of Samuel (1 Samuel 2:1–10): God lifts up the lowly and keeps his promise to Abraham. The Second Vatican Council calls her the “exalted Daughter of Sion,” in whom the long expectation of the promise is fulfilled (Lumen Gentium 55).",
+      "What Scripture tells us, and what it does not: Mary appears in Luke 1–2 (the Annunciation, the Visitation, the birth of Jesus, his presentation and his finding in the Temple), in Matthew 1–2 (told from Joseph's side), during Jesus' ministry (Mark 3:31–35; 6:3; John 2:1–12), at the cross (John 19:25–27), and in prayer with the apostles before Pentecost (Acts 1:14). Paul names her only as the woman of whom God's Son was born (Galatians 4:4), and John's Gospel never gives her name, calling her “the mother of Jesus.” Scripture does not tell us her age, her parents' names, where she lived after Pentecost, or how her earthly life ended. The names Joachim and Anne, and the stories of her childhood in the Temple, come from the Protoevangelium of James, a second-century writing the Church never received as Scripture; the Church honors Saints Joachim and Anne in its liturgy, but the details of that book are not historical record. Statements about her age at the Annunciation are estimates from the customs of the time, not facts.",
+      "A disciple, not a passive instrument: the Second Vatican Council teaches that the Fathers rightly see Mary as used by God “not merely in a passive way, but as freely cooperating in the work of human salvation through faith and obedience” (Lumen Gentium 56). In the Gospels she asks how the angel's message can be fulfilled (Luke 1:34), ponders what she does not yet understand (Luke 2:19, 50–51), and stands by her Son at the cross (John 19:25). St. John Paul II called this her “pilgrimage of faith” (Redemptoris Mater 14; compare Lumen Gentium 58). When a woman in the crowd blessed the womb that bore Jesus, he answered that those who hear God's word and keep it are blessed (Luke 11:27–28). St. Augustine saw Mary as the first to do so: she was “more blessed in receiving the faith of Christ, than in conceiving the flesh of Christ” (On Holy Virginity 3; compare CCC 506).",
+      "Reading the Old Testament with Mary in view: Christians read the Old Testament in the light of Christ, and the Church finds Mary foreshadowed there: read in the Church in the light of full revelation, these texts bring the figure of the Mother of the Redeemer “into a gradually clearer light” (Lumen Gentium 55). The readings are of different kinds and should not be confused. Some fulfilment is stated by the New Testament itself, as when Matthew quotes Isaiah 7:14 (Matthew 1:22–23). Some are literary echoes the evangelists seem to intend, such as Luke's account of the Visitation and the journey of the ark in 2 Samuel 6. Some are typology developed by the early Fathers, such as Mary as the new Eve. Some are later interpretations, such as titles the liturgy draws from the Psalms or the Song of Songs. And some are disputed, among Catholics as well as between Christians. The Pontifical Biblical Commission adds that Christian readings of this kind are retrospective: they do not mean that Jews fail to see what is in the text, and the Jewish reading of these Scriptures is “a possible one” (The Jewish People and their Sacred Scriptures in the Christian Bible, 21–22).",
+      "The woman and her offspring: in Genesis 3:15 God puts enmity between the serpent and the woman, and between the serpent's offspring and hers; in the Hebrew it is her offspring who strikes the serpent's head. Christian tradition calls this promise the “first gospel” and reads it of Christ, the woman's offspring, and of Mary, the woman who bore him (CCC 410–411; Lumen Gentium 55). The Latin Vulgate translated the pronoun as “she” (ipsa), and many older images of Mary crushing the serpent come from that reading; modern Catholic translations follow the Hebrew. The Marian reading rests on Tradition, and on the link the Church sees between this woman and the “woman” of John 2:4, John 19:26 and Revelation 12 (Mater Populi Fidelis 5–6), not on the Vulgate's pronoun.",
+      "A virgin shall conceive: Matthew sees Jesus' virginal conception as fulfilling Isaiah 7:14 (Matthew 1:22–23). In its first setting the sign was given to King Ahaz while Jerusalem was threatened, during the Syro-Ephraimite war (about 735–732 BC). The Hebrew word ‘almah means a young woman of marriageable age and does not by itself specify virginity; the Septuagint, the Greek translation made by Jews before Christ, rendered it parthenos, “virgin,” and Matthew quotes the Greek. Jewish interpreters read the oracle of a child born in Ahaz's own day, and many scholars, Catholic as well as Jewish, think it first pointed there. Catholics hold that Matthew saw its fullest meaning in Jesus. The Church's faith in the virginal conception rests on the Gospel accounts themselves (Matthew 1:18–25; Luke 1:34–35; CCC 496–498), not on one Hebrew word.",
+      "Daughter of Zion: the prophets call on “daughter Zion,” the people of Jerusalem, to rejoice because the Lord, their king, is in their midst (Zephaniah 3:14–17; Zechariah 9:9). Many interpreters hear an echo of these calls in Gabriel's greeting, whose first word in Greek, chaire, can mean “rejoice” (Luke 1:28), and the Church sees in Mary the Daughter of Zion in whom Israel's hope is fulfilled (Lumen Gentium 55; Mater Populi Fidelis 8). Luke does not say this in so many words; it is a reading of his text. Mary remains a daughter of Israel, not a replacement for it.",
+      "The woman clothed with the sun: Revelation 12 shows a woman crowned with twelve stars who gives birth to the Messiah, is pursued by the dragon, and has other offspring who keep God's commandments (Revelation 12:1–6, 17). Many interpreters, Catholic and Protestant, see the woman first as God's people: Israel, from whom the Messiah came, and the Church, persecuted in the world. Catholic tradition also sees in her Mary, the mother of the Messiah (Mater Populi Fidelis 6), and the Church reads this passage at Mass on the solemnity of the Assumption. The readings belong together, since Mary is a member of the Church and its model (Lumen Gentium 53, 63). Some details, such as the woman's birth pangs and her flight into the wilderness, fit the people of God more easily than the Mother of Jesus.",
+      "More on her virginity and the Assumption: the questions about Jesus' “brothers” and about how Mary's earthly life ended are treated at greater length in “Was Mary always a virgin?” and “What is the Assumption?”, with the evidence, the early witnesses, and the views of other Christians. How Catholics honor her, and what her titles mean and do not mean, is explained in “Do Catholics worship Mary?”",
     ],
     teaching: {
       catechism: [
         { paragraphs: "487–495, 499–500", url: ccc("__P1K") },
         { paragraphs: "963–971", url: ccc("__P2C") },
+        { paragraphs: "410–411", url: ccc("__P1C") },
       ],
       scripture: [
-        { passage: "Luke 1:26–56", url: bible("luke/1") },
-        { passage: "John 2:1–11", url: bible("john/2") },
-        { passage: "John 19:25–27", url: bible("john/19") },
-        { passage: "Acts 1:14", url: bible("acts/1") },
+        { passage: "Luke 1:26–56", url: bible("luke/1"), note: "The Annunciation, the Visitation and the Magnificat. Luke presents Mary as a believer who asks, consents and praises God; her song echoes Hannah's (1 Samuel 2:1–10)." },
+        { passage: "John 2:1–11", url: bible("john/2"), note: "At Cana, John calls her only “the mother of Jesus.” Jesus' address “Woman” was courteous but unusual toward one's mother; she sends the servants to her Son." },
+        { passage: "John 19:25–27", url: bible("john/19"), note: "From the cross Jesus entrusts his mother and the beloved disciple to each other. The scene has a literal sense, and the Church also reads in it Mary's motherhood of believers (CCC 964)." },
+        { passage: "Acts 1:14", url: bible("acts/1"), note: "Mary prays with the apostles, the women and Jesus' “brothers” before Pentecost: the last time Scripture names her." },
+        { passage: "Luke 2:15–52", url: bible("luke/2"), note: "The shepherds, the presentation in the Temple and the finding of Jesus: Mary keeps and ponders what she does not yet understand (2:19, 50–51)." },
+        { passage: "Genesis 3:15", url: bible("genesis/3"), note: "Enmity between the serpent and the woman, and between their offspring. Christian tradition calls it the “first gospel” and sees Mary as the woman whose offspring is Christ (CCC 410–411)." },
+        { passage: "Isaiah 7:14", url: bible("isaiah/7"), note: "The sign given to King Ahaz. The Hebrew ‘almah means a young woman; the Greek Septuagint has parthenos, “virgin,” the form Matthew quotes (Matthew 1:23)." },
+        { passage: "Zephaniah 3:14–17", url: bible("zephaniah/3"), note: "Daughter Zion is called to rejoice because the Lord is in her midst. The Church sees in Mary the Daughter of Zion (Lumen Gentium 55)." },
+        { passage: "Revelation 12:1–6", url: bible("revelation/12"), note: "The woman who bears the Messiah: God's people, Israel and the Church, and in Catholic tradition also Mary, his mother." },
       ],
-      documents: ["lumen-gentium", "munificentissimus-deus"],
+      documents: ["lumen-gentium", "munificentissimus-deus", "st-redemptoris-mater", "st-mater-populi-fidelis"],
     },
-    resources: ["ca-mother-of-god-early", "ca-immaculate-conception-assumption", "jerome-against-helvidius", "ca-brethren-of-the-lord", "akin-fathers-perpetual-virginity", "akin-jesus-brothers", "origen-commentary-matthew-10", "ce-assumption", "video-barron-why-mary-matters", "video-ciy-71-marys-virginity", "video-akin-jesus-brothers", "video-akin-assumption-early-belief", "shoemaker-dormition"],
-    related: ["why-honor-mary", "mother-of-god", "immaculate-conception", "incarnation"],
+    resources: ["ca-mother-of-god-early", "ca-immaculate-conception-assumption", "jerome-against-helvidius", "ca-brethren-of-the-lord", "akin-fathers-perpetual-virginity", "akin-jesus-brothers", "origen-commentary-matthew-10", "ce-assumption", "video-barron-why-mary-matters", "video-ciy-71-marys-virginity", "video-akin-jesus-brothers", "video-akin-assumption-early-belief", "shoemaker-dormition", "augustine-holy-virginity", "pbc-jewish-people-2001"],
+    related: ["why-honor-mary", "mother-of-god", "immaculate-conception", "incarnation", "perpetual-virginity", "assumption", "the-rosary"],
   },
   {
     slug: "why-honor-mary",
@@ -57,6 +73,12 @@ export const maryAndSaints: Topic[] = [
       "She points to Jesus: in the traditional image, Mary “shows the way” (hodigitria) and is herself the sign of the way to her Son (CCC 2674). Her words at Cana sum up all Marian devotion: do whatever Jesus tells you (John 2:5).",
       "Queen of Heaven: the title rests on her Son's kingship. In the kingdom of David the king's mother held an honored place: when Bathsheba came to King Solomon, he rose to meet her, bowed, and had a throne set for her at his right hand (1 Kings 2:19), though he then refused the request she brought (1 Kings 2:20–24). Catholics read Mary's queenship in the light of this office and of the crowned woman of Revelation 12:1, whom Catholics read as Mary as well as Israel and the Church; the New Testament does not call her queen in so many words. Pope Pius XII taught that, in the full and strict sense, only Jesus Christ, God and man, is King, and that Mary shares in his royal dignity in a limited way, by analogy (Ad Caeli Reginam 39). Some object that Jeremiah condemned the people for making cakes for “the queen of heaven” (Jeremiah 7:18; 44:17–19). Tim Staples answers that Jeremiah condemns the worship of a pagan goddess, a figure unrelated to Mary; that what the prophet condemns is offering sacrifice, which Catholics offer to God alone; and that a counterfeit queen does not rule out a true one [cite:staples-queen-of-heaven].",
       "Other Christians: many Protestants honor Mary as a model of faith but reject prayers addressed to her. Their views and the Catholic responses are set out below.",
+      // NE3 Batch 7: added paragraphs (the paragraphs above are kept word for word; docs/evidence/ne3-batch-7.md).
+      "Worship and honor in plain words: worship, in the full sense of adoration and sacrifice, is given to God alone; the Mass is offered to God, never to Mary or a saint. Honor is the love and respect we show people because of what God has given them, as children honor their mother. Catholics ask Mary to pray “for us,” and the Church's liturgical prayers are addressed to the Father, through Christ, in the Holy Spirit. The Council warned that true devotion is neither “sterile or transitory affection” nor “a certain vain credulity”: it comes from faith and leads to imitating her virtues (Lumen Gentium 67).",
+      "Titles and their limits: the Church gives Mary many titles, and none may be understood in a way that takes anything from Christ. The Council names Advocate, Helper, Benefactress and Mediatrix, adding that this “neither takes away from nor adds anything to the dignity and efficaciousness of Christ the one Mediator” (Lumen Gentium 62; CCC 969). In 2025 the Dicastery for the Doctrine of the Faith, with Pope Leo XIV's approval, published a doctrinal note on such titles, Mater Populi Fidelis. It judges that “it is always inappropriate to use the title ‘Co-redemptrix’ to define Mary's cooperation,” because the title risks obscuring Christ's unique saving mediation (22). It asks for “special prudence” with “Mediatrix” (24): the word may be used of Mary only in a subordinate sense, for her cooperation and intercession, without adding anything to the mediation of Christ (25), since “strictly speaking” there is no mediation of grace other than that of the incarnate Son (27). Her intercession is that of a mother, not a priestly mediation like Christ's (37).",
+      "Mediatrix of all graces: the same note explains that this expression has limits. Mary, the first of the redeemed, could not have been the mediatrix of the grace she herself received, and the phrase risks presenting her as distributing spiritual goods apart from our relationship with Christ (Mater Populi Fidelis 67–68); “no human person,” not even the apostles or Mary, can act as “a universal dispenser of grace” (53). Understood as her motherly help in the many needs of life, for which she intercedes with her Son, the plural “graces” can have an acceptable meaning (68). The note concerns how titles are used and explained in teaching; it is not a review of particular prayers.",
+      "The queen mother, and its limits: the image of the Davidic queen mother helps explain Mary's queenship, but it has limits. The office brought honor and access to the king, not holiness or power of its own: King Asa removed Maacah from her position as queen mother because she had made an idol (1 Kings 15:13), and Solomon refused the request Bathsheba brought him (1 Kings 2:20–24). Mary's queenship is a share, by analogy, in her Son's kingship (Ad Caeli Reginam 39), not a rule alongside his.",
+      "Apparitions and private revelation: public revelation was completed in Christ, and private revelations, even those the Church recognizes, “do not belong … to the deposit of faith”; they can help people live the Gospel more fully in a certain period, but they do not improve or complete it (CCC 66–67). Under the Dicastery's 2024 norms, the usual positive judgment on an alleged apparition is a nihil obstat, which permits devotion; even then such phenomena “do not become objects of faith,” and the faithful are not obliged to believe them (Norms for Proceeding in the Discernment of Alleged Supernatural Phenomena, 12). Many Catholics find great help at shrines such as Guadalupe, Lourdes and Fatima; no Catholic is required to believe an apparition, and no message adds to what Christ revealed.",
     ],
     teaching: {
       catechism: [
@@ -64,16 +86,17 @@ export const maryAndSaints: Topic[] = [
         { paragraphs: "2673–2675", url: ccc("__P9F") },
       ],
       scripture: [
-        { passage: "Luke 1:39–56", url: bible("luke/1") },
-        { passage: "John 2:1–11", url: bible("john/2") },
-        { passage: "1 Kings 2:13–25", url: bible("1kings/2") },
-        { passage: "Revelation 12:1–6", url: bible("revelation/12") },
-        { passage: "Jeremiah 7:16–20", url: bible("jeremiah/7") },
+        { passage: "Luke 1:39–56", url: bible("luke/1"), note: "Elizabeth calls Mary blessed for her belief, and Mary foretells that all generations will call her blessed, for what God has done in her (1:45, 48–49)." },
+        { passage: "John 2:1–11", url: bible("john/2"), note: "Mary brings the need to Jesus and tells the servants to do whatever he says: the pattern of Marian devotion (CCC 2674)." },
+        { passage: "1 Kings 2:13–25", url: bible("1kings/2"), note: "Solomon honors his mother with a throne at his right hand, then refuses her request: the queen mother's dignity came from her son and had limits." },
+        { passage: "Revelation 12:1–6", url: bible("revelation/12"), note: "The crowned woman who bears the Messiah: God's people, and in Catholic tradition also Mary. The New Testament does not call Mary queen in so many words." },
+        { passage: "Jeremiah 7:16–20", url: bible("jeremiah/7"), note: "Jeremiah condemns offerings to a pagan “queen of heaven,” a goddess. The passage concerns idolatry, not the mother of Jesus." },
+        { passage: "1 Kings 15:9–13", url: bible("1kings/15"), note: "King Asa removes Maacah from her place as queen mother because of an idol: the office brought honor, not holiness of its own." },
       ],
-      documents: ["lumen-gentium", "ad-caeli-reginam"],
+      documents: ["lumen-gentium", "ad-caeli-reginam", "st-mater-populi-fidelis", "st-ddf-norms-2024"],
     },
-    resources: ["ca-saint-worship", "ca-mother-of-god-early", "staples-queen-of-heaven", "westminster-confession", "spc-mother-and-queen", "video-ciy-133-devotion-to-mary", "video-pitre-queen-mother", "video-barron-queenship-of-mary", "video-broussard-worship-mary"],
-    related: ["who-is-mary", "praying-to-saints", "praying-directly-to-god", "statues-and-images", "mother-of-god", "immaculate-conception"],
+    resources: ["ca-saint-worship", "ca-mother-of-god-early", "staples-queen-of-heaven", "westminster-confession", "spc-mother-and-queen", "video-ciy-133-devotion-to-mary", "video-pitre-queen-mother", "video-barron-queenship-of-mary", "video-broussard-worship-mary", "marialis-cultus"],
+    related: ["who-is-mary", "praying-to-saints", "praying-directly-to-god", "statues-and-images", "mother-of-god", "immaculate-conception", "the-rosary", "divine-revelation"],
     debate: {
       catholicPosition: {
         summary:
@@ -91,7 +114,7 @@ export const maryAndSaints: Topic[] = [
             {
               claim: "Titles such as Advocate, Mediatrix, and Queen of Heaven give Mary roles that belong to Christ.",
               response:
-                "The Church uses these titles but teaches that Mary's role “in no way obscures or diminishes this unique mediation of Christ, but rather shows its power”; it “rests on his mediation, depends entirely on it, and draws all its power from it” (CCC 970). The title of queen draws on the queen mother of the Davidic kings, whose dignity came entirely from her son's kingship (1 Kings 2:19).",
+                "The Church uses some of these titles, always in a sense that takes nothing from Christ. Mary's role “in no way obscures or diminishes this unique mediation of Christ, but rather shows its power”; it “rests on his mediation, depends entirely on it, and draws all its power from it” (CCC 970). Calling her Advocate or Mediatrix “neither takes away from nor adds anything to the dignity and efficaciousness of Christ the one Mediator” (Lumen Gentium 62). In 2025 the Holy See judged the title “Co-redemptrix” always inappropriate, and asked for special prudence with “Mediatrix,” which may be used only in a subordinate sense (Mater Populi Fidelis 22, 24–25). The title of queen draws on the queen mother of the Davidic kings, whose dignity came entirely from her son's kingship (1 Kings 2:19).",
               authority: "doctrine",
             },
             {
@@ -136,6 +159,12 @@ export const maryAndSaints: Topic[] = [
       "Why it was defined: the Nestorian teaching regarded Christ as a human person joined to the divine Son. Opposing it, the Council of Ephesus (431) confessed that Christ's humanity has no other subject than the divine person of the Son, and so proclaimed that Mary truly became the Mother of God (CCC 466). Paul writes that God sent his Son, born of a woman (Galatians 4:4).",
       "Mothers bear persons: Trent Horn puts a question to those who say Mary bore only Jesus' human nature or body: where was God the Son while Mary was pregnant? Women do not carry and give birth to natures or mere bodies; they carry and give birth to persons, and the person in Mary's womb was the eternal Son. Horn adds that the title does not mean Mary produced the Son's divine nature, or even his human soul, which God creates directly [cite:horn-mother-of-god-rebutted].",
       "Before Ephesus: the idea is older than the council. Around 110, St. Ignatius of Antioch wrote that “our God, Jesus Christ” was conceived in the womb by Mary (Letter to the Ephesians 18). The earliest undisputed use of the title comes in the early fourth century, when Bishop Alexander of Alexandria, writing against Arius, spoke of “Mary Mother of God” (Epistles on Arianism 1.12). Ephesus did not invent the title; it defended it.",
+      // NE3 Batch 7: added paragraphs (the paragraphs above are kept word for word; docs/evidence/ne3-batch-7.md).
+      "Another witness before Ephesus: around 382, St. Gregory of Nazianzus wrote, “If anyone does not believe that Holy Mary is the Mother of God, he is severed from the Godhead” (Letter 101). By then the title was in ordinary use among Greek-speaking Christians.",
+      "An early prayer, of uncertain date: one of the oldest Marian prayers, known by its Latin opening Sub tuum praesidium (“We fly to your protection”), addresses Mary as Theotokos on a Greek papyrus fragment from Egypt now in Manchester (P. Rylands III 470). Its date is disputed. Its first editor placed it no earlier than the fourth century, others have argued for the third, and more recent papyrologists for the sixth century or later; it cannot be relied on as evidence from before Ephesus. The Second Vatican Council notes that from early times the faithful took refuge under the protection of the Mother of God in their dangers and needs (Lumen Gentium 66).",
+      "Nestorius and Cyril: the controversy broke out after 428, when Nestorius, the new archbishop of Constantinople, objected to calling Mary Theotokos and proposed Christotokos, “mother of Christ,” fearing that the older title confused Christ's divinity and humanity. St. Cyril of Alexandria answered that refusing the title divided Christ into two subjects. The Council of Ephesus (431) approved Cyril's letter, deposed Nestorius, and upheld the title. Historians still debate how far Nestorius himself held the teaching later named after him; the Church's judgment concerns the teaching that divides Christ, which it rejects (CCC 466).",
+      "The Assyrian Church of the East: the Church of the East, which did not receive the Council of Ephesus, has often been called “Nestorian” by others, a name the Catholic Church's 1994 common declaration with it does not use. In that declaration Pope John Paul II and Patriarch Mar Dinkha IV confessed the same faith in Christ, true God and true man in one person. It records that the Assyrian Church prays to Mary as “the Mother of Christ our God and Saviour,” that the Catholic tradition calls her “the Mother of God” and also “the Mother of Christ,” and that both “recognize the legitimacy and rightness of these expressions of the same faith” (Common Christological Declaration, 1994).",
+      "The Oriental Orthodox Churches: the Coptic, Syriac, Armenian, Ethiopian, Eritrean and Malankara Orthodox Churches received the Council of Ephesus and give the title Theotokos a central place in their prayer and hymns (compare CCC 2678). They separated from Rome and Constantinople over the Council of Chalcedon (451). In 1984 Pope John Paul II and the Syriac Orthodox Patriarch Ignatius Zakka I declared that the later confusions and schisms between their Churches arose from differences of terminology and culture and do not touch the substance of their shared faith in the Incarnation.",
     ],
     teaching: {
       catechism: [
@@ -144,13 +173,13 @@ export const maryAndSaints: Topic[] = [
         { paragraphs: "963", url: ccc("__P2C") },
       ],
       scripture: [
-        { passage: "Luke 1:39–45", url: bible("luke/1") },
-        { passage: "Galatians 4:4–5", url: bible("galatians/4") },
-        { passage: "John 1:14", url: bible("john/1") },
+        { passage: "Luke 1:39–45", url: bible("luke/1"), note: "Filled with the Holy Spirit, Elizabeth greets Mary as “the mother of my Lord” (1:43), using the title by which the Greek Old Testament names God." },
+        { passage: "Galatians 4:4–5", url: bible("galatians/4"), note: "God sent his Son, born of a woman: the Son who existed with the Father is the one born of Mary." },
+        { passage: "John 1:14", url: bible("john/1"), note: "The Word, who was God (1:1), became flesh. The one born of Mary is the eternal Word, so his mother is the Mother of God." },
       ],
       documents: ["council-of-ephesus", "lumen-gentium"],
     },
-    resources: ["ca-mother-of-god-early", "spc-why-mother-of-god", "horn-mother-of-god-rebutted", "ignatius-ephesians", "alexander-epistles-arianism"],
+    resources: ["ca-mother-of-god-early", "spc-why-mother-of-god", "horn-mother-of-god-rebutted", "ignatius-ephesians", "alexander-epistles-arianism", "gregory-nazianzen-letter-101", "st-ccd-assyrian-1994", "st-syrians-1984", "ce-nestorius"],
     related: ["who-is-mary", "divinity-of-jesus", "incarnation", "why-honor-mary", "immaculate-conception"],
     debate: {
       catholicPosition: {
@@ -216,6 +245,10 @@ export const maryAndSaints: Topic[] = [
       "The Ark of the Covenant: Luke’s account of the Visitation echoes the ark’s journey in 2 Samuel 6. David set out to bring the ark up to Jerusalem (2 Samuel 6:2), and Mary set out in haste for the hill country of Judah (Luke 1:39). David asks how the ark of the Lord could come to him (2 Samuel 6:9), and Elizabeth asks how it is that the mother of her Lord should come to her (Luke 1:43). David danced before the Lord (2 Samuel 6:16), and the unborn John leaped for joy in Elizabeth's womb (Luke 1:41, 44). The ark stayed in the house of Obed-edom for three months (2 Samuel 6:11), and Mary stayed with Elizabeth for about three months (Luke 1:56). Luke's verb for Elizabeth's loud cry, anaphōneō, appears nowhere else in the New Testament; in the Greek Old Testament it is used for the Levites' music and praise before the ark (1 Chronicles 15:28; 16:4–5; 2 Chronicles 5:13), and also for worship at the tabernacle in Gibeon (1 Chronicles 16:42). It was also an ordinary Greek word, so this echo is suggestive, not conclusive. The Church calls Mary “the ark of the covenant, the place where the glory of the Lord dwells” (CCC 2676).",
       "What typology shows, and what it does not: these parallels are interpretations. Luke does not state them outright, and they do not by themselves prove the Immaculate Conception. They show how Christians have read Mary’s unique holiness in the light of the Old Testament; the dogma itself rests on the Church’s definition (Ineffabilis Deus), read together with Scripture and Tradition.",
       "A debated doctrine that developed: belief in Mary's freedom from original sin was not held in the same way by everyone, and in the medieval West it was openly debated. Leading theologians, including St. Bernard, St. Bonaventure, and St. Thomas Aquinas, did not accept it in the form later defined (Catholic Encyclopedia, “Immaculate Conception,” 1910, which notes that the word “conception” was then used in different senses). In the Summa, Aquinas held that Mary contracted original sin and was cleansed of it before her birth, because otherwise, he reasoned, she would not have needed redemption by Christ, the Savior of all (Summa Theologiae III, q. 27, a. 2), though the Catholic Encyclopedia notes that in his earlier commentary on the Sentences he had spoken in favor of it. The Franciscan John Duns Scotus (d. 1308) answered that being preserved from sin is the most perfect form of redemption, not an exception to it (as summarized in the Catholic Encyclopedia, “Immaculate Conception”). The 1854 definition reflects that answer: Mary was preserved “by virtue of the merits of Jesus Christ” (Ineffabilis Deus, as quoted in CCC 491), and the Second Vatican Council calls her “redeemed, in a more exalted fashion” (CCC 492). Catholics see here a doctrine that the Church came to understand more fully; Protestant and Orthodox critics point to the lack of early consensus. What the Church teaches today is clear: the Immaculate Conception is a dogma, revealed by God, that Catholics are to believe (CCC 491).",
+      // NE3 Batch 7: added paragraphs (the paragraphs above are kept word for word; docs/evidence/ne3-batch-7.md).
+      "Full of grace: Gabriel greets Mary with a single Greek word, kecharitōmenē, a form of the verb “to grace” that speaks of a favor already given and lasting; the Dicastery for the Doctrine of the Faith notes that it is found only here in the Bible (Mater Populi Fidelis 38). The Church sees in it the fullness of grace that prepared Mary to be the Mother of God (CCC 490–491; Redemptoris Mater 8–9). The word does not by itself prove the dogma: the same verb is used of all believers, whom God has graced in his beloved Son (Ephesians 1:6). The dogma rests on the Church's understanding of revelation over the centuries, which this greeting supports.",
+      "Augustine on Mary and sin: writing against Pelagius in 415, St. Augustine made an exception for Mary “out of honour to the Lord” when he spoke of the sins of the saints (On Nature and Grace 42). He was speaking of personal sins; he did not address the later question of her conception in the terms used in 1854, and scholars disagree about what he held on original sin in her case.",
+      "Settled step by step: as the medieval debate grew sharp, Pope Sixtus IV forbade either side to accuse the other of heresy, “since up to this time there has been no decision made by the Roman Church and the Apostolic See” (Grave nimis, 1483). The Council of Trent declared in 1546 that its decree on original sin did not intend to include “the blessed and immaculate Virgin Mary, the mother of God” (Session 5). A feast of Mary's conception was kept in the East and spread in the West during the Middle Ages, and Pius IX defined the doctrine in 1854 after consulting the bishops of the world (Ineffabilis Deus).",
     ],
     teaching: {
       catechism: [
@@ -224,16 +257,17 @@ export const maryAndSaints: Topic[] = [
         { paragraphs: "2676", url: ccc("__P9F") },
       ],
       scripture: [
-        { passage: "Luke 1:26–38", url: bible("luke/1") },
-        { passage: "Genesis 3:15", url: bible("genesis/3") },
-        { passage: "Ephesians 1:3–4", url: bible("ephesians/1") },
-        { passage: "2 Samuel 6:1–16", url: bible("2samuel/6") },
-        { passage: "Luke 1:39–56", url: bible("luke/1") },
+        { passage: "Luke 1:26–38", url: bible("luke/1"), note: "Gabriel calls Mary kecharitōmenē, “graced” or “full of grace” (1:28). The word supports the doctrine but does not by itself prove it." },
+        { passage: "Genesis 3:15", url: bible("genesis/3"), note: "Enmity between the serpent and the woman. The Hebrew has her offspring strike the serpent's head; the Vulgate's “she” shaped later images of Mary." },
+        { passage: "Ephesians 1:3–4", url: bible("ephesians/1"), note: "God chose us in Christ before the foundation of the world to be holy and without blemish. Two verses later Paul uses Gabriel's verb, “graced,” of all believers (1:6)." },
+        { passage: "2 Samuel 6:1–16", url: bible("2samuel/6"), note: "David brings the ark to Jerusalem. Luke's Visitation echoes this story, though Luke never calls Mary the ark." },
+        { passage: "Luke 1:39–56", url: bible("luke/1"), note: "The Visitation and the Magnificat, in which Mary rejoices in “God my Saviour” (1:47): Catholics agree she was saved, by being preserved." },
+        { passage: "Romans 3:21–26", url: bible("romans/3"), note: "All have sinned and are justified freely by God's grace through Christ. Catholics read Mary's preservation as the work of this same grace." },
       ],
-      documents: ["ineffabilis-deus", "lumen-gentium"],
+      documents: ["ineffabilis-deus", "lumen-gentium", "trent-session-5"],
     },
-    resources: ["ca-immaculate-conception-assumption", "justin-dialogue-trypho-100", "irenaeus-against-heresies-3-22", "aquinas-summa-iii-q27", "ce-immaculate-conception", "video-pitre-new-eve-immaculate-conception", "video-schmitz-immaculate-conception"],
-    related: ["who-is-mary", "mother-of-god", "baptism", "papal-infallibility", "bernadette-soubirous", "why-honor-mary"],
+    resources: ["ca-immaculate-conception-assumption", "justin-dialogue-trypho-100", "irenaeus-against-heresies-3-22", "aquinas-summa-iii-q27", "ce-immaculate-conception", "video-pitre-new-eve-immaculate-conception", "video-schmitz-immaculate-conception", "st-augustine-nature-grace"],
+    related: ["who-is-mary", "mother-of-god", "baptism", "papal-infallibility", "bernadette-soubirous", "why-honor-mary", "assumption", "original-sin"],
     debate: {
       catholicPosition: {
         summary:
@@ -294,6 +328,207 @@ export const maryAndSaints: Topic[] = [
             },
           ],
           sources: ["oca-qa-sinlessness-of-mary"],
+        },
+      ],
+    },
+  },
+  // NE3 Batch 7: two topics authorized by the owner's Batch 7 brief, as planned in docs/master-curriculum.md
+  // (`perpetual-virginity`, `assumption`). Sources: docs/evidence/ne3-batch-7.md.
+  {
+    slug: "perpetual-virginity",
+    core: 2,
+    title: "The Perpetual Virginity of Mary",
+    question: "Was Mary always a virgin?",
+    alsoKnownAs: ["Ever-Virgin", "Brothers of Jesus", "Aeiparthenos"],
+    category: "mary-and-the-saints",
+    keywords: ["perpetual virginity", "ever-virgin", "always a virgin", "Mary always a virgin", "brothers of Jesus", "brothers and sisters of Jesus", "did Mary have other children", "did Jesus have siblings", "James the brother of the Lord", "Matthew 1:25", "until she bore a son", "firstborn son", "Helvidius", "Jerome", "Aeiparthenos", "virgin birth"],
+    summary:
+      "Yes. The Church teaches that Mary was a virgin before, in, and after the birth of Jesus, and calls her “Ever-Virgin.” The “brothers and sisters” of Jesus in the Gospels are understood as relatives, a reading Scripture allows though it does not by itself settle the question. Mary's virginity points to Jesus, who has God alone as Father, and to her undivided gift of herself to God; it is not a judgment that marriage or married love is less holy.",
+    explanation: [
+      "What the Church teaches: the Church confesses Mary's “real and perpetual virginity even in the act of giving birth to the Son of God made man,” and the liturgy calls her “Ever-virgin” (CCC 499). Three aspects are usually distinguished: she conceived Jesus without a human father, by the power of the Holy Spirit (Matthew 1:18–25; Luke 1:34–35); his birth “did not diminish his mother's virginal integrity but sanctified it” (CCC 499); and she had no other children (CCC 500–501). St. Augustine put it simply: she remained a virgin in conceiving her Son and in giving birth to him, “always a virgin” (CCC 510).",
+      "Why it matters: the teaching is first about Christ. Mary's virginity “manifests God's absolute initiative in the Incarnation”: Jesus has only God as Father (CCC 503). It is also the sign of her faith and of her “undivided gift of herself to God's will” (CCC 506), and an image of the Church, which is both virgin and mother (CCC 507).",
+      "Not a judgment on marriage: the Church teaches that the acts by which spouses are intimately united are “noble and honorable” (CCC 2362, quoting the Second Vatican Council). Matthew calls Joseph Mary's husband and has him take her into his home (Matthew 1:19, 24). Mary's virginity belongs to her unique vocation and points to Christ; it does not imply that married intimacy is impure or sinful. Some ancient writers, defending virginity, spoke of marriage in ways the Church has not made its own.",
+      "The brothers and sisters of Jesus: the Gospels name James, Joses (or Joseph), Judas and Simon as Jesus' brothers and mention his sisters (Mark 6:3; Matthew 13:55–56). They come with his mother to see him (Mark 3:31–35), do not yet believe in him during his ministry (John 7:5), and are with the disciples after the Resurrection (Acts 1:14); Paul calls James “the Lord's brother” (Galatians 1:19). The Greek word adelphos normally means brother, but in the Greek Old Testament and in Semitic usage “brother” also covered nephews and other kinsmen: Abraham calls his nephew Lot his brother (Genesis 13:8; 14:14), and Laban calls his nephew Jacob his brother (Genesis 29:15). Matthew names James and Joseph as sons of another Mary at the cross (Matthew 27:56), and the Church teaches that the “brothers” are “close relations of Jesus” (CCC 500).",
+      "Three ancient explanations: Christians have explained the “brothers” in three main ways. Late in the fourth century Helvidius held that they were children born to Mary and Joseph after Jesus; many Protestants hold this view today. An older view, found in the second-century Protoevangelium of James and reported by Origen, holds that they were Joseph's children by an earlier marriage; it remains common in the Eastern Churches. St. Jerome argued that they were cousins or other kinsmen, a view widely held in the West since. The Church teaches Mary's perpetual virginity but has not defined which explanation of the “brothers” is correct.",
+      "Until and firstborn: Matthew says Joseph had no relations with Mary until she bore a son (Matthew 1:25). The Greek word for “until” (heōs) states what happened up to a point without saying what came afterward: Michal “had no child unto the day of her death” (2 Samuel 6:23, King James Version), and Jesus promises to be with his disciples until the end of the age (Matthew 28:20). The note on Matthew 1:25 in the U.S. bishops' translation says the word neither implies nor excludes later marital relations. Luke calls Jesus Mary's “firstborn” son (Luke 2:7), a legal term for the son who opened the womb and was consecrated to God (Exodus 13:2; Luke 2:22–23), whether or not other children followed.",
+      "Mother and disciple at the cross: dying, Jesus entrusted his mother to the beloved disciple, who took her into his home (John 19:26–27). Many have asked why he would do so if she had other sons to care for her. The question is a fair one, but the answer is an inference, not a proof: his “brothers” did not yet believe in him (John 7:5), and John's scene also carries a meaning for the whole Church (CCC 964).",
+      "Honest about the evidence: no argument from language settles the question. The words “brother,” “until” and “firstborn” do not prove that Mary had other children, and they do not prove that she had none. The note on Mark 6:3 in the U.S. bishops' translation acknowledges that the question of who these “brothers” were would hardly have arisen without the Church's faith in Mary's perpetual virginity. Catholics accept that: the doctrine comes through Tradition, read together with Scripture, which allows it and does not contradict it.",
+      "Early witnesses: the Protoevangelium of James, from the middle of the second century, already defends Mary's virginity in giving birth. Around 250 Origen held that she remained a virgin, calling her the first fruits of purity among women (Commentary on Matthew 10.17). Not everyone agreed: around 200 Tertullian wrote that Mary was a virgin as regards a husband but not as regards childbirth (On the Flesh of Christ 23), and he appears to have held that she lived as a married woman after Jesus' birth (On Monogamy 8); Helvidius later appealed to him. By the fourth century “ever-virgin” was a common title, and Jerome answered Helvidius about 383 (Against Helvidius). The Second Council of Constantinople (553) calls Mary “ever-virgin,” and the Lateran Synod of 649 taught that her virginity remained intact even after the birth (cited in CCC 496).",
+      "Other Christians: the Orthodox Churches, Eastern and Oriental, honor Mary as Ever-Virgin in their liturgy. The Lutheran confessions also speak of her lasting virginity: the Formula of Concord says she “remained a virgin” (Solid Declaration VIII), and the Smalcald Articles, in the English text of the Book of Concord, call her the “pure, holy [and always] Virgin Mary” (Part I, Article IV). Many Protestants today, especially in Reformed, Baptist and evangelical churches, hold that Mary and Joseph had children after Jesus, reading the Gospels' “brothers” in the ordinary sense. Their arguments and the Catholic responses are set out below.",
+    ],
+    teaching: {
+      catechism: [
+        { paragraphs: "496–507, 510", url: ccc("__P1K") },
+        { paragraphs: "964", url: ccc("__P2C") },
+        { paragraphs: "2362", url: ccc("__P86") },
+      ],
+      scripture: [
+        { passage: "Luke 1:26–38", url: bible("luke/1"), note: "Mary asks how she will conceive, since she has no relations with a man (1:34), and the angel answers that the Holy Spirit will come upon her." },
+        { passage: "Matthew 1:18–25", url: bible("matthew/1"), note: "Jesus is conceived by the Holy Spirit; Joseph takes Mary as his wife. “Until” in verse 25 neither implies nor excludes later relations." },
+        { passage: "Luke 2:1–7", url: bible("luke/2"), note: "Mary gives birth to her “firstborn” son, a legal title for the son who opened the womb, used whether or not other children followed." },
+        { passage: "Mark 6:1–6", url: bible("mark/6"), note: "The people of Nazareth name Jesus' brothers and mention his sisters. The Gospel does not call them Mary's children." },
+        { passage: "Mark 3:31–35", url: bible("mark/3"), note: "Jesus' mother and brothers come for him; he answers that whoever does God's will is his brother, sister and mother." },
+        { passage: "Matthew 27:55–56", url: bible("matthew/27"), note: "At the cross Matthew names a Mary who is the mother of James and Joseph, the names of two of Jesus' “brothers” (Mark 6:3)." },
+        { passage: "John 19:25–27", url: bible("john/19"), note: "Jesus entrusts his mother to the beloved disciple. Catholics find this hard to explain if she had other sons, though it is an inference, not a proof." },
+        { passage: "Galatians 1:18–19", url: bible("galatians/1"), note: "Paul meets James, “the Lord's brother,” in Jerusalem. The phrase is read as a close kinsman by Catholics and as a sibling by many Protestants." },
+        { passage: "Genesis 13:8", url: bible("genesis/13"), note: "Abraham calls his nephew Lot his brother: in biblical usage “brother” could mean a close kinsman." },
+      ],
+      documents: ["lumen-gentium"],
+    },
+    resources: ["jerome-against-helvidius", "origen-commentary-matthew-10", "akin-fathers-perpetual-virginity", "akin-jesus-brothers", "ca-brethren-of-the-lord", "tertullian-de-carne-christi", "tertullian-de-monogamia", "formula-of-concord-sd8", "smalcald-articles-i", "video-ciy-71-marys-virginity", "video-akin-jesus-brothers"],
+    related: ["who-is-mary", "mother-of-god", "incarnation", "immaculate-conception", "assumption", "marriage-sacrament"],
+    debate: {
+      catholicPosition: {
+        summary:
+          "Mary remained a virgin before, in, and after the birth of Jesus; the liturgy calls her “Ever-virgin” (CCC 499). The “brothers and sisters” of Jesus are close relatives, not other children of Mary (CCC 500). Her virginity is a sign of God's initiative in the Incarnation and of her total gift of herself to God (CCC 503, 506), not a judgment against marriage.",
+        authority: "dogma",
+      },
+      perspectives: [
+        {
+          tradition: "protestantism",
+          position:
+            "Many Protestants, especially in Reformed, Baptist and evangelical churches, hold that Mary was a virgin when she conceived and bore Jesus, but that she and Joseph afterward lived as husband and wife and had other children, the “brothers and sisters” named in the Gospels (Mark 6:3). They read Matthew 1:25 and Luke 2:7 as pointing the same way.",
+          variations:
+            "The Lutheran confessions keep the older belief: the Formula of Concord says Mary “remained a virgin” (Solid Declaration VIII), and the Smalcald Articles call her “always” virgin (Part I, Article IV). Evangelical and Baptist statements of faith commonly affirm the virginal conception without addressing Mary's later life.",
+          arguments: [
+            {
+              claim: "The Gospels plainly name Jesus' brothers and sisters (Mark 6:3), and the natural reading is that they were Mary's children.",
+              response:
+                "The Gospels never call them Mary's children, and two of them, James and Joses, are elsewhere named as sons of another Mary (Mark 15:40; Matthew 27:56). In biblical usage “brother” also covered nephews and other kinsmen (Genesis 13:8; 29:15). The Church therefore reads them as close relations of Jesus (CCC 500), while granting that these passages alone do not settle the question.",
+              authority: "doctrine",
+            },
+            {
+              claim: "Matthew 1:25 says Joseph did not know Mary “until” she bore a son, which implies that he did afterward.",
+              response:
+                "The Greek heōs marks what happened up to a point without implying a change afterward, as when Michal had no child unto the day of her death (2 Samuel 6:23). Matthew's concern is that Jesus was conceived and born without a human father; he says nothing about Mary's later life.",
+              authority: "apologetic-argument",
+            },
+            {
+              claim: "Luke calls Jesus Mary's “firstborn” son (Luke 2:7), implying later children.",
+              response:
+                "“Firstborn” was a legal title for the son who opened the womb and was consecrated to God at his presentation (Exodus 13:2; Luke 2:22–23). It was given whether or not other children followed.",
+              authority: "apologetic-argument",
+            },
+            {
+              claim: "The doctrine reflects a later ascetic ideal that looked down on marriage.",
+              response:
+                "The Church holds marriage holy and the union of spouses good (CCC 2362). It teaches Mary's virginity as a sign of God's initiative in the Incarnation and of her total gift to God (CCC 503, 506), not as a rule for others. The belief was indeed defended in an age that prized virginity, but it is attested before the rise of monasticism, in the second-century Protoevangelium of James.",
+              authority: "apologetic-argument",
+            },
+          ],
+          sources: ["formula-of-concord-sd8", "smalcald-articles-i"],
+        },
+      ],
+      fathers: [
+        {
+          name: "Origen",
+          work: "Commentary on Matthew, Book 10, Chapter 17 (c. 250)",
+          note: "Reports that some held the “brothers” to be Joseph's sons by an earlier wife, and calls Mary the first fruits of purity among women.",
+          url: "https://www.newadvent.org/fathers/101610.htm",
+        },
+        {
+          name: "St. Jerome",
+          work: "Against Helvidius (c. 383)",
+          note: "Answers Helvidius's claim that Mary had later children, arguing that the “brethren” were kinsmen.",
+          url: "https://www.newadvent.org/fathers/3007.htm",
+        },
+      ],
+    },
+  },
+  {
+    slug: "assumption",
+    core: 2,
+    title: "The Assumption of Mary",
+    question: "What is the Assumption?",
+    alsoKnownAs: ["Dormition", "Assumption of the Blessed Virgin Mary", "Munificentissimus Deus"],
+    category: "mary-and-the-saints",
+    keywords: ["Assumption", "Assumption of Mary", "Dormition", "Dormition of the Theotokos", "Koimesis", "August 15", "Munificentissimus Deus", "1950", "Pius XII", "did Mary die", "body and soul", "is the Assumption in the Bible", "tomb of Mary", "Transitus Mariae"],
+    summary:
+      "The Assumption is the Catholic dogma that Mary, “having completed the course of her earthly life, was assumed body and soul into heavenly glory.” Pope Pius XII defined it in 1950. Scripture does not narrate it, and the Church has not defined whether Mary died first. Catholics see in it a share in Christ's Resurrection and a sign of the hope promised to all who belong to him.",
+    explanation: [
+      "What was defined: on 1 November 1950 Pope Pius XII declared it a divinely revealed dogma “that the Immaculate Mother of God, the ever Virgin Mary, having completed the course of her earthly life, was assumed body and soul into heavenly glory” (Munificentissimus Deus 44; CCC 966). The definition says what God did for Mary; it does not say when or where, or whether her earthly life ended in death.",
+      "Why it matters: the Church calls the Assumption “a singular participation in her Son's Resurrection and an anticipation of the resurrection of other Christians” (CCC 966). Christ is the first fruits of those who have fallen asleep, and those who belong to him will be raised at his coming (1 Corinthians 15:20–23). In Mary, the Second Vatican Council says, the Church already sees the image and beginning of what it will be in the world to come, and a sign of sure hope and comfort for God's people on their pilgrimage (Lumen Gentium 68).",
+      "Whether Mary died: the definition leaves the question open. Many Fathers, the Eastern liturgy and the old Roman liturgy speak of her death or her “falling asleep” (the Dormition), and Pius XII noted that the faithful readily accepted that she had passed from this life like her Son (Munificentissimus Deus 14, 17). Some Catholic theologians have argued that she did not die. The words “having completed the course of her earthly life” leave the matter undecided, and Catholics may hold either view.",
+      "What Scripture says and does not say: Scripture does not narrate the Assumption. Pius XII taught that the arguments of the Fathers and theologians rest on Scripture as their ultimate foundation, because Scripture shows Mary intimately joined to her Son and sharing his lot (Munificentissimus Deus 38), and that she, the new Eve, shares in his victory over sin and death (Munificentissimus Deus 39; compare 1 Corinthians 15:54). He also acknowledged that preachers had been “rather free” in applying particular texts to it, such as the psalm that bids the Lord arise to his resting place with the ark (Psalm 132:8), or the queen at the king's right hand (Psalm 45:10) (Munificentissimus Deus 26). These are readings in the light of faith, not proofs drawn from the texts alone. On the solemnity the Church reads the vision of the ark in God's temple and of the woman clothed with the sun (Revelation 11:19; 12:1–10).",
+      "The early record: the first four centuries say little about the end of Mary's life. Late in the fourth century St. Epiphanius wrote that he could not say whether she died or remained immortal (Panarion 78.11.4, as discussed by Stephen Shoemaker). Narratives of her death and of her body being taken to heaven, often called the Transitus Mariae (“the Passing of Mary”), circulated in several versions from the late fifth century, and feasts of her Dormition spread in the same period; Shoemaker argues that these traditions existed in some form earlier. The Catholic Encyclopedia's article on the feast states plainly that about the day, year and manner of her death “nothing certain is known.”",
+      "Legends and the faith: the Transitus narratives tell how the apostles gathered at Mary's deathbed and, in some versions, how Thomas arrived late and found her tomb empty. Their details are legendary, and the Church does not rest its faith on them. Pius XII grounded the definition in the agreement of the bishops' teaching with the faith of the Christian people (Munificentissimus Deus 12), and the liturgy of East and West had long celebrated the mystery (Munificentissimus Deus 16–17).",
+      "The feast in East and West: the Dormition (in Greek, Koimēsis) is one of the great feasts of the Byzantine year, kept on 15 August after a two-week fast. A feast of Mary in August was kept in Palestine before 500; the Emperor Maurice (d. 602) is reported to have fixed 15 August for the whole empire, and by about 700 it was one of the principal feasts in Rome (Catholic Encyclopedia, “The Feast of the Assumption”). In the Latin Church the solemnity of the Assumption is kept on 15 August, a holy day of obligation in many countries.",
+      "Tombs and relics: Jerusalem and Ephesus have both been named as the place where Mary's earthly life ended, and a traditional tomb of Mary is shown in Jerusalem, near Gethsemane. No church has claimed to possess her body. This fits belief in the Assumption, but neither a tomb nor the absence of relics can prove it; the Assumption is held as part of the faith handed down, not as a historical finding.",
+      "Defined after consultation: before the definition, Pius XII asked every bishop in 1946 whether the bodily Assumption could be defined and whether they, with their clergy and people, desired it; the response was almost unanimous, which he took as a sign of the Church's common faith (Munificentissimus Deus 11–12). Theologians generally regard it as the only solemn papal definition since the First Vatican Council; the Catechism describes such definitive acts in CCC 891.",
+      "Other Christians: the Orthodox Churches celebrate the Dormition with great solemnity, and their liturgy holds that Mary died and was taken body and soul into heaven; they do not regard the papal definition as binding. Most Protestants do not accept the Assumption, because Scripture does not record it; some Anglicans and Lutherans keep 15 August as a feast of St. Mary without affirming a bodily assumption. Their views and the Catholic responses are set out below.",
+    ],
+    teaching: {
+      catechism: [
+        { paragraphs: "966, 972–974", url: ccc("__P2C") },
+      ],
+      scripture: [
+        { passage: "1 Corinthians 15:20–23", url: bible("1corinthians/15"), note: "Christ is the first fruits of the dead, and those who belong to him will be raised at his coming. Catholics see Mary as the first to share fully in this." },
+        { passage: "1 Corinthians 15:51–57", url: bible("1corinthians/15"), note: "Death is swallowed up in victory. Pius XII cites this passage for Mary's share in her Son's victory (Munificentissimus Deus 39)." },
+        { passage: "Revelation 11:19–12:6", url: bible("revelation/11"), note: "The ark appears in God's temple, then the woman clothed with the sun. The Church reads this on the solemnity of the Assumption; it does not narrate the event." },
+        { passage: "Psalm 132:8", url: bible("psalms/132"), note: "Arise, Lord, to your resting place, you and the ark of your strength. Pius XII mentions this as a text preachers applied freely to the Assumption." },
+        { passage: "Genesis 5:24", url: bible("genesis/5"), note: "Enoch walked with God and was no more, for God took him. Scripture knows of God taking people to himself, though it says nothing of Mary." },
+        { passage: "2 Kings 2:11", url: bible("2kings/2"), note: "Elijah is taken up to heaven in a whirlwind, another example sometimes cited to show that the idea is not foreign to Scripture." },
+      ],
+      documents: ["munificentissimus-deus", "lumen-gentium"],
+    },
+    resources: ["ce-assumption", "shoemaker-dormition", "ca-immaculate-conception-assumption", "video-akin-assumption-early-belief", "oca-dormition"],
+    related: ["who-is-mary", "immaculate-conception", "resurrection", "heaven", "perpetual-virginity", "liturgical-year"],
+    debate: {
+      catholicPosition: {
+        summary:
+          "Mary, having completed the course of her earthly life, was taken up body and soul into heavenly glory, a singular share in her Son's Resurrection and an anticipation of the resurrection of other Christians (CCC 966). Pope Pius XII defined this as a dogma in 1950. Whether she died first is not defined.",
+        authority: "dogma",
+      },
+      perspectives: [
+        {
+          tradition: "protestantism",
+          position:
+            "Most Protestants reject the Assumption because Scripture does not record it, and a doctrine absent from Scripture cannot, in their view, be required of Christians (compare Westminster Confession 1.6). They note that it was defined only in 1950 and that the earliest narratives are apocryphal.",
+          variations:
+            "Some Anglicans and Lutherans honor Mary with a feast on 15 August without affirming a bodily assumption; most other Protestant churches keep no such feast.",
+          arguments: [
+            {
+              claim: "The Bible never mentions the Assumption.",
+              response:
+                "Catholics agree that Scripture does not narrate it. The Church holds that revelation is handed on through Scripture and Tradition together (CCC 80–82), and Pius XII presented the Assumption as fitting what Scripture shows of Mary's union with her Son and his victory over death (Munificentissimus Deus 38–39). Scripture also tells of Enoch and Elijah being taken by God (Genesis 5:24; 2 Kings 2:11), so the idea is not foreign to it.",
+              authority: "apologetic-argument",
+            },
+            {
+              claim: "The earliest stories of the Assumption are apocryphal legends from the fifth century or later.",
+              response:
+                "The narratives are indeed late and legendary in their details, and the Church does not rely on them. Historians such as Stephen Shoemaker argue that they draw on older traditions, but Catholics hold the doctrine as part of the faith handed down and solemnly confirmed by the Church, not as a conclusion from these texts.",
+              authority: "apologetic-argument",
+            },
+            {
+              claim: "If the Assumption were apostolic, early writers would have mentioned it; Epiphanius said he did not know how Mary's life ended.",
+              response:
+                "The early silence and Epiphanius's uncertainty are real, and Catholic historians acknowledge them. Catholics hold that the Church's understanding of what was handed down can grow over time (CCC 94), so that a truth may be believed and celebrated before it is expressly formulated.",
+              authority: "apologetic-argument",
+            },
+          ],
+          sources: ["westminster-confession"],
+        },
+        {
+          tradition: "eastern-orthodoxy",
+          position:
+            "The Orthodox Churches celebrate the Dormition of the Theotokos on 15 August as one of the great feasts. Their liturgical tradition holds that Mary truly died, was buried, and was taken bodily into heaven by her Son; the Orthodox Church in America's account of the feast tells how the apostles found her tomb empty. Orthodox Christians hold this as the faith of the Church's worship, not as a dogma defined by a pope.",
+          variations:
+            "Orthodox writers differ in how they express the belief; their objections concern the papal definition, and its connection with the 1854 dogma of the Immaculate Conception, more than the Dormition itself.",
+          arguments: [
+            {
+              claim: "Mary truly died; the Catholic definition seems to avoid saying so.",
+              response:
+                "The Catholic Church also celebrates her passing, and its own liturgy long spoke of her death (Munificentissimus Deus 17). The definition leaves the question open; it does not deny that she died, and many Catholics share the Eastern belief that she died and was then raised.",
+              authority: "doctrine",
+            },
+            {
+              claim: "A belief kept in the liturgy did not need to be made a dogma by the pope alone.",
+              response:
+                "Catholics hold that the pope's solemn definitions express the infallibility promised to the whole Church (CCC 891), and Pius XII defined the Assumption after consulting the bishops and pointing to the ancient liturgies of East and West (Munificentissimus Deus 12, 16). How doctrines defined in the West after the separation relate to Orthodox faith remains a question for dialogue.",
+              authority: "apologetic-argument",
+            },
+          ],
+          sources: ["oca-dormition"],
         },
       ],
     },
@@ -439,6 +674,10 @@ export const maryAndSaints: Topic[] = [
       "What it is not: asking a saint's prayer is not worship, not a way around God, and not a claim that saints act by their own power. The Council of Trent taught that the saints “offer up their own prayers to God for men” and that it is good to ask their help in obtaining benefits from God “through His Son, Jesus Christ” (Session 25).",
       "Why not go straight to God? Catholics do, constantly. The question, and the objections many Protestants raise, are treated in “Why not just pray directly to God?”",
       "More from Scripture and the early Church: in Revelation, an angel offers incense before God's throne, and its smoke rises to God together with the prayers of the saints (Revelation 8:4). Second Maccabees tells of a dream, “a kind of waking vision,” in which Judas Maccabeus saw the dead high priest Onias praying for the whole Jewish community, and the prophet Jeremiah, long dead, presented as one who prays earnestly for the people and for the holy city (2 Maccabees 15:11–14); Protestants do not accept this book as Scripture, but it shows that some Jews before Christ believed the righteous dead pray for the living. Around 350, Cyril of Jerusalem taught the newly baptized that the Church commemorates “Patriarchs, Prophets, Apostles, Martyrs, that at their prayers and intercessions God would receive our petition” (Mystagogical Lecture 5.9).",
+      // NE3 Batch 7: added paragraphs (the paragraphs above are kept word for word; docs/evidence/ne3-batch-7.md).
+      "Asking each other to pray: Paul urges that prayers and intercessions be made for everyone, and in the same passage says there is one mediator between God and humanity, Christ Jesus (1 Timothy 2:1–5). Christians praying for one another does not compete with Christ's mediation; it shares in it. James adds that the fervent prayer of a righteous person is powerful (James 5:16). Catholics hold that those who have died in Christ remain members of the one Body, so this mutual prayer continues (CCC 954–956).",
+      "A cloud of witnesses: Hebrews pictures believers surrounded by a great cloud of witnesses, the faithful of earlier ages (Hebrews 12:1), and says that Christians have come to the heavenly Jerusalem, to the assembly of the firstborn and the spirits of the righteous made perfect (Hebrews 12:22–24). The letter does not say that these witnesses pray for us; Catholics read it as one of the passages showing the Church on earth joined with the Church in heaven. Elsewhere Scripture shows heaven concerned with earth: an angel pleads for Jerusalem (Zechariah 1:12), and the martyrs beneath the heavenly altar cry out to God to act (Revelation 6:9–10), passages the Dicastery for the Doctrine of the Faith cites for the possibility that those in heaven intercede for us (Mater Populi Fidelis 40).",
+      "What the Church does not claim: the saints, Mary included, are not all-knowing or present everywhere; only God is. The Church teaches that the saints intercede for us, but it has not defined how they know our prayers. Theologians have offered explanations, for example that the saints know in God what God wills them to know; such explanations are theology, not doctrine. Nor does asking their prayers imply that Jesus is reluctant or distant: Scripture invites us to approach the throne of grace with confidence (Hebrews 4:16), and asking others to pray is one of the ways Christians love one another in him.",
     ],
     teaching: {
       catechism: [
@@ -446,15 +685,19 @@ export const maryAndSaints: Topic[] = [
         { paragraphs: "2683", url: ccc("__P9H") },
       ],
       scripture: [
-        { passage: "Luke 20:37–38", url: bible("luke/20") },
-        { passage: "Revelation 5:8", url: bible("revelation/5") },
-        { passage: "James 5:16", url: bible("james/5") },
-        { passage: "Revelation 8:3–4", url: bible("revelation/8") },
-        { passage: "2 Maccabees 15:12–16", url: bible("2maccabees/15") },
+        { passage: "Luke 20:37–38", url: bible("luke/20"), note: "God is the God of the living, not of the dead, “for to him all are alive”: those who die in God's friendship live in him." },
+        { passage: "Revelation 5:8", url: bible("revelation/5"), note: "The elders before the Lamb hold bowls of incense, the prayers of the holy ones. Revelation is symbolic, but it pictures heaven taking up the prayers of the Church." },
+        { passage: "James 5:16", url: bible("james/5"), note: "The fervent prayer of a righteous person is powerful: Christians are urged to pray for one another." },
+        { passage: "Revelation 8:3–4", url: bible("revelation/8"), note: "An angel offers incense with the prayers of all the holy ones, and the smoke rises before God." },
+        { passage: "2 Maccabees 15:12–16", url: bible("2maccabees/15"), note: "In a vision, the dead high priest Onias and the prophet Jeremiah pray for the people. Protestants do not accept the book as Scripture." },
+        { passage: "1 Timothy 2:1–6", url: bible("1timothy/2"), note: "Paul asks for prayers and intercessions for everyone, then confesses the one mediator, Christ Jesus: intercession for one another and Christ's unique mediation stand together." },
+        { passage: "Hebrews 12:1", url: bible("hebrews/12"), note: "A great cloud of witnesses, the faithful of earlier ages, surrounds the Church as it runs its race." },
+        { passage: "Hebrews 12:22–24", url: bible("hebrews/12"), note: "Christians have come to the heavenly Jerusalem, to angels in festal gathering and the spirits of the righteous made perfect, and to Jesus, the mediator of the new covenant." },
+        { passage: "Hebrews 4:14–16", url: bible("hebrews/4"), note: "Because Jesus our high priest sympathizes with our weakness, we may approach the throne of grace with confidence." },
       ],
       documents: ["lumen-gentium", "trent-session-25"],
     },
-    resources: ["ca-praying-to-the-saints", "spc-one-mediator", "cyril-catechetical-lecture-23", "video-ascension-why-pray-to-saints", "video-schmitz-worship-saints", "video-ascension-novena"],
+    resources: ["ca-praying-to-the-saints", "spc-one-mediator", "cyril-catechetical-lecture-23", "video-ascension-why-pray-to-saints", "video-schmitz-worship-saints", "video-ascension-novena", "st-mater-populi-fidelis"],
     related: ["praying-directly-to-god", "what-is-a-saint", "why-honor-mary", "canonization"],
     debate: {
       catholicPosition: {

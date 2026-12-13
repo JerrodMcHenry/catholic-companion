@@ -85,7 +85,7 @@ export const foundationsUnits: FoundationsUnit[] = [
     title: "Mary, Saints & Martyrs",
     description: "Who Mary is, what a saint is, and the men, women and children whose lives show that holiness is possible for anyone.",
     essential: ["who-is-mary", "what-is-a-saint", "praying-to-saints"],
-    deeper: ["mother-of-god", "immaculate-conception", "canonization", "martyrdom"],
+    deeper: ["mother-of-god", "immaculate-conception", "perpetual-virginity", "assumption", "canonization", "martyrdom"],
     questions: ["why-honor-mary", "statues-and-images", "praying-directly-to-god"],
     readAlongside: [
       { label: "Catechism 963–975: Mary, Mother of the Church", href: ccc("__P2C") },

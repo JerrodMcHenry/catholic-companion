@@ -2056,3 +2056,42 @@ unchanged (45); debate topics 41 (a debate section on `what-is-grace`). **Review
 are used; the canons of Orange and the 1949 Holy Office letter could not be opened and are described only through the
 Catholic Encyclopedia, the Catechism and Lumen Gentium's note; denominational tradition pages do not exist, so
 Reformed, Lutheran, Methodist and Anglican views sit inside the Protestant perspective, labelled by confession.
+
+## NE3 Batch 7: The Blessed Virgin Mary, with the history and meaning of the Rosary (2026-12-13)
+
+Evidence, sources, verification, gaps and before-and-after wording: `docs/evidence/ne3-batch-7.md`. Baseline: the
+committed `9bc877b`. No topic changes status: every topic stays *Draft*, and nothing is reviewed.
+
+**New topics (authorized by the Batch 7 brief, planned in the master curriculum):** "Was Mary always a virgin?"
+(`perpetual-virginity`) and "What is the Assumption?" (`assumption`), both among the Marian topics, with debate
+sections (Protestant; and Eastern Orthodox on the Assumption).
+
+**Topics deepened (paragraphs added; every earlier Marian paragraph, summary, resource and Scripture reference kept word
+for word, as the Marian snapshot requires):** `who-is-mary` (Mary as a woman of Israel; what Scripture does and does
+not say; a disciple, not a passive instrument; the kinds of Old Testament reading kept apart; Genesis 3:15 and the
+Vulgate; Isaiah 7:14; Daughter of Zion; Revelation 12), `why-honor-mary` (worship and honor in plain words; titles after
+*Mater Populi Fidelis*; "Mediatrix of all graces"; the limits of the queen-mother image; apparitions and the 2024
+Norms), `mother-of-god` (Gregory of Nazianzus; Sub tuum praesidium and its disputed date; Nestorius and Cyril; the
+Assyrian Church of the East and the 1994 declaration; the Oriental Orthodox Churches), `immaculate-conception`
+(kecharitōmenē; Augustine; Grave nimis and Trent), `praying-to-saints` (1 Timothy 2; Hebrews 12; what the Church does
+not claim).
+
+**Rosary amendment:** the owner preferred deepening an existing topic, so the history and meaning went into
+`the-rosary` (seventeen labelled paragraphs, from prayer counters to John Paul II, with the objections); its
+presentation and how-to are unchanged. `hail-mary` gains one paragraph on its history. `/prayer/rosary` gains one link,
+"The history and meaning of the Rosary", in "Understanding the Rosary", after the prayers; nothing else on the prayer
+page changed. The optional new page was not created.
+
+**Correction:** the `why-honor-mary` debate answer on Mary's titles ("The Church uses these titles but…") now follows
+*Mater Populi Fidelis* 22, 24–25 (carried forward from Batch 0).
+
+**Links:** the Marian category section, Foundations (unit 6, "Go deeper"), the OCIA Mary module, Today (15 August now
+points to `assumption`), two Advanced Studies lessons, the apologetics list ("Mary had other children." now points to
+`perpetual-virginity`; a new objection on the Assumption).
+
+**Scripture notes:** 54 more (385 in the app). **Resources:** 13 new (2,009); six Advanced Studies documents reused.
+**Apologetics:** common objections 46; debate topics 43. **Review items added:** 1.20, 2.34, 4.17, 6.23, 10.26 (224
+items, 19 release blockers).
+
+**Check changes:** `check:depth` gains the Batch 7 assertions; `check:prayer` now allows a prayer page to link a topic
+that exists (with an optional anchor), and checks that the Rosary's history link sits after the prayers.

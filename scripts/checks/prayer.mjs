@@ -52,7 +52,7 @@ for (const c of P.prayerCollections) {
     if (b.kind === "rosary-steps") for (const st of b.steps) for (const id of st.prayers ?? []) ok(P.prayers[id], `${c.slug}: unknown prayer ${id} in a step`);
     if (b.kind === "topics") for (const t of b.slugs) ok(slugs.has(t), `${c.slug}: unknown topic ${t}`);
     if (b.kind === "resources") for (const id of b.ids) { ok(resourceIds.has(id), `${c.slug}: unknown resource ${id}`); ok(!held.has(id), `${c.slug}: ${id} is held`); }
-    if (b.kind === "external") for (const l of b.links) ok(/^https:\/\//.test(l.href) || collectionSlugs.has(l.href.replace("/prayer/", "")) || ["/today", "/examination-of-conscience", "/bible-study"].includes(l.href), `${c.slug}: unexpected link ${l.href}`);
+    if (b.kind === "external") for (const l of b.links) ok(/^https:\/\//.test(l.href) || collectionSlugs.has(l.href.replace("/prayer/", "")) || ["/today", "/examination-of-conscience", "/bible-study"].includes(l.href) || (/^\/topic\/[a-z0-9-]+(#[a-z0-9-]+)?$/.test(l.href) && slugs.has(l.href.slice(7).split("#")[0])), `${c.slug}: unexpected link ${l.href}`);
   }
 }
 const used = new Set(P.prayerCollections.flatMap((c) => c.sections.flatMap((s) => s.blocks.flatMap((b) => (b.kind === "prayers" ? b.ids : b.kind === "rosary-steps" ? b.steps.flatMap((x) => x.prayers ?? []) : [])))));
@@ -135,6 +135,9 @@ ok(readFileSync(`${R}/app/life/page.tsx`, "utf8").includes("/prayer/seasons-of-l
     ok(P.rosaryPrayAlong.every((id) => C.resources.some((r) => r.id === id && r.review === "supplementary")), "Rosary pray-along recordings exist and keep their review label");
     for (const m of P.mysteries) ok(ros.includes(`id="mysteries-${m.set.toLowerCase()}"`), `Rosary keeps the ${m.set} Mysteries`);
     ok(ros.includes('id="understanding"'), "Rosary keeps Understanding the Rosary");
+    // NE3 Batch 7 amendment: the history and meaning are one clear link away, in the learning section after the praying.
+    const hist = ros.indexOf('href="/topic/the-rosary#history-at-a-glance"');
+    ok(hist > ros.indexOf('id="understanding"') && hist > ros.indexOf('id="mysteries"') && ros.indexOf('id="understanding"') > ros.indexOf('id="how"'), "Rosary: the history link sits in Understanding the Rosary, after the prayers and mysteries");
     // R7: three prayers on the beginner page, with their sources.
     const ltp = built("/prayer/learning-to-pray");
     for (const id of ["our-father", "hail-mary", "glory-be"]) ok(ltp.includes(`<article id="prayer-${id}"`), `Learning to Pray shows ${id}`);
