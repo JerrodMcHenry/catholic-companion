@@ -1,9 +1,11 @@
 # NE3: Understanding the Why. The approved educational standard and batch plan (2026-12-12)
 
 **Status:** approved by the owner on 2026-12-12, after the NE3 Checkpoint 1 audit (`docs/ne3-depth-audit.md`). Batch 0
-is approved and committed (`ffc0ab9`; `docs/evidence/ne3-batch-0.md`). Batch 1 is implemented locally and awaits the
-owner's review (`docs/evidence/ne3-batch-1.md`). Batches 2–9 are **not started**; each one needs the owner's approval
-before it begins.
+is approved and committed (`ffc0ab9`; `docs/evidence/ne3-batch-0.md`). Batch 1 is approved and committed (`af0ed7d`;
+`docs/evidence/ne3-batch-1.md`). Batch 2 (five topics, then the owner-authorized extension with
+three more topics and the new page "Understanding the Four Gospels") is implemented locally and awaits the owner's
+review before it is closed (`docs/evidence/ne3-batch-2.md`). Batches 3–9 are **not started**; each one needs the owner's approval before it
+begins.
 
 **What approval means here.** Three kinds of approval are kept apart:
 - **Development approval** (the owner): authorises a defined batch or checkpoint to be built, and accepts it after
@@ -111,8 +113,8 @@ owner's approval before the next batch. Batch size is 4–7 topics.
 | Batch | Scope | Topics | Notes |
 |---|---|---|---|
 | **0** | Structure: the reasoning shown open, Go deeper, related topics, anchors, verified corrections, this document | Priority topics | **Approved and committed** (`ffc0ab9`) |
-| 1 | God and the Trinity | `who-is-god`, `what-is-the-trinity`, `who-is-the-holy-spirit`, `divine-revelation`; Old Testament additions to `trinity-in-scripture`; `does-god-exist` (added by the owner) | **Implemented, awaiting the owner's review** (`docs/evidence/ne3-batch-1.md`). Introduced the optional Scripture note (D2) |
-| 2 | Jesus Christ | `why-did-jesus-die`, `incarnation`, `who-is-jesus`, `resurrection`, `did-jesus-exist` | |
+| 1 | God and the Trinity | `who-is-god`, `what-is-the-trinity`, `who-is-the-holy-spirit`, `divine-revelation`; Old Testament additions to `trinity-in-scripture`; `does-god-exist` (added by the owner) | **Approved and committed** (`af0ed7d`; `docs/evidence/ne3-batch-1.md`). Introduced the optional Scripture note (D2) |
+| 2 | Jesus Christ and the Four Gospels | `why-did-jesus-die`, `incarnation`, `who-is-jesus`, `resurrection`, `did-jesus-exist`; extension (owner-authorized): `what-did-jesus-teach`, `divinity-of-jesus`, `ascension` and the new page `understanding-the-four-gospels` | **Implemented, awaiting the owner's review** (`docs/evidence/ne3-batch-2.md`, Parts I and II) |
 | 3 | The Eucharist and the Mass | `what-is-the-eucharist`, `mass-in-scripture`, `real-presence`, `fathers-on-the-eucharist`, `what-happens-at-mass`, `why-go-to-mass-on-sunday` | May split into 3a and 3b |
 | 4 | The Church and the papacy | `what-is-the-church` (D5, after review), `what-does-catholic-mean`, `what-is-the-magisterium`, `apostolic-succession`, `peter-the-rock`, `papal-infallibility`; new topic: the Four Marks | Heavy historical review. Honorius; Cyprian and Stephen |
 | 5 | Scripture and Tradition | `what-is-sacred-tradition`, `sola-scriptura`, `what-is-the-bible`, `inspiration-of-scripture`, `how-to-read-the-bible`, `salvation-history`; new topic: Inspiration and Inerrancy | Canon history goes to NE4C, with a link |

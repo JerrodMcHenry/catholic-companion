@@ -34,7 +34,7 @@ export const foundationsUnits: FoundationsUnit[] = [
     title: "Discovering Jesus Christ",
     description: "Who Jesus is, what he taught, why he died and rose, and why it matters for us.",
     essential: ["who-is-jesus", "what-did-jesus-teach", "why-did-jesus-die", "resurrection", "divinity-of-jesus"],
-    deeper: ["incarnation", "how-are-we-saved", "trinity-in-scripture"],
+    deeper: ["incarnation", "how-are-we-saved", "trinity-in-scripture", "understanding-the-four-gospels"],
     questions: ["did-jesus-exist", "was-jesus-crucified", "council-of-nicaea"],
     readAlongside: [
       { label: "Catechism 422–429: the Good News of Jesus", href: ccc("__P1D") },
@@ -45,7 +45,7 @@ export const foundationsUnits: FoundationsUnit[] = [
     id: "unit-3",
     title: "Sacred Scripture",
     description: "What the Bible is, the story it tells from creation to Christ, and how to read it.",
-    essential: ["what-is-the-bible", "salvation-history", "how-to-read-the-bible", "where-to-start-reading-the-bible"],
+    essential: ["what-is-the-bible", "salvation-history", "how-to-read-the-bible", "where-to-start-reading-the-bible", "understanding-the-four-gospels"],
     deeper: ["inspiration-of-scripture", "catholic-bible-books", "which-bible-translation"],
     questions: ["sola-scriptura"],
     readAlongside: [

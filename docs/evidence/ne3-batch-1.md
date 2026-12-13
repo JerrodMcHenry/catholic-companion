@@ -1,8 +1,7 @@
 # NE3 Batch 1: God and the Holy Trinity (2026-12-12)
 
-**Status:** implemented locally; approved in principle by the owner, subject to the final source verification (§10),
-which is complete and awaits the owner's approval. Nothing is staged, committed, pushed or deployed. Batch 2, NE4 and
-NE5 are not started.
+**Status:** approved by the owner, with its final source verification (§10), and committed (`af0ed7d`). Batch 2 follows
+in `docs/evidence/ne3-batch-2.md`.
 - **Scope (owner-approved, 2026-12-12):** `does-god-exist`, `who-is-god`, `what-is-the-trinity`, `who-is-the-holy-spirit`,
   `divine-revelation`, `trinity-in-scripture`; and an optional `note` on Scripture references (decision D2), kept minimal.
 - **Method:** Claude identified the gaps, read the sources, drafted, and then ran a separate verification pass in which
@@ -481,7 +480,8 @@ proved to have a beginning.
 - `content/topics/god.ts`: `who-is-god`, `what-is-the-trinity`, `trinity-in-scripture`, `who-is-the-holy-spirit`.
 - `content/topics/foundations.ts`: `divine-revelation`.
 - `content/topics/faith-and-reason.ts`: `does-god-exist`.
-- `content/resources.ts`: nine public-domain primary sources on New Advent.
+- `content/resources.ts`: eight public-domain primary sources on New Advent ("nine" in the first version of this file
+  was a miscount).
   - Ignatius, *Magnesians*.
   - Irenaeus, 1.10 and 4.20.
   - Theodoret, EH 1.

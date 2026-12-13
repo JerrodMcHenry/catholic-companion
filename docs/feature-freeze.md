@@ -2,7 +2,7 @@
 
 **Status:** proposed baseline after the F3D final closeout, awaiting the owner's approval and commit. This document describes what exists; it is not an approval of the content. No qualified theological, pastoral, clinical, liturgical, canonical, legal or human accessibility review has taken place.
 
-**Update (2026-12-12, NE3 Batch 1).** The owner committed this baseline (`60706a7`, 2026-12-01) and has since approved
+**Update (2026-12-12, NE3 Batches 1–2).** The owner committed this baseline (`60706a7`, 2026-12-01) and has since approved
 the educational roadmap NE1–NE6 (`docs/educational-vision.md` §6) and NE3 (`docs/ne3-standard.md`) as explicit
 exceptions to §1. **The freeze is not lifted.** Approval covers that defined roadmap and each checkpoint the owner
 individually authorises, not unrestricted development; everything else in §1 still needs a new, explicit approval.
@@ -14,10 +14,10 @@ code on 2026-12-12:
 |---|---|---|---|
 | Unit tests | 106 | 111 | NE1–NE2 (`3df5b89`) and NE3 Batch 0 (`ffc0ab9`) |
 | Content check suites | 13 | 15 (adds `check:navigation`, `check:depth`) | NE1–NE2, NE3 Batch 0 |
-| Review register | 176 items, 19 release blockers | 187 items, 19 release blockers, none closed | NE1–NE2, NE3 Batches 0–1 |
-| Resources | 1,829 | 1,838 | NE3 Batch 1 (9 public-domain primary sources) |
-| Topics | 248 | 248 (none added; NE3 deepens existing topics) | — |
-| Built pages | — | 544 HTML pages in the export (`export:verify`) | — |
+| Review register | 176 items, 19 release blockers | 195 items, 19 release blockers, none closed | NE1–NE2, NE3 Batches 0–2 |
+| Resources | 1,829 | 1,861 | NE3 Batch 1 (8 public-domain primary sources; first recorded as 9 and 1,838, a miscount) and Batch 2 (24 sources, 14 of them in the extension) |
+| Topics | 248 | 249 | NE3 Batch 2 extension: "Understanding the Four Gospels", the one new page the owner authorized; otherwise NE3 deepens existing topics |
+| Built pages | — | 545 HTML pages in the export (`export:verify`) | NE3 Batch 2 extension (the new topic page) |
 
 ## 1. What is frozen
 

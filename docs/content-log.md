@@ -1843,3 +1843,63 @@ the theology separated; the agreed statement presented as a non-binding recommen
 
 **Review items added:** 2.25 (theologian), 2.26 (philosopher, with the theologian), 6.12 (historian), 6.13 (ecumenical
 and interreligious readers) and 10.18 (permissions) in `docs/review-packages.md`.
+
+## NE3 Batch 2: Jesus Christ (2026-12-12)
+
+Evidence, sources, verification, gaps and before-and-after wording: `docs/evidence/ne3-batch-2.md`. No topic changes
+status: every topic stays *Draft*, and nothing is reviewed.
+
+**Topics deepened:** `who-is-jesus`, `did-jesus-exist`, `incarnation`, `why-did-jesus-die`, `resurrection`. Existing
+labels, anchors and short answers are kept (now asserted by `check:depth`). The open text stays within the 250-word
+limit.
+
+**What is new:**
+- **Old Testament foundations:** Genesis 3:15, Abraham, Melchizedek, Genesis 22, Passover, the covenant at Sinai, the
+  Day of Atonement, 2 Samuel 7, Psalms 2, 22 and 110, Isaiah 9 and 53, Daniel 7 and 12. Each is read in its own setting
+  first; explicit New Testament use, Catholic interpretation, typology and the Jewish reading (Rashi, Maimonides) are
+  kept apart.
+- **The historical Jesus:** first-century setting; the Gospels as testimony (CCC 126; NABRE dates with their
+  uncertainty); Josephus's longer passage with its authenticity debate; Pliny; what history can and cannot show.
+- **Christology:** person and nature explained; Docetism, Arius, Apollinarius, Nestorius, Eutyches; Ephesus, Chalcedon
+  and Constantinople III; the Oriental Orthodox and Assyrian Churches with the 1973 and 1994 common declarations.
+- **The Cross:** complementary models of redemption (Aquinas, Anselm); a new debate section stating penal substitution
+  from the Westminster Confession, and the Jewish reading of Isaiah 53; the Father never set against the Son.
+- **The Resurrection:** Israel's hope; the sources; testimony, historical argument, philosophy and faith kept apart; the
+  Ascension; one skeptical argument added to the debate.
+- **Scripture notes:** 30 (decision D2).
+
+**Corrections:** "The earliest Christian creed" (audit §7.1) is no longer used; the older formula in 1 Corinthians 15
+is attributed to the NABRE note. The Batch 1 resource count is corrected (eight sources, 1,837).
+
+**Gaps documented:** Ehrman on the Resurrection (sites refused or timed out; nothing attributed), the Pilate inscription
+(page did not load; not mentioned), the Heidelberg Catechism (refused; Westminster used), Matthew's date (not stated).
+
+**Review items added:** 2.27 (theologian), 6.14 (historian), 6.15 (ecumenical and interreligious readers) and 10.19
+(permissions) in `docs/review-packages.md`.
+
+### NE3 Batch 2 extension: Jesus Christ and the Four Gospels (2026-12-12)
+
+Authorized by the owner after the five-topic stage was approved in principle. Evidence: `docs/evidence/ne3-batch-2.md`
+Part II. Every changed or new topic is *Draft*; nothing is reviewed.
+
+**Topics deepened:** `what-did-jesus-teach` (Israel's Scriptures as the root of Jesus' teaching; fulfilling the Law
+without disparaging Judaism; love of enemies and forgiveness; prayer and trust; wealth and the poor; the washing of the
+feet), `divinity-of-jesus` (the eternal Word; the Son and the Father; the Sabbath; Psalm 107 and the storm; titles,
+with debated verses marked; answers to "never claimed to be God", "prayed to the Father", "the Father is greater",
+"firstborn" and "invented at Nicaea"), `ascension` (what happened; the right hand without physical imagery; Psalm 110
+and Daniel 7 in their settings; glorified humanity; priest and intercessor; the Church; Pentecost; the Second Coming).
+Every existing label and anchor is kept; the Ascension's four existing paragraphs stay open (`core: 4`).
+
+**New page (the only one authorized):** `understanding-the-four-gospels`, "What are the four Gospels?", in Learn › The
+Bible: what "Gospel" means; the three stages (CCC 126; Dei Verbum 18–19); Church teaching kept apart from scholarly
+questions; Matthew, Mark, Luke and John (tradition, the NABRE introductions' majority views, alternatives); the
+Synoptic problem with no hypothesis presented as doctrine; why the accounts differ, with unresolved difficulties named;
+trusting the Gospels; manuscripts; why these four (Papias, Justin, Irenaeus, the Muratorian Fragment; not Nicaea); the
+Gospel of Thomas; where to begin. Linked from Foundations, OCIA, Apologetics, three Advanced Studies lessons, eight
+topics and search.
+
+**Scripture notes:** 45 more (114 in the app). **Resources:** 14 new (1,861). **Review items added:** 2.28, 6.16, 6.17,
+10.20 (195 items, 19 release blockers).
+
+**Gaps documented:** the Pontifical Biblical Commission's documents (no English text reached; not cited), P52 (not
+named), Bauckham and Burridge (not named).

@@ -343,7 +343,7 @@ export const godTrinityChrist: Pick<StudiesSubject, "overview" | "prerequisites"
             { id: "st-ce-miracle", role: "further" },
             { id: "bk-ratzinger-jesus-nazareth", role: "book" },
           ],
-          related: ["incarnation", "what-did-jesus-teach", "the-rosary", "liturgical-year"],
+          related: ["incarnation", "what-did-jesus-teach", "the-rosary", "liturgical-year", "ascension"],
         },
         {
           slug: "the-resurrection-of-christ",

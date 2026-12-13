@@ -125,7 +125,7 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
 
       {topic.support === "crisis" && <CrisisNotice variant="brief" />}
 
-      {["how-to-read-the-bible", "where-to-start-reading-the-bible", "what-is-the-bible", "liturgical-year", "mass-first-reading", "mass-gospel", "mass-homily"].includes(topic.slug) && (
+      {["how-to-read-the-bible", "where-to-start-reading-the-bible", "understanding-the-four-gospels", "what-is-the-bible", "liturgical-year", "mass-first-reading", "mass-gospel", "mass-homily"].includes(topic.slug) && (
         <div className="mt-6">
           <CardLink href="/bible-study" eyebrow="Guide" title="Liturgical Bible Study" description="Study each Sunday's readings with the Church: Years A, B and C, with Catholic commentary, questions and prayer." />
         </div>

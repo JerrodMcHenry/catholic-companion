@@ -265,7 +265,7 @@ export const scripture: Pick<StudiesSubject, "overview" | "prerequisites" | "mod
             { id: "st-ce-synoptics", role: "further" },
             { id: "bk-brown-intro-nt", role: "book", section: "Chapters on the Synoptic Gospels" },
           ],
-          related: ["what-is-the-bible", "did-jesus-exist"],
+          related: ["what-is-the-bible", "did-jesus-exist", "understanding-the-four-gospels"],
         },
         {
           slug: "the-historical-jesus",
@@ -289,7 +289,7 @@ export const scripture: Pick<StudiesSubject, "overview" | "prerequisites" | "mod
             { id: "bk-ratzinger-jesus-nazareth", role: "book", section: "Foreword and Introduction" },
             { id: "bk-brown-intro-nt", role: "book" },
           ],
-          related: ["did-jesus-exist", "resurrection", "who-is-jesus"],
+          related: ["did-jesus-exist", "resurrection", "who-is-jesus", "understanding-the-four-gospels"],
         },
         {
           slug: "johns-gospel",
@@ -310,7 +310,7 @@ export const scripture: Pick<StudiesSubject, "overview" | "prerequisites" | "mod
             { id: "st-irenaeus-ah-3-11", role: "primary", section: "Section 8: why there are four Gospels", reviewed: "sections" },
             { id: "bk-brown-intro-nt", role: "book", section: "The chapter on John" },
           ],
-          related: ["incarnation", "divinity-of-jesus"],
+          related: ["incarnation", "divinity-of-jesus", "understanding-the-four-gospels"],
         },
       ],
     },
