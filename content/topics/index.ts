@@ -101,6 +101,7 @@ export const commonArguments: { group: string; items: { claim: string; slug: str
     group: "The Mass, sacraments, and practices",
     items: [
       { claim: "The Eucharist is only a symbol.", slug: "real-presence" },
+      { claim: "The first Christians did not believe the Eucharist was Christ's body and blood.", slug: "fathers-on-the-eucharist" },
       { claim: "The Mass sacrifices Jesus again and again.", slug: "mass-as-sacrifice" },
       { claim: "Infant Baptism is unbiblical.", slug: "infant-baptism" },
       { claim: "Baptism is only a symbol, and only immersion counts.", slug: "baptism" },

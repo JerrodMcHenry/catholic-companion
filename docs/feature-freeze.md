@@ -2,7 +2,7 @@
 
 **Status:** proposed baseline after the F3D final closeout, awaiting the owner's approval and commit. This document describes what exists; it is not an approval of the content. No qualified theological, pastoral, clinical, liturgical, canonical, legal or human accessibility review has taken place.
 
-**Update (2026-12-12, NE3 Batches 1–2).** The owner committed this baseline (`60706a7`, 2026-12-01) and has since approved
+**Update (2026-12-12, NE3 Batches 1–3).** The owner committed this baseline (`60706a7`, 2026-12-01) and has since approved
 the educational roadmap NE1–NE6 (`docs/educational-vision.md` §6) and NE3 (`docs/ne3-standard.md`) as explicit
 exceptions to §1. **The freeze is not lifted.** Approval covers that defined roadmap and each checkpoint the owner
 individually authorises, not unrestricted development; everything else in §1 still needs a new, explicit approval.
@@ -14,10 +14,12 @@ code on 2026-12-12:
 |---|---|---|---|
 | Unit tests | 106 | 111 | NE1–NE2 (`3df5b89`) and NE3 Batch 0 (`ffc0ab9`) |
 | Content check suites | 13 | 15 (adds `check:navigation`, `check:depth`) | NE1–NE2, NE3 Batch 0 |
-| Review register | 176 items, 19 release blockers | 195 items, 19 release blockers, none closed | NE1–NE2, NE3 Batches 0–2 |
-| Resources | 1,829 | 1,861 | NE3 Batch 1 (8 public-domain primary sources; first recorded as 9 and 1,838, a miscount) and Batch 2 (24 sources, 14 of them in the extension) |
+| Review register | 176 items, 19 release blockers | 206 items, 19 release blockers, none closed | NE1–NE2, NE3 Batches 0–3 (with the Batch 3 extension) |
+| Resources | 1,829 | 1,914 | NE3 Batch 1 (8 public-domain primary sources; first recorded as 9 and 1,838, a miscount), Batch 2 (24 sources, 14 of them in the extension) and Batch 3 (27 sources, and 26 in the extension, 2 of them added at the final checkpoint) |
 | Topics | 248 | 249 | NE3 Batch 2 extension: "Understanding the Four Gospels", the one new page the owner authorized; otherwise NE3 deepens existing topics |
-| Built pages | — | 545 HTML pages in the export (`export:verify`) | NE3 Batch 2 extension (the new topic page) |
+| Built pages | — | 546 HTML pages in the export (`export:verify`) | NE3 Batch 2 extension (the new topic page); NE3 Batch 3 extension (the tradition page `/apologetics/oriental-orthodoxy`, the one new page the owner authorized; 11 tradition pages) |
+| Common objections (`commonArguments`) | 41 | 43 (homepage: "All 43 objections") | NE3 Batch 2 ("The Gospels contradict each other…") and Batch 3 ("The first Christians did not believe the Eucharist was Christ's body and blood.") |
+| Tradition pages | 10 of 21 tradition entries (§2 counts the 21 entries as "religious-tradition pages"; 10 had an overview and a page) | 11 of 21 | NE3 Batch 3 extension (Oriental Orthodoxy) |
 
 ## 1. What is frozen
 

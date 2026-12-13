@@ -208,7 +208,7 @@ export const sacramentsLiturgySpirituality: Pick<StudiesSubject, "overview" | "p
             { id: "canon-law-eucharist", role: "further", section: "Canons 897–958" },
             { id: "bk-vonier-eucharist", role: "book" },
           ],
-          related: ["mass-as-sacrifice", "what-happens-at-mass", "who-can-receive-communion"],
+          related: ["mass-as-sacrifice", "what-happens-at-mass", "who-can-receive-communion", "mass-in-scripture", "fathers-on-the-eucharist"],
         },
       ],
     },
@@ -269,7 +269,7 @@ export const sacramentsLiturgySpirituality: Pick<StudiesSubject, "overview" | "p
             { id: "girm", role: "further" },
             { id: "bk-ratzinger-spirit-liturgy", role: "book" },
           ],
-          related: ["what-happens-at-mass", "mass-in-scripture", "church-history-overview"],
+          related: ["what-happens-at-mass", "mass-in-scripture", "church-history-overview", "fathers-on-the-eucharist"],
         },
         {
           slug: "eastern-catholic-liturgies",

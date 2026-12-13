@@ -3,9 +3,10 @@
 **Status:** approved by the owner on 2026-12-12, after the NE3 Checkpoint 1 audit (`docs/ne3-depth-audit.md`). Batch 0
 is approved and committed (`ffc0ab9`; `docs/evidence/ne3-batch-0.md`). Batch 1 is approved and committed (`af0ed7d`;
 `docs/evidence/ne3-batch-1.md`). Batch 2 (five topics, then the owner-authorized extension with
-three more topics and the new page "Understanding the Four Gospels") is implemented locally and awaits the owner's
-review before it is closed (`docs/evidence/ne3-batch-2.md`). Batches 3–9 are **not started**; each one needs the owner's approval before it
-begins.
+three more topics and the new page "Understanding the Four Gospels") is approved and committed (`10c3cdb`;
+`docs/evidence/ne3-batch-2.md`). Batch 3 (the Eucharist and the Mass: six topics, then the owner-authorized extension with three more topics
+and the new tradition page "Oriental Orthodoxy") is implemented locally and awaits the owner's review (`docs/evidence/ne3-batch-3.md`). Batches 4–9 are **not started**; each one needs the
+owner's approval before it begins.
 
 **What approval means here.** Three kinds of approval are kept apart:
 - **Development approval** (the owner): authorises a defined batch or checkpoint to be built, and accepts it after

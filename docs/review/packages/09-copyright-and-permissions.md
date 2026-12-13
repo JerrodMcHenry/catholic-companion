@@ -1,7 +1,7 @@
 # Copyright and permissions review
 
 **Package for:** A copyright attorney or experienced permissions professional; the rights holders themselves for inquiries (the owner sends them).
-**Priority:** High (public release); not a beta blocker behind access control. **Items:** 20 (High 13; Medium 6; Low 1); 0 block a private beta. **Estimated time:** 5–10 hours (planning estimate only).
+**Priority:** High (public release); not a beta blocker behind access control. **Items:** 22 (High (sacramental or obligation) 1; High 14; Medium 6; Low 1); 0 block a private beta. **Estimated time:** 6–11 hours (planning estimate only).
 **Status:** not started. This package is a request for review; it is not a review.
 **Content version:** the owner names the commit or date when sending this package; review that version (see `docs/review/feedback-process.md`).
 
@@ -23,6 +23,7 @@ Start with `docs/permissions-inventory.md` ("F4A reconciliation" and the drafts 
 
 | ID | Severity | Beta / public | What and where | Content to review | Question for you |
 |---|---|---|---|---|---|
+| 10.22 | High (sacramental or obligation) | No / Yes | New paraphrases and quotations (NE3 Batch 3 extension) | `mass-as-sacrifice`, `eucharistic-adoration`, `mass-consecration`, `/apologetics/oriental-orthodoxy`; `docs/evidence/ne3-batch-3.md`, Part II | Are the remaining quotations acceptable? Is any paraphrase too close to the NABRE or to ICEL texts? |
 | 10.1 | High | No / Yes | Roman Missal people's responses (ICEL) (`content/topics/mass.ts`) | 41 Mass pages; /topic/mass-responses | Does our use fall within the policy? |
 | 10.2 | High | No / Yes | Vatican and LEV texts: documents, papal quotations (including Phase 6B homilies), Compendium prayers (`content/topics/prayer.ts`) | Throughout; /topic/our-father, /topic/hail-mary | Is short attributed quotation acceptable? Draft A |
 | 10.3 | High | No / Yes | Catechism quotations | Throughout | Does the notice meet the terms? |
@@ -36,6 +37,7 @@ Start with `docs/permissions-inventory.md` ("F4A reconciliation" and the drafts 
 | 10.18 | High | No / Yes | New Scripture paraphrases and notes (NE3 Batch 1) | The six Batch 1 topics; `docs/evidence/ne3-batch-1.md` (“Permissions”) | Are any paraphrases too close to the NABRE? Are the remaining quotations acceptable? |
 | 10.19 | High | No / Yes | New Scripture paraphrases and notes (NE3 Batch 2) | The five Batch 2 topics; `docs/evidence/ne3-batch-2.md` (“Permissions”) | Are any paraphrases too close to the NABRE? Are the remaining quotations acceptable? |
 | 10.20 | High | No / Yes | New Scripture paraphrases and notes (NE3 Batch 2 extension) | `what-did-jesus-teach`, `divinity-of-jesus`, `ascension`, `understanding-the-four-gospels`; `docs/evidence/ne3-batch-2.md` (“Permissions”) | Are any paraphrases too close to the NABRE? Are the remaining quotations acceptable? |
+| 10.21 | High | No / Yes | New Scripture paraphrases and notes (NE3 Batch 3) | The six Batch 3 topics; `docs/evidence/ne3-batch-3.md` ("Permissions") | Are any paraphrases too close to the NABRE? Are the remaining quotations acceptable? |
 | 10.7 | Medium | No / No (recommended) | Teresa of Calcutta's name and words (`content/topics/saints.ts`) | /topic/teresa-of-calcutta | Is this acceptable? Draft C |
 | 10.8 | Medium | No / No (recommended) | Other traditions' texts (Qur'an translations, LDS, Watchtower, OCA and others) | Debate sections; tradition pages | Acceptable? |
 | 10.10 | Medium | No / No (recommended) | Recordings and printable PDFs | 365 recordings; 4 guides | Confirm that linking needs no permission |

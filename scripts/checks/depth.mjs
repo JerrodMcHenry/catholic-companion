@@ -142,6 +142,58 @@ ok(/None of these hypotheses is Church teaching\./.test(G) && /Neither the tradi
 ok(/The Council of Nicaea in 325 did not choose the Gospels/.test(G) && /survive only in quotations by later writers/.test(G), "understanding-the-four-gospels: Nicaea did not choose the Gospels; Papias survives only in later quotations");
 ok(/Where to begin: there is no required order\./.test(G), "understanding-the-four-gospels: a starting point is suggested without a required order");
 
+// Batch 3 (the Eucharist and the Mass). Sources: docs/evidence/ne3-batch-3.md.
+const BATCH3 = ["what-is-the-eucharist", "mass-in-scripture", "real-presence", "fathers-on-the-eucharist", "what-happens-at-mass", "why-go-to-mass-on-sunday"];
+for (const slug of BATCH3) ok((topic(slug)?.teaching.scripture ?? []).some((r) => r.note), `${slug}: Batch 3 topic has Scripture notes`);
+const KEEP3 = {
+  "what-is-the-eucharist": ["the-names", "christ-is-truly-present", "a-sacrifice", "a-meal-of-communion", "it-completes-christian-initiation"],
+  "mass-in-scripture": ["old-testament-roots", "the-last-supper", "the-shape-of-the-mass", "heavens-worship"],
+  "real-presence": ["jesus-is-present-to-his-church-in-many-ways", "the-blood-of-the-covenant", "the-jewish-roots", "john-6-in-context", "the-belief-and-the-word"],
+  "fathers-on-the-eucharist": ["ignatius-of-antioch-about-110", "justin-martyr-about-155", "irenaeus-about-180", "augustine-early-fifth-century", "belief-and-later-terms"],
+  "what-happens-at-mass": ["the-introductory-rites-gather-the-people"],
+  "why-go-to-mass-on-sunday": ["sunday-is-also-a-day-of-rest"],
+};
+for (const [slug, ids] of Object.entries(KEEP3)) { const have = E.explanationAnchors(topic(slug).explanation ?? []); for (const id of ids) ok(have.includes(id), `${slug}#${id}: an anchor from before Batch 3 is kept`); }
+const RP = all("real-presence");
+ok(["What changes: ", "Why Catholics believe it: ", "Substance and appearances: ", "Not a physical change: ", "Why the appearances remain: ", "Whole and entire: ", "Doctrine and explanation: ", "Believing and eating: ", "Not one word alone: ", "Who walked away, and why: ", "Medieval debates: ", "Thomas Aquinas: ", "The Reformation and Trent: ", "Other Christians: "].every((l) => RP.includes(l)), "real-presence: substance and appearances, John 6, history and other Christians are covered");
+ok(/not a change that a microscope or a laboratory test could detect/.test(RP) && /A single word does not settle the question either way\./.test(RP) && /not the doctrine itself/.test(RP), "real-presence: no physical or lexical overstatement; Aquinas is not made the doctrine");
+ok(/Not all Protestants, then, regard the Eucharist as merely symbolic\./.test(RP) && /do not use the word “consubstantiation,”/.test(JSON.stringify(topic("real-presence"))), "real-presence: Protestants are not treated as uniform, and Lutherans are not labelled with consubstantiation");
+ok((topic("real-presence").debate?.perspectives ?? []).some((p) => p.tradition === "eastern-orthodoxy"), "real-presence: the Orthodox view is given in its own words");
+const MS = all("mass-in-scripture");
+ok(["How to read these passages: ", "Melchizedek and a priest for ever: ", "The Passover: ", "The Last Supper and the Passover: ", "The manna: ", "The blood of the covenant: ", "Thanksgiving sacrifice: ", "The bread of the Presence: ", "The Day of Atonement: ", "Malachi's pure offering: ", "Hebrews: once for all: ", "Paul in Corinth: "].every((l) => MS.includes(l)), "mass-in-scripture: the Old Testament foundations and the New Testament passages are covered");
+ok(/None of them is presented here as a direct prediction of the Mass\./.test(MS) && /Jewish families today keep Passover/.test(MS) && /and none is settled/.test(MS), "mass-in-scripture: typology is not presented as prediction; Passover is described respectfully; John's chronology is acknowledged");
+ok(/read that verse as referring to Christ's sacrifice/.test(JSON.stringify(topic("mass-in-scripture"))), "mass-in-scripture: Hebrews 13:10 is not overstated");
+const FA = all("fathers-on-the-eucharist");
+ok(["The Didache (late first or early second century): ", "More from Ignatius: ", "Tertullian (early third century): ", "Cyprian of Carthage (mid-third century): ", "Ambrose of Milan (late fourth century): ", "Augustine on signs: ", "Sign and reality: ", "Sacrifice in the early Church: "].every((l) => FA.includes(l)), "fathers-on-the-eucharist: the Didache, Ambrose and the figurative texts are covered");
+ok(/scholars debate whether they describe the Eucharist itself/.test(FA) && /the figure of my body/.test(FA) && /it is therefore a figure/.test(FA), "fathers-on-the-eucharist: difficult and figurative evidence is addressed, not omitted");
+ok(/sacrifice/.test(all("what-happens-at-mass")) && /Rites and customs: /.test(all("what-happens-at-mass")), "what-happens-at-mass: the sacrifice is named, and universal teaching is distinguished from Roman Rite practice and local custom");
+ok(/The Sabbath and the Lord's Day: /.test(all("why-go-to-mass-on-sunday")) && /The Sabbath remains holy to the Jewish people\./.test(all("why-go-to-mass-on-sunday")), "why-go-to-mass-on-sunday: Sunday is explained through the Sabbath and the eighth day, respectfully");
+ok(all("why-go-to-mass-on-sunday").includes("Grave matter is not the same as mortal sin. Missing Mass without a serious reason is grave matter. It is a mortal sin only when it is also done with full knowledge and deliberate consent (CCC 1857–1859)."), "why-go-to-mass-on-sunday: the pastoral paragraph on grave matter is unchanged");
+ok(/What did the early Christians believe about the Eucharist\?/.test(all("what-is-the-eucharist")) && /Committed to the poor: /.test(all("what-is-the-eucharist")), "what-is-the-eucharist: the hub links to the Fathers and connects the Eucharist to charity");
+
+// Batch 3 extension (the sacrifice of the Mass, adoration, the consecration, Oriental Orthodoxy).
+// Sources: docs/evidence/ne3-batch-3.md, Part II.
+for (const slug of ["mass-as-sacrifice", "eucharistic-adoration", "mass-consecration"]) ok((topic(slug)?.teaching.scripture ?? []).every((r) => r.note), `${slug}: every Scripture reference has a note`);
+const KEEP3X = {
+  "mass-as-sacrifice": ["once-for-all", "made-present-not-repeated", "one-victim-one-priest", "a-memorial-that-makes-present", "the-churchs-offering", "early-witness", "where-christians-differ", "a-witness-from-the-reformation"],
+  "eucharistic-adoration": ["why-catholics-adore-the-eucharist", "in-scripture", "how-it-developed", "what-to-expect", "how-to-pray", "if-you-are-not-catholic"],
+  "mass-consecration": ["what-the-church-believes", "christ-himself-acts", "a-sacrifice", "what-the-people-do"],
+};
+for (const [slug, ids] of Object.entries(KEEP3X)) { const have = E.explanationAnchors(topic(slug).explanation ?? []); for (const id of ids) ok(have.includes(id), `${slug}#${id}: an anchor from before the Batch 3 extension is kept`); }
+const MAS = all("mass-as-sacrifice");
+ok(["What sacrifice meant: ", "Passover and covenant: ", "Not one word alone: ", "The Last Supper and the new covenant: ", "Hebrews in its own setting: ", "Christ's priesthood continues: ", "How Catholics read Hebrews: ", "Priests and the one High Priest: ", "Thanksgiving, worship and communion: ", "Other early writers: ", "The Council of Trent: "].every((l) => MAS.includes(l)), "mass-as-sacrifice: Hebrews, memorial, priesthood and the Fathers are explained");
+ok(/Catholic teaching does not stand or fall with the meaning of one word\./.test(MAS) && /does not mean that the Mass wins a new forgiveness apart from the Cross/.test(MAS) && /Christ is not crucified again/.test(MAS), "mass-as-sacrifice: no lexical overstatement; no repetition of the Cross; propitiation explained");
+ok((topic("mass-as-sacrifice").debate?.perspectives?.[0]?.arguments ?? []).length >= 6, "mass-as-sacrifice: the six common objections are answered");
+const ADO = all("eucharistic-adoration");
+ok(/Catholics do not worship bread\./.test(ADO) && /not an obligation for Catholics/.test(ADO) && /The apostolic Church had no monstrances, exposition or Benediction/.test(ADO) && /The Church promises no particular feelings or results/.test(ADO), "eucharistic-adoration: Christ, not bread; optional, not required; no anachronism; no promised outcomes");
+ok(["Kinds of teaching: ", "Why the Eucharist is reserved: ", "The tabernacle: ", "The monstrance: ", "Exposition and Benediction: ", "Adoration and the Mass: ", "How Eucharistic devotion developed: "].every((l) => ADO.includes(l)), "eucharistic-adoration: doctrine, law, liturgy and devotion are distinguished");
+const CON = all("mass-consecration");
+ok(/This page does not try to settle the moment of the change in every tradition/.test(CON) && /Addai and Mari: /.test(CON) && /Not a magic formula: /.test(CON) && /What the people do: kneel/.test(CON), "mass-consecration: Eastern traditions are not forced into Latin terms; the practical guidance is kept");
+const OO = C.traditions.find((t) => t.slug === "oriental-orthodoxy");
+ok(Boolean(OO?.overview?.length) && ["Armenian", "Coptic", "Ethiopian", "Eritrean", "Syriac", "Malankara"].every((c) => OO.overview.join(" ").includes(c)), "oriental-orthodoxy: the tradition page exists and names all six Churches");
+ok(/They reject the label “Monophysite” as inaccurate/.test(OO.overview.join(" ")) && /have not restored full communion/.test(OO.overview.join(" ")) && /distinct from the Eastern Orthodox Churches/.test(OO.overview.join(" ")), "oriental-orthodoxy: no Monophysite label, no claim of full communion, not confused with Eastern Orthodoxy");
+ok(!/spotless Victim but also learn to offer themselves/.test(site), "GIRM 79 is quoted in the USCCB edition the site cites");
+
 // Corrections (Batch 0). Each is documented with its source in docs/evidence/ne3-batch-0.md.
 const tacitus = "“Christus, the founder of the name, had undergone the death penalty in the reign of Tiberius, by sentence of the procurator Pontius Pilatus”";
 ok(all("did-jesus-exist").includes(tacitus) && all("was-jesus-crucified").includes(tacitus), "Tacitus is quoted in the Loeb translation the pages cite (LacusCurtius)");

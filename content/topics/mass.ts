@@ -6,7 +6,7 @@ import { bible, ccc } from "./refs";
 export const mass: Topic[] = [
   {
     slug: "what-happens-at-mass",
-    core: 1,
+    core: 2,
     title: "The Mass",
     question: "What happens during Mass?",
     alsoKnownAs: ["Parts of the Mass", "Structure of the Mass", "Order of Mass"],
@@ -24,31 +24,60 @@ export const mass: Topic[] = [
       "order of Mass",
       "what to expect",
       "first time at Mass",
+      "why go to Mass",
+      "Liturgy of the Word",
+      "Liturgy of the Eucharist",
+      "is the Mass a sacrifice",
+      "Roman Rite",
+      "Divine Liturgy",
+      "dismissal",
     ],
     summary:
       "The Mass is the Church’s central act of worship. Catholics gather to hear God’s word and to celebrate the Eucharist, as Jesus commanded at the Last Supper. It has two main parts: the Liturgy of the Word, with readings from the Bible and a homily, and the Liturgy of the Eucharist, in which bread and wine are offered and become the Body and Blood of Christ, and the faithful receive Communion. Short opening and closing rites frame these two parts.",
     explanation: [
-      "The basic shape of the Mass is very old. Around the year 155, St. Justin Martyr described Christians gathering on Sunday to hear the writings of the apostles and prophets, pray together, and share the Eucharist (First Apology 65–67), an outline the Church still follows today.",
+      "The basic shape of the Mass is very old. Around the year 155, St. Justin Martyr described Christians gathering on Sunday to hear the writings of the apostles and prophets, pray together, share the Eucharist, and take up a collection for those in need (First Apology 65–67), an outline the Church still follows today.",
+      "Why Catholics go to Mass: at Mass the Church worships God the Father through Christ in the Holy Spirit. It is first of all thanksgiving, which is what “Eucharist” means (CCC 1328, 1360). God speaks to his people when the Scriptures are read (GIRM 29); Christ's one sacrifice on the cross is made present, not repeated (CCC 1366); and those who receive Communion are united to him and to one another (CCC 1396). Then they are sent out to live what they have received. The Church calls the Eucharist “the source and summit of the Christian life” (CCC 1324).",
       "The Introductory Rites gather the people: an entrance procession, the Sign of the Cross, a greeting, a moment to acknowledge our sins and ask for God’s mercy, the Gloria on most Sundays, and an opening prayer.",
       "In the Liturgy of the Word on Sundays, there is a first reading, usually from the Old Testament; a psalm; a second reading from the New Testament; and a reading from one of the Gospels. The priest or deacon then preaches a homily, and the people profess their faith in the Creed and pray for the needs of the Church and the world.",
       "In the Liturgy of the Eucharist, bread and wine are brought to the altar. In the Eucharistic Prayer, the heart of the Mass, the priest gives thanks to God and repeats the words of Jesus at the Last Supper. After the Lord’s Prayer and the sign of peace, Catholics who are prepared receive Communion. The Mass ends with a blessing and a sending forth into the world.",
       "Anyone is welcome to attend Mass. Holy Communion is received by Catholics who are prepared to receive it; visitors are welcome to remain in the pew in prayer.",
+      "One act of worship: the Liturgy of the Word and the Liturgy of the Eucharist are so closely connected that they form “one single act of worship” (Sacrosanctum Concilium 56; GIRM 28). The Church speaks of the table of God's word and the table of Christ's body (Dei Verbum 21; GIRM 28). The same pattern appears at Emmaus, where the risen Jesus first opened the Scriptures and then was recognized in the breaking of the bread (Luke 24:27–35).",
+      "A sacrifice and a meal: the Eucharistic Prayer is the center of the whole celebration (GIRM 78). In it the Church gives thanks to the Father, asks him to send the Holy Spirit on the gifts, repeats Christ's words at the Last Supper, remembers his Passion, Resurrection and Ascension, and offers Christ, the unblemished victim, to the Father, together with the people's own lives (GIRM 79; CCC 1352–1354). Catholics believe that the one sacrifice of the cross is made present, not repeated (see “Is the Mass a sacrifice?”), and that Christ then gives himself as food in Communion. In the Catechism's words, the Mass is “at the same time, and inseparably, the sacrificial memorial” and the sacred banquet of communion (CCC 1382).",
+      "Communion and the Church: Communion unites those who receive to Christ and to one another; the Catechism says that “the Eucharist makes the Church” (CCC 1396). The Lord's Prayer and the sign of peace come just before Communion. Receiving Communion is explained in “How do I receive Communion?” and “Who can receive Communion?”",
+      "Sent out: the Mass ends with a dismissal that sends each person out to do good works, praising and blessing God (GIRM 90). Pope Benedict XVI noted that the word “dismissal” has come to imply a “mission” (Sacramentum Caritatis 51). Worship and discipleship belong together: the Christians Justin described shared their goods with those in need after the Sunday Eucharist (First Apology 67).",
+      "Every part, step by step: the Mass guide on this site explains each moment of the Mass, from the entrance to the dismissal, with what is said and done and why. See, for example, “What is the Eucharistic Prayer?”, “What happens at the consecration?” and “What happens at Communion during Mass?”",
+      "Rites and customs: what is described here is the Roman Rite, the form of Mass most Catholics in the West attend. The Eastern Catholic Churches celebrate the same Eucharist in their own liturgies, such as the Byzantine Divine Liturgy. Within the Roman Rite, some details, such as postures, music, or a blessing for those not receiving Communion, follow the norms of the local bishops or local custom. The essential parts and their meaning are the same everywhere.",
     ],
     guides: ["guide-mass-responses-grd"],
     teaching: {
       catechism: [
         { paragraphs: "1324", url: ccc("__P3X") },
+        { paragraphs: "1328", url: ccc("__P3Y") },
         { paragraphs: "1345–1355", url: ccc("__P40") },
+        { paragraphs: "1360, 1366", url: ccc("__P41") },
+        { paragraphs: "1382, 1396", url: ccc("__P42") },
       ],
       scripture: [
-        { passage: "Luke 24:13–35", url: bible("luke/24") },
-        { passage: "Acts 2:42", url: bible("acts/2") },
-        { passage: "1 Corinthians 11:23–26", url: bible("1corinthians/11") },
+        {
+          passage: "Luke 24:13–35",
+          url: bible("luke/24"),
+          note: "On the road to Emmaus the risen Jesus explains the Scriptures and is then recognized in the breaking of the bread. The New American Bible's notes call the episode catechetical and liturgical; Christians have long seen in it the two parts of the Mass, word and Eucharist.",
+        },
+        {
+          passage: "Acts 2:42",
+          url: bible("acts/2"),
+          note: "The first Jerusalem community devotes itself to the apostles' teaching, communal life, the breaking of the bread and the prayers. The New American Bible's notes see its religious life centered in the Eucharist, joined to the sharing of goods with the poor.",
+        },
+        {
+          passage: "1 Corinthians 11:23–26",
+          url: bible("1corinthians/11"),
+          note: "Paul hands on the account of the Last Supper that he received from the Lord, with the command to do this in memory of him. Each celebration, he says, proclaims the Lord's death until he comes: the Mass looks back to the cross and forward to Christ's return.",
+        },
       ],
-      documents: ["sacrosanctum-concilium", "girm"],
+      documents: ["sacrosanctum-concilium", "girm", "dei-verbum", "sacramentum-caritatis"],
     },
     resources: ["video-cc-the-mass", "usccb-order-of-mass", "video-mass-explained-arlington", "wof-what-is-happening-at-mass", "video-mass-pitre", "ec-walk-through-the-mass"],
-    related: ["first-time-at-mass", "mass-postures", "mass-responses", "mass-in-scripture", "real-presence", "how-to-receive-communion", "mass-as-sacrifice", "why-go-to-mass-on-sunday"],
+    related: ["first-time-at-mass", "mass-postures", "mass-responses", "mass-in-scripture", "real-presence", "how-to-receive-communion", "mass-as-sacrifice", "why-go-to-mass-on-sunday", "what-is-the-eucharist", "mass-eucharistic-prayer", "mass-consecration", "mass-dismissal", "fathers-on-the-eucharist"],
   },
   {
     slug: "first-time-at-mass",
@@ -77,16 +106,21 @@ export const mass: Topic[] = [
   },
   {
     slug: "why-go-to-mass-on-sunday",
-    core: 1,
+    core: 2,
     title: "Sunday Mass",
     question: "Why do Catholics go to Mass every Sunday?",
     alsoKnownAs: ["Sunday obligation", "Lord's Day"],
     category: "mass",
-    keywords: ["Sunday obligation", "do I have to go to Mass", "Saturday evening Mass", "vigil Mass", "missing Mass", "holy days of obligation", "Sabbath", "Third Commandment", "Sunday rest"],
+    keywords: ["Sunday obligation", "do I have to go to Mass", "Saturday evening Mass", "vigil Mass", "missing Mass", "holy days of obligation", "Sabbath", "Third Commandment", "Sunday rest", "why Sunday and not Saturday", "eighth day", "Sabbath and Sunday", "Lord's Day", "Dies Domini", "martyrs of Abitinae"],
     summary:
       "Sunday is the day Jesus rose from the dead, so from the beginning Christians have gathered on that day to celebrate the Eucharist. The Church asks Catholics to take part in Mass every Sunday and on holy days of obligation, and a Mass on the evening before also counts. More than a rule, Sunday Mass is the weekly heart of Christian life: a meeting with the risen Lord and with his people.",
     explanation: [
       "Jesus rose “on the first day of the week,” and Christians call it the Lord's Day. It recalls the first day of creation and the “eighth day” of the new creation begun by the Resurrection. Already in the New Testament, Christians gathered on the first day of the week, Sunday, to break bread (Acts 20:7).",
+      "The Sabbath and the Lord's Day: God blessed the seventh day and made it holy (Genesis 2:2–3), and the Sabbath commandment called Israel to rest and to remember that the Lord had freed them from slavery in Egypt (Deuteronomy 5:12–15). The Sabbath remains holy to the Jewish people. Christians gather on Sunday, the day of the Resurrection, and the Church teaches that Sunday fulfils the spiritual truth of the Sabbath and announces our eternal rest in God (CCC 2175). Around 110, St. Ignatius of Antioch described Christians as “no longer observing the Sabbath, but living in the observance of the Lord's Day” (Magnesians 9).",
+      "Early witnesses: Paul asked the Corinthians to set money aside for the poor on the first day of the week (1 Corinthians 16:1–2), the Christians at Troas gathered on that day to break bread (Acts 20:7), and Revelation calls it the Lord's day (Revelation 1:10). The Didache tells Christians to gather on the Lord's day to break bread and give thanks (chapter 14). Justin Martyr explains that Christians assemble on Sunday because it is the first day, on which God made the world, and the day on which Jesus Christ rose from the dead (First Apology 67).",
+      "We cannot live without it: St. John Paul II recalls the martyrs of Abitinae in North Africa, who told their judges that they had celebrated the Lord's Supper because it cannot be missed, and that they could not live without it (Dies Domini 46). For them Sunday Mass was not a burden but the center of their lives.",
+      "Gathered together: the Letter to the Hebrews urges Christians not to stay away from their assembly but to encourage one another (Hebrews 10:25; CCC 2178). Sunday Mass is never only a private devotion: the parish gathers around the Lord's table, hears God's word, and is sent out to serve.",
+      "How the precept developed: (This paragraph summarizes historical evidence.) In the earliest times the Church did not judge it necessary to make Sunday Mass a matter of law. As some grew negligent, local councils from the fourth century made the duty explicit; the Council of Elvira, around 300, already set penalties for those who missed three Sundays, and the 1917 Code of Canon Law first made the obligation a universal law (Dies Domini 47).",
       "The Church's law says that on Sundays and other holy days of obligation, the faithful are obliged to participate in the Mass, and that a Mass celebrated anywhere in a Catholic rite, on the day itself or on the evening before, fulfills the obligation (canons 1247–1248).",
       "The obligation does not bind someone with a serious reason, such as illness or caring for infants, or someone dispensed by their pastor. The Catechism teaches that those who deliberately fail in this obligation commit a grave sin, because the Sunday Eucharist is “the foundation and confirmation of all Christian practice” (CCC 2181).",
       "Grave matter is not the same as mortal sin. Missing Mass without a serious reason is grave matter. It is a mortal sin only when it is also done with full knowledge and deliberate consent (CCC 1857–1859). Ignorance, fear, pressure, and other factors can lessen or even remove a person's culpability (CCC 1735, 1860), so a person's guilt is not always what the act alone would suggest. The Catechism adds that while we can judge that an act is gravely wrong, we must entrust the judgment of persons to God's justice and mercy (CCC 1861). Anyone unsure about their own situation can talk with a priest, especially in Confession.",
@@ -95,19 +129,52 @@ export const mass: Topic[] = [
     teaching: {
       catechism: [
         { paragraphs: "1166–1167", url: ccc("__P39") },
+        { paragraphs: "2168–2173", url: ccc("__P7N") },
         { paragraphs: "1735", url: ccc("__P5N") },
         { paragraphs: "1857–1861", url: ccc("__P6C") },
         { paragraphs: "2174–2188", url: ccc("__P7O") },
       ],
       scripture: [
-        { passage: "Acts 20:7", url: bible("acts/20") },
-        { passage: "Revelation 1:10", url: bible("revelation/1") },
-        { passage: "Luke 24:1–8", url: bible("luke/24") },
+        {
+          passage: "Acts 20:7",
+          url: bible("acts/20"),
+          note: "At Troas Christians gather on the first day of the week to break bread, and Paul preaches until midnight. The New American Bible's notes suggest that this day was chosen for the Eucharist to relate it to the Resurrection.",
+        },
+        {
+          passage: "Revelation 1:10",
+          url: bible("revelation/1"),
+          note: "John receives his vision on the Lord's day, which the New American Bible's notes identify as Sunday. It is one of the earliest uses of the Christian name for the day.",
+        },
+        {
+          passage: "Luke 24:1–8",
+          url: bible("luke/24"),
+          note: "The women find the tomb empty on the first day of the week. Every Sunday recalls this morning: Christians gather on the day of the Resurrection.",
+        },
+        {
+          passage: "Genesis 2:1–3",
+          url: bible("genesis/2"),
+          note: "God completes creation and rests on the seventh day, blessing it and making it holy. In its own setting this grounds Israel's Sabbath; the Church teaches that Sunday, the first day of the new creation, fulfils its spiritual meaning (CCC 2174–2175).",
+        },
+        {
+          passage: "Deuteronomy 5:12–15",
+          url: bible("deuteronomy/5"),
+          note: "Israel is to keep the Sabbath holy, resting with its servants and animals, and to remember that God freed it from slavery in Egypt. The Sabbath remains holy to the Jewish people; Christians celebrate on Sunday a new deliverance in Christ.",
+        },
+        {
+          passage: "1 Corinthians 16:1–2",
+          url: bible("1corinthians/16"),
+          note: "Paul asks the Corinthians to set aside money for the poor in Jerusalem on the first day of the week, an early sign that Christians marked that day, and that their Sunday included care for those in need.",
+        },
+        {
+          passage: "Hebrews 10:24–25",
+          url: bible("hebrews/10"),
+          note: "Christians are urged not to stay away from their assembly but to encourage one another, all the more as the day of the Lord draws near. The Catechism cites the passage on the Sunday gathering (CCC 2178).",
+        },
       ],
       documents: ["dies-domini", "canon-law-sunday"],
     },
-    resources: ["wof-come-back-to-mass", "video-schmitz-sunday-obligation"],
-    related: ["what-happens-at-mass", "resurrection", "mortal-and-venial-sin", "real-presence", "mass-as-sacrifice"],
+    resources: ["wof-come-back-to-mass", "video-schmitz-sunday-obligation", "ignatius-magnesians", "justin-first-apology", "didache"],
+    related: ["what-happens-at-mass", "resurrection", "mortal-and-venial-sin", "real-presence", "mass-as-sacrifice", "what-is-the-eucharist", "fathers-on-the-eucharist"],
   },
   {
     slug: "mass-in-scripture",
@@ -116,34 +183,135 @@ export const mass: Topic[] = [
     question: "Where is the Mass in the Bible?",
     alsoKnownAs: ["Biblical roots of the Mass", "Breaking of the bread"],
     category: "mass",
-    keywords: ["Mass in the Bible", "is the Mass biblical", "Last Supper", "Passover", "breaking of bread", "Emmaus", "Malachi 1:11", "Melchizedek", "Lamb of God", "Revelation", "heavenly liturgy"],
+    keywords: ["Mass in the Bible", "is the Mass biblical", "Last Supper", "Passover", "breaking of bread", "Emmaus", "Malachi 1:11", "Melchizedek", "Lamb of God", "Revelation", "heavenly liturgy", "manna", "bread from heaven", "todah", "thanksgiving sacrifice", "bread of the Presence", "showbread", "Day of Atonement", "Psalm 110", "new covenant", "Jeremiah 31", "Hebrews", "Passover and the Last Supper", "Eucharist in the Old Testament", "typology", "was the Last Supper a Passover meal"],
     summary:
       "Catholics see the Mass throughout Scripture. Jesus instituted the Eucharist at the Last Supper, during the Passover, and commanded his apostles to do the same in his memory. The first Christians gathered for “the breaking of the bread,” St. Paul handed on the account of the Lord's Supper, and the Book of Revelation shows heaven worshiping the Lamb. The Mass is also biblical in its words: its readings, psalms, and many of its prayers come from Scripture.",
     explanation: [
-      "Old Testament roots: the bread and wine brought out by the priest-king Melchizedek (Genesis 14:18); the Passover lamb and meal, which Israel was to keep forever as a memorial of its deliverance (Exodus 12:14); and the manna in the desert. The Catechism reads these as signs that prepare for the Eucharist.",
+      "Old Testament roots: the bread and wine brought out by the priest-king Melchizedek (Genesis 14:18); the Passover lamb and meal, which Israel was to keep forever as a memorial of its deliverance (Exodus 12:14); and the manna in the desert. The Catechism reads these as signs that prepare for the Eucharist (CCC 1333–1335). Some of these links are made in the New Testament itself; others are traditional Christian readings, as explained below.",
       "The Last Supper: at the Passover meal, Jesus took bread and the cup, called them his Body and his Blood of the covenant, and told the apostles to do this in his memory (Matthew 26:26–28; Mark 14:22–24; Luke 22:19–20; 1 Corinthians 11:23–26). By celebrating the Last Supper during the Passover, the Catechism teaches, Jesus gave the Jewish Passover its definitive meaning.",
-      "The shape of the Mass: on the road to Emmaus, the risen Jesus first explained the Scriptures and then was recognized in the breaking of the bread (Luke 24:13–35): Word, then Eucharist, the same two parts as the Mass today. The first Christians devoted themselves to the apostles' teaching and to the breaking of the bread (Acts 2:42).",
+      "The shape of the Mass: on the road to Emmaus, the risen Jesus first explained the Scriptures and then was recognized in the breaking of the bread (Luke 24:13–35): Word, then Eucharist, the same two parts as the Mass today. The first Christians devoted themselves to the apostles' teaching and to the breaking of the bread (Acts 2:42), a community whose religious life, in the New American Bible's notes, centered on the Eucharist and included sharing goods with the poor.",
       "Heaven's worship: the Book of Revelation shows the angels and saints worshiping “the Lamb” who was slain (Revelation 5). The Church teaches that in the liturgy on earth we share in a foretaste of that heavenly liturgy.",
+      "How to read these passages: each passage below is first read in its own setting. Some connections to the Eucharist are made explicitly in the New Testament: the Passover lamb, the blood of the covenant, the manna, and Melchizedek in Hebrews. Others are traditional Christian typology, the long practice of seeing in earlier events figures of later ones. Jewish tradition reads these texts in its own ways, noted where relevant. None of them is presented here as a direct prediction of the Mass.",
+      "Melchizedek and a priest for ever: in Genesis, Melchizedek, king of Salem and priest of God Most High, brings out bread and wine and blesses Abram after his victory (Genesis 14:18–20). The New American Bible's notes read the scene as a feast in Abram's honor and see in it an allusion to David, who reigned in Jerusalem and also performed priestly acts. Psalm 110, a royal psalm, gives the king a priesthood “for ever after the order of Melchizedek” (Psalm 110:4, KJV), and Hebrews applies this to Christ, who lives for ever to intercede for us (Hebrews 7:1–3, 24–25). Hebrews does not mention the bread and wine; the link between Melchizedek's offering and the Eucharist comes from later Christian writers such as Cyprian and Ambrose, and from the Roman Canon (CCC 1333).",
+      "The Passover: Exodus tells how each household of Israel sacrificed a lamb, marked its doorposts with the blood, and ate the lamb with unleavened bread and bitter herbs on the night of deliverance from Egypt. The day was to be kept as a memorial for ever, and children were to ask what the rite means (Exodus 12:1–14, 26–27). In Jesus' day the lambs were sacrificed at the Temple. After the Temple was destroyed in A.D. 70 the sacrifice ceased, and Jewish families today keep Passover with the Seder. The Mishnah, written down around A.D. 200, already teaches that in every generation each person must see himself as though he personally came out of Egypt (Pesachim 10:5) [cite:sefaria-pesachim-10]. Christians call the Eucharist a memorial in this biblical sense: not only recalling a past event, but sharing in it (CCC 1363). Paul calls Christ “our passover” who was sacrificed (1 Corinthians 5:7, KJV).",
+      "The Last Supper and the Passover: Matthew, Mark and Luke present the Last Supper as a Passover meal (Mark 14:12; Luke 22:15). John places Jesus' death on the day the Passover lambs were slaughtered, so that in his account the Passover meal was still to be eaten after the Supper (John 18:28; 19:14). Scholars have proposed several explanations, and none is settled. Both traditions agree on the heart of the matter: Jesus gave the Eucharist in the setting of Passover and died as the true Passover lamb (John 1:29; 1 Corinthians 5:7). By celebrating the Last Supper during the Passover, the Catechism teaches, Jesus gave the Jewish Passover “its definitive meaning” (CCC 1340).",
+      "The manna: in the wilderness God gave Israel bread from heaven each day, which they called manna (Exodus 16:4, 15, 31, 35). The New American Bible's notes add that by Jesus' time the manna was expected to return at Passover in the last days. In John 6, after feeding the crowd near Passover, Jesus contrasts that bread with the true bread from heaven that gives life to the world (John 6:31–33, 49–51). Paul calls the manna and the water from the rock “spiritual food” and “spiritual drink” (1 Corinthians 10:3–4, Douay-Rheims), using of Israel's experience language that fits the Christian sacraments.",
+      "The blood of the covenant: at Sinai Moses read the book of the covenant, sprinkled the people with the blood of the sacrifices and called it the blood of the covenant; then the elders went up the mountain, saw God, and ate and drank (Exodus 24:3–11), which the New American Bible's notes explain as the sacrificial meal. Jesus' words over the cup echo Moses' words, and Luke and Paul speak of the new covenant in his blood (Luke 22:20; 1 Corinthians 11:25), recalling Jeremiah's promise of a new covenant written on the heart (Jeremiah 31:31–34). This is an explicit New Testament connection (compare Hebrews 9:18–22).",
+      "Thanksgiving sacrifice: among Israel's sacrifices was the thanksgiving offering, in Hebrew todah, brought with unleavened and leavened bread and eaten on the day it was offered (Leviticus 7:11–15). Psalm 116 is a song of this kind: the rescued psalmist will “take the cup of salvation” and “offer to thee the sacrifice of thanksgiving” (Psalm 116:13, 17, KJV). A later rabbinic tradition held that in the age to come every offering will cease except the thanksgiving offering (Leviticus Rabbah 9:7) [cite:sefaria-leviticus-rabbah-9-7]. Some Christian scholars see in the todah a background for the Eucharist, whose name means thanksgiving. This is a theological suggestion, not a connection the New Testament makes.",
+      "The bread of the Presence: in the sanctuary twelve loaves were set out before the Lord every Sabbath on a golden table “by an everlasting covenant” (Leviticus 24:8, KJV), and then eaten by the priests in a holy place (Leviticus 24:5–9; Exodus 25:30, where it is called the showbread). Jesus recalled that David and his men once ate it (Mark 2:25–26). According to the Talmud, priests would lift the table to show the bread to the pilgrims as a sign of God's affection for them (Menachot 29a) [cite:sefaria-menachot-29a]. Some Christian writers have proposed this bread as a figure of the Eucharist; the New Testament does not draw the connection, so it belongs to typology, not explicit teaching.",
+      "The Day of Atonement: once a year the high priest entered the inner sanctuary with the blood of sacrifices to make atonement for the people's sins (Leviticus 16). Hebrews reads Jesus' death and entry into heaven against this day: Christ entered not a sanctuary made by hands but heaven itself, once for all, with his own blood (Hebrews 9:11–12, 24–28). It is the main Old Testament background for Hebrews' teaching that his sacrifice is complete and never repeated.",
+      "Malachi's pure offering: the prophet rebukes the priests in Jerusalem for offering blemished sacrifices, and says that from east to west the Lord's name is great among the nations, and that everywhere a pure offering is brought to it (Malachi 1:10–11). The New American Bible's notes read this in its own setting as a rebuke meant to shame Judah, and add that Christians have seen in it the sacrifice of the messianic age, a reading the Council of Trent endorsed. Jewish interpreters read it differently: Rashi explains it of the nations' recognition that God is above all, or, following the rabbis, of prayers and Torah study offered anywhere [cite:sefaria-rashi-malachi-1-11]. The Didache, Justin and Irenaeus applied it to the Eucharist.",
+      "Hebrews: once for all: Hebrews teaches that Christ offered himself once for all (Hebrews 7:27; 10:10–14) and now lives for ever to intercede for us (Hebrews 7:24–25). It never clearly mentions the Eucharist. The Catholic Church agrees that the sacrifice of the cross is complete and cannot be repeated, and teaches that the Mass does not add to it but makes it present (Ecclesia de Eucharistia 12; CCC 1366–1367). Hebrews also calls Christians to offer God a sacrifice of praise and to share what they have (Hebrews 13:15–16). See “Is the Mass a sacrifice?”",
+      "Paul in Corinth: Paul's letters show how the earliest churches celebrated. He reminds the Corinthians that every sacrifice creates communion, whether Christian, Jewish or pagan, so they cannot share both the table of the Lord and the table of demons (1 Corinthians 10:14–22). He rebukes them because some ate their fill while the poor went hungry, hands on the account of the Last Supper he received from the Lord, and says that each celebration proclaims the Lord's death until he comes (1 Corinthians 11:17–26). For Paul the Eucharist cannot be separated from the unity and charity of the community.",
       "Many Protestant Christians read these passages differently, especially about sacrifice and Christ's presence in the Eucharist. Their views and the Catholic responses are set out below.",
     ],
     teaching: {
       catechism: [
         { paragraphs: "1090", url: ccc("__P2W") },
         { paragraphs: "1333–1344", url: ccc("__P3Z") },
+        { paragraphs: "1362–1367", url: ccc("__P41") },
       ],
       scripture: [
-        { passage: "Genesis 14:18–20", url: bible("genesis/14") },
-        { passage: "Exodus 12:1–14", url: bible("exodus/12") },
-        { passage: "Luke 22:14–20", url: bible("luke/22") },
-        { passage: "1 Corinthians 11:23–26", url: bible("1corinthians/11") },
-        { passage: "Luke 24:13–35", url: bible("luke/24") },
-        { passage: "Acts 2:42", url: bible("acts/2") },
-        { passage: "Revelation 5:6–14", url: bible("revelation/5") },
+        {
+          passage: "Genesis 14:18–20",
+          url: bible("genesis/14"),
+          note: "Melchizedek, king of Salem (Jerusalem) and priest of God Most High, brings out bread and wine and blesses Abram; in context, a meal of welcome after a victory. Hebrews compares Christ's priesthood to Melchizedek's. Seeing his bread and wine as a figure of the Eucharist is traditional Christian typology, found in Cyprian, Ambrose and the Roman Canon.",
+        },
+        {
+          passage: "Exodus 12:1–14",
+          url: bible("exodus/12"),
+          note: "Each household sacrifices a lamb, marks its doorposts with the blood, and eats the lamb with unleavened bread on the night of deliverance, to be kept as a memorial for ever. The New Testament explicitly links the Passover to Christ and to the Last Supper.",
+        },
+        {
+          passage: "Luke 22:14–20",
+          url: bible("luke/22"),
+          note: "Luke presents the Last Supper as a Passover meal; the New American Bible's notes say that Jesus gives the Passover's deliverance a new meaning in the blood he will shed. He calls the bread his body given for his disciples and the cup the new covenant in his blood, and tells them to do this in memory of him.",
+        },
+        {
+          passage: "1 Corinthians 11:23–26",
+          url: bible("1corinthians/11"),
+          note: "The earliest written account of the Last Supper, which Paul says he received from the Lord and handed on. It includes the command to repeat Jesus' action, and says that each celebration proclaims the Lord's death until he comes.",
+        },
+        {
+          passage: "Luke 24:13–35",
+          url: bible("luke/24"),
+          note: "On the road to Emmaus the risen Jesus explains the Scriptures and is recognized in the breaking of the bread. The New American Bible's notes call the episode catechetical and liturgical; Christians have long seen in it the two parts of the Mass, word and Eucharist.",
+        },
+        {
+          passage: "Acts 2:42",
+          url: bible("acts/2"),
+          note: "The first Jerusalem community devotes itself to the apostles' teaching, communal life, the breaking of the bread and the prayers. The New American Bible's notes see its religious life centered in the Eucharist, joined to the sharing of goods with the poor.",
+        },
+        {
+          passage: "Revelation 5:6–14",
+          url: bible("revelation/5"),
+          note: "In John's vision heaven worships the Lamb who was slain, with incense and a new song. The Church teaches that its earthly liturgy shares in a foretaste of this heavenly worship (CCC 1090); that is the Church's reading, not a description of the Mass in the text itself.",
+        },
+        {
+          passage: "Exodus 16:4–15",
+          url: bible("exodus/16"),
+          note: "God gives Israel bread from heaven each day in the wilderness. The New American Bible's notes add that by Jesus' time the manna was expected to return in the last days. In John 6 Jesus contrasts it with the true bread from heaven, an explicit New Testament connection.",
+        },
+        {
+          passage: "Exodus 24:3–11",
+          url: bible("exodus/24"),
+          note: "Moses seals the covenant with sacrificial blood, and the elders see God and eat and drink, which the New American Bible's notes explain as the sacrificial meal. Jesus' words over the cup echo this blood of the covenant.",
+        },
+        {
+          passage: "Jeremiah 31:31–34",
+          url: bible("jeremiah/31"),
+          note: "God promises a new covenant, written on the heart, with the forgiveness of sins. Jesus speaks of the new covenant in his blood, and Hebrews quotes this passage at length (Hebrews 8): an explicit New Testament connection.",
+        },
+        {
+          passage: "Leviticus 7:11–15",
+          url: bible("leviticus/7"),
+          note: "The thanksgiving offering (todah), brought with unleavened and leavened bread and eaten on the day it is offered. Some Christian scholars see it as a background for the Eucharist, whose name means thanksgiving; the New Testament does not make this connection.",
+        },
+        {
+          passage: "Leviticus 24:5–9",
+          url: bible("leviticus/24"),
+          note: "Twelve loaves set before the Lord every Sabbath and then eaten by the priests in a holy place. Seeing this showbread as a figure of the Eucharist is a typological reading; the New Testament mentions it only when Jesus recalls David eating it.",
+        },
+        {
+          passage: "Leviticus 16",
+          url: bible("leviticus/16"),
+          note: "The Day of Atonement, when the high priest entered the inner sanctuary with sacrificial blood once a year. Hebrews reads Christ's death and entry into heaven against this rite, to show that his one sacrifice is complete.",
+        },
+        {
+          passage: "Psalm 110",
+          url: bible("psalms/110"),
+          note: "A royal psalm in which God promises the king victory and gives him priestly status like Melchizedek's. The New Testament applies it to Christ, and Hebrews builds on its promise of a priest for ever its teaching on Christ's eternal priesthood.",
+        },
+        {
+          passage: "Psalm 116:12–19",
+          url: bible("psalms/116"),
+          note: "A psalm of thanksgiving for rescue: the psalmist takes the cup of salvation and offers a sacrifice of thanksgiving in the Temple. The New American Bible's notes read the cup as wine poured out in gratitude. Christians have heard in it the language of the Eucharist; that is a later application.",
+        },
+        {
+          passage: "Malachi 1:10–11",
+          url: bible("malachi/1"),
+          note: "The prophet shames careless priests by contrast with offerings made to God's name among the nations. The New American Bible's notes say Christians have read the pure offering as the sacrifice of the messianic age, a reading Trent endorsed; Jewish commentators such as Rashi read it of the nations' recognition of God, or of prayer offered anywhere.",
+        },
+        {
+          passage: "1 Corinthians 10:1–22",
+          url: bible("1corinthians/10"),
+          note: "Paul reads Israel's wilderness story as a warning, calling the manna and the water from the rock spiritual food and drink. He then argues that every sacrifice creates communion, so sharing the cup and bread of the Lord rules out sharing in pagan sacrifices.",
+        },
+        {
+          passage: "Hebrews 9:11–28",
+          url: bible("hebrews/9"),
+          note: "Christ enters not a sanctuary made by hands but heaven itself, once for all, with his own blood. Read against the Day of Atonement, the passage teaches that his sacrifice is complete. Catholic teaching agrees, and holds that the Mass makes this one sacrifice present without adding to it (CCC 1366–1367).",
+        },
+        {
+          passage: "Hebrews 13:10–16",
+          url: bible("hebrews/13"),
+          note: "“We have an altar”: the New American Bible's notes take this to mean Christ's sacrifice, not the Eucharist, which Hebrews never clearly mentions; some Catholic interpreters see the Eucharist here. The passage goes on to call for a sacrifice of praise and for sharing what we have.",
+        },
       ],
-      documents: ["sacrosanctum-concilium"],
+      documents: ["sacrosanctum-concilium", "ecclesia-de-eucharistia", "trent-session-22"],
     },
-    resources: ["video-mass-pitre", "stpaul-fourth-cup", "ewtn-eucharist-in-scripture", "book-lambs-supper", "video-hahn-mass-in-scripture", "video-bith-mass-from-scripture"],
-    related: ["mass-as-sacrifice", "real-presence", "what-happens-at-mass", "why-did-jesus-die"],
+    resources: ["video-mass-pitre", "stpaul-fourth-cup", "ewtn-eucharist-in-scripture", "book-lambs-supper", "video-hahn-mass-in-scripture", "video-bith-mass-from-scripture", "pitre-jewish-roots-mass", "video-pitre-jewish-roots-eucharist", "sefaria-pesachim-10", "sefaria-leviticus-rabbah-9-7", "sefaria-menachot-29a", "sefaria-rashi-malachi-1-11", "cyprian-letter-62", "ambrose-on-the-mysteries", "justin-dialogue-trypho-41"],
+    related: ["mass-as-sacrifice", "real-presence", "what-happens-at-mass", "why-did-jesus-die", "what-is-the-eucharist", "fathers-on-the-eucharist", "salvation-history", "ascension"],
     debate: {
       catholicPosition: {
         summary:
@@ -156,12 +324,12 @@ export const mass: Topic[] = [
           position:
             "Protestants agree that Christ instituted the Lord's Supper and that the Church must celebrate it as he commanded. Many hold that the New Testament describes a meal of remembrance and communion rather than the Mass as Catholics understand it. The Westminster Confession, for example, teaches that in the Supper Christ is not offered up to his Father; there is “only a commemoration” of his one offering on the cross (29.2).",
           variations:
-            "Practice and belief differ. The Augsburg Confession says Lutheran churches were falsely accused of abolishing the Mass, “for the Mass is retained among us, and celebrated with the highest reverence” (Article XXIV), while rejecting its sacrificial understanding. Baptists describe the Lord's Supper as “a symbolic act of obedience” in which the church memorializes Christ's death (Baptist Faith and Message, VII).",
+            "Practice and belief differ. The Augsburg Confession says Lutheran churches were falsely accused of abolishing the Mass, “for the Mass is retained among us, and celebrated with the highest reverence” (Article XXIV), while rejecting its sacrificial understanding. Baptists describe the Lord's Supper as “a symbolic act of obedience” in which the church memorializes Christ's death (Baptist Faith and Message, VII). The Heidelberg Catechism (1563) sharply contrasted the Lord's Supper with the Mass (Q&A 80); in 2006 the Christian Reformed Church placed the last paragraphs of that answer in brackets, judging that they do not accurately reflect the official teaching and practice of today's Roman Catholic Church.",
           arguments: [
             {
               claim: "The New Testament never calls the Lord's Supper a sacrifice or its table an altar.",
               response:
-                "Catholics point to Paul, who compares the Lord's table with Israel's sacrifices and pagan altars, warning that one cannot share both the table of the Lord and the table of demons (1 Corinthians 10:21), and to Hebrews, which says Christians have an altar from which those who serve the old tabernacle have no right to eat (Hebrews 13:10). Malachi foretold a pure offering among the nations (Malachi 1:11), a verse the Didache applies to the Sunday Eucharist. See “Is the Mass a sacrifice?”",
+                "Catholics point to Paul, who compares the Lord's table with Israel's sacrifices and pagan altars, warning that one cannot share both the table of the Lord and the table of demons (1 Corinthians 10:21). Some Catholic interpreters also see the Eucharist in Hebrews' words that Christians have an altar from which those who serve the old tabernacle have no right to eat (Hebrews 13:10), though others, including the New American Bible's notes, read that verse as referring to Christ's sacrifice. Malachi foretold a pure offering among the nations (Malachi 1:11), a verse the Didache applies to the Sunday Eucharist. See “Is the Mass a sacrifice?”",
               authority: "apologetic-argument",
             },
             {
@@ -177,7 +345,7 @@ export const mass: Topic[] = [
               authority: "apologetic-argument",
             },
           ],
-          sources: ["westminster-confession", "augsburg-confession", "baptist-faith-message"],
+          sources: ["westminster-confession", "augsburg-confession", "baptist-faith-message", "heidelberg-catechism"],
         },
       ],
       fathers: [

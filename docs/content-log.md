@@ -1903,3 +1903,61 @@ topics and search.
 
 **Gaps documented:** the Pontifical Biblical Commission's documents (no English text reached; not cited), P52 (not
 named), Bauckham and Burridge (not named).
+
+## NE3 Batch 3: The Eucharist and the Mass (2026-12-12)
+
+Evidence, sources, verification, gaps and before-and-after wording: `docs/evidence/ne3-batch-3.md`. No topic changes
+status: every topic stays *Draft*, and nothing is reviewed. No new page.
+
+**Topics deepened:** `what-is-the-eucharist` (the hub: one gift, many aspects; source and summit; food for the journey;
+one body; the poor; eternal life; links to every deeper page), `mass-in-scripture` (Melchizedek, Passover, the manna,
+the blood of the covenant, the todah, the bread of the Presence, the Day of Atonement, Malachi 1:11, Hebrews and Paul,
+each read in its own setting first, with Jewish readings and disputed points marked and no passage presented as a
+prediction), `real-presence` (substance and appearances; not a physical change; the whole Christ under either kind;
+doctrine kept apart from philosophical explanation; John 6; the medieval debates, Aquinas, the Reformation and Trent;
+the Eastern Orthodox, Oriental Orthodox, Lutheran, Reformed, Anglican and Baptist views in their own sources),
+`fathers-on-the-eucharist` (the Didache, Ignatius, Justin, Irenaeus, Tertullian, Cyprian, Cyril, Ambrose and Augustine,
+each dated, with the figurative texts engaged), `what-happens-at-mass` (one act of worship; sacrifice and meal; sent
+out; universal teaching, Roman Rite and local custom kept apart; linked to the step-by-step guide, not rebuilt) and
+`why-go-to-mass-on-sunday` (the Sabbath and the Lord's Day; early witnesses; Dies Domini; the obligation paragraphs
+unchanged). Existing labels and anchors are kept; "Belief and later terms" on the Fathers page moved under "Learn more".
+
+**Corrections:** the Hebrews 13:10 response now notes the NABRE's different reading; the John 6:66 wording no longer
+implies a single cause; a GIRM phrase whose USCCB wording could not be re-read is paraphrased.
+
+**Scripture notes:** 45 more (159 in the app). **Resources:** 27 new (1,888); five Advanced Studies sources reused.
+**Apologetics:** one claim added (42 → 43; the homepage reads "All 43 objections"). **Review items added:** 1.16, 2.29, 4.15, 6.18, 10.21 (200 items, 19 release
+blockers).
+
+**Gaps documented:** ARCIC 1971, BEM, the United Methodist "This Holy Mystery", the LCMS on "consubstantiation",
+Britannica on Marburg and Paschasius, Augustine's Sermons 227 and 272, Aquinas q. 75 a. 5, the USCCB GIRM chapter 2
+(none cited).
+
+## NE3 Batch 3 extension: the sacrifice of the Mass, adoration, the consecration, Oriental Orthodoxy (2026-12-12)
+
+Authorized by the owner before Batch 3 is closed. Evidence: `docs/evidence/ne3-batch-3.md`, Part II. No topic changes
+status: every topic stays *Draft*, and nothing is reviewed. One new page: the tradition page
+`/apologetics/oriental-orthodoxy`, made by giving the existing tradition entry an overview (no new destination or system).
+
+**Topics deepened:** `mass-as-sacrifice` (sacrifice in Israel; Passover and covenant; "Not one word alone"; the Last
+Supper and the new covenant; Hebrews 7–10 in its own setting, then Catholic and Protestant readings; Christ's continuing
+priesthood; priests and the one High Priest; thanksgiving and communion; the early writers; Trent, Session 22; six
+objections answered; Malachi 1:11 no longer described as foretelling), `eucharistic-adoration` (Christ, not bread;
+not an obligation; doctrine, law, liturgy and devotion kept apart; reservation, the tabernacle, the monstrance,
+exposition and Benediction; adoration and the Mass; dated history with no apostolic exposition claimed; the Orthodox
+practice of reservation; the idolatry objection with Calvin, Heidelberg Q&A 80 and Article XXVIII; no promised
+outcomes) and `mass-consecration` (the Eucharistic Prayer as a whole and its eight parts, GIRM 78–79; Christ's words
+and actions; word and Spirit; East and West without a claim about the moment of change; the Anaphora of Addai and Mari;
+memorial and offering; the priest and the people; "Not a magic formula"; the elevation). Every existing label, anchor
+and practical instruction is kept. `who-can-receive-communion` is unchanged.
+
+**Also:** an Oriental Orthodox perspective on `real-presence` (it links the new page); one clause in `incarnation`
+("The Churches today") naming all six Churches and their rejection of the "Monophysite" label.
+
+**Corrections:** GIRM 79 is quoted in the USCCB edition the site cites, on `mass-intercessions` ("unblemished sacrificial
+Victim… offer their very selves"; previously the vatican.va 2002 wording) and paraphrased so on `what-happens-at-mass`;
+the Synod of Jerusalem's *metousiōsis* (decree 17) is verified against the Greek printed by CCEL.
+
+**Scripture notes:** 23 more (182 in the app). **Resources:** 26 new (1,914; two added at the final checkpoint for the Coptic dialogue dates). **Inventory:** §6.2 marks Oriental
+Orthodoxy built (11 tradition pages). **Review items added:** 1.17, 2.30, 4.16, 5.7, 6.19, 10.22 (206 items, 19
+release blockers).

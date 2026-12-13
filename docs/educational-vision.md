@@ -180,7 +180,7 @@ These add to the project's standing rules:
 |---|---|---|
 | NE1 | Navigation and discoverability | Approved after the owner's personal review |
 | NE2 | Prayer experience | R1–R10 implemented and approved (`docs/ne2-prayer-audit.md`, `docs/evidence/ne2-prayer.md`) |
-| NE3 | **Understanding the Why:** deeper biblical, theological, philosophical and historical explanations | Audit and standard approved (`docs/ne3-depth-audit.md`, `docs/ne3-standard.md`); Batch 0 approved and committed (`ffc0ab9`); Batch 1 (God and the Trinity) approved and committed (`af0ed7d`); Batch 2 (Jesus Christ, with the extension: three more topics and the new page "Understanding the Four Gospels") implemented, awaiting the owner's review; Batches 3–9 not started |
+| NE3 | **Understanding the Why:** deeper biblical, theological, philosophical and historical explanations | Audit and standard approved (`docs/ne3-depth-audit.md`, `docs/ne3-standard.md`); Batch 0 approved and committed (`ffc0ab9`); Batch 1 (God and the Trinity) approved and committed (`af0ed7d`); Batch 2 (Jesus Christ, with the extension and the new page "Understanding the Four Gospels") approved and committed (`10c3cdb`); Batch 3 (the Eucharist and the Mass, with the extension: three more topics and the tradition page "Oriental Orthodoxy") implemented, awaiting the owner's review; Batches 4–9 not started |
 | NE4A | **Salvation History:** the unified biblical story from Creation through Jesus Christ and the Apostolic Church (2.1) | Not started |
 | NE4B | **The Story of Sacred Scripture:** historical introductions to all 73 books of the Catholic Bible (2.4) | Not started |
 | NE4C | **How We Got the Bible:** inspiration, apostolic Tradition, composition, canon formation, Church Fathers, councils, manuscripts, translations and preservation (2.5) | Not started |
@@ -218,3 +218,9 @@ These add to the project's standing rules:
 ### Questions still open
 - **Access:** where these experiences sit within Learn, and how they are reached from Home and Defend, without adding a
   navigation destination or burying existing ones. Decided in each phase's audit.
+
+### Candidate NE6 improvements (recorded, not built)
+- **Advanced Studies links to tradition pages** (recorded 2026-12-12, NE3 Batch 3 extension): lessons can link only to
+  topics (`related`), not to tradition pages such as `/apologetics/oriental-orthodoxy`, so the lesson "Churches of the
+  East" cannot point to the Oriental Orthodoxy page. Allowing lessons to link tradition pages is an architectural
+  change for NE6 (connected learning). It needs the owner's approval; nothing has been changed.

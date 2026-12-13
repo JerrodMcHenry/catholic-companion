@@ -212,7 +212,7 @@ The Church distinguishes three levels of teaching, set out in the Profession of 
 | `incarnation` ✓ | Why did God become man? | Incarnation | B | P1 | `who-is-jesus` |  |
 | `jesus-fully-human` | Was Jesus truly human? | Hypostatic union, two natures | I | P2 | `chalcedon-and-oriental-orthodoxy` | |
 | `virgin-birth` | Was Jesus born of a virgin? | Virginal conception | B | P2 | `who-is-mary` | |
-| `why-did-jesus-die` ✓ | Why did Jesus die on the cross? | Atonement, redemption, Paschal Mystery | B | P1 | `how-are-we-saved`, `mass-as-sacrifice` |  |
+| `why-did-jesus-die` ✓ | Why did Jesus die on the cross? | Atonement, redemption, Paschal Mystery | B | P1 | `how-are-we-saved`, `mass-as-sacrifice` | D: Protestantism, Judaism (debate section added in NE3 Batch 2) |
 | `resurrection` ✓ | Did Jesus really rise from the dead? | Resurrection | B | P1 | `easter-season` | D: atheism, Islam |
 | `was-jesus-crucified` ✓ | Was Jesus really crucified? | | I | P1 | `why-did-jesus-die` | D: Islam |
 | `ascension` ✓ | What is the Ascension? | | B | P3 | `second-coming` | |
@@ -261,7 +261,7 @@ The Church distinguishes three levels of teaching, set out in the Profession of 
 | `dead-sea-scrolls` | What are the Dead Sea Scrolls? | Qumran | I | P3 | `bible-manuscripts`, `septuagint` | |
 | `septuagint` | What is the Septuagint? | LXX, Greek Old Testament | I | P2 | `catholic-bible-books`, `formation-of-the-canon` | D: Protestantism, Judaism |
 | `biblical-covenants` | What are the covenants in the Bible? | Covenants with Noah, Abraham, Moses, and David; New Covenant | I | P2 | `old-and-new-testament`, `old-covenant` | |
-| `four-gospels` | Why are there four Gospels, and how are they different? | Synoptic Gospels | B | P2 | `who-wrote-the-gospels` | |
+| `understanding-the-four-gospels` ✓ | What are the four Gospels? | Synoptic Gospels; the fourfold Gospel | B | P2 | `who-wrote-the-gospels` | Planned as `four-gospels` ("Why are there four Gospels, and how are they different?"); built under this slug in the NE3 Batch 2 extension (owner-authorized) |
 | `the-temple` | What was the Temple, and why does it matter for Christians? | Second Temple, Holy of Holies | I | P2 | `passover-and-the-eucharist`, `mass-as-sacrifice` | Context for Jewish dialogue |
 | `did-the-church-hide-the-bible` | Did the Catholic Church keep the Bible from people? | Chained Bibles, vernacular | I | P2 | `catholic-bible-books` | D: Protestantism |
 | `the-psalms` | What are the Psalms? | Psalter | I | P3 | `mass-responsorial-psalm` | |
@@ -307,11 +307,11 @@ The Church distinguishes three levels of teaching, set out in the Profession of 
 | `confirmation` ✓ | What is Confirmation? | Chrismation | B | P1 | `who-is-the-holy-spirit` | |
 | `confirmation-age` | Why is Confirmation given at different ages? | Restored order | I | P3 | `confirmation` | |
 | `what-is-the-eucharist` ✓ | What is the Eucharist? | Holy Communion, Blessed Sacrament | B | P1 | `real-presence` | |
-| `real-presence` ✓ | What is the Real Presence of Jesus in the Eucharist? | Transubstantiation | B | P1 | `mass-as-sacrifice` | D: Protestantism; built (debate section added in a later batch) |
+| `real-presence` ✓ | What is the Real Presence of Jesus in the Eucharist? | Transubstantiation | B | P1 | `mass-as-sacrifice` | D: Protestantism, Eastern Orthodoxy, Oriental Orthodoxy; built (debate section added in a later batch; the Orthodox perspectives in NE3 Batch 3) |
 | `mass-as-sacrifice` ✓ | Is the Mass a sacrifice? | Eucharistic sacrifice | I | P1 | `why-did-jesus-die` | D: Protestantism |
 | `passover-and-the-eucharist` | How is the Eucharist connected to the Passover? | Last Supper, Seder, paschal lamb | I | P2 | `mass-in-scripture`, `the-temple` | Context for Jewish dialogue |
 | `who-can-receive-communion` ✓ | Who can receive Communion? | Communion guidelines, intercommunion | B | P1 | `how-to-receive-communion` | D: Protestantism; R |
-| `eucharistic-adoration` ✓ | What is Eucharistic adoration? | Adoration, Benediction | B | P2 | `real-presence` | Built 2026-11-25 |
+| `eucharistic-adoration` ✓ | What is Eucharistic adoration? | Adoration, Benediction | B | P2 | `real-presence` | Built 2026-11-25; D: Protestantism (debate section added in NE3 Batch 3) |
 | `confession` ✓ | What is Confession? | Penance, Reconciliation | B | P1 | `how-to-go-to-confession` | |
 | `why-confess-to-a-priest` ✓ | Why confess to a priest? | | I | P1 | `confession` | D: Protestantism |
 | `how-to-go-to-confession` ✓ | How do I go to Confession? | Examination of conscience, Act of Contrition | B | P1 | `confession` | |
@@ -929,7 +929,7 @@ Primary sources are **named** here; their URLs are located and verified in the b
 | Pentecostal (`pentecostal`) ✓ | Christian | P2 | Holy Spirit, Scripture, charismatic gifts (also present in Catholic charismatic renewal) | Baptism, sacraments, authority | `infant-baptism`, `who-is-the-holy-spirit` | Assemblies of God Statement of Fundamental Truths | |
 | Evangelical and non-denominational (`evangelical`) ✓ | Christian | P1 | Christ, Scripture, conversion, mission | Church, sacraments, Tradition | `did-jesus-found-a-church`, `faith-and-works`, `end-times` | Lausanne Covenant; NAE Statement of Faith | |
 | Eastern Orthodoxy (`eastern-orthodoxy`) ✓ | Christian | P1 | Sacraments, apostolic succession, Mary, liturgy, the Fathers | Papal primacy and infallibility, filioque, purgatory (as defined), Immaculate Conception | `peter-the-rock`, `papal-infallibility`, `filioque`, `great-schism`, `purgatory` | Divine Liturgy of St. John Chrysostom; statements of the Ecumenical Patriarchate | Orientalium Ecclesiarum†; Ut Unum Sint† |
-| Oriental Orthodoxy (`oriental-orthodoxy`) | Christian | P2 | Nearly all doctrine; common Christological declarations | Council of Chalcedon terminology, papacy | `chalcedon-and-oriental-orthodoxy`, `peter-the-rock` | Common declarations (Paul VI–Shenouda III, 1973; John Paul II–Ignatius Zakka I, 1984) | |
+| Oriental Orthodoxy (`oriental-orthodoxy`) ✓ | Christian | P2 | Nearly all doctrine; common Christological declarations | Council of Chalcedon terminology, papacy | `chalcedon-and-oriental-orthodoxy`, `peter-the-rock` | Common declarations (Paul VI–Shenouda III, 1973; John Paul II–Ignatius Zakka I, 1984) | |
 | Assyrian Church of the East (`assyrian-church-of-the-east`) | Christian | P3 | Sacraments, apostolic succession | Ephesus terminology, papacy | `mother-of-god` | Common Christological Declaration (1994) | |
 | Latter-day Saints (`latter-day-saints`) ✓ | Christian-identified | P1 | Jesus as Savior, family, moral life | Nature of God, Trinity, additional scripture, Great Apostasy, validity of baptism | `trinity-in-scripture`, `great-apostasy`, `book-of-mormon` | Book of Mormon; Articles of Faith (churchofjesuschrist.org) | CDF response on LDS baptism (2001; URL to locate) |
 | Jehovah's Witnesses (`jehovahs-witnesses`) ✓ | Christian-identified | P1 | Scripture, moral life, God's name honored | Divinity of Christ, Trinity, soul, hell, authority | `divinity-of-jesus`, `trinity-in-scripture`, `hell`, `human-soul`, `who-goes-to-heaven` | jw.org† | |
@@ -1019,12 +1019,12 @@ Generated from the **D** notes in the inventory (and the Traditions column of §
 
 <!-- generated: debate-index -->
 
-- **Protestantism** (44): `are-catholics-christians` ✓, `catholic-bible-books` ✓, `septuagint`, `did-the-church-hide-the-bible`, `did-jesus-found-a-church` ✓, `sola-scriptura` ✓, `peter-the-rock` ✓, `papal-infallibility` ✓, `apostolic-succession` ✓, `sacraments-in-scripture`, `infant-baptism` ✓, `real-presence` ✓, `mass-as-sacrifice` ✓, `who-can-receive-communion` ✓, `why-confess-to-a-priest` ✓, `priestly-celibacy`, `women-and-the-priesthood`, `why-honor-mary` ✓, `mother-of-god` ✓, `immaculate-conception` ✓, `perpetual-virginity`, `assumption`, `praying-to-saints` ✓, `relics`, `statues-and-images` ✓, `contraception`, `faith-and-works` ✓, `assurance-of-salvation`, `purgatory` ✓, `indulgences`, `end-times`, `constantine`, `inquisition`, `vatican-i`, `formation-of-the-canon`, `mass-in-scripture` ✓, `call-no-man-father`, `repetitive-prayer`, `revelation-and-rome`, `is-catholicism-pagan`, `church-wealth`, `praying-directly-to-god` ✓, `once-saved-always-saved`, `predestination`
-- **Eastern Orthodoxy** (11): `filioque`, `peter-the-rock` ✓, `papal-infallibility` ✓, `immaculate-conception` ✓, `purgatory` ✓, `great-schism` ✓, `vatican-i`, `primacy-and-supremacy`, `essence-energies`, `orthodox-sacraments`, `catholic-orthodox-reunion`
-- **Oriental Orthodoxy** (1): `chalcedon-and-oriental-orthodoxy`
+- **Protestantism** (46): `are-catholics-christians` ✓, `catholic-bible-books` ✓, `septuagint`, `did-the-church-hide-the-bible`, `did-jesus-found-a-church` ✓, `sola-scriptura` ✓, `peter-the-rock` ✓, `papal-infallibility` ✓, `apostolic-succession` ✓, `sacraments-in-scripture`, `infant-baptism` ✓, `real-presence` ✓, `mass-as-sacrifice` ✓, `who-can-receive-communion` ✓, `why-confess-to-a-priest` ✓, `priestly-celibacy`, `women-and-the-priesthood`, `why-honor-mary` ✓, `mother-of-god` ✓, `immaculate-conception` ✓, `perpetual-virginity`, `assumption`, `praying-to-saints` ✓, `relics`, `statues-and-images` ✓, `contraception`, `faith-and-works` ✓, `assurance-of-salvation`, `purgatory` ✓, `indulgences`, `end-times`, `constantine`, `inquisition`, `vatican-i`, `formation-of-the-canon`, `mass-in-scripture` ✓, `call-no-man-father`, `repetitive-prayer`, `revelation-and-rome`, `is-catholicism-pagan`, `church-wealth`, `praying-directly-to-god` ✓, `once-saved-always-saved`, `predestination`, `why-did-jesus-die` ✓, `eucharistic-adoration` ✓
+- **Eastern Orthodoxy** (12): `filioque`, `peter-the-rock` ✓, `papal-infallibility` ✓, `immaculate-conception` ✓, `purgatory` ✓, `great-schism` ✓, `vatican-i`, `primacy-and-supremacy`, `essence-energies`, `orthodox-sacraments`, `catholic-orthodox-reunion`, `real-presence` ✓
+- **Oriental Orthodoxy** (2): `chalcedon-and-oriental-orthodoxy`, `real-presence` ✓
 - **Latter-day Saints** (4): `trinity-in-scripture` ✓, `early-church` ✓, `great-apostasy`, `book-of-mormon`
 - **Jehovah's Witnesses** (9): `trinity-in-scripture` ✓, `who-is-the-holy-spirit` ✓, `divinity-of-jesus` ✓, `human-soul`, `st-michael`, `hell` ✓, `early-church` ✓, `great-apostasy`, `who-goes-to-heaven`
-- **Judaism** (7): `trinity-in-scripture` ✓, `prophecy-fulfilled`, `septuagint`, `statues-and-images` ✓, `old-covenant`, `jewish-objections-to-jesus`, `isaiah-53`
+- **Judaism** (8): `trinity-in-scripture` ✓, `prophecy-fulfilled`, `septuagint`, `statues-and-images` ✓, `old-covenant`, `jewish-objections-to-jesus`, `isaiah-53`, `why-did-jesus-die` ✓
 - **Islam** (10): `trinity-in-scripture` ✓, `divinity-of-jesus` ✓, `resurrection` ✓, `was-jesus-crucified` ✓, `statues-and-images` ✓, `crusades`, `muhammad-and-the-quran` ✓, `bible-corruption-claims`, `jesus-in-the-quran`, `muhammad-in-the-bible`
 - **Hinduism** (4): `salvation-of-non-christians` ✓, `do-all-religions-lead-to-god` ✓, `reincarnation`, `yoga-and-meditation`
 - **Buddhism** (4): `salvation-of-non-christians` ✓, `do-all-religions-lead-to-god` ✓, `reincarnation`, `yoga-and-meditation`
@@ -1243,7 +1243,7 @@ Debate sections extend existing topics and tradition pages support them; neither
 - `trinity-in-scripture` names Latter-day Saints among its traditions, so its debate section is assigned to Batch 16, when the Latter-day Saints page is written; its Jehovah's Witness, Islam, and Judaism perspectives may be drafted with the topic in Batch 12. `was-jesus-crucified` gets its Islam debate section in Batch 12.
 - The six P2 topics in pathway 8.4 stay P2; at launch that pathway is the eight topics available then (see §8.4).
 - **Launch scope is now frozen.** No topics are added to the inventory or promoted to P1 unless a substantial omission is identified and approved.
-- Oriental Orthodoxy (P2) has no launch requirement; the Eastern Orthodoxy page (Batch 11) distinguishes it, and the Eastern Catholic Churches.
+- Oriental Orthodoxy (P2) has no launch requirement; the Eastern Orthodoxy page (Batch 11) distinguishes it, and the Eastern Catholic Churches. Its own page was built in the NE3 Batch 3 extension (2026-12-12), authorized by the owner.
 
 **Before launch:** hide categories and tradition pages that are still empty (decided in Phase 3).
 
@@ -1261,11 +1261,11 @@ Generated from the inventory tables by `scripts/curriculum.mjs` (no dependencies
 |---|---|---|---|---|---|---|---|
 | 4.1 Foundations of Catholicism | 13 | 8 | 5 | 0 | 1 | 0 | 9 |
 | 4.2 God and the Holy Trinity | 12 | 4 | 4 | 4 | 3 | 0 | 5 |
-| 4.3 Jesus Christ | 16 | 7 | 7 | 2 | 4 | 0 | 9 |
+| 4.3 Jesus Christ | 16 | 7 | 7 | 2 | 5 | 0 | 9 |
 | 4.4 Creation and the Human Person (new) | 11 | 4 | 6 | 1 | 2 | 3 | 4 |
-| 4.5 Sacred Scripture | 21 | 6 | 12 | 3 | 5 | 1 | 6 |
+| 4.5 Sacred Scripture | 21 | 6 | 12 | 3 | 5 | 1 | 7 |
 | 4.6 The Church, Sacred Tradition, and Church Authority | 19 | 10 | 8 | 1 | 5 | 1 | 10 |
-| 4.7 The Seven Sacraments | 30 | 14 | 14 | 2 | 8 | 4 | 17 |
+| 4.7 The Seven Sacraments | 30 | 14 | 14 | 2 | 9 | 4 | 17 |
 | 4.9 Mary | 11 | 4 | 4 | 3 | 5 | 1 | 4 |
 | 4.10 Saints and Angels | 22 | 3 | 13 | 6 | 4 | 1 | 9 |
 | 4.11 Prayer and Spiritual Life | 25 | 7 | 10 | 8 | 0 | 2 | 11 |
@@ -1283,7 +1283,7 @@ Generated from the inventory tables by `scripts/curriculum.mjs` (no dependencies
 | 5 Holy Mass (themes and parts) | 65 | 51 | 9 | 5 | 1 | 3 | 51 |
 | 6.3 Comparison questions | 6 | 4 | 2 | 0 | 1 | 3 | 4 |
 | 7.2 Apologetics-only questions | 27 | 2 | 16 | 9 | 27 | 11 | 2 |
-| **Total** | **487** | **168** | **237** | **82** | **91** | **57** | **248** |
+| **Total** | **487** | **168** | **237** | **82** | **93** | **57** | **249** |
 
 <!-- /generated: counts -->
 
