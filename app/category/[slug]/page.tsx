@@ -168,6 +168,17 @@ export default async function CategoryPage({ params }: PageProps<"/category/[slu
             </div>
           </div>
         )}
+        {/* NE4D–NE4E: the chronological history and the history of beliefs, before the single-question topics. */}
+        {category.slug === "history" && (
+          <ul className="mb-6 space-y-3">
+            <li>
+              <CardLink href="/learn/church-history" eyebrow="Twelve periods" title="The History of Christ's Church" description="Two thousand years, from the apostles to today: the councils, East and West, the Reformations and the modern Church." />
+            </li>
+            <li>
+              <CardLink href="/apologetics/beliefs-through-history" eyebrow="Defend the Faith" title="Catholic Beliefs Through History" description="Where Catholic beliefs and practices come from, from Scripture and the earliest evidence to today." />
+            </li>
+          </ul>
+        )}
         {category.slug === "becoming-catholic" && (
           <div className="mb-6">
             <CardLink

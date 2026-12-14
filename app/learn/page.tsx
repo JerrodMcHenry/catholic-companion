@@ -4,6 +4,8 @@ import { GuideCard, SectionTitle } from "@/components/cards";
 import { quickLink as topic } from "@/components/quick-link";
 import { commonArguments } from "@/content";
 import { eraHref, publishedEras, SH_HREF } from "@/content/salvation-history";
+import { BELIEFS_HREF } from "@/content/beliefs";
+import { CHURCH_HISTORY_HREF } from "@/content/church-history";
 import { HOW_WE_GOT_HREF, SCRIPTURE_HREF } from "@/content/scripture";
 
 // The objection count comes from the data, as on Home, so it cannot go stale (NE4A A1; it read "41" while there were 47).
@@ -171,6 +173,20 @@ export default function LearnPage() {
             />
           </li>
           <li>
+            {/* NE4D: the chronological history, twelve periods from the apostles to today. */}
+            <GuideCard
+              href={CHURCH_HISTORY_HREF}
+              title="The History of Christ's Church"
+              description="Two thousand years, period by period: the martyrs and Fathers, the councils, East and West, the Reformations and the modern Church."
+              icon={icons.history}
+              links={[
+                { href: `${CHURCH_HISTORY_HREF}#periods`, label: "The twelve periods" },
+                { href: `${CHURCH_HISTORY_HREF}#continuity`, label: "Apostolic continuity" },
+                { href: `${CHURCH_HISTORY_HREF}#difficult-chapters`, label: "Difficult chapters" },
+              ]}
+            />
+          </li>
+          <li>
             <GuideCard
               href="/category/history"
               title="The Early Church & Church History"
@@ -185,6 +201,7 @@ export default function LearnPage() {
 
       {/* The questions and objections themselves live in Defend the Faith; this keeps the old /explore#questions anchor. */}
       <Section id="questions" title="Questions & Objections" intro="Honest answers for the curious, the skeptical, and those coming from another faith.">
+        <div className="space-y-3">
         <GuideCard
           href="/apologetics"
           title="Common Questions & Objections"
@@ -192,6 +209,19 @@ export default function LearnPage() {
           icon={icons.questions}
           links={[{ href: "/apologetics#arguments", label: `All ${objectionCount} objections` }, { href: "/category/faith-and-reason", label: "Faith & Reason" }, { href: "/apologetics#traditions", label: "Other traditions & religions" }]}
         />
+        {/* NE4E: lives in Defend the Faith; reached from here too. */}
+        <GuideCard
+          href={BELIEFS_HREF}
+          title="Catholic Beliefs Through History"
+          description="In Defend the Faith: where Catholic beliefs and practices come from, from Scripture and the earliest evidence to today."
+          icon={icons.beliefs}
+          links={[
+            { href: `${BELIEFS_HREF}/eucharist-and-mass`, label: "The Eucharist" },
+            { href: `${BELIEFS_HREF}/papacy-and-succession`, label: "The papacy" },
+            { href: `${BELIEFS_HREF}/mary`, label: "Mary" },
+          ]}
+        />
+        </div>
       </Section>
 
       <Section id="deeper" title="Go Deeper" intro="For study at a university level, with Sunday's Scripture, or in the Church's own sources.">

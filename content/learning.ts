@@ -68,6 +68,7 @@ export const foundationsUnits: FoundationsUnit[] = [
       { label: "Catechism 748–870: the Church", href: ccc("__P26") },
       { label: "Acts 1–2", href: bible("acts/1") },
     ],
+    next: [{ href: "/learn/church-history", label: "The History of Christ's Church" }, { href: "/apologetics/beliefs-through-history", label: "Catholic Beliefs Through History" }], // NE4D–NE4E
   },
   {
     id: "unit-5",

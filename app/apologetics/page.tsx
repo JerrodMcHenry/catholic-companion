@@ -4,6 +4,8 @@ import { CardLink, SectionTitle, TopicList } from "@/components/cards";
 import { Chips } from "@/components/topic-lists";
 import { commonArguments, commonQuestions, comparisonTopics, debateTopics, getTopic, hasPage, topicsFor, topicsIn, traditions } from "@/content";
 import { studiesSubjects } from "@/content/studies";
+import { BELIEFS_HREF } from "@/content/beliefs";
+import { CHURCH_HISTORY_HREF } from "@/content/church-history";
 
 // Defend the Faith (NE1, 2026-12-11; "Common Questions & Objections" before). The route and internal ids stay
 // "apologetics", and the anchors #questions, #arguments and #traditions are kept. Every objection is visible without
@@ -103,6 +105,17 @@ export default function DefendPage() {
         <section key={f.id} id={f.id} aria-labelledby={`${f.id}-title`} className="mt-12 scroll-mt-6">
           <SectionTitle id={`${f.id}-title`}>{f.title}</SectionTitle>
           <p className="-mt-2 mb-4 leading-relaxed text-ink-soft">{f.intro}</p>
+          {/* NE4E–NE4D: the two historical sections, before the topics that answer single questions. */}
+          {f.id === "history" && (
+            <ul className="mb-5 space-y-3">
+              <li>
+                <CardLink href={BELIEFS_HREF} eyebrow="Catholic Beliefs Through History" title="Where Catholic beliefs come from" description="The Eucharist, the papacy, Mary, the sacraments, purgatory, the Rosary and more: from Scripture and the earliest evidence to today." />
+              </li>
+              <li>
+                <CardLink href={CHURCH_HISTORY_HREF} eyebrow="Learn" title="The History of Christ's Church" description="Two thousand years, period by period, with the evidence for apostolic continuity and the difficult chapters told honestly." />
+              </li>
+            </ul>
+          )}
           <Chips slugs={f.slugs} more={f.id === "reason" ? [{ href: "/category/faith-and-reason", label: "Faith and Reason" }] : f.id === "history" ? [{ href: "/category/history", label: "Church History" }] : []} />
         </section>
       ))}

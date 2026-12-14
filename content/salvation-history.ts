@@ -3531,7 +3531,7 @@ export const eraSearchTerms: Record<number, string> = {
   5: "Joshua; Judges; Ruth; conquest of Canaan",
   6: "1 Samuel; 2 Samuel; Psalms; Psalter; monarchy; Proverbs; Ecclesiastes; Song of Songs",
   7: "1 Kings; 2 Kings; Isaiah; northern kingdom; Assyria",
-  8: "Jeremiah; Ezekiel; Daniel; Babylon; Babylonian captivity; Persian period",
+  8: "Jeremiah; Ezekiel; Daniel; Babylon; Babylonian captivity; Persian period; new covenant promised",
   9: "Hellenistic period; intertestamental period; between the Testaments; Septuagint; Roman rule; Judaism in the time of Jesus",
   10: "life of Jesus; Gospels; Passion; Holy Week; ministry of Jesus",
   11: "Acts; Book of Acts; Acts of the Apostles; Paul; Saint Paul; apostle Paul; conversion of Paul; missionary journeys; Antioch; Gentiles; circumcision; letters of Paul; epistles",

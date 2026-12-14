@@ -13,6 +13,8 @@ import { explanationAnchors, slugify, splitExplanation, TOPIC_PAGE_IDS } from "@
 import { EXAMINATION_HREF, examinationTopics } from "@/content/examination";
 import { SH_HREF, eraHref, publishedEras, salvationHistoryTopics, storyTopics } from "@/content/salvation-history";
 import { scriptureTopics } from "@/content/scripture";
+import { beliefHref, beliefTopics, findBelief } from "@/content/beliefs";
+import { CHURCH_HISTORY_HREF, findPeriod, historyOverviewTopics, historyTopics, overview as chOverview, periodHref } from "@/content/church-history";
 import { cite, commonArguments, getCategory, getTopic, massNeighbors, massSections, resourcesFor, topics, topicsFor } from "@/content";
 
 export const dynamicParams = false; // Unknown topics are a 404.
@@ -150,6 +152,29 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
           <CardLink href={c.href} eyebrow="Sacred Scripture" title={c.title} description={c.description} />
         </div>
       ))}
+
+      {/* NE4D–NE4E: the history of this belief, or the period that tells this subject's history. */}
+      {beliefTopics[topic.slug] && (() => {
+        const b = findBelief(beliefTopics[topic.slug])!;
+        return (
+          <div className="mt-6">
+            <CardLink href={beliefHref(b)} eyebrow="Beliefs Through History" title={b.title} description={b.short} />
+          </div>
+        );
+      })()}
+      {historyTopics[topic.slug] && (() => {
+        const p = findPeriod(historyTopics[topic.slug])!;
+        return (
+          <div className="mt-6">
+            <CardLink href={periodHref(p)} eyebrow={`Church History · ${p.dates}`} title={p.title} description={p.short} />
+          </div>
+        );
+      })()}
+      {historyOverviewTopics.includes(topic.slug) && (
+        <div className="mt-6">
+          <CardLink href={CHURCH_HISTORY_HREF} eyebrow="Church History" title={chOverview.title} description="Two thousand years, period by period, told from the evidence." />
+        </div>
+      )}
 
       {storyTopics[topic.slug] && (() => {
         const { era: n, section } = storyTopics[topic.slug];

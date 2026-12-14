@@ -1,6 +1,8 @@
 import type { Resource } from "./types";
 import { studyResources } from "./resources-studies";
 import { scriptureLibrary } from "./resources-scripture";
+import { historyLibrary } from "./resources-history";
+import { historyMedia } from "./resources-history-media";
 
 // The shared resource registry. Every URL here was opened and checked by hand.
 // Advanced Catholic Studies resources live in their own file (resources-studies.ts) and are merged in at the end.
@@ -9626,4 +9628,4 @@ const general: Resource[] = [
   },
 ];
 
-export const resources: Resource[] = [...general, ...studyResources, ...scriptureLibrary];
+export const resources: Resource[] = [...general, ...studyResources, ...scriptureLibrary, ...historyLibrary, ...historyMedia];

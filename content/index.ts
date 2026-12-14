@@ -19,6 +19,8 @@ export type * from "./types";
 import { prayerCollections } from "./prayers";
 import { eraHref, overview as shOverview, publishedEras, SH_HREF } from "./salvation-history";
 import { bookHref, books as bibleBooks, groupOf, HOW_WE_GOT_HREF, overview as scriptureOverview, SCRIPTURE_HREF } from "./scripture";
+import { BELIEFS_HREF, beliefHref, beliefs, overview as beliefsOverview } from "./beliefs";
+import { CHURCH_HISTORY_HREF, overview as chOverview, periodHref, periods } from "./church-history";
 export { profileLine, resourceLabel, resourceTypeLabel, statusAbbreviation } from "./types";
 
 const topicBySlug = new Map(topics.map((t) => [t.slug, t]));
@@ -93,6 +95,15 @@ export function savableItems(): Record<string, SavedItem> {
   items["page:how-we-got-the-bible"] = { title: "How We Got the Bible", href: HOW_WE_GOT_HREF, label: "Sacred Scripture", description: "Inspiration, the canon, manuscripts, translations, and why Bibles differ." };
   for (const b of bibleBooks) {
     items[`page:scripture-${b.slug}`] = { title: `${b.name} (The Books of the Bible)`, href: bookHref(b), label: `Sacred Scripture · ${groupOf(b).title}`, description: b.short };
+  }
+  // NE4D–NE4E: Church History and its periods; Catholic Beliefs Through History and each belief.
+  items["page:church-history"] = { title: chOverview.title, href: CHURCH_HISTORY_HREF, label: "Church History", description: chOverview.short };
+  for (const p of periods) {
+    items[`page:church-history-${p.slug}`] = { title: `${p.title} (Church History)`, href: periodHref(p), label: `Church History · ${p.dates}`, description: p.short };
+  }
+  items["page:beliefs-through-history"] = { title: beliefsOverview.title, href: BELIEFS_HREF, label: "Defend the Faith", description: beliefsOverview.short };
+  for (const b of beliefs) {
+    items[`page:beliefs-${b.slug}`] = { title: `${b.title} (Beliefs Through History)`, href: beliefHref(b), label: "Beliefs Through History", description: b.short };
   }
   for (const r of resources) {
     items[`resource:${r.id}`] = {

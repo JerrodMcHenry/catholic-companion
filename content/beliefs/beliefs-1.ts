@@ -1,0 +1,435 @@
+import type { BeliefText, NewResource } from "./types";
+
+export const beliefs: BeliefText[] = [
+  {
+    slug: "eucharist-and-mass",
+    title: "The Eucharist and the Mass",
+    short:
+      "How Christians have celebrated the Eucharist from the Last Supper to today: what the earliest sources show, what developed, and what has never changed.",
+    question: "Did the first Christians celebrate the Mass and believe that the Eucharist is Christ's body and blood?",
+    intro: [
+      "This page follows the evidence for the Eucharist in date order: what the New Testament reports, what Christian writers of the first centuries describe, how the Church's teaching and the shape of its worship developed, and what the Church teaches now. Each item carries a label, so that you can tell apostolic teaching from a dated historical witness, a later development of doctrine, a discipline the Church can change, or a devotion.",
+      "The longer quotations from the early writers are gathered in [The Fathers on the Eucharist](/topic/fathers-on-the-eucharist), and the doctrine itself is explained in [The Real Presence](/topic/real-presence). The aim here is narrower: to set out the chain of witnesses, to say plainly where the evidence is debated, and to separate what has stayed constant from what has changed.",
+    ],
+    scripture: {
+      paragraphs: [
+        "Four New Testament texts report what Jesus did with bread and wine on the night before he died: Matthew 26, Mark 14, Luke 22 and 1 Corinthians 11. Paul's letter, written to Corinth in the mid-50s, is the oldest, and Paul says he is passing on a tradition he himself received. Luke's account includes the command to repeat the action: “This is my body which is given for you: this do in remembrance of me” (Luke 22:19, King James Version). That Jesus instituted this rite and told his followers to continue it is apostolic teaching recorded in Scripture; how his words are to be understood is where Christians later divided.",
+        "Paul already treats the rite as a real sharing in Christ, not only a reminder of him. He asks, “The cup of blessing which we bless, is it not the communion of the blood of Christ? The bread which we break, is it not the communion of the body of Christ?” (1 Corinthians 10:16, King James Version). He warns that eating unworthily makes a person answerable for the Lord's body and blood (11:27), and he says the meal proclaims the Lord's death until he comes (11:26), joining remembrance, sacrifice and hope in a single act.",
+        "John's Gospel has no account of the institution at the Supper. Instead, in the synagogue at Capernaum, Jesus calls himself the living bread from heaven and says that the bread he will give is his flesh, given for the life of the world (John 6:51). Catholics, Orthodox and many Lutherans read the discourse as pointing to the Eucharist; many Reformed and evangelical readers take it chiefly as a call to faith. Acts adds that the first believers in Jerusalem held fast to the apostles' teaching, their common life, the breaking of the bread and the prayers (Acts 2:42). The Passover setting of that night is told in the Salvation History section on [the Last Supper](/learn/salvation-history/jesus-christ-and-the-new-covenant#the-last-supper).",
+      ],
+      passages: [
+        { ref: "1 Corinthians 11:23–29", why: "The earliest written account of the Last Supper, handed on by Paul as a tradition he received, with a warning against receiving unworthily." },
+        { ref: "1 Corinthians 10:16–17", why: "Paul calls the cup and bread a communion in Christ's blood and body, and the one loaf a sign that many are one body." },
+        { ref: "Mark 14:22–24", why: "Mark's account: the bread is Jesus' body and the cup his blood of the covenant, echoing the covenant sealed at Sinai." },
+        { ref: "Luke 22:14–20", why: "Luke sets the Supper at Passover and records the command to do this in remembrance of him." },
+        { ref: "John 6:48–58", why: "The Bread of Life discourse, read by Catholics and Orthodox as Jesus' promise of the Eucharist." },
+        { ref: "Acts 2:42–46", why: "The first community's life, including the breaking of the bread in their homes." },
+        { ref: "Malachi 1:11", why: "The prophecy of a pure offering among the nations, which the Didache, Justin and Irenaeus applied to the Eucharist." },
+      ],
+    },
+    earliest: [
+      {
+        date: "Late 1st or early 2nd century (date debated)",
+        source: "The Didache, chapters 9–10 and 14",
+        kind: "evidence",
+        resource: "didache",
+        text: "This brief church manual, which most scholars place in the late first or early second century and some earlier, gives thanksgiving prayers over a cup and broken bread and admits only the baptized to share them. Chapters 9–10 do not speak of Christ's body and blood, and scholars disagree about whether they describe the Eucharist itself or a related community meal. Chapter 14 tells believers to meet on the Lord's day, confess their sins and give thanks so that their sacrifice may be pure, and links that sacrifice to Malachi's pure offering among the nations. It is the earliest text to call the Christian rite a sacrifice.",
+      },
+      {
+        date: "About 107–110 (traditional date)",
+        source: "Ignatius of Antioch, Letter to the Smyrnaeans 7–8",
+        kind: "evidence",
+        resource: "ignatius-smyrnaeans",
+        text: "Writing to churches in Asia Minor while being taken to Rome to die, Ignatius criticizes people who stay away from the Eucharist because they deny that it is the flesh of the Savior who suffered, and he says that a proper Eucharist is one celebrated under the bishop or by someone he authorizes. His letters are usually dated to the reign of Trajan; a minority of scholars argues for a somewhat later date. They are the earliest writings outside the New Testament that call the Eucharist Christ's flesh in plain words.",
+      },
+      {
+        date: "About 155",
+        source: "Justin Martyr, First Apology 65–67",
+        kind: "evidence",
+        resource: "justin-first-apology",
+        text: "Justin, a lay Christian teacher in Rome, explained Christian worship to the emperor Antoninus Pius. His account is the earliest description of the whole shape of the Sunday celebration: readings from the apostles' memoirs or the prophets, a homily by the one presiding, common prayer, the kiss of peace, bread and a cup of wine and water brought forward, a long thanksgiving answered by the people's Amen, communion given by the deacons, and a portion taken to those absent. He says the food is received as the flesh and blood of the incarnate Jesus. The Catechism observes that this basic order has remained in all the great liturgical families (CCC 1345).",
+      },
+      {
+        date: "About 180",
+        source: "Irenaeus of Lyons, Against Heresies 4.17–18 and 5.2",
+        kind: "evidence",
+        resource: "irenaeus-against-heresies-4-18",
+        text: "Irenaeus, who had heard Polycarp preach in his youth, calls the Eucharist the new offering of the new covenant and uses it to argue against teachers who despised the body. He writes that “our opinion is in accordance with the Eucharist, and the Eucharist in turn establishes our opinion” (Against Heresies 4.18.5). His argument only works if his readers already held that the consecrated bread and cup are Christ's body and blood: for him this was a shared starting point, not a novelty he had to defend.",
+      },
+      {
+        date: "Early 3rd century (attribution and date debated)",
+        source: "The Apostolic Tradition, traditionally attributed to Hippolytus of Rome",
+        kind: "evidence",
+        text: "This church order contains a complete Eucharistic prayer: the opening dialogue in which the people are invited to lift up their hearts, thanksgiving for Christ's saving work, the words of institution, a remembrance and offering of the bread and cup, and a prayer that the Holy Spirit be sent upon the Church's offering. It was long read as a Roman text of about 215, but many scholars now regard it as a composite work that grew in stages, possibly between the second and fourth centuries, and question both its author and its Roman origin. The Second Eucharistic Prayer of the present Roman Missal is modeled on its anaphora.",
+      },
+      {
+        date: "4th century",
+        source: "The great anaphoras of East and West",
+        kind: "evidence",
+        text: "By the fourth century the main families of Eucharistic prayer (anaphora) can be seen: the Greek anaphoras later named for Basil and John Chrysostom, the Syriac Anaphora of Addai and Mari, and in the West the core of the Roman Canon, parts of which Ambrose of Milan quotes in his instructions On the Sacraments. Their words differ, but all give thanks, recall Christ's death and resurrection, offer the gifts and pray for fruitful communion. Addai and Mari, which may be among the oldest still in use, has no continuous narrative of the institution; in 2001 the Holy See nonetheless recognized it as a valid Eucharistic prayer.",
+      },
+    ],
+    development: [
+      {
+        date: "9th–11th centuries",
+        title: "Corbie, Berengar and the first great controversy",
+        kind: "development",
+        text: "In the ninth century two monks of Corbie, Paschasius Radbertus and Ratramnus, wrote in different ways about how the bread is Christ's body. In the eleventh, Berengar of Tours argued that the bread remains bread and is Christ's body only as a sign. Several councils condemned his view, and in 1079 a Roman synod had him confess that the bread and wine are changed in their substance into Christ's body and blood. The dispute pushed the Western Church to say exactly what changes, steering between a merely symbolic account and a crudely physical one.",
+      },
+      {
+        date: "1215",
+        title: "The Fourth Lateran Council names the change",
+        kind: "development",
+        text: "The council's opening profession of faith said that the bread and wine are transubstantiated into Christ's body and blood by divine power. Theologians had used the word during the twelfth century; Lateran IV gave it conciliar standing. The term expresses the ancient belief in Christ's presence with a new precision: what the bread and wine are is changed, while what can be seen and tasted remains.",
+      },
+      {
+        date: "1215",
+        title: "Communion at least once a year",
+        kind: "discipline",
+        text: "The same council's canon 21 required every Catholic who had reached the age of discretion to confess and to receive communion at least once a year, at Easter. The law reveals how rare lay communion had become in the medieval West, in contrast with the weekly communion Justin describes. A form of this minimum remains in Church law today (CCC 1389).",
+      },
+      {
+        date: "1264",
+        title: "The feast of Corpus Christi",
+        kind: "devotion",
+        text: "Pope Urban IV extended the feast of the Body and Blood of Christ to the whole Latin Church in 1264, after a movement begun at Liège, where the Augustinian nun Juliana of Mont-Cornillon had urged it. Thomas Aquinas is traditionally credited with its Office and hymns. Processions with the Host, its exposition on the altar and Eucharistic adoration outside Mass grew in the following centuries from the much older custom of keeping the sacrament for the sick (CCC 1379). These are devotions the Church commends; no Catholic is bound to any one of them.",
+      },
+      {
+        date: "About 1272–1273",
+        title: "Thomas Aquinas's explanation",
+        kind: "development",
+        text: "In the third part of the Summa Theologiae (questions 73–83), Aquinas gave the account of transubstantiation that the Church has drawn on most: the whole substance of the bread becomes the body of Christ, the appearances remain, and Christ is present not as in a place but in the manner of substance. His account is a theological explanation of the doctrine, not the doctrine itself.",
+      },
+      {
+        date: "About 1100–1415",
+        title: "Communion under one kind",
+        kind: "discipline",
+        text: "From roughly the twelfth century the Western Church gradually stopped offering the cup to lay people, out of fear of spilling the consecrated wine and for practical reasons, while theologians explained that Christ is received whole under either kind. The Council of Constance (1415) upheld the practice against the Hussites, and Trent (1562) treated it as a discipline the Church may regulate. Since the Second Vatican Council the cup has again been widely offered in the Latin Church; the Eastern Churches never gave it up.",
+      },
+      {
+        date: "1551 and 1562",
+        title: "The Council of Trent, Sessions 13 and 22",
+        kind: "development",
+        text: "Answering the Reformers, Trent's thirteenth session (1551) taught that Christ is truly, really and substantially present and that the change is fittingly called transubstantiation. Its twenty-second session (1562) taught that the Mass is a true sacrifice: the one sacrifice of the cross, now offered without bloodshed, which applies the fruits of Calvary and adds nothing to it (compare CCC 1366–1367). After the council Pius V issued a revised Roman Missal in 1570, while allowing rites more than two centuries old, such as those of Milan and some religious orders, to continue.",
+      },
+      {
+        date: "1905 and 1910",
+        title: "Pius X and frequent communion",
+        kind: "discipline",
+        text: "For centuries many devout Catholics received communion only a few times a year. A decree of 1905 approved by Pius X (Sacra Tridentina Synodus) urged frequent and even daily communion for all in a state of grace with a right intention, and the decree Quam singulari (1910) set First Communion at the age of reason, about seven. Pius XII and Paul VI later shortened the fast before communion, to three hours in 1957 and to one hour in 1964.",
+      },
+      {
+        date: "1963–1970",
+        title: "The Second Vatican Council and the Missal of Paul VI",
+        kind: "discipline",
+        text: "The Constitution on the Sacred Liturgy (1963) called for a revision of the rites so that the faithful could take a full and active part, opened the way to the vernacular and a wider range of Scripture readings, and restored the prayer of the faithful. Paul VI promulgated the revised Roman Missal in 1969, published in 1970, with new Eucharistic prayers beside the Roman Canon. Benedict XVI widened permission to use the earlier form in 2007 (Summorum Pontificum), and Francis restricted it again in 2021 (Traditionis custodes). These are changes of rite and discipline; the Church teaches that the substance of the sacrament is untouched by them.",
+      },
+    ],
+    today: [
+      "The Catholic Church teaches that the Eucharist is “the source and summit of the Christian life” (CCC 1324); that in it the whole Christ, body and blood, soul and divinity, is “truly, really, and substantially contained” (CCC 1374); and that the Mass is a sacrifice because it makes present the one sacrifice of the cross as its memorial and applies its fruit, without repeating it (CCC 1366–1367; see [The Mass as Sacrifice](/topic/mass-as-sacrifice)). These are doctrines of faith. The language of substance is the Church's chosen way of stating them, but Paul VI taught that the Church's formulas are not tied to any one school of philosophy (Mysterium Fidei 24).",
+      "Much around the Eucharist is discipline and can change: the language of the liturgy, which forms of the Roman Rite may be used, whether communion is given under one kind or both, the length of the fast and the minimum frequency of communion. The Church requires Catholics to receive at least once a year, at Easter time if possible, and strongly encourages communion every Sunday and even daily (CCC 1389). Communion under the form of bread alone gives the whole Christ, though receiving under both kinds is a fuller sign of the meal (CCC 1390). The Eastern Catholic Churches celebrate the same Eucharist in their own Divine Liturgies.",
+    ],
+    notAtFirst: [
+      "The first Christians did not celebrate the Mass in the form a Catholic knows today. At first there were no fixed written texts: Justin says the president gave thanks according to his ability, and the Didache lets prophets give thanks as they wish. The Eucharist was celebrated in homes and, at Rome, in Greek before Latin, a change that probably happened in the later fourth century. Church buildings, vestments, the full liturgical calendar, the Roman Canon in its final form, the elevation of the Host after the consecration (from about 1200), tabernacles, monstrances, Benediction and processions came later. Adoration outside Mass grew from reserving the sacrament for the sick and absent, which Justin already mentions, into a medieval and modern devotion.",
+      "The word transubstantiation and the systematic account of substance and appearances are medieval; the early Church expressed its belief in Christ's presence without them. Communion under one kind for the laity is a later Western discipline, and infrequent communion was a medieval pattern, not an ancient one. What the sources show from the second century is constant: a Sunday assembly, readings and preaching, a great prayer of thanksgiving over bread and wine, communion for the baptized, and the conviction that the gifts are Christ's body and blood and a pure offering. For how the rites grew, see [How the Liturgy Developed](/learn/studies/sacraments-liturgy-spirituality/development-of-the-liturgy).",
+    ],
+    otherViews: [
+      "The Eastern Orthodox and Oriental Orthodox Churches share the Catholic belief that the bread and wine truly become Christ's body and blood and that the Divine Liturgy is a sacrifice. Their tradition stresses the prayer calling down the Holy Spirit (the epiclesis) as part of the consecration, gives communion under both kinds, and generally prefers to speak of a change (in Greek, metabolē) as a mystery rather than adopt the scholastic explanation, although the Orthodox Synod of Jerusalem in 1672 did use the Greek equivalent of transubstantiation. The Catholic Church recognizes that these Churches have true sacraments, above all the priesthood and the Eucharist (CCC 1399).",
+      "Protestants differ among themselves. Luther firmly held Christ's bodily presence in the Supper while rejecting transubstantiation and the Mass as a sacrifice offered for the living and the dead, and Lutherans still confess his true presence (Augsburg Confession, article 10). At Marburg in 1529 Luther and Huldrych Zwingli could not agree: Zwingli took Jesus' words as meaning the bread signifies his body, and saw the Supper as a memorial and pledge of faith, a view shared today by many Baptists and other evangelicals. John Calvin and the Reformed churches teach that believers truly feed on Christ through the Spirit while his body remains in heaven; Anglicans hold a range of views. Many Protestants object that a sacrifice of the Mass seems to add to Christ's offering made once for all (Hebrews 10:10–14). Catholics answer that it adds nothing, because it is that one offering made present.",
+    ],
+    topics: ["fathers-on-the-eucharist", "real-presence", "mass-as-sacrifice", "mass-in-scripture", "eucharistic-adoration", "what-is-the-eucharist", "what-happens-at-mass", "who-can-receive-communion"],
+    studies: [
+      "/learn/studies/sacraments-liturgy-spirituality/real-presence",
+      "/learn/studies/sacraments-liturgy-spirituality/eucharistic-sacrifice",
+      "/learn/studies/sacraments-liturgy-spirituality/development-of-the-liturgy",
+      "/learn/studies/sacraments-liturgy-spirituality/eastern-catholic-liturgies",
+    ],
+    resources: ["video-mass-pitre", "video-barron-real-presence", "video-hahn-mass-in-scripture", "ecclesia-de-eucharistia", "st-trent-13", "trent-session-22", "lateran-iv-canons", "sacrosanctum-concilium"],
+  },
+  {
+    slug: "papacy-and-succession",
+    title: "The Papacy and Apostolic Succession",
+    short:
+      "How Peter's role and the place of the bishop of Rome are attested, contested and developed, from the New Testament to today's ecumenical dialogues.",
+    question: "Did the early Church recognize Peter's successors in Rome, and how did the papacy develop?",
+    intro: [
+      "Catholics believe that Christ gave Peter a unique role among the apostles, that the apostles handed on their pastoral office to bishops, and that the bishop of Rome succeeds to Peter's role as the visible source of unity for the whole Church. This page follows the evidence in date order and labels each item: what is apostolic, what a dated source shows, what developed later, and what is discipline. It also says plainly where the evidence is thin or disputed.",
+      "The case from Scripture is set out in [Peter the Rock](/topic/peter-the-rock), the succession of bishops in [Apostolic Succession](/topic/apostolic-succession), and the 1870 definition in [Papal Infallibility](/topic/papal-infallibility). The question here is historical: how the churches of the first centuries related to Rome, what forms papal authority took over time, and what the Church today is willing to rethink.",
+    ],
+    scripture: {
+      paragraphs: [
+        "Three Gospel passages give Peter a role no other apostle receives by name. In Matthew, Jesus says: “thou art Peter, and upon this rock I will build my church” (Matthew 16:18, King James Version), and gives him the keys of the kingdom. In Luke, at the Last Supper, Jesus says he has prayed that Peter's faith will not fail and charges him, once he has turned back, to strengthen his brethren (Luke 22:32). In John, the risen Jesus three times asks for Peter's love and three times tells him to feed his lambs and sheep (John 21:15–17).",
+        "Acts shows Peter leading the first community and opening the mission to the Gentiles, and Paul goes up to Jerusalem to visit him (Galatians 1:18). The New Testament also shows the apostles acting together: at the meeting in Jerusalem James sums up the decision after Peter speaks (Acts 15), and Paul once opposed Peter to his face at Antioch (Galatians 2:11–14). His place in the first generation is traced in the Salvation History section on [Peter among the apostles](/learn/salvation-history/pentecost-and-the-apostolic-church#peter-among-the-apostles).",
+        "These texts are apostolic witness to Peter's role. They do not state that the role passes to successors, or that it belongs to the bishops of Rome: Catholics draw those conclusions from Scripture read together with the early Church's practice and teaching (CCC 880–882). Many Protestant interpreters read the rock as Peter's confession of faith or as Christ himself, and many Orthodox writers see Peter's confession continued in every bishop who keeps the true faith.",
+      ],
+      passages: [
+        { ref: "Matthew 16:13–20", why: "Simon is named Rock, the Church is to be built on the rock, and Peter receives the keys and the power to bind and loose." },
+        { ref: "Luke 22:31–32", why: "Jesus prays that Peter's faith will not fail and gives him the task of strengthening his brothers." },
+        { ref: "John 21:15–19", why: "The risen Jesus three times commissions Peter to feed his flock and foretells his death." },
+        { ref: "Acts 15:6–21", why: "Peter speaks decisively at the Jerusalem meeting, and James proposes the decision: primacy and shared deliberation together." },
+        { ref: "Galatians 1:18–2:14", why: "Paul visits Peter, recognizes him as an apostle to the circumcised, and later rebukes him at Antioch." },
+        { ref: "1 Peter 5:1–13", why: "Peter writes as a fellow elder from Babylon, a name widely read as a code name for Rome." },
+      ],
+    },
+    earliest: [
+      {
+        date: "About 96 (date debated)",
+        source: "1 Clement",
+        kind: "evidence",
+        resource: "clement-1-corinthians",
+        text: "The church of Rome writes to the church of Corinth, which had deposed its presbyters, urging it to restore them. The letter says the apostles appointed leaders and arranged for other approved men to succeed them (chapters 42–44), and it claims that its counsel is spoken through the Holy Spirit. It recalls the martyrdoms of Peter and Paul (chapter 5), without naming the place. It names no single bishop and speaks of the leaders as presbyters and overseers together; later tradition named Clement, listed third after Peter among Rome's bishops, as its author. Most scholars date it to the mid-90s, though some suggest earlier or later.",
+      },
+      {
+        date: "About 107–110 (traditional date)",
+        source: "Ignatius of Antioch, Letter to the Romans",
+        kind: "evidence",
+        resource: "ignatius-romans",
+        text: "Ignatius urges six churches in Asia Minor to unite around their bishop, yet his letter to Rome mentions no bishop at all. He greets the Roman church in unusually exalted terms, as the church “which presides over love” (Romans, greeting), and says he does not give them orders as Peter and Paul did (chapter 4). Catholics read the greeting as recognizing Rome's leadership in charity; others read it as warm praise implying no authority. The silence about a Roman bishop is one reason historians debate when Rome came to be led by a single presiding bishop, which many think was clear only around the middle of the second century.",
+      },
+      {
+        date: "About 155 and about 190",
+        source: "Anicetus, Polycarp and Victor, reported by Eusebius",
+        kind: "evidence",
+        resource: "eusebius-church-history-5",
+        text: "Eusebius, writing in the early fourth century and drawing on a letter of Irenaeus, reports that when Polycarp of Smyrna visited Bishop Anicetus in Rome around 155, the two disagreed about when to keep Easter but remained in communion. Around 190 Bishop Victor of Rome tried to cut off the churches of Asia that kept the feast on the fourteenth day of the Jewish month of Nisan, after synods in several regions had discussed the question; Irenaeus and others urged him to keep the peace (Church History 5.23–24). The episode shows a Roman bishop acting beyond his own city, and other bishops feeling free to rebuke him.",
+      },
+      {
+        date: "About 180",
+        source: "Irenaeus of Lyons, Against Heresies 3.3",
+        kind: "evidence",
+        resource: "irenaeus-against-heresies-3-3",
+        text: "Against Gnostic teachers who claimed secret traditions, Irenaeus points to the public succession of bishops in churches founded by apostles, and takes Rome as his chief example, listing its bishops from Linus, appointed by Peter and Paul, to Eleutherius, twelfth from the apostles. He writes that “it is a matter of necessity that every Church should agree with this Church, on account of its preeminent authority” (Against Heresies 3.3.2). The Greek original is lost and the Latin is ambiguous: scholars debate whether he means that all must agree with Rome or that Rome's faith reliably reflects what all the apostolic churches hold. Hegesippus, a little earlier, also compiled a Roman succession list (Eusebius, Church History 4.22). The earliest names on these lists are otherwise little known.",
+      },
+      {
+        date: "About 251–256",
+        source: "Cyprian of Carthage, The Unity of the Church and letters",
+        kind: "evidence",
+        resource: "cyprian-unity",
+        text: "Cyprian wrote that Christ built the Church on Peter to show that it is one (The Unity of the Church 4), and in his letters he calls Rome the chair of Peter and the principal church. Yet when Bishop Stephen of Rome ruled that converts baptized by heretics should not be baptized again, Cyprian and councils of African bishops refused, and Firmilian of Caesarea complained in a letter that Stephen boasted of holding Peter's succession. The dispute was never settled between them, and both men are honored as saints. The wider Church later followed Stephen on the question of baptism. Catholics see in Cyprian a high view of Peter's chair; Orthodox and Protestant readers note that he did not think Rome could overrule a fellow bishop.",
+      },
+    ],
+    development: [
+      {
+        date: "343–399",
+        title: "Rome in the age of the councils",
+        kind: "development",
+        text: "The Western Council of Sardica (343) allowed a deposed bishop to appeal to the bishop of Rome. In 380 the emperor Theodosius I ordered his subjects to hold the faith that Peter had delivered to the Romans, as taught by Bishop Damasus of Rome and Bishop Peter of Alexandria. Damasus (366–384) and Siricius (384–399), whose letter of 385 to a Spanish bishop is the oldest surviving papal decretal, increasingly spoke as Peter's heirs. Meanwhile the Council of Constantinople (381) gave its own city honor after Rome because it was the new Rome, a political rather than Petrine reason that marked a lasting difference between East and West.",
+      },
+      {
+        date: "440–461",
+        title: "Leo the Great and the Council of Chalcedon",
+        kind: "development",
+        text: "Pope Leo I taught that Peter continues to act in his successors. At Chalcedon in 451 the bishops received his letter on the two natures of Christ with the acclamation that Peter had spoken through Leo, having first examined whether it agreed with Cyril of Alexandria. The same council's canon 28 raised Constantinople to second rank on the ground that it was the imperial city, and Leo refused to approve it. The sources support both readings that later divided the churches: Petrine authority and reception by a council.",
+      },
+      {
+        date: "About 595",
+        title: "Gregory the Great refuses the title “universal bishop”",
+        kind: "evidence",
+        text: "Gregory I (590–604) protested when the patriarch of Constantinople styled himself ecumenical, that is universal, patriarch, and declined any such title for himself. He preferred to call himself servant of the servants of God, a title popes still use, while also holding that the care of the whole Church was entrusted to Peter. Orthodox writers cite him against later papal claims; Catholics note that the First Vatican Council quoted him to show that the primacy upholds the bishops' authority rather than absorbing it.",
+      },
+      {
+        date: "1059",
+        title: "Election by the cardinals",
+        kind: "discipline",
+        text: "Before the eleventh century popes were chosen by the clergy and people of Rome, often under heavy pressure from emperors and noble families. Nicholas II's decree of 1059 placed the election chiefly with the cardinal bishops. The Third Lateran Council (1179) required a two-thirds majority, and Gregory X (1274) introduced the conclave, in which the electors are shut in until they decide. These rules are discipline and have been changed many times, most recently by John Paul II's constitution of 1996 and later amendments; they governed the election of Leo XIV on May 8, 2025.",
+      },
+      {
+        date: "1075–1302",
+        title: "The medieval papal monarchy",
+        kind: "development",
+        text: "During the Gregorian reform, Gregory VII's Dictatus Papae (1075) listed sweeping claims, including a power to depose emperors. Innocent III (1198–1216) led a papacy with wide jurisdiction across Latin Christendom, and Boniface VIII's bull Unam Sanctam (1302) declared that subjection to the Roman pontiff is necessary for salvation, in a document that also made strong claims over temporal rulers. Historians stress how much of this belonged to medieval politics, and later Catholic teaching did not retain the claims to temporal power. In the same centuries East and West drifted apart, with Rome's claims at the center of the dispute.",
+      },
+      {
+        date: "1378–1418",
+        title: "The Western Schism and the Council of Constance",
+        kind: "evidence",
+        text: "For nearly forty years two, and then three, rival lines of popes claimed office. The Council of Constance ended the schism by deposing or accepting the resignation of the claimants and electing Martin V in 1417. Its decree Haec sancta (1415) asserted that a general council holds authority directly from Christ which even a pope must obey. Catholic theologians still debate that decree's standing; later popes and the First Vatican Council rejected conciliarism as a general theory.",
+      },
+      {
+        date: "1870",
+        title: "The First Vatican Council",
+        kind: "development",
+        text: "The constitution Pastor Aeternus defined the pope's primacy of jurisdiction over every Church and his infallibility when he defines ex cathedra a doctrine of faith or morals to be held by the whole Church. It also set limits: the Holy Spirit was not promised to Peter's successors so that they might reveal new doctrine, but so that they might guard and faithfully explain what the apostles handed on. War cut the council short before it could treat the bishops, and in 1875 Pius IX approved a statement of the German bishops rejecting the claim that bishops had become mere agents of the pope.",
+      },
+      {
+        date: "1964",
+        title: "The Second Vatican Council and collegiality",
+        kind: "development",
+        text: "Lumen Gentium taught that the bishops form a college which, together with its head the pope and never without him, holds supreme authority over the whole Church (Lumen Gentium 22), and that bishops govern their own churches as vicars of Christ, not as vicars of the pope (27). Collegiality supplied the balance that the interrupted First Vatican Council had left incomplete.",
+      },
+      {
+        date: "1995–2024",
+        title: "Ut Unum Sint and The Bishop of Rome",
+        kind: "development",
+        text: "In 1995 John Paul II invited leaders and theologians of other churches into a patient dialogue with him on how the primacy might be exercised in a form that keeps what is essential to its mission yet is “open to a new situation” (Ut Unum Sint 95). The Bishop of Rome, a study document released by the Dicastery for Promoting Christian Unity in June 2024, gathered almost thirty years of replies to that invitation and of ecumenical dialogue, and proposed ways the primacy could be lived more synodally. It is a study document, not a doctrinal definition.",
+      },
+    ],
+    today: [
+      "The Church teaches that the pope, bishop of Rome and successor of Peter, is the lasting, visible source and foundation of the unity of the bishops and of all the faithful, with full, supreme and universal power over the whole Church (CCC 882). The bishops share supreme authority as a college, but only in union with him (CCC 883). His infallibility is limited to solemn definitions, while his ordinary teaching calls for religious assent (CCC 891–892). His authority exists to serve the faith received from the apostles, not to add to it.",
+      "It helps to sort the claims. Apostolic: Christ gave Peter a unique role, and the apostles handed on their pastoral office to bishops (CCC 880–881). Development: the understanding of the Roman primacy, the forms of papal jurisdiction, and the definitions of 1870 and their balance in 1964. Discipline: how popes are elected, the College of Cardinals, the Roman Curia and the many practical ways authority is exercised, all of which the Church can and does change.",
+    ],
+    notAtFirst: [
+      "The first Christians did not know a pope in the modern sense. No first-century source shows a Roman bishop governing distant churches, and the evidence for a single presiding bishop in Rome before about the middle of the second century is debated: 1 Clement and Ignatius speak of Rome's church, not its bishop, and some historians think a group of presbyters led it before one of them became its sole head. The title pope was long given to other bishops and was only gradually reserved in the West to the bishop of Rome; the Coptic patriarch of Alexandria still bears it. Election by cardinals, the Curia, papal envoys, and the worldwide appointment of bishops by Rome, largely a nineteenth- and twentieth-century development, all came later, as did the definitions of 1870.",
+      "Catholics hold that what developed was the exercise and understanding of a role present in seed from the beginning, the kind of growth John Henry Newman described in his Essay on the Development of Christian Doctrine (1845) and the Catechism has in view when it says revelation is complete but its meaning is grasped over the centuries (CCC 66). Others see the same evidence as the growth of a human institution. The evidence alone cannot decide between these readings, but it rules out both the claim that nothing changed and the claim that Rome had no special standing until the Middle Ages. See [Reading Newman's Essay on Development](/learn/studies/reading-the-masters/newman-development-essay).",
+    ],
+    otherViews: [
+      "The Eastern Orthodox Churches honor Peter and agree that Rome held the first place among the churches in the first millennium. Most understand that primacy as one of honor and service within a communion of equal churches whose common decisions are made in councils (conciliarity), and they reject universal jurisdiction and papal infallibility. In the Ravenna document (2007), the official Catholic–Orthodox commission agreed that primacy and conciliarity depend on each other at every level of the Church and that Rome was first among the major sees in the first millennium, while leaving open how that primacy should be understood now; the Moscow Patriarchate's delegation was absent from that session and Moscow later published its own position (2013). The Oriental Orthodox Churches and the Assyrian Church of the East also do not accept papal jurisdiction.",
+      "The Reformers rejected the claim that the papacy exists by divine right. Luther's Smalcald Articles (1537) identified the papacy with the Antichrist, though Philip Melanchthon added when signing them that a pope who allowed the Gospel might be granted oversight of other bishops by human right, for the sake of peace. Many Protestants today read the rock of Matthew 16 as Peter's confession or as Christ, and locate apostolic succession in faithfulness to apostolic teaching. Yet several Lutheran, Anglican and other dialogues with Catholics have explored a possible universal ministry of unity, and John Paul II's invitation in Ut Unum Sint drew responses from many Protestant churches.",
+    ],
+    topics: ["peter-the-rock", "apostolic-succession", "papal-infallibility", "what-is-the-pope", "what-is-the-magisterium", "catholic-and-orthodox-differences", "great-schism", "marks-of-the-church"],
+    studies: [
+      "/learn/studies/church-mary-saints/peter-and-the-early-church",
+      "/learn/studies/church-mary-saints/primacy-in-dialogue",
+      "/learn/studies/church-mary-saints/collegiality-and-synodality",
+      "/learn/studies/church-history-councils/vatican-i",
+    ],
+    resources: ["vatican-i-pastor-aeternus", "lumen-gentium", "ut-unum-sint", "ravenna-document", "st-bishop-of-rome-2024", "video-horn-heschmeyer-bishop-of-rome", "video-pitre-papacy-keys", "oca-qa-pope-unity"],
+  },
+  {
+    slug: "mary",
+    title: "Mary and the Marian Doctrines",
+    short:
+      "How Christian belief about Mary grew from the Gospels through the early councils to the definitions of 1854 and 1950, and how Christians differ about her.",
+    question: "Did the early Church believe what Catholics believe about Mary?",
+    intro: [
+      "Catholic teaching about Mary includes four dogmas: that she is the Mother of God, that she remained ever a virgin, that she was conceived without original sin, and that she was taken up body and soul into heaven. They were defined at very different times, the first in 431 and the last in 1950. The Church holds that each draws out something already contained in the faith, because what it believes about Mary rests on what it believes about Christ (CCC 487).",
+      "This page traces the evidence in date order and labels each item by kind. The doctrines themselves are explained in [Mother of God](/topic/mother-of-god), [The Perpetual Virginity of Mary](/topic/perpetual-virginity), [The Immaculate Conception](/topic/immaculate-conception) and [The Assumption of Mary](/topic/assumption). The focus here is on when each belief appears, what the sources do and do not show, and where devotion differs from doctrine.",
+    ],
+    scripture: {
+      paragraphs: [
+        "The New Testament says relatively little about Mary, but what it says carries weight. Paul, the earliest writer, mentions her only indirectly: “God sent forth his Son, made of a woman, made under the law” (Galatians 4:4, King James Version), words that stress Christ's true humanity. Matthew and Luke both report that Jesus was conceived by the Holy Spirit without a human father. Luke tells of the Annunciation, where the angel greets Mary as favored by God and she consents, and of the Visitation, where Elizabeth asks, “whence is this to me, that the mother of my Lord should come to me?” (Luke 1:43, King James Version). In her song Mary says that from now on all generations will call her blessed (Luke 1:48).",
+        "John's Gospel never gives her name. It shows her at Cana, telling the servants, “Whatsoever he saith unto you, do it” (John 2:5, King James Version), and at the cross, where Jesus entrusts her and the beloved disciple to each other (John 19:26–27). Acts places her among the disciples praying before Pentecost (Acts 1:14). Revelation 12 describes a woman clothed with the sun who bears a male child destined to rule the nations; early writers mostly read her as the people of God, Israel and the Church, and later writers also as Mary. Interpretation is debated; Catholic teaching today often sees both meanings.",
+        "The Gospels also mention Jesus' brothers and sisters (Mark 6:3), and Matthew says Joseph had no relations with Mary until she bore her son (Matthew 1:25). Christians have understood these texts in different ways, as the items below show. Scripture does not narrate Mary's conception or the end of her life. For the Annunciation in the story of salvation, see [The Annunciation](/learn/salvation-history/jesus-christ-and-the-new-covenant#the-annunciation).",
+      ],
+      passages: [
+        { ref: "Luke 1:26–56", why: "The Annunciation, the Visitation and the Magnificat: Mary's consent, Elizabeth's greeting and Mary's prophecy that all generations will call her blessed." },
+        { ref: "Luke 2:1–52", why: "The birth of Jesus, Simeon's word that a sword will pierce her soul, and Mary pondering these things in her heart." },
+        { ref: "Matthew 1:18–25", why: "The virginal conception told from Joseph's side, with the prophecy of Isaiah 7:14." },
+        { ref: "Galatians 4:4", why: "The earliest New Testament reference to Christ's mother, stressing that God's Son was truly born of a woman." },
+        { ref: "John 2:1–11", why: "At Cana Mary brings the need to Jesus and directs the servants to him." },
+        { ref: "John 19:25–27", why: "At the cross Jesus gives his mother to the beloved disciple and the disciple to her." },
+        { ref: "Revelation 12:1–17", why: "The woman clothed with the sun, read as Israel, the Church and Mary; its interpretation is debated." },
+      ],
+    },
+    earliest: [
+      {
+        date: "About 107–110 (traditional date)",
+        source: "Ignatius of Antioch, Letter to the Ephesians 18–19",
+        kind: "evidence",
+        resource: "ignatius-ephesians",
+        text: "Ignatius names Mary in short, creed-like statements: Christ was conceived by Mary, of the seed of David and of the Holy Spirit, and her virginity and her giving birth were hidden from the ruler of this age. His concern is Christ's real birth against those who denied that he truly had a body; he offers no developed teaching about Mary herself.",
+      },
+      {
+        date: "About 155",
+        source: "Justin Martyr, Dialogue with Trypho 100",
+        kind: "evidence",
+        resource: "justin-dialogue-trypho-100",
+        text: "Justin contrasts Eve, who as a virgin received the serpent's word and brought forth disobedience and death, with the Virgin Mary, who received the angel's message in faith and bore the one through whom God overcomes the serpent. This is the first known statement of the parallel between Eve and Mary, which became a foundation for later reflection on Mary.",
+      },
+      {
+        date: "Mid to late 2nd century (date debated)",
+        source: "The Protoevangelium of James",
+        kind: "evidence",
+        text: "This narrative, written perhaps around the middle of the second century or somewhat later, tells of Mary's parents Joachim and Anne and her childhood in the Temple, and defends her virginity before and in giving birth. It presents Jesus' brothers as Joseph's sons by an earlier marriage. It is not Scripture, and much of it is legendary, but it shaped later belief, art and feasts, including the feast of Mary's Presentation and the traditional names of her parents.",
+      },
+      {
+        date: "About 180",
+        source: "Irenaeus of Lyons, Against Heresies 3.22 and 5.19",
+        kind: "evidence",
+        resource: "irenaeus-against-heresies-3-22",
+        text: "Irenaeus develops Justin's parallel within his vision of Christ as the new Adam who sums up and restores all things. As Eve's disobedience tied a knot, Mary's obedient faith untied it, and in the Latin text he calls Mary the advocata (advocate or patroness) of Eve (5.19). For Irenaeus, Mary has a real, freely given part in God's plan of salvation, wholly at the service of her Son.",
+      },
+      {
+        date: "3rd or 4th century (debated)",
+        source: "The Sub tuum praesidium prayer",
+        kind: "evidence",
+        text: "A Greek papyrus from Egypt, now in Manchester (P. Rylands 470), preserves a prayer asking the Theotokos, the God-bearer, for protection in time of danger. Its first editor dated the papyrus to the third century; others place it in the fourth or later. Either way, it is among the oldest known prayers addressed to Mary, and forms of it are still prayed in Catholic and Orthodox worship.",
+      },
+      {
+        date: "About 383",
+        source: "Helvidius, Jerome and Epiphanius on the brothers of the Lord",
+        kind: "evidence",
+        resource: "jerome-against-helvidius",
+        text: "In Rome, Helvidius argued that Jesus' brothers were sons of Mary and Joseph born after Jesus, and that marriage was as honorable as virginity. Jerome answered that the brothers were cousins, sons of another Mary. Epiphanius of Salamis, writing in the same years, held the older view found in the Protoevangelium, that they were Joseph's sons from an earlier marriage; Eastern Christians generally still hold it. Earlier, Tertullian appears to have assumed that they were Mary's children. The debate shows that belief in Mary's lasting virginity was widespread in the fourth century but still argued over.",
+      },
+    ],
+    development: [
+      {
+        date: "431",
+        title: "The Council of Ephesus: Theotokos",
+        kind: "development",
+        text: "The Council of Ephesus upheld the title Theotokos, God-bearer or Mother of God, against Nestorius, who preferred “Mother of Christ.” The decision was first a statement about Christ: the child Mary bore is one person, the eternal Son, not a human person joined to him. The Assyrian Church of the East did not receive the council; in 1994 its patriarch and John Paul II signed a common Christological declaration recognizing each other's faith in Christ and the legitimacy of each other's ways of naming Mary.",
+      },
+      {
+        date: "5th–7th centuries",
+        title: "The Dormition traditions and the August feast",
+        kind: "devotion",
+        text: "The first narratives of the end of Mary's life and her being taken to heaven, called Transitus or Dormition accounts, survive from about the fifth century in Syriac, Greek and other languages; some scholars think their roots are older. They are apocryphal and full of legendary detail. A feast of Mary on August 15 was kept in Jerusalem in the fifth century, spread through the Byzantine Empire around 600, and was adopted at Rome in the seventh century.",
+      },
+      {
+        date: "553 and 649",
+        title: "Ever-virgin",
+        kind: "development",
+        text: "The Second Council of Constantinople (553) called Mary ever-virgin in its condemnations, and the Lateran Synod of 649 under Pope Martin I taught that she conceived without human seed and gave birth without loss of her virginity, which remained after the birth. By then the Greek title Aeiparthenos, ever-virgin, was common in the liturgy of East and West (CCC 499).",
+      },
+      {
+        date: "12th–14th centuries",
+        title: "The Immaculate Conception debated",
+        kind: "development",
+        text: "A feast of Mary's conception was kept in the East from about the eighth century and in England by the eleventh. Around 1140 Bernard of Clairvaux objected to its introduction at Lyon, and Thomas Aquinas, like Bonaventure, held that Mary was made holy in the womb after her conception, because everyone needs Christ's redemption (Summa Theologiae III, question 27, article 2). John Duns Scotus (died 1308) answered that Christ, the perfect redeemer, could redeem his mother in the most perfect way, by preserving her from original sin; his solution gradually won wide support.",
+      },
+      {
+        date: "1476–1546",
+        title: "Rome permits both opinions",
+        kind: "development",
+        text: "Pope Sixtus IV approved a Mass and Office for the feast of the Conception in 1476 and in 1483 forbade either side to call the other heretical, since Rome had not decided the question. The Council of Trent (1546) declared that its decree on original sin did not intend to include Mary. For three more centuries the doctrine was widely held but not defined.",
+      },
+      {
+        date: "1854",
+        title: "The Immaculate Conception defined",
+        kind: "development",
+        text: "After consulting the bishops of the world in 1849, Pius IX defined in Ineffabilis Deus (December 8, 1854) that from her very conception Mary was kept free of original sin, by a unique grace given in view of the merits of Christ (CCC 491–492). Four years later at Lourdes, Bernadette Soubirous reported that the Lady she saw called herself the Immaculate Conception; the Church has approved the apparitions, but as private revelation, not as a proof of the dogma.",
+      },
+      {
+        date: "1950",
+        title: "The Assumption defined",
+        kind: "development",
+        text: "After asking the bishops in 1946 whether the doctrine could be defined and finding almost unanimous support, Pius XII defined in Munificentissimus Deus (November 1, 1950) that at the end of her life on earth Mary was taken up, body and soul, into the glory of heaven (CCC 966). The definition deliberately leaves open whether she died first, as most of the tradition holds.",
+      },
+      {
+        date: "1963–1964",
+        title: "The Second Vatican Council: Lumen Gentium, chapter 8",
+        kind: "development",
+        text: "After a close vote in October 1963, the council placed its teaching on Mary within its Constitution on the Church instead of in a separate document. Chapter 8 presents Mary within the mystery of Christ and the Church, insists that her role takes nothing from Christ, the one Mediator, and warns against both exaggeration and narrowness in devotion (Lumen Gentium 60, 67). At the close of the same session Paul VI proclaimed her Mother of the Church.",
+      },
+      {
+        date: "2025",
+        title: "Mater Populi Fidelis on Marian titles",
+        kind: "development",
+        text: "A doctrinal note issued in November 2025 by the Dicastery for the Doctrine of the Faith, and approved by Pope Leo XIV, examined the titles used for Mary's cooperation in salvation. It judged the title Co-redemptrix always inappropriate, because it risks obscuring Christ's unique mediation, and asked for care with other titles, so that Mary's cooperation is never presented as rivaling or completing the work of her Son.",
+      },
+    ],
+    today: [
+      "The Church teaches four Marian dogmas: Mary is truly Mother of God (CCC 495); she is ever-virgin (CCC 499); she was redeemed from the moment of her conception and preserved from original sin by the merits of her Son (CCC 491–492); and at the end of her earthly life she was assumed body and soul into heavenly glory (CCC 966). Each is first a statement about Christ, or about what his grace can do in a human being. The Church teaches that the brothers and sisters of Jesus in the Gospels are not other children of Mary (CCC 500).",
+      "Catholics honor Mary; they do not worship her. The Catechism says devotion to her “differs essentially from the adoration” given to the Father, the Son and the Holy Spirit (CCC 971). Traditional theology distinguishes latria, the worship due to God alone, from dulia, the honor given to the saints, and hyperdulia, the greater honor given to Mary because of her unique role; the Mass is always offered to God alone. Apparitions such as those at Guadalupe, Lourdes and Fatima, even when the Church approves them, are private revelations: they add nothing to the deposit of faith, and no Catholic is required to believe them (CCC 67).",
+    ],
+    notAtFirst: [
+      "The earliest Church had no Marian dogmas in their defined form, no Marian feasts, no Hail Mary as a complete prayer, and no Rosary. The first half of the Hail Mary, joining the greetings of Gabriel and Elizabeth, came into wide Western use around the eleventh and twelfth centuries; the second half, asking her prayers now and at the hour of death, became standard only in the fifteenth and sixteenth centuries. The Rosary took shape in the late Middle Ages, and the Luminous Mysteries were added in 2002. The Immaculate Conception was openly disputed among Catholic theologians, saints among them, for centuries and was defined only in 1854; the Assumption, celebrated for well over a thousand years, was defined only in 1950; Scripture narrates neither.",
+      "What the sources show early is growing attention to Mary as the virgin mother of the Lord, the new Eve and the holy one through whom God took flesh, and, by the fourth century at the latest, prayer addressed to her. Catholics see the later dogmas as developments of that faith, the kind of growth the Church describes when it says revelation is complete but its full meaning is grasped over time (CCC 66, 94; compare Newman's Essay on the Development of Christian Doctrine, 1845). Other Christians see some of them as additions. On apparitions, see [Private Revelation and Apparitions](/learn/studies/church-mary-saints/private-revelation).",
+    ],
+    otherViews: [
+      "The Eastern and Oriental Orthodox Churches honor Mary as Theotokos and Ever-Virgin, call her the All-Holy (Panagia), and invoke her constantly in their liturgy. They keep her Dormition on August 15 as a great feast and believe that after her death she was taken bodily into heaven, though they do not treat the papal definition of 1950 as binding. Most Orthodox theologians do not accept the Immaculate Conception as defined in 1854, largely because they understand the inheritance of Adam's sin differently from the Western tradition; they hold that Mary was wholly pure and free from personal sin.",
+      "The Reformers kept more Marian belief than many of their heirs. Luther upheld Mary as Mother of God and ever-virgin and wrote a warm commentary on the Magnificat (1521), and the Lutheran confessions call her ever virgin; Zwingli also held her perpetual virginity, while Calvin was more reserved about Marian titles and devotion. What the Reformers rejected was invoking Mary and the saints, and any role for her that seemed to compete with Christ's. Most Protestants today accept the virgin birth and honor Mary as a model of faith, but reject the Immaculate Conception, the Assumption and prayer to her, and many hold that Jesus' brothers were Mary's sons. In Mary: Grace and Hope in Christ (2005), Anglican and Catholic theologians of the international commission found much common ground while leaving open questions about the papal definitions.",
+    ],
+    topics: ["who-is-mary", "mother-of-god", "perpetual-virginity", "immaculate-conception", "assumption", "why-honor-mary", "hail-mary", "the-rosary"],
+    studies: [
+      "/learn/studies/church-mary-saints/mother-of-god-ever-virgin",
+      "/learn/studies/church-mary-saints/immaculate-conception-and-assumption",
+      "/learn/studies/church-mary-saints/mary-in-the-church",
+      "/learn/studies/church-mary-saints/private-revelation",
+    ],
+    resources: ["ineffabilis-deus", "munificentissimus-deus", "st-redemptoris-mater", "st-mater-populi-fidelis", "shoemaker-dormition", "video-pitre-new-eve-immaculate-conception", "video-akin-assumption-early-belief", "video-barron-why-mary-matters"],
+  },
+];
+
+export const newResources: NewResource[] = [];

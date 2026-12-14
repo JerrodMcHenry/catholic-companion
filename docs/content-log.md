@@ -2437,3 +2437,26 @@ corrected (one too high). **Review item added:** 12.19 (286 items, 19 release bl
   Qoheleth and Paralipomenon, and history-of-the-Bible terms). Book pages are never offered under crisis guidance.
 - **Checks:** `npm run check:scripture-books` (3,957 checks), added to `npm run check`.
 - **Review items added:** 2.44, 2.45, 4.19, 6.32, 8.20, 10.35, 12.20 (294 items, 19 release blockers, none closed).
+
+## NE4D–NE4E: The History of Christ's Church and Catholic Beliefs Through History (2026-12-14)
+
+- **Learn → The History of Christ's Church** (`/learn/church-history`): twelve periods from the apostolic Church (about
+  AD 30) to the Church today, each with sections, the people who shaped it, primary sources and further learning.
+  Sections are labelled where they tell a difficult chapter (24), another Christian tradition (14) or the evidence for
+  apostolic continuity (13); the overview indexes all three and sets out the continuity argument with its limits.
+  About 28,200 words.
+- **Defend → Catholic Beliefs Through History** (`/apologetics/beliefs-through-history`, also linked from Learn): nine
+  beliefs traced from Scripture and the earliest evidence through their development to today's teaching, with what was
+  not there at first and how other Christians see them. Every dated item is labelled apostolic teaching, historical
+  evidence, doctrinal development, discipline or devotional tradition. About 20,700 words.
+- **Sources:** 92 primary sources on the period pages (33 new, in `content/resources-history.ts`); 124 videos, articles
+  and courses from Bishop Barron, Fr. Mike Schmitz, Aquinas 101, Brant Pitre, Scott Hahn, Trent Horn, Jimmy Akin, Joe
+  Heschmeyer and Steve Weidenkopf (`content/resources-history-media.ts`), held recordings excluded. Links, titles and
+  authors checked on 2026-12-14; videos are "supplementary" (not watched). 14 KJV quotations matched by script; 103
+  Catechism paragraphs checked; no NABRE wording.
+- **Integration:** Learn (two cards), Defend's history foundation, `/category/history`, Foundations unit 4, OCIA
+  (why Catholic, Tradition, Eucharist, Mary), 41 topic pages, bookmarks and search. No history page is offered under
+  crisis guidance.
+- **Checks:** `npm run check:history`, added to `npm run check`.
+- **Review items added:** 2.46, 2.47, 6.33, 6.34, 8.21, 10.36, 12.21 (301 items, 19 release blockers, none closed).
+  Facts written from memory are listed in those items for qualified review.

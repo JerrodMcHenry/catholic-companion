@@ -26,6 +26,8 @@ import { foundationsUnits } from "./learning";
 import { lessonSequence, publishedSubjects, studiesSubjects } from "./studies";
 import { eraHref, eraSearchTerms, eras, overview as shOverview, publishedEras, SH_HREF } from "./salvation-history";
 import { bookHref, books as bibleBooks, groupOf, HOW_WE_GOT_HREF, SCRIPTURE_HREF } from "./scripture";
+import { BELIEFS_HREF, beliefHref, beliefs } from "./beliefs";
+import { CHURCH_HISTORY_HREF, periodHref, periodSearchTerms, periods } from "./church-history";
 import type { Topic } from "./types";
 
 const firstSentence = (text = "") => text.match(/^.*?[.?!](\s|$)/)?.[0].trim() ?? text;
@@ -400,6 +402,60 @@ export function searchEntries(): SearchEntry[] {
       ],
     });
   }
+  // NE4D: Church History. Each period's title, dates, people and section titles; events and names at context weight, so
+  // a question ("Is purgatory in the Bible?") still opens its topic first.
+  entries.push({
+    kind: "category",
+    title: "The History of Christ's Church",
+    href: CHURCH_HISTORY_HREF,
+    label: "Church History",
+    description: "Two thousand years of the Church's history, from the apostles to today, told from the evidence.",
+    fields: [
+      ["Church History", WEIGHT.title],
+      ["history of the Catholic Church; Church history; history of Christianity; timeline of Church history; apostolic continuity; apostolic succession history; did the Catholic Church change; dark chapters of Church history", WEIGHT.alias],
+    ],
+  });
+  for (const p of periods) {
+    entries.push({
+      kind: "category",
+      title: p.title,
+      href: periodHref(p),
+      label: `Church History · ${p.dates}`,
+      description: p.short,
+      fields: [
+        [p.title, WEIGHT.keyword],
+        [periodSearchTerms[p.slug] ?? "", WEIGHT.keyword],
+        [`${p.figures.map((f) => f.name).join("; ")}; ${p.sections.map((s) => s.title).join("; ")}`, WEIGHT.context],
+        [p.short, WEIGHT.summary],
+      ],
+    });
+  }
+  // NE4E: Catholic Beliefs Through History.
+  entries.push({
+    kind: "category",
+    title: "Catholic Beliefs Through History",
+    href: BELIEFS_HREF,
+    label: "Defend the Faith",
+    description: "Where Catholic beliefs and practices come from: Scripture, the earliest evidence, development and today's teaching.",
+    fields: [
+      ["Beliefs Through History", WEIGHT.title],
+      ["Catholic beliefs through history; development of doctrine; history of Catholic doctrine; did the early Church believe; Catholic inventions; when did Catholics start; early Christian beliefs; were Catholic beliefs added later", WEIGHT.alias],
+    ],
+  });
+  for (const b of beliefs) {
+    entries.push({
+      kind: "category",
+      title: b.title,
+      href: beliefHref(b),
+      label: "Beliefs Through History",
+      description: b.short,
+      fields: [
+        [`${b.title} through history; history of ${b.title}`, WEIGHT.keyword],
+        [b.question, WEIGHT.context],
+        [b.short, WEIGHT.summary],
+      ],
+    });
+  }
   entries.push({
     kind: "category",
     title: "Examination of Conscience",
@@ -665,6 +721,11 @@ export function searchEntries(): SearchEntry[] {
     ...publishedEras.map(eraHref),
     // Nor are the books of the Bible, for the same reason (NE4B).
     ...bibleBooks.map(bookHref),
+    // Nor are Church History and Beliefs Through History: they tell of persecution, martyrdom, war and abuse (NE4D–NE4E).
+    CHURCH_HISTORY_HREF,
+    ...periods.map(periodHref),
+    BELIEFS_HREF,
+    ...beliefs.map(beliefHref),
   ]);
   const grief = new Set(["coping-with-grief", "catholic-funerals-and-grief", "what-happens-when-we-die"].map((s) => `/topic/${s}`));
   const abuseHelp = new Set(["abuse-crisis", "what-is-the-church", "raising-children-in-faith"].map((s) => `/topic/${s}`));
