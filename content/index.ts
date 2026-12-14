@@ -17,6 +17,7 @@ import { categoryDestination } from "./navigation";
 export { categories, collectionSlugs, commonArguments, commonQuestions, comparisonTopics, lifeGroups, pillars, resources, SAINTS_CATEGORY, saintCollections, topics, traditions };
 export type * from "./types";
 import { prayerCollections } from "./prayers";
+import { eraHref, overview as shOverview, publishedEras, SH_HREF } from "./salvation-history";
 export { profileLine, resourceLabel, resourceTypeLabel, statusAbbreviation } from "./types";
 
 const topicBySlug = new Map(topics.map((t) => [t.slug, t]));
@@ -81,6 +82,11 @@ export function savableItems(): Record<string, SavedItem> {
   items["page:novenas-and-devotions"] = { title: "Novenas and Devotions", href: "/novenas-and-devotions", label: "Guide", description: "Established Catholic novenas and devotions, with trusted complete prayers." };
   items["page:bible-study"] = { title: "Liturgical Bible Study", href: "/bible-study", label: "Guide", description: "Study the Sunday readings: read, understand, explore, reflect, pray and live." };
   items["page:examination-of-conscience"] = { title: "Examination of Conscience", href: "/examination-of-conscience", label: "Guide", description: "A daily Examen, preparing for Confession, and trusted examinations." };
+  // NE4A A1: the Salvation History overview and each published era (future eras have no page and cannot be saved).
+  items["page:salvation-history"] = { title: shOverview.title, href: SH_HREF, label: "Salvation History", description: shOverview.short };
+  for (const era of publishedEras) {
+    items[`page:salvation-history-${era.slug}`] = { title: `${era.title} (Salvation History)`, href: eraHref(era), label: `Salvation History · Era ${era.number}`, description: era.short };
+  }
   for (const r of resources) {
     items[`resource:${r.id}`] = {
       title: r.title,

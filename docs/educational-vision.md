@@ -181,7 +181,7 @@ These add to the project's standing rules:
 | NE1 | Navigation and discoverability | Approved after the owner's personal review |
 | NE2 | Prayer experience | R1–R10 implemented and approved (`docs/ne2-prayer-audit.md`, `docs/evidence/ne2-prayer.md`) |
 | NE3 | **Understanding the Why:** deeper biblical, theological, philosophical and historical explanations | Audit and standard approved (`docs/ne3-depth-audit.md`, `docs/ne3-standard.md`); Batch 0 approved and committed (`ffc0ab9`); Batch 1 (God and the Trinity) approved and committed (`af0ed7d`); Batch 2 (Jesus Christ, with the extension and the new page "Understanding the Four Gospels") approved and committed (`10c3cdb`); Batch 3 (the Eucharist and the Mass, with the extension: three more topics and the tradition page "Oriental Orthodoxy") approved and committed (`beca4e3`); Batch 4 (the Church and the papacy, with the new topic on the four marks) implemented, awaiting the owner's review (`docs/evidence/ne3-batch-4.md`); Batches 5–9 not started |
-| NE4A | **Salvation History:** the unified biblical story from Creation through Jesus Christ and the Apostolic Church (2.1) | Not started |
+| NE4A | **Salvation History:** the unified biblical story from Creation through Jesus Christ and the Apostolic Church (2.1) | Plan approved and committed (`67cbcdc`, `docs/ne4a-salvation-history-plan.md`); Batch A1 (architecture, overview, eras 1–2, Learn and topic entry points, search, bookmarks, checks) implemented 2026-12-13, awaiting the owner's review (`docs/evidence/ne4a-batch-a1.md`); eras 3–12 not started |
 | NE4B | **The Story of Sacred Scripture:** historical introductions to all 73 books of the Catholic Bible (2.4) | Not started |
 | NE4C | **How We Got the Bible:** inspiration, apostolic Tradition, composition, canon formation, Church Fathers, councils, manuscripts, translations and preservation (2.5) | Not started |
 | NE4D | **The History of Christ's Church:** chronological Church history from the apostolic period to the present day (2.2) | Not started |
@@ -340,6 +340,24 @@ privation and on providence; Bishop Barron on Job and on the problem of evil (a 
 redemptive suffering, only with pastoral review; a fair presentation of the evidential argument by a philosopher; a
 Jewish teacher on Job; and an Orthodox presentation of suffering and the Cross. No sensitive pastoral recordings were
 added.
+
+### Deferred from NE4A Batch A1 (recorded 2026-12-13; not authorized for implementation)
+Recorded during NE4A Batch A1 (`docs/evidence/ne4a-batch-a1.md`). Each needs its own approval; nothing has been built.
+
+| Opportunity | Appropriate phase | Notes |
+|---|---|---|
+| Consolidating the duplicate PBC 2001 resource (`pbc-jewish-people-2001` in `content/resources.ts` and `st-pbc-jewish-people` in `content/resources-studies.ts`, same vatican.va URL) | A later housekeeping batch, owner decision | Genuine duplicate. Removing either id would silently drop readers' saved bookmarks (`resource:<id>`), since Saved skips unknown ids, and there is no alias mechanism. Proposed safe route: a small resource-alias map read by Saved and the bookmark loader, then retire one id. Deferred under D12 ("if safe consolidation requires broader changes, document and defer it") |
+| Eras 3–12 | NE4A Batches A2 onward | Listed on the overview as "in preparation", unlinked, with no pages |
+| An era-by-era link from the Bible-related topics beyond `salvation-history` (for example `creation`, `original-sin`, `who-is-god`) | Later A batch, owner decision | A1 adds the one authorized link, from `/topic/salvation-history` |
+| A short introduction to how the Pentateuch was written (sources, Moses, final form) | NE4B or NE4C | Era 1 mentions it in two sentences and stops |
+
+**NE5 multimedia gaps found in NE4A Batch A1.** No new video was added; the eras reuse verified items (Thomistic
+Institute on the Genesis creation accounts and on Adam and Eve; Bishop Barron on misreading Genesis; Ascension's Bible
+in a Year as supplementary). Ascension's Great Adventure pages could not be verified (they returned the same generic
+page) and are not used. Still wanted, from the priority publishers: a Catholic video introduction to the patriarchs
+(Abraham to Joseph); Bishop Barron or Dr. Brant Pitre on the binding of Isaac and typology; an Aquinas 101 or similar
+treatment of the Flood and of Babel; a Jewish scholar's talk on the Akedah; and an accessible archaeologist's lecture
+on the patriarchal period. No sensitive recordings were added.
 
 ### Candidate NE6 improvements (recorded, not built)
 - **Advanced Studies links to tradition pages** (recorded 2026-12-12, NE3 Batch 3 extension): lessons can link only to

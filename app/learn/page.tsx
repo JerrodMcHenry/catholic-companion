@@ -2,6 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideCard, SectionTitle } from "@/components/cards";
 import { quickLink as topic } from "@/components/quick-link";
+import { commonArguments } from "@/content";
+import { eraHref, publishedEras, SH_HREF } from "@/content/salvation-history";
+
+// The objection count comes from the data, as on Home, so it cannot go stale (NE4A A1; it read "41" while there were 47).
+const objectionCount = commonArguments.reduce((n, g) => n + g.items.length, 0);
 
 export const metadata: Metadata = {
   title: "Learn the Faith",
@@ -27,6 +32,7 @@ const icons = {
   bible: <path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1v13c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6.5v13" />,
   history: <path d="M12 2.5v4M10 4.5h4M5.5 21V11L12 6.5l6.5 4.5v10M3 21h18M10 21v-3.5a2 2 0 0 1 4 0V21" />,
   mass: <path d="M6.5 3h11c0 4.7-2.4 7.5-5.5 7.5S6.5 7.7 6.5 3zM12 10.5V18M8 21h8M9.5 18h5" />,
+  story: <path d="M4 20c3-6 5-9 8-9s5 3 8 9M12 11V4M9 6.5h6M4 20h16" />,
   studies: <path d="M4 4h4v16H4zM10 4h4v16h-4zM15.6 4.8l3.8-1 3.4 15.4-3.8 1z" />,
 };
 
@@ -109,6 +115,16 @@ export default function LearnPage() {
             />
           </li>
           <li>
+            {/* NE4A A1: the Salvation History journey. Only published eras are linked (content/salvation-history.ts). */}
+            <GuideCard
+              href={SH_HREF}
+              title="The Story of Salvation"
+              description="The whole story of the Bible, from Creation to the new creation, told era by era."
+              icon={icons.story}
+              links={publishedEras.map((e) => ({ href: eraHref(e), label: e.title }))}
+            />
+          </li>
+          <li>
             <GuideCard
               href="/category/sacraments"
               title="The Mass & the Sacraments"
@@ -139,7 +155,7 @@ export default function LearnPage() {
               ]}
             />
           </li>
-          <li className="@min-[45rem]:col-span-2">
+          <li>
             <GuideCard
               href="/category/history"
               title="The Early Church & Church History"
@@ -159,7 +175,7 @@ export default function LearnPage() {
           title="Common Questions & Objections"
           description="In Defend the Faith: the objections people most often raise, answered from Scripture, history, reason and Church teaching."
           icon={icons.questions}
-          links={[{ href: "/apologetics#arguments", label: "All 41 objections" }, { href: "/category/faith-and-reason", label: "Faith & Reason" }, { href: "/apologetics#traditions", label: "Other traditions & religions" }]}
+          links={[{ href: "/apologetics#arguments", label: `All ${objectionCount} objections` }, { href: "/category/faith-and-reason", label: "Faith & Reason" }, { href: "/apologetics#traditions", label: "Other traditions & religions" }]}
         />
       </Section>
 

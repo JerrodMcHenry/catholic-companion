@@ -1,7 +1,7 @@
 # Academic review (Advanced Catholic Studies)
 
 **Package for:** Professors of philosophy and theology, by subject (a seminary or Catholic university faculty is ideal).
-**Priority:** High (public release); not a beta blocker. **Items:** 45 (High (sacramental or obligation) 2; High 34; Medium 9); 0 block a private beta. **Estimated time:** 51–101 hours (planning estimate only).
+**Priority:** High (public release); not a beta blocker. **Items:** 46 (High (sacramental or obligation) 2; High 34; Medium 10); 0 block a private beta. **Estimated time:** 52–104 hours (planning estimate only).
 **Status:** not started. This package is a request for review; it is not a review.
 **Content version:** the owner names the commit or date when sending this package; review that version (see `docs/review/feedback-process.md`).
 
@@ -68,6 +68,7 @@ Each item covers a subject or group of lessons; a representative sample per subj
 | 11.34 | Medium | No / No (recommended) | The 198 E5 references marked "Relevant section reviewed" | The 198 E5 references marked "Relevant section reviewed" | Do the cited passages support the lessons? |
 | 11.42 | Medium | No / No (recommended) | The 139 E6 references marked "Relevant section reviewed" | The 139 E6 references marked "Relevant section reviewed" | Do the cited passages support the lessons? |
 | 11.45 | Medium | No / No (recommended) | The lesson "Miracles and the Laws of Nature": new primary sources | The lesson "Miracles and the Laws of Nature": new primary sources | Do *Dei Filius* ch. 3 and canon 3.4 and Summa I q. 105 a. 7 support the outcomes, with defined teaching separated from Aquinas's definition? (philosopher or theologian) |
+| 11.46 | Medium | No / No (recommended) | Salvation History eras 1–2 (NE4A Batch A1): a biblical scholar and an archaeologist of the ancient Near East | Salvation History eras 1–2 (NE4A Batch A1): a biblical scholar and an archaeologist of the ancient Near East | Is the account of Genesis 1–11 among its neighbors, of source criticism (only mentioned), of the Babel ziggurat, of the Nuzi and Mari debate and of the current range of views on the patriarchs accurate and current? Is the date of narrated events kept apart from the date of composition throughout? |
 
 **Common questions for every item:** Is anything stated as Church teaching that is only opinion? Is anything inaccurate, unfair, or likely to mislead someone in distress? What exact correction do you recommend?
 

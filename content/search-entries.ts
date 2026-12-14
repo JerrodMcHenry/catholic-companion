@@ -24,6 +24,7 @@ import { ociaGroups } from "./journey";
 import { prayerCollections, prayerHref, prayers } from "./prayers";
 import { foundationsUnits } from "./learning";
 import { lessonSequence, publishedSubjects, studiesSubjects } from "./studies";
+import { eraHref, eras, overview as shOverview, publishedEras, SH_HREF } from "./salvation-history";
 import type { Topic } from "./types";
 
 const firstSentence = (text = "") => text.match(/^.*?[.?!](\s|$)/)?.[0].trim() ?? text;
@@ -326,6 +327,35 @@ export function searchEntries(): SearchEntry[] {
       ["read understand explore reflect pray live Lectio Divina Sunday Gospel Church Fathers Catechism", WEIGHT.summary],
     ],
   });
+  // NE4A A1: the Salvation History journey: the overview and each published era (future eras have no page).
+  entries.push({
+    kind: "category",
+    title: shOverview.title,
+    href: SH_HREF,
+    label: "Guide",
+    description: shOverview.short,
+    fields: [
+      ["Salvation History", WEIGHT.title],
+      ["salvation history; story of salvation; the story of the Bible; Bible story; Bible timeline; timeline of the Bible; overview of the Bible; the big picture of the Bible; how the Bible fits together; Old Testament story; history of Israel; covenants in the Bible; biblical covenants", WEIGHT.alias],
+      [eras.map((e) => e.title).join("; "), WEIGHT.context],
+      [shOverview.intro.join(" "), WEIGHT.detail],
+    ],
+  });
+  for (const era of publishedEras) {
+    entries.push({
+      kind: "category",
+      title: era.title,
+      href: eraHref(era),
+      label: `Salvation History · Era ${era.number}`,
+      description: era.description,
+      fields: [
+        [era.title, WEIGHT.keyword],
+        [`${era.told}; ${era.people.map((p) => p.name).join("; ")}`, WEIGHT.context],
+        [era.sections.map((s) => s.title).join("; "), WEIGHT.context],
+        [era.description, WEIGHT.summary],
+      ],
+    });
+  }
   entries.push({
     kind: "category",
     title: "Examination of Conscience",
@@ -586,6 +616,9 @@ export function searchEntries(): SearchEntry[] {
     "/examination-of-conscience", // A guide to examining sins is never offered under crisis guidance.
     "/novenas-and-devotions", // Devotions are not crisis help: the crisis guidance comes first.
     "/spiritual-journeys", // Nor are seasonal journeys.
+    // Nor is the Salvation History journey: its eras tell of violence and judgment (NE4A A1).
+    SH_HREF,
+    ...publishedEras.map(eraHref),
   ]);
   const grief = new Set(["coping-with-grief", "catholic-funerals-and-grief", "what-happens-when-we-die"].map((s) => `/topic/${s}`));
   const abuseHelp = new Set(["abuse-crisis", "what-is-the-church", "raising-children-in-faith"].map((s) => `/topic/${s}`));

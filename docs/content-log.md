@@ -2156,3 +2156,37 @@ God would not allow suffering." already points here).
 topics 43. **Review items added:** 1.22, 2.36, 6.25, 7.17, 8.13, 10.28 (237 items, 19 release blockers).
 
 **Check changes:** `check:depth` gains the Batch 9 assertions and the suffering snapshot.
+
+## NE4A Batch A1: Salvation History, the overview and eras 1–2 (2026-12-13)
+
+Evidence, sources, verification and uncertainties: `docs/evidence/ne4a-batch-a1.md`. Plan: `docs/ne4a-salvation-history-plan.md`
+(committed `67cbcdc`, approved with refinements). Baseline: the committed `67cbcdc`. Everything added is *Draft*; nothing
+is reviewed.
+
+**New pages (the routes the owner authorized):** `/learn/salvation-history` (overview: introduction, the twelve
+approved eras with ten listed as "in preparation" and unlinked, how to read the story, the thread of the covenants);
+`/learn/salvation-history/in-the-beginning` (Era 1, Genesis 1–11: creation, the image of God, Adam and Eve, the Fall,
+Cain and Abel, Noah and the covenant, the nations and Babel, with "Genesis among its neighbors" and "How to read
+Genesis 1–11"); `/learn/salvation-history/abraham-and-the-patriarchs` (Era 2, Genesis 12–50: the call, Sarah,
+Melchizedek, the covenant, Hagar and Ishmael, Mamre and Sodom, the binding of Isaac, Rebekah, Jacob and Esau, Bethel and
+Peniel, Leah and Rachel, the sons of Jacob, Joseph, Israel in Egypt, with "What history can say"). Content:
+`content/salvation-history.ts`.
+
+**Distinctions:** no dates for Genesis 1–11 or the patriarchs; narrated time kept apart from composition; doctrine
+(CCC 54–64, 121–129, 279–421, 1150, 1219, 1333, 1544, 2569–2572) kept apart from tradition (typology labelled) and
+scholarship (Hayes, Sarna through Hayes, Hendel, Biddle; Albright, Thompson and Van Seters described); Jewish tradition
+in its own right (Genesis Rabbah 38:13 as midrash, Pirkei Avot 5:3, Megillah 31a, Sanhedrin 56a). Scripture quoted only
+from the King James Version where named, or as quoted by Church documents.
+
+**Topics:** none changed. The eras link 25 places in 14 existing topics (17 of them to a section anchor) instead of repeating them; `/topic/salvation-history`
+gains a link to the overview. **Learn:** a "Story of Salvation" card in "Understand the Catholic Faith" (the Early Church
+card no longer spans two columns, so the six cards fill three rows); the objection count is now derived from the data
+("All 47 objections"; it read 41). **Search:** three entries, never offered under crisis guidance. **Saved:** the overview
+and both eras can be saved (`page:` bookmarks).
+
+**Resources:** 10 new (2,044). **Review items added:** 1.23, 2.37, 6.26, 7.18, 8.14, 10.29, 11.46, 12.13 (245 items, 19
+release blockers, none closed). **Check changes:** new `check:salvation-history`; `check:navigation` covers the three
+routes.
+
+**Deferred:** the duplicate PBC 2001 resource (documented, not consolidated; see `docs/educational-vision.md`, "Deferred
+from NE4A Batch A1").

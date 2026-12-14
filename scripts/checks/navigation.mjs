@@ -72,6 +72,7 @@ for (const [route, want] of [
   ["/prayer", "/prayer"], ["/prayer/rosary", "/prayer"], ["/prayer/morning", "/prayer"], ["/novenas-and-devotions", "/prayer"],
   ["/examination-of-conscience", "/prayer"], ["/spiritual-journeys", "/prayer"], ["/topic/how-to-pray", "/prayer"], ["/topic/the-rosary", "/prayer"],
   ["/start", "/learn"], ["/topic/what-is-ocia", "/learn"], ["/learn/foundations", "/learn"], ["/learn/studies", "/learn"], ["/explore", "/learn"], ["/bible-study", "/learn"],
+  ["/learn/salvation-history", "/learn"], ["/learn/salvation-history/in-the-beginning", "/learn"], ["/learn/salvation-history/abraham-and-the-patriarchs", "/learn"], // NE4A A1
   ["/topic/real-presence", "/learn"], ["/topic/what-happens-at-mass", "/learn"], ["/category/mary-and-the-saints", "/learn"],
   ["/apologetics", "/apologetics"], ["/apologetics/protestantism", "/apologetics"], ["/topic/sola-scriptura", "/apologetics"], ["/topic/does-god-exist", "/apologetics"],
   ["/live", "/live"], ["/life", "/live"], ["/find-a-parish", "/live"],
