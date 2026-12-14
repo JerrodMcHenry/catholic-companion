@@ -299,6 +299,27 @@ the queen mother, with the limits of those readings; an Aquinas 101 lecture on t
 Horn or Heschmeyer treatment of the brothers of Jesus and Matthew 1:25; an Orthodox presentation of the Dormition; and a
 fair Protestant presentation of Mary to pair with the Catholic ones. None was added without a verified listing.
 
+### Deferred from NE3 Batch 8 (recorded 2026-12-13; not authorized for implementation)
+Recorded during NE3 Batch 8 (`docs/evidence/ne3-batch-8.md`). Each needs its own approval in its phase; nothing has
+been built.
+
+| Opportunity | Appropriate phase | Notes |
+|---|---|---|
+| Showing the essential teaching open (`core`) and Scripture notes on `confession`, `why-confess-to-a-priest` and `mortal-and-venial-sin` | After qualified pastoral review (items 1.21, 7.16) | The pages stay on the KEEP list; the new paragraphs sit in Learn more |
+| The Examination of Conscience card on `how-are-we-saved` and `why-confess-to-a-priest`, optionally pointing to "If examining your conscience makes you anxious" | Owner decision after review item 7.16 | The smallest navigation improvement found; a one-line data change; not made |
+| A link from the practical guide `how-to-go-to-confession` to the history ("What is Confession?", `#history-at-a-glance`) | After pastoral review of the model page | The model page is left untouched; it already lists "What is Confession?" among related topics |
+| An interactive history of penance (public penance, the penitentials, Lateran IV, Trent, 1973) | NE4E | Batch 8 gives a dated prose account only |
+| The Third Council of Toledo (589) and other councils' responses to repeatable penance; Leo the Great's Letter 168 in its own text | A later batch, with verified editions | Not verified here; Leo is quoted through the Catholic Encyclopedia |
+| Oriental Orthodox and Assyrian practice of penance, from their own sources | Tradition-page work or a later batch | No verified source was read |
+| Orthodox forms of the absolution prayer and the exhortation before confession | A later batch | Only one unofficial source was found; not used |
+| The 1979 Episcopal Book of Common Prayer ("Reconciliation of a Penitent") and other Anglican forms | A later batch | The text could not be opened; only the 1662 exhortation is used |
+
+**NE5 multimedia gaps found in Batch 8.** No new video was added; existing verified items stay attached (Catholic
+Central, Ascension, Fr. Mike Schmitz's articles, Tim Staples). Still wanted, from the priority publishers: Bishop Barron
+on mercy and the sacrament of Penance; Fr. Mike Schmitz on why confess to a priest (a video, not only the articles); an
+Aquinas 101 treatment of contrition and satisfaction; a historian's talk on the development of penance; and an
+Orthodox and a Lutheran presentation of confession. No sensitive pastoral recordings were added.
+
 ### Candidate NE6 improvements (recorded, not built)
 - **Advanced Studies links to tradition pages** (recorded 2026-12-12, NE3 Batch 3 extension): lessons can link only to
   topics (`related`), not to tradition pages such as `/apologetics/oriental-orthodoxy`, so the lesson "Churches of the

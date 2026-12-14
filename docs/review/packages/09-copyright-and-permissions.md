@@ -1,7 +1,7 @@
 # Copyright and permissions review
 
 **Package for:** A copyright attorney or experienced permissions professional; the rights holders themselves for inquiries (the owner sends them).
-**Priority:** High (public release); not a beta blocker behind access control. **Items:** 26 (High (sacramental or obligation) 1; High 18; Medium 6; Low 1); 0 block a private beta. **Estimated time:** 7–14 hours (planning estimate only).
+**Priority:** High (public release); not a beta blocker behind access control. **Items:** 27 (High (sacramental or obligation) 2; High 18; Medium 6; Low 1); 0 block a private beta. **Estimated time:** 7–14 hours (planning estimate only).
 **Status:** not started. This package is a request for review; it is not a review.
 **Content version:** the owner names the commit or date when sending this package; review that version (see `docs/review/feedback-process.md`).
 
@@ -24,6 +24,7 @@ Start with `docs/permissions-inventory.md` ("F4A reconciliation" and the drafts 
 | ID | Severity | Beta / public | What and where | Content to review | Question for you |
 |---|---|---|---|---|---|
 | 10.22 | High (sacramental or obligation) | No / Yes | New paraphrases and quotations (NE3 Batch 3 extension) | `mass-as-sacrifice`, `eucharistic-adoration`, `mass-consecration`, `/apologetics/oriental-orthodoxy`; `docs/evidence/ne3-batch-3.md`, Part II | Are the remaining quotations acceptable? Is any paraphrase too close to the NABRE or to ICEL texts? |
+| 10.27 | High (sacramental or obligation) | No / Yes | New paraphrases and quotations (NE3 Batch 8) (`content/topics/sacraments.ts`) | `/topic/confession`, `/topic/why-confess-to-a-priest`, `/topic/mortal-and-venial-sin`; `docs/evidence/ne3-batch-8.md` ("Permissions") | Are the quotations within fair use or the public domain? Is any paraphrase too close to the NABRE, to Sefaria's translations or to the 2011 Heidelberg translation? |
 | 10.1 | High | No / Yes | Roman Missal people's responses (ICEL) (`content/topics/mass.ts`) | 41 Mass pages; /topic/mass-responses | Does our use fall within the policy? |
 | 10.2 | High | No / Yes | Vatican and LEV texts: documents, papal quotations (including Phase 6B homilies), Compendium prayers (`content/topics/prayer.ts`) | Throughout; /topic/our-father, /topic/hail-mary | Is short attributed quotation acceptable? Draft A |
 | 10.3 | High | No / Yes | Catechism quotations | Throughout | Does the notice meet the terms? |

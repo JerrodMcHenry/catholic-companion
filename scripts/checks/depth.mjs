@@ -369,6 +369,40 @@ ok(["History at a glance: ", "Rooted in Scripture: ", "Why each part is there: "
 ok(/was not given all at once/.test(RO7) && /“are not to be regarded as historical/.test(RO7) && /Catholics are free to weigh the historical question/.test(RO7) && /are not Church teaching/.test(RO7) && /the apostles did not pray the Rosary/.test(RO7) && /not hostility toward any people/.test(RO7), "the-rosary: not presented as fully formed in the thirteenth century; tradition and history kept apart; no guarantees; no hostility");
 ok(/Its history and its place in the Rosary/.test(all("hail-mary")), "hail-mary: its history is told and linked");
 
+// Batch 8 (Confession and Reconciliation). Sources: docs/evidence/ne3-batch-8.md. The Confession and sin pages stay
+// on the KEEP list (no `core`, no Scripture notes) until qualified pastoral review; only paragraphs were added. The
+// snapshot (docs/evidence/confession-snapshot.json, from 1c78465) protects what was there: the two model pages are
+// unchanged in every field, and the other three keep their summary, every earlier paragraph in order, their Scripture
+// passages, Catechism references, documents, resources and related topics.
+const snap8 = JSON.parse(readFileSync(`${R}/docs/evidence/confession-snapshot.json`, "utf8")).topics;
+for (const [slug, was] of Object.entries(snap8)) {
+  const t = topic(slug);
+  const now = { summary: t.summary, explanation: t.explanation, scripture: t.teaching.scripture.map((r) => r.passage), catechism: t.teaching.catechism.map((r) => r.paragraphs), documents: t.teaching.documents ?? [], resources: t.resources, related: t.related, debate: t.debate ? JSON.stringify(t.debate) : null };
+  ok(KEEP.includes(slug) && t.core === undefined && (t.teaching.scripture ?? []).every((r) => r.note === undefined), `${slug}: stays on the pastoral KEEP list (no core, no Scripture notes)`);
+  if (["how-to-go-to-confession", "returning-after-mortal-sin"].includes(slug)) { ok(JSON.stringify(now) === JSON.stringify(was), `${slug}: the model page is unchanged`); continue; }
+  ok(now.summary === was.summary, `${slug}: the summary is unchanged`);
+  let i = 0; for (const para of now.explanation) if (para === was.explanation[i]) i++;
+  ok(i === was.explanation.length, `${slug}: every earlier paragraph is kept word for word and in order`);
+  for (const k of ["scripture", "catechism", "documents", "resources", "related"]) ok(was[k].every((x) => now[k].includes(x)), `${slug}: earlier ${k} kept`);
+}
+const CF8 = topic("confession").explanation.join(" "), WC8 = topic("why-confess-to-a-priest").explanation.join(" "), MV8 = topic("mortal-and-venial-sin").explanation.join(" ");
+ok(/^God's mercy comes first: /.test(topic("confession").explanation[0]) && /No one has to become perfect before coming back/.test(CF8), "confession: God's mercy comes first, with no demand of perfection");
+const L8 = { "confession": ["gods-mercy-comes-first", "sin-and-reconciliation", "mercy-in-the-gospels", "confessing-sin-in-the-law", "the-day-of-atonement", "david-and-nathan", "the-prophets-call", "mercy-in-israel-then-and-now", "from-israel-to-the-church", "contrition", "absolution", "penance-does-not-buy-forgiveness", "history-at-a-glance", "the-didache", "public-penance-was-not-public-confession", "the-fourth-lateran-council-1215", "the-council-of-trent-1551", "today", "the-seal-explained", "the-seal-and-abuse"], "why-confess-to-a-priest": ["ask-god-directly-always", "reading-mark-2-closely", "john-20-in-context", "binding-and-loosing", "james-and-john", "why-say-sins-aloud", "is-it-explicit-in-scripture", "did-it-exist-before-the-middle-ages", "other-christians"], "mortal-and-venial-sin": ["how-the-distinction-developed"] };
+for (const [slug, ids] of Object.entries(L8)) { const have = E.explanationAnchors(topic(slug).explanation ?? []); for (const id of ids) ok(have.includes(id), `${slug}#${id}: Batch 8 anchor`); }
+ok(/missing from the earliest manuscripts/.test(CF8) && /does not describe a rite of private confession/.test(CF8) && /did not invent confession/.test(CF8) && /Historians describe the early centuries more variously/.test(CF8) && /summarize historical evidence, not Church teaching/.test(CF8), "confession: textual history, the limits of the evidence, Lateran IV and Trent stated honestly");
+ok(/does not read these passages as showing that Israel lacked God's mercy/.test(CF8) && /not a claim that the two are the same/.test(CF8), "confession: the Old Testament without replacement or identity claims");
+ok(/It is not a price/.test(CF8) && /not as “a kind of vengeance inflicted by God from without”/.test(CF8), "confession: penance does not buy forgiveness");
+ok(/nothing in the seal forbids anyone who has been harmed from speaking/.test(CF8) && /Reporting abuse is not done through Confession/.test(CF8) && (topic("confession").related ?? []).includes("abuse-crisis"), "confession: the seal does not silence victims, and points to the abuse page");
+ok(!/\b(civil law|mandatory report|mandated report|state law)/i.test(CF8), "confession: no jurisdiction-specific legal claims about reporting");
+ok(/no forgiving power of his own/.test(WC8) && /No single verse sets out every feature/.test(WC8) && /Not all Protestants reject confession to another person/.test(WC8), "why-confess-to-a-priest: no independent priestly power, no single-verse proof, Protestants not lumped together");
+ok(["protestantism", "eastern-orthodoxy"].every((x) => (topic("why-confess-to-a-priest").debate?.perspectives ?? []).some((p) => p.tradition === x)), "why-confess-to-a-priest: Protestant and Eastern Orthodox perspectives");
+ok(/may also be left out of confession without fault/.test(MV8), "mortal-and-venial-sin: the one added paragraph is reassuring history, not a list");
+// Pastoral rule (standard §2.6): nothing added on these pages lists grave matter, counts sins or judges anyone's state.
+for (const slug of ["confession", "why-confess-to-a-priest", "mortal-and-venial-sin"]) {
+  const added = topic(slug).explanation.filter((p) => !snap8[slug].explanation.includes(p)).join(" ");
+  ok(!/\b(is a mortal sin|are mortal sins|grave matter includes|examples of grave|you are in mortal sin|you are not in a state of grace|must confess again|confess it again)\b/i.test(added), `${slug}: no lists of grave matter, judgments of persons or repeat-confession instructions in Batch 8 text`);
+}
+
 // Corrections (Batch 0). Each is documented with its source in docs/evidence/ne3-batch-0.md.
 const tacitus = "“Christus, the founder of the name, had undergone the death penalty in the reign of Tiberius, by sentence of the procurator Pontius Pilatus”";
 ok(all("did-jesus-exist").includes(tacitus) && all("was-jesus-crucified").includes(tacitus), "Tacitus is quoted in the Loeb translation the pages cite (LacusCurtius)");

@@ -95,6 +95,7 @@ export const commonArguments: { group: string; items: { claim: string; slug: str
       { claim: "Catholics try to earn salvation by works; we are saved by faith alone.", slug: "faith-and-works" },
       { claim: "Once saved, always saved.", slug: "how-are-we-saved" },
       { claim: "Only God can forgive sins, not priests.", slug: "why-confess-to-a-priest" },
+      { claim: "Confession to a priest was invented in the Middle Ages.", slug: "why-confess-to-a-priest" },
       { claim: "Purgatory is unbiblical.", slug: "purgatory" },
       { claim: "Indulgences let Catholics buy forgiveness.", slug: "purgatory" },
       { claim: "The Catholic Church teaches that all non-Catholics go to hell.", slug: "salvation-of-non-christians" },

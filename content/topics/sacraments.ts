@@ -891,10 +891,11 @@ export const sacraments: Topic[] = [
     question: "What is Confession?",
     alsoKnownAs: ["Sacrament of Penance", "Sacrament of Reconciliation", "Penance and Reconciliation"],
     category: "sacraments",
-    keywords: ["confession", "reconciliation", "penance", "forgiveness of sins", "absolution", "going to confession", "how often confession", "once a year", "confessional", "sacrament of healing", "prodigal son", "mercy", "struggling with sin", "habitual sin", "keep committing the same sin", "temptation", "occasion of sin", "same sin over and over", "scrupulosity", "addiction", "can God forgive me", "God's mercy", "forgiveness of sins", "is my sin too big"],
+    keywords: ["confession", "reconciliation", "penance", "forgiveness of sins", "absolution", "going to confession", "history of confession", "public penance", "private confession", "penitentials", "Lateran IV confession", "Trent on confession", "Rite of Penance", "contrition", "attrition", "satisfaction", "seal of confession", "Day of Atonement", "Psalm 51", "David and Nathan", "Zacchaeus", "Cyprian lapsed", "exomologesis", "how often confession", "once a year", "confessional", "sacrament of healing", "prodigal son", "mercy", "struggling with sin", "habitual sin", "keep committing the same sin", "temptation", "occasion of sin", "same sin over and over", "scrupulosity", "addiction", "can God forgive me", "God's mercy", "forgiveness of sins", "is my sin too big"],
     summary:
       "Confession is the sacrament in which Christ forgives sins committed after Baptism and reconciles the sinner with God and with the Church. The penitent is sorry for their sins, tells them to a priest, and accepts a penance; the priest, acting in Christ's name, gives absolution. It goes by several names: the sacrament of Penance, of Reconciliation, of conversion, and of forgiveness.",
     explanation: [
+      "God's mercy comes first: the sacrament begins with God, not with our effort. Conversion, the Catechism says, “is first of all a work of the grace of God who makes our hearts return to him” (CCC 1432), and it is the response of a heart moved by “the merciful love of God who loved us first” (CCC 1428). Jesus said he came to call not the righteous but sinners (Mark 2:17), and in his parable the father sees his son far off and runs to meet him (Luke 15:20). No one has to become perfect before coming back; the sacrament exists for sinners.",
       "Why it exists: new life in Christ, given in Baptism, can be weakened and even lost by sin. Christ, “physician of our souls and bodies,” gave his Church this sacrament of healing so that his work of forgiveness continues among his own members (CCC 1420–1421, 1446).",
       "Its institution: on Easter evening the risen Jesus breathed on the apostles, gave them the Holy Spirit, and told them that the sins they forgave would be forgiven and the sins they retained would be retained (John 20:22–23; CCC 1485). Why the Church understands this as confession to a priest is explained in “Why confess to a priest?”",
       "Its parts: the penitent's acts of contrition, confession, and satisfaction, and God's action through the priest's absolution. These two elements, the Church says, are “equally essential” (CCC 1448). The step-by-step practice is in “How do I go to Confession?”",
@@ -903,6 +904,33 @@ export const sacraments: Topic[] = [
       "The seal: a priest may never reveal, for any reason, what is told to him in confession (CCC 1467; canon 983).",
       "When you keep falling into the same sin: the struggle does not mean you are not a real Christian. Baptism takes away sin but not the inclination to sin, which “remains in the baptized” for the struggle of Christian life (CCC 1426). Proverbs says that the righteous may fall seven times and still get up again (Proverbs 24:16), and Jesus told Peter to forgive not seven times but seventy-seven times (Matthew 18:22): God's mercy is not exhausted by repeated failure. Keep going to Confession. Fr. Mike Schmitz tells someone who keeps confessing the same sins not to stay away from Confession just because they are not yet perfect, and suggests naming sins plainly, as things you are guilty of, rather than describing what you are working on [cite:schmitz-unbreakable-habit]. He is clear that sins confessed less precisely are still forgiven; naming them plainly simply helps us change. The Church recommends confessing even everyday faults, because it helps us “form our conscience, fight against evil tendencies, let ourselves be healed by Christ and progress in the life of the Spirit” (CCC 1458).",
       "Growing in virtue: virtues grow “by deliberate acts and by a perseverance ever-renewed in repeated efforts” and are purified and raised by grace (CCC 1810). St. Francis de Sales warned against being “angry because they have been angry”; what we need instead is “a quiet, steady, firm displeasure at our own faults,” and he suggests speaking to oneself gently after a fall: “Poor heart! so soon fallen again into the snare! Well now, rise up again bravely” (Introduction to the Devout Life, Part III, ch. 9). In practice: pray daily, avoid situations you know lead you into sin, replace bad habits with good ones, and ask for help. Paul assures believers that God is faithful and will not allow them to be tested beyond what they can bear (1 Corinthians 10:13). Responsibility can be lessened by habit, fear, and other factors (CCC 1735), so general guidance like this is not a judgment about your guilt; your confessor can help with your own situation. If worry about sin becomes constant and distressing (scrupulosity), tell your confessor and follow his guidance.",
+      "Sin and reconciliation: sin is “before all else an offense against God, a rupture of communion with him,” and it also damages communion with the Church; so conversion brings both God's forgiveness and reconciliation with the Church (CCC 1440). The Catechism calls the sacrament's effect a “spiritual resurrection” and says it reconciles the penitent with himself, with others, with the Church and with all creation (CCC 1468–1469). It is a sacrament of healing: Christ, who forgave and healed the paralysed man, willed that his Church continue his work of healing (CCC 1421).",
+      "Mercy in the Gospels: Jesus ate with sinners, and by receiving them at his table he brought them back into the people of God (CCC 1443). The three parables of Luke 15, the lost sheep, the lost coin and the lost son, each end in rejoicing. When Zacchaeus, a tax collector, welcomed Jesus, he promised to give to the poor and to repay anyone he had cheated fourfold, and Jesus said that salvation had come to his house (Luke 19:1–10): forgiveness and making amends belong together. The account of the woman caught in adultery ends with Jesus refusing to condemn her and telling her to sin no more (John 8:1–11). It is missing from the earliest manuscripts of John and scholars debate its origin, but the Church receives it as Scripture and proclaims it at Mass (Fifth Sunday of Lent, Year C).",
+      "Through Christ's death and resurrection: forgiveness is not a reward we earn. God reconciled us to himself through Christ and entrusted to the apostles the ministry of reconciliation (2 Corinthians 5:18–19). The formula of absolution says the same: the Father of mercies has reconciled the world to himself through the death and resurrection of his Son and sent the Holy Spirit for the forgiveness of sins (CCC 1449). The Council of Trent called the sacrament the way the benefit of Christ's death is applied to those who have fallen after Baptism (Session 14, chapter 1).",
+      "Confessing sin in the Law: Leviticus asks someone who has become guilty to confess the sin and bring an offering, and the priest makes atonement for him (Leviticus 5:5–6). Numbers adds that a person who has wronged another must confess and repay in full, with a fifth added (Numbers 5:6–7). Confession, sacrifice and restitution belong together. Maimonides would later take these verses as the basis of the spoken confession that is part of Jewish repentance (Mishneh Torah, Laws of Repentance 1:1).",
+      "The Day of Atonement: once a year the high priest made atonement for the sanctuary, the priests and the whole people, and confessed the people's sins over the goat sent into the wilderness (Leviticus 16:21, 30). The Letter to the Hebrews reads this day in the light of Christ, the high priest who entered the sanctuary once for all with his own blood (Hebrews 9:11–14, 24–28). That is an explicit New Testament reading, and it concerns Christ's sacrifice, not confession to a priest.",
+      "David and Nathan: when the prophet Nathan confronted King David with his adultery and the killing of Uriah, David answered, “I have sinned against the LORD,” and Nathan said, “The LORD also hath put away thy sin” (2 Samuel 12:13, King James Version), though the consequences of David's sin remained. Psalm 51, which its heading links with this moment, asks God for a clean heart and says that God does not despise a broken and contrite heart. Psalm 32 tells the other side: while the psalmist kept silent he wasted away; when he acknowledged his sin, God forgave it (Psalm 32:3–5). Proverbs says that whoever hides his sins will not prosper, but whoever confesses and forsakes them will obtain mercy (Proverbs 28:13).",
+      "The prophets' call: Isaiah's invitation, though your sins be as scarlet they shall be white as snow, comes with a call to stop doing evil, seek justice and defend the oppressed (Isaiah 1:16–18). Ezekiel teaches that God takes no pleasure in the death of the wicked but wants them to turn and live, and calls for a new heart and a new spirit (Ezekiel 18:21–23, 30–32). Daniel's prayer confesses the sins of the whole people and rests its plea not on their righteousness but on God's great mercy (Daniel 9:4–19).",
+      "Mercy in Israel, then and now: none of this shows a God reluctant to forgive. Israel's Scriptures proclaim the LORD “merciful and gracious, longsuffering, and abundant in goodness and truth” (Exodus 34:6, King James Version). Jewish tradition still lives this: the Mishnah teaches that the Day of Atonement atones for sins against God, but sins against a neighbor are not atoned until the neighbor is reconciled (Mishnah Yoma 8:9). The Church does not read these passages as showing that Israel lacked God's mercy, or that its repentance was empty.",
+      "From Israel to the Church: Catholics see real continuity, in confession, a priestly ministry, sacrifice and making amends, and real difference. Israel's rites are not the sacrament of Penance, and the New Testament never calls them its pattern; Trent taught that repentance was always necessary but became a sacrament only with Christ (Session 14, chapter 1). The link between them is a theological reading, not a claim that the two are the same. Jesus' call, like the prophets' before him, aims first at the heart, not at outward works (CCC 1430).",
+      "Contrition: among the penitent's acts contrition comes first: “sorrow of the soul and detestation for the sin committed, together with the resolution not to sin again” (CCC 1451; Trent, Session 14, chapter 4). Contrition that arises from love of God is called perfect; contrition born of seeing sin's ugliness or fearing its consequences is called imperfect, or attrition. Trent called attrition “a gift of God, and an impulse of the Holy Ghost,” which disposes a person to receive grace in the sacrament (CCC 1452–1453). This is the Church's doctrine about the sacrament; it is not a test of feelings, and the practical guidance in “How do I go to Confession?” is unchanged.",
+      "Confession: saying our sins aloud is how we look squarely at them, take responsibility, and open ourselves again to God and to the Church, so that a new future becomes possible (CCC 1455). Trent explained the need from the image of a physician, who cannot heal a wound he is not shown (Session 14, chapter 5; CCC 1456). What the Church asks in practice is set out in “How do I go to Confession?”",
+      "Absolution: the priest's words of absolution are the sacrament's form (Trent, Session 14, chapter 3). The Church calls absolution a kind of judgment, but John Paul II stressed that it takes place before “a tribunal of mercy rather than of strict and rigorous justice,” and that the sacrament is also a healing “of a medicinal character” (Reconciliatio et Paenitentia 31). The priest acts as the Good Shepherd, the Good Samaritan and the father of the prodigal son: “the sign and the instrument of God's merciful love for the sinner” (CCC 1465).",
+      "Penance does not buy forgiveness: absolution takes away sin, but it does not undo all the harm sin has caused, so the penitent does something to make amends; this is called satisfaction, or the penance (CCC 1459). It is not a price. Trent taught that our satisfaction is never “so our own, as not to be through Jesus Christ” (Session 14, chapter 8), and the Catechism adds that the penances “help configure us to Christ, who alone expiated our sins once for all” (CCC 1460). Forgiveness is given in absolution; healing, restitution and growth in holiness continue afterwards.",
+      "Grace and healing: reconciliation with God is “usually followed by peace and serenity of conscience with strong spiritual consolation” (CCC 1468). Absolution remits the eternal punishment of grave sin. The Church also speaks of temporal punishment, which it explains not as “a kind of vengeance inflicted by God from without” but as the purification still needed after forgiveness (CCC 1472–1473).",
+      "History at a glance: the Church holds that the power to forgive sins comes from Christ, but the way the sacrament is celebrated “has varied considerably” over the centuries (CCC 1447). The early public penance for a few grave sins, the spread of private and repeatable confession from the seventh century, the yearly precept of 1215, the teaching of Trent in 1551 and the reformed rite of 1973 are stages in the life of one sacrament, and the development was not the same everywhere at once. (This and the following paragraphs summarize historical evidence, not Church teaching; where historians disagree, that is said.)",
+      "The apostolic Church: the New Testament shows believers confessing their deeds (Acts 19:18), the call to confess sins to one another and pray for one another (James 5:16), Paul excluding a member for a grave public sin and later urging the community to forgive and comfort the one who had caused grief (1 Corinthians 5:1–5; 2 Corinthians 2:5–11), and the community binding and loosing (Matthew 18:15–18). It does not describe a rite of private confession to a priest. Catholics read these passages together with John 20 and with the Church's later practice.",
+      "The Didache: this early Christian manual, from the late first or early second century, says, “In the church you shall acknowledge your transgressions,” and asks the community to confess their transgressions before breaking bread on the Lord's day (Didache 4, 14). It shows confession within the community; it does not say how, or to whom.",
+      "One repentance after Baptism: the Shepherd of Hermas, written in Rome in the second century, answered teachers who allowed no forgiveness after Baptism: a baptized person who sins may repent, but only once (Commandment 4.3). Tertullian, while still a Catholic, described this second repentance, exomologesis, as a public and humbling discipline, and asked those who shrank from it, “Is it better to be damned in secret than absolved in public?” (On Repentance 9–10). Later, as a Montanist, he denied that the Church could forgive adultery at all (On Modesty). The Church did not follow him.",
+      "Cyprian and the lapsed: in the persecution under Decius (250–251) many Christians sacrificed to the gods or obtained certificates saying they had. Cyprian of Carthage insisted that they be received back through penance, not simply on the strength of letters from the martyrs, and praised those who confessed even sinful thoughts “to God's priests” (On the Lapsed 28–29). The Novatians refused reconciliation to those who had fallen; the Church rejected that rigorism and held that it could forgive every sin.",
+      "Ambrose and Augustine: against the Novatians, Ambrose argued that the Church obeys Christ by both binding and loosing, since “the Lord willed that the power of binding and of loosing should be alike” (On Repentance 1.2.7). He also wrote that, as there is one baptism, there is “but one course of penance, so far as the outward practice goes,” while daily faults call for daily repentance (2.10.95). Augustine taught that sins are forgiven in the Church in three ways: by Baptism, by prayer, and by “the greater humility of penance” (Sermon to the Catechumens on the Creed 16), and that the daily prayer of the Our Father makes satisfaction for the small sins of every day (Enchiridion 71).",
+      "Public penance was not public confession: the order of penitents concerned only certain grave sins, such as idolatry, murder and adultery, and one was rarely admitted to it, in some regions only once in a lifetime (CCC 1447). Doing penance in public did not mean announcing one's sins to the congregation. Pope Leo the Great (440–461) forbade the practice of reading out written lists of the faithful's sins, saying that it is enough for the guilt of conscience to be made known to priests alone in secret confession (Letter 168, as quoted in the Catholic Encyclopedia).",
+      "Monks, missionaries and penitentials: in the seventh century Irish missionaries, “inspired by the Eastern monastic tradition,” brought to continental Europe a private form of penance that did not require public and prolonged penance before reconciliation; it could be repeated, and it opened the way to regular confession (CCC 1447). Their handbooks, called penitentials, assigned penances to particular sins. Those penances belong to a past discipline. Over the following centuries it became customary for absolution to follow immediately after confession, with the penance done afterwards (Catholic Encyclopedia, “Penance”).",
+      "The Fourth Lateran Council (1215): its canon 21 required all the faithful who had reached the age of discernment to confess their sins faithfully to their own priest at least once a year, and to receive Communion at least at Easter. It also bound the priest, like a skilled doctor, never to betray the sinner “by word or sign or in any other way.” The council did not invent confession. As Trent later said, it made an existing practice a yearly duty for everyone (Session 14, chapter 5). Calvin, who rejected compulsory confession, agreed that its use was “very ancient” but argued that no law required it before Innocent III, the pope of Lateran IV (Institutes 3.4.7).",
+      "The Council of Trent (1551): answering the Reformers, Session 14 taught that Penance is a sacrament instituted by Christ and distinct from Baptism; that contrition, confession and satisfaction are the penitent's acts and absolution its form; that the confession of grave sins is required by divine law; and that the priest's absolution is not merely an announcement but a judicial act. Trent also said that secret confession to a priest had been in use from the beginning. Historians describe the early centuries more variously, and Catholic scholars have long debated how private confession related to the ancient public penance (Catholic Encyclopedia, “Penance”). The doctrine Trent taught does not depend on settling that historical question.",
+      "Today: the Second Vatican Council asked for the rite to be revised so that it would express the nature and effect of the sacrament more clearly (Sacrosanctum Concilium 72). The Rite of Penance, promulgated on 2 December 1973, has three forms: individual confession and absolution; a communal celebration with individual confession and absolution; and, only in grave necessity, general confession and absolution (CCC 1480–1484). The 1983 Code of Canon Law, John Paul II's Reconciliatio et Paenitentia (1984) and Misericordia Dei (2002) set out its discipline. Eastern Catholic Churches celebrate the sacrament in their own traditions.",
+      "The seal explained: the sacramental seal is “inviolable”; a confessor may not betray a penitent “in words or in any manner and for any reason” (canon 983), and may not use what he learned in confession to the penitent's detriment even if nothing would be revealed (canon 984). A confessor who directly violates the seal incurs excommunication (canon 1386). The duty falls on the confessor and on anyone who comes to know what was confessed (canon 983 §2); it exists to protect the penitent. It applies to sacramental confession, not to ordinary conversations, counselling or other contact with clergy. The Apostolic Penitentiary's 2019 note explains why the Church holds that it admits no exception.",
+      "The seal and abuse: nothing in the seal forbids anyone who has been harmed from speaking about what happened to them, or from reporting it. The same 2019 note says that when a penitent has been the victim of someone else's wrongdoing, the confessor should tell them of their rights and of how to report it to the civil or Church authorities. Reporting abuse is not done through Confession; help and reporting guidance are in “How should Catholics respond to the Church's abuse scandals?”",
     ],
     teaching: {
       catechism: [
@@ -916,6 +944,11 @@ export const sacraments: Topic[] = [
         { paragraphs: "1458", url: ccc("__P4D") },
         { paragraphs: "1810", url: ccc("__P65") },
         { paragraphs: "1735", url: ccc("__P5N") },
+        { paragraphs: "1428", url: ccc("__P49") },
+        { paragraphs: "1430–1432", url: ccc("__P4A") },
+        { paragraphs: "1461–1467", url: ccc("__P4E") },
+        { paragraphs: "1471–1473", url: ccc("__P4G") },
+        { paragraphs: "1480–1484", url: ccc("__P4H") },
       ],
       scripture: [
         { passage: "John 20:19–23", url: bible("john/20") },
@@ -924,11 +957,25 @@ export const sacraments: Topic[] = [
         { passage: "Proverbs 24:16", url: bible("proverbs/24") },
         { passage: "Matthew 18:21–22", url: bible("matthew/18") },
         { passage: "1 Corinthians 10:13", url: bible("1corinthians/10") },
+        { passage: "Leviticus 5:1–13", url: bible("leviticus/5") },
+        { passage: "Leviticus 16", url: bible("leviticus/16") },
+        { passage: "Numbers 5:5–10", url: bible("numbers/5") },
+        { passage: "2 Samuel 12:1–14", url: bible("2samuel/12") },
+        { passage: "Psalm 32", url: bible("psalms/32") },
+        { passage: "Psalm 51", url: bible("psalms/51") },
+        { passage: "Proverbs 28:13", url: bible("proverbs/28") },
+        { passage: "Isaiah 1:10–20", url: bible("isaiah/1") },
+        { passage: "Ezekiel 18:21–32", url: bible("ezekiel/18") },
+        { passage: "Daniel 9:3–19", url: bible("daniel/9") },
+        { passage: "Luke 19:1–10", url: bible("luke/19") },
+        { passage: "John 8:1–11", url: bible("john/8") },
+        { passage: "Acts 19:18", url: bible("acts/19") },
+        { passage: "2 Corinthians 2:5–11", url: bible("2corinthians/2") },
       ],
-      documents: ["canon-law-penance", "reconciliatio-et-paenitentia"],
+      documents: ["canon-law-penance", "reconciliatio-et-paenitentia", "st-trent-14", "st-lateran-iv", "apostolic-penitentiary-seal", "canon-law-penal-sacraments", "misericordia-dei", "notitiae-rite-of-penance-2015"],
     },
-    resources: ["video-cc-reconciliation", "video-ascension-need-confession", "ascension-how-to-go-to-confession", "schmitz-unbreakable-habit", "desales-introduction-devout-life"],
-    related: ["how-to-go-to-confession", "why-confess-to-a-priest", "mortal-and-venial-sin", "returning-to-the-church", "anointing-of-the-sick", "temptation", "does-god-still-love-me"],
+    resources: ["video-cc-reconciliation", "video-ascension-need-confession", "ascension-how-to-go-to-confession", "schmitz-unbreakable-habit", "desales-introduction-devout-life", "ce-penance", "didache", "hermas-shepherd-mandates", "tertullian-on-repentance", "tertullian-on-modesty", "cyprian-on-the-lapsed", "ambrose-on-repentance", "augustine-creed-catechumens", "augustine-enchiridion", "sefaria-mishnah-yoma-8-9", "sefaria-mt-repentance-1"],
+    related: ["how-to-go-to-confession", "why-confess-to-a-priest", "mortal-and-venial-sin", "returning-to-the-church", "anointing-of-the-sick", "temptation", "does-god-still-love-me", "what-is-sin", "how-are-we-saved", "why-did-jesus-die", "abuse-crisis"],
   },
   {
     slug: "why-confess-to-a-priest",
@@ -936,7 +983,7 @@ export const sacraments: Topic[] = [
     question: "Why do Catholics confess their sins to a priest?",
     alsoKnownAs: ["Why not confess directly to God?", "Auricular confession", "Power of the keys"],
     category: "sacraments",
-    keywords: ["why confess to a priest", "confess directly to God", "only God can forgive sins", "John 20:23", "binding and loosing", "keys of the kingdom", "James 5:16", "seal of confession", "can a priest tell", "one mediator", "Protestant view of confession"],
+    keywords: ["why confess to a priest", "confess directly to God", "can a priest forgive sins", "is confession in the Bible", "was confession invented", "Lateran IV invented confession", "Receive the Holy Spirit", "John 20 breathed", "Mark 2 paralytic", "Orthodox confession", "Lutheran confession", "Anglican confession", "private absolution", "only God can forgive sins", "John 20:23", "binding and loosing", "keys of the kingdom", "James 5:16", "seal of confession", "can a priest tell", "one mediator", "Protestant view of confession"],
     summary:
       "Catholics agree that only God forgives sins. They confess to a priest because Christ chose to share that forgiving power with his apostles, saying, “Whose sins you forgive are forgiven them,” and the apostles handed this ministry on to bishops and priests. Through the priest, Christ himself forgives, and the sinner also hears, out loud and with certainty, that they are forgiven and reconciled with the Church.",
     explanation: [
@@ -948,6 +995,18 @@ export const sacraments: Topic[] = [
       "Can't I confess directly to God? Yes, and Catholics should, every day. Perfect contrition, sorrow out of love for God, already obtains forgiveness even of mortal sins when it includes the resolution to go to Confession as soon as possible (CCC 1452). The sacrament does not compete with private prayer; it is the ordinary way Christ gives for grave sins (CCC 1484; canon 960).",
       "The seal: everything said in confession is protected by the sacramental seal, which “admits of no exceptions” (CCC 1467; canon 983).",
       "Where Christians differ: many Protestants hold that Christians should confess directly to God, while Lutherans retain private absolution. Their views and the Catholic responses are set out below.",
+      "Ask God directly, always: Catholics are taught to ask God's forgiveness every day, in the Our Father and in the penitential act at the beginning of Mass, and Augustine counted prayer among the ways sins are forgiven in the Church (Sermon to the Catechumens on the Creed 16). The sacrament does not replace that prayer. It is the ordinary way Christ gave for reconciling the baptized who have sinned gravely, and a help to everyone who uses it (CCC 1458, 1484).",
+      "Reading Mark 2 closely: when Jesus told a paralysed man that his sins were forgiven, the scribes asked who can forgive sins but God alone (Mark 2:7). Jesus did not deny it; he healed the man to show that the Son of Man has authority on earth to forgive sins (2:10). Matthew adds that the crowds glorified God, “which had given such power unto men” (Matthew 9:8, King James Version). Catholics read that remark as a hint that the authority would be shared; that is an interpretation, not what the verse states.",
+      "The woman who loved much: at a Pharisee's table a woman known as a sinner wept at Jesus' feet. Jesus said that her many sins were forgiven because she had loved much, told her that her faith had saved her, and sent her away in peace (Luke 7:36–50). Repentance and faith meet forgiveness, and Jesus spoke that forgiveness to her aloud.",
+      "John 20 in context: on the evening of the resurrection Jesus sent the disciples as the Father had sent him, breathed on them and said, “Receive ye the Holy Ghost” (John 20:21–22, King James Version). The breath recalls God breathing life into Adam (Genesis 2:7) and Ezekiel's vision of the breath that brings the dead to life (Ezekiel 37:9): the risen Christ gives the Spirit for a new creation, and the first gift he names is the power to forgive or retain sins. That is what the passage states. That this power is exercised when the baptized confess to bishops and priests, the successors of the apostles, is the Church's reading of the passage together with Tradition, taught by the Council of Trent (Session 14, canon 3). No single verse sets out every feature of the sacrament as it is celebrated today.",
+      "Binding and loosing: Jesus promised Peter the keys and the power to bind and loose (Matthew 16:19), and then gave the power to bind and loose to the disciples (18:18), in a passage about a member who sins, private correction and the community's judgment (18:15–17). The U.S. bishops' translation explains binding and loosing from rabbinic usage, as authoritative teaching and the imposing or lifting of a ban. Catholics read it as including the power to exclude from communion and to restore to it (CCC 1444–1445).",
+      "James and John: James tells the sick to call the elders of the Church, who pray over them and anoint them, and promises that any sins they have committed will be forgiven; then he tells believers to confess their sins to one another and pray for one another (James 5:14–16). The second sentence is addressed to all believers, so it does not by itself prove confession to a priest; the Church reads the first in connection with the Anointing of the Sick (Trent, Session 14). The First Letter of John promises that if we confess our sins, God is faithful and just and will forgive us (1 John 1:9), without saying to whom we confess.",
+      "Ambassadors for Christ: Paul calls himself and his fellow workers ambassadors for Christ, through whom God makes his appeal: be reconciled to God (2 Corinthians 5:18–20). God reconciles; the minister speaks for Christ. The Church says the same of the priest: he is “not the master of God's forgiveness, but its servant” (CCC 1466), and he has no forgiving power of his own. Catholics affirm that Christ is the one mediator (1 Timothy 2:5); the priest serves Christ's mediation and does not add another.",
+      "Why say sins aloud: telling our sins to another person makes us look squarely at them and take responsibility for them, and it opens a new future (CCC 1455). It also lets us hear, in words addressed to us personally, that we are forgiven. In the sacrament, the Catechism says, Christ “personally addresses every sinner: ‘My son, your sins are forgiven’” (CCC 1484).",
+      "Is it explicit in Scripture: Scripture states that Christ gave the power to forgive and retain sins and entrusted the ministry of reconciliation to the apostles. It does not describe the rite of private confession. The Catholic case joins Scripture, the practice of the early Church and the teaching of the Church, as with other doctrines (see “What is Sacred Tradition?”).",
+      "Did it exist before the Middle Ages: yes, in different forms. The early Church had public penance for grave sins and confession within the community; private, repeatable confession spread from the seventh century. Confession was not invented at the Fourth Lateran Council in 1215, which made yearly confession a duty for everyone. The fuller history, with its sources and the questions historians still debate, is in “What is Confession?”",
+      "Other Christians: the Eastern Orthodox Churches hold penance to be a sacrament with three elements, sorrow, an open confession of sins, now usually made before the pastor, and the prayer of absolution (Orthodox Church in America). Their prayers and customs differ from the Latin Church's; the Orthodox Church in America speaks of “the formal prayer of absolution.” Lutherans keep private confession and absolution: the Small Catechism teaches that we receive absolution from the confessor “as from God Himself,” and Melanchthon's Apology counts absolution, “the Sacrament of Repentance,” among the sacraments (Apology 13.4).",
+      "Other Christians, continued: the Anglican Book of Common Prayer (1662) invites anyone who cannot quiet his own conscience to come to a minister, “open his grief,” and “receive the benefit of absolution,” while the Thirty-Nine Articles do not count Penance among the sacraments of the Gospel (Article 25). Calvin commended voluntary private confession to one's pastor (Institutes 3.4.12) but rejected compulsory confession, and the Heidelberg Catechism names the keys of the kingdom as the preaching of the gospel and church discipline (Question 83). Baptists and many evangelicals stress confession to God and repentance as a lifelong grace, including repentance of particular sins (Second London Confession 15.3–4); the Reformed Westminster Confession adds confession to those we have wronged (15.6). Not all Protestants reject confession to another person.",
     ],
     teaching: {
       catechism: [
@@ -963,11 +1022,18 @@ export const sacraments: Topic[] = [
         { passage: "Matthew 18:18", url: bible("matthew/18") },
         { passage: "2 Corinthians 5:18–20", url: bible("2corinthians/5") },
         { passage: "James 5:16", url: bible("james/5") },
+        { passage: "Mark 2:1–12", url: bible("mark/2") },
+        { passage: "Luke 7:36–50", url: bible("luke/7") },
+        { passage: "Matthew 18:15–20", url: bible("matthew/18") },
+        { passage: "James 5:14–15", url: bible("james/5") },
+        { passage: "1 John 1:5–10", url: bible("1john/1") },
+        { passage: "Genesis 2:7", url: bible("genesis/2") },
+        { passage: "1 Timothy 2:5", url: bible("1timothy/2") },
       ],
-      documents: ["canon-law-penance", "reconciliatio-et-paenitentia", "apostolic-penitentiary-seal"],
+      documents: ["canon-law-penance", "reconciliatio-et-paenitentia", "apostolic-penitentiary-seal", "st-trent-14"],
     },
-    resources: ["ascension-why-confess-to-a-priest", "video-staples-why-confess"],
-    related: ["confession", "how-to-go-to-confession", "bishops-priests-deacons", "sola-scriptura"],
+    resources: ["ascension-why-confess-to-a-priest", "video-staples-why-confess", "ambrose-on-repentance", "cyprian-on-the-lapsed", "ce-penance", "oca-penance", "luther-small-catechism-confession", "apology-augsburg-confession", "bcp-1662-communion", "calvin-institutes-3-4", "heidelberg-catechism", "second-london-confession-15"],
+    related: ["confession", "how-to-go-to-confession", "bishops-priests-deacons", "sola-scriptura", "apostolic-succession", "peter-the-rock", "what-is-sacred-tradition", "anointing-of-the-sick"],
     debate: {
       catholicPosition: {
         summary:
@@ -980,7 +1046,7 @@ export const sacraments: Topic[] = [
           position:
             "Most Protestants hold that Christians should confess their sins directly to God, trusting Christ as the one mediator (1 Timothy 2:5) and God's promise to forgive and cleanse those who confess (1 John 1:9). The Westminster Confession teaches that “every man is bound to make private confession of his sins to God,” and to confess to those he has wronged or scandalized (15.6).",
           variations:
-            "Practice varies. Lutherans teach that “Private Absolution ought to be retained in the churches, although in confession an enumeration of all sins is not necessary” (Augsburg Confession, Article XI).",
+            "Practice varies. Lutherans teach that “Private Absolution ought to be retained in the churches, although in confession an enumeration of all sins is not necessary” (Augsburg Confession, Article XI), and that absolution should be prized “as being the voice of God” (Article XXV). The Anglican Book of Common Prayer offers private confession and absolution to those who cannot quiet their conscience. Calvin commended voluntary confession to one's pastor while rejecting any obligation (Institutes 3.4.12). Baptists and many evangelicals stress confession to God and lifelong repentance of particular sins (Second London Confession 15.4).",
           arguments: [
             {
               claim: "Only God can forgive sins.",
@@ -1000,8 +1066,42 @@ export const sacraments: Topic[] = [
                 "The Church teaches that bishops, as successors of the apostles, and priests, as their co-workers, exercise this ministry by virtue of Holy Orders (CCC 1461–1462). Early Christians confessed their sins in the assembly (Didache 4), and in the third century St. Cyprian praises those who “confess this very thing to God's priests” even when their sins were only of thought (On the Lapsed 28).",
               authority: "apologetic-argument",
             },
+            {
+              claim: "Confession to a priest was invented in the Middle Ages, at the Fourth Lateran Council (1215).",
+              response:
+                "The Fourth Lateran Council made yearly confession a duty for everyone; it did not invent confession (Council of Trent, Session 14, chapter 5). The Didache (Didache 4), Tertullian (On Repentance 9–10) and Cyprian (On the Lapsed 28) witness to confession and penance centuries earlier, and private, repeatable confession was spreading from the seventh century (CCC 1447). The early forms differed from today's, and historians debate how they related; Calvin himself granted that the use of confession was “very ancient” (Institutes 3.4.7).",
+              authority: "apologetic-argument",
+            },
+            {
+              claim: "Penance adds human works to Christ's finished work.",
+              response:
+                "The Church teaches that forgiveness is given in absolution, not bought by the penance. Trent said our satisfaction is never “so our own, as not to be through Jesus Christ,” and the Catechism says penances help configure us to Christ, “who alone expiated our sins once for all” (Session 14, chapter 8; CCC 1460). The penance helps repair harm and heal what sin has wounded (CCC 1459).",
+              authority: "doctrine",
+            },
+            {
+              claim: "James 5:16 tells Christians to confess to one another, not to a priest.",
+              response:
+                "Catholics agree that James 5:16 is addressed to all believers, and it is not by itself a proof of confession to a priest. The Catholic case rests on Christ's gift to the apostles in John 20:22–23 and on the Church's practice and teaching, with James as one witness among others that confession of sins belonged to Christian life from the beginning (CCC 1444–1448).",
+              authority: "apologetic-argument",
+            },
           ],
-          sources: ["westminster-confession", "augsburg-confession"],
+          sources: ["westminster-confession", "augsburg-confession", "luther-small-catechism-confession", "calvin-institutes-3-4", "bcp-1662-communion"],
+        },
+        {
+          tradition: "eastern-orthodoxy",
+          position:
+            "The Orthodox Churches hold penance to be a sacrament of reconciliation with God in the Church. The Orthodox Church in America describes three elements: sincere sorrow, an open and heartfelt confession of sins, which was once made publicly but “in recent times” is usually made “only in the presence of the pastor of the Church who stands in behalf of all,” and “the formal prayer of absolution through which the forgiveness of God through Christ is sacramentally bestowed.” It teaches that “only God can forgive sins” and that he does so “through Christ in the Church.”",
+          variations:
+            "Orthodox prayers and customs for confession differ from the Latin Church's. The Orthodox Church in America teaches that not every sin requires formal sacramental penance, but that it is necessary before Communion after grave sins or a long separation from the Eucharist, and that Christians are expected to use it periodically for guidance from their pastor.",
+          arguments: [
+            {
+              claim: "Western theology turned repentance into a legal transaction, while the sacrament is a healing.",
+              response:
+                "Catholic teaching calls Penance a sacrament of healing (CCC 1421). John Paul II wrote that its judgment takes place before “a tribunal of mercy rather than of strict and rigorous justice” and that the sacrament also has “a healing of a medicinal character” (Reconciliatio et Paenitentia 31). Trent used the same image of the physician (Session 14, chapter 5). Catholics and Orthodox share the faith that Christ forgives sins through his Church.",
+              authority: "doctrine",
+            },
+          ],
+          sources: ["oca-penance"],
         },
       ],
       fathers: [
@@ -1016,6 +1116,18 @@ export const sacraments: Topic[] = [
           work: "On the Lapsed, Section 28 (251)",
           note: "Praises those who confess even sins of thought “to God's priests” and seek the remedy.",
           url: "https://www.newadvent.org/fathers/050703.htm",
+        },
+        {
+          name: "Tertullian",
+          work: "On Repentance, Chapter 10 (about 200–206)",
+          note: "To those who shrink from public penance: “Is it better to be damned in secret than absolved in public?”",
+          url: "https://www.newadvent.org/fathers/0320.htm",
+        },
+        {
+          name: "St. Ambrose of Milan",
+          work: "On Repentance, Book 1, Chapter 2",
+          note: "Against the Novatians: “the Lord willed that the power of binding and of loosing should be alike.”",
+          url: "https://www.newadvent.org/fathers/34061.htm",
         },
       ],
     },
@@ -1070,6 +1182,7 @@ export const sacraments: Topic[] = [
       "Why it matters: mortal sin turns a person away from God and, unless repented, excludes them from Christ's kingdom (CCC 1861). It is forgiven in Confession, or by perfect contrition joined to the intention to confess as soon as possible (CCC 1452, 1856). Anyone aware of mortal sin should not receive Communion before confessing (CCC 1415).",
       "Venial sin: it weakens charity and can dispose us, little by little, to more serious sin, but it does not break our covenant with God (CCC 1862–1863). It is forgiven by sorrow that comes from love of God (CCC 1452) and wiped away by the charity the Eucharist strengthens in us (CCC 1394); confessing it is recommended (CCC 1458).",
       "Not a scorecard: the point of the distinction is not to measure how little we can get away with but to know how sin harms us, and to turn back to God, whose mercy has no limits (CCC 1864).",
+      "How the distinction developed: the early Church set apart a few grave sins that called for the Church's public penance from the small sins of every day (CCC 1447). Augustine taught that the daily prayer of the Our Father makes satisfaction for those daily sins (Enchiridion 71). The Council of Trent taught that venial sins may rightly and profitably be confessed, but may also be left out of confession without fault and expiated by many other remedies (Session 14, chapter 5); the Church still strongly recommends confessing them, because it helps us grow (CCC 1458).",
     ],
     teaching: {
       catechism: [
@@ -1084,10 +1197,10 @@ export const sacraments: Topic[] = [
         { passage: "Galatians 5:19–21", url: bible("galatians/5") },
         { passage: "Matthew 19:16–19", url: bible("matthew/19") },
       ],
-      documents: ["reconciliatio-et-paenitentia"],
+      documents: ["reconciliatio-et-paenitentia", "st-trent-14"],
     },
-    resources: ["video-ascension-mortal-venial", "ca-do-venial-sins-matter"],
-    related: ["confession", "how-to-go-to-confession", "returning-after-mortal-sin", "who-can-receive-communion", "temptation"],
+    resources: ["video-ascension-mortal-venial", "ca-do-venial-sins-matter", "augustine-enchiridion"],
+    related: ["confession", "how-to-go-to-confession", "returning-after-mortal-sin", "who-can-receive-communion", "temptation", "what-is-sin"],
   },
   {
     slug: "anointing-of-the-sick",

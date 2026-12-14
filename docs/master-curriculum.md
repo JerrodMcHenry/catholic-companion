@@ -313,7 +313,7 @@ The Church distinguishes three levels of teaching, set out in the Profession of 
 | `who-can-receive-communion` ✓ | Who can receive Communion? | Communion guidelines, intercommunion | B | P1 | `how-to-receive-communion` | D: Protestantism; R |
 | `eucharistic-adoration` ✓ | What is Eucharistic adoration? | Adoration, Benediction | B | P2 | `real-presence` | Built 2026-11-25; D: Protestantism (debate section added in NE3 Batch 3) |
 | `confession` ✓ | What is Confession? | Penance, Reconciliation | B | P1 | `how-to-go-to-confession` | |
-| `why-confess-to-a-priest` ✓ | Why confess to a priest? | | I | P1 | `confession` | D: Protestantism |
+| `why-confess-to-a-priest` ✓ | Why confess to a priest? | | I | P1 | `confession` | D: Protestantism, Eastern Orthodoxy |
 | `how-to-go-to-confession` ✓ | How do I go to Confession? | Examination of conscience, Act of Contrition | B | P1 | `confession` | |
 | `mortal-and-venial-sin` ✓ | What is the difference between mortal and venial sin? | | I | P1 | `what-is-sin` | |
 | `anointing-of-the-sick` ✓ | What is the Anointing of the Sick? | Extreme unction, last rites, Viaticum | B | P2 | `catholic-funerals-and-grief` | Approved 2026-11-25; covers `last-rites` |
@@ -1020,7 +1020,7 @@ Generated from the **D** notes in the inventory (and the Traditions column of §
 <!-- generated: debate-index -->
 
 - **Protestantism** (47): `are-catholics-christians` ✓, `catholic-bible-books` ✓, `septuagint`, `did-the-church-hide-the-bible`, `did-jesus-found-a-church` ✓, `marks-of-the-church` ✓, `sola-scriptura` ✓, `peter-the-rock` ✓, `papal-infallibility` ✓, `apostolic-succession` ✓, `sacraments-in-scripture`, `infant-baptism` ✓, `real-presence` ✓, `mass-as-sacrifice` ✓, `who-can-receive-communion` ✓, `why-confess-to-a-priest` ✓, `priestly-celibacy`, `women-and-the-priesthood`, `why-honor-mary` ✓, `mother-of-god` ✓, `immaculate-conception` ✓, `perpetual-virginity` ✓, `assumption` ✓, `praying-to-saints` ✓, `relics`, `statues-and-images` ✓, `contraception`, `faith-and-works` ✓, `assurance-of-salvation`, `purgatory` ✓, `indulgences`, `end-times`, `constantine`, `inquisition`, `vatican-i`, `formation-of-the-canon`, `mass-in-scripture` ✓, `call-no-man-father`, `repetitive-prayer`, `revelation-and-rome`, `is-catholicism-pagan`, `church-wealth`, `praying-directly-to-god` ✓, `once-saved-always-saved`, `predestination`, `why-did-jesus-die` ✓, `eucharistic-adoration` ✓
-- **Eastern Orthodoxy** (14): `filioque`, `peter-the-rock` ✓, `papal-infallibility` ✓, `immaculate-conception` ✓, `purgatory` ✓, `great-schism` ✓, `vatican-i`, `primacy-and-supremacy`, `essence-energies`, `orthodox-sacraments`, `catholic-orthodox-reunion`, `real-presence` ✓, `marks-of-the-church` ✓, `assumption` ✓
+- **Eastern Orthodoxy** (15): `filioque`, `peter-the-rock` ✓, `papal-infallibility` ✓, `immaculate-conception` ✓, `purgatory` ✓, `great-schism` ✓, `vatican-i`, `primacy-and-supremacy`, `essence-energies`, `orthodox-sacraments`, `catholic-orthodox-reunion`, `real-presence` ✓, `marks-of-the-church` ✓, `assumption` ✓, `why-confess-to-a-priest` ✓
 - **Oriental Orthodoxy** (2): `chalcedon-and-oriental-orthodoxy`, `real-presence` ✓
 - **Latter-day Saints** (4): `trinity-in-scripture` ✓, `early-church` ✓, `great-apostasy`, `book-of-mormon`
 - **Jehovah's Witnesses** (9): `trinity-in-scripture` ✓, `who-is-the-holy-spirit` ✓, `divinity-of-jesus` ✓, `human-soul`, `st-michael`, `hell` ✓, `early-church` ✓, `great-apostasy`, `who-goes-to-heaven`

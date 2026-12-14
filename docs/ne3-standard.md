@@ -11,9 +11,11 @@ owner-authorized page on the abuse material), Batch 5 (Sacred Scripture and Trad
 authorized new topic "Can the Bible contain errors?", `inerrancy`) and Batch 6 (Salvation and Grace: six topics, no
 new page) are approved and committed together (`9bc877b`; `docs/evidence/ne3-batch-4.md`, `-5.md`, `-6.md`). Batch 7
 (the Blessed Virgin Mary: five Marian topics deepened, the two authorized new topics `perpetual-virginity` and
-`assumption`, and the owner's Rosary amendment, placed in the existing `the-rosary`) is implemented locally and awaits
-the owner's review (`docs/evidence/ne3-batch-7.md`). Batches 8–9 are **not started**; each one needs the owner's
-approval before it begins.
+`assumption`, and the owner's Rosary amendment, placed in the existing `the-rosary`) is approved and committed
+(`1c78465`; `docs/evidence/ne3-batch-7.md`). Batch 8 (Confession and Reconciliation: the three Confession and sin
+topics deepened with theological, biblical and historical paragraphs only; they stay on the pastoral KEEP list, and the
+model pages are unchanged) is implemented locally and awaits the owner's review (`docs/evidence/ne3-batch-8.md`).
+Batch 9 is **not started**; it needs the owner's approval before it begins.
 
 **What approval means here.** Three kinds of approval are kept apart:
 - **Development approval** (the owner): authorises a defined batch or checkpoint to be built, and accepts it after
@@ -127,8 +129,8 @@ owner's approval before the next batch. Batch size is 4–7 topics.
 | 4 | The Church and the papacy | `what-is-the-church` (D5, after review), `what-does-catholic-mean`, `what-is-the-magisterium`, `apostolic-succession`, `peter-the-rock`, `papal-infallibility`; new topic: the Four Marks | Heavy historical review. Honorius; Cyprian and Stephen. **Implemented, awaiting the owner's review** (`docs/evidence/ne3-batch-4.md`); the new topic is `marks-of-the-church`; at the final checkpoint the owner authorized moving the abuse material to its own page, `abuse-crisis` (organization only; safeguarding review 8.11 stays open at P0) |
 | 5 | Scripture and Tradition | `what-is-sacred-tradition`, `sola-scriptura`, `what-is-the-bible`, `inspiration-of-scripture`, `how-to-read-the-bible`, `salvation-history`; new topic: Inspiration and Inerrancy | **Approved and committed** (`9bc877b`; `docs/evidence/ne3-batch-5.md`). Canon history goes to NE4C, with a link |
 | 6 | Salvation and grace | `what-is-grace`, `what-is-sin`, `original-sin`, `how-are-we-saved`, `salvation-of-non-christians`, `faith-and-works` | **Approved and committed** (`9bc877b`; `docs/evidence/ne3-batch-6.md`). The history of *extra ecclesiam* |
-| 7 | Mary | `who-is-mary`, `mother-of-god`, `why-honor-mary`, `praying-to-saints`; new topics: the Assumption, the Perpetual Virginity | **Implemented, awaiting the owner's review** (`docs/evidence/ne3-batch-7.md`; with the owner's Rosary amendment, placed in `the-rosary`). Include *Mater Populi Fidelis* (2025) on Marian titles |
-| 8 | Confession | `confession`, `why-confess-to-a-priest`, `mortal-and-venial-sin` | **Pastoral review first** |
+| 7 | Mary | `who-is-mary`, `mother-of-god`, `why-honor-mary`, `praying-to-saints`; new topics: the Assumption, the Perpetual Virginity | **Approved and committed** (`1c78465`; `docs/evidence/ne3-batch-7.md`; with the owner's Rosary amendment, placed in `the-rosary`). Include *Mater Populi Fidelis* (2025) on Marian titles |
+| 8 | Confession | `confession`, `why-confess-to-a-priest`, `mortal-and-venial-sin` | **Implemented, awaiting the owner's review** (`docs/evidence/ne3-batch-8.md`): theology, Scripture and history added; the pages stay on the KEEP list and **pastoral review first** still applies before any further change (review items 1.21, 7.16, 8.12) |
 | 9 | Suffering and evil | `problem-of-evil` | **Pastoral review first** |
 
 **Carried forward from Batch 0** (verified but not changed, because they are teaching or pastoral changes):

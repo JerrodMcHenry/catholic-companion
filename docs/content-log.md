@@ -2095,3 +2095,33 @@ items, 19 release blockers).
 
 **Check changes:** `check:depth` gains the Batch 7 assertions; `check:prayer` now allows a prayer page to link a topic
 that exists (with an optional anchor), and checks that the Rosary's history link sits after the prayers.
+
+## NE3 Batch 8: Confession and Reconciliation (2026-12-13)
+
+Evidence, sources, verification, gaps and before-and-after wording: `docs/evidence/ne3-batch-8.md`. Baseline: the
+committed `1c78465`. No topic changes status: every topic stays *Draft*, and nothing is reviewed. No new page.
+
+**Pastoral restriction kept:** the standard marks these pages "pastoral review first" (§2.6). `confession`,
+`why-confess-to-a-priest` and `mortal-and-venial-sin` stay on the KEEP list (no teaching shown open, no Scripture notes);
+paragraphs were added in Learn more and nothing was removed or reworded. The model pages `how-to-go-to-confession` and
+`returning-after-mortal-sin`, the Examination of Conscience and every scrupulosity safeguard are unchanged. A new
+snapshot (`docs/evidence/confession-snapshot.json`) protects all five pages.
+
+**Topics deepened:** `confession` (God's mercy first; sin and reconciliation; mercy in the Gospels, with John 8's
+textual history; the Old Testament: Leviticus 5 and 16, Numbers 5, David and Nathan, Psalms 32 and 51, Proverbs 28,
+Isaiah 1, Ezekiel 18, Daniel 9, Jewish repentance in its own sources; contrition, confession, absolution, satisfaction
+and grace; a history of penance from the New Testament to the 1973 rite; the seal, and the seal and abuse),
+`why-confess-to-a-priest` (asking God directly; Mark 2, Luke 7, John 20, Matthew 16 and 18, James 5, 1 John 1 and
+2 Corinthians 5 read in context; why aloud; is it in Scripture; did it exist before the Middle Ages; other Christians;
+three Protestant arguments, an Eastern Orthodox perspective and two Fathers added to the debate section) and
+`mortal-and-venial-sin` (one paragraph: how the distinction developed).
+
+**Links:** the topics are already reached from Foundations (unit 7), the OCIA Reconciliation module, the Advanced
+Studies lesson "Penance and the Anointing of the Sick", the Examination of Conscience and search; `confession` now
+links `abuse-crisis`, `what-is-sin`, `how-are-we-saved` and `why-did-jesus-die`. New objection: "Confession to a priest
+was invented in the Middle Ages."
+
+**Scripture notes:** none (pastoral pages). **Resources:** 17 new (2,026). **Apologetics:** common objections 47; debate
+topics 43. **Review items added:** 1.21, 2.35, 4.18, 6.24, 7.16, 8.12, 10.27 (231 items, 19 release blockers).
+
+**Check changes:** `check:depth` gains the Batch 8 assertions and the Confession snapshot.
