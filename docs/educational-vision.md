@@ -181,7 +181,7 @@ These add to the project's standing rules:
 | NE1 | Navigation and discoverability | Approved after the owner's personal review |
 | NE2 | Prayer experience | R1–R10 implemented and approved (`docs/ne2-prayer-audit.md`, `docs/evidence/ne2-prayer.md`) |
 | NE3 | **Understanding the Why:** deeper biblical, theological, philosophical and historical explanations | Audit and standard approved (`docs/ne3-depth-audit.md`, `docs/ne3-standard.md`); Batch 0 approved and committed (`ffc0ab9`); Batch 1 (God and the Trinity) approved and committed (`af0ed7d`); Batch 2 (Jesus Christ, with the extension and the new page "Understanding the Four Gospels") approved and committed (`10c3cdb`); Batch 3 (the Eucharist and the Mass, with the extension: three more topics and the tradition page "Oriental Orthodoxy") approved and committed (`beca4e3`); Batch 4 (the Church and the papacy, with the new topic on the four marks) implemented, awaiting the owner's review (`docs/evidence/ne3-batch-4.md`); Batches 5–9 not started |
-| NE4A | **Salvation History:** the unified biblical story from Creation through Jesus Christ and the Apostolic Church (2.1) | Plan approved and committed (`67cbcdc`, `docs/ne4a-salvation-history-plan.md`); Batch A1 (architecture, overview, eras 1–2, Learn and topic entry points, search, bookmarks, checks) implemented 2026-12-13, approved by the owner and committed (`5e860ff`); Batch A2 (eras 3–4: Passover and the Exodus; Sinai: Covenant, Law and Worship; Foundations and OCIA links) implemented 2026-12-13, approved by the owner and committed (`3b16a2d`); Batch A3 (eras 5–6: The Promised Land and the Judges; David and the Kingdom; the A2 regression snapshot) implemented 2026-12-13, awaiting the owner's review (`docs/evidence/ne4a-batch-a3.md`); eras 7–12 not started |
+| NE4A | **Salvation History:** the unified biblical story from Creation through Jesus Christ and the Apostolic Church (2.1) | Plan approved and committed (`67cbcdc`, `docs/ne4a-salvation-history-plan.md`); Batch A1 (architecture, overview, eras 1–2, Learn and topic entry points, search, bookmarks, checks) implemented 2026-12-13, approved by the owner and committed (`5e860ff`); Batch A2 (eras 3–4: Passover and the Exodus; Sinai: Covenant, Law and Worship; Foundations and OCIA links) implemented 2026-12-13, approved by the owner and committed (`3b16a2d`); Batch A3 (eras 5–6: The Promised Land and the Judges; David and the Kingdom; the A2 regression snapshot) implemented 2026-12-13, approved by the owner, with Era 6 kept as one page for now, and committed (`c49bf4f`); Batch A4 (eras 7–8: The Divided Kingdom and the Prophets; Exile and Restoration; the A3 regression snapshot) implemented 2026-12-13, awaiting the owner's review (`docs/evidence/ne4a-batch-a4.md`); eras 9–12 not started |
 | NE4B | **The Story of Sacred Scripture:** historical introductions to all 73 books of the Catholic Bible (2.4) | Not started |
 | NE4C | **How We Got the Bible:** inspiration, apostolic Tradition, composition, canon formation, Church Fathers, councils, manuscripts, translations and preservation (2.5) | Not started |
 | NE4D | **The History of Christ's Church:** chronological Church history from the apostolic period to the present day (2.2) | Not started |
@@ -395,6 +395,25 @@ Joshua, Judges and their hard texts (Jeff Cavins or Dr. Scott Hahn); a Catholic 
 the Davidic covenant; Bishop Barron on David; an Aquinas 101 treatment of just war that distinguishes it from herem; a
 Catholic introduction to praying the Psalms; a Jewish teacher on Ruth and Shavuot; and an archaeologist's lecture on
 Iron Age Jerusalem. No sensitive recordings were added.
+
+### Deferred from NE4A Batch A4 (recorded 2026-12-13; not authorized for implementation)
+Recorded during NE4A Batch A4 (`docs/evidence/ne4a-batch-a4.md`). Each needs its own approval; nothing has been built.
+
+| Opportunity | Appropriate phase | Notes |
+|---|---|---|
+| Eras 9–12 | NE4A Batches A5 onward | Still "in preparation", unlinked. The Hellenistic, Maccabean and Roman periods begin in Era 9; Era 8 names Antiochus IV only to date Daniel |
+| Introductions to the prophetic books, Lamentations, Baruch, Tobit, Daniel, Ezra and Nehemiah | NE4B (the 73-book introductions) | Eras 7–8 introduce them only through the story, the notes and the readings |
+| A Jewish reviewer's reading of the Ninth of Av, the haftarah, Ezra's Torah reading and the "little sanctuary" | NE4C or review | Era 8 describes them briefly from the Mishnah and Talmud |
+| Shortening or splitting Eras 6–8 (each about 50,000 px at 390 px wide) | Owner decision | The chips menu reaches every section; not split or redesigned, as the A4 brief instructed. Candidates if shortened: Elisha and Jonah (Era 7), "Voices after the exile" (Era 8) |
+| The duplicate PBC 2001 resource (alias mechanism) | Owner decision | Still deferred; A4 did not implement it |
+
+**NE5 multimedia gaps found in NE4A Batch A4.** No new video was added; the eras reuse Dr. Brant Pitre on the keys and
+Bergsma and Pitre's introduction, with Christine Hayes's Yale lectures. Still wanted, from the priority publishers: a
+Catholic introduction to the prophets (Jeff Cavins or Dr. Scott Hahn); Bishop Barron on Elijah or on the prophets and
+justice; Dr. Pitre on the new covenant in Jeremiah and the Last Supper; an Aquinas 101 treatment of prophecy; Fr. Mike
+Schmitz on Lamentations or the exile; a Catholic lecture on Daniel and apocalyptic literature; a Jewish teacher on the
+Ninth of Av and Ezra's Torah reading; and an Assyriologist's lecture on Sennacherib and Lachish. No sensitive
+recordings were added.
 
 ### Candidate NE6 improvements (recorded, not built)
 - **Advanced Studies links to tradition pages** (recorded 2026-12-12, NE3 Batch 3 extension): lessons can link only to

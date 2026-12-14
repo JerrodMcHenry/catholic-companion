@@ -2255,3 +2255,42 @@ Hours (no topic or prayer page changed). **Search:** two entries, `avoid-in-cris
 **Resources:** 30 new (2,094). **Review items added:** 1.25, 2.39, 6.28, 7.20, 8.16, 10.31, 11.48, 12.15 (261 items, 19
 release blockers, none closed). **Check changes:** `check:salvation-history` extended (637 → 1013); `check:navigation`
 covers the two routes.
+
+## NE4A Batch A4: Salvation History, the Divided Kingdom, the Prophets, Exile and Restoration (2026-12-13)
+
+Evidence, sources, verification and uncertainties: `docs/evidence/ne4a-batch-a4.md`. Baseline: the committed `c49bf4f`
+(Batch A3, approved). Everything added is *Draft*; nothing is reviewed.
+
+**New pages (the two routes the owner authorized):** `/learn/salvation-history/the-divided-kingdom-and-the-prophets`
+(Era 7, 1 Kings 12–2 Kings 23 and the prophets of the eighth and seventh centuries: the two kingdoms with "Which
+Israel?", the house of Omri with "What history can say", what a prophet is with "Prophets and their books", Elijah,
+Naboth's vineyard, Elisha, Amos, Hosea with "Reading the marriage image with care", the fall of Samaria with "What
+history can say about Assyria and Samaria", Isaiah with "One book, many voices", Immanuel with "Four ways of reading
+Isaiah 7:14", Micah, Hezekiah and Sennacherib with "What history can say about Sennacherib's campaign", Shebna and
+Eliakim with "What Isaiah 22 shows, and what it does not", Jonah, Manasseh, Josiah and the rise of Babylon with "Reading
+Nahum alongside Jonah", and "The prophets in the light of Christ"); `/learn/salvation-history/exile-and-restoration`
+(Era 8: Judah's last kings with "What history can say", Jeremiah, the fall of Jerusalem, Lamentations with "The end of
+Psalm 137", faith far from Jerusalem with "What history can say about the exiles", Ezekiel with "Reading Ezekiel with
+care", a new covenant with "New does not mean replacement", Isaiah 40–55 with "Four ways of reading Isaiah 53", Daniel
+with "Setting and composition of Daniel", Cyrus and the return with "What history can say about Cyrus", rebuilding the
+Temple with "Dates of the Second Temple", Ezra and Nehemiah with "Reading Ezra and Nehemiah with care", voices after
+the exile, and "Exile and return in the light of Christ"). Eras 1–6 unchanged (checked against snapshots of the approved
+text; the A3 snapshot `docs/evidence/salvation-history-a3-snapshot.json` is new). The covenant thread's "A new covenant
+promised" (Jeremiah 31:31–34) moved from Era 7 to Era 8 and now links `exile-and-restoration#a-new-covenant`.
+
+**Distinctions and safeguards:** dates only in the evidence notes; the northern kingdom distinguished from the wider
+name Israel and from any modern state; prophecy not reduced to prediction; the historical prophet distinguished from the
+book; Isaiah's and Daniel's composition given without making one theory doctrine; Isaiah 7:14 and Isaiah 53 read in
+their setting, in Jewish interpretation, in the New Testament and in Christian faith, with the Jewish readings respected
+(PBC 2001 §21–22); Isaiah 22 in its setting before the Petrine reading, which "does not by itself prove" the Catholic
+teaching; the new covenant addressed to Israel and Judah, with no replacement (CCC 121, 839; Nostra Aetate 4); the Mesha
+Stela, Assyrian and Babylonian records and the Cyrus Cylinder without over-claiming; synagogue origins left uncertain;
+Hosea's and Ezekiel's marriage metaphors, Psalm 137 and the Ezra–Nehemiah marriages framed; suffering not tied to
+personal sin; no end-times calculations; no modern political commentary.
+
+**Connections:** 17 anchored links into existing topics in the text and 17 under "Go deeper" (no topic changed).
+**Search:** two entries, `avoid-in-crisis`. **Saved:** both eras. **Overview:** eight eras available.
+
+**Resources:** 31 new (2,125). **Review items added:** 1.26, 2.40, 6.29, 7.21, 8.17, 10.32, 11.49, 12.16 (269 items, 19
+release blockers, none closed). **Check changes:** `check:salvation-history` extended (1013 → 1448); `check:navigation`
+covers the two routes.
