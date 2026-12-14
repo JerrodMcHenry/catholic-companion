@@ -181,7 +181,7 @@ These add to the project's standing rules:
 | NE1 | Navigation and discoverability | Approved after the owner's personal review |
 | NE2 | Prayer experience | R1–R10 implemented and approved (`docs/ne2-prayer-audit.md`, `docs/evidence/ne2-prayer.md`) |
 | NE3 | **Understanding the Why:** deeper biblical, theological, philosophical and historical explanations | Audit and standard approved (`docs/ne3-depth-audit.md`, `docs/ne3-standard.md`); Batch 0 approved and committed (`ffc0ab9`); Batch 1 (God and the Trinity) approved and committed (`af0ed7d`); Batch 2 (Jesus Christ, with the extension and the new page "Understanding the Four Gospels") approved and committed (`10c3cdb`); Batch 3 (the Eucharist and the Mass, with the extension: three more topics and the tradition page "Oriental Orthodoxy") approved and committed (`beca4e3`); Batch 4 (the Church and the papacy, with the new topic on the four marks) implemented, awaiting the owner's review (`docs/evidence/ne3-batch-4.md`); Batches 5–9 not started |
-| NE4A | **Salvation History:** the unified biblical story from Creation through Jesus Christ and the Apostolic Church (2.1) | Plan approved and committed (`67cbcdc`, `docs/ne4a-salvation-history-plan.md`); Batch A1 (architecture, overview, eras 1–2, Learn and topic entry points, search, bookmarks, checks) implemented 2026-12-13, approved by the owner and committed (`5e860ff`); Batch A2 (eras 3–4: Passover and the Exodus; Sinai: Covenant, Law and Worship; Foundations and OCIA links) implemented 2026-12-13, approved by the owner and committed (`3b16a2d`); Batch A3 (eras 5–6: The Promised Land and the Judges; David and the Kingdom; the A2 regression snapshot) implemented 2026-12-13, approved by the owner, with Era 6 kept as one page for now, and committed (`c49bf4f`); Batch A4 (eras 7–8: The Divided Kingdom and the Prophets; Exile and Restoration; the A3 regression snapshot) implemented 2026-12-13, awaiting the owner's review (`docs/evidence/ne4a-batch-a4.md`); eras 9–12 not started |
+| NE4A | **Salvation History:** the unified biblical story from Creation through Jesus Christ and the Apostolic Church (2.1) | Plan approved and committed (`67cbcdc`, `docs/ne4a-salvation-history-plan.md`); Batch A1 (architecture, overview, eras 1–2, Learn and topic entry points, search, bookmarks, checks) implemented 2026-12-13, approved by the owner and committed (`5e860ff`); Batch A2 (eras 3–4: Passover and the Exodus; Sinai: Covenant, Law and Worship; Foundations and OCIA links) implemented 2026-12-13, approved by the owner and committed (`3b16a2d`); Batch A3 (eras 5–6: The Promised Land and the Judges; David and the Kingdom; the A2 regression snapshot) implemented 2026-12-13, approved by the owner, with Era 6 kept as one page for now, and committed (`c49bf4f`); Batch A4 (eras 7–8: The Divided Kingdom and the Prophets; Exile and Restoration; the A3 regression snapshot) implemented 2026-12-13, approved by the owner and committed (`584e015`; `docs/evidence/ne4a-batch-a4.md`); Batch A5 (eras 9–10: The Second Temple World; Jesus Christ and the New Covenant; the A4 regression snapshot) implemented 2026-12-13, awaiting the owner's review (`docs/evidence/ne4a-batch-a5.md`); eras 11–12 not started |
 | NE4B | **The Story of Sacred Scripture:** historical introductions to all 73 books of the Catholic Bible (2.4) | Not started |
 | NE4C | **How We Got the Bible:** inspiration, apostolic Tradition, composition, canon formation, Church Fathers, councils, manuscripts, translations and preservation (2.5) | Not started |
 | NE4D | **The History of Christ's Church:** chronological Church history from the apostolic period to the present day (2.2) | Not started |
@@ -414,6 +414,28 @@ justice; Dr. Pitre on the new covenant in Jeremiah and the Last Supper; an Aquin
 Schmitz on Lamentations or the exile; a Catholic lecture on Daniel and apocalyptic literature; a Jewish teacher on the
 Ninth of Av and Ezra's Torah reading; and an Assyriologist's lecture on Sennacherib and Lachish. No sensitive
 recordings were added.
+
+### Deferred from NE4A Batch A5 (recorded 2026-12-13; not authorized for implementation)
+Recorded during NE4A Batch A5 (`docs/evidence/ne4a-batch-a5.md`). Each needs its own approval; nothing has been built.
+
+| Opportunity | Appropriate phase | Notes |
+|---|---|---|
+| Eras 11–12 | NE4A Batch A6 | Still "in preparation", unlinked. Pentecost and the apostolic Church begin in Era 11; Era 10 ends with the apostles waiting in prayer |
+| Introductions to 1–2 Maccabees, Sirach, Wisdom, Judith, Esther and the four Gospels | NE4B (the 73-book introductions) | Eras 9–10 introduce them only through the story, the notes and the readings |
+| The history of the Old Testament canon, the Septuagint's contents and the Dead Sea Scrolls as manuscripts | NE4C | Era 9 says the Septuagint had no single fixed list and leaves the canon to a later part of the course |
+| The apostles after Pentecost, Peter's ministry and the early Church's structures | NE4A Batch A6 and NE4D | Era 10 states what the Gospels say about the Twelve and Peter and links the NE3 topics |
+| A Jewish reviewer's reading of Hanukkah, the Pharisees, the messianic hopes and the Passion narrative | Review (row 6.30) | The pages give these from Jewish sources and Church documents; qualified Jewish review has not taken place |
+| Shortening or splitting Eras 9–10 (about 57,300 and 59,500 px at 390 px wide, the longest pages so far) | Owner decision | The chips menu reaches every section; not split or redesigned, as the A5 brief instructed. Candidates if shortened: "Books of this age" and the Alexandria section (Era 9); "Parables and mighty works" and "Four Gospels, one Jesus" (Era 10) |
+| The duplicate PBC 2001 resource (alias mechanism) | Owner decision | Still deferred; A5 did not implement it |
+
+**NE5 multimedia gaps found in NE4A Batch A5.** No new video was added; the eras reuse verified items (Bishop Barron on
+the historical Jesus, the kingdom of God and the Resurrection; Dr. Brant Pitre on the Passover and the Last Supper and
+on purgatory in the Bible; Jimmy Akin on the deuterocanon; the Catholicism in Your Pocket video on the Beatitudes), with
+Dale B. Martin's Yale lectures. Still wanted, from the priority publishers: a Catholic introduction to the Maccabees and
+the deuterocanonical books (Jeff Cavins or Dr. Scott Hahn); a Catholic lecture on the Septuagint; Dr. Pitre on the
+Jewish roots of the Gospels and on the Last Supper chronology; Fr. Mike Schmitz on the Gospels (Bible in a Year); an
+Aquinas 101 treatment of the Incarnation and the Resurrection as history; a Jewish teacher on Hanukkah and on the
+Pharisees; and a historian's lecture on Herod's Temple and the Dead Sea Scrolls. No sensitive recordings were added.
 
 ### Candidate NE6 improvements (recorded, not built)
 - **Advanced Studies links to tradition pages** (recorded 2026-12-12, NE3 Batch 3 extension): lessons can link only to

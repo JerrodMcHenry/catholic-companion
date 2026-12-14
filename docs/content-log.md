@@ -2294,3 +2294,41 @@ personal sin; no end-times calculations; no modern political commentary.
 **Resources:** 31 new (2,125). **Review items added:** 1.26, 2.40, 6.29, 7.21, 8.17, 10.32, 11.49, 12.16 (269 items, 19
 release blockers, none closed). **Check changes:** `check:salvation-history` extended (1013 → 1448); `check:navigation`
 covers the two routes.
+
+## NE4A Batch A5: Salvation History, the Second Temple World and Jesus Christ (2026-12-13)
+
+Evidence, sources, verification and uncertainties: `docs/evidence/ne4a-batch-a5.md`. Baseline: the committed `584e015`
+(Batch A4, approved). Everything added is *Draft*; nothing is reviewed.
+
+**New pages (the two routes the owner authorized):** `/learn/salvation-history/the-second-temple-world` (Era 9: under
+Persian rule, Alexander and the Greek kingdoms, the Jews of Alexandria, the Scriptures in Greek, Antiochus IV and the
+persecution, Mattathias, Judas and the revolt, the rededication and Hanukkah, two books of Maccabees, the martyrs and the
+hope of resurrection, the Hasmonean kings, Rome and Herod the Great, books of this age, Jewish life and worship,
+Pharisees, Sadducees and Essenes, the Dead Sea Scrolls, hopes for a Messiah, and "The Second Temple world in the light
+of Christ"; 16 boxed notes); `/learn/salvation-history/jesus-christ-and-the-new-covenant` (Era 10: the world of Jesus,
+the Annunciation, the birth of Jesus, the Presentation and the hidden years, John the Baptist, the kingdom of God, the
+Sermon on the Mount, parables and mighty works, the friend of sinners, the Twelve and the women who followed him, the
+Transfiguration, the road to Jerusalem, the Last Supper, the agony and the trial, the Crucifixion, the Resurrection, the
+Ascension, "Four Gospels, one Jesus", and "Israel's story fulfilled in Christ"; 8 boxed notes). Eras 1–8 unchanged
+(checked against snapshots of the approved text; the A4 snapshot `docs/evidence/salvation-history-a4-snapshot.json` is
+new). The covenant thread's last stop, "The New Covenant in Christ", now links `jesus-christ-and-the-new-covenant#the-last-supper`.
+
+**Distinctions and safeguards:** dates only in the evidence notes; 1 and 2 Maccabees as distinct works; Hanukkah in the
+Maccabees, in the Talmud (the oil) and in John 10:22, and as a living Jewish feast; the Maccabean wars and martyr stories
+not a model for violence or for seeking suffering (Dignitatis Humanae 2; CCC 2106, 2473); 2 Maccabees 7 and 12 first in
+their setting, then in the Church's teaching (CCC 297, 992, 958, 1032); the Septuagint without the Aristeas legend as
+history, the canon left to NE4C; Josephus "not neutral"; Pharisees and Judaism not caricatured (CCC 575); the Zealots
+dated to the war of AD 66; the Essene link to the Scrolls not stated as fact; messianic hopes diverse (CCC 439, 840);
+rabbinic custom not read back; the Gospels' differences named, not silently harmonized (Dei Verbum 19); the birth and
+death dates uncertain; the Last Supper's dating question and no later Seder read back (CCC 1340); the Mass not a
+repetition of the Cross (CCC 1366–1367); no collective Jewish blame (Nostra Aetate 4; CCC 597–598); the Passion without
+graphic detail, suffering not good in itself; the Resurrection as history and as confession (CCC 639–647); Pentecost
+left to Era 11; no modern political commentary; no end-times calculations.
+
+**Connections:** 48 anchored links into existing topics in the text, 20 under "Go deeper", and 11 links back to earlier
+eras (no topic changed). **Search:** two entries, `avoid-in-crisis`. **Saved:** both eras. **Overview:** ten eras
+available.
+
+**Resources:** 37 new (2,162). **Review items added:** 1.27, 2.41, 6.30, 7.22, 8.18, 10.33, 11.50, 12.17 (277 items, 19
+release blockers, none closed). **Check changes:** `check:salvation-history` extended (1448 → 2012); `check:navigation`
+covers the two routes.

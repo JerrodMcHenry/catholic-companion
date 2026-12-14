@@ -1,7 +1,7 @@
 // Salvation History (NE4A): the story of the Bible in twelve eras. Plan and decisions: docs/ne4a-salvation-history-plan.md;
 // sources and verification for each batch: docs/evidence/ne4a-batch-a1.md (A1: the overview and eras 1–2),
-// docs/evidence/ne4a-batch-a2.md (A2: eras 3–4), docs/evidence/ne4a-batch-a3.md (A3: eras 5–6) and
-// docs/evidence/ne4a-batch-a4.md (A4: eras 7–8).
+// docs/evidence/ne4a-batch-a2.md (A2: eras 3–4), docs/evidence/ne4a-batch-a3.md (A3: eras 5–6),
+// docs/evidence/ne4a-batch-a4.md (A4: eras 7–8) and docs/evidence/ne4a-batch-a5.md (A5: eras 9–10).
 //
 // Rules (approved plan §6–7): topics stay the single home of each doctrine's explanation; an era tells the story and
 // links the topic section (an anchor) instead of repeating it. Dates only where they can be given; none for Genesis 1–11.
@@ -2131,8 +2131,727 @@ export const eras: Era[] = [
       resources: ["st-yale-ot-19", "st-yale-ot-20", "yale-rlst145-lecture-22", "yale-rlst145-lecture-23", "bibleodyssey-pearce-babylonian-accounts", "bibleodyssey-becking-exile", "bibleodyssey-darby-jerusalem", "bibleodyssey-eskenazi-temple", "bibleodyssey-spigel-synagogues", "bibleodyssey-klein-new-covenant", "bibleodyssey-harrington-new-covenant-nt", "bibleodyssey-fried-cyrus", "bibleodyssey-silverman-persian-period", "bibleodyssey-southwood-intermarriage", "nabre-intro-daniel", "nabre-intro-tobit", "st-bible-jeremiah-31", "pbc-inspiration-truth-2014", "pbc-jewish-people-2001", "nostra-aetate", "sefaria-rashi-isaiah-53", "sefaria-megillah-29a", "sefaria-mishnah-taanit-4-6", "sefaria-sanhedrin-92b", "sefaria-bava-kamma-82a", "sefaria-bava-batra-14b"],
     },
   },
-  { status: "future", number: 9, slug: "the-second-temple-world", title: "The Second Temple World", short: "Jewish life and hope from the return to the time of Jesus, including the Maccabees." },
-  { status: "future", number: 10, slug: "jesus-christ-and-the-new-covenant", title: "Jesus Christ and the New Covenant", short: "The life, death and Resurrection of Jesus, and the New Covenant." },
+  {
+    status: "published",
+    number: 9,
+    slug: "the-second-temple-world",
+    title: "The Second Temple World",
+    short: "Jewish life and hope from the return to the time of Jesus, including the Maccabees.",
+    told: "1 and 2 Maccabees; Daniel 7–12; Sirach; Wisdom; Judith; Esther; Ezra; Nehemiah; Malachi; and, outside Scripture, the Jewish historian Josephus, the Dead Sea Scrolls, inscriptions and coins",
+    when: "This era runs from the generations after the return from Babylon, under Persian rule, through the Greek kingdoms, the Maccabean revolt and the Hasmonean kings, to Roman rule and King Herod, in whose days Jesus was born. It is the first era for which historians have plentiful outside sources, though many dates and details remain debated. See the notes on what history can say below.",
+    description: "1 and 2 Maccabees, Sirach, Wisdom, Judith and Esther, with Josephus and the Dead Sea Scrolls: Judah under Persia, Alexander the Great and the Greek kingdoms, the Jews of Alexandria and the Greek translation of the Scriptures, Antiochus IV and the persecution, Mattathias and Judas Maccabeus, the rededication of the Temple and Hanukkah, the martyrs and the hope of resurrection, the Hasmonean kings, Pompey and Herod the Great, Jewish life and worship, Pharisees, Sadducees and Essenes, the Dead Sea Scrolls, and the hopes for a Messiah.",
+    contentNote: "This era includes religious persecution, the torture and killing of martyrs, war, the desecration of the Temple, killings by rulers of their own families, and the deaths of children. They are told here without graphic detail. Telling them is not approving them: the wars of the Maccabees are not a model for anyone today, martyrdom stories are not a call to seek suffering or death, and nothing here gives warrant for violence in the name of religion. Nothing here explains anyone's suffering as a punishment for their own sins, and nothing here concerns any modern state or political question.",
+    intro: [
+      "Between the last of the prophets and the birth of Jesus lie several centuries that many Christians know only as a blank page between the Testaments. In fact they are among the most important in the life of the Jewish people. The Temple is rebuilt and becomes the heart of Jewish worship; the Torah is read and taught; the Scriptures are gathered, copied and translated into Greek; synagogues appear; new books are written, several of which Catholics read as Scripture. Faith in the resurrection of the dead becomes clear, and many hope for a Messiah.",
+      "It is also an age of empires. Persia gives way to Alexander the Great and the Greek kingdoms that follow him. One Greek king tries to stamp out the Jewish religion, and the revolt of the Maccabees wins back the Temple, remembered to this day at Hanukkah. Then Rome arrives, and King Herod rebuilds the Temple on a grand scale. This page tells the story of Judaism in its own right, as the faith of a living people, and not only as background to the Gospels. It is the world in which Jesus was born, grew up and prayed.",
+    ],
+    sections: [
+      {
+        id: "under-persian-rule",
+        title: "Under Persian rule",
+        paragraphs: [
+          "The previous era ended with the Temple rebuilt, the walls of Jerusalem restored and the law of Moses read to the people. For the next two centuries Judah is a small province of the Persian empire. There is no king of David's line. A governor appointed by Persia keeps order, and the high priest, a descendant of Aaron, leads the worship of the Temple. Jews live not only in Judah but in Babylonia, in Egypt and elsewhere, keeping the Sabbath and the law far from the land.",
+          "Scripture says little about these years, but they shape much that follows. The books of the Torah, the prophets and the psalms continue to be copied, gathered and studied. Chronicles retells the history of the kings with the Temple at its center. The last prophets, Haggai, Zechariah and Malachi, have spoken; later Jewish tradition will say that the age of prophecy closed with them, though many go on hoping for a prophet to come. The people of the covenant learn to live faithfully under foreign rule, centered on the Temple, the Torah and prayer.",
+        ],
+        note: {
+          title: "What history can say about the Persian period",
+          paragraphs: [
+            "Judah was the Persian province of Yehud from the late sixth century until Alexander's conquest in the 330s BC. Persian-period evidence from the province itself is thin, and historians rely heavily on Ezra, Nehemiah and the late prophets, which leaves many questions open (Jason M. Silverman, below).",
+          ],
+        },
+      },
+      {
+        id: "alexander-and-the-greek-kingdoms",
+        title: "Alexander and the Greek kingdoms",
+        paragraphs: [
+          "Alexander, the young king of Macedon, crosses into Asia and in a few years conquers the whole Persian empire, from Egypt to the borders of India. He dies young in Babylon, and his generals divide his empire among themselves. Two of their dynasties matter most for the Jews: the Ptolemies, who rule from Egypt, and the Seleucids, who rule from Syria and Mesopotamia. Judea lies on the road between them. It is ruled first by the Ptolemies and later by the Seleucids, and the armies of both pass through it again and again.",
+          "With the Greek kings comes Greek culture, which historians call Hellenism: the Greek language, which becomes the common tongue of the eastern Mediterranean, Greek cities with their gymnasiums, theaters and civic life, Greek philosophy and Greek gods. Many peoples adopt it eagerly. For Jews it raises a lasting question: how much of this new world can be welcomed without being unfaithful to the covenant? Some embrace Greek learning while keeping the law; some want to go further and make Jerusalem a Greek city; others resist. The book of Daniel, written in this period, looks back over these wars between “the king of the south” and “the king of the north” and sees God's hand above all the empires (Daniel 11).",
+        ],
+        note: {
+          title: "Dates of the Greek period",
+          paragraphs: [
+            "Alexander crossed into Asia in 334 BC and died in Babylon in 323 BC, not yet thirty-three (Dale B. Martin, below). Judea was ruled by the Ptolemies for most of the third century BC and passed to the Seleucids at the turn of the second century BC.",
+            "Daniel 11: scholars generally read the chapter as a description of the wars between the Ptolemies (“the king of the south”) and the Seleucids (“the king of the north”) up to the time of Antiochus IV, which is why the book is usually dated to his reign (see the note on Daniel in the previous era).",
+          ],
+        },
+      },
+      {
+        id: "the-jews-of-alexandria",
+        title: "The Jews of Alexandria",
+        paragraphs: [
+          "Alexander founds a new city on the coast of Egypt and gives it his name. Alexandria becomes the capital of the Ptolemies, a great port and a center of Greek learning, with one of the most famous libraries of the ancient world. It also becomes home to one of the largest Jewish communities anywhere. These Jews of the dispersion, or diaspora, speak Greek in daily life. They keep the Sabbath, gather to pray and read the law, and send gifts and pilgrims to the Temple in Jerusalem.",
+          "Living as a minority in a Greek city, the Jews of Alexandria explain their faith to their neighbors and to themselves in Greek terms. The book of Wisdom, written in Greek, probably in Alexandria, presents the God of Israel as the source of all wisdom and teaches that the souls of the righteous are in God's hand. Later, the Jewish philosopher Philo of Alexandria reads the Torah with the tools of Greek philosophy, and his way of finding deeper meanings in Scripture will influence Christian writers such as Clement and Origen, who also live in Alexandria.",
+        ],
+        note: {
+          title: "Alexandria in history",
+          paragraphs: [
+            "The city: Alexander founded Alexandria after his conquest of Egypt in 331 BC. Philo lived from about 20 BC to about AD 50 (David L. Eastman, below). Josephus and Philo both describe a large and long-established Jewish population, though no reliable figures survive.",
+            "The book of Wisdom: its author is unknown. The introduction to the book on the U.S. bishops' Bible website places it about fifty years before Christ, probably in the Jewish community of Alexandria, written in Greek (see below).",
+          ],
+        },
+      },
+      {
+        id: "the-scriptures-in-greek",
+        title: "The Scriptures in Greek",
+        paragraphs: [
+          "For Jews who speak Greek, the Hebrew Scriptures need a translation. In Egypt the five books of the Torah are translated into Greek, the first known translation of the Bible, and over the following generations the other books follow. These Greek translations are known together as the Septuagint, from the Latin word for “seventy”. They let Jews across the Greek-speaking world hear the law and the prophets in their own language, and they will later carry the Scriptures to the Gentiles.",
+          "The name comes from a story. A writing known as the Letter of Aristeas tells how seventy-two elders came from Jerusalem to Alexandria at the request of King Ptolemy II, who wanted the Jewish law for his library, and translated the Torah. Later writers enlarged the legend: Philo says the translators, working separately, produced identical versions, and the story came to cover all the books. Historians read the letter as a story told to defend the translation's authority, not as an eyewitness account, though it preserves a true memory: the Torah was translated in Egypt for the Jews living there.",
+          "The Septuagint was not made all at once or by one group. Different books were translated by different hands, over a long time and in different styles, some very literal and some free; Sirach's grandson tells us in his prologue that he translated his grandfather's book himself. Some books, such as Wisdom and 2 Maccabees, were written in Greek in the first place. Ancient manuscripts of the Greek Bible do not all contain the same books, so there was no single fixed list. Which books belong to the Old Testament, and why Catholics, Orthodox, Protestants and Jews count them differently, is a story of its own; the basic answer is in [What Catholics believe](/topic/catholic-bible-books#what-catholics-believe) and [How Israel's Scriptures were gathered](/topic/what-is-the-bible#how-israels-scriptures-were-gathered).",
+          "The Greek Scriptures matter for Christians because the writers of the New Testament usually quote the Old Testament in Greek, sometimes in wording that differs from the Hebrew. Matthew's quotation of Isaiah 7:14 follows the Greek word for “virgin”, while the Hebrew has a word meaning a young woman, as the page on the [Immanuel sign](/learn/salvation-history/the-divided-kingdom-and-the-prophets#immanuel) explains. The early Church read the Old Testament mostly in Greek, and the vocabulary of Christian faith, words such as Christ, covenant, glory and Church, owes much to it.",
+        ],
+        note: {
+          title: "What history can say about the Septuagint",
+          paragraphs: [
+            "Date and place: most scholars agree that the Torah was translated in Egypt in the mid-third century BC, and that the Letter of Aristeas was written well over a century later; the other books followed gradually, probably over several centuries (Jannes Smith, below).",
+            "The text: the Greek translations sometimes reflect a Hebrew text different from, and sometimes older than, the standard Hebrew text that survives, as some Hebrew manuscripts among the Dead Sea Scrolls show (Samuel Thomas, below). How the Old Testament canon took shape is not settled by this history and is left to a later part of this course.",
+          ],
+        },
+      },
+      {
+        id: "antiochus-and-the-persecution",
+        title: "Antiochus IV and the persecution",
+        paragraphs: [
+          "For a long time the Greek kings, like the Persians before them, leave the Temple and its worship in peace. That changes in the reign of the Seleucid king Antiochus IV, who calls himself Epiphanes, “God manifest”. Rivals for the high priesthood buy the office from him. Jason pays to be made high priest and to set up a gymnasium in Jerusalem; then Menelaus outbids him (2 Maccabees 4). Antiochus plunders the Temple treasury and places a garrison in the city.",
+          "Then the king goes further. He forbids the practice of the Jewish religion: the sacrifices in the Temple are stopped, the Sabbath and the feasts may not be kept, circumcision is banned, the books of the law are burned, and Jews are ordered to eat unclean food and sacrifice to idols on pain of death (1 Maccabees 1:41–64). The Temple is dedicated to Olympian Zeus, and a pagan altar is set up on the altar of burnt offering, the abomination that Daniel calls the one “that maketh desolate” (Daniel 11:31, King James Version). Many give in; many flee into the wilderness; many choose to die rather than break the covenant.",
+          "Historians still ask why a Greek king, unlike most rulers of his time, set out to abolish a people's religion. Rivalry among Jerusalem's leading families, the king's need for money, and the conflict in Jerusalem between those who wanted to adopt Greek ways and those who resisted all played a part. What is clear is that the crisis was about faithfulness: whether the people of the covenant could go on worshipping the one God in their own way.",
+        ],
+        note: {
+          title: "What history can say about the persecution",
+          paragraphs: [
+            "Dates: Antiochus IV ruled from 175 to 164 BC. Jason's gymnasium was built in about 175 BC; the decree against Jewish practice and the desecration of the Temple came in 167 BC (Dale B. Martin and Chris Seeman, below).",
+            "The sources: 1 and 2 Maccabees, Daniel and later Josephus are our main sources, and all of them are written from the side of those who resisted. Historians weigh them with care, and the king's motives remain debated (Chris Seeman, below).",
+          ],
+        },
+      },
+      {
+        id: "the-maccabean-revolt",
+        title: "Mattathias, Judas and the revolt",
+        paragraphs: [
+          "In the village of Modein, an aged priest named Mattathias refuses the king's order to sacrifice. When another Jew comes forward to offer the pagan sacrifice, Mattathias kills him and the king's officer, and flees to the hills with his five sons, calling on all who are zealous for the law to follow him (1 Maccabees 2). The book compares him to Phinehas, the priest of Numbers 25. When some of those who fled are killed because they would not defend themselves on the Sabbath, Mattathias and his followers decide that they may fight on the Sabbath if they are attacked (1 Maccabees 2:29–41).",
+          "Before his death Mattathias hands the leadership to his son Judas, called Maccabeus, probably meaning “the hammer”. Judas leads a small guerrilla force that defeats larger Seleucid armies, and the name Maccabee comes to be used for his brothers and followers too. 1 Maccabees tells his story in the style of the books of Judges and Samuel, as a deliverer raised up by God who prays before battle and gives God the credit for victory.",
+          "The book does not hide the violence of the revolt, which is part of what makes it hard to read. The killings at Modein, the punishment of Jews who sided with the king and the later wars are told as acts of zeal in a time of persecution; they are history, not instructions. The Church honors the faithfulness of those who refused to abandon the covenant, but the Maccabean wars give no person or group warrant for violence in the name of religion today: the Church teaches that no one may be forced to act against conscience in religious matters, or prevented from acting according to it, within due limits (Dignitatis Humanae 2; CCC 2106).",
+        ],
+        note: {
+          title: "The family of Mattathias",
+          paragraphs: [
+            "The name: the title Maccabee properly belongs to Judas alone; in Jewish sources the family is called the House of Hashmonay, after an ancestor of Mattathias, and so historians speak of the Hasmoneans (Chris Seeman, below).",
+            "Five sons: John, Simon, Judas, Eleazar and Jonathan (1 Maccabees 2:2–5). Eleazar dies in battle, crushed by a war elephant he has attacked (1 Maccabees 6:43–46); Jonathan and Simon later lead the people in turn.",
+          ],
+        },
+      },
+      {
+        id: "the-rededication-and-hanukkah",
+        title: "The rededication and Hanukkah",
+        paragraphs: [
+          "After a series of victories Judas and his followers enter Jerusalem and find the sanctuary deserted, the altar profaned, the gates burned and weeds growing in the courts. They mourn; then they cleanse the Temple, take down the defiled altar and build a new one of uncut stones, make new vessels and light the lamps. On the twenty-fifth day of the month of Kislev, on the anniversary of its profanation, the Temple is dedicated again with songs, harps and cymbals. The people celebrate for eight days, and Judas and the assembly decree that the days of the dedication of the altar be kept every year with joy (1 Maccabees 4:36–59).",
+          "2 Maccabees tells the same rededication in its own way. It says the eight days were kept with rejoicing in the manner of the feast of Tabernacles, which the people had been unable to keep while they lived like animals in the mountains, carrying branches and palm fronds and singing hymns (2 Maccabees 10:1–8). It also begins with letters from the Jews of Judea asking the Jews of Egypt to keep the feast with them.",
+          "The feast is Hanukkah, a Hebrew word for dedication. Jesus himself is in the Temple for it, as John records: “And it was at Jerusalem the feast of the dedication, and it was winter” (John 10:22, King James Version). In the first century the historian Josephus calls it the festival of Lights. Hanukkah remains a living Jewish festival, kept every year by lighting lamps or candles in the home, one more on each of its eight nights, with prayers of thanksgiving.",
+          "Later Jewish tradition gives the lights a further meaning. The Babylonian Talmud, citing an earlier teaching, tells how the Hasmoneans found only one small jar of pure oil, sealed by the high priest, enough to light the Temple lampstand for one day, and how it burned for eight days (Talmud, Shabbat 21b). This miracle of the oil is the story most Jews tell at Hanukkah today. It is not in 1 or 2 Maccabees, which explain the eight days through the dedication of the altar and the feast of Tabernacles. The two traditions are best read side by side, each with its own place: the books of Maccabees as the earliest accounts, and the Talmud as the voice of later rabbinic Judaism, for which the feast celebrates God's faithfulness more than a military victory.",
+        ],
+        note: {
+          title: "Dates and sources for Hanukkah",
+          paragraphs: [
+            "The date: the rededication took place in 164 BC, three years after the desecration. On the Jewish calendar Hanukkah begins on the twenty-fifth of Kislev, which falls in late November or December (Chris Seeman, below).",
+            "The sources: 1 Maccabees 4:36–59 and 2 Maccabees 10:1–8 are the earliest descriptions. Josephus explains the name Lights as a sign of the freedom the people had not dared to hope for (Antiquities 12.7.7). The story of the oil is told in the Babylonian Talmud, Shabbat 21b, compiled centuries later, which attributes it to the older Megillat Taanit. The books of Maccabees are not part of the Jewish Bible, but they are in the Septuagint and in the Catholic and Orthodox Old Testament (Chris Seeman, below).",
+          ],
+        },
+      },
+      {
+        id: "two-books-of-maccabees",
+        title: "Two books of Maccabees",
+        paragraphs: [
+          "Catholic Bibles include two books of Maccabees, and they are not a first and second volume of one story. They are two independent works by different authors, written in different languages and with different aims, that cover partly the same events.",
+          "1 Maccabees was written in Hebrew, though only a Greek translation survives. It tells the story from the persecution through the leadership of Judas, Jonathan and Simon, ending with Simon's son John Hyrcanus. It reads like the earlier histories of Israel, with careful notes of dates and battles, and it presents the family of Mattathias as the ones through whom God delivered Israel.",
+          "2 Maccabees was written in Greek. It says that it is a summary of a five-volume history by one Jason of Cyrene (2 Maccabees 2:19–32), and it covers a shorter period, ending with a victory of Judas. It is more like a sermon than a chronicle: it speaks of God's providence, of the Temple, of heavenly apparitions, and of the martyrs who died rather than break the law. It is in 2 Maccabees that the clearest teaching about the resurrection of the dead and prayer for the dead appears, described in the next section.",
+        ],
+        note: {
+          title: "When the books were written",
+          paragraphs: [
+            "1 Maccabees: written about 100 BC by an unknown author, probably a Jew of Judea; the Hebrew original is lost (introduction to 1 Maccabees, below). 2 Maccabees: probably composed in the first century BC or a little earlier (Naomi Janowitz, below). The two books do not always agree on the order of events, and historians compare them with care.",
+          ],
+        },
+      },
+      {
+        id: "the-martyrs-and-the-hope-of-resurrection",
+        title: "The martyrs and the hope of resurrection",
+        paragraphs: [
+          "2 Maccabees tells the stories of those who died rather than break the covenant. Eleazar, an old scribe of ninety, refuses to eat pork or even to pretend to eat it, so as not to set a bad example to the young, and dies for it (2 Maccabees 6:18–31). Seven brothers and their mother are arrested and ordered to eat forbidden food. One after another the brothers refuse and are killed, each declaring his faith in God, and their mother encourages them before she too dies (2 Maccabees 7). The account is told here without its details. It is a story of faithfulness under persecution, not a call to seek suffering.",
+          "What the brothers say is one of the clearest statements of the resurrection of the dead in the Old Testament. The second brother tells the king, in the words the Catechism quotes, “The King of the universe will raise us up to an everlasting renewal of life, because we have died for his laws” (2 Maccabees 7:9; CCC 992). The mother tells her youngest son that God, who made heaven and earth and everything in them out of nothing, and formed each child in the womb, will give back life and breath (2 Maccabees 7:22–23, 28; CCC 297). In their setting these are words of hope for those who keep the covenant to the end. Daniel expresses the same hope in the same crisis: “And many of them that sleep in the dust of the earth shall awake, some to everlasting life, and some to shame and everlasting contempt” (Daniel 12:2, King James Version). More: [Israel's hope of resurrection](/topic/resurrection#israels-hope-of-resurrection).",
+          "Later in the book Judas and his men find, under the clothing of soldiers killed in battle, amulets taken from pagan idols, forbidden by the law. Judas and his men pray that the sin may be blotted out, and he takes up a collection and sends it to Jerusalem for a sin offering. The author praises him for thinking of the resurrection, for it would have been foolish to pray for the dead if they were not to rise again (2 Maccabees 12:38–46). In its own setting this is a story about the bond between the living and the dead and the hope of resurrection. The Church has long read it as a witness to the practice of praying for the dead, and cites it in teaching about purification after death (CCC 958; CCC 1032): “Therefore Judas Maccabeus made atonement for the dead, that they might be delivered from their sin” (2 Maccabees 12:46, as quoted in CCC 1032). More: [Praying for the dead](/topic/purgatory#praying-for-the-dead).",
+          "Jews and Christians alike have honored the Maccabean martyrs. Their stories were told and retold, and Christian writers set them beside the martyrs of the Church; the Roman calendar remembered the seven brothers and their mother for many centuries. The Church honors their faithfulness without making their suffering good in itself, and without treating persecution as anything other than a grave wrong done to them.",
+        ],
+        note: {
+          title: "Reading the martyr stories with care",
+          paragraphs: [
+            "The literary setting: martyr stories in the ancient world were meant to strengthen communities in times of crisis, and scholars debate how far each detail is historical (Naomi Janowitz, below). The Church reads them as Scripture that teaches faithfulness and hope, not as a record to be pressed for details.",
+            "No imitation of harm: these chapters honor fidelity under persecution. They do not teach that anyone ought to seek suffering, put themselves in danger or accept abuse, and they give no warrant for persecuting anyone. The Church calls martyrdom the supreme witness to the truth of the faith (CCC 2473); it does not teach anyone to seek it.",
+          ],
+        },
+      },
+      {
+        id: "the-hasmonean-kings",
+        title: "The Hasmonean kings",
+        paragraphs: [
+          "Judas falls in battle, and his brother Jonathan takes his place. Through diplomacy with rival Seleucid kings, Jonathan is made high priest, although his family is not of the line that held that office before. After Jonathan is killed, his brother Simon drives the Seleucid garrison out of Jerusalem. The people, in a great assembly, make Simon their leader and high priest for ever, until a true prophet should appear (1 Maccabees 14:41), a sign that they still waited for God to speak. After centuries under foreign rule, Judea is again independent.",
+          "Simon's descendants, the Hasmoneans, rule for about a century. They enlarge their territory to include Idumea in the south, Samaria and Galilee in the north, and they destroy the Samaritan temple on Mount Gerizim. Later members of the family take the title of king while also serving as high priest. Not everyone accepts this. Some object to one man holding both offices, or to a family that is neither of David's royal line nor of the old high-priestly line; some resent the wars and the harsh rule of later Hasmonean kings. The divisions of this period help to shape the groups known as the Pharisees, the Sadducees and the Essenes, described below.",
+          "In the end the family divides against itself. Two brothers fight over the throne, and both appeal to Rome, the new power in the east. It is the beginning of the end of Jewish independence.",
+        ],
+        note: {
+          title: "Dates of the Hasmonean period",
+          paragraphs: [
+            "Jonathan held the high priesthood from 152 BC; about fifty years later his family took the title of king as well (Nathan MacDonald, below). John Hyrcanus ruled from 135 to 104 BC (Michael L. Satlow, below). The temple on Mount Gerizim was destroyed in about 110 BC (Jürgen K. Zangenberg, below).",
+            "The sources: 1 Maccabees ends with John Hyrcanus. For the rest of the period historians depend mainly on Josephus, writing about two centuries later, together with coins and excavations; Hasmonean rulers issued their own coins, some with Hebrew inscriptions naming the high priest.",
+          ],
+        },
+      },
+      {
+        id: "rome-and-herod",
+        title: "Rome and Herod the Great",
+        paragraphs: [
+          "The Roman general Pompey, called in by the quarreling Hasmonean brothers, takes Jerusalem after a siege. He enters the Temple and goes into the Holy of Holies, where only the high priest could go, though he does not take its treasure. Judea is now under Roman control. For a time Hasmonean princes rule under Rome's watch; then a new man rises.",
+          "Herod is the son of an Idumean official whose family had become Jewish under the Hasmoneans. The Roman Senate names him king of the Jews, and after a bloody war he takes Jerusalem and rules as Rome's ally. Herod marries the Hasmonean princess Mariamne, keeps many Jewish customs and avoids images of people on his coins, but he also builds cities and temples in honor of the emperor. He is a great builder: the port of Caesarea, the fortresses of Masada and Herodium, palaces, and above all a vast rebuilding of the Temple in Jerusalem. He is also suspicious and cruel; he has his wife Mariamne killed, along with three of his own sons and others he fears as rivals.",
+          "Herod's Temple is one of the wonders of its age. He enlarges the platform on which it stands into a great courtyard surrounded by colonnades, and rebuilds the sanctuary itself in splendor, while the sacrifices continue. The work goes on long after his death; in John's Gospel, people tell Jesus that “Forty and six years was this temple in building” (John 2:20, King James Version). This is the Temple where Jesus is presented as a child, where he teaches and prays, and whose destruction he foretells.",
+          "When Herod dies, Rome divides his kingdom among three of his sons. Archelaus receives Judea, Samaria and Idumea, but is soon deposed, and Judea is then governed directly by Roman prefects; one of them will be Pontius Pilate. Herod Antipas rules Galilee, where Jesus grows up, and Philip rules the lands to the north-east. The high priests in Jerusalem, now appointed and removed by Herod and then by the Romans, lead the Temple and serve as the main Jewish authority in Judea. It is a world of heavy taxes, Roman soldiers and uneasy peace.",
+        ],
+        note: {
+          title: "What history can say about Rome and Herod",
+          paragraphs: [
+            "Dates: Pompey took Jerusalem in 63 BC (Dale B. Martin, below). The Roman Senate named Herod king in 40 BC; he took Jerusalem in 37 BC and ruled until his death in 4 BC (Morten Hørning Jensen, below). Josephus dates the rebuilding of the Temple to the eighteenth year of Herod's reign, around 20 or 19 BC (Antiquities 15.11.1; Lawrence H. Schiffman, below). Archelaus was deposed in AD 6, and Judea came under Roman prefects.",
+            "Josephus: almost everything known about Herod beyond the Gospels comes from Josephus, a Jewish priest and historian who wrote in Rome under the patronage of the emperors. He is indispensable but not neutral: he wrote to defend his people's character and laws to Roman readers and to explain the later war, and he had his own sympathies and enemies (Steve Mason, below).",
+            "Archaeology: remains of Herod's building can still be seen, including the great retaining walls of the Temple Mount, Masada, Herodium and Caesarea (Morten Hørning Jensen, below). They show the scale of his works; they do not settle questions about the events of his reign. Herod is remembered in later tradition through the Gospel of Matthew's account of the killing of the children of Bethlehem, which is told only there; it belongs to the next era.",
+          ],
+        },
+      },
+      {
+        id: "books-of-this-age",
+        title: "Books of this age",
+        paragraphs: [
+          "Several books of the Catholic Old Testament were written in these centuries, or tell stories set in earlier times but written now. Most of them are among the deuterocanonical books, part of the Catholic and Orthodox Old Testament but not of the Jewish Bible or most Protestant Bibles. They show the faith of the Second Temple period from the inside, and they are best read with attention to when a story is set and when it was written.",
+          "Sirach, also called Ecclesiasticus, is the work of Jesus ben Sira, a wise teacher of Jerusalem who loved the law, the Temple and its worship. Written in Hebrew and later translated into Greek by his grandson, it gathers advice for living wisely and faithfully, teaches that wisdom has made her dwelling in Israel and is found in the law of Moses (Sirach 24), and ends with a long praise of Israel's great ancestors, from Enoch to the high priest Simon (Sirach 44–50). Wisdom, written in Greek, speaks of the immortality God gives to the righteous and pictures Wisdom as streaming from God's glory and mirroring his eternal light (Wisdom 7:25–26).",
+          "Tobit, Judith and Esther are stories of faithful Jews among the nations. Tobit, set among the exiles of Nineveh, was met in the previous era. Judith, a devout widow, saves her town from an invading army; the book mixes names from different centuries and is best read, as the introduction to Judith on the U.S. bishops' Bible website puts it, as historical fiction that exalts God as Israel's deliverer. Esther, a Jewish queen of Persia, risks her life to save her people from destruction; the Greek version, which Catholic Bibles include, adds prayers and passages that speak of God, who is never named in the Hebrew. Baruch and the Greek additions to Daniel, met in the previous era, also belong to this world. Each book is introduced more fully in a later part of the course; here they help us see how faithful Jews prayed, hoped and kept the covenant.",
+        ],
+        note: {
+          title: "When these books were written",
+          paragraphs: [
+            "Sirach: written in Hebrew in the early second century BC, completed by about 175 BC, and translated into Greek by the author's grandson later in that century (introduction to Sirach, below). Wisdom: about fifty years before Christ (introduction to Wisdom, below).",
+            "Esther and Judith: the dates of the Hebrew Esther and of Judith are uncertain; both are usually placed in the Persian or Hellenistic periods, and Judith may have been shaped by the memory of the Maccabean struggle (Chris Seeman, below).",
+          ],
+        },
+      },
+      {
+        id: "jewish-life-and-worship",
+        title: "Jewish life and worship",
+        paragraphs: [
+          "At the heart of Jewish life stands the Temple. Twice a day, morning and afternoon, priests offer sacrifice there, with additional offerings on Sabbaths and feasts; Levites sing the psalms and keep the gates. People bring offerings in thanksgiving, for purification and for the forgiveness of sins. Once a year, on the Day of Atonement, the high priest enters the Holy of Holies. Jews from Judea, Galilee and the whole diaspora send an annual half-shekel for the Temple's upkeep.",
+          "Three times a year crowds of pilgrims go up to Jerusalem for the great feasts: Passover with the feast of Unleavened Bread in spring, Weeks, or Pentecost, fifty days later, and Tabernacles, or Booths, in the autumn. The psalms of ascent may have been sung on the way: “I was glad when they said unto me, Let us go into the house of the LORD” (Psalm 122:1, King James Version). The newer feast of the Dedication is kept in winter. Jesus, his family and his disciples take part in these pilgrimages, and the Gospel of John is built around them.",
+          "Away from Jerusalem, Jewish life is shaped by the Sabbath, the weekly day of rest that sets Jews apart from their neighbors, by circumcision and the food laws, by prayer, and by the reading and study of the Torah. Synagogues, community gathering places used for reading and explaining the Scriptures, teaching and, at least in some places, prayer, are found in the land and in the diaspora by the first century; Jesus teaches in them, and Paul finds them in city after city. Many Jews also take care over ritual purity, washing in stepped pools before going to the Temple and at other times, and using stone vessels, which were held not to become impure.",
+          "Jewish practice was not uniform. Jews in different places and groups kept the law in different ways, argued about how it should be kept, and did not all agree about the Temple or its priests. Much of what is known about Jewish customs comes from the Mishnah and the Talmud, written down after the Temple was destroyed, and it cannot simply be assumed that later rabbinic customs were kept in the same way in the time of Jesus. Nor was Judaism a religion of mere outward rules: its prayers, psalms and teachers speak of love of God with all the heart, of mercy and repentance, and of joy in the law. The Church teaches that Jewish faith is a response to God's revelation, and that Christian liturgy has its roots in Jewish prayer (CCC 839; CCC 1096).",
+        ],
+        note: {
+          title: "What history can say about Jewish practice",
+          paragraphs: [
+            "Evidence: excavations in Judea and Galilee have found many stepped ritual pools and stone vessels from the first century, and few pig bones, signs of a population that kept the purity and food laws (Amy-Jill Levine, below). Remains of a few first-century synagogue buildings have been found, at Gamla, Masada and Herodium; they are simple halls with benches along the walls. An inscription from Jerusalem, the Theodotos inscription, names a synagogue's leaders. How and when synagogues began remains unclear, and the synagogue now visible at Capernaum was built centuries after Jesus (Chad Spigel, below).",
+            "Reconstruction: much of what is often said about Temple worship, the Passover meal or the Sabbath in Jesus' time depends on the Mishnah, compiled about AD 200, and on later rabbinic works. Historians use them with care, as witnesses to traditions that may be older but cannot simply be read back into the first century (Lawrence H. Schiffman and Catherine E. Bonesho, below).",
+          ],
+        },
+      },
+      {
+        id: "pharisees-sadducees-and-essenes",
+        title: "Pharisees, Sadducees and Essenes",
+        paragraphs: [
+          "Josephus describes three main schools among the Jews of his day, which he calls philosophies: the Pharisees, the Sadducees and the Essenes. They were not separate religions or denominations, and most Jews belonged to none of them. They were movements within the one people, with different views about the law, the Temple and the life to come.",
+          "The Pharisees were known for careful study and observance of the Torah and for keeping the traditions of the elders, not written in the law of Moses, that applied the law to daily life, especially in matters of tithing, food and purity. They believed in the resurrection of the dead and in angels, and Josephus says they were respected by ordinary people and lenient in punishment. Paul was a Pharisee, and the Pharisee Gamaliel urges the council to leave the apostles alone, “for if this counsel or this work be of men, it will come to nought: But if it be of God, ye cannot overthrow it” (Acts 5:38–39, King James Version). The rabbis who shaped later Judaism saw themselves as heirs of the Pharisees.",
+          "The Sadducees were linked with the priestly aristocracy and the leading families of Jerusalem. They accepted only what was written in the law, not the traditions of the Pharisees, and they denied the resurrection: “For the Sadducees say that there is no resurrection, neither angel, nor spirit: but the Pharisees confess both” (Acts 23:8, King James Version). The Essenes were a stricter movement who lived in communities, shared their goods, kept strict rules of purity, and held themselves apart from the Temple as it was then run. Many scholars connect them with the Dead Sea Scrolls, described below.",
+          "Other names in the Gospels are not schools at all. Scribes were experts in the law and in writing, and could belong to any group. The chief priests were the leading priestly families around the high priest, and the council, or Sanhedrin, was the body over which the high priest presided. The Herodians were supporters of Herod's family. The Samaritans, who worshipped on Mount Gerizim and kept only the five books of Moses, were a related community that also traced its faith to Moses and saw itself as the true Israel; relations between Jews and Samaritans were often hostile, which is why Jesus' parable of the good Samaritan surprised his hearers.",
+          "The Gospels often show Jesus in sharp debate with Pharisees, scribes and Sadducees. These were arguments within Judaism, between Jews who shared the Scriptures and cared deeply about how to keep them, and Jesus agreed with the Pharisees on much, including the resurrection and the great commandment. When he tells a scribe who has answered well, “Thou art not far from the kingdom of God” (Mark 12:34, King James Version), it is a sign of that common ground. The Catechism notes that Jesus' relations with the Pharisees were not only hostile, that he dined in their homes and endorsed many of their teachings (CCC 575). The word Pharisee is not a fair name for a hypocrite, and Judaism, then or now, is not a religion of empty legalism.",
+        ],
+        note: {
+          title: "What history can say about the Jewish groups",
+          paragraphs: [
+            "The sources: the Pharisees and Sadducees are known from Josephus, the New Testament and later rabbinic writings, all written with their own concerns and some of them much later than the events. Historians disagree about what kind of groups they were, whether religious parties, political factions or schools of interpretation. The Sadducees first appear in Josephus in the reign of John Hyrcanus, as a party allied with the Hasmoneans (Joshua Garroway and Michael L. Satlow, below).",
+            "Hypocrites? Many historians think the harsh portrait of the Pharisees in some Gospel passages reflects the later disputes between the first Christians and the Jewish leaders who claimed the Pharisees' heritage, and warn against using the name as a slur, as Christians long did (Joshua Garroway, below). The Catechism itself warns that the Pharisees' zeal for the law could only prepare the people for Christ unless it lapsed into hypocrisy (CCC 579), which is a warning to every religious person, not a judgment on a people.",
+            "Resistance and the Zealots: some Jews resisted Roman rule. Josephus tells of a fourth philosophy founded by Judas the Galilean, who opposed the Roman census of AD 6 and taught that God alone is Israel's ruler (Antiquities 18.1.1, 18.1.6). But the Zealots as an organized party belong to the war against Rome that broke out in AD 66, a generation after Jesus; the name Simon the Zealot in the Gospels may simply describe his zeal and should not be read as membership in that later party.",
+          ],
+        },
+      },
+      {
+        id: "the-dead-sea-scrolls",
+        title: "The Dead Sea Scrolls",
+        paragraphs: [
+          "In the caves near Qumran, on the north-west shore of the Dead Sea, the remains of over a thousand ancient scrolls were found in the middle of the last century. They include the oldest surviving copies of almost every book of the Hebrew Bible, along with other Jewish writings: commentaries on the prophets, prayers and hymns, rules for community life, and visions of a final battle between the sons of light and the sons of darkness.",
+          "Some of the scrolls describe a community that saw itself as the faithful remnant of Israel, followed its own strict interpretation of the law, held apart from the Temple in Jerusalem as it was then run, and waited for God's coming. They speak of a Teacher of Righteousness and of two Messiahs, one royal and one priestly. They give a vivid picture of one of the movements of the time and show how varied Jewish life and hope were. They also show that some Jewish ideas once thought to be distinctively Christian, such as a community of the new covenant or the contrast of light and darkness, were already part of the Jewish world of the time.",
+          "Most scholars do not think that Jesus or John the Baptist belonged to this community. John's life in the wilderness, his baptism and his preaching of repentance have points in common with it, but Jesus welcomed sinners, touched the unclean and ate with tax collectors, while the community at Qumran was strict and exclusive.",
+        ],
+        note: {
+          title: "What history can say about the Scrolls",
+          paragraphs: [
+            "The settlement: Qumran was occupied from about 100 BC until its destruction by the Roman army in AD 68. Its many ritual baths, communal dining rooms and nearby cemetery suggest a religious community, and many scholars identify its members with the Essenes described by Josephus, Philo and Pliny the Elder. Others have proposed that the site was a villa, a fort or a pottery workshop; that view has fewer supporters (Jodi Magness, below).",
+            "The authors: the scrolls seem to come from several related groups rather than one, and not all of them were written at Qumran; many are simply copies of the Scriptures and other books. The link with the Essenes is widely accepted but not certain (Alex P. Jassen, below). What the scrolls show about the text of the Bible belongs to a later part of the course.",
+          ],
+        },
+      },
+      {
+        id: "hopes-for-a-messiah",
+        title: "Hopes for a Messiah",
+        paragraphs: [
+          "By the time of Jesus many Jews hoped that God would soon act to set his people free and renew the world. Their hopes took many forms. Some looked for a king of David's line, an anointed one, or Messiah, who would restore the kingdom; others looked for a priestly Messiah, or for two, as at Qumran; others for a prophet like Moses, for the return of Elijah, or for the one like a son of man in Daniel's vision. Some expected the gathering of the scattered tribes, the renewal of the Temple, the judgment of the nations, the resurrection of the dead or simply the reign of God over all the earth. Others had no particular expectation of a Messiah at all.",
+          "These hopes were often bound up with life under foreign rule. Several men in the generations around Jesus gathered followers, claimed to be prophets or kings, and were put down by Roman soldiers. That is one reason why Jesus was careful about the title Messiah, and why the charge of claiming to be king of the Jews was dangerous. The Catechism notes that Jesus accepted the title Messiah with some reserve, because some of his contemporaries understood it in too political a sense (CCC 439). An old man in the Temple named Simeon is described as “waiting for the consolation of Israel” (Luke 2:25, King James Version), and he stands for many who waited in prayer.",
+          "Christians believe that these hopes are fulfilled in Jesus in a way no one quite expected: a Messiah who suffers, dies and rises, and whose kingdom is not of this world. That is a confession of faith, made in the light of Easter. It should not be read back as if every Jew of the time had the same hope, or as if those who did not see its fulfillment in Jesus were blind to their own Scriptures. Jewish hopes for the Messiah have their own history and their own integrity, and Jews and Christians both still look to the future, though in different ways (CCC 840). More: [What Israel hoped for](/topic/who-is-jesus#what-israel-hoped-for).",
+        ],
+        note: {
+          title: "What history can say about messianic hopes",
+          paragraphs: [
+            "Diversity: there was no single leader or body to settle what Jews believed. Jews of the time disagreed about the Messiah's role, about life after death and about Rome (Amy-Jill Levine, below). The Qumran community expected two Messiahs, one of David and one of Aaron (Jodi Magness, below). Simon bar Kosiba, who led the last revolt against Rome from AD 132 to 135, was hailed by some as a messianic figure (Guy MacLean Rogers, below).",
+          ],
+        },
+      },
+      {
+        id: "the-second-temple-world-in-the-light-of-christ",
+        title: "The Second Temple world in the light of Christ",
+        paragraphs: [
+          "As in earlier eras, this section first recalls the setting, then names what the New Testament says explicitly, then what belongs to later Christian reading, and why it matters.",
+          "The setting. This era is not a silence between the Testaments. Jews living under Persian, Greek and Roman rule kept the covenant, worshipped in the Temple, gathered the Scriptures and translated them, wrote books of wisdom and faith, died for the law, and waited for God's promises. It was a world of many voices and lively argument, out of which both Christianity and rabbinic Judaism would come.",
+          "What the New Testament says. Jesus is born into this world, under Herod, and keeps its feasts: he goes up to Jerusalem for Passover and Tabernacles, and walks in the Temple at the feast of the Dedication (John 10:22–23). He teaches in synagogues and debates with Pharisees and Sadducees, and sides with the Pharisees on the resurrection (Mark 12:18–27). He calls the Temple his Father's house and a house of prayer for all nations, quoting Isaiah: “mine house shall be called an house of prayer for all people” (Isaiah 56:7, King James Version; Mark 11:17). Hebrews remembers those who were tortured, not accepting deliverance, that they might obtain a better resurrection, a verse usually read as a reference to the Maccabean martyrs (Hebrews 11:35).",
+          "Later reading. Christian writers saw the Maccabean martyrs as forerunners of the Christian martyrs, and the Church has read 2 Maccabees as a witness to faith in the resurrection and prayer for the dead (CCC 992; CCC 1032). The Septuagint became the Old Testament of the early Church. These are readings in the light of Christ; the books are first of all the Scriptures of the Jewish people of their time.",
+          "Why it matters. Without this era it is hard to understand the Gospels: the Temple and its feasts, the synagogue, the Pharisees and Sadducees, the high priests and the Romans, the hope of resurrection and the longing for a Messiah. The Church holds that the Jewish people remain dear to God, for his gifts and call are irrevocable (CCC 839), and that the faith of Israel in these centuries is part of the Church's own inheritance, not a dark age from which Christianity rescued the world. More: [Not a story of replacement](/topic/salvation-history#not-a-story-of-replacement).",
+        ],
+      },
+    ],
+    people: [
+      { name: "Alexander the Great", section: "alexander-and-the-greek-kingdoms", line: "King of Macedon who conquers the Persian empire and spreads Greek culture through the east." },
+      { name: "Ptolemy II", section: "the-scriptures-in-greek", line: "Greek king of Egypt, named in the Letter of Aristeas as the patron of the Greek translation of the Torah." },
+      { name: "Philo of Alexandria", section: "the-jews-of-alexandria", line: "Jewish philosopher who interprets the Torah in Greek terms." },
+      { name: "Jason and Menelaus", section: "antiochus-and-the-persecution", line: "Rival high priests who buy the office from Antiochus IV." },
+      { name: "Antiochus IV Epiphanes", section: "antiochus-and-the-persecution", line: "Seleucid king who forbids the Jewish religion and desecrates the Temple." },
+      { name: "Mattathias", section: "the-maccabean-revolt", line: "Aged priest of Modein who refuses to sacrifice to idols and begins the revolt." },
+      { name: "Judas Maccabeus", section: "the-maccabean-revolt", line: "Son of Mattathias, leader of the revolt, who rededicates the Temple." },
+      { name: "Eleazar the scribe", section: "the-martyrs-and-the-hope-of-resurrection", line: "An old scribe who dies rather than pretend to break the law." },
+      { name: "The mother and her seven sons", section: "the-martyrs-and-the-hope-of-resurrection", line: "Martyrs of 2 Maccabees 7, who die confessing their hope in the resurrection." },
+      { name: "Jonathan and Simon", section: "the-hasmonean-kings", line: "Brothers of Judas who lead the people after him and become high priests." },
+      { name: "John Hyrcanus", section: "the-hasmonean-kings", line: "Hasmonean ruler and high priest, son of Simon." },
+      { name: "Pompey", section: "rome-and-herod", line: "Roman general who takes Jerusalem and brings Judea under Roman control." },
+      { name: "Herod the Great", section: "rome-and-herod", line: "King of Judea under Rome, builder of the great Temple, in whose days Jesus is born." },
+      { name: "Mariamne", section: "rome-and-herod", line: "Hasmonean princess, wife of Herod, put to death by him." },
+      { name: "Jesus ben Sira", section: "books-of-this-age", line: "Wise teacher of Jerusalem whose sayings form the book of Sirach." },
+      { name: "Judith", section: "books-of-this-age", line: "Devout widow in the book that bears her name, who saves her town." },
+      { name: "Esther", section: "books-of-this-age", line: "Jewish queen of Persia who risks her life to save her people." },
+      { name: "Gamaliel", section: "pharisees-sadducees-and-essenes", line: "Respected Pharisee and teacher of the law who urges caution toward the apostles." },
+      { name: "Judas the Galilean", section: "pharisees-sadducees-and-essenes", line: "Leader of resistance to the Roman census, founder of what Josephus calls the fourth philosophy." },
+      { name: "The Teacher of Righteousness", section: "the-dead-sea-scrolls", line: "Revered leader of the community described in some of the Dead Sea Scrolls." },
+      { name: "Simeon", section: "hopes-for-a-messiah", line: "A devout man of Jerusalem waiting for the consolation of Israel." },
+    ],
+    readings: [
+      { passage: "Daniel 11:29–35", url: bible("daniel/11"), why: "The persecution under Antiochus seen in Daniel's vision." },
+      { passage: "1 Maccabees 1:1–64", url: bible("1maccabees/1"), why: "Alexander, Antiochus IV and the persecution." },
+      { passage: "1 Maccabees 2:1–28", url: bible("1maccabees/2"), why: "Mattathias refuses to sacrifice (see the note on violence in the section on the revolt)." },
+      { passage: "1 Maccabees 4:36–59", url: bible("1maccabees/4"), why: "The cleansing and dedication of the Temple: the origin of Hanukkah." },
+      { passage: "1 Maccabees 14:4–15", url: bible("1maccabees/14"), why: "A song in praise of Simon's peace." },
+      { passage: "2 Maccabees 6:18–31", url: bible("2maccabees/6"), why: "Eleazar's faithfulness." },
+      { passage: "2 Maccabees 7:1–42", url: bible("2maccabees/7"), why: "The mother and her seven sons: hope in the resurrection." },
+      { passage: "2 Maccabees 10:1–8", url: bible("2maccabees/10"), why: "The rededication kept like the feast of Tabernacles." },
+      { passage: "2 Maccabees 12:38–46", url: bible("2maccabees/12"), why: "Prayer and sacrifice for the dead." },
+      { passage: "Daniel 12:1–3", url: bible("daniel/12"), why: "Those who sleep in the dust shall awake." },
+      { passage: "Sirach 24:1–22", url: bible("sirach/24"), why: "Wisdom makes her dwelling in Israel." },
+      { passage: "Sirach 44:1–15", url: bible("sirach/44"), why: "Praise of the ancestors." },
+      { passage: "Wisdom 3:1–9", url: bible("wisdom/3"), why: "The souls of the righteous are in the hand of God." },
+      { passage: "Judith 8:9–27", url: bible("judith/8"), why: "Judith calls the elders to trust in God." },
+      { passage: "Esther 4:1–17", url: bible("esther/4"), why: "Mordecai's appeal and Esther's decision; Catholic Bibles follow it with her prayer from the Greek additions." },
+      { passage: "Psalm 122", url: bible("psalms/122"), why: "A pilgrim song for going up to Jerusalem." },
+      { passage: "Acts 23:6–9", url: bible("acts/23"), why: "A New Testament reading: Pharisees and Sadducees divided over the resurrection." },
+      { passage: "John 10:22–30", url: bible("john/10"), why: "A New Testament reading: Jesus in the Temple at the feast of the Dedication." },
+    ],
+    leads: {
+      nt: [
+        "Jesus walks in the Temple at the feast of the Dedication, Hanukkah (John 10:22–23).",
+        "The Temple took forty-six years to build (John 2:20); Jesus calls it his Father's house and foretells its destruction (John 2:16; Mark 13:1–2).",
+        "Jesus sides with the Pharisees against the Sadducees on the resurrection (Mark 12:18–27; Acts 23:6–9).",
+        "Paul calls himself a Pharisee (Acts 23:6; Philippians 3:5), and Gamaliel counsels patience toward the apostles (Acts 5:34–39).",
+        "Those who were tortured, not accepting deliverance, that they might obtain a better resurrection (Hebrews 11:35).",
+        "Simeon waiting for the consolation of Israel and Anna for the redemption of Jerusalem (Luke 2:25, 38).",
+        "The good Samaritan and the Samaritan woman (Luke 10:25–37; John 4).",
+      ],
+      tradition: [
+        "2 Maccabees 7 as a witness to creation out of nothing and to the resurrection (CCC 297; CCC 992).",
+        "2 Maccabees 12 as a witness to prayer for the dead (CCC 958; CCC 1032).",
+        "The Maccabean martyrs honored by early Christian writers and long remembered in the Church's calendar.",
+        "The Septuagint as the Old Testament of the early Church.",
+        "Jesus' relations with the Pharisees not only hostile (CCC 575), and the Jewish people's faith as a response to God's revelation (CCC 839).",
+      ],
+      jewish: [
+        "Hanukkah, kept for eight nights from the twenty-fifth of Kislev with the lighting of lamps, and the story of the oil (Talmud, Shabbat 21b).",
+        "Josephus on the festival of Lights (Antiquities 12.7.7).",
+        "The rabbis of the Mishnah and Talmud as heirs of the Pharisees.",
+        "The chain of tradition from Moses through the Men of the Great Assembly to the sages of the Second Temple period, and Simeon the Righteous's saying that the world stands on the Torah, the Temple service and deeds of kindness (Mishnah Avot 1:1–12).",
+        "Jewish prayer turned toward Jerusalem and the Temple, kept after its destruction.",
+      ],
+    },
+    deeper: {
+      topics: [
+        { href: "/topic/what-is-the-bible#how-israels-scriptures-were-gathered", label: "How Israel's Scriptures were gathered" },
+        { href: "/topic/catholic-bible-books#what-catholics-believe", label: "The Catholic Bible's books" },
+        { href: "/topic/catholic-bible-books#where-protestants-differ", label: "Where Protestants differ" },
+        { href: "/topic/resurrection#israels-hope-of-resurrection", label: "Israel's hope of resurrection" },
+        { href: "/topic/purgatory#praying-for-the-dead", label: "Praying for the dead" },
+        { href: "/topic/who-is-jesus#what-israel-hoped-for", label: "What Israel hoped for" },
+        { href: "/topic/did-jesus-exist#jesus-world", label: "Jesus' world" },
+        { href: "/topic/salvation-history#not-a-story-of-replacement", label: "Not a story of replacement" },
+      ],
+      lessons: ["church-and-jewish-people"],
+      resources: ["yale-rlst152-lecture-3", "yale-rlst152-lecture-4", "bibleodyssey-silverman-persian-period", "bibleodyssey-eastman-alexandria", "bibleodyssey-smith-septuagint", "bibleodyssey-thomas-septuagint-translation", "bibleodyssey-seeman-maccabees", "bibleodyssey-seeman-hanukkah", "bibleodyssey-janowitz-martyrdom", "bibleodyssey-macdonald-high-priest", "bibleodyssey-satlow-sadducees", "bibleodyssey-zangenberg-samaritans", "bibleodyssey-jensen-herod", "bibleodyssey-schiffman-second-temple", "bibleodyssey-mason-josephus", "bibleodyssey-levine-jewish-context", "bibleodyssey-spigel-synagogues", "bibleodyssey-bonesho-sabbath", "bibleodyssey-garroway-pharisees", "bibleodyssey-magness-qumran", "bibleodyssey-jassen-dss-community", "bibleodyssey-rogers-jewish-revolts", "nabre-intro-1-maccabees", "nabre-intro-sirach", "nabre-intro-wisdom", "nabre-intro-judith", "josephus-antiquities", "sefaria-shabbat-21b", "sefaria-avot-1", "video-akin-deuterocanon-canonized", "video-pitre-purgatory-bible", "pbc-jewish-people-2001"],
+    },
+  },
+  {
+    status: "published",
+    number: 10,
+    slug: "jesus-christ-and-the-new-covenant",
+    title: "Jesus Christ and the New Covenant",
+    short: "The life, death and Resurrection of Jesus, and the New Covenant.",
+    told: "The Gospels of Matthew, Mark, Luke and John; Acts 1; 1 Corinthians 11 and 15; and, outside Scripture, Josephus and Tacitus",
+    when: "Scripture sets these events in the days of King Herod and the emperor Augustus, and under the emperor Tiberius, when Pontius Pilate governed Judea. Roman and Jewish writers help historians place them, but the exact years of Jesus' birth and death are not known. See the notes on what history can say below.",
+    description: "The Gospels of Matthew, Mark, Luke and John: the world of Jesus, the Annunciation and the birth of Jesus, the Presentation and the hidden years in Nazareth, John the Baptist and the baptism of Jesus, the kingdom of God, the Sermon on the Mount, parables and mighty works, the friend of sinners, the Twelve and the women who followed him, the Transfiguration, the entry into Jerusalem, the Last Supper and the new covenant, the trial, the Crucifixion, the Resurrection, the Ascension, how the four Gospels tell the story, and Israel's story fulfilled in Christ.",
+    contentNote: "This era includes the killing of children, the arrest, trial, scourging and crucifixion of Jesus, the execution of John the Baptist, and passages that Christians have misused against the Jewish people. They are told here without graphic detail. The Church teaches that the Jewish people, then or now, may not be blamed for the death of Jesus, and that suffering is not good in itself: nothing here asks anyone to seek suffering, to put up with abuse or to refuse help. Nothing here concerns any modern state or political question.",
+    intro: [
+      "Everything in the story so far has been moving toward this era. The promises to Abraham, the Passover and the covenant at Sinai, the kingdom of David, the words of the prophets and the hopes of the Second Temple world are taken up, Christians believe, in the life, death and Resurrection of one man, a Jew of Galilee named Jesus of Nazareth. The Church confesses him as the Messiah of Israel and the eternal Son of God made man (CCC 423).",
+      "This page tells the story as the four Gospels tell it, from the Annunciation to the Ascension. It does not repeat what the Catechism and the topics of this site explain at length about who Jesus is, what he taught and why he died; it links to them instead. It also notes where history can help, where the Gospels differ, and where faith goes further than historical evidence can reach.",
+    ],
+    sections: [
+      {
+        id: "the-world-of-jesus",
+        title: "The world of Jesus",
+        paragraphs: [
+          "Jesus is born a Jew, into a family that keeps the law of Moses, and he lives his whole life among his own people. He grows up in Nazareth, a small village in the hills of Galilee, far from the great roads. Galilee is ruled by Herod Antipas, one of the sons of Herod the Great; its people are farmers, fishermen and craftsmen, with towns around the Sea of Galilee such as Capernaum, where Jesus later makes his home. To the south lie Samaria and Judea, with Jerusalem and its Temple, governed directly by a Roman prefect, with the high priest and his council in charge of the Temple and of much of Jewish life.",
+          "This is the world described in the previous era: a land under Roman rule and heavy taxes, divided among Pharisees, Sadducees and others, filled with pilgrims at the great feasts, hoping in many different ways for God to act. Jesus prays the psalms, goes up to Jerusalem for the feasts, teaches in synagogues and quotes the law and the prophets. His first followers are Jews, and his message is first addressed to Israel. More: [Jesus' world](/topic/did-jesus-exist#jesus-world).",
+        ],
+        note: {
+          title: "What history can say about Galilee and Nazareth",
+          paragraphs: [
+            "Nazareth: excavations, limited by the modern town, show a small Jewish village of perhaps a few hundred people in the first century, with houses, a ritual bath, and agricultural terraces; much of it lies beneath the Basilica of the Annunciation and the nearby Sisters of Nazareth convent. Nazareth is not mentioned in any text before the Gospels (James Riley Strange, below).",
+            "Jewish Galilee: excavations in lower Galilee from this period have found many ritual baths and stone vessels, few pig bones and little figurative art, signs of a people keeping the law (Amy-Jill Levine, below). Such finds show the world in which the Gospels set Jesus; they are not evidence for the particular events of his life, which come to us through the Gospels themselves.",
+          ],
+        },
+      },
+      {
+        id: "the-annunciation",
+        title: "The Annunciation",
+        paragraphs: [
+          "Luke's Gospel begins in the Temple. An elderly priest, Zechariah, is offering incense when the angel Gabriel tells him that his wife Elizabeth, long childless, will bear a son, John, who will go before the Lord in the spirit and power of Elijah. Zechariah doubts and is struck dumb until the child is born (Luke 1:5–25). Six months later Gabriel is sent to Nazareth, to a young woman named Mary, betrothed to Joseph of the house of David, and greets her as full of grace. She will conceive by the power of the Holy Spirit and bear a son, Jesus, who will be called the Son of the Most High and will reign over the house of Jacob for ever. Mary asks how this can be, since she has no husband, and then gives her consent: “Behold the handmaid of the Lord; be it unto me according to thy word” (Luke 1:38, King James Version).",
+          "Mary hurries to visit Elizabeth in the hill country of Judah. Elizabeth's child leaps in her womb, and she blesses Mary as the mother of her Lord; Mary answers with the song the Church calls the Magnificat, praising God who lifts up the lowly and keeps his promise to Abraham and his descendants for ever (Luke 1:39–56). When John is born, Zechariah's tongue is loosed and he sings the Benedictus, blessing the God of Israel who has visited his people (Luke 1:57–79). These songs, woven from the psalms and the prophets, are still sung every day in the Church's morning and evening prayer.",
+          "Matthew tells the same beginning from Joseph's side. Finding Mary with child before they come to live together, Joseph, a just man, decides to end the betrothal quietly, but an angel tells him in a dream that the child is from the Holy Spirit, and that he is to name him Jesus, for he will save his people from their sins. Joseph takes Mary as his wife (Matthew 1:18–25). Both Gospels, in different ways, teach that Jesus was conceived by the Holy Spirit without a human father. The Church sees in the Annunciation the moment of the Incarnation, when the eternal Son of God became man. More: [God with us](/topic/incarnation#god-with-us), [Mary in the Gospels](/topic/who-is-mary#in-the-gospels) and [What the Gospels say about Joseph](/topic/joseph-husband-of-mary#what-the-gospels-say).",
+        ],
+      },
+      {
+        id: "the-birth-of-jesus",
+        title: "The birth of Jesus",
+        paragraphs: [
+          "Luke tells how a decree of the emperor Augustus orders a census, and Joseph goes with Mary from Nazareth to Bethlehem, the town of David. There Mary gives birth to her son, wraps him in swaddling clothes and lays him in a manger, because there was no place for them in the guest room. Angels announce the birth to shepherds in the fields nearby, who come to see the child and go away praising God (Luke 2:1–20). Christ is born in poverty, and the first to hear of him are the poor (CCC 525).",
+          "Matthew tells of magi from the east who follow a star to Jerusalem, asking where the newborn king of the Jews is. King Herod, troubled, learns from the chief priests and scribes that the Messiah is to be born in Bethlehem, as the prophet Micah said. The magi find the child with Mary his mother, worship him and offer gold, frankincense and myrrh, then return home another way. Warned in a dream, Joseph takes the child and his mother to Egypt, and Herod has the boys of Bethlehem two years old and under killed. After Herod's death the family returns and settles in Nazareth (Matthew 2). In the magi, the Catechism says, the nations come to worship the Messiah of Israel (CCC 528).",
+          "The two Gospels tell the birth of Jesus differently. They agree on the essentials: Jesus is born in Bethlehem, in the days of Herod, to Mary, a virgin betrothed to Joseph of the house of David, conceived by the Holy Spirit, and grows up in Nazareth. But each tells its own stories, which are not easy to fit into one sequence: Luke has the census, the manger and the shepherds, Matthew the star, the magi, the flight into Egypt and the killing of the children. Matthew shapes his account to show Jesus as a new Moses, saved from a murderous king and called out of Egypt; Luke shapes his around the Temple and the poor of Israel. This page does not merge them into one account, and the note below explains the questions they raise. More on why the Gospels differ: [Why the accounts differ](/topic/understanding-the-four-gospels#why-the-accounts-differ).",
+          "The killing of the children of Bethlehem, remembered in the Church as the Holy Innocents, is told only in Matthew, without detail. It shows the violence of the powerful against the defenseless, and it is a grief the Church still keeps; it is not a sign that their deaths were deserved or willed as good.",
+        ],
+        note: {
+          title: "What history can say about the birth of Jesus",
+          paragraphs: [
+            "The date: the year of Jesus' birth is not known. Matthew and Luke set it in the days of Herod the Great, who died in 4 BC (Morten Hørning Jensen, below), so most historians place it some years before that, perhaps between 7 and 4 BC. The familiar numbering of years from Christ's birth was worked out centuries later and is out by a few years.",
+            "The census: Luke connects the birth with a census when Quirinius was governor of Syria (Luke 2:2). Josephus dates Quirinius's census of Judea after Archelaus was deposed, in AD 6, about ten years after Herod's death (Antiquities 17.13.5; 18.1.1). Scholars have proposed several explanations, such as an earlier registration or a different reading of Luke's Greek, but none is settled, and the question remains open.",
+            "The magi: Matthew does not say there were three of them, that they were kings, or what their names were; those details come from later Christian tradition. The Greek word magoi usually means astrologers or Persian priests (Brent Landau, below). The killing of the children is reported only by Matthew, and historians differ on whether it can be confirmed; it would have been a small event beside Herod's other known killings (Morten Hørning Jensen, below).",
+            "Faith and history: historical study cannot show that Jesus was conceived without a human father, and it cannot show that he was not. The Church's faith in the virginal conception rests on the witness of the Gospels as read in the Church, not on historical proof (CCC 497–498).",
+          ],
+        },
+      },
+      {
+        id: "the-presentation-and-the-hidden-years",
+        title: "The Presentation and the hidden years",
+        paragraphs: [
+          "Forty days after the birth, Mary and Joseph bring Jesus to the Temple, as the law of Moses requires for a firstborn son, and offer the sacrifice of the poor, a pair of turtledoves or two young pigeons. There they meet Simeon, a righteous and devout man who has been promised that he will not die before seeing the Lord's Messiah. He takes the child in his arms and blesses God: “Lord, now lettest thou thy servant depart in peace, according to thy word: For mine eyes have seen thy salvation” (Luke 2:29–30, King James Version), a light to the Gentiles and the glory of Israel. He also tells Mary that a sword will pierce her own soul. The aged prophetess Anna, a widow who never leaves the Temple, gives thanks and speaks of the child to all who are waiting for the redemption of Jerusalem (Luke 2:22–38).",
+          "Of the next thirty years the Gospels tell only one story. When Jesus is twelve, the family goes up to Jerusalem for Passover, and on the way home Mary and Joseph find that he is missing. After three days they find him in the Temple, sitting among the teachers, listening and asking questions. To his mother's anxious question he answers that he must be in his Father's house; then he goes home with them to Nazareth and is obedient to them, increasing in wisdom and stature (Luke 2:41–52).",
+          "The rest of his youth is hidden. He works as a carpenter, or builder, like Joseph (Mark 6:3; Matthew 13:55), and lives the ordinary life of a Jewish village: work, family, the Sabbath, the synagogue and the feasts. The Catechism sees in these hidden years a life of manual labor and obedience to the law of God, shared with most human beings (CCC 531). Later legends filled these years with marvels; the Gospels do not. What the Gospels say and leave unsaid about Joseph is set out in [What is not known](/topic/joseph-husband-of-mary#what-is-not-known); the brothers and sisters of Jesus named in the Gospels are discussed in [The brothers and sisters of Jesus](/topic/perpetual-virginity#the-brothers-and-sisters-of-jesus).",
+        ],
+      },
+      {
+        id: "john-the-baptist",
+        title: "John the Baptist",
+        paragraphs: [
+          "John, the son of Zechariah and Elizabeth, appears in the wilderness by the Jordan, dressed in camel's hair and eating locusts and wild honey, preaching a baptism of repentance for the forgiveness of sins. Crowds come out to him from Jerusalem and Judea. He tells them to share their goods, tells tax collectors not to take more than is owed and soldiers not to extort, and announces one who is coming after him, mightier than he, who will baptize with the Holy Spirit (Luke 3:1–18). The Gospels see him as the voice crying in the wilderness of Isaiah 40 and as the Elijah promised by Malachi (Mark 1:2–8; Matthew 11:14).",
+          "Jesus comes from Nazareth and is baptized by John. As he comes up from the water, the Spirit descends on him like a dove, and a voice from heaven says, “This is my beloved Son, in whom I am well pleased” (Matthew 3:17, King James Version). Then the Spirit leads him into the wilderness for forty days, where he is tempted by the devil and answers each temptation with words from Deuteronomy. Where Israel was tested forty years in the wilderness, Jesus remains faithful (Matthew 4:1–11; CCC 538–540).",
+          "John's preaching against Herod Antipas, who had married his brother's wife Herodias, leads to his arrest. Antipas has him beheaded in prison, at a banquet, at the request of Herodias's daughter (Mark 6:17–29). The Gospels tell it without dwelling on it, and so does this page. John's disciples bury him, and some of them become followers of Jesus.",
+        ],
+        note: {
+          title: "John the Baptist in Josephus",
+          paragraphs: [
+            "Josephus also writes about John, calling him a good man who urged the Jews to practice justice toward one another and piety toward God and to come to baptism. He says Antipas had him put to death at the fortress of Machaerus because he feared that John's influence over the crowds might lead to a revolt (Antiquities 18.5.2). The Gospels give a different reason, John's rebuke of Antipas's marriage; the two accounts need not exclude each other, but they are not the same and are not merged here.",
+            "John and Qumran: John's life in the wilderness, his preaching of repentance and his use of washing have points in common with the community of the Dead Sea Scrolls, and some scholars have suggested a connection. It remains a hypothesis (James H. Charlesworth, below).",
+          ],
+        },
+      },
+      {
+        id: "the-kingdom-of-god",
+        title: "The kingdom of God",
+        paragraphs: [
+          "After John's arrest Jesus comes into Galilee proclaiming the good news of God: “The time is fulfilled, and the kingdom of God is at hand: repent ye, and believe the gospel” (Mark 1:15, King James Version). The kingdom, or reign, of God is the center of his preaching. It is God's rule breaking into the world: the forgiveness of sins, the healing of the sick, the gathering of the lost, and a new way of life for those who receive it. It has begun in Jesus himself, and it will come in fullness at the end.",
+          "In the synagogue of his home town Jesus reads from Isaiah: “The Spirit of the Lord is upon me, because he hath anointed me to preach the gospel to the poor” (Luke 4:18, King James Version), and tells the congregation that the Scripture is fulfilled that day. Their admiration turns to anger when he reminds them that Elijah and Elisha were sent to foreigners, and they drive him out (Luke 4:16–30). He makes Capernaum, by the Sea of Galilee, his base, and travels through the towns and villages of Galilee teaching, preaching and healing.",
+          "What Jesus taught is set out at length on this site, and this page does not repeat it: repentance and faith, love of God and of neighbor, mercy and forgiveness, prayer and trust, humility and service, and the eternal life he promises. His teaching is rooted in Israel's Scriptures, and he does not present himself as setting them aside. More: [The kingdom has begun](/topic/what-did-jesus-teach#the-kingdom-has-begun), [Turn back to God](/topic/what-did-jesus-teach#turn-back-to-god) and [Rooted in Israel's Scriptures](/topic/what-did-jesus-teach#rooted-in-israels-scriptures).",
+        ],
+      },
+      {
+        id: "the-sermon-on-the-mount",
+        title: "The Sermon on the Mount",
+        paragraphs: [
+          "Matthew gathers much of Jesus' teaching into a great sermon on a mountain, as Moses received the law on a mountain (Matthew 5–7). It begins with the Beatitudes: “Blessed are the poor in spirit: for theirs is the kingdom of heaven” (Matthew 5:3, King James Version), and blessings on those who mourn, the meek, those who hunger for righteousness, the merciful, the pure in heart, the peacemakers and the persecuted. Luke gives a shorter sermon on a level place, with blessings on the poor and the hungry, and woes on the rich (Luke 6:17–49).",
+          "Jesus says plainly that he has come to fulfill the law and the prophets, not to do away with them (Matthew 5:17), and goes on to deepen the commandments: not only no murder, but no contempt; not only no adultery, but no lust in the heart; love not only of neighbor but of enemy, and prayer for persecutors. He teaches almsgiving, prayer and fasting done for God alone, and gives his disciples the Lord's Prayer. He warns against anxiety and invites trust in the Father who feeds the birds and clothes the lilies, and he ends with the image of the house built on rock.",
+          "The Church reads the Sermon as the charter of Christian life and the New Law of the Gospel, which perfects the Law of Moses without abolishing it (CCC 1965–1968). It is not a set of rules for earning God's love, but a portrait of life in the kingdom, and above all of Jesus himself. More: [The Beatitudes](/topic/what-did-jesus-teach#the-beatitudes), [Fulfilling the Law](/topic/what-did-jesus-teach#fulfilling-the-law) and [Love of enemies and forgiveness](/topic/what-did-jesus-teach#love-of-enemies-and-forgiveness).",
+        ],
+      },
+      {
+        id: "parables-and-mighty-works",
+        title: "Parables and mighty works",
+        paragraphs: [
+          "Jesus often teaches in parables, short stories drawn from ordinary life: a sower whose seed falls on different kinds of ground, a mustard seed that grows into a great shrub, a merchant who sells everything for one pearl, a shepherd who leaves ninety-nine sheep to find one, a father who runs to meet his prodigal son, a Samaritan who cares for a wounded stranger. The parables invite hearers to see the kingdom of God with new eyes and to decide how they will respond.",
+          "He also does mighty works. He heals the sick, the blind and the lame, cleanses lepers, frees those tormented by evil spirits, raises the dead, calms a storm, and feeds great crowds with a few loaves and fishes. In John's Gospel his first sign is changing water into wine at a wedding at Cana, where his mother is present (John 2:1–11). The Gospels present these works not as displays of power but as signs that the kingdom has come near and that he is the one sent by God; when John the Baptist sends to ask whether he is the one who is to come, Jesus points to the blind who see, the lame who walk and the poor who hear good news (Matthew 11:2–6). Jesus refuses to do signs on demand, and many who see them still do not believe.",
+          "Historians cannot settle whether a miracle took place, because a miracle, if it happened, is an act of God beyond what historical method can measure. They can say that the tradition that Jesus was a healer and exorcist is found in every layer of the Gospels and was acknowledged even by his opponents, who attributed his power to the devil (Mark 3:22). Faith receives the miracles as signs of who Jesus is. More: [Parables and miracles](/topic/what-did-jesus-teach#parables-and-miracles) and [Kingdom and signs](/topic/who-is-jesus#kingdom-and-signs).",
+        ],
+      },
+      {
+        id: "the-friend-of-sinners",
+        title: "The friend of sinners",
+        paragraphs: [
+          "Jesus shares meals with tax collectors and sinners, people that respectable society kept at a distance. When some Pharisees and scribes object, “This man receiveth sinners, and eateth with them” (Luke 15:2, King James Version), he answers with the parables of the lost sheep, the lost coin and the lost son. He calls a tax collector, Levi or Matthew, to follow him, and says: “They that are whole have no need of the physician, but they that are sick: I came not to call the righteous, but sinners to repentance” (Mark 2:17, King James Version). He welcomes children, touches lepers, lets a woman who is a known sinner anoint his feet, speaks with a Samaritan woman at a well and heals the servant of a Roman centurion and the daughter of a Canaanite woman.",
+          "His welcome does not mean that sin does not matter. He calls sinners to repentance, tells the woman caught in adultery to go and sin no more, and is merciful because he means to heal. His invitation is to everyone who struggles: “Come unto me, all ye that labour and are heavy laden, and I will give you rest” (Matthew 11:28, King James Version).",
+          "Among his friends are Martha and Mary of Bethany and their brother Lazarus. When Martha is busy serving and complains that her sister sits listening at Jesus' feet, he tells her that Mary has chosen the better part (Luke 10:38–42). When Lazarus dies, Jesus weeps at his tomb, and says to Martha, “I am the resurrection, and the life” (John 11:25, King James Version), before calling Lazarus out of the grave (John 11).",
+          "The disputes between Jesus and some Pharisees and scribes over the Sabbath, purity and table fellowship are arguments within Judaism, about how to be faithful to the same law, as the previous era explained. They are not a contest between a religion of grace and a religion of rules, and they give no warrant for contempt of the Jewish people (CCC 575). More: [Mercy, humility and service](/topic/what-did-jesus-teach#mercy-humility-and-service) and [Pharisees, Sadducees and Essenes](/learn/salvation-history/the-second-temple-world#pharisees-sadducees-and-essenes).",
+        ],
+      },
+      {
+        id: "the-twelve-and-the-women-who-followed-him",
+        title: "The Twelve and the women who followed him",
+        paragraphs: [
+          "From the first, Jesus calls disciples to follow him: the fishermen Simon and Andrew, James and John, who leave their nets, and others after them. From among them he chooses twelve: “And he ordained twelve, that they should be with him, and that he might send them forth to preach” (Mark 3:14, King James Version). Their names are listed four times in the New Testament, always with Simon Peter first, and in the Gospels with Judas Iscariot last (Mark 3:16–19; Matthew 10:2–4; Luke 6:14–16; Acts 1:13). The number recalls the twelve tribes of Israel: Jesus promises that they will sit on thrones judging the twelve tribes (Matthew 19:28; Luke 22:30). In choosing them he signals the restoration of all Israel. He sends them out to preach and heal, and later sends out seventy others, or seventy-two in some manuscripts (Luke 9:1–6; 10:1–12).",
+          "Women also follow Jesus. Luke names Mary called Magdalene, Joanna the wife of Herod's steward Chuza, Susanna and many others, who travel with him and the Twelve and provide for them out of their own means (Luke 8:1–3). Women stay at the cross when most of the men have fled, and women are the first witnesses of the Resurrection. Mary Magdalene appears in all four Gospels at the Crucifixion, the burial and the empty tomb. The Gospels never call her a prostitute; that idea came from a later merging of her with other women in the Gospels, and the Church's calendar now honors her as a witness of the Resurrection.",
+          "At Caesarea Philippi Jesus asks his disciples who they say he is. Simon answers, “Thou art the Christ, the Son of the living God” (Matthew 16:16, King James Version). Jesus calls him blessed, gives him the name Peter, the rock, on which he will build his Church, and promises him the keys of the kingdom of heaven (Matthew 16:13–19). Peter is impetuous and loyal, and he also fails: he rebukes Jesus for speaking of the Cross and later denies him three times.",
+          "These are the things the Gospels state explicitly. The Catholic Church reads them as the beginning of the Church built on the apostles with Peter at their head, and as the root of the authority of the bishops and the Pope as their successors (CCC 551–553). That reading is explained in [The key passages](/topic/peter-the-rock#the-key-passages), [Peter among the apostles](/topic/peter-the-rock#peter-among-the-apostles) and [Apostolic succession in the New Testament](/topic/apostolic-succession#in-the-new-testament). The story of the apostles after Pentecost belongs to the next era.",
+        ],
+      },
+      {
+        id: "the-transfiguration",
+        title: "The Transfiguration",
+        paragraphs: [
+          "After Peter's confession, Jesus begins to tell his disciples that the Son of Man must suffer many things, be turned away by the elders, chief priests and scribes, be killed and rise again (Mark 8:31). They do not understand. He tells them that whoever would follow him must take up the cross, and that “even the Son of man came not to be ministered unto, but to minister, and to give his life a ransom for many” (Mark 10:45, King James Version).",
+          "Six days later he takes Peter, James and John up a high mountain, and is transfigured before them: his face shines and his clothes become dazzling white. Moses and Elijah, the law and the prophets, appear and talk with him, in Luke's words about the departure, the exodus, that he is about to accomplish at Jerusalem. A cloud overshadows them, and a voice says, This is my beloved Son; listen to him (Mark 9:2–8; Luke 9:28–36). The disciples are given a glimpse of his glory before the Passion (CCC 554–556).",
+        ],
+      },
+      {
+        id: "the-road-to-jerusalem",
+        title: "The road to Jerusalem",
+        paragraphs: [
+          "Jesus sets his face toward Jerusalem. On the way he teaches, heals and warns, and in Jericho he stays at the house of Zacchaeus, a chief tax collector who gives half his goods to the poor. As Passover approaches, he enters Jerusalem riding on a young donkey, as Zechariah had foretold of a humble king, while the crowds spread cloaks and branches on the road and cry Hosanna, blessed is he who comes in the name of the Lord (Mark 11:1–10; Zechariah 9:9). The Church remembers this day on Palm Sunday.",
+          "In the Temple he drives out those selling and buying and overturns the tables of the money changers, saying that God's house shall be called a house of prayer for all nations, but they have made it a den of robbers, joining words of Isaiah and Jeremiah (Mark 11:15–17; Isaiah 56:7; Jeremiah 7:11). It is a prophetic sign of judgment on the way the Temple was being run, and it alarms the chief priests. In the days that follow Jesus teaches in the Temple courts, answers questions about taxes to Caesar, the resurrection and the greatest commandment, and foretells that the Temple will be destroyed. Meanwhile the chief priests and scribes look for a way to arrest him quietly, for fear of the crowds, and Judas Iscariot, one of the Twelve, goes to them and offers to hand him over (Mark 14:1–2, 10–11).",
+        ],
+        note: {
+          title: "One cleansing of the Temple or two?",
+          paragraphs: [
+            "Matthew, Mark and Luke place Jesus' action in the Temple in his last week; John places it near the beginning of his ministry (John 2:13–22). Some interpreters think there were two such actions; many think one event has been placed differently, with John arranging his Gospel by theme. The Church has not settled the question, and the explanation in [Some examples](/topic/understanding-the-four-gospels#some-examples) shows why the difference does not touch the truth of the Gospels.",
+          ],
+        },
+      },
+      {
+        id: "the-last-supper",
+        title: "The Last Supper",
+        paragraphs: [
+          "On the night before he dies Jesus eats a last meal with the Twelve in Jerusalem, at Passover time, when the city is full of pilgrims remembering how God brought Israel out of Egypt. During the meal he takes bread, gives thanks, breaks it and gives it to them: “This is my body which is given for you: this do in remembrance of me”. Then he takes the cup: “This cup is the new testament in my blood, which is shed for you” (Luke 22:19–20, King James Version). The King James Version's “testament” translates the word elsewhere rendered covenant. Mark and Matthew give the words over the cup as “my blood of the covenant”, poured out for many (Mark 14:24; Matthew 26:28), and Paul hands on the same tradition, received from the Lord (1 Corinthians 11:23–26).",
+          "Each part of these words looks back over the story. The blood of the covenant recalls Moses at Sinai, sprinkling the people with “the blood of the covenant” (Exodus 24:8). The new covenant recalls Jeremiah's promise of a covenant written on the heart (Jeremiah 31:31–34). Body given and blood poured out for many recall the servant of Isaiah 53, and the Passover recalls the lamb whose blood marked the doors of Israel. Jesus gives his disciples, under the signs of bread and wine, his own self-offering, which he will complete on the Cross the next day (CCC 610–611).",
+          "John's Gospel tells the meal differently. It has no words over the bread and cup, which John's readers already knew, but tells how Jesus washes his disciples' feet and gives them a new commandment, to love one another as he has loved them (John 13). It also includes his long farewell discourse and his prayer for those who will believe through their word (John 14–17).",
+          "The Church teaches that at the Last Supper Jesus instituted the Eucharist as the memorial of his sacrifice. The Mass does not repeat that sacrifice or add to it: it makes the one sacrifice of the Cross present, offered once for all, in an unbloody manner (CCC 1366–1367). This is explained in [The Last Supper and the new covenant](/topic/mass-as-sacrifice#the-last-supper-and-the-new-covenant), [Made present, not repeated](/topic/mass-as-sacrifice#made-present-not-repeated) and [At the Last Supper and in Paul](/topic/real-presence#at-the-last-supper-and-in-paul).",
+        ],
+        note: {
+          title: "Was the Last Supper a Passover meal?",
+          paragraphs: [
+            "The question: Matthew, Mark and Luke present the Last Supper as a Passover meal, eaten on the evening when Passover began. John places the Crucifixion on the day of preparation, when the Passover lambs were being sacrificed, so that the Supper came the evening before Passover (John 18:28; 19:14). The Catechism says that Jesus celebrated the Last Supper in the course of the Passover meal (CCC 1340), without settling the dating; the explanation in [The Last Supper and the Passover](/topic/mass-in-scripture#the-last-supper-and-the-passover) sets out the views.",
+            "Proposed answers: some scholars think John's dating is historically right and that the Supper was a farewell meal held with Passover in view; others hold the Synoptic dating; others think Jesus followed a different calendar. In a homily for Holy Thursday in 2007, Pope Benedict XVI judged John's account historically precise and suggested, as a hypothesis not accepted by everyone, that Jesus celebrated Passover a day early without a lamb, giving himself in its place (Benedict XVI, below).",
+            "Not a later Seder: the Passover meal in Jesus' day centered on the lamb sacrificed in the Temple. The order of the Seder that Jews keep today, with its fixed questions and readings, developed after the Temple was destroyed and is first described in the Mishnah, about AD 200. It cannot simply be read back into the Last Supper (see the Passover in the third era).",
+          ],
+        },
+      },
+      {
+        id: "the-agony-and-the-trial",
+        title: "The agony and the trial",
+        paragraphs: [
+          "After the meal they sing a hymn and go out to the Mount of Olives, to a garden called Gethsemane. Jesus is deeply distressed. He asks Peter, James and John to stay awake with him, and prays: “Abba, Father, all things are possible unto thee; take away this cup from me: nevertheless not what I will, but what thou wilt” (Mark 14:36, King James Version). The disciples fall asleep. Then Judas arrives with an armed crowd sent by the chief priests, and identifies Jesus with a kiss. Jesus is arrested, and the disciples flee (Mark 14:26–50).",
+          "Jesus is taken to the house of the high priest, Caiaphas. The Gospels describe a night hearing before the high priest and members of the council, where false witnesses disagree, and the high priest asks whether he is the Messiah, the Son of the Blessed. Jesus answers that they will see the Son of Man seated at the right hand of Power and coming with the clouds of heaven, and he is judged guilty of blasphemy (Mark 14:53–65). In the courtyard Peter, questioned by servants, denies three times that he knows him, then remembers Jesus' words and weeps (Mark 14:66–72).",
+          "In the morning the chief priests hand Jesus over to Pontius Pilate, the Roman governor, accusing him of claiming to be king of the Jews. Pilate questions him, finds no clear guilt, and offers to release a prisoner for the feast; the crowd gathered there asks for Barabbas, a man held for rebellion and murder, and calls for Jesus to be crucified. Pilate has Jesus scourged and hands him over to be crucified (Mark 15:1–15). Luke adds a hearing before Herod Antipas (Luke 23:6–12); John tells of Pilate's questions about truth and kingship (John 18:28–19:16). Only Rome could carry out a crucifixion, and it was the Roman governor who sentenced Jesus.",
+          "The Church teaches plainly that the Jewish people may not be blamed for the death of Jesus. Those who took part in it were particular people, the high priest and some members of the council, Judas, Pilate and the soldiers, and a crowd, and their personal guilt is known to God alone. As the Second Vatican Council declared, and the Catechism repeats: “Neither all Jews indiscriminately at that time, nor Jews today, can be charged with the crimes committed during his Passion” (Nostra Aetate 4, quoted in CCC 597). The Catechism goes further: all sinners are the authors of Christ's Passion, and Christians bear the gravest responsibility, a responsibility they have too often laid on the Jews alone (CCC 598). More: [No collective blame](/topic/was-jesus-crucified#no-collective-blame).",
+        ],
+        note: {
+          title: "Reading the trial with care",
+          paragraphs: [
+            "The Gospels differ: Mark and Matthew describe a night session of the council, Luke a morning session, and John only a questioning before Annas and a transfer to Caiaphas, with no trial for blasphemy (John 18:12–28). Historians debate how formal the proceedings were and how much of them the Gospel writers could know; the Gospels agree that the high priest's circle handed Jesus over and that Pilate condemned him (Adele Reinhartz, below).",
+            "Pilate: Pilate governed Judea from about AD 26 to 36 or 37. Besides the Gospels, he is known from Philo and Josephus, who describe him as harsh toward Jewish customs, from coins, and from an inscription bearing his name found at Caesarea in 1961 (Warren Carter, below). Some scholars think the Gospels portray him as weaker than a Roman governor really was.",
+            "A history of misuse: the words of the crowd in Matthew 27:25, His blood be on us and on our children, and the way John's Gospel often speaks of the authorities as “the Jews”, were used for centuries to accuse the Jewish people as a whole, with terrible consequences. The Catechism calls the crowd's words a formula for ratifying a judicial sentence and rules out extending responsibility to Jews of other times and places (CCC 597). The Catechism also notes that John's Gospel often uses the phrase for the religious authorities in Jerusalem, not the Jewish people as a whole (CCC 575).",
+          ],
+        },
+      },
+      {
+        id: "the-crucifixion",
+        title: "The Crucifixion",
+        paragraphs: [
+          "Crucifixion was a Roman punishment for slaves and rebels, meant to be slow and public. The soldiers mock Jesus, crown him with thorns and lead him out; Simon of Cyrene is made to carry his cross. At the place called Golgotha he is crucified between two criminals. Above him a notice gives the charge: the King of the Jews. The Gospels tell what happens without dwelling on his suffering, and so does this page.",
+          "From the cross Jesus prays for those who crucify him: “Father, forgive them; for they know not what they do” (Luke 23:34, King James Version). He promises paradise to one of the criminals crucified with him. He entrusts his mother to the beloved disciple and the disciple to his mother (John 19:25–27). He cries out the opening words of Psalm 22, My God, my God, why hast thou forsaken me, a psalm that ends in praise. In John's Gospel his last words are, “It is finished” (John 19:30, King James Version). The women who had followed him from Galilee watch from a distance, Mary Magdalene among them. The centurion who stands facing him says, “Truly this man was the Son of God” (Mark 15:39, King James Version).",
+          "Joseph of Arimathea, a respected member of the council who had been waiting for the kingdom of God, asks Pilate for the body, and with Nicodemus wraps it in linen and lays it in a tomb cut out of rock. A stone is rolled against the door. The women see where he is laid, and rest on the Sabbath (Mark 15:42–47; John 19:38–42; Luke 23:55–56).",
+          "Christians believe that in this death Jesus gave his life freely, out of love, for the sins of the world, and that by it the new covenant is sealed. That is the meaning of the Cross as the Church confesses it, explained in [Why did Jesus die?](/topic/why-did-jesus-die#christs-sacrifice-is-unique) and [A crucified Messiah](/topic/why-did-jesus-die#a-crucified-messiah). It does not mean that suffering is good in itself, or that anyone ought to seek it, or to endure abuse or refuse help in its name. Jesus took suffering upon himself to overcome it, and he spent his ministry healing the suffering of others. More: [Jesus and those who suffer](/topic/problem-of-evil#jesus-and-those-who-suffer).",
+        ],
+        note: {
+          title: "What history can say about the Crucifixion",
+          paragraphs: [
+            "The fact: that Jesus was crucified under Pontius Pilate is one of the best attested facts about him. Besides the Gospels and Paul, the Roman historian Tacitus says that Christ suffered the extreme penalty under Pilate in the reign of Tiberius, and Josephus refers to it in a passage that later Christian copyists added to. More: [A Roman witness](/topic/was-jesus-crucified#a-roman-witness) and [Josephus's longer passage](/topic/did-jesus-exist#josephuss-longer-passage).",
+            "The date: the Crucifixion took place on a Friday at Passover time, while Pilate was governor and Caiaphas high priest. Scholars most often propose AD 30 or AD 33, depending on how the Gospels' dating of Passover is matched with the calendar, but no date is certain.",
+            "Crucifixion in the Roman world: Jesus was one of thousands of Jews crucified by the Romans (Mark Allan Powell, below). Archaeology has found few physical remains of crucifixion; one is the heel bone of a man named Jehohanan, found in a Jerusalem tomb with the nail still in it (John Granger Cook, below).",
+          ],
+        },
+      },
+      {
+        id: "the-resurrection",
+        title: "The Resurrection",
+        paragraphs: [
+          "Early on the first day of the week, Mary Magdalene and other women come to the tomb with spices to anoint the body, and find the stone rolled away and the tomb empty. In Luke's Gospel two men in dazzling clothes ask them, “Why seek ye the living among the dead? He is not here, but is risen” (Luke 24:5–6, King James Version). The women run to tell the apostles, who at first do not believe them. Peter runs to the tomb and sees the linen cloths lying there (Luke 24:1–12; John 20:1–10).",
+          "Then the risen Jesus appears. In John's Gospel he meets Mary Magdalene in the garden and calls her by name, and she goes to tell the disciples: “Mary Magdalene came and told the disciples that she had seen the LORD” (John 20:18, King James Version). That is why she has been called the apostle to the apostles. He walks with two disciples on the road to Emmaus, explains the Scriptures to them and is known to them in the breaking of the bread; when they return to Jerusalem they hear, “The Lord is risen indeed, and hath appeared to Simon” (Luke 24:34, King James Version). He appears to the disciples behind locked doors, shows them his hands and side, eats with them, and breathes on them the Holy Spirit; to Thomas, who doubted, he says, Blessed are those who have not seen and yet believe (John 20:19–29). He meets them again in Galilee, by the lake (John 21; Matthew 28:16–20).",
+          "The earliest written witness is Paul's, a summary of the faith he had himself received: “how that Christ died for our sins according to the scriptures; And that he was buried, and that he rose again the third day according to the scriptures: And that he was seen of Cephas, then of the twelve” (1 Corinthians 15:3–5, King James Version), and then of more than five hundred at once, of James, of all the apostles and last of all of Paul himself (1 Corinthians 15:6–8).",
+          "The four Gospels tell the Easter morning differently: the number and names of the women, how many angels they saw, where and in what order Jesus appeared. They are not merged here into one account; they read like independent witnesses who agree on the heart of the matter, the empty tomb and the appearances, and differ in the details (see [The Resurrection accounts](/topic/understanding-the-four-gospels#the-resurrection-accounts)). What they proclaim is not that Jesus' memory lived on or that his cause continued, and not a return to ordinary life like that of Lazarus, but that he was raised bodily to a new and glorious life (CCC 643–646). More: [What the sources say](/topic/resurrection#what-the-sources-say), [Weighing the explanations](/topic/resurrection#weighing-the-explanations) and [Not a return to ordinary life](/topic/resurrection#not-a-return-to-ordinary-life).",
+        ],
+        note: {
+          title: "The Resurrection, history and faith",
+          paragraphs: [
+            "History: historians can examine the evidence: the early tradition Paul hands on, written within about twenty-five years of the events (CCC 639 dates the letter to about AD 56), the agreement of the Gospels on the empty tomb and the women as its first witnesses, and the sudden faith of disciples who had fled. The Catechism notes that the empty tomb is not by itself a direct proof, since its emptiness could be explained otherwise (CCC 640), and that the disciples' faith was not born of credulity: they doubted and had to be convinced (CCC 643–644).",
+            "Faith: the Catechism calls the Resurrection a real event, with manifestations that were historically verified, and also an event that transcends history: no one saw it happen, and the risen Christ showed himself to his disciples, not to the world (CCC 639; CCC 647). Historical study can show what the first witnesses claimed and weigh the explanations; it cannot by itself compel faith, and it is not a substitute for it.",
+            "Women as witnesses: in a world where women's testimony was given little weight, all four Gospels make women the first to find the tomb empty, which many historians see as a sign that the tradition was not invented. The Catechism notes that the women were the first messengers of the Resurrection to the apostles themselves (CCC 641).",
+          ],
+        },
+      },
+      {
+        id: "the-ascension",
+        title: "The Ascension",
+        paragraphs: [
+          "For forty days, Luke says in Acts, the risen Jesus appears to the apostles and speaks to them about the kingdom of God. He tells them to wait in Jerusalem for the promise of the Father: “But ye shall receive power, after that the Holy Ghost is come upon you: and ye shall be witnesses unto me both in Jerusalem, and in all Judaea, and in Samaria, and unto the uttermost part of the earth” (Acts 1:8, King James Version). Then he is lifted up and a cloud hides him; two men in white garments promise the watching apostles that he will return as they have seen him go (Acts 1:1–11). In Matthew's Gospel he sends the eleven to make disciples of all nations and promises, “lo, I am with you alway, even unto the end of the world” (Matthew 28:20, King James Version).",
+          "The apostles return to Jerusalem and devote themselves to prayer, with the women, with Mary the mother of Jesus and with his brothers (Acts 1:12–14). Peter leads them in choosing Matthias to take Judas's place among the Twelve (Acts 1:15–26). They are waiting for the gift of the Holy Spirit, which belongs to the next era. More: [What happened](/topic/ascension#what-happened), [Its meaning](/topic/ascension#its-meaning) and [Preparing for Pentecost](/topic/ascension#preparing-for-pentecost).",
+        ],
+      },
+      {
+        id: "four-gospels-one-jesus",
+        title: "Four Gospels, one Jesus",
+        paragraphs: [
+          "Almost everything we know about Jesus comes from the four Gospels, written by believers some decades after his death, from the preaching and memories of the apostles and those who knew them. The Church holds that they faithfully hand on what Jesus really did and taught, and also that their authors selected, summarized and explained what they had received in view of the needs of their churches, always so as to tell the honest truth about Jesus (Dei Verbum 19). That is why they agree on the whole story and its meaning, and differ in order, wording and detail.",
+          "Matthew, Mark and Luke, the Synoptic Gospels, share much material and often the same order, while John tells the story in his own way, with long discourses and a different chronology. This page has not silently merged their differences into one smooth account. Where they differ in a way that matters, as in the infancy stories, the cleansing of the Temple, the dating of the Last Supper, the trial and the Resurrection, it says so. How the Gospels came to be written, and how to read their differences, is explained in [Understanding the four Gospels](/topic/understanding-the-four-gospels#why-the-accounts-differ), [The Synoptic Gospels](/topic/understanding-the-four-gospels#the-synoptic-gospels) and [Why John is different](/topic/understanding-the-four-gospels#why-john-is-different).",
+          "Outside the New Testament, Jewish and Roman writers mention Jesus briefly: Josephus, and Tacitus with other Roman authors. They show that he was a real person of history, executed under Pilate, whose followers continued after his death; they do not tell his story, and they could not show that he rose from the dead or that he is the Son of God. Archaeology helps us picture his world, its villages, synagogues, Temple and rulers, but it cannot settle the claims of faith one way or the other. Those rest on the witness of the apostles, received in the Church. More: [What history can and cannot show](/topic/did-jesus-exist#what-history-can-and-cannot-show) and [Other early witnesses](/topic/did-jesus-exist#other-early-witnesses).",
+        ],
+      },
+      {
+        id: "israels-story-fulfilled-in-christ",
+        title: "Israel's story fulfilled in Christ",
+        paragraphs: [
+          "The earlier eras of this course each ended by looking ahead to Christ. Here the threads are gathered. For each, this section recalls the setting, names what the New Testament says explicitly, notes what belongs to later Christian reading, says why it matters, and links back to the era where the story began. None of these connections takes anything away from what the Old Testament meant to Israel, or from the covenant God made with the Jewish people, which has never been revoked (CCC 121; Nostra Aetate 4).",
+          "Creation and Adam. Genesis tells of God creating all things good and of the first human beings turning away from him. John opens his Gospel with “In the beginning”, and calls Jesus the Word through whom all things were made, who “was made flesh, and dwelt among us” (John 1:14, King James Version). Paul calls Christ the new Adam, through whose obedience many are made righteous (Romans 5:12–21; 1 Corinthians 15:22, 45). Later writers saw the first day of the week, the day of the Resurrection, as the start of a new creation. It matters because the Christian faith is about the healing of the whole creation, not escape from it. See [In the Beginning](/learn/salvation-history/in-the-beginning).",
+          "Abraham and Isaac. God promised Abraham that all the families of the earth would be blessed through him. Matthew begins Jesus' genealogy with Abraham (Matthew 1:1), and Paul says that the blessing of Abraham comes to the Gentiles in Christ (Galatians 3:8, 14). Christian writers from the early centuries saw in Isaac carrying the wood up the mountain a figure of Christ carrying his cross; that is typology, not something the New Testament states, and the binding of Isaac is not a model for anyone to imitate. It matters because the Church understands itself as the fulfillment of God's promise to bless the nations through Abraham's family. See [Abraham and the Patriarchs](/learn/salvation-history/abraham-and-the-patriarchs).",
+          "Passover and the Exodus. The Passover lamb and the deliverance from Egypt were Israel's founding memory. The New Testament calls Christ our Passover, sacrificed for us (1 Corinthians 5:7), and Luke speaks of the exodus Jesus would accomplish at Jerusalem (Luke 9:31). John presents him as the bread from heaven greater than the manna (John 6:31–35). Later tradition read the crossing of the sea as a figure of Baptism. It matters because the Eucharist is celebrated as the Passover of the new covenant (CCC 1340), while Passover remains a living feast of the Jewish people. See [Passover and the Exodus](/learn/salvation-history/passover-and-the-exodus).",
+          "Sinai, the covenant and the law. At Sinai God made Israel his people and gave the law, sealed with the blood of the covenant. At the Last Supper Jesus speaks of the blood of the covenant and the new covenant in his blood; Matthew presents his teaching on the mountain as fulfilling the law, not abolishing it (Matthew 5:17). The Church calls the Gospel the New Law, which perfects the old (CCC 1965–1968). It matters because Christian life is lived within a covenant, a relationship of love and fidelity, not a set of rules to earn God's favor. See [Sinai](/learn/salvation-history/sinai#the-covenant-sealed).",
+          "Priesthood, sacrifice and Temple. Israel's priests offered sacrifice in the Tabernacle and the Temple, where God dwelt among his people. John says the Word dwelt, or pitched his tent, among us (John 1:14) and that Jesus spoke of the temple of his body (John 2:21). Hebrews calls Christ the high priest who offered himself once for all (Hebrews 9:11–14). The Church sees the Eucharist as the memorial of that one sacrifice, made present and not repeated. It matters because Christian worship grows from Israel's worship; it does not dismiss it. See [Sinai: the Tabernacle](/learn/salvation-history/sinai#the-tabernacle).",
+          "The king of David's line. God promised David a lasting house. The New Testament calls Jesus the son of David, born in David's town, and the angel promises Mary that God will give him the throne of his father David (Luke 1:32–33). The Church confesses him as the Messiah, though his kingdom is not of this world (John 18:36). It matters because the promise to David is kept, not cancelled, and Israel's hope belongs to Israel's history. See [David and the Kingdom](/learn/salvation-history/david-and-the-kingdom).",
+          "The prophets, the servant and the Son of Man. The prophets called Israel to justice and fidelity and promised a new covenant and a new heart. Jesus reads Isaiah 61 at Nazareth as fulfilled; Isaiah 53 is applied to his Passion (Luke 22:37; Acts 8:32–35); he speaks of the Son of Man of Daniel 7 coming on the clouds (Mark 14:62). Christians read these texts in the light of Christ, while respecting the Jewish reading of them, which the Biblical Commission says remains possible (2001, paragraph 22). It matters because Christ fulfills the prophets' hopes in ways that go beyond what any one prophecy foresaw. See [The Divided Kingdom and the Prophets](/learn/salvation-history/the-divided-kingdom-and-the-prophets) and [Exile and Restoration](/learn/salvation-history/exile-and-restoration).",
+          "The hope of resurrection. Daniel and the Maccabean martyrs hoped that God would raise the dead. Paul calls the risen Christ the firstfruits of those who have fallen asleep (1 Corinthians 15:20). The Church confesses that what God did for Jesus he will do for all the faithful at the end. It matters because Christian hope is the hope of Israel, fulfilled in Christ and still awaited in its fullness. See [The Second Temple World](/learn/salvation-history/the-second-temple-world#the-martyrs-and-the-hope-of-resurrection).",
+        ],
+      },
+    ],
+    people: [
+      { name: "Zechariah", section: "the-annunciation", line: "Priest of the Temple, father of John the Baptist." },
+      { name: "Elizabeth", section: "the-annunciation", line: "Wife of Zechariah, mother of John, who greets Mary as the mother of her Lord." },
+      { name: "Mary", section: "the-annunciation", line: "Young Jewish woman of Nazareth who consents to become the mother of Jesus." },
+      { name: "Joseph", section: "the-annunciation", line: "Descendant of David, betrothed to Mary, who takes her as his wife and protects the child." },
+      { name: "The shepherds", section: "the-birth-of-jesus", line: "The first to hear the news of Jesus' birth, in Luke's Gospel." },
+      { name: "The magi", section: "the-birth-of-jesus", line: "Visitors from the east who worship the child, in Matthew's Gospel." },
+      { name: "Herod the Great", section: "the-birth-of-jesus", line: "King of Judea who seeks to kill the child." },
+      { name: "Simeon", section: "the-presentation-and-the-hidden-years", line: "A devout man who takes the child in his arms in the Temple." },
+      { name: "Anna", section: "the-presentation-and-the-hidden-years", line: "Aged prophetess in the Temple who speaks of the child to all waiting for redemption." },
+      { name: "John the Baptist", section: "john-the-baptist", line: "Prophet of repentance who baptizes Jesus and is put to death by Herod Antipas." },
+      { name: "Herod Antipas", section: "john-the-baptist", line: "Son of Herod, ruler of Galilee, who executes John and questions Jesus." },
+      { name: "Simon Peter", section: "the-twelve-and-the-women-who-followed-him", line: "Fisherman, first of the Twelve, who confesses Jesus as the Christ and later denies him." },
+      { name: "Andrew, James and John", section: "the-twelve-and-the-women-who-followed-him", line: "Fishermen among the first disciples and the Twelve." },
+      { name: "Matthew", section: "the-friend-of-sinners", line: "Tax collector called to follow Jesus, one of the Twelve." },
+      { name: "Mary Magdalene", section: "the-twelve-and-the-women-who-followed-him", line: "Follower of Jesus from Galilee, witness of the Crucifixion and first witness of the Resurrection." },
+      { name: "Joanna and Susanna", section: "the-twelve-and-the-women-who-followed-him", line: "Women who follow Jesus and provide for his mission." },
+      { name: "Martha and Mary of Bethany", section: "the-friend-of-sinners", line: "Sisters and friends of Jesus." },
+      { name: "Lazarus", section: "the-friend-of-sinners", line: "Their brother, whom Jesus calls back from the grave." },
+      { name: "Zacchaeus", section: "the-road-to-jerusalem", line: "Chief tax collector of Jericho who welcomes Jesus and repays the poor." },
+      { name: "Judas Iscariot", section: "the-road-to-jerusalem", line: "One of the Twelve, who hands Jesus over." },
+      { name: "Caiaphas", section: "the-agony-and-the-trial", line: "High priest in Jerusalem at the time of Jesus' death." },
+      { name: "Pontius Pilate", section: "the-agony-and-the-trial", line: "Roman governor of Judea who sentences Jesus to be crucified." },
+      { name: "Barabbas", section: "the-agony-and-the-trial", line: "Prisoner released at the feast." },
+      { name: "Simon of Cyrene", section: "the-crucifixion", line: "Passer-by made to carry Jesus' cross." },
+      { name: "Joseph of Arimathea and Nicodemus", section: "the-crucifixion", line: "Members of the council who bury Jesus." },
+      { name: "Thomas", section: "the-resurrection", line: "Apostle who doubts, then confesses the risen Jesus." },
+      { name: "Matthias", section: "the-ascension", line: "Chosen to take Judas's place among the Twelve." },
+    ],
+    readings: [
+      { passage: "Luke 1:26–38", url: bible("luke/1"), why: "New Testament reading: the Annunciation." },
+      { passage: "Matthew 1:18–25", url: bible("matthew/1"), why: "New Testament reading: Joseph's dream." },
+      { passage: "Luke 2:1–20", url: bible("luke/2"), why: "New Testament reading: the birth of Jesus and the shepherds." },
+      { passage: "Matthew 2:1–23", url: bible("matthew/2"), why: "New Testament reading: the magi, the flight into Egypt and the return to Nazareth." },
+      { passage: "Mark 1:1–15", url: bible("mark/1"), why: "New Testament reading: John the Baptist, the baptism and the first preaching." },
+      { passage: "Luke 4:16–30", url: bible("luke/4"), why: "New Testament reading: Jesus in the synagogue at Nazareth." },
+      { passage: "Matthew 5:1–20", url: bible("matthew/5"), why: "New Testament reading: the Beatitudes and the fulfilling of the law." },
+      { passage: "Luke 15:1–32", url: bible("luke/15"), why: "New Testament reading: the lost sheep, the lost coin and the lost son." },
+      { passage: "Matthew 16:13–28", url: bible("matthew/16"), why: "New Testament reading: Peter's confession and the way of the Cross." },
+      { passage: "Mark 9:2–13", url: bible("mark/9"), why: "New Testament reading: the Transfiguration." },
+      { passage: "John 11:1–44", url: bible("john/11"), why: "New Testament reading: the raising of Lazarus." },
+      { passage: "Mark 11:1–19", url: bible("mark/11"), why: "New Testament reading: the entry into Jerusalem and the Temple." },
+      { passage: "Luke 22:7–23", url: bible("luke/22"), why: "New Testament reading: the Last Supper." },
+      { passage: "1 Corinthians 11:23–26", url: bible("1corinthians/11"), why: "New Testament reading: Paul hands on the tradition of the Lord's Supper." },
+      { passage: "John 13:1–17", url: bible("john/13"), why: "New Testament reading: the washing of the feet." },
+      { passage: "Mark 14:32–15:47", url: bible("mark/14"), why: "New Testament reading: Gethsemane, the trial, the Crucifixion and the burial (see the notes on reading the trial)." },
+      { passage: "John 19:16–42", url: bible("john/19"), why: "New Testament reading: the Crucifixion in John's Gospel." },
+      { passage: "Luke 24:1–35", url: bible("luke/24"), why: "New Testament reading: the empty tomb and the road to Emmaus." },
+      { passage: "John 20:1–29", url: bible("john/20"), why: "New Testament reading: Mary Magdalene, the disciples and Thomas." },
+      { passage: "1 Corinthians 15:1–11", url: bible("1corinthians/15"), why: "New Testament reading: the earliest summary of the Resurrection witnesses." },
+      { passage: "Acts 1:1–14", url: bible("acts/1"), why: "New Testament reading: the Ascension and the waiting in prayer." },
+      { passage: "Isaiah 52:13–53:12", url: bible("isaiah/52"), why: "The suffering servant, read on Good Friday." },
+      { passage: "Exodus 24:3–8", url: bible("exodus/24"), why: "The blood of the covenant at Sinai." },
+    ],
+    leads: {
+      nt: [
+        "The Gospels of Matthew, Mark, Luke and John, written from the preaching of the apostles (Dei Verbum 19).",
+        "Paul's tradition of the Lord's Supper (1 Corinthians 11:23–26) and of the Resurrection witnesses (1 Corinthians 15:3–8).",
+        "The apostles' preaching of the crucified and risen Jesus (Acts 2:22–36), told in the next era.",
+        "Hebrews on Christ as high priest of the new covenant (Hebrews 8–10).",
+        "The Christ hymn of Philippians: he emptied himself and was exalted (Philippians 2:6–11).",
+      ],
+      tradition: [
+        "The mysteries of Christ's life, from the Incarnation to the Ascension (CCC 512–560).",
+        "The Eucharist as the memorial of Christ's sacrifice, made present and not repeated (CCC 1366–1367).",
+        "No collective responsibility of the Jews for the death of Jesus, and the responsibility of all sinners (CCC 597–598; Nostra Aetate 4).",
+        "The Resurrection as a real event that also transcends history (CCC 639–647).",
+        "The liturgical year: Advent, Christmas, Epiphany, Lent, Holy Week, Easter and the Ascension celebrate these mysteries.",
+      ],
+      jewish: [
+        "Passover, kept in Jewish homes with the Seder, whose order is first described in the Mishnah (Mishnah Pesachim 10).",
+        "Jewish scholars, such as Amy-Jill Levine, who study Jesus as a Jew of his time, in the setting of Second Temple Judaism.",
+        "Maimonides on the Messiah as a king of David's line who will restore Israel, a hope Jews still hold (Mishneh Torah, Kings 11).",
+        "Hanukkah, the feast Jesus kept in the Temple (John 10:22), still kept by Jews today.",
+      ],
+    },
+    deeper: {
+      topics: [
+        { href: "/topic/did-jesus-exist#what-history-can-and-cannot-show", label: "What history can and cannot show" },
+        { href: "/topic/understanding-the-four-gospels#why-the-accounts-differ", label: "Why the Gospel accounts differ" },
+        { href: "/topic/what-did-jesus-teach#the-kingdom-has-begun", label: "What Jesus taught" },
+        { href: "/topic/incarnation#god-with-us", label: "God with us" },
+        { href: "/topic/who-is-mary#in-the-gospels", label: "Mary in the Gospels" },
+        { href: "/topic/peter-the-rock#the-key-passages", label: "Peter: the key passages" },
+        { href: "/topic/mass-in-scripture#the-last-supper-and-the-passover", label: "The Last Supper and the Passover" },
+        { href: "/topic/mass-as-sacrifice#made-present-not-repeated", label: "Made present, not repeated" },
+        { href: "/topic/was-jesus-crucified#no-collective-blame", label: "No collective blame" },
+        { href: "/topic/why-did-jesus-die#the-blood-of-the-covenant", label: "The blood of the covenant" },
+        { href: "/topic/resurrection#what-the-sources-say", label: "The Resurrection: what the sources say" },
+        { href: "/topic/ascension#preparing-for-pentecost", label: "Preparing for Pentecost" },
+      ],
+      lessons: ["church-and-jewish-people", "eucharistic-sacrifice", "new-law-of-the-gospel"],
+      resources: ["st-yale-nt-5", "st-yale-nt-13", "bibleodyssey-levine-jewish-context", "bibleodyssey-strange-nazareth", "bibleodyssey-jensen-herod", "bibleodyssey-landau-magi", "bibleodyssey-charlesworth-john-qumran", "bibleodyssey-freyne-twelve", "bibleodyssey-swenson-mary-magdalene", "bibleodyssey-eberhart-last-supper", "bibleodyssey-meyers-passover", "benedict-holy-thursday-2007", "bibleodyssey-reinhartz-caiaphas", "bibleodyssey-carter-pilate", "bibleodyssey-powell-crucifixion-jews", "bibleodyssey-cook-crucifixion", "josephus-antiquities", "tacitus-annals-15", "nostra-aetate", "mjl-jews-and-jesus", "chabad-mt-kings-11", "video-barron-historical-jesus", "video-barron-kingdom-of-god", "video-ciy-233-beatitudes", "video-pitre-passover-last-supper", "video-barron-resurrection", "bk-ratzinger-jesus-nazareth", "bk-ratzinger-holy-week"],
+    },
+  },
   { status: "future", number: 11, slug: "pentecost-and-the-apostolic-church", title: "Pentecost and the Apostolic Church", short: "The gift of the Holy Spirit, the first Christians and the apostles' mission." },
   { status: "future", number: 12, slug: "the-fulfillment-of-gods-plan", title: "The Fulfillment of God's Plan", short: "The Church's hope: Christ's return, the resurrection and a new creation." },
 ];
@@ -2144,7 +2863,7 @@ export const covenantThread: { title: string; passage: string; text: string; era
   { title: "Sinai", passage: "Exodus 19–24", era: 4, section: "the-covenant-sealed", text: "Israel becomes God's own people and receives the Law, sealed with “the blood of the covenant” (Exodus 24:8)." },
   { title: "David", passage: "2 Samuel 7; Psalm 89", era: 6, section: "the-promise-to-david", text: "God promises David a lasting royal house. 2 Samuel 7 does not use the word “covenant”; Psalm 89 and 2 Samuel 23:5 do." },
   { title: "A new covenant promised", passage: "Jeremiah 31:31–34", era: 8, section: "a-new-covenant", text: "Through the prophets God promises a new covenant, written on the heart." },
-  { title: "The New Covenant in Christ", passage: "Luke 22:20; 1 Corinthians 11:25", era: 10, text: "At the Last Supper Jesus calls the cup the new covenant in his blood." },
+  { title: "The New Covenant in Christ", passage: "Luke 22:20; 1 Corinthians 11:25", era: 10, section: "the-last-supper", text: "At the Last Supper Jesus calls the cup the new covenant in his blood." },
 ];
 
 export const covenantNote =
