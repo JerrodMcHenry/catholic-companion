@@ -11,7 +11,7 @@ import { lessonsForTopic } from "@/content/studies";
 import { levelLabel } from "@/content/types";
 import { explanationAnchors, slugify, splitExplanation, TOPIC_PAGE_IDS } from "@/lib/explanation";
 import { EXAMINATION_HREF, examinationTopics } from "@/content/examination";
-import { SH_HREF, salvationHistoryTopics } from "@/content/salvation-history";
+import { SH_HREF, eraHref, publishedEras, salvationHistoryTopics, storyTopics } from "@/content/salvation-history";
 import { cite, commonArguments, getCategory, getTopic, massNeighbors, massSections, resourcesFor, topics, topicsFor } from "@/content";
 
 export const dynamicParams = false; // Unknown topics are a 404.
@@ -143,6 +143,17 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
           <CardLink href={SH_HREF} eyebrow="Salvation History" title="The story of salvation, era by era" description="The whole story of the Bible, from Creation to the new creation, told in twelve eras." />
         </div>
       )}
+
+      {storyTopics[topic.slug] && (() => {
+        const { era: n, section } = storyTopics[topic.slug];
+        const era = publishedEras.find((e) => e.number === n)!;
+        const s = era.sections.find((x) => x.id === section)!;
+        return (
+          <div className="mt-6">
+            <CardLink href={`${eraHref(era)}#${section}`} eyebrow="Read it in the story" title={`Era ${era.number}: ${era.title}`} description={`“${s.title}”, in the story of salvation told era by era.`} />
+          </div>
+        );
+      })()}
 
       {devotionTopics.includes(topic.slug) && (
         <div className="mt-6">

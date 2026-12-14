@@ -24,7 +24,7 @@ import { ociaGroups } from "./journey";
 import { prayerCollections, prayerHref, prayers } from "./prayers";
 import { foundationsUnits } from "./learning";
 import { lessonSequence, publishedSubjects, studiesSubjects } from "./studies";
-import { eraHref, eras, overview as shOverview, publishedEras, SH_HREF } from "./salvation-history";
+import { eraHref, eraSearchTerms, eras, overview as shOverview, publishedEras, SH_HREF } from "./salvation-history";
 import type { Topic } from "./types";
 
 const firstSentence = (text = "") => text.match(/^.*?[.?!](\s|$)/)?.[0].trim() ?? text;
@@ -350,6 +350,7 @@ export function searchEntries(): SearchEntry[] {
       description: era.description,
       fields: [
         [era.title, WEIGHT.keyword],
+        [eraSearchTerms[era.number] ?? "", WEIGHT.keyword],
         [`${era.told}; ${era.people.map((p) => p.name).join("; ")}`, WEIGHT.context],
         [era.sections.map((s) => s.title).join("; "), WEIGHT.context],
         [era.description, WEIGHT.summary],

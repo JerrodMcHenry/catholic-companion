@@ -2130,7 +2130,7 @@ export const eras: Era[] = [
         { href: "/topic/catholic-bible-books#what-catholics-believe", label: "The Catholic Bible's books" },
       ],
       lessons: ["church-and-jewish-people"],
-      resources: ["st-yale-ot-19", "st-yale-ot-20", "yale-rlst145-lecture-22", "yale-rlst145-lecture-23", "bibleodyssey-pearce-babylonian-accounts", "bibleodyssey-becking-exile", "bibleodyssey-darby-jerusalem", "bibleodyssey-eskenazi-temple", "bibleodyssey-spigel-synagogues", "bibleodyssey-klein-new-covenant", "bibleodyssey-harrington-new-covenant-nt", "bibleodyssey-fried-cyrus", "bibleodyssey-silverman-persian-period", "bibleodyssey-southwood-intermarriage", "nabre-intro-daniel", "nabre-intro-tobit", "st-bible-jeremiah-31", "pbc-inspiration-truth-2014", "pbc-jewish-people-2001", "nostra-aetate", "sefaria-rashi-isaiah-53", "sefaria-megillah-29a", "sefaria-mishnah-taanit-4-6", "sefaria-sanhedrin-92b", "sefaria-bava-kamma-82a", "sefaria-bava-batra-14b"],
+      resources: ["st-yale-ot-19", "st-yale-ot-20", "ce-tenebrae", "yale-rlst145-lecture-22", "yale-rlst145-lecture-23", "bibleodyssey-pearce-babylonian-accounts", "bibleodyssey-becking-exile", "bibleodyssey-darby-jerusalem", "bibleodyssey-eskenazi-temple", "bibleodyssey-spigel-synagogues", "bibleodyssey-klein-new-covenant", "bibleodyssey-harrington-new-covenant-nt", "bibleodyssey-fried-cyrus", "bibleodyssey-silverman-persian-period", "bibleodyssey-southwood-intermarriage", "nabre-intro-daniel", "nabre-intro-tobit", "st-bible-jeremiah-31", "pbc-inspiration-truth-2014", "pbc-jewish-people-2001", "nostra-aetate", "sefaria-rashi-isaiah-53", "sefaria-megillah-29a", "sefaria-mishnah-taanit-4-6", "sefaria-sanhedrin-92b", "sefaria-bava-kamma-82a", "sefaria-bava-batra-14b"],
     },
   },
   {
@@ -2280,7 +2280,7 @@ export const eras: Era[] = [
           "2 Maccabees tells the stories of those who died rather than break the covenant. Eleazar, an old scribe of ninety, refuses to eat pork or even to pretend to eat it, so as not to set a bad example to the young, and dies for it (2 Maccabees 6:18–31). Seven brothers and their mother are arrested and ordered to eat forbidden food. One after another the brothers refuse and are killed, each declaring his faith in God, and their mother encourages them before she too dies (2 Maccabees 7). The account is told here without its details. It is a story of faithfulness under persecution, not a call to seek suffering.",
           "What the brothers say is one of the clearest statements of the resurrection of the dead in the Old Testament. The second brother tells the king, in the words the Catechism quotes, “The King of the universe will raise us up to an everlasting renewal of life, because we have died for his laws” (2 Maccabees 7:9; CCC 992). The mother tells her youngest son that God, who made heaven and earth and everything in them out of nothing, and formed each child in the womb, will give back life and breath (2 Maccabees 7:22–23, 28; CCC 297). In their setting these are words of hope for those who keep the covenant to the end. Daniel expresses the same hope in the same crisis: “And many of them that sleep in the dust of the earth shall awake, some to everlasting life, and some to shame and everlasting contempt” (Daniel 12:2, King James Version). More: [Israel's hope of resurrection](/topic/resurrection#israels-hope-of-resurrection).",
           "Later in the book Judas and his men find, under the clothing of soldiers killed in battle, amulets taken from pagan idols, forbidden by the law. Judas and his men pray that the sin may be blotted out, and he takes up a collection and sends it to Jerusalem for a sin offering. The author praises him for thinking of the resurrection, for it would have been foolish to pray for the dead if they were not to rise again (2 Maccabees 12:38–46). In its own setting this is a story about the bond between the living and the dead and the hope of resurrection. The Church has long read it as a witness to the practice of praying for the dead, and cites it in teaching about purification after death (CCC 958; CCC 1032): “Therefore Judas Maccabeus made atonement for the dead, that they might be delivered from their sin” (2 Maccabees 12:46, as quoted in CCC 1032). More: [Praying for the dead](/topic/purgatory#praying-for-the-dead).",
-          "Jews and Christians alike have honored the Maccabean martyrs. Their stories were told and retold, and Christian writers set them beside the martyrs of the Church; the Roman calendar remembered the seven brothers and their mother for many centuries. The Church honors their faithfulness without making their suffering good in itself, and without treating persecution as anything other than a grave wrong done to them.",
+          "Jews and Christians alike have honored the Maccabean martyrs. Their stories were told and retold, and Christian writers set them beside the martyrs of the Church, and the Church has long honored them. The Church honors their faithfulness without making their suffering good in itself, and without treating persecution as anything other than a grave wrong done to them.",
         ],
         note: {
           title: "Reading the martyr stories with care",
@@ -2499,7 +2499,7 @@ export const eras: Era[] = [
         { href: "/topic/salvation-history#not-a-story-of-replacement", label: "Not a story of replacement" },
       ],
       lessons: ["church-and-jewish-people"],
-      resources: ["yale-rlst152-lecture-3", "yale-rlst152-lecture-4", "bibleodyssey-silverman-persian-period", "bibleodyssey-eastman-alexandria", "bibleodyssey-smith-septuagint", "bibleodyssey-thomas-septuagint-translation", "bibleodyssey-seeman-maccabees", "bibleodyssey-seeman-hanukkah", "bibleodyssey-janowitz-martyrdom", "bibleodyssey-macdonald-high-priest", "bibleodyssey-satlow-sadducees", "bibleodyssey-zangenberg-samaritans", "bibleodyssey-jensen-herod", "bibleodyssey-schiffman-second-temple", "bibleodyssey-mason-josephus", "bibleodyssey-levine-jewish-context", "bibleodyssey-spigel-synagogues", "bibleodyssey-bonesho-sabbath", "bibleodyssey-garroway-pharisees", "bibleodyssey-magness-qumran", "bibleodyssey-jassen-dss-community", "bibleodyssey-rogers-jewish-revolts", "nabre-intro-1-maccabees", "nabre-intro-sirach", "nabre-intro-wisdom", "nabre-intro-judith", "josephus-antiquities", "sefaria-shabbat-21b", "sefaria-avot-1", "video-akin-deuterocanon-canonized", "video-pitre-purgatory-bible", "pbc-jewish-people-2001"],
+      resources: ["yale-rlst152-lecture-3", "yale-rlst152-lecture-4", "bibleodyssey-silverman-persian-period", "bibleodyssey-eastman-alexandria", "bibleodyssey-smith-septuagint", "bibleodyssey-thomas-septuagint-translation", "bibleodyssey-seeman-maccabees", "bibleodyssey-seeman-hanukkah", "bibleodyssey-janowitz-martyrdom", "bibleodyssey-macdonald-high-priest", "wilson-coin-hyrcanus", "bibleodyssey-satlow-sadducees", "bibleodyssey-zangenberg-samaritans", "bibleodyssey-jensen-herod", "bibleodyssey-schiffman-second-temple", "bibleodyssey-mason-josephus", "bibleodyssey-levine-jewish-context", "bibleodyssey-spigel-synagogues", "bibleodyssey-bonesho-sabbath", "bibleodyssey-garroway-pharisees", "bibleodyssey-magness-qumran", "bibleodyssey-jassen-dss-community", "bibleodyssey-rogers-jewish-revolts", "nabre-intro-1-maccabees", "nabre-intro-sirach", "nabre-intro-wisdom", "nabre-intro-judith", "josephus-antiquities", "sefaria-shabbat-21b", "sefaria-avot-1", "video-akin-deuterocanon-canonized", "video-pitre-purgatory-bible", "pbc-jewish-people-2001"],
     },
   },
   {
@@ -2851,7 +2851,7 @@ export const eras: Era[] = [
         { href: "/topic/ascension#preparing-for-pentecost", label: "Preparing for Pentecost" },
       ],
       lessons: ["church-and-jewish-people", "eucharistic-sacrifice", "new-law-of-the-gospel"],
-      resources: ["st-yale-nt-5", "st-yale-nt-13", "bibleodyssey-levine-jewish-context", "bibleodyssey-strange-nazareth", "bibleodyssey-jensen-herod", "bibleodyssey-landau-magi", "bibleodyssey-charlesworth-john-qumran", "bibleodyssey-freyne-twelve", "bibleodyssey-swenson-mary-magdalene", "bibleodyssey-eberhart-last-supper", "bibleodyssey-meyers-passover", "benedict-holy-thursday-2007", "bibleodyssey-reinhartz-caiaphas", "bibleodyssey-carter-pilate", "bibleodyssey-powell-crucifixion-jews", "bibleodyssey-cook-crucifixion", "josephus-antiquities", "tacitus-annals-15", "nostra-aetate", "mjl-jews-and-jesus", "chabad-mt-kings-11", "video-barron-historical-jesus", "video-barron-kingdom-of-god", "video-ciy-233-beatitudes", "video-pitre-passover-last-supper", "video-barron-resurrection", "bk-ratzinger-jesus-nazareth", "bk-ratzinger-holy-week"],
+      resources: ["st-yale-nt-5", "st-yale-nt-13", "bibleodyssey-levine-jewish-context", "bibleodyssey-strange-nazareth", "bibleodyssey-jensen-herod", "bibleodyssey-landau-magi", "bibleodyssey-charlesworth-john-qumran", "bibleodyssey-freyne-twelve", "bibleodyssey-swenson-mary-magdalene", "holy-see-mary-magdalene-2016", "bibleodyssey-eberhart-last-supper", "bibleodyssey-meyers-passover", "benedict-holy-thursday-2007", "bibleodyssey-reinhartz-caiaphas", "bibleodyssey-carter-pilate", "bibleodyssey-powell-crucifixion-jews", "bibleodyssey-cook-crucifixion", "josephus-antiquities", "tacitus-annals-15", "nostra-aetate", "mjl-jews-and-jesus", "chabad-mt-kings-11", "video-barron-historical-jesus", "video-barron-kingdom-of-god", "video-ciy-233-beatitudes", "video-pitre-passover-last-supper", "video-barron-resurrection", "bk-ratzinger-jesus-nazareth", "bk-ratzinger-holy-week"],
     },
   },
   {
@@ -2989,7 +2989,7 @@ export const eras: Era[] = [
         note: {
           title: "Two men named James, and the name Christian",
           paragraphs: [
-            "The New Testament names several men called James. James the son of Zebedee, brother of John, one of the Twelve, is killed by Herod Agrippa I, who ruled Judea from AD 41 to 44 (Acts 12:2). Another James, called “the brother of the Lord” (Galatians 1:19), leads the church in Jerusalem in later chapters of Acts (Acts 15:13; 21:18), and Paul counts him among the “pillars” (Galatians 2:9). The Jewish historian Josephus records his death at the hands of a high priest, about AD 62 (Antiquities 20.200). Catholics understand “brother” here as a relative, in the broader sense the word had; see [the brothers and sisters of Jesus](/topic/perpetual-virginity#the-brothers-and-sisters-of-jesus).",
+            "The New Testament names several men called James. James the son of Zebedee, brother of John, one of the Twelve, is killed by Herod Agrippa I, who ruled all Judea from about AD 41 to 44 (Acts 12:2; Josephus, Antiquities 19.5.1; 19.8.2). Another James, called “the brother of the Lord” (Galatians 1:19), leads the church in Jerusalem in later chapters of Acts (Acts 15:13; 21:18), and Paul counts him among the “pillars” (Galatians 2:9). The Jewish historian Josephus records his death at the hands of a high priest, about AD 62 (Antiquities 20.200). Catholics understand “brother” here as a relative, in the broader sense the word had; see [the brothers and sisters of Jesus](/topic/perpetual-virginity#the-brothers-and-sisters-of-jesus).",
             "The name Christian appears only three times in the New Testament (Acts 11:26; 26:28; 1 Peter 4:16) and came into common use only gradually. For a long time the followers of Jesus called themselves disciples, believers, brothers and sisters, saints, or followers of “the Way” (Acts 9:2), and many of them were Jews who saw no contradiction between their faith in Jesus and their Jewish life (Paula Fredriksen, below).",
           ],
         },
@@ -3034,7 +3034,7 @@ export const eras: Era[] = [
         title: "Paul's co-workers, women and men",
         paragraphs: [
           "Paul never works alone. Acts and the letters name dozens of companions. Barnabas, who first trusted him, travels with him until they part over whether to take John Mark again, after Mark had left them on the first journey; Barnabas takes Mark to Cyprus and Paul takes Silas (Acts 15:36–41). Later letters speak warmly of Mark (Colossians 4:10; 2 Timothy 4:11). Timothy is so close to Paul that Paul calls him his son in the faith and sends him to the churches in his place (Philippians 2:19–22); Titus, a Gentile, goes with him to Jerusalem and is later sent to Corinth to mend a strained relationship (Galatians 2:1–3; 2 Corinthians 7:6–7; 8:16–17).",
-          "Prisca, also called Priscilla, and her husband Aquila are Jews who have had to leave Rome when the emperor Claudius ordered Jews out of the city. Paul meets them in Corinth: “And because he was of the same craft, he abode with them, and wrought: for by their occupation they were tentmakers” (Acts 18:3, King James Version). They travel with him to Ephesus, where a church meets in their house, and they take aside Apollos, a learned Jew of Alexandria and a powerful preacher, to explain the way of God to him more accurately (Acts 18:24–28; 1 Corinthians 16:19). Prisca is often named before her husband, which may mean she was the more prominent of the two (Romans 16:3).",
+          "Prisca, also called Priscilla, and her husband Aquila are Jews who have had to leave Rome when the emperor Claudius ordered Jews out of the city (Acts 18:2). Paul meets them in Corinth: “And because he was of the same craft, he abode with them, and wrought: for by their occupation they were tentmakers” (Acts 18:3, King James Version). They travel with him to Ephesus, where a church meets in their house, and they take aside Apollos, a learned Jew of Alexandria and a powerful preacher, to explain the way of God to him more accurately (Acts 18:24–28; 1 Corinthians 16:19). Prisca is often named before her husband, which may mean she was the more prominent of the two (Romans 16:3).",
           "Paul's letters name women among his fellow workers. “I commend unto you Phebe our sister, which is a servant of the church which is at Cenchrea” (Romans 16:1, King James Version): the Greek word is diakonos, and Paul also calls her a patron or benefactor of many, including himself; she probably carried the letter to Rome. He greets Mary, Tryphaena, Tryphosa and Persis, who have worked hard in the Lord, and two people he calls his kinsfolk and fellow prisoners: “Salute Andronicus and Junia, my kinsmen, and my fellow-prisoners, who are of note among the apostles, who also were in Christ before me” (Romans 16:7, King James Version). At Philippi he begs Euodia and Syntyche, who have struggled beside him in the gospel, to agree in the Lord (Philippians 4:2–3).",
           "These women and men are not on the edges of the story. Pope Benedict XVI, speaking of the women of the early Church, said that their witness cannot be forgotten (Benedict XVI, below). The Church's teaching on the offices of ministry is not settled by these greetings, and the next note says what they can and cannot show.",
         ],
@@ -3450,7 +3450,7 @@ export const eras: Era[] = [
         { href: "/topic/salvation-history#the-end-of-the-story", label: "The end of the story" },
       ],
       lessons: ["death-judgment-and-heaven", "purgatory-hell-and-hope", "resurrection-and-new-creation", "typology", "christian-and-jewish-readings"],
-      resources: ["bibleodyssey-hidalgo-apocalypse", "bibleodyssey-boxall-patmos", "bibleodyssey-frankfurter-seven-cities", "bibleodyssey-desilva-beast", "bibleodyssey-denzey-lewis-rome", "bibleodyssey-ditommaso-apocalyptic", "bibleodyssey-davies-antichrist", "bibleodyssey-huber-millennium", "bibleodyssey-mcgrath-which-john", "bibleodyssey-hultin-2-peter", "b16-audience-john-seer", "b16-audience-paul-eschatology", "st-b16-resurrection-paul", "irenaeus-against-heresies-5-30", "augustine-city-of-god-20", "augustine-city-of-god-22", "spe-salvi", "lumen-gentium", "dei-verbum", "nostra-aetate", "book-lambs-supper"],
+      resources: ["bibleodyssey-hidalgo-apocalypse", "bibleodyssey-boxall-patmos", "bibleodyssey-frankfurter-seven-cities", "bibleodyssey-desilva-beast", "bibleodyssey-denzey-lewis-rome", "bibleodyssey-ditommaso-apocalyptic", "bibleodyssey-davies-antichrist", "bibleodyssey-huber-millennium", "bibleodyssey-mcgrath-which-john", "bibleodyssey-hultin-2-peter", "b16-audience-john-seer", "b16-audience-paul-eschatology", "st-b16-resurrection-paul", "irenaeus-against-heresies-5-30", "augustine-city-of-god-20", "augustine-city-of-god-22", "spe-salvi", "chabad-thirteen-principles", "mjl-amidah", "lumen-gentium", "dei-verbum", "nostra-aetate", "book-lambs-supper"],
     },
   },
 ];
@@ -3463,10 +3463,46 @@ export const covenantThread: { title: string; passage: string; text: string; era
   { title: "David", passage: "2 Samuel 7; Psalm 89", era: 6, section: "the-promise-to-david", text: "God promises David a lasting royal house. 2 Samuel 7 does not use the word “covenant”; Psalm 89 and 2 Samuel 23:5 do." },
   { title: "A new covenant promised", passage: "Jeremiah 31:31–34", era: 8, section: "a-new-covenant", text: "Through the prophets God promises a new covenant, written on the heart." },
   { title: "The New Covenant in Christ", passage: "Luke 22:20; 1 Corinthians 11:25", era: 10, section: "the-last-supper", text: "At the Last Supper Jesus calls the cup the new covenant in his blood." },
+  { title: "God with his people for ever", passage: "Revelation 21:1–4", era: 12, section: "the-new-jerusalem", text: "In John's vision of the end, “the tabernacle of God is with men, and he will dwell with them, and they shall be his people” (Revelation 21:3, King James Version). The verse does not use the word “covenant”, but it echoes the covenant promise of Leviticus 26:12 and Ezekiel 37:27, and Christians read it as the fulfillment of all the covenants. The city bears the names of the twelve tribes of Israel and of the twelve apostles (Revelation 21:12–14), and God's covenant with Israel has never been revoked (Romans 11:29; CCC 121)." },
 ];
 
 export const covenantNote =
   "These are the covenants Scripture itself names. Some Christian writers also speak of a covenant with creation or with Adam, and some count the covenants in numbered schemes. Genesis 1–3 does not use the word “covenant”, and Hosea 6:7, sometimes cited, is uncertain: some translations read “like Adam”, while the King James Version reads “like men”. Such schemes are theological frameworks, helpful in their place, not Church doctrine.";
+
+/** Two more threads on the overview (NE4A A7), each following one promise through the eras. Every stop links a published
+ * section that tells its passage; each thread's note says what is explicit in Scripture and what is Christian reading. */
+export type ThreadStop = { title: string; passage: string; text: string; era: number; section: string };
+export const threads: { id: string; title: string; intro: string; stops: ThreadStop[]; note: string }[] = [
+  {
+    id: "presence",
+    title: "The thread of God's presence",
+    intro: "From the tent in the wilderness to the city at the end, Scripture tells of a God who chooses to live among his people.",
+    stops: [
+      { title: "The Tabernacle", passage: "Exodus 25:8; 40:34–35", era: 4, section: "the-tabernacle", text: "God tells Moses, “let them make me a sanctuary; that I may dwell among them” (Exodus 25:8, King James Version). When the tent is finished, a cloud covers it and the glory of the LORD fills it (Exodus 40:34–35)." },
+      { title: "The Temple", passage: "1 Kings 8:10–11, 27", era: 6, section: "the-temple", text: "When Solomon's Temple is dedicated, the cloud fills the house, “for the glory of the LORD had filled the house of the LORD” (1 Kings 8:11, King James Version). Solomon knows that heaven itself cannot contain God, still less a house (1 Kings 8:27)." },
+      { title: "The glory among the exiles", passage: "Ezekiel 1; 8–11; 43:1–5", era: 8, section: "ezekiel", text: "In Babylon, far from Jerusalem, Ezekiel sees the glory of the LORD. He sees it leave the Temple before the city falls, and return to a renewed Temple in his last vision." },
+      { title: "The Word made flesh", passage: "John 1:14", era: 10, section: "israels-story-fulfilled-in-christ", text: "“And the Word was made flesh, and dwelt among us” (John 1:14, King James Version). The Greek verb for “dwelt” is related to the word for a tent, and many readers hear the Tabernacle in it; John does not draw the link in so many words." },
+      { title: "The Spirit poured out", passage: "Acts 2:1–4; 1 Corinthians 3:16", era: 11, section: "pentecost", text: "At Pentecost the Spirit comes upon the disciples (Acts 2:1–4). Paul later asks a Christian community, “Know ye not that ye are the temple of God, and that the Spirit of God dwelleth in you?” (1 Corinthians 3:16, King James Version). Reading the two passages together is a Christian synthesis; each speaks in its own setting." },
+      { title: "The new Jerusalem", passage: "Revelation 21:3, 22", era: 12, section: "the-new-jerusalem", text: "“Behold, the tabernacle of God is with men, and he will dwell with them” (Revelation 21:3, King James Version). In the new Jerusalem there is no temple, for God and the Lamb are its temple (Revelation 21:22)." },
+    ],
+    note: "The Tabernacle, the Temple, Ezekiel and Revelation speak explicitly of God dwelling with his people or of his glory. Christians read the whole line as leading to Christ and to the new creation; that is a reading of Scripture as a whole, not a claim each passage makes. It does not mean that God left Israel: “the gifts and calling of God are without repentance” (Romans 11:29, King James Version), and the Old Covenant has never been revoked (CCC 121).",
+  },
+  {
+    id: "king-and-messiah",
+    title: "The thread of the King and the Messiah",
+    intro: "God promises David a lasting throne. The prophets carry the hope forward, and the New Testament proclaims Jesus as the Son of David.",
+    stops: [
+      { title: "The promise to David", passage: "2 Samuel 7:12–16", era: 6, section: "the-promise-to-david", text: "God promises David a son whose kingdom will last: “thy throne shall be established for ever” (2 Samuel 7:16, King James Version)." },
+      { title: "A child on David's throne", passage: "Isaiah 9:6–7; 11:1", era: 7, section: "immanuel", text: "Isaiah promises a child whose peace will have no end, “upon the throne of David” (Isaiah 9:7, King James Version), and a shoot from the roots of Jesse, David's father (Isaiah 11:1)." },
+      { title: "Hopes for a Messiah", passage: "Luke 2:25", era: 9, section: "hopes-for-a-messiah", text: "By the time of Jesus, Jewish hopes took many forms: a king of David's line, a priestly Messiah, a prophet like Moses, or simply the reign of God. Some looked for no Messiah at all. Simeon is remembered as one who waited “for the consolation of Israel” (Luke 2:25, King James Version)." },
+      { title: "The throne of his father David", passage: "Luke 1:32–33", era: 10, section: "the-annunciation", text: "Gabriel tells Mary that God will give her son “the throne of his father David” (Luke 1:32, King James Version), and that of his kingdom there will be no end (Luke 1:33)." },
+      { title: "“The King of the Jews”", passage: "Matthew 27:37; John 19:19", era: 10, section: "the-crucifixion", text: "Over the cross the charge is written: “THIS IS JESUS THE KING OF THE JEWS” (Matthew 27:37, King James Version). Christians read the mocking title as true in a way its authors did not intend." },
+      { title: "Lord and Christ", passage: "Acts 2:29–36", era: 11, section: "peters-preaching", text: "At Pentecost Peter recalls God's oath to David and proclaims that God has made Jesus “both Lord and Christ” (Acts 2:36, King James Version)." },
+      { title: "The Lion of Judah, the Root of David", passage: "Revelation 5:5–6", era: 12, section: "the-lamb-and-the-throne", text: "In John's vision the one who can open the scroll is “the Lion of the tribe of Juda, the Root of David” (Revelation 5:5, King James Version); when John looks, he sees a Lamb that had been slain." },
+    ],
+    note: "Christians confess Jesus as the Messiah of David's line, as the New Testament stops say explicitly. Jewish hopes for the Messiah have their own history and their own integrity, and Jews and Christians both still look to the future, though in different ways (CCC 840). Nothing in this thread says that Jewish hope was mistaken.",
+  },
+];
 
 /** Prose without its inline link markup ([text](/path) becomes text), for search and descriptions. */
 export const plainText = (text: string) => text.replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, "$1");
@@ -3483,3 +3519,35 @@ export function eraNeighbors(era: PublishedEra) {
 
 /** Topic pages that offer a link to the journey (approved A1 entry point: the existing salvation-history topic). */
 export const salvationHistoryTopics = ["salvation-history"];
+
+/** Extra search terms per era (NE4A A7): book names, places and periods the era tells, indexed at keyword weight so
+ * that doctrinal questions still open their topics first. Kept apart from the approved era data. Era 12's terms let an
+ * anxious searcher find its careful treatment of the antichrist, the thousand years and 666; "rapture" is left out. */
+export const eraSearchTerms: Record<number, string> = {
+  1: "Genesis; Garden of Eden; the Flood; Cain and Abel",
+  2: "Genesis; Abrahamic covenant; covenant with Abraham",
+  3: "Exodus; Moses; Pharaoh; ten plagues",
+  4: "Exodus; Leviticus; Numbers; Deuteronomy; Shema; Law of Moses; Torah; Aaron",
+  5: "Joshua; Judges; Ruth; conquest of Canaan",
+  6: "1 Samuel; 2 Samuel; Psalms; Psalter; monarchy; Proverbs; Ecclesiastes; Song of Songs",
+  7: "1 Kings; 2 Kings; Isaiah; northern kingdom; Assyria",
+  8: "Jeremiah; Ezekiel; Daniel; Babylon; Babylonian captivity; Persian period",
+  9: "Hellenistic period; intertestamental period; between the Testaments; Septuagint; Roman rule; Judaism in the time of Jesus",
+  10: "life of Jesus; Gospels; Passion; Holy Week; ministry of Jesus",
+  11: "Acts; Book of Acts; Acts of the Apostles; Paul; Saint Paul; apostle Paul; conversion of Paul; missionary journeys; Antioch; Gentiles; circumcision; letters of Paul; epistles",
+  12: "Revelation; Apocalypse; end of the world; last things; seven churches; new Jerusalem; new creation; resurrection of the dead; heaven; purgatory; antichrist; millennium; thousand years; 666",
+};
+
+/** Topic pages that link to the era section where their subject is told (NE4A A7). A topic is listed only if an era
+ * section narrates its subject; pastoral and crisis-adjacent topics, and the last things, are deliberately left out. */
+export const storyTopics: Record<string, { era: number; section: string }> = {
+  "original-sin": { era: 1, section: "the-fall" },
+  "mass-in-scripture": { era: 3, section: "the-passover" },
+  "ten-commandments": { era: 4, section: "the-ten-commandments" },
+  "what-is-the-bible": { era: 9, section: "the-scriptures-in-greek" },
+  ascension: { era: 10, section: "the-ascension" },
+  pentecost: { era: 11, section: "pentecost" },
+  "peter-the-rock": { era: 11, section: "peter-among-the-apostles" },
+  "stephen-first-martyr": { era: 11, section: "the-seven-and-stephen" },
+  "early-church": { era: 11, section: "the-first-community" },
+};

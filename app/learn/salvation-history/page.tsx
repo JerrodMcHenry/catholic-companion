@@ -2,7 +2,37 @@ import type { Metadata } from "next";
 import { BackLink, CardLink, SectionTitle, TopicList } from "@/components/cards";
 import { SaveButton } from "@/components/save-button";
 import { topicsFor } from "@/content";
-import { covenantNote, covenantThread, eraHref, eras, overview } from "@/content/salvation-history";
+import { covenantNote, covenantThread, eraHref, eras, overview, threads } from "@/content/salvation-history";
+
+type Stop = { title: string; passage: string; text: string; era: number; section?: string };
+
+// One stop of a thread: the passage, its short text, and a link to the era section that tells it.
+function StopList({ stops }: { stops: Stop[] }) {
+  return (
+    <ol className="space-y-3">
+      {stops.map((c) => {
+        const era = eras.find((e) => e.number === c.era)!;
+        return (
+          <li key={c.title} className="rounded-xl border border-line bg-card px-4 py-3 sm:px-5">
+            <span className="block font-medium text-ink">
+              {c.title} <span className="font-normal text-ink-soft">({c.passage})</span>
+            </span>
+            <span className="mt-0.5 block leading-relaxed text-ink-soft">{c.text}</span>
+            <span className="mt-1 block text-base text-ink-soft">
+              {era.status === "published" && c.section ? (
+                <a href={`${eraHref(era)}#${c.section}`} className="inline-flex min-h-11 items-center font-medium text-accent underline">
+                  Read it in Era {era.number}: {era.title}
+                </a>
+              ) : (
+                <>Era {era.number}: {era.title} (in preparation)</>
+              )}
+            </span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
 
 export const metadata: Metadata = { title: overview.title, description: overview.short };
 
@@ -67,30 +97,18 @@ export default function SalvationHistoryPage() {
           A covenant is a solemn bond that makes a family relationship: God binds himself to his people and they to him.
           Again and again, the story turns on one.
         </p>
-        <ol className="space-y-3">
-          {covenantThread.map((c) => {
-            const era = eras.find((e) => e.number === c.era)!;
-            return (
-              <li key={c.title} className="rounded-xl border border-line bg-card px-4 py-3 sm:px-5">
-                <span className="block font-medium text-ink">
-                  {c.title} <span className="font-normal text-ink-soft">({c.passage})</span>
-                </span>
-                <span className="mt-0.5 block leading-relaxed text-ink-soft">{c.text}</span>
-                <span className="mt-1 block text-base text-ink-soft">
-                  {era.status === "published" && c.section ? (
-                    <a href={`${eraHref(era)}#${c.section}`} className="inline-flex min-h-11 items-center font-medium text-accent underline">
-                      Read it in Era {era.number}: {era.title}
-                    </a>
-                  ) : (
-                    <>Era {era.number}: {era.title} (in preparation)</>
-                  )}
-                </span>
-              </li>
-            );
-          })}
-        </ol>
+        <StopList stops={covenantThread} />
         <p className="mt-4 text-base leading-relaxed text-ink-soft">{covenantNote}</p>
       </section>
+
+      {threads.map((t) => (
+        <section key={t.id} aria-labelledby={`${t.id}-title`} id={t.id} className="mt-10 scroll-mt-6">
+          <SectionTitle id={`${t.id}-title`}>{t.title}</SectionTitle>
+          <p className="-mt-2 mb-4 leading-relaxed text-ink-soft">{t.intro}</p>
+          <StopList stops={t.stops} />
+          <p className="mt-4 text-base leading-relaxed text-ink-soft">{t.note}</p>
+        </section>
+      ))}
 
       <section aria-labelledby="related-title" className="mt-10">
         <SectionTitle id="related-title">Related questions in Catholic Companion</SectionTitle>

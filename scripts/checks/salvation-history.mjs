@@ -26,6 +26,26 @@ ok(JSON.stringify(SH.eras.map((e) => e.title)) === JSON.stringify(TITLES), "the 
 ok(SH.eras.every((e, i) => e.number === i + 1), "eras are numbered 1–12");
 ok(new Set(SH.eras.map((e) => e.slug)).size === 12 && SH.eras.every((e) => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(e.slug)), "era slugs are unique and URL-safe");
 ok(JSON.stringify(SH.publishedEras.map((e) => e.slug)) === JSON.stringify(["in-the-beginning", "abraham-and-the-patriarchs", "passover-and-the-exodus", "sinai", "the-promised-land-and-the-judges", "david-and-the-kingdom", "the-divided-kingdom-and-the-prophets", "exile-and-restoration", "the-second-temple-world", "jesus-christ-and-the-new-covenant", "pentecost-and-the-apostolic-church", "the-fulfillment-of-gods-plan"]), "Batches A1–A6 publish all twelve eras");
+// NE4A A7 source corrections (approved by the owner, 2026-12-14): the only changes allowed to the approved eras since their
+// snapshots. Each is applied to the snapshot before comparing, so any other change still fails.
+const CORRECTIONS = {
+  "exile-and-restoration": [[`"st-yale-ot-19","st-yale-ot-20",`, `"st-yale-ot-19","st-yale-ot-20","ce-tenebrae",`]],
+  "the-second-temple-world": [
+    ["Christian writers set them beside the martyrs of the Church; the Roman calendar remembered the seven brothers and their mother for many centuries.", "Christian writers set them beside the martyrs of the Church, and the Church has long honored them."],
+    [`"bibleodyssey-macdonald-high-priest",`, `"bibleodyssey-macdonald-high-priest","wilson-coin-hyrcanus",`],
+  ],
+  "jesus-christ-and-the-new-covenant": [[`"bibleodyssey-swenson-mary-magdalene",`, `"bibleodyssey-swenson-mary-magdalene","holy-see-mary-magdalene-2016",`]],
+  "pentecost-and-the-apostolic-church": [
+    ["Herod Agrippa I, who ruled Judea from AD 41 to 44 (Acts 12:2).", "Herod Agrippa I, who ruled all Judea from about AD 41 to 44 (Acts 12:2; Josephus, Antiquities 19.5.1; 19.8.2)."],
+    ["ordered Jews out of the city.", "ordered Jews out of the city (Acts 18:2)."],
+  ],
+  "the-fulfillment-of-gods-plan": [[`"augustine-city-of-god-22","spe-salvi",`, `"augustine-city-of-god-22","spe-salvi","chabad-thirteen-principles","mjl-amidah",`]],
+};
+const corrected = (e) => {
+  let s = JSON.stringify(e);
+  for (const [from, to] of CORRECTIONS[e.slug] ?? []) { ok(s.split(from).length === 2, `${e.slug}: the correction "${from.slice(0, 40)}…" applies exactly once`); s = s.replace(from, to); }
+  return s;
+};
 // The approved A1 eras stay exactly as approved (docs/evidence/salvation-history-a1-snapshot.json, from commit 5e860ff).
 const snap = JSON.parse(read("docs/evidence/salvation-history-a1-snapshot.json"));
 for (const [i, e] of snap.eras.entries()) ok(JSON.stringify(SH.publishedEras[i]) === JSON.stringify(e), `${e.slug}: unchanged since its approval in Batch A1`);
@@ -40,15 +60,15 @@ for (const e of snap3.eras) ok(JSON.stringify(SH.findEra(e.slug)) === JSON.strin
 // The approved A4 eras stay exactly as approved (docs/evidence/salvation-history-a4-snapshot.json, from commit 584e015).
 const snap4 = JSON.parse(read("docs/evidence/salvation-history-a4-snapshot.json"));
 ok(JSON.stringify(snap4.eras.map((e) => e.slug)) === JSON.stringify(["the-divided-kingdom-and-the-prophets", "exile-and-restoration"]), "the A4 snapshot holds eras 7 and 8");
-for (const e of snap4.eras) ok(JSON.stringify(SH.findEra(e.slug)) === JSON.stringify(e), `${e.slug}: unchanged since its approval in Batch A4`);
+for (const e of snap4.eras) ok(JSON.stringify(SH.findEra(e.slug)) === corrected(e), `${e.slug}: unchanged since its approval in Batch A4 (except the approved A7 source corrections)`);
 // The approved A5 eras stay exactly as approved (docs/evidence/salvation-history-a5-snapshot.json, from commit be6f58e).
 const snap5 = JSON.parse(read("docs/evidence/salvation-history-a5-snapshot.json"));
 ok(JSON.stringify(snap5.eras.map((e) => e.slug)) === JSON.stringify(["the-second-temple-world", "jesus-christ-and-the-new-covenant"]), "the A5 snapshot holds eras 9 and 10");
-for (const e of snap5.eras) ok(JSON.stringify(SH.findEra(e.slug)) === JSON.stringify(e), `${e.slug}: unchanged since its approval in Batch A5`);
+for (const e of snap5.eras) ok(JSON.stringify(SH.findEra(e.slug)) === corrected(e), `${e.slug}: unchanged since its approval in Batch A5 (except the approved A7 source corrections)`);
 // The approved A6 eras stay exactly as approved (docs/evidence/salvation-history-a6-snapshot.json, from commit fb7a358).
 const snap6 = JSON.parse(read("docs/evidence/salvation-history-a6-snapshot.json"));
 ok(JSON.stringify(snap6.eras.map((e) => e.slug)) === JSON.stringify(["pentecost-and-the-apostolic-church", "the-fulfillment-of-gods-plan"]), "the A6 snapshot holds eras 11 and 12");
-for (const e of snap6.eras) ok(JSON.stringify(SH.findEra(e.slug)) === JSON.stringify(e), `${e.slug}: unchanged since its approval in Batch A6`);
+for (const e of snap6.eras) ok(JSON.stringify(SH.findEra(e.slug)) === corrected(e), `${e.slug}: unchanged since its approval in Batch A6 (except the approved A7 source corrections)`);
 const future = SH.eras.filter((e) => e.status === "future");
 ok(future.length === 0, "A6: with all twelve eras published, no future-era placeholder remains");
 ok(future.every((e) => Object.keys(e).sort().join() === "number,short,slug,status,title"), "future eras carry only a title and one line (no empty pages)");
@@ -105,6 +125,31 @@ for (const c of SH.covenantThread) {
   const era = SH.eras.find((e) => e.number === c.era);
   ok(era && (c.section ? era.status === "published" && era.sections.some((s) => s.id === c.section) : true), `covenant thread: ${c.title} links only a published section`);
 }
+
+// NE4A A7 integration: the Revelation 21:3 stop, two more threads, story back-links from nine topics, search terms.
+const COVENANT_A6 = ["Noah", "Abraham", "Sinai", "David", "A new covenant promised", "The New Covenant in Christ"];
+ok(JSON.stringify(SH.covenantThread.slice(0, 6).map((c) => c.title)) === JSON.stringify(COVENANT_A6) && SH.covenantThread.length === 7, "covenant thread: the six earlier stops, then one more");
+const last = SH.covenantThread[6];
+ok(last.era === 12 && last.section === "the-new-jerusalem" && JSON.stringify(SH.findEra("the-fulfillment-of-gods-plan").sections.find((s) => s.id === "the-new-jerusalem")).includes("Revelation 21:3"), "covenant thread: the last stop links the new Jerusalem, which quotes Revelation 21:3");
+ok(/does not use the word “covenant”/.test(last.text) && /never been revoked/.test(last.text) && /King James Version/.test(last.text), "covenant thread: the last stop says the verse does not use the word, keeps the non-replacement safeguard and labels its quotation");
+ok(JSON.stringify(SH.threads.map((x) => x.id)) === JSON.stringify(["presence", "king-and-messiah"]), "two more threads: God's presence, and the King and the Messiah");
+for (const th of SH.threads) {
+  for (const s of th.stops) {
+    const era = SH.publishedEras.find((e) => e.number === s.era);
+    ok(era?.sections.some((x) => x.id === s.section), `${th.id}: ${s.title} links a published section (${s.era}#${s.section})`);
+    ok(!/“/.test(s.text) || /King James Version/.test(s.text), `${th.id}: ${s.title} labels its quotation`);
+  }
+  ok(th.stops.every((s, i) => i === 0 || s.era >= th.stops[i - 1].era), `${th.id}: stops in the order of the story`);
+}
+ok(/never been revoked \(CCC 121\)/.test(SH.threads[0].note) && !/Shekhinah/i.test(JSON.stringify(SH.threads)), "presence thread: the non-replacement note, and no unsourced claim about the Shekhinah");
+ok(/CCC 840/.test(SH.threads[1].note) && /Nothing in this thread says that Jewish hope was mistaken/.test(SH.threads[1].note), "King and Messiah thread: Jewish hope kept intact (CCC 840)");
+const STORY = ["original-sin", "mass-in-scripture", "ten-commandments", "what-is-the-bible", "ascension", "pentecost", "peter-the-rock", "stephen-first-martyr", "early-church"];
+ok(JSON.stringify(Object.keys(SH.storyTopics).sort()) === JSON.stringify([...STORY].sort()), "story back-links: exactly the nine approved topics (no pastoral, crisis or last-things topics)");
+for (const [slug, { era: n, section }] of Object.entries(SH.storyTopics)) {
+  ok(C.topics.some((x) => x.slug === slug), `story back-link: topic ${slug} exists`);
+  ok(SH.publishedEras.find((e) => e.number === n)?.sections.some((s) => s.id === section), `story back-link: ${slug} → era ${n}#${section} exists`);
+}
+ok(Object.keys(SH.eraSearchTerms).length === 12 && !/rapture/i.test(Object.values(SH.eraSearchTerms).join(" ")), "search terms for every era, never “rapture”");
 
 // 4. Dating rules: no calendar dates and no age of the earth in the narrated eras. From Exodus on (A2), BC dates
 // appear only inside the boxed notes that weigh the historical evidence, never in the story or the "When" line.
@@ -324,6 +369,11 @@ for (const [q, href] of [["Acts of the Apostles", h11], ["Council of Jerusalem",
 const rank = (q, href) => search(si, q).findIndex((r) => r.entry.href === href);
 for (const [q, topic, href] of [["Pentecost", "/topic/pentecost", h11], ["Stephen", "/topic/stephen-first-martyr", h11], ["hell", "/topic/hell", h12], ["last judgment", "/topic/what-happens-when-we-die", h12]]) ok(rank(q, topic) >= 0 && rank(q, topic) < rank(q, href), `search "${q}": ${topic} ranks above the era`);
 for (const q of ["I am afraid of hell and want to die", "end it all"]) ok(!crisisResults(q, search(si, q)).some((r) => r.entry.href.startsWith(SH.SH_HREF)), `crisis search "${q}" offers no Salvation History page`);
+// A7 search terms: book, place and period queries find their era; doctrine still opens its topic first.
+for (const [q, href] of [["Moses", SH.eraHref(e3)], ["Book of Acts", h11], ["conversion of Paul", h11], ["Saint Paul", h11], ["Gentiles", h11], ["Persian period", SH.eraHref(e8)], ["Hellenistic", SH.eraHref(e9)], ["Leviticus", SH.eraHref(e4)], ["Shema", SH.eraHref(e4)], ["Psalms", SH.eraHref(e6)], ["new Jerusalem", h12], ["antichrist", h12], ["millennium", h12], ["666", h12]]) ok(top(q, 5).includes(href), `search "${q}" finds ${href} in the top 5 (${top(q, 5)})`);
+for (const [q, href] of [["Antioch", h11], ["Genesis", SH.eraHref(e1)], ["Isaiah", SH.eraHref(e7)], ["Jeremiah", SH.eraHref(e8)], ["Daniel", SH.eraHref(e8)], ["Revelation", h12], ["seven churches", h12], ["Paul", h11], ["heaven", h12], ["purgatory", h12]]) ok(top(q, 10).includes(href), `search "${q}" finds ${href} in the top 10 (${top(q, 10)})`);
+for (const [q, topic] of [["heaven", "/topic/heaven"], ["purgatory", "/topic/purgatory"], ["Holy Spirit", "/topic/who-is-the-holy-spirit"], ["Eucharist", "/topic/what-is-the-eucharist"], ["Trinity", "/topic/what-is-the-trinity"], ["Revelation", "/topic/divine-revelation"], ["Peter", "/topic/peter-the-rock"]]) ok(top(q, 1)[0] === topic, `search "${q}" still opens ${topic} first (${top(q, 1)})`);
+ok(!search(si, "rapture").some((r) => r.entry.href.startsWith(SH.SH_HREF)), "search \"rapture\" offers no era (the page does not discuss it)");
 for (const q of ["I want to kill myself", "I want to die", "my husband hits me", "suicide"]) ok(!crisisResults(q, search(si, q)).some((r) => r.entry.href.startsWith(SH.SH_HREF)), `crisis search "${q}" offers no Salvation History page`);
 
 // 8. Housekeeping (D12): the objection count on Learn is derived from the data.
@@ -389,6 +439,16 @@ else {
   }
   ok((pages.get("/learn") ?? "").includes(`href="${SH.SH_HREF}"`), "Learn links the overview");
   ok((pages.get("/topic/salvation-history") ?? "").includes(`href="${SH.SH_HREF}"`), "the salvation-history topic links the overview");
+  // A7: the overview's threads, the Home link and the story back-links.
+  for (const c of SH.covenantThread) ok(ov.includes(`href="${SH.eraHref(SH.publishedEras[c.era - 1])}#${c.section}"`), `overview: the covenant stop "${c.title}" links its section`);
+  for (const th of SH.threads) {
+    ok(ov.includes(`id="${th.id}"`), `overview: the ${th.id} thread is on the page`);
+    for (const s of th.stops) ok(ov.includes(`href="${SH.eraHref(SH.publishedEras[s.era - 1])}#${s.section}"`), `overview: ${th.id} stop "${s.title}" links its section`);
+  }
+  const home = pages.get("/index") ?? "";
+  ok(home.includes(`href="${SH.SH_HREF}"`) && home.includes("The Story of Salvation"), "Home: the Learn the Faith card links the overview");
+  for (const [slug, { era: n, section }] of Object.entries(SH.storyTopics)) ok((pages.get(`/topic/${slug}`) ?? "").includes(`href="${SH.eraHref(SH.publishedEras[n - 1])}#${section}"`), `/topic/${slug} links its era section`);
+  for (const slug of ["coping-with-grief", "catholic-funerals-and-grief", "trusting-god-when-anxious", "abuse-crisis", "heaven", "hell", "purgatory", "confession"]) ok(pages.has(`/topic/${slug}`) && !(pages.get(`/topic/${slug}`) ?? "").includes(">Read it in the story<"), `/topic/${slug} exists and has no story back-link`);
   // A2 (plan §10): Foundations unit 3 and the OCIA subject "Sacred Scripture" each link the overview once.
   const unit3 = (pages.get("/learn/foundations") ?? "").split('id="unit-3"')[1]?.split('id="unit-4"')[0] ?? "";
   ok(unit3.includes(`href="${SH.SH_HREF}"`), "Foundations unit 3 links the overview");

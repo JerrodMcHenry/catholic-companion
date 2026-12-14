@@ -2395,3 +2395,23 @@ are unchanged and open. New ids only: `#in-this-era`, `#sources`.
 `check:salvation-history` 2610 → 3183 (snapshot and built-page structure). `check:scripture` now joins Next.js's split
 inline data before scanning (a split URL had been read as a broken link). **D9:** the A6 evidence's chip counts are
 corrected (one too high). **Review item added:** 12.19 (286 items, 19 release blockers, none closed).
+
+## NE4A A7: Salvation History integration, sources and search (2026-12-14)
+
+- **Overview:** the covenant thread gains a seventh stop, Revelation 21:1–4 (Era 12, the new Jerusalem). The stop says
+  the verse does not use the word "covenant" and keeps the non-replacement safeguard. Two new threads: "God's presence"
+  (6 stops) and "the King and the Messiah" (7 stops). Every stop links the era section that tells it, and quotations
+  are from the KJV, labelled. The Shekhinah sentence proposed in the assessment was left out, because it had no source.
+- **Home:** the Learn the Faith card links "The Story of Salvation".
+- **Topics:** nine topics link to the era section that tells their subject. Pastoral, crisis-adjacent and last-things
+  topics are excluded.
+- **Sources:**
+  - Claudius cites Acts 18:2.
+  - Agrippa I is dated "about AD 41 to 44" from Josephus.
+  - The Maccabean martyrs' calendar claim is qualified to "the Church has long honored them".
+  - Four resources added: the Catholic Encyclopedia on Tenebrae, a Hasmonean coin of John Hyrcanus I, the 2016 Holy
+    See bulletin on Mary Magdalene, and My Jewish Learning on the Amidah. The existing Chabad Maimonides page is
+    attached to Era 12.
+- **Search:** per-era search terms (books, places, periods; Era 12's antichrist, millennium and 666), at keyword
+  weight. Doctrinal queries still open their topics first; crisis behaviour is unchanged.
+- **Review item added:** 2.43 (287 items, 19 release blockers, none closed).
