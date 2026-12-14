@@ -8942,6 +8942,7 @@ const general: Resource[] = [
     source: "Bishop Robert Barron, Word on Fire",
     url: "https://www.wordonfire.org/videos/sermons/",
     note: "Bishop Barron's weekly Sunday sermon. Some weeks repeat a sermon from an earlier year, so check that it matches this Sunday's Gospel.",
+    review: "supplementary",
   },
   {
     id: "catena-aurea-isidore",
@@ -9626,6 +9627,20 @@ const general: Resource[] = [
     note: "Finding the lies about God that lie behind our sins, and answering them with the truth.",
     review: "supplementary",
   },
+  // NE5 (2026-12-14): the Church year and saints with no recording. Title, channel (the publisher's own: Bishop Robert
+  // Barron UCcMjLgeWNwqL2LBGS-iPb1A; Ascension Presents UCVdGX3N-WIJ5nUvklBTNhAw; The Catechism in a Year
+  // UCy2TimXWYLGzUYhlJlmaCaQ), length and subject checked on the watch page. Content not reviewed.
+  { id: "video-barron-christmas-god-became-a-baby", type: "video", title: "God Became a Baby - Bishop Barron's Sunday Sermon", source: "Bishop Robert Barron", presenter: "Bishop Robert Barron", url: "https://www.youtube.com/watch?v=pP-u1VgVADQ", duration: "12 min", note: "A Christmas sermon on what it means that God came among us as a newborn child.", review: "supplementary", verified: "2026-12-14" },
+  { id: "video-ascension-real-meaning-christmas", type: "video", title: "The Real Meaning of Christmas", source: "Ascension Presents", presenter: "Jackie and Bobby Angel", url: "https://www.youtube.com/watch?v=hmdNRJYZGBo", duration: "6 min", note: "A short reflection on Christmas as the coming of Christ to save us.", review: "supplementary", verified: "2026-12-14" },
+  { id: "video-barron-epiphany-attentive", type: "video", title: "Be Attentive to Epiphanies - Bishop Barron's Sunday Sermon", source: "Bishop Robert Barron", presenter: "Bishop Robert Barron", url: "https://www.youtube.com/watch?v=OAYaf60pIUA", duration: "14 min", note: "A sermon for the Feast of the Epiphany on the Magi and what the feast reveals.", review: "supplementary", verified: "2026-12-14" },
+  { id: "video-barron-why-jesus-ascended", type: "video", title: "Why Did Jesus Ascend to Heaven? - Bishop Barron's Sunday Sermon", source: "Bishop Robert Barron", presenter: "Bishop Robert Barron", url: "https://www.youtube.com/watch?v=ktH4PnwWnZ0", duration: "13 min", note: "A sermon for the Ascension on how the feast should and should not be understood.", review: "supplementary", verified: "2026-12-14" },
+  { id: "video-barron-ascension-matters", type: "video", title: "Bishop Barron on Why the Ascension of Jesus Matters", source: "Bishop Robert Barron", presenter: "Bishop Robert Barron", url: "https://www.youtube.com/watch?v=PxDTY_9w6ws", duration: "8 min", note: "A short commentary on the meaning of the Ascension.", review: "supplementary", verified: "2026-12-14" },
+  { id: "video-barron-pentecost-tongues-of-fire", type: "video", title: "Tongues of Fire - Bishop Barron's Sunday Sermon", source: "Bishop Robert Barron", presenter: "Bishop Robert Barron", url: "https://www.youtube.com/watch?v=9rs9OLPdn7s", duration: "15 min", note: "A Pentecost sermon on the feast of the Holy Spirit and the birthday of the Church.", review: "supplementary", verified: "2026-12-14" },
+  { id: "video-ciy-103-pentecost", type: "video", title: "Day 103: The Power of Pentecost — The Catechism in a Year (with Fr. Mike Schmitz)", source: "The Catechism in a Year, Ascension", presenter: "Fr. Mike Schmitz", url: "https://www.youtube.com/watch?v=KrYVW6e7KlU", duration: "15 min", note: "The day's Catechism reading on Pentecost, with commentary. Opens on YouTube.", review: "supplementary", verified: "2026-12-14" },
+  { id: "video-barron-go-to-joseph", type: "video", title: "Go to Joseph - Bishop Barron's Sunday Sermon", source: "Bishop Robert Barron", presenter: "Bishop Robert Barron", url: "https://www.youtube.com/watch?v=Wm2dFf4VLD4", duration: "15 min", note: "A sermon for the Feast of the Holy Family centred on St. Joseph.", review: "supplementary", verified: "2026-12-14" },
+  { id: "video-ascension-joseph-ideal-man", type: "video", title: "What Makes Joseph the Ideal Man", source: "Ascension Presents", presenter: "Bobby Angel", url: "https://www.youtube.com/watch?v=6--SXOXQbDc", duration: "10 min", note: "What Scripture and tradition tell us about St. Joseph, husband of Mary.", review: "supplementary", verified: "2026-12-14" },
+  { id: "video-barron-guadalupe-juan-diego", type: "video", title: "Bishop Barron's Homily for the Feast of Our Lady of Guadalupe", source: "Bishop Robert Barron", presenter: "Bishop Robert Barron", url: "https://www.youtube.com/watch?v=7lHGKx_MGdI", duration: "10 min", note: "A homily on five spiritual lessons from St. Juan Diego.", review: "supplementary", verified: "2026-12-14" },
+  { id: "video-ascension-guadalupe", type: "video", title: "What People Forget About Our Lady of Guadalupe", source: "Ascension Presents", url: "https://www.youtube.com/watch?v=8_UFq1AFoBM", duration: "9 min", note: "The apparition to St. Juan Diego and the image on his tilma.", review: "supplementary", verified: "2026-12-14" },
 ];
 
 export const resources: Resource[] = [...general, ...studyResources, ...scriptureLibrary, ...historyLibrary, ...historyMedia];

@@ -186,8 +186,8 @@ These add to the project's standing rules:
 | NE4C | **How We Got the Bible:** inspiration, apostolic Tradition, composition, canon formation, Church Fathers, councils, manuscripts, translations and preservation (2.5) | Implemented 2026-12-14 at `/learn/scripture/how-we-got-the-bible` (awaiting owner approval; review item 2.45) |
 | NE4D | **The History of Christ's Church:** chronological Church history from the apostolic period to the present day (2.2) | Built 2026-12-14 (draft, awaiting qualified review): `/learn/church-history`, 12 periods |
 | NE4E | **Catholic Beliefs Through History:** essential beliefs traced through Old Testament foundations, New Testament fulfilment, early Christian testimony, historical controversies, councils, doctrinal development and contemporary teaching (2.3) | Built 2026-12-14 (draft, awaiting qualified review): `/apologetics/beliefs-through-history`, 9 beliefs |
-| NE5 | Multimedia excellence | Not started |
-| NE6 | Connected learning and user evaluation | Not started |
+| NE5 | Multimedia excellence | Done 2026-12-14 (recordings audited, labelled and placed; see `docs/evidence/multimedia.md`, NE5) |
+| NE6 | Connected learning and user evaluation | Connected learning done 2026-12-14 (`content/connections.ts`); user evaluation not started |
 
 **Biblical foundations (2.6)** runs through NE4A–NE4E as a shared layer.
 

@@ -9,6 +9,7 @@ import { resourcesFor } from "@/content";
 import { eraHref, eraNeighbors, findEra, publishedEras, SH_HREF } from "@/content/salvation-history";
 import { bookHref, books } from "@/content/scripture";
 import { findLesson } from "@/content/studies";
+import { eraContinues } from "@/content/connections";
 
 export const dynamicParams = false; // Only written, published eras have pages; future eras have none.
 
@@ -231,6 +232,18 @@ export default async function EraPage({ params }: PageProps<"/learn/salvation-hi
                 <li key={t}>{t}</li>
               ))}
             </ul>
+            {eraContinues[era.number] && (
+              <>
+                <h3 className="mt-6 mb-3 font-semibold text-ink">In the history of the Church</h3>
+                <ul className="space-y-3">
+                  {eraContinues[era.number].map((c) => (
+                    <li key={c.href}>
+                      <CardLink href={c.href} eyebrow={c.eyebrow} title={c.title} />
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </section>
 
           <section aria-labelledby="deeper-title" id="go-deeper" className="mt-12 scroll-mt-6">

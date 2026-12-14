@@ -227,7 +227,7 @@ export const churchYear: Topic[] = [
       ],
       documents: ["universal-norms-liturgical-year", "directory-popular-piety"],
     },
-    resources: [],
+    resources: ["video-barron-christmas-god-became-a-baby", "video-ascension-real-meaning-christmas"],
     related: ["incarnation", "advent", "epiphany", "mother-of-god", "holy-days-of-obligation"],
   },
   {
@@ -256,7 +256,7 @@ export const churchYear: Topic[] = [
       ],
       documents: ["universal-norms-liturgical-year"],
     },
-    resources: [],
+    resources: ["video-barron-epiphany-attentive"],
     related: ["christmas", "incarnation", "baptism", "liturgical-year"],
   },
   {
@@ -344,7 +344,7 @@ export const churchYear: Topic[] = [
       ],
       documents: ["universal-norms-liturgical-year"],
     },
-    resources: ["leo-sermon-74-ascension", "augustine-faith-and-creed", "aquinas-summa-iii-q57", "aquinas-summa-iii-q58"],
+    resources: ["leo-sermon-74-ascension", "augustine-faith-and-creed", "aquinas-summa-iii-q57", "aquinas-summa-iii-q58", "video-barron-why-jesus-ascended", "video-barron-ascension-matters"],
     related: ["resurrection", "pentecost", "holy-days-of-obligation", "liturgical-year", "who-is-jesus", "who-is-the-holy-spirit", "heaven"],
   },
   {
@@ -374,7 +374,7 @@ export const churchYear: Topic[] = [
       ],
       documents: ["universal-norms-liturgical-year", "directory-popular-piety"],
     },
-    resources: [],
+    resources: ["video-barron-pentecost-tongues-of-fire", "video-ciy-103-pentecost"],
     related: ["who-is-the-holy-spirit", "confirmation", "ascension", "liturgical-year", "gifts-of-the-holy-spirit"],
   },
   {

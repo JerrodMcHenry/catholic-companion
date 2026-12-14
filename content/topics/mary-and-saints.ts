@@ -179,7 +179,7 @@ export const maryAndSaints: Topic[] = [
       ],
       documents: ["council-of-ephesus", "lumen-gentium"],
     },
-    resources: ["ca-mother-of-god-early", "spc-why-mother-of-god", "horn-mother-of-god-rebutted", "ignatius-ephesians", "alexander-epistles-arianism", "gregory-nazianzen-letter-101", "st-ccd-assyrian-1994", "st-syrians-1984", "ce-nestorius"],
+    resources: ["ca-mother-of-god-early", "spc-why-mother-of-god", "horn-mother-of-god-rebutted", "ignatius-ephesians", "alexander-epistles-arianism", "gregory-nazianzen-letter-101", "st-ccd-assyrian-1994", "st-syrians-1984", "ce-nestorius", "vid-mary-the-ark-of-the-new-covenant"],
     related: ["who-is-mary", "divinity-of-jesus", "incarnation", "why-honor-mary", "immaculate-conception"],
     debate: {
       catholicPosition: {
@@ -471,7 +471,7 @@ export const maryAndSaints: Topic[] = [
       ],
       documents: ["munificentissimus-deus", "lumen-gentium"],
     },
-    resources: ["ce-assumption", "shoemaker-dormition", "ca-immaculate-conception-assumption", "video-akin-assumption-early-belief", "oca-dormition"],
+    resources: ["ce-assumption", "shoemaker-dormition", "ca-immaculate-conception-assumption", "video-akin-assumption-early-belief", "oca-dormition", "vid-the-assumption-of-mary-is-it-biblical"],
     related: ["who-is-mary", "immaculate-conception", "resurrection", "heaven", "perpetual-virginity", "liturgical-year"],
     debate: {
       catholicPosition: {
@@ -566,7 +566,7 @@ export const maryAndSaints: Topic[] = [
       ],
       documents: ["lumen-gentium", "gaudete-et-exsultate"],
     },
-    resources: ["ca-saint-worship", "video-ascension-who-are-saints", "video-schmitz-canonization"],
+    resources: ["ca-saint-worship", "video-ascension-who-are-saints", "video-schmitz-canonization", "vid-day-130-the-communion-of-saints"],
     related: ["canonization", "martyrdom", "doctors-of-the-church", "carlo-acutis", "praying-to-saints", "statues-and-images", "heaven", "why-honor-mary"],
   },
   {
@@ -697,7 +697,7 @@ export const maryAndSaints: Topic[] = [
       ],
       documents: ["lumen-gentium", "trent-session-25"],
     },
-    resources: ["ca-praying-to-the-saints", "spc-one-mediator", "cyril-catechetical-lecture-23", "video-ascension-why-pray-to-saints", "video-schmitz-worship-saints", "video-ascension-novena", "st-mater-populi-fidelis"],
+    resources: ["ca-praying-to-the-saints", "spc-one-mediator", "cyril-catechetical-lecture-23", "video-ascension-why-pray-to-saints", "video-schmitz-worship-saints", "video-ascension-novena", "st-mater-populi-fidelis", "vid-the-intercession-of-the-saints"],
     related: ["praying-directly-to-god", "what-is-a-saint", "why-honor-mary", "canonization"],
     debate: {
       catholicPosition: {

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BackLink, CardLink, SectionTitle } from "@/components/cards";
 import { publishedSubjects, studiesParts } from "@/content/studies";
+import { subjectIntroductions } from "@/content/connections";
 import { levelLabel } from "@/content/types";
 
 export const dynamicParams = false; // Subjects still in preparation have no page.
@@ -36,6 +37,19 @@ export default async function SubjectPage({ params }: PageProps<"/learn/studies/
           <span className="font-semibold text-ink">Helpful first: </span>
           {subject.prerequisites}
         </p>
+      )}
+
+      {subjectIntroductions[subject.slug] && (
+        <div className="mt-6">
+          <h2 className="mb-3 font-semibold text-ink">New to this subject? Begin with</h2>
+          <ul className="space-y-3">
+            {subjectIntroductions[subject.slug].map((c) => (
+              <li key={c.href}>
+                <CardLink href={c.href} eyebrow={c.eyebrow} title={c.title} />
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
 
       {subject.slug === "sacred-scripture" && (

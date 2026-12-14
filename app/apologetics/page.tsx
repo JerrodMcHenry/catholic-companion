@@ -106,6 +106,14 @@ export default function DefendPage() {
           <SectionTitle id={`${f.id}-title`}>{f.title}</SectionTitle>
           <p className="-mt-2 mb-4 leading-relaxed text-ink-soft">{f.intro}</p>
           {/* NE4E–NE4D: the two historical sections, before the topics that answer single questions. */}
+          {/* NE6: the Scripture section's companion for questions about the canon and the Bible's history. */}
+          {f.id === "scripture" && (
+            <ul className="mb-5 space-y-3">
+              <li>
+                <CardLink href="/learn/scripture/how-we-got-the-bible" eyebrow="Learn" title="How We Got the Bible" description="Inspiration, the canon, manuscripts and translations: how the Church received and handed on the Scriptures." />
+              </li>
+            </ul>
+          )}
           {f.id === "history" && (
             <ul className="mb-5 space-y-3">
               <li>

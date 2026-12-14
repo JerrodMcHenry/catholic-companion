@@ -1,6 +1,6 @@
 {
  "description": "Recordings held from Catholic Companion (multimedia review). A held recording is removed from the resource registry and every placement; it may return only when its stated condition is met. Checked by lib/held.test.ts.",
- "updated": "2026-11-28 (E2 closeout: Open Yale PHIL 176 added)",
+ "updated": "2026-12-14 (NE5: audit of the NE4B and NE4D–NE4E media, 19 added)",
  "recordings": [
   {
    "id": "video-horn-wacky-theories-nicaea",
@@ -865,6 +865,215 @@
    "levelWhenHeld": "supplementary",
    "heldOn": "2026-11-28 (E2 closeout, decision D10)",
    "reasonAndCondition": "Candidate for Advanced Catholic Studies (mind and body, personal identity). Its full transcript on the lecture page was scanned and contains no mention of suicide, self-harm or depression; the overview was read. Not watched in full. Held until: (1) the owner approves; (2) a safeguarding reviewer confirms the lecture page and its links are suitable (the course home it links to describes the suicide lectures); (3) a philosophy reviewer confirms the lecture fits the lesson; (4) the lesson labels it a secular argument against the soul. Lecturer's stated aim (Lecture 1): to argue there is no soul."
+  },
+  {
+   "id": "vid-the-church-father-protestants-fear-most",
+   "title": "The Church Father Protestants fear most . . .",
+   "presenter": "Trent Horn",
+   "source": "The Counsel of Trent",
+   "url": "https://www.youtube.com/watch?v=O1i2Aji49ig",
+   "youtubeId": "O1i2Aji49ig",
+   "levelWhenHeld": "supplementary",
+   "heldOn": "2026-12-14 (NE5 audit of the NE4D–NE4E media; never reviewed)",
+   "reasonAndCondition": "Rule (b), primarily describes or evaluates another tradition. Condition: substantive content review (watched in full) confirming fair representation and suitable tone."
+  },
+  {
+   "id": "vid-rebutting-gavin-ortlund-on-icons-with-jimmy",
+   "title": "REBUTTING Gavin Ortlund on Icons (with Jimmy Akin)",
+   "presenter": "Trent Horn",
+   "source": "The Counsel of Trent",
+   "url": "https://www.youtube.com/watch?v=v0I33o_GA1M",
+   "youtubeId": "v0I33o_GA1M",
+   "levelWhenHeld": "supplementary",
+   "heldOn": "2026-12-14 (NE5 audit of the NE4D–NE4E media; never reviewed)",
+   "reasonAndCondition": "Rule (a), debate or rebuttal framing; Rule (b), primarily describes or evaluates another tradition. Condition: substantive content review (watched in full) confirming fair representation and suitable tone."
+  },
+  {
+   "id": "vid-why-i-m-not-eastern-orthodox",
+   "title": "Why I'm Not Eastern Orthodox...",
+   "presenter": "Joe Heschmeyer",
+   "source": "Shameless Popery",
+   "url": "https://www.youtube.com/watch?v=GKrRzk94j2E",
+   "youtubeId": "GKrRzk94j2E",
+   "levelWhenHeld": "supplementary",
+   "heldOn": "2026-12-14 (NE5 audit of the NE4D–NE4E media; never reviewed)",
+   "reasonAndCondition": "Rule (b), primarily describes or evaluates another tradition. Condition: substantive content review (watched in full) confirming fair representation and suitable tone."
+  },
+  {
+   "id": "vid-rebutting-john-macarthur-s-catholic-dark-ages",
+   "title": "Rebutting John MacArthur's \"Catholic Dark Ages\"",
+   "presenter": "Trent Horn",
+   "source": "The Counsel of Trent",
+   "url": "https://www.youtube.com/watch?v=cyStMP48TT4",
+   "youtubeId": "cyStMP48TT4",
+   "levelWhenHeld": "supplementary",
+   "heldOn": "2026-12-14 (NE5 audit of the NE4D–NE4E media; never reviewed)",
+   "reasonAndCondition": "Rule (a), debate or rebuttal framing; Rule (b), primarily describes or evaluates another tradition. Condition: substantive content review (watched in full) confirming fair representation and suitable tone."
+  },
+  {
+   "id": "vid-8-myths-about-martin-luther-and-the",
+   "title": "8 Myths about Martin Luther and The Reformation",
+   "presenter": "Joe Heschmeyer",
+   "source": "Shameless Popery",
+   "url": "https://www.youtube.com/watch?v=SbBJCvbFRbk",
+   "youtubeId": "SbBJCvbFRbk",
+   "levelWhenHeld": "supplementary",
+   "heldOn": "2026-12-14 (NE5 audit of the NE4D–NE4E media; never reviewed)",
+   "reasonAndCondition": "Rule (b), primarily describes or evaluates another tradition. Condition: substantive content review (watched in full) confirming fair representation and suitable tone."
+  },
+  {
+   "id": "vid-catholics-stop-saying-this-about-martin-luther",
+   "title": "Catholics, Stop Saying THIS About Martin Luther",
+   "presenter": "Trent Horn",
+   "source": "The Counsel of Trent",
+   "url": "https://www.youtube.com/watch?v=VALHpTT4Ib8",
+   "youtubeId": "VALHpTT4Ib8",
+   "levelWhenHeld": "supplementary",
+   "heldOn": "2026-12-14 (NE5 audit of the NE4D–NE4E media; never reviewed)",
+   "reasonAndCondition": "Rule (b), primarily describes or evaluates another tradition. Condition: substantive content review (watched in full) confirming fair representation and suitable tone."
+  },
+  {
+   "id": "vid-who-was-martin-luther",
+   "title": "Who Was Martin Luther?",
+   "presenter": "Steve Weidenkopf",
+   "source": "Catholic Answers",
+   "url": "https://www.youtube.com/watch?v=n4gXdd3z5fk",
+   "youtubeId": "n4gXdd3z5fk",
+   "levelWhenHeld": "supplementary",
+   "heldOn": "2026-12-14 (NE5 audit of the NE4D–NE4E media; never reviewed)",
+   "reasonAndCondition": "Rule (b), primarily describes or evaluates another tradition (consistent with video-barron-martin-luther). Condition: substantive content review (watched in full) confirming fair representation and suitable tone."
+  },
+  {
+   "id": "vid-why-did-martin-luther-remove-books-from",
+   "title": "*Why* Did Martin Luther Remove Books from the Bible? w/@JimmyAkin",
+   "presenter": "Jimmy Akin",
+   "source": "Catholic Answers Live",
+   "url": "https://www.youtube.com/watch?v=17_lG2Pv5NQ",
+   "youtubeId": "17_lG2Pv5NQ",
+   "levelWhenHeld": "supplementary",
+   "heldOn": "2026-12-14 (NE5 audit of the NE4D–NE4E media; never reviewed)",
+   "reasonAndCondition": "Rule (b), primarily describes or evaluates another tradition. Condition: substantive content review (watched in full) confirming fair representation and suitable tone."
+  },
+  {
+   "id": "vid-the-one-passage-that-proves-the-papacy",
+   "title": "The One Passage that Proves the Papacy (to Protestants)",
+   "presenter": "Joe Heschmeyer",
+   "source": "Shameless Popery",
+   "url": "https://www.youtube.com/watch?v=2SzRhqbVPes",
+   "youtubeId": "2SzRhqbVPes",
+   "levelWhenHeld": "supplementary",
+   "heldOn": "2026-12-14 (NE5 audit of the NE4D–NE4E media; never reviewed)",
+   "reasonAndCondition": "Rule (b), primarily describes or evaluates another tradition. Condition: substantive content review (watched in full) confirming fair representation and suitable tone."
+  },
+  {
+   "id": "vid-the-fallacy-of-sola-scriptura-church-fathers",
+   "title": "The Fallacy of \"Sola Scriptura\" Church Fathers",
+   "presenter": "Trent Horn",
+   "source": "The Counsel of Trent",
+   "url": "https://www.youtube.com/watch?v=qjHBu9tAQ1Y",
+   "youtubeId": "qjHBu9tAQ1Y",
+   "levelWhenHeld": "supplementary",
+   "heldOn": "2026-12-14 (NE5 audit of the NE4D–NE4E media; never reviewed)",
+   "reasonAndCondition": "Rule (a), debate or rebuttal framing; Rule (b), primarily describes or evaluates another tradition. Condition: substantive content review (watched in full) confirming fair representation and suitable tone."
+  },
+  {
+   "id": "vid-the-secret-origin-of-sola-scriptura-catholics",
+   "title": "The Secret Origin of Sola Scriptura (Catholics Named It)",
+   "presenter": "Jimmy Akin",
+   "source": "Jimmy Akin",
+   "url": "https://www.youtube.com/watch?v=NG4rZWehlqo",
+   "youtubeId": "NG4rZWehlqo",
+   "levelWhenHeld": "supplementary",
+   "heldOn": "2026-12-14 (NE5 audit of the NE4D–NE4E media; never reviewed)",
+   "reasonAndCondition": "Rule (b), primarily describes or evaluates another tradition. Condition: substantive content review (watched in full) confirming fair representation and suitable tone."
+  },
+  {
+   "id": "vid-sola-fide-s-absence-in-the-early",
+   "title": "Sola Fide's Absence in the Early Church",
+   "presenter": "Trent Horn",
+   "source": "The Counsel of Trent",
+   "url": "https://www.youtube.com/watch?v=V15S2y1LVO8",
+   "youtubeId": "V15S2y1LVO8",
+   "levelWhenHeld": "supplementary",
+   "heldOn": "2026-12-14 (NE5 audit of the NE4D–NE4E media; never reviewed)",
+   "reasonAndCondition": "Rule (b), primarily describes or evaluates another tradition. Condition: substantive content review (watched in full) confirming fair representation and suitable tone."
+  },
+  {
+   "id": "vid-protestants-still-can-t-explain-james-2",
+   "title": "Protestants Still Can't Explain James 2",
+   "presenter": "Trent Horn",
+   "source": "The Counsel of Trent",
+   "url": "https://www.youtube.com/watch?v=0LwEgFig00A",
+   "youtubeId": "0LwEgFig00A",
+   "levelWhenHeld": "supplementary",
+   "heldOn": "2026-12-14 (NE5 audit of the NE4D–NE4E media; never reviewed)",
+   "reasonAndCondition": "Rule (a), debate or rebuttal framing; Rule (b), primarily describes or evaluates another tradition. Condition: substantive content review (watched in full) confirming fair representation and suitable tone."
+  },
+  {
+   "id": "vid-aquinas-and-luther-on-justification-i-dr",
+   "title": "Aquinas and Luther on Justification I Dr. Nathaniel Peters",
+   "presenter": "Dr. Nathaniel Peters",
+   "source": "The Thomistic Institute",
+   "url": "https://www.youtube.com/watch?v=z3PQ6LN6o6Q",
+   "youtubeId": "z3PQ6LN6o6Q",
+   "levelWhenHeld": "supplementary",
+   "heldOn": "2026-12-14 (NE5 audit of the NE4D–NE4E media; never reviewed)",
+   "reasonAndCondition": "Rule (b), primarily describes or evaluates another tradition. Condition: substantive content review (watched in full) confirming fair representation and suitable tone."
+  },
+  {
+   "id": "vid-jimmy-akin-the-catholic-church-and-eastern",
+   "title": "Jimmy Akin - The Catholic Church and Eastern Orthodoxy",
+   "presenter": "Jimmy Akin",
+   "source": "Catholic Answers Live",
+   "url": "https://www.youtube.com/watch?v=bTqslXWSBzQ",
+   "youtubeId": "bTqslXWSBzQ",
+   "levelWhenHeld": "supplementary",
+   "heldOn": "2026-12-14 (NE5 audit of the NE4D–NE4E media; never reviewed)",
+   "reasonAndCondition": "Rule (b), primarily describes or evaluates another tradition (consistent with video-akin-catholic-not-orthodox). Condition: substantive content review (watched in full) confirming fair representation and suitable tone."
+  },
+  {
+   "id": "vid-bishop-barron-on-catholicism-and-the-reformation",
+   "title": "Bishop Barron on Catholicism and the Reformation",
+   "presenter": "Bishop Robert Barron",
+   "source": "Bishop Robert Barron",
+   "url": "https://www.youtube.com/watch?v=4NFyyMxnyGI",
+   "youtubeId": "4NFyyMxnyGI",
+   "levelWhenHeld": "supplementary",
+   "heldOn": "2026-12-14 (NE5 audit of the NE4D–NE4E media; never reviewed)",
+   "reasonAndCondition": "Rule (b), primarily describes or evaluates another tradition (consistent with video-barron-martin-luther). Condition: substantive content review (watched in full) confirming fair representation and suitable tone."
+  },
+  {
+   "id": "vid-why-remain-catholic-with-so-much-scandal",
+   "title": "Why Remain Catholic? (With So Much Scandal)",
+   "presenter": "Bishop Robert Barron",
+   "source": "Bishop Robert Barron",
+   "url": "https://www.youtube.com/watch?v=-ani_hnN8Fs",
+   "youtubeId": "-ani_hnN8Fs",
+   "levelWhenHeld": "supplementary",
+   "heldOn": "2026-12-14 (NE5 audit of the NE4D–NE4E media; never reviewed)",
+   "reasonAndCondition": "Abuse (tier C): every recording on abuse is held until qualified review. Condition: substantive content review (watched in full) confirming fair representation and suitable tone."
+  },
+  {
+   "id": "vid-why-did-saint-paul-convert-from-judaism",
+   "title": "Why Did Saint Paul Convert from Judaism to Christianity?",
+   "presenter": "Bishop Robert Barron",
+   "source": "Bishop Robert Barron",
+   "url": "https://www.youtube.com/watch?v=f03l7axUZhA",
+   "youtubeId": "f03l7axUZhA",
+   "levelWhenHeld": "supplementary",
+   "heldOn": "2026-12-14 (NE5 audit of the NE4D–NE4E media; never reviewed)",
+   "reasonAndCondition": "Catholic–Jewish relations: held until content review with a Jewish-relations reviewer (package 6). Condition: substantive content review (watched in full) confirming fair representation and suitable tone."
+  },
+  {
+   "id": "video-barron-job-suffering",
+   "title": "Why Is Life So Full of Suffering?",
+   "presenter": "Bishop Robert Barron",
+   "source": "Word on Fire",
+   "url": "https://www.youtube.com/watch?v=U9WNWplC_zI",
+   "youtubeId": "U9WNWplC_zI",
+   "levelWhenHeld": "supplementary",
+   "heldOn": "2026-12-14 (NE5 audit; placed on Job in NE4B)",
+   "reasonAndCondition": "Suffering: held with the homepage suffering question and the other suffering recordings until watched in full and given pastoral sign-off."
   }
  ]
 }

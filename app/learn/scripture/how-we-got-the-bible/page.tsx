@@ -5,6 +5,7 @@ import { SaveButton } from "@/components/save-button";
 import { resourcesFor, topicsFor } from "@/content";
 import { SCRIPTURE_HREF } from "@/content/scripture";
 import { howWeGot } from "@/content/scripture/how-we-got";
+import { bibleHistoryLinks } from "@/content/connections";
 
 export const metadata: Metadata = { title: howWeGot.title, description: howWeGot.short };
 
@@ -61,6 +62,17 @@ export default function HowWeGotTheBiblePage() {
           <li>
             <CardLink href={SCRIPTURE_HREF} eyebrow="Learn" title="The Books of the Bible" description="Introductions to all 73 books: who wrote them, when and why, and how the Church reads them." />
           </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="history-title" className="mt-12">
+        <SectionTitle id="history-title">The same story in Church History</SectionTitle>
+        <ul className="space-y-3">
+          {bibleHistoryLinks.map((c) => (
+            <li key={c.href}>
+              <CardLink href={c.href} eyebrow={c.eyebrow} title={c.title} />
+            </li>
+          ))}
         </ul>
       </section>
 

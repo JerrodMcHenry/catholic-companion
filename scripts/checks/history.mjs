@@ -22,6 +22,7 @@ const { howWeGot } = await import(`${R}/content/scripture/how-we-got.ts`);
 const ST = await import(`${R}/content/studies.ts`);
 const PR = await import(`${R}/content/prayers.ts`);
 const HM = await import(`${R}/content/resources-history-media.ts`);
+const CN = await import(`${R}/content/connections.ts`);
 const byId = new Map(C.resources.map((r) => [r.id, r]));
 
 const topicSlugs = new Set(C.topics.map((t) => t.slug));
@@ -210,6 +211,17 @@ else {
   for (const [slug, b] of Object.entries(BL.beliefTopics)) ok((pages.get(`/topic/${slug}`) ?? "").includes(`href="${BL.BELIEFS_HREF}/${b}"`), `/topic/${slug} links ${b}`);
   for (const [slug, p] of Object.entries(CH.historyTopics)) ok((pages.get(`/topic/${slug}`) ?? "").includes(`href="${CH.CHURCH_HISTORY_HREF}/${p}"`), `/topic/${slug} links ${p}`);
   for (const slug of CH.historyOverviewTopics) ok((pages.get(`/topic/${slug}`) ?? "").includes(`href="${CH.CHURCH_HISTORY_HREF}"`), `/topic/${slug} links Church History`);
+
+  // NE6 connections (content/connections.ts), checked in the built pages.
+  const links = (h, list) => list.every((c) => h.includes(`href="${c.href.replaceAll("&", "&amp;")}"`));
+  const lessonPaths = new Set([...CH.periods.flatMap((p) => p.studies), ...BL.beliefs.flatMap((b) => b.studies), ...SH.publishedEras.flatMap((e) => e.deeper.lessons.map((slug) => { const l = ST.findLesson(slug); return `/learn/studies/${l.subject.slug}/${l.lesson.slug}`; }))]);
+  for (const path of lessonPaths) { const used = CN.learnPagesForLesson(path); ok(used.length > 0 && links(pages.get(path) ?? "", used) && (pages.get(path) ?? "").includes("Where this lesson fits in Learn"), `${path}: links back to the ${used.length} Learn pages that use it`); }
+  for (const [subject, list] of Object.entries(CN.subjectIntroductions)) ok(links(pages.get(`/learn/studies/${subject}`) ?? "", list), `/learn/studies/${subject} offers its introduction`);
+  for (const [n, list] of Object.entries(CN.eraContinues)) { const e = SH.publishedEras[Number(n) - 1]; ok(links(pages.get(`/learn/salvation-history/${e.slug}`) ?? "", list), `era ${n} continues into Church History`); }
+  ok(links(pages.get("/learn/scripture/how-we-got-the-bible") ?? "", CN.bibleHistoryLinks), "How We Got the Bible links its Church History periods and belief");
+  for (const [slug, list] of Object.entries(CN.traditionHistory)) ok(links(pages.get(`/apologetics/${slug}`) ?? "", list), `/apologetics/${slug} links its history`);
+  const defendScripture = (pages.get("/apologetics") ?? "").split('id="scripture"')[1]?.split('id="history"')[0] ?? "";
+  ok(defendScripture.includes('href="/learn/scripture/how-we-got-the-bible"'), "Defend's Scripture section links How We Got the Bible");
 }
 
 const pw = CH.periods.reduce((n, p) => n + periodText(p).reduce((m, t) => m + countWords(t), 0), 0);

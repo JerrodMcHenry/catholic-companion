@@ -86,7 +86,7 @@ export const bibleTopics: Topic[] = [
       ],
       documents: ["dei-verbum", "trent-session-4", "council-of-carthage-419", "florence-decree-copts"],
     },
-    resources: ["ca-council-that-wasnt", "schiffman-canonization", "akin-jerome-deuterocanonicals", "athanasius-festal-letter-39", "jerome-vulgate-prefaces", "jerome-against-rufinus-2", "westminster-confession", "video-akin-deuterocanon-canonized"],
+    resources: ["ca-council-that-wasnt", "schiffman-canonization", "akin-jerome-deuterocanonicals", "athanasius-festal-letter-39", "jerome-vulgate-prefaces", "jerome-against-rufinus-2", "westminster-confession", "video-akin-deuterocanon-canonized", "video-pitre-canon", "video-ciy-17-canon"],
     related: ["what-is-the-bible", "sola-scriptura", "what-is-sacred-tradition", "which-bible-translation", "inspiration-of-scripture", "inerrancy"],
     debate: {
       catholicPosition: {
@@ -174,7 +174,7 @@ export const bibleTopics: Topic[] = [
       ],
       documents: ["dei-verbum", "verbum-domini", "providentissimus-deus", "vatican-i-dei-filius"],
     },
-    resources: ["ca-how-to-read-the-bible", "video-pitre-biblical-inerrancy", "video-ciy-14-eternal-word", "clement-1-corinthians"],
+    resources: ["ca-how-to-read-the-bible", "video-pitre-biblical-inerrancy", "video-ciy-14-eternal-word", "clement-1-corinthians", "video-pitre-gospels-reliable"],
     related: ["inerrancy", "what-is-the-bible", "how-to-read-the-bible", "divine-revelation", "what-is-sacred-tradition", "catholic-bible-books", "sola-scriptura", "understanding-the-four-gospels"],
   },
   {
@@ -416,7 +416,7 @@ export const bibleTopics: Topic[] = [
     resources: [
       "irenaeus-against-heresies-3-1", "irenaeus-against-heresies-3-11", "eusebius-church-history-3", "eusebius-church-history-6", "justin-first-apology",
       "augustine-harmony-of-the-gospels", "muratorian-fragment", "britannica-synoptic-problem", "goodacre-case-against-q", "britannica-gospel-of-thomas",
-      "britannica-codex-sinaiticus", "video-barron-historical-jesus", "video-schmitz-start-bible", "ascension-bible-in-a-year", "ca-study-bible",
+      "britannica-codex-sinaiticus", "video-barron-historical-jesus", "video-schmitz-start-bible", "ascension-bible-in-a-year", "ca-study-bible", "video-pitre-four-gospels",
     ],
     related: [
       "what-is-the-bible", "where-to-start-reading-the-bible", "how-to-read-the-bible", "inspiration-of-scripture", "did-jesus-exist", "who-is-jesus",

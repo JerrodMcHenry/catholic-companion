@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BackLink, SectionTitle, TopicList } from "@/components/cards";
+import { BackLink, CardLink, SectionTitle, TopicList } from "@/components/cards";
 import { LessonResources } from "@/components/lesson-resources";
 import { SaveButton } from "@/components/save-button";
 import { resourcesFor, topicsFor } from "@/content";
 import { findLesson, lessonSequence, type LessonRole } from "@/content/studies";
+import { learnPagesForLesson } from "@/content/connections";
 import { levelLabel } from "@/content/types";
 
 export const dynamicParams = false; // Only written, published lessons have pages.
@@ -53,6 +54,7 @@ export default async function LessonPage({ params }: PageProps<"/learn/studies/[
     .at(-1);
   const href = (l: (typeof lessonSequence)[number]) => `/learn/studies/${l.subject.slug}/${l.lesson.slug}`;
 
+  const usedBy = learnPagesForLesson(`/learn/studies/${subject.slug}/${lesson.slug}`);
   return (
     <article className="mx-auto max-w-[44rem]">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
@@ -134,6 +136,19 @@ export default async function LessonPage({ params }: PageProps<"/learn/studies/[
           <LessonResources items={s.items} />
         </section>
       ))}
+
+      {usedBy.length > 0 && (
+        <section aria-labelledby="used-by-title" className="mt-10">
+          <SectionTitle id="used-by-title">Where this lesson fits in Learn</SectionTitle>
+          <ul className="space-y-3">
+            {usedBy.map((c) => (
+              <li key={c.href}>
+                <CardLink href={c.href} eyebrow={c.eyebrow} title={c.title} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {lesson.related && (
         <section aria-labelledby="related-title" className="mt-10">

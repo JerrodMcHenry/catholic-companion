@@ -11,6 +11,7 @@ import {
   topicsFor,
   traditions,
 } from "@/content";
+import { traditionHistory } from "@/content/connections";
 
 export const dynamicParams = false; // Traditions without content yet have no page.
 
@@ -73,6 +74,19 @@ export default async function TraditionPage({ params }: PageProps<"/apologetics/
             </p>
           )}
         </div>
+      )}
+
+      {traditionHistory[tradition.slug] && (
+        <section aria-labelledby="history" className="mt-12">
+          <SectionTitle id="history">In Church history</SectionTitle>
+          <ul className="space-y-3">
+            {traditionHistory[tradition.slug].map((c) => (
+              <li key={c.href}>
+                <CardLink href={c.href} eyebrow={c.eyebrow} title={c.title} />
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       {tradition.differences && (

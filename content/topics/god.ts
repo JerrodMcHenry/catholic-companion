@@ -225,7 +225,7 @@ export const god: Topic[] = [
       ],
       documents: [],
     },
-    resources: ["ca-explaining-the-trinity", "ca-early-church-trinity", "didache", "theophilus-to-autolycus-2", "tertullian-against-praxeas", "video-barron-meaning-of-trinity", "video-akin-trinity-scripture", "video-cal-trinity-objections", "ignatius-magnesians", "irenaeus-against-heresies-1-10", "irenaeus-against-heresies-4-20", "athanasius-against-arians-2"],
+    resources: ["ca-explaining-the-trinity", "ca-early-church-trinity", "didache", "theophilus-to-autolycus-2", "tertullian-against-praxeas", "video-barron-meaning-of-trinity", "video-akin-trinity-scripture", "video-cal-trinity-objections", "ignatius-magnesians", "irenaeus-against-heresies-1-10", "irenaeus-against-heresies-4-20", "athanasius-against-arians-2", "vid-the-holy-trinity-explained"],
     related: ["what-is-the-trinity", "divinity-of-jesus", "who-is-the-holy-spirit", "who-is-god"],
     debate: {
       catholicPosition: {

@@ -127,6 +127,26 @@ export const mediaReviewLabel: Record<MediaReview, string> = {
   segment: "Reviewed segment",
 };
 
+// How deep a recording goes, where that is clear: the level set for it (Advanced Catholic Studies), otherwise its
+// length from the platform's listing: a short recording (12 minutes or less) is an introduction, a long talk,
+// lecture or debate (45 minutes or more) goes in depth. Between the two, or with no length listed, nothing is shown.
+// A description of format, not a judgment of the content.
+export function mediaDepth(r: Resource): string | undefined {
+  if (r.level) return r.level === "foundational" ? "Introductory" : levelLabel[r.level];
+  const m = r.duration?.match(/^(\d+) min$/);
+  if (!m) return undefined;
+  const minutes = Number(m[1]);
+  return minutes <= 12 ? "Introductory" : minutes >= 45 ? "In depth" : undefined;
+}
+
+// The line under a recording: how deep it goes, and how much of it has been reviewed (source-verified recordings are
+// labelled "Supplementary · content not yet reviewed").
+export function mediaLine(r: Resource): string | undefined {
+  if (r.type !== "video" && r.type !== "podcast") return undefined;
+  const review = r.review ? `${mediaReviewLabel[r.review]}${r.segment ? `: ${r.segment}` : ""}` : undefined;
+  return [mediaDepth(r), review].filter(Boolean).join(" · ") || undefined;
+}
+
 export type Topic = {
   slug: string;
   title: string; // Short name: "The Real Presence"

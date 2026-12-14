@@ -119,7 +119,7 @@ export const church: Topic[] = [
       ],
       documents: ["dei-verbum", "vatican-i-dei-filius"],
     },
-    resources: ["ca-scripture-and-tradition", "irenaeus-against-heresies-3-4", "basil-on-the-holy-spirit", "video-ascension-scripture-and-tradition", "video-ciy-scripture-tradition-cavins", "video-barron-development-of-doctrine", "newman-essay-development", "vincent-commonitorium", "clement-1-corinthians", "irenaeus-against-heresies-3-3", "irenaeus-against-heresies-1-10", "irenaeus-against-heresies-2-22", "irenaeus-against-heresies-5-33", "eusebius-church-history-3", "tertullian-prescription", "cyril-catechetical-lecture-4", "cyril-catechetical-lecture-5", "athanasius-against-heathen", "augustine-christian-doctrine-2", "oca-holy-tradition"],
+    resources: ["ca-scripture-and-tradition", "irenaeus-against-heresies-3-4", "basil-on-the-holy-spirit", "video-ascension-scripture-and-tradition", "video-ciy-scripture-tradition-cavins", "video-barron-development-of-doctrine", "newman-essay-development", "vincent-commonitorium", "clement-1-corinthians", "irenaeus-against-heresies-3-3", "irenaeus-against-heresies-1-10", "irenaeus-against-heresies-2-22", "irenaeus-against-heresies-5-33", "eusebius-church-history-3", "tertullian-prescription", "cyril-catechetical-lecture-4", "cyril-catechetical-lecture-5", "athanasius-against-heathen", "augustine-christian-doctrine-2", "oca-holy-tradition", "vid-day-10-the-apostolic-tradition", "vid-saint-paul-and-tradition"],
     related: ["sola-scriptura", "what-is-the-bible", "divine-revelation", "what-is-the-magisterium", "papal-infallibility", "what-is-dogma", "inspiration-of-scripture", "catholic-bible-books"],
   },
   {
@@ -147,7 +147,7 @@ export const church: Topic[] = [
       ],
       documents: ["lumen-gentium"],
     },
-    resources: ["ca-what-catholics-believe-about-the-pope", "video-hahn-pope-in-bible", "video-barron-church-built-on-rock"],
+    resources: ["ca-what-catholics-believe-about-the-pope", "video-hahn-pope-in-bible", "video-barron-church-built-on-rock", "vid-why-do-catholics-have-a-pope-origins", "vid-day-123-the-pope"],
     related: ["peter-the-rock", "papal-infallibility", "what-is-the-church", "bishops-priests-deacons"],
   },
   {

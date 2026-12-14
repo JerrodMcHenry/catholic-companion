@@ -161,7 +161,7 @@ export const foundations: Topic[] = [
         { passage: "Matthew 28:19", url: bible("matthew/28") },
       ],
     },
-    resources: ["ca-nicene-creed", "ca-which-creed-first", "video-bith-nicene-creed", "video-ciy-27-gift-of-creed"],
+    resources: ["ca-nicene-creed", "ca-which-creed-first", "video-bith-nicene-creed", "video-ciy-27-gift-of-creed", "vid-the-evangelical-power-of-the-nicene-creed"],
     related: ["what-do-catholics-believe", "what-is-the-trinity", "divinity-of-jesus"],
   },
   {
@@ -197,7 +197,7 @@ export const foundations: Topic[] = [
       ],
       documents: ["lumen-fidei", "dei-verbum"],
     },
-    resources: ["video-aquinas101-faith-reason", "wof-i-believe", "schmitz-struggling-to-believe", "video-schmitz-question-faith"],
+    resources: ["video-aquinas101-faith-reason", "wof-i-believe", "schmitz-struggling-to-believe", "video-schmitz-question-faith", "video-barron-faith-is-isnt"],
     related: ["divine-revelation", "what-do-catholics-believe", "what-is-the-creed", "what-is-truth", "does-god-exist"],
   },
   {

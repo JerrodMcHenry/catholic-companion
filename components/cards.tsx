@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { SaveButton } from "@/components/save-button";
 import { saveRow, saveRowMain } from "@/components/save-row";
-import { mediaReviewLabel, profileLine, resourceLabel, resourceTypeLabel, type Resource, type Topic } from "@/content/types";
+import { mediaLine, mediaReviewLabel, profileLine, resourceLabel, resourceTypeLabel, type Resource, type Topic } from "@/content/types";
 
 const card =
   "flex min-h-14 items-center gap-3 rounded-xl border border-line bg-card px-4 py-3 transition-colors hover:border-gold hover:bg-tint sm:gap-4 sm:px-5";
@@ -86,6 +86,7 @@ export function ResourceList({ resources }: { resources: Resource[] }) {
               eyebrow={resourceLabel(r)}
               title={r.title}
               description={r.note}
+              meta={mediaLine(r)}
             />
           </div>
           <SaveButton kind="resource" id={r.id} title={r.title} compact />
@@ -122,12 +123,7 @@ export function MediaList({ resources, compact = false }: { resources: Resource[
               </span>
               <span className="block font-medium text-ink">{r.title}</span>
               {r.note && <span className="mt-0.5 block text-base leading-snug text-ink-soft">{r.note}</span>}
-              {r.review && (
-                <span className="mt-1.5 block text-base text-ink-soft">
-                  {mediaReviewLabel[r.review]}
-                  {r.segment && `: ${r.segment}`}
-                </span>
-              )}
+              {mediaLine(r) && <span className="mt-1.5 block text-base text-ink-soft">{mediaLine(r)}</span>}
               <span className="sr-only">(opens in a new tab)</span>
             </span>
             <svg {...icon} className="size-5 shrink-0 text-gold-ink">

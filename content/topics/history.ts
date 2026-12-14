@@ -74,7 +74,7 @@ export const historyTopics: Topic[] = [
       ],
       documents: ["dei-verbum"],
     },
-    resources: ["clement-1-corinthians", "ignatius-smyrnaeans", "justin-first-apology", "irenaeus-against-heresies-3-3", "tacitus-annals-15", "lactantius-deaths-of-persecutors", "ca-is-catholicism-pagan", "video-horn-heschmeyer-bishop-of-rome", "ca-akin-constantine"],
+    resources: ["clement-1-corinthians", "ignatius-smyrnaeans", "justin-first-apology", "irenaeus-against-heresies-3-3", "tacitus-annals-15", "lactantius-deaths-of-persecutors", "ca-is-catholicism-pagan", "video-horn-heschmeyer-bishop-of-rome", "ca-akin-constantine", "vid-the-earliest-moments-of-the-church"],
     related: ["who-are-the-church-fathers", "apostolic-succession", "did-jesus-found-a-church", "what-is-sacred-tradition", "stephen-first-martyr", "polycarp-of-smyrna", "perpetua-and-felicity"],
     debate: {
       catholicPosition: {
@@ -180,7 +180,7 @@ export const historyTopics: Topic[] = [
       ],
       documents: ["nicaea-325", "constantinople-381"],
     },
-    resources: ["britannica-nicaea", "athanasius-on-the-incarnation", "eusebius-life-of-constantine-3", "socrates-ecclesiastical-history-1", "video-ewtn-nicene-creed-1700", "video-bith-nicene-creed"],
+    resources: ["britannica-nicaea", "athanasius-on-the-incarnation", "eusebius-life-of-constantine-3", "socrates-ecclesiastical-history-1", "video-ewtn-nicene-creed-1700", "video-bith-nicene-creed", "vid-arianism-then-and-now"],
     related: ["divinity-of-jesus", "what-is-the-trinity", "what-is-the-creed", "trinity-in-scripture", "who-is-the-holy-spirit"],
   },
   {
@@ -311,7 +311,7 @@ export const historyTopics: Topic[] = [
       ],
       documents: ["dei-verbum", "trent-session-4"],
     },
-    resources: ["ce-fathers-of-the-church", "ce-doctors-of-the-church", "didache", "video-ca-who-church-fathers", "video-barron-church-fathers-101"],
+    resources: ["ce-fathers-of-the-church", "ce-doctors-of-the-church", "didache", "video-ca-who-church-fathers", "video-barron-church-fathers-101", "vid-more-church-fathers-you-should-know-part", "vid-chrysostom-jerome-augustine-and-gregory-the-great"],
     related: ["fathers-on-the-eucharist", "early-church", "what-is-sacred-tradition", "church-history-overview", "polycarp-of-smyrna", "augustine-of-hippo", "doctors-of-the-church"],
   },
   {

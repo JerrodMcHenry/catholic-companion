@@ -298,7 +298,7 @@ const young: Topic[] = [
       ],
       documents: ["divini-amoris-scientia", "b16-audience-therese"],
     },
-    resources: ["therese-story-of-a-soul", "ds-teresa-di-gesu-bambino-di-lisieux", "video-ascension-therese-little-way"],
+    resources: ["therese-story-of-a-soul", "ds-teresa-di-gesu-bambino-di-lisieux", "video-ascension-therese-little-way", "vid-bishop-barron-on-st-therese-of-lisieux"],
     related: ["doctors-of-the-church", "how-to-pray", "coping-with-grief", "unanswered-prayer", "teresa-of-avila", "discovering-your-vocation"],
     profile: {
       status: "Saint",
@@ -1076,7 +1076,7 @@ const doctorsAndOthers: Topic[] = [
       ],
       documents: ["b16-audience-aquinas", "fides-et-ratio"],
     },
-    resources: ["aquinas-summa-i-q2", "video-aquinas101-faith-reason", "video-aquinas101-who-is-aquinas"],
+    resources: ["aquinas-summa-i-q2", "video-aquinas101-faith-reason", "video-aquinas101-who-is-aquinas", "vid-journeying-with-thomas-aquinas"],
     related: ["doctors-of-the-church", "does-god-exist", "faith-and-science", "what-is-faith", "eucharistic-adoration", "augustine-of-hippo"],
     profile: {
       status: "Saint",
@@ -1174,7 +1174,7 @@ const doctorsAndOthers: Topic[] = [
       ],
       documents: ["b16-audience-teresa"],
     },
-    resources: ["teresa-life", "teresa-way-of-perfection", "ds-teresa-d-avila", "video-ascension-teresa-prayer"],
+    resources: ["teresa-life", "teresa-way-of-perfection", "ds-teresa-d-avila", "video-ascension-teresa-prayer", "vid-st-teresa-of-vila-s-guide-to"],
     related: ["doctors-of-the-church", "how-to-pray", "what-is-prayer", "therese-of-lisieux", "catherine-of-siena", "unanswered-prayer"],
     profile: {
       status: "Saint",
@@ -1222,7 +1222,7 @@ const doctorsAndOthers: Topic[] = [
       ],
       documents: ["b16-audience-francis", "laudato-si"],
     },
-    resources: ["video-barron-francis-pivotal"],
+    resources: ["video-barron-francis-pivotal", "vid-the-tomb-of-st-francis-pivotal-players"],
     related: ["creation", "what-is-catholic-social-teaching", "money-success-and-generosity", "carlo-acutis", "catholics-and-muslims"],
     profile: {
       status: "Saint",
@@ -1323,7 +1323,7 @@ const everydayLife: Topic[] = [
       ],
       documents: ["patris-corde", "redemptoris-custos"],
     },
-    resources: [],
+    resources: ["video-barron-go-to-joseph", "video-ascension-joseph-ideal-man"],
     related: ["who-is-mary", "monica", "isidore-the-farmer", "louis-and-zelie-martin", "daily-spiritual-life", "discovering-your-vocation"],
     profile: {
       status: "Saint",
@@ -1623,7 +1623,7 @@ const everydayLife: Topic[] = [
       ],
       documents: ["homily-canonization-juan-diego"],
     },
-    resources: ["ds-juan-diego"],
+    resources: ["ds-juan-diego", "video-barron-guadalupe-juan-diego", "video-ascension-guadalupe"],
     related: ["who-is-mary", "why-honor-mary", "the-rosary", "kateri-tekakwitha", "bernadette-soubirous", "francisco-and-jacinta-marto"],
     profile: {
       status: "Saint",
@@ -1856,7 +1856,7 @@ const everydayLife: Topic[] = [
       ],
       documents: ["homily-canonization-newman"],
     },
-    resources: ["ds-john-henry-newman"],
+    resources: ["ds-john-henry-newman", "vid-st-john-henry-newman-meeting-the-challenges"],
     related: ["conscience", "how-to-become-catholic", "protestant-reformation", "catholic-and-protestant-differences", "augustine-of-hippo", "teresa-benedicta-of-the-cross"],
     profile: {
       status: "Saint",

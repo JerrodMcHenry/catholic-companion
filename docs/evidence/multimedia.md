@@ -1544,3 +1544,58 @@ The subject of each of these is a martyrdom. Under the stricter review rule for 
 | ca-horn-four-things-protestants | 4 Things Catholics Need to STOP Saying to Protestants | Catholic Answers (The Counsel of Trent) | 19 min | 2 | tradition:protestantism |
 | ca-horn-heschmeyer-fair-mormonism | How to Fairly Critique Mormonism (with Joe Heschmeyer) | Catholic Answers (The Counsel of Trent) | 46 min | 2 | tradition:latter-day-saints |
 | heschmeyer-seven-verses-sola-scriptura | 7 Bible Verses That Don't Prove Sola Scriptura | Shameless Popery, Catholic Answers |  | 2 | sola-scriptura |
+
+## NE5: multimedia review and gaps (2026-12-14)
+
+**Audit of recordings added since Phase 8.** The NE4B (Scripture) and NE4D–NE4E (Church History and Beliefs) recordings
+had not been screened against the retroactive standards rule. Screened by title, then judged one by one:
+
+- **19 held** (in `held-recordings.json`, never content-reviewed): 16 for rule (a) or (b), rebuttal framing or a
+  subject that is mainly another tradition (Protestant, Orthodox, Luther and the Reformation, sola scriptura and sola
+  fide); "Why Remain Catholic? (With So Much Scandal)" (abuse, tier C); "Why Did Saint Paul Convert from Judaism to
+  Christianity?" (Catholic–Jewish relations review); and Bishop Barron's "Why Is Life So Full of Suffering?", placed
+  on Job in NE4B (suffering, held with the homepage suffering question). The Church History and Beliefs pages refill
+  from the verified candidates, so a few pages now show fewer recordings (the Protestant Reformation period shows 2).
+- **Guard:** `npm run check:held` now screens every visible Level 1 title for the four rules and fails unless the
+  recording is held or listed in the check as judged and kept (eight older recordings, kept in earlier audits). It
+  also fails if any recording lacks a review label (`wof-sunday-sermons` had none and is now Supplementary).
+
+**Labels.** Recordings listed with other resources (Salvation History eras, the Books of the Bible, How We Got the
+Bible, `/resources`, prayer pages) showed no review label, so readers could not tell source-verified from
+content-reviewed recordings. Every recording, in every list, now shows its review label, and where it is clear, its
+depth: "Introductory" (12 minutes or less, or a lesson level of foundational) or "In depth" (45 minutes or more, or
+an advanced or scholarly lesson level). Depth is a description of format and length, not of content.
+
+**Gaps filled (45 placements on 35 topics; 11 new recordings, 34 already verified).** New, each checked on its watch
+page (official channel, title, length, description); content not reviewed:
+
+| Id | Title | Presenter · Channel | Length | Topic |
+|---|---|---|---|---|
+| video-barron-christmas-god-became-a-baby | God Became a Baby | Bishop Robert Barron | 12 min | christmas |
+| video-ascension-real-meaning-christmas | The Real Meaning of Christmas | Jackie and Bobby Angel · Ascension Presents | 6 min | christmas |
+| video-barron-epiphany-attentive | Be Attentive to Epiphanies | Bishop Robert Barron | 14 min | epiphany |
+| video-barron-why-jesus-ascended | Why Did Jesus Ascend to Heaven? | Bishop Robert Barron | 13 min | ascension |
+| video-barron-ascension-matters | Bishop Barron on Why the Ascension of Jesus Matters | Bishop Robert Barron | 8 min | ascension |
+| video-barron-pentecost-tongues-of-fire | Tongues of Fire | Bishop Robert Barron | 15 min | pentecost |
+| video-ciy-103-pentecost | Day 103: The Power of Pentecost | Fr. Mike Schmitz · The Catechism in a Year | 15 min | pentecost |
+| video-barron-go-to-joseph | Go to Joseph | Bishop Robert Barron | 15 min | joseph-husband-of-mary |
+| video-ascension-joseph-ideal-man | What Makes Joseph the Ideal Man | Bobby Angel · Ascension Presents | 10 min | joseph-husband-of-mary |
+| video-barron-guadalupe-juan-diego | Homily for the Feast of Our Lady of Guadalupe | Bishop Robert Barron | 10 min | juan-diego |
+| video-ascension-guadalupe | What People Forget About Our Lady of Guadalupe | Ascension Presents (presenter not named) | 9 min | juan-diego |
+
+Reused (already verified in NE4B or NE4D, now also on their topics): Barron on Newman, the Church Fathers (two),
+Arianism, the Nicene Creed, the earliest Church, Thomas Aquinas, St. Francis, St. Thérèse and the Sacrament of
+Reconciliation; Aquinas 101 on the papacy, apostolic succession, Christ true God and true man, and the Mass as
+sacrifice; Fr. Mike Schmitz (Catechism in a Year) on the pope, the apostolic tradition, the communion of saints, the
+canon, adoration, and fasting and abstinence; Brant Pitre on the Assumption, Mary as the Ark, Paul and tradition,
+infant baptism, confession, the Trinity, the intercession of the saints, the canon, the four Gospels and their
+reliability; Scott Hahn and John Bergsma on Baptism; Fr. Mark-Mary Ames on St. Teresa of Ávila; Barron on faith.
+Unofficial re-upload channels found in the searches ("Bishop Barron Sunday Sermon", "God's Word Today Sermon",
+"Barron Sermon Archive") were rejected.
+
+**Not forced.** 44 topics still have no recording. Almost all are held or sensitive subjects (death, heaven and hell,
+grief, anxiety, loneliness, unanswered prayer, forgiveness after harm, abuse, abortion and sexuality, the devil,
+occult practices, exorcism, martyrdom and the young martyrs, Islam) where recordings wait for content and pastoral
+review, or subjects where a recording adds little (finding a parish). The 45 Mass-part pages keep Dr. Brant Pitre
+and the Diocese of Arlington, whose series follow the Mass step by step. Saint profiles and sacramental practice
+remain tier B: watch in full before public release.

@@ -2460,3 +2460,21 @@ corrected (one too high). **Review item added:** 12.19 (286 items, 19 release bl
 - **Checks:** `npm run check:history`, added to `npm run check`.
 - **Review items added:** 2.46, 2.47, 6.33, 6.34, 8.21, 10.36, 12.21 (301 items, 19 release blockers, none closed).
   Facts written from memory are listed in those items for qualified review.
+
+## NE5–NE6: multimedia and connected learning (2026-12-14)
+
+- **Recordings audited:** 19 recordings added in NE4B and NE4D–NE4E held under the existing review rule (rebuttal or
+  comparative framing, abuse, Catholic–Jewish relations, suffering); `check:held` now screens titles for the rule and
+  requires a review label on every recording.
+- **Labels:** every recording, wherever it is listed, shows whether it is source-verified ("Supplementary · content
+  not yet reviewed") or content-reviewed, and where clear whether it is introductory or in depth.
+- **Gaps:** 45 placements on 35 topics (11 new recordings from Bishop Barron, Ascension Presents and The Catechism in a
+  Year; 34 already verified), filling Christmas, Epiphany, the Ascension, Pentecost, St. Joseph, St. Juan Diego and
+  St. John Henry Newman. Sensitive subjects were not given recordings.
+- **Connections** (`content/connections.ts`): Advanced Studies subjects name an introduction to begin with, and each
+  lesson used by an era, period or belief links back to it; eras 11 and 12 continue into Church History; How We Got
+  the Bible links the periods that tell the canon and the Reformation; six tradition pages link their history and the
+  related beliefs; Defend's Scripture section links How We Got the Bible. Search finds How We Got the Bible for the
+  canon.
+- **Checks:** connection checks added to `npm run check:history`.
+- **Review items added:** 2.48, 12.22 (303 items, 19 release blockers, none closed).

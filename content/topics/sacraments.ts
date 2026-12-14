@@ -110,7 +110,7 @@ export const sacraments: Topic[] = [
       ],
       documents: ["canon-law-sacraments"],
     },
-    resources: ["video-cc-baptism", "didache", "ca-baptism-symbol-broussard", "video-broussard-baptism-saves", "justin-first-apology", "video-broussard-immersion"],
+    resources: ["video-cc-baptism", "didache", "ca-baptism-symbol-broussard", "video-broussard-baptism-saves", "justin-first-apology", "video-broussard-immersion", "vid-what-does-baptism-do"],
     related: ["infant-baptism", "confirmation", "seven-sacraments", "mass-holy-water", "how-to-become-catholic", "what-is-ocia"],
   },
   {
@@ -144,7 +144,7 @@ export const sacraments: Topic[] = [
       ],
       documents: ["pastoralis-actio", "canon-law-sacraments"],
     },
-    resources: ["ca-early-infant-baptism", "cyprian-letter-fidus", "video-schmitz-infant-baptism", "video-staples-infant-baptism"],
+    resources: ["ca-early-infant-baptism", "cyprian-letter-fidus", "video-schmitz-infant-baptism", "video-staples-infant-baptism", "vid-is-infant-baptism-biblical-circumcision-and-the"],
     related: ["baptism", "confirmation", "catechumen-or-candidate", "are-catholics-christians", "raising-children-in-faith"],
     debate: {
       catholicPosition: {
@@ -607,7 +607,7 @@ export const sacraments: Topic[] = [
       ],
       documents: ["ecclesia-de-eucharistia", "trent-session-22", "sacrosanctum-concilium", "lumen-gentium"],
     },
-    resources: ["stpaul-re-presentation-of-calvary", "ca-early-church-sacrifice", "didache", "luther-babylonian-captivity", "hahn-eucharist-new-testament", "video-barron-sacrifice-covenant-banquet", "video-broussard-re-crucify", "video-pitre-passover-last-supper", "video-pitre-priesthood-biblical", "aquinas-summa-iii-q22", "st-summa-iii-q83", "chrysostom-hebrews-17", "cyprian-letter-62", "cyril-catechetical-lecture-23", "augustine-city-of-god-10", "irenaeus-against-heresies-4-17", "calvin-institutes-4-18"],
+    resources: ["stpaul-re-presentation-of-calvary", "ca-early-church-sacrifice", "didache", "luther-babylonian-captivity", "hahn-eucharist-new-testament", "video-barron-sacrifice-covenant-banquet", "video-broussard-re-crucify", "video-pitre-passover-last-supper", "video-pitre-priesthood-biblical", "aquinas-summa-iii-q22", "st-summa-iii-q83", "chrysostom-hebrews-17", "cyprian-letter-62", "cyril-catechetical-lecture-23", "augustine-city-of-god-10", "irenaeus-against-heresies-4-17", "calvin-institutes-4-18", "vid-how-the-cross-of-jesus-is-present"],
     related: ["what-is-the-eucharist", "why-did-jesus-die", "mass-eucharistic-prayer", "real-presence", "mass-in-scripture", "mass-prayer-over-the-offerings", "mass-consecration", "fathers-on-the-eucharist", "bishops-priests-deacons", "what-happens-at-mass"],
     debate: {
       catholicPosition: {
@@ -759,7 +759,7 @@ export const sacraments: Topic[] = [
       ],
       documents: ["ecclesia-de-eucharistia", "sacramentum-caritatis", "mysterium-fidei", "eucharisticum-mysterium", "hcweom-introduction", "canon-law-eucharist", "redemptionis-sacramentum", "st-trent-13"],
     },
-    resources: ["ce-benediction", "ce-corpus-christi", "video-johnson-adoration", "video-ames-holy-hour", "ce-monstrance", "ce-elevation", "ce-exposition", "ce-forty-hours", "justin-first-apology", "oca-presanctified", "calvin-institutes-4-17"],
+    resources: ["ce-benediction", "ce-corpus-christi", "video-johnson-adoration", "video-ames-holy-hour", "ce-monstrance", "ce-elevation", "ce-exposition", "ce-forty-hours", "justin-first-apology", "oca-presanctified", "calvin-institutes-4-17", "vid-what-is-eucharistic-adoration", "vid-what-really-happens-in-eucharistic-adoration"],
     related: ["real-presence", "what-is-the-eucharist", "how-to-pray", "mass-genuflection", "who-can-receive-communion", "carlo-acutis", "inside-a-catholic-church", "mass-consecration", "mass-as-sacrifice", "what-happens-at-mass"],
     debate: {
       catholicPosition: {
@@ -974,7 +974,7 @@ export const sacraments: Topic[] = [
       ],
       documents: ["canon-law-penance", "reconciliatio-et-paenitentia", "st-trent-14", "st-lateran-iv", "apostolic-penitentiary-seal", "canon-law-penal-sacraments", "misericordia-dei", "notitiae-rite-of-penance-2015"],
     },
-    resources: ["video-cc-reconciliation", "video-ascension-need-confession", "ascension-how-to-go-to-confession", "schmitz-unbreakable-habit", "desales-introduction-devout-life", "ce-penance", "didache", "hermas-shepherd-mandates", "tertullian-on-repentance", "tertullian-on-modesty", "cyprian-on-the-lapsed", "ambrose-on-repentance", "augustine-creed-catechumens", "augustine-enchiridion", "sefaria-mishnah-yoma-8-9", "sefaria-mt-repentance-1"],
+    resources: ["video-cc-reconciliation", "video-ascension-need-confession", "ascension-how-to-go-to-confession", "schmitz-unbreakable-habit", "desales-introduction-devout-life", "ce-penance", "didache", "hermas-shepherd-mandates", "tertullian-on-repentance", "tertullian-on-modesty", "cyprian-on-the-lapsed", "ambrose-on-repentance", "augustine-creed-catechumens", "augustine-enchiridion", "sefaria-mishnah-yoma-8-9", "sefaria-mt-repentance-1", "vid-the-sacrament-of-reconciliation"],
     related: ["how-to-go-to-confession", "why-confess-to-a-priest", "mortal-and-venial-sin", "returning-to-the-church", "anointing-of-the-sick", "temptation", "does-god-still-love-me", "what-is-sin", "how-are-we-saved", "why-did-jesus-die", "abuse-crisis"],
   },
   {
@@ -1032,7 +1032,7 @@ export const sacraments: Topic[] = [
       ],
       documents: ["canon-law-penance", "reconciliatio-et-paenitentia", "apostolic-penitentiary-seal", "st-trent-14"],
     },
-    resources: ["ascension-why-confess-to-a-priest", "video-staples-why-confess", "ambrose-on-repentance", "cyprian-on-the-lapsed", "ce-penance", "oca-penance", "luther-small-catechism-confession", "apology-augsburg-confession", "bcp-1662-communion", "calvin-institutes-3-4", "heidelberg-catechism", "second-london-confession-15"],
+    resources: ["ascension-why-confess-to-a-priest", "video-staples-why-confess", "ambrose-on-repentance", "cyprian-on-the-lapsed", "ce-penance", "oca-penance", "luther-small-catechism-confession", "apology-augsburg-confession", "bcp-1662-communion", "calvin-institutes-3-4", "heidelberg-catechism", "second-london-confession-15", "vid-confession-did-jesus-really-institute-it"],
     related: ["confession", "how-to-go-to-confession", "bishops-priests-deacons", "sola-scriptura", "apostolic-succession", "peter-the-rock", "what-is-sacred-tradition", "anointing-of-the-sick"],
     debate: {
       catholicPosition: {

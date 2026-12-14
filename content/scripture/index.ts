@@ -132,7 +132,7 @@ const more: Record<string, string[]> = {
   esther: ["video-cavins-return", "yale-rlst145-lecture-24"],
   "1-maccabees": ["video-cavins-maccabean-revolt"],
   "2-maccabees": ["video-cavins-maccabean-revolt"],
-  job: ["video-barron-job-suffering", "book-aquinas-job"],
+  job: ["book-aquinas-job"],
   psalms: ["video-barron-psalms", "fathers-augustine-psalms", "fathers-hippolytus-exegetical-fragments"],
   proverbs: ["fathers-hippolytus-exegetical-fragments"],
   isaiah: ["book-aquinas-isaiah"],

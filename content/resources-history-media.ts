@@ -8,15 +8,14 @@ import type { Resource } from "./types";
 export const historyMedia: Resource[] = [
   {"id": "crs-epic-journey-through-church-history", "type": "course", "title": "Epic: A Journey Through Church History", "source": "Dr. Steve Weidenkopf, Ascension", "access": "purchase", "url": "https://ascensionpress.com/collections/epic-a-journey-through-church-history", "verified": "2026-12-14"},
   {"id": "vid-the-earliest-moments-of-the-church", "type": "video", "title": "The Earliest Moments of the Church - Bishop Barron's Sunday Sermon", "source": "Bishop Robert Barron, YouTube", "review": "supplementary", "presenter": "Bishop Robert Barron", "year": 2024, "url": "https://www.youtube.com/watch?v=GfuPBlTqYiQ", "verified": "2026-12-14"},
-  {"id": "vid-why-did-saint-paul-convert-from-judaism", "type": "video", "title": "Why Did Saint Paul Convert from Judaism to Christianity?", "source": "Bishop Robert Barron, YouTube", "review": "supplementary", "presenter": "Bishop Robert Barron", "year": 2025, "url": "https://www.youtube.com/watch?v=f03l7axUZhA", "verified": "2026-12-14"},
   {"id": "vid-kosher-foods-and-the-council-of-jerusalem", "type": "video", "title": "Kosher Foods and the Council of Jerusalem (Acts 15) / Dr. Brant Pitre", "source": "Catholic Productions, YouTube", "review": "supplementary", "presenter": "Dr. Brant Pitre", "year": 2019, "url": "https://www.youtube.com/watch?v=s-FuWveRWO4", "verified": "2026-12-14"},
   {"id": "vid-when-is-the-church-s-birthday", "type": "video", "title": "When is the Church’s Birthday", "source": "Catholic Answers, YouTube", "review": "supplementary", "presenter": "Steve Weidenkopf", "year": 2026, "url": "https://www.youtube.com/watch?v=iQQPx3-W_wQ", "verified": "2026-12-14"},
   {"id": "art-what-happened-on-pentecost", "type": "article", "title": "What Happened on Pentecost?", "source": "Jimmy Akin, Catholic Answers Magazine", "year": 2026, "url": "https://www.catholic.com/magazine/online-edition/what-happened-on-pentecost", "verified": "2026-12-14"},
   {"id": "art-what-acts-leaves-out", "type": "article", "title": "What Acts Leaves Out", "source": "Jimmy Akin, Catholic Answers Magazine", "year": 2024, "url": "https://www.catholic.com/magazine/online-edition/what-acts-leaves-out", "verified": "2026-12-14"},
+  {"id": "crs-epic-the-early-church", "type": "course", "title": "Epic: The Early Church (10 sessions)", "source": "Dr. Steve Weidenkopf, Ascension", "access": "purchase", "url": "https://ascensionpress.com/pages/program/epic-the-early-church", "verified": "2026-12-14"},
   {"id": "vid-more-church-fathers-you-should-know-part", "type": "video", "title": "More Church Fathers You Should Know (Part 2 of 3)", "source": "Bishop Robert Barron, YouTube", "review": "supplementary", "presenter": "Bishop Robert Barron", "year": 2020, "url": "https://www.youtube.com/watch?v=I_tRPF-8qhY", "verified": "2026-12-14"},
   {"id": "vid-the-genius-of-st-irenaeus", "type": "video", "title": "The Genius of St. Irenaeus", "source": "Bishop Robert Barron, YouTube", "review": "supplementary", "presenter": "Bishop Robert Barron", "year": 2021, "url": "https://www.youtube.com/watch?v=db_30gftdOo", "verified": "2026-12-14"},
   {"id": "vid-the-great-army-of-the-martyrs", "type": "video", "title": "The Great Army of the Martyrs - Bishop Barron's Sunday Sermon", "source": "Bishop Robert Barron, YouTube", "review": "supplementary", "presenter": "Bishop Robert Barron", "year": 2022, "url": "https://www.youtube.com/watch?v=OX2Bc2A4lVs", "verified": "2026-12-14"},
-  {"id": "vid-the-church-father-protestants-fear-most", "type": "video", "title": "The Church Father Protestants fear most . . .", "source": "The Counsel of Trent, YouTube", "review": "supplementary", "presenter": "Trent Horn", "year": 2021, "url": "https://www.youtube.com/watch?v=O1i2Aji49ig", "verified": "2026-12-14"},
   {"id": "vid-very-first-fathers", "type": "video", "title": "Very First Fathers", "source": "Jimmy Akin, YouTube", "review": "supplementary", "presenter": "Jimmy Akin", "year": 2024, "url": "https://www.youtube.com/watch?v=Ie7Xz--CBLA", "verified": "2026-12-14"},
   {"id": "vid-chrysostom-jerome-augustine-and-gregory-the-great", "type": "video", "title": "Chrysostom, Jerome, Augustine, and Gregory the Great (Part 3 of 3)", "source": "Bishop Robert Barron, YouTube", "review": "supplementary", "presenter": "Bishop Robert Barron", "year": 2020, "url": "https://www.youtube.com/watch?v=61X8HsrIUw8", "verified": "2026-12-14"},
   {"id": "vid-arianism-then-and-now", "type": "video", "title": "Arianism, Then and Now", "source": "Bishop Robert Barron, YouTube", "review": "supplementary", "presenter": "Bishop Robert Barron", "year": 2020, "url": "https://www.youtube.com/watch?v=oH6_ZPiay9g", "verified": "2026-12-14"},
@@ -26,13 +25,11 @@ export const historyMedia: Resource[] = [
   {"id": "art-did-the-church-destroy-civilization", "type": "article", "title": "Did the Church Destroy Civilization?", "source": "Steve Weidenkopf, Catholic Answers Magazine", "year": 2018, "url": "https://www.catholic.com/magazine/online-edition/did-the-church-destroy-civilization", "verified": "2026-12-14"},
   {"id": "vid-the-cave-dwelling-kid-who-changed-the", "type": "video", "title": "The Cave-Dwelling Kid Who Changed the World", "source": "Bishop Robert Barron, YouTube", "review": "supplementary", "presenter": "Bishop Robert Barron", "year": 2017, "url": "https://www.youtube.com/watch?v=CTuNsMTM_vw", "verified": "2026-12-14"},
   {"id": "vid-catholicism-the-pivotal-players-monte-cassino", "type": "video", "title": "CATHOLICISM: The Pivotal Players - Monte Cassino", "source": "Bishop Robert Barron, YouTube", "review": "supplementary", "presenter": "Bishop Robert Barron", "year": 2014, "url": "https://www.youtube.com/watch?v=K0gY5zqsrko", "verified": "2026-12-14"},
-  {"id": "vid-rebutting-gavin-ortlund-on-icons-with-jimmy", "type": "video", "title": "REBUTTING Gavin Ortlund on Icons (with Jimmy Akin)", "source": "The Counsel of Trent, YouTube", "review": "supplementary", "presenter": "Trent Horn", "year": 2023, "url": "https://www.youtube.com/watch?v=v0I33o_GA1M", "verified": "2026-12-14"},
   {"id": "art-boniface-and-the-christmas-tree", "type": "article", "title": "Boniface and the Christmas Tree", "source": "Steve Weidenkopf, Catholic Answers Magazine", "year": 2024, "url": "https://www.catholic.com/magazine/online-edition/st-boniface-and-the-christmas-tree", "verified": "2026-12-14"},
   {"id": "art-the-saintly-queen-who-changed-history", "type": "article", "title": "The Saintly Queen Who Changed History", "source": "Steve Weidenkopf, Catholic Answers Magazine", "year": 2020, "url": "https://www.catholic.com/magazine/online-edition/the-saintly-queen-who-changed-history", "verified": "2026-12-14"},
   {"id": "art-when-the-pope-looked-like-a-king", "type": "article", "title": "When the Pope Looked Like a King", "source": "Steve Weidenkopf, Catholic Answers Magazine", "year": 2022, "url": "https://www.catholic.com/magazine/online-edition/when-the-pope-looked-like-a-king", "verified": "2026-12-14"},
-  {"id": "vid-jimmy-akin-the-catholic-church-and-eastern", "type": "video", "title": "Jimmy Akin - The Catholic Church and Eastern Orthodoxy", "source": "Catholic Answers Live, YouTube", "review": "supplementary", "presenter": "Jimmy Akin", "year": 2016, "url": "https://www.youtube.com/watch?v=bTqslXWSBzQ", "verified": "2026-12-14"},
-  {"id": "vid-why-i-m-not-eastern-orthodox", "type": "video", "title": "Why I'm Not Eastern Orthodox...", "source": "Shameless Popery, YouTube", "review": "supplementary", "presenter": "Joe Heschmeyer", "year": 2025, "url": "https://www.youtube.com/watch?v=GKrRzk94j2E", "verified": "2026-12-14"},
-  {"id": "vid-rebutting-john-macarthur-s-catholic-dark-ages", "type": "video", "title": "Rebutting John MacArthur's \"Catholic Dark Ages\"", "source": "The Counsel of Trent, YouTube", "review": "supplementary", "presenter": "Trent Horn", "year": 2023, "url": "https://www.youtube.com/watch?v=cyStMP48TT4", "verified": "2026-12-14"},
+  {"id": "art-the-last-papal-martyr", "type": "article", "title": "The Last Papal Martyr", "source": "Steve Weidenkopf, Catholic Answers Magazine", "year": 2018, "url": "https://www.catholic.com/magazine/online-edition/the-last-papal-martyr", "verified": "2026-12-14"},
+  {"id": "vid-how-propaganda-poisoned-the-crusades", "type": "video", "title": "How Propaganda Poisoned the Crusades", "source": "Catholic Answers Live, YouTube", "review": "supplementary", "presenter": "Christopher Check", "year": 2023, "url": "https://www.youtube.com/watch?v=sKyJeLeun1Q", "verified": "2026-12-14"},
   {"id": "art-the-council-of-clermont-beginning-of-the", "type": "article", "title": "The Council of Clermont: Beginning of the Crusades", "source": "Steve Weidenkopf, Catholic Answers Magazine", "year": 2019, "url": "https://www.catholic.com/magazine/online-edition/the-council-of-clermont-beginning-of-the-crusades", "verified": "2026-12-14"},
   {"id": "art-the-saint-who-reformed-priestly-purity", "type": "article", "title": "The Saint Who Reformed Priestly Purity", "source": "Steve Weidenkopf, Catholic Answers Magazine", "year": 2018, "url": "https://www.catholic.com/magazine/online-edition/the-saint-who-reformed-priestly-purity", "verified": "2026-12-14"},
   {"id": "art-the-game-of-thrones-history-of-the", "type": "article", "title": "The \"Game of Thrones\" History of the Papacy", "source": "Steve Weidenkopf, Catholic Answers Magazine", "year": 2022, "url": "https://www.catholic.com/magazine/online-edition/the-game-of-thrones-history-of-the-papacy", "verified": "2026-12-14"},
@@ -46,12 +43,8 @@ export const historyMedia: Resource[] = [
   {"id": "vid-how-michelangelo-s-david-points-to-christ", "type": "video", "title": "How Michelangelo's \"David\" Points to Christ (Pivotal Players)", "source": "Bishop Robert Barron, YouTube", "review": "supplementary", "presenter": "Bishop Robert Barron", "year": 2015, "url": "https://www.youtube.com/watch?v=36wZixzLln8", "verified": "2026-12-14"},
   {"id": "art-the-fall-of-constantinople", "type": "article", "title": "The Fall of Constantinople", "source": "Steve Weidenkopf, Catholic Answers Magazine", "year": 2020, "url": "https://www.catholic.com/magazine/online-edition/the-fall-of-constantinople", "verified": "2026-12-14"},
   {"id": "art-columbus-separating-myth-from-fact", "type": "article", "title": "Columbus: Separating Myth from Fact", "source": "Steve Weidenkopf, Catholic Answers Magazine", "year": 2021, "url": "https://www.catholic.com/magazine/online-edition/columbus-the-real-story", "verified": "2026-12-14"},
-  {"id": "vid-bishop-barron-on-catholicism-and-the-reformation", "type": "video", "title": "Bishop Barron on Catholicism and the Reformation", "source": "Bishop Robert Barron, YouTube", "review": "supplementary", "presenter": "Bishop Robert Barron", "year": 2017, "url": "https://www.youtube.com/watch?v=4NFyyMxnyGI", "verified": "2026-12-14"},
-  {"id": "vid-8-myths-about-martin-luther-and-the", "type": "video", "title": "8 Myths about Martin Luther and The Reformation", "source": "Shameless Popery, YouTube", "review": "supplementary", "presenter": "Joe Heschmeyer", "year": 2024, "url": "https://www.youtube.com/watch?v=SbBJCvbFRbk", "verified": "2026-12-14"},
-  {"id": "vid-catholics-stop-saying-this-about-martin-luther", "type": "video", "title": "Catholics, Stop Saying THIS About Martin Luther", "source": "The Counsel of Trent, YouTube", "review": "supplementary", "presenter": "Trent Horn", "year": 2026, "url": "https://www.youtube.com/watch?v=VALHpTT4Ib8", "verified": "2026-12-14"},
-  {"id": "vid-who-was-martin-luther", "type": "video", "title": "Who Was Martin Luther?", "source": "Catholic Answers, YouTube", "review": "supplementary", "presenter": "Steve Weidenkopf", "year": 2026, "url": "https://www.youtube.com/watch?v=n4gXdd3z5fk", "verified": "2026-12-14"},
-  {"id": "vid-why-did-martin-luther-remove-books-from", "type": "video", "title": "*Why* Did Martin Luther Remove Books from the Bible? w/@JimmyAkin", "source": "Catholic Answers Live, YouTube", "review": "supplementary", "presenter": "Jimmy Akin", "year": 2024, "url": "https://www.youtube.com/watch?v=17_lG2Pv5NQ", "verified": "2026-12-14"},
   {"id": "art-the-protestants-who-came-before-the-protestants", "type": "article", "title": "The Protestants Who Came Before the Protestants", "source": "Steve Weidenkopf, Catholic Answers Magazine", "year": 2022, "url": "https://www.catholic.com/magazine/online-edition/the-protestants-who-came-before-the-protestants", "verified": "2026-12-14"},
+  {"id": "art-excommunicating-the-queen", "type": "article", "title": "Excommunicating the Queen", "source": "Steve Weidenkopf, Catholic Answers Magazine", "year": 2020, "url": "https://www.catholic.com/magazine/online-edition/excommunicating-the-queen", "verified": "2026-12-14"},
   {"id": "vid-the-dark-night-of-the-soul", "type": "video", "title": "The Dark Night of the Soul", "source": "Bishop Robert Barron, YouTube", "review": "supplementary", "presenter": "Bishop Robert Barron", "year": 2021, "url": "https://www.youtube.com/watch?v=lMA43kVVldc", "verified": "2026-12-14"},
   {"id": "vid-st-teresa-of-vila-s-guide-to", "type": "video", "title": "St. Teresa of Ávila's Guide to Growth", "source": "Ascension Presents, YouTube", "review": "supplementary", "presenter": "Fr. Mark-Mary Ames, CFR", "year": 2023, "url": "https://www.youtube.com/watch?v=aJJE1VuC8K8", "verified": "2026-12-14"},
   {"id": "vid-the-galileo-affair-with-chris-check", "type": "video", "title": "The Galileo Affair (with Chris Check)", "source": "The Counsel of Trent, YouTube", "review": "supplementary", "presenter": "Trent Horn", "year": 2023, "url": "https://www.youtube.com/watch?v=cjLUoIhEoLQ", "verified": "2026-12-14"},
@@ -75,18 +68,18 @@ export const historyMedia: Resource[] = [
   {"id": "vid-5-enduring-lessons-from-pope-benedict-xvi", "type": "video", "title": "5 Enduring Lessons from Pope Benedict XVI", "source": "Bishop Robert Barron, YouTube", "review": "supplementary", "presenter": "Bishop Robert Barron", "year": 2022, "url": "https://www.youtube.com/watch?v=ohZc_hI8gAk", "verified": "2026-12-14"},
   {"id": "vid-how-to-elect-a-pope-papal-conclave", "type": "video", "title": "How to Elect a Pope (Papal Conclave Explained)", "source": "Ascension Presents, YouTube", "review": "supplementary", "presenter": "Fr. Mike Schmitz, Jeff Cavins, Fr. Josh Johnson, Katie Prejean McGrady", "year": 2025, "url": "https://www.youtube.com/watch?v=1CxP49wtt0M", "verified": "2026-12-14"},
   {"id": "vid-bishop-barron-on-the-rise-of-the", "type": "video", "title": "Bishop Barron on the Rise of the “Nones”", "source": "Bishop Robert Barron, YouTube", "review": "supplementary", "presenter": "Bishop Robert Barron", "year": 2017, "url": "https://www.youtube.com/watch?v=pG2mtELrxkg", "verified": "2026-12-14"},
-  {"id": "vid-why-remain-catholic-with-so-much-scandal", "type": "video", "title": "Why Remain Catholic? (With So Much Scandal)", "source": "Bishop Robert Barron, YouTube", "review": "supplementary", "presenter": "Bishop Robert Barron", "year": 2018, "url": "https://www.youtube.com/watch?v=-ani_hnN8Fs", "verified": "2026-12-14"},
+  {"id": "art-what-went-down-with-the-sspx", "type": "article", "title": "What Went Down with the SSPX", "source": "Jimmy Akin, Catholic Answers Magazine", "year": 2026, "url": "https://www.catholic.com/magazine/online-edition/what-went-down-with-the-sspx", "verified": "2026-12-14"},
   {"id": "vid-how-the-cross-of-jesus-is-present", "type": "video", "title": "How the Cross of Jesus is Present at the Mass (Aquinas 101)", "source": "The Thomistic Institute, YouTube", "review": "supplementary", "presenter": "Dominican friars of the Thomistic Institute (Aquinas 101)", "year": 2024, "url": "https://www.youtube.com/watch?v=IKYlGGSQVnE", "verified": "2026-12-14"},
   {"id": "vid-the-earliest-writings-on-the-eucharist", "type": "video", "title": "The Earliest Writings on the Eucharist", "source": "Jimmy Akin, YouTube", "review": "supplementary", "presenter": "Jimmy Akin", "year": 2023, "url": "https://www.youtube.com/watch?v=3kPrqs0ubkg", "verified": "2026-12-14"},
   {"id": "vid-the-bible-on-the-eucharist-strange-sacrificial", "type": "video", "title": "The Bible on the Eucharist: Strange, Sacrificial, Serious, Sacramental, and Shocking", "source": "Shameless Popery, YouTube", "review": "supplementary", "presenter": "Joe Heschmeyer", "year": 2023, "url": "https://www.youtube.com/watch?v=SjxJ1opS1YA", "verified": "2026-12-14"},
   {"id": "art-is-the-eucharist-a-symbol-or-is", "type": "article", "title": "Is the Eucharist a Symbol, or Is It Real?", "source": "Tim Staples, Catholic Answers Magazine", "year": 2023, "url": "https://www.catholic.com/magazine/online-edition/is-the-eucharist-a-symbol-or-is-it-real", "verified": "2026-12-14"},
   {"id": "art-what-if-protestants-are-right-about-the", "type": "article", "title": "What If Protestants Are Right About the Eucharist?", "source": "Joe Heschmeyer, Catholic Answers Magazine", "year": 2024, "url": "https://www.catholic.com/magazine/online-edition/what-if-protestants-are-right-about-the-eucharist", "verified": "2026-12-14"},
   {"id": "art-why-a-sacrifice", "type": "article", "title": "Why a Sacrifice?", "source": "Tim Staples, Catholic Answers Magazine", "year": 2022, "url": "https://www.catholic.com/magazine/print-edition/why-a-sacrifice", "verified": "2026-12-14"},
+  {"id": "vid-why-catholics-have-a-pope", "type": "video", "title": "Why Catholics Have a Pope", "source": "Ascension Presents, YouTube", "review": "supplementary", "year": 2019, "url": "https://www.youtube.com/watch?v=p4N0hSMCAIU", "verified": "2026-12-14"},
   {"id": "vid-day-123-the-pope", "type": "video", "title": "Day 123: The Pope — The Catechism in a Year (with Fr. Mike Schmitz)", "source": "The Catechism in a Year (with Fr. Mike Schmitz), YouTube", "review": "supplementary", "presenter": "Fr. Mike Schmitz", "year": 2023, "url": "https://www.youtube.com/watch?v=6vMPBW8SN78", "verified": "2026-12-14"},
   {"id": "vid-why-do-catholics-have-a-pope-origins", "type": "video", "title": "Why Do Catholics Have a Pope? Origins of the Papacy (Aquinas 101)", "source": "The Thomistic Institute, YouTube", "review": "supplementary", "presenter": "Dominican friars of the Thomistic Institute (Aquinas 101)", "year": 2026, "url": "https://www.youtube.com/watch?v=BOjG80AM0NQ", "verified": "2026-12-14"},
   {"id": "vid-a-dominican-priest-explains-apostolic-succession", "type": "video", "title": "A Dominican Priest Explains Apostolic Succession (Aquinas 101)", "source": "The Thomistic Institute, YouTube", "review": "supplementary", "presenter": "Dominican friars of the Thomistic Institute (Aquinas 101)", "year": 2026, "url": "https://www.youtube.com/watch?v=JOuMrzy-SoY", "verified": "2026-12-14"},
   {"id": "vid-did-the-early-church-have-popes-with", "type": "video", "title": "Did the early Church have popes? (with Suan Sonna)", "source": "The Counsel of Trent, YouTube", "review": "supplementary", "presenter": "Trent Horn", "year": 2022, "url": "https://www.youtube.com/watch?v=6ky_tZ5qLq0", "verified": "2026-12-14"},
-  {"id": "vid-the-one-passage-that-proves-the-papacy", "type": "video", "title": "The One Passage that Proves the Papacy (to Protestants)", "source": "Shameless Popery, YouTube", "review": "supplementary", "presenter": "Joe Heschmeyer", "year": 2024, "url": "https://www.youtube.com/watch?v=2SzRhqbVPes", "verified": "2026-12-14"},
   {"id": "vid-does-the-catholic-church-have-unbroken-apostolic", "type": "video", "title": "Does the Catholic Church Have Unbroken Apostolic Succession?", "source": "Catholic Answers Live, YouTube", "review": "supplementary", "presenter": "Jimmy Akin", "year": 2024, "url": "https://www.youtube.com/watch?v=La-EmKSKSPk", "verified": "2026-12-14"},
   {"id": "vid-mary-the-ark-of-the-new-covenant", "type": "video", "title": "Mary, the Ark of the New Covenant / Dr. Brant Pitre", "source": "Catholic Productions, YouTube", "review": "supplementary", "presenter": "Dr. Brant Pitre", "year": 2019, "url": "https://www.youtube.com/watch?v=jmNWqLSJcJI", "verified": "2026-12-14"},
   {"id": "vid-the-assumption-of-mary-is-it-biblical", "type": "video", "title": "The Assumption of Mary: Is It Biblical? / Dr. Brant Pitre", "source": "Catholic Productions, YouTube", "review": "supplementary", "presenter": "Dr. Brant Pitre", "year": 2021, "url": "https://www.youtube.com/watch?v=4vOPWJBjAPg", "verified": "2026-12-14"},
@@ -96,13 +89,9 @@ export const historyMedia: Resource[] = [
   {"id": "art-how-can-mary-be-god-s-mother", "type": "article", "title": "How Can Mary Be God’s Mother?", "source": "Tim Staples, Catholic Answers Magazine", "year": 2025, "url": "https://www.catholic.com/magazine/print-edition/how-can-mary-be-gods-mother", "verified": "2026-12-14"},
   {"id": "vid-day-10-the-apostolic-tradition", "type": "video", "title": "Day 10: The Apostolic Tradition — The Catechism in a Year (with Fr. Mike Schmitz)", "source": "The Catechism in a Year (with Fr. Mike Schmitz), YouTube", "review": "supplementary", "presenter": "Fr. Mike Schmitz", "year": 2023, "url": "https://www.youtube.com/watch?v=zkg_64i4uVY", "verified": "2026-12-14"},
   {"id": "vid-saint-paul-and-tradition", "type": "video", "title": "Saint Paul and Tradition / Dr. Brant Pitre", "source": "Catholic Productions, YouTube", "review": "supplementary", "presenter": "Dr. Brant Pitre", "year": 2023, "url": "https://www.youtube.com/watch?v=397_qsa6U5s", "verified": "2026-12-14"},
-  {"id": "vid-the-fallacy-of-sola-scriptura-church-fathers", "type": "video", "title": "The Fallacy of \"Sola Scriptura\" Church Fathers", "source": "The Counsel of Trent, YouTube", "review": "supplementary", "presenter": "Trent Horn", "year": 2024, "url": "https://www.youtube.com/watch?v=qjHBu9tAQ1Y", "verified": "2026-12-14"},
-  {"id": "vid-the-secret-origin-of-sola-scriptura-catholics", "type": "video", "title": "The Secret Origin of Sola Scriptura (Catholics Named It)", "source": "Jimmy Akin, YouTube", "review": "supplementary", "presenter": "Jimmy Akin", "year": 2026, "url": "https://www.youtube.com/watch?v=NG4rZWehlqo", "verified": "2026-12-14"},
   {"id": "art-the-shifting-definition-of-sola-scriptura", "type": "article", "title": "The Shifting Definition of Sola Scriptura", "source": "Jimmy Akin, Catholic Answers Magazine", "year": 2024, "url": "https://www.catholic.com/magazine/print-edition/the-shifting-definition-of-sola-scriptura", "verified": "2026-12-14"},
   {"id": "art-the-bible-against-tradition", "type": "article", "title": "The Bible Against Tradition?", "source": "Joe Heschmeyer, Catholic Answers Magazine", "year": 2024, "url": "https://www.catholic.com/magazine/online-edition/the-bible-and-other-traditions", "verified": "2026-12-14"},
-  {"id": "vid-sola-fide-s-absence-in-the-early", "type": "video", "title": "Sola Fide's Absence in the Early Church", "source": "The Counsel of Trent, YouTube", "review": "supplementary", "presenter": "Trent Horn", "year": 2023, "url": "https://www.youtube.com/watch?v=V15S2y1LVO8", "verified": "2026-12-14"},
-  {"id": "vid-protestants-still-can-t-explain-james-2", "type": "video", "title": "Protestants Still Can't Explain James 2", "source": "The Counsel of Trent, YouTube", "review": "supplementary", "presenter": "Trent Horn", "year": 2025, "url": "https://www.youtube.com/watch?v=0LwEgFig00A", "verified": "2026-12-14"},
-  {"id": "vid-aquinas-and-luther-on-justification-i-dr", "type": "video", "title": "Aquinas and Luther on Justification I Dr. Nathaniel Peters", "source": "The Thomistic Institute, YouTube", "review": "supplementary", "presenter": "Dr. Nathaniel Peters", "year": 2025, "url": "https://www.youtube.com/watch?v=z3PQ6LN6o6Q", "verified": "2026-12-14"},
+  {"id": "art-what-good-is-sacred-tradition", "type": "article", "title": "What Good Is Sacred Tradition?", "source": "Karlo Broussard, Catholic Answers Magazine", "year": 2026, "url": "https://www.catholic.com/magazine/online-edition/what-good-is-sacred-tradition", "verified": "2026-12-14"},
   {"id": "art-justification-declaration-or-inner-transformation", "type": "article", "title": "Justification: Declaration or Inner Transformation?", "source": "Karlo Broussard, Catholic Answers Magazine", "year": 2026, "url": "https://www.catholic.com/magazine/blog/justification-declaration-or-inner-transformation", "verified": "2026-12-14"},
   {"id": "art-protestants-and-the-paid-in-full-myth", "type": "article", "title": "Protestants and the 'Paid in Full' Myth", "source": "Trent Horn, Catholic Answers Magazine", "year": 2024, "url": "https://www.catholic.com/magazine/online-edition/protestants-and-the-paid-in-full-myth", "verified": "2026-12-14"},
   {"id": "art-eternal-security-and-a-helpless-god", "type": "article", "title": "Eternal Security and a Helpless God", "source": "Karlo Broussard, Catholic Answers Magazine", "year": 2025, "url": "https://www.catholic.com/magazine/online-edition/eternal-security-and-a-helpless-god", "verified": "2026-12-14"},
@@ -139,17 +128,16 @@ export const historyMediaFor: Record<string, string[]> = {
   ],
   "apostolic-church": [
     "vid-the-earliest-moments-of-the-church",
-    "vid-why-did-saint-paul-convert-from-judaism",
     "vid-kosher-foods-and-the-council-of-jerusalem",
     "vid-when-is-the-church-s-birthday",
     "art-what-happened-on-pentecost",
-    "art-what-acts-leaves-out"
+    "art-what-acts-leaves-out",
+    "crs-epic-the-early-church"
   ],
   "martyrs-and-apologists": [
     "vid-more-church-fathers-you-should-know-part",
     "vid-the-genius-of-st-irenaeus",
     "vid-the-great-army-of-the-martyrs",
-    "vid-the-church-father-protestants-fear-most",
     "vid-very-first-fathers"
   ],
   "fathers-and-councils": [
@@ -163,18 +151,16 @@ export const historyMediaFor: Record<string, string[]> = {
   "east-and-west": [
     "vid-the-cave-dwelling-kid-who-changed-the",
     "vid-catholicism-the-pivotal-players-monte-cassino",
-    "vid-rebutting-gavin-ortlund-on-icons-with-jimmy",
     "art-boniface-and-the-christmas-tree",
     "art-the-saintly-queen-who-changed-history",
-    "art-when-the-pope-looked-like-a-king"
+    "art-when-the-pope-looked-like-a-king",
+    "art-the-last-papal-martyr"
   ],
   "christendom-and-schism": [
-    "vid-jimmy-akin-the-catholic-church-and-eastern",
-    "vid-why-i-m-not-eastern-orthodox",
-    "vid-rebutting-john-macarthur-s-catholic-dark-ages",
     "art-the-council-of-clermont-beginning-of-the",
     "art-the-saint-who-reformed-priestly-purity",
-    "art-the-game-of-thrones-history-of-the"
+    "art-the-game-of-thrones-history-of-the",
+    "vid-how-propaganda-poisoned-the-crusades"
   ],
   "friars-universities-crisis": [
     "vid-the-tomb-of-st-francis-pivotal-players",
@@ -191,12 +177,8 @@ export const historyMediaFor: Record<string, string[]> = {
     "art-columbus-separating-myth-from-fact"
   ],
   "protestant-reformation": [
-    "vid-bishop-barron-on-catholicism-and-the-reformation",
-    "vid-8-myths-about-martin-luther-and-the",
-    "vid-catholics-stop-saying-this-about-martin-luther",
-    "vid-who-was-martin-luther",
-    "vid-why-did-martin-luther-remove-books-from",
-    "art-the-protestants-who-came-before-the-protestants"
+    "art-the-protestants-who-came-before-the-protestants",
+    "art-excommunicating-the-queen"
   ],
   "catholic-reformation": [
     "vid-the-dark-night-of-the-soul",
@@ -228,7 +210,7 @@ export const historyMediaFor: Record<string, string[]> = {
     "vid-5-enduring-lessons-from-pope-benedict-xvi",
     "vid-how-to-elect-a-pope-papal-conclave",
     "vid-bishop-barron-on-the-rise-of-the",
-    "vid-why-remain-catholic-with-so-much-scandal"
+    "art-what-went-down-with-the-sspx"
   ],
   "eucharist-and-mass": [
     "vid-how-the-cross-of-jesus-is-present",
@@ -243,8 +225,8 @@ export const historyMediaFor: Record<string, string[]> = {
     "vid-why-do-catholics-have-a-pope-origins",
     "vid-a-dominican-priest-explains-apostolic-succession",
     "vid-did-the-early-church-have-popes-with",
-    "vid-the-one-passage-that-proves-the-papacy",
-    "vid-does-the-catholic-church-have-unbroken-apostolic"
+    "vid-does-the-catholic-church-have-unbroken-apostolic",
+    "vid-why-catholics-have-a-pope"
   ],
   "mary": [
     "vid-mary-the-ark-of-the-new-covenant",
@@ -257,16 +239,12 @@ export const historyMediaFor: Record<string, string[]> = {
   "scripture-and-tradition": [
     "vid-day-10-the-apostolic-tradition",
     "vid-saint-paul-and-tradition",
-    "vid-the-fallacy-of-sola-scriptura-church-fathers",
-    "vid-the-secret-origin-of-sola-scriptura-catholics",
     "art-the-shifting-definition-of-sola-scriptura",
-    "art-the-bible-against-tradition"
+    "art-the-bible-against-tradition",
+    "art-what-good-is-sacred-tradition"
   ],
   "salvation-and-grace": [
-    "vid-sola-fide-s-absence-in-the-early",
-    "vid-protestants-still-can-t-explain-james-2",
     "art-protestants-and-the-paid-in-full-myth",
-    "vid-aquinas-and-luther-on-justification-i-dr",
     "art-justification-declaration-or-inner-transformation",
     "art-eternal-security-and-a-helpless-god"
   ],

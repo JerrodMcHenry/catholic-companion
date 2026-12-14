@@ -381,7 +381,7 @@ export function searchEntries(): SearchEntry[] {
     description: "Inspiration, oral tradition, the canon, the Church Fathers, manuscripts, translations, and why Catholic, Protestant and Orthodox Bibles differ.",
     fields: [
       ["How We Got the Bible", WEIGHT.title],
-      ["how we got the Bible; history of the Bible; how the Bible was written; how was the Bible formed; who wrote the Bible; who decided what books are in the Bible; Bible manuscripts; Dead Sea Scrolls; Codex Sinaiticus; Codex Vaticanus; textual criticism; Masoretic text; Vulgate; Douay-Rheims; King James Bible; Bible translations history; Orthodox Bible; Ethiopian Bible; Protestant Bible; Luther's Bible", WEIGHT.alias],
+      ["how we got the Bible; history of the Bible; how the Bible was written; how was the Bible formed; who wrote the Bible; who decided what books are in the Bible; canon of Scripture; Bible canon; formation of the canon; Bible manuscripts; Dead Sea Scrolls; Codex Sinaiticus; Codex Vaticanus; textual criticism; Masoretic text; Vulgate; Douay-Rheims; King James Bible; Bible translations history; Orthodox Bible; Ethiopian Bible; Protestant Bible; Luther's Bible", WEIGHT.alias],
     ],
   });
   for (const b of bibleBooks) {

@@ -280,7 +280,7 @@ export const apologeticsTopics: Topic[] = [
       ],
       documents: ["dominus-iesus"],
     },
-    resources: ["ca-jesus-is-god", "ca-god-of-the-jws", "ca-divinity-mark-broussard", "video-pitre-did-jesus-claim-god", "podcast-akin-trial-son-of-man", "pliny-letters-10-96", "augustine-on-the-trinity-1", "athanasius-against-arians-3"],
+    resources: ["ca-jesus-is-god", "ca-god-of-the-jws", "ca-divinity-mark-broussard", "video-pitre-did-jesus-claim-god", "podcast-akin-trial-son-of-man", "pliny-letters-10-96", "augustine-on-the-trinity-1", "athanasius-against-arians-3", "vid-jesus-christ-true-god-and-true-man"],
     related: ["sola-scriptura", "real-presence", "who-is-jesus", "incarnation", "what-is-the-trinity", "did-jesus-exist", "council-of-nicaea", "understanding-the-four-gospels"],
     debate: {
       perspectives: [
@@ -956,7 +956,7 @@ export const apologeticsTopics: Topic[] = [
       ],
       documents: ["lumen-gentium", "dei-verbum", "st-cdf-responses-2007"],
     },
-    resources: ["ca-early-apostolic-succession", "ca-bishop-priest-deacon", "tertullian-prescription", "video-pitre-apostolic-succession-acts-14", "video-staples-apostolic-succession", "video-ciy-120-apostolic-church", "clement-1-corinthians", "ignatius-magnesians", "ignatius-trallians", "irenaeus-against-heresies-3-3", "st-thirty-nine-articles", "chicago-lambeth-quadrilateral", "porvoo-common-statement", "porvoo-statement-introduction"],
+    resources: ["ca-early-apostolic-succession", "ca-bishop-priest-deacon", "tertullian-prescription", "video-pitre-apostolic-succession-acts-14", "video-staples-apostolic-succession", "video-ciy-120-apostolic-church", "clement-1-corinthians", "ignatius-magnesians", "ignatius-trallians", "irenaeus-against-heresies-3-3", "st-thirty-nine-articles", "chicago-lambeth-quadrilateral", "porvoo-common-statement", "porvoo-statement-introduction", "vid-a-dominican-priest-explains-apostolic-succession"],
     related: ["bishops-priests-deacons", "peter-the-rock", "did-jesus-found-a-church", "what-is-the-magisterium", "marks-of-the-church"],
     debate: {
       catholicPosition: {
