@@ -14,8 +14,10 @@ new page) are approved and committed together (`9bc877b`; `docs/evidence/ne3-bat
 `assumption`, and the owner's Rosary amendment, placed in the existing `the-rosary`) is approved and committed
 (`1c78465`; `docs/evidence/ne3-batch-7.md`). Batch 8 (Confession and Reconciliation: the three Confession and sin
 topics deepened with theological, biblical and historical paragraphs only; they stay on the pastoral KEEP list, and the
-model pages are unchanged) is implemented locally and awaits the owner's review (`docs/evidence/ne3-batch-8.md`).
-Batch 9 is **not started**; it needs the owner's approval before it begins.
+model pages are unchanged) is approved and committed (`a61b4a0`; `docs/evidence/ne3-batch-8.md`). Batch 9 (Suffering,
+Evil and Christian Hope: `problem-of-evil` deepened with theological, philosophical, biblical and historical paragraphs
+only; it stays on the pastoral KEEP list, and the model pages `unanswered-prayer` and `coping-with-grief` are unchanged)
+is implemented locally and awaits the owner's review (`docs/evidence/ne3-batch-9.md`). Batch 9 is the last NE3 batch.
 
 **What approval means here.** Three kinds of approval are kept apart:
 - **Development approval** (the owner): authorises a defined batch or checkpoint to be built, and accepts it after
@@ -130,8 +132,8 @@ owner's approval before the next batch. Batch size is 4–7 topics.
 | 5 | Scripture and Tradition | `what-is-sacred-tradition`, `sola-scriptura`, `what-is-the-bible`, `inspiration-of-scripture`, `how-to-read-the-bible`, `salvation-history`; new topic: Inspiration and Inerrancy | **Approved and committed** (`9bc877b`; `docs/evidence/ne3-batch-5.md`). Canon history goes to NE4C, with a link |
 | 6 | Salvation and grace | `what-is-grace`, `what-is-sin`, `original-sin`, `how-are-we-saved`, `salvation-of-non-christians`, `faith-and-works` | **Approved and committed** (`9bc877b`; `docs/evidence/ne3-batch-6.md`). The history of *extra ecclesiam* |
 | 7 | Mary | `who-is-mary`, `mother-of-god`, `why-honor-mary`, `praying-to-saints`; new topics: the Assumption, the Perpetual Virginity | **Approved and committed** (`1c78465`; `docs/evidence/ne3-batch-7.md`; with the owner's Rosary amendment, placed in `the-rosary`). Include *Mater Populi Fidelis* (2025) on Marian titles |
-| 8 | Confession | `confession`, `why-confess-to-a-priest`, `mortal-and-venial-sin` | **Implemented, awaiting the owner's review** (`docs/evidence/ne3-batch-8.md`): theology, Scripture and history added; the pages stay on the KEEP list and **pastoral review first** still applies before any further change (review items 1.21, 7.16, 8.12) |
-| 9 | Suffering and evil | `problem-of-evil` | **Pastoral review first** |
+| 8 | Confession | `confession`, `why-confess-to-a-priest`, `mortal-and-venial-sin` | **Approved and committed** (`a61b4a0`; `docs/evidence/ne3-batch-8.md`): theology, Scripture and history added; the pages stay on the KEEP list and **pastoral review first** still applies before any further change (review items 1.21, 7.16, 8.12) |
+| 9 | Suffering and evil | `problem-of-evil` | **Implemented, awaiting the owner's review** (`docs/evidence/ne3-batch-9.md`): theology, philosophy, Scripture and history added in Learn more; the page stays on the KEEP list and **pastoral review first** still applies before any further change (review items 1.22, 2.36, 6.25, 7.17, 8.13, 10.28). `unanswered-prayer` and `coping-with-grief` unchanged; the Gethsemane / Hebrews 5:7 item stays deferred |
 
 **Carried forward from Batch 0** (verified but not changed, because they are teaching or pastoral changes):
 - `unanswered-prayer`: Gethsemane and Hebrews 5:7 (Batch 9, pastoral review first).

@@ -320,6 +320,27 @@ on mercy and the sacrament of Penance; Fr. Mike Schmitz on why confess to a prie
 Aquinas 101 treatment of contrition and satisfaction; a historian's talk on the development of penance; and an
 Orthodox and a Lutheran presentation of confession. No sensitive pastoral recordings were added.
 
+### Deferred from NE3 Batch 9 (recorded 2026-12-13; not authorized for implementation)
+Recorded during NE3 Batch 9 (`docs/evidence/ne3-batch-9.md`). Each needs its own approval in its phase; nothing has
+been built.
+
+| Opportunity | Appropriate phase | Notes |
+|---|---|---|
+| `unanswered-prayer`: Gethsemane read with Hebrews 5:7 ("was heard") and CCC 2741 (all petitions gathered in Christ's cry and heard in the Resurrection), beside "it did not" pass | After qualified pastoral review (audit item 9; review item 7.17) | The model page is unchanged; proposed wording is in the evidence file, not on the page |
+| `coping-with-grief`: links to "The hope of resurrection" and "The prayer of lament" on `problem-of-evil` | After pastoral review of the model page | No change made |
+| Showing the essential teaching open (`core`) and Scripture notes on `problem-of-evil` | After qualified pastoral review (items 1.22, 7.17) | The page stays on the KEEP list |
+| A short pointer at the top of Learn more on `problem-of-evil` to "If you are suffering now" (`#if-you-are-suffering-now`) | After clinical and pastoral review (item 7.17) | The page is now long; the crisis notice above the explanation is unchanged |
+| Moving or duplicating the philosophy (Mackie, Rowe, Plantinga, skeptical theism) into the Advanced Studies lesson "The Problem of Evil" | NE4 or NE6, owner decision | The lesson already exists; no lesson was changed |
+| Gregory the Great's *Moralia* on Job, and Athanasius beyond chapter 27, read in full; Jewish post-Holocaust theology; Orthodox and Lutheran theology of the cross from their own texts | A later batch, with verified editions | Gregory is described only through the Catholic Encyclopedia; the rest was not read |
+| The overlapping Scripture entries on `problem-of-evil` (Genesis 50, Job 38 and Romans 8 each appear in two entries) | After pastoral review | Left as they are: the snapshot keeps every earlier entry, and the audit only reports them |
+
+**NE5 multimedia gaps found in Batch 9.** No new video was added; existing verified items stay attached (Barron, Sheen,
+Fr. Mike Schmitz, Catholic Answers). Still wanted, from the priority publishers: an Aquinas 101 lecture on evil as
+privation and on providence; Bishop Barron on Job and on the problem of evil (a longer treatment); Fr. Mike Schmitz on
+redemptive suffering, only with pastoral review; a fair presentation of the evidential argument by a philosopher; a
+Jewish teacher on Job; and an Orthodox presentation of suffering and the Cross. No sensitive pastoral recordings were
+added.
+
 ### Candidate NE6 improvements (recorded, not built)
 - **Advanced Studies links to tradition pages** (recorded 2026-12-12, NE3 Batch 3 extension): lessons can link only to
   topics (`related`), not to tradition pages such as `/apologetics/oriental-orthodoxy`, so the lesson "Churches of the

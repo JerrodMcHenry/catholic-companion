@@ -403,6 +403,43 @@ for (const slug of ["confession", "why-confess-to-a-priest", "mortal-and-venial-
   ok(!/\b(is a mortal sin|are mortal sins|grave matter includes|examples of grave|you are in mortal sin|you are not in a state of grace|must confess again|confess it again)\b/i.test(added), `${slug}: no lists of grave matter, judgments of persons or repeat-confession instructions in Batch 8 text`);
 }
 
+// Batch 9 (Suffering, Evil and Christian Hope). Sources: docs/evidence/ne3-batch-9.md. The problem-of-evil page is a
+// crisis-support page and stays on the KEEP list (no `core`, no Scripture notes) until qualified pastoral review; only
+// paragraphs, references, resources, related topics, one debate argument and two Fathers were added. The snapshot
+// (docs/evidence/suffering-snapshot.json, from a61b4a0) protects what was there: the two model pages (unanswered prayer,
+// grief) are unchanged in every field, and problem-of-evil keeps its summary, crisis support, search keywords, every
+// earlier paragraph in order, Scripture, Catechism, documents, resources, related topics and earlier debate arguments.
+const snap9 = JSON.parse(readFileSync(`${R}/docs/evidence/suffering-snapshot.json`, "utf8")).topics;
+for (const [slug, was] of Object.entries(snap9)) {
+  const t = topic(slug);
+  const now = { summary: t.summary, explanation: t.explanation, scripture: t.teaching.scripture.map((r) => r.passage), catechism: t.teaching.catechism.map((r) => r.paragraphs), documents: t.teaching.documents ?? [], resources: t.resources, related: t.related, debate: t.debate ? JSON.stringify(t.debate) : null, support: t.support ?? null, keywords: t.keywords };
+  ok(KEEP.includes(slug) && t.core === undefined && (t.teaching.scripture ?? []).every((r) => r.note === undefined), `${slug}: stays on the pastoral KEEP list (no core, no Scripture notes)`);
+  ok(now.support === "crisis", `${slug}: keeps its always-visible crisis guidance`);
+  if (slug !== "problem-of-evil") { ok(JSON.stringify(now) === JSON.stringify(was), `${slug}: the model page is unchanged`); continue; }
+  ok(now.summary === was.summary && JSON.stringify(now.keywords) === JSON.stringify(was.keywords), `${slug}: the summary and search keywords are unchanged`);
+  let i = 0; for (const para of now.explanation) if (para === was.explanation[i]) i++;
+  ok(i === was.explanation.length, `${slug}: every earlier paragraph is kept word for word and in order`);
+  ok(now.explanation.at(-1) === was.explanation.at(-1), `${slug}: “If you are suffering now”, with the 988 line, is still the last paragraph`);
+  for (const k of ["scripture", "catechism", "documents", "resources", "related"]) ok(was[k].every((x) => now[k].includes(x)), `${slug}: earlier ${k} kept`);
+  const claims = (d) => (d ? JSON.parse(d).perspectives.flatMap((p) => p.arguments.map((a) => a.claim + "|" + a.response)) : []);
+  ok(claims(was.debate).every((c) => claims(now.debate).includes(c)) && JSON.parse(was.debate).catholicPosition.summary === t.debate.catholicPosition.summary, `${slug}: earlier debate arguments and the Catholic position are kept`);
+}
+const PE9 = topic("problem-of-evil").explanation.join(" ");
+const added9 = topic("problem-of-evil").explanation.filter((p) => !snap9["problem-of-evil"].explanation.includes(p)).join(" ");
+const L9 = ["the-strongest-case", "defense-and-theodicy", "what-evil-is", "a-good-creation", "what-free-will-does-not-explain", "providence-works-through-creatures", "all-things-for-good", "jobs-friends", "the-prayer-of-lament", "israels-suffering-and-hope", "jesus-and-those-who-suffer", "suffering-joined-to-christ-rightly-understood", "answering-suffering-with-love", "the-hope-of-resurrection", "witnesses-across-the-centuries", "other-voices"];
+{ const have = E.explanationAnchors(topic("problem-of-evil").explanation); for (const id of L9) ok(have.includes(id), `problem-of-evil#${id}: Batch 9 anchor`); }
+ok(/This does not make evil unreal or suffering small/.test(PE9) && /not a rival power equal to God/.test(PE9), "problem-of-evil: privation explained without making suffering unreal, and evil is no rival to God");
+ok(/summarize philosophical arguments, not Church teaching/.test(PE9) && /None of these is Church doctrine, and none has persuaded everyone/.test(PE9) && /doubting God because of suffering is not a moral failing/.test(PE9) && /the evidential form remains debated/.test(PE9), "problem-of-evil: philosophy kept apart from doctrine, skeptics treated fairly, nothing claimed as settled");
+ok(/does not by itself explain cancer, earthquakes or the suffering of animals/.test(PE9) && /nothing here suggests that people bring illness or disaster on themselves/.test(PE9), "problem-of-evil: the limits of the free-will answer are stated");
+ok(/does not mean that God arranges each tragedy to teach someone a lesson/.test(PE9) && /Providence never excuses wrongdoing/.test(PE9) && /not a claim that every hardship has a benefit we will see in this life/.test(PE9), "problem-of-evil: providence is no lesson plan, no excuse, and no promise of earthly benefit");
+ok(/Explanations that blame the sufferer are the ones the Bible itself rejects/.test(PE9), "problem-of-evil: Job's friends' explanations are rejected");
+ok(/does not read Jewish suffering, then or since, as punishment/.test(PE9) && /Nostra Aetate 4/.test(PE9) && /many Jewish interpreters, such as Rashi, as speaking of Israel itself/.test(PE9), "problem-of-evil: no Jewish suffering as punishment, and Isaiah 53's Jewish reading stated");
+ok(/nothing is missing from it/.test(PE9) && /Suffering is not good in itself/.test(PE9) && /does not ask anyone to seek it, to refuse treatment, to stay in danger or to put up with abuse/.test(PE9) && /not for a general rule/.test(PE9), "problem-of-evil: redemptive suffering with its safeguards (Christ's sacrifice complete; never seek suffering, refuse care, stay in danger or tolerate abuse)");
+ok(/it never replaces it/.test(PE9) && /Hope does not mean that grief shows weak faith/.test(PE9) && /Nor does the Church claim to know the eternal destiny of any particular person/.test(PE9) && /Faith in him does not remove suffering in this life/.test(PE9), "problem-of-evil: prayer never replaces care; grief is not weak faith; no claims about any person's destiny; faith does not remove suffering");
+// Pastoral rule (standard §2.6, brief §15): nothing added diagnoses, blames, promises outcomes or instructs individuals.
+ok(!/\b(you are being punished|God is punishing you|because of your sins?|offer it up|stop (taking )?(your )?(medication|treatment)|demonic (cause|oppression|attack)|will heal you|guarantee[sd]? (that )?(you|your|healing|recovery)|sign of weak faith|lack of faith)\b/i.test(added9), "problem-of-evil: no blame, spiritual diagnosis, promised outcome or individual instruction in Batch 9 text");
+ok((topic("problem-of-evil").debate?.perspectives ?? []).find((p) => p.tradition === "atheism")?.arguments.some((a) => /not natural evil/.test(a.response)), "problem-of-evil: the natural-evil objection is granted where it is fair");
+
 // Corrections (Batch 0). Each is documented with its source in docs/evidence/ne3-batch-0.md.
 const tacitus = "“Christus, the founder of the name, had undergone the death penalty in the reign of Tiberius, by sentence of the procurator Pontius Pilatus”";
 ok(all("did-jesus-exist").includes(tacitus) && all("was-jesus-crucified").includes(tacitus), "Tacitus is quoted in the Loeb translation the pages cite (LacusCurtius)");

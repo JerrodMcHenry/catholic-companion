@@ -2125,3 +2125,34 @@ was invented in the Middle Ages."
 topics 43. **Review items added:** 1.21, 2.35, 4.18, 6.24, 7.16, 8.12, 10.27 (231 items, 19 release blockers).
 
 **Check changes:** `check:depth` gains the Batch 8 assertions and the Confession snapshot.
+
+## NE3 Batch 9: Suffering, Evil and Christian Hope (2026-12-13)
+
+Evidence, sources, verification, gaps and the cumulative NE3 assessment: `docs/evidence/ne3-batch-9.md`. Baseline: the
+committed `a61b4a0`. No topic changes status: every topic stays *Draft*, and nothing is reviewed. No new page.
+
+**Pastoral restriction kept:** the standard marks `problem-of-evil` "pastoral review first" (§2.6), and it is a
+crisis-support page. It stays on the KEEP list (no teaching shown open, no Scripture notes); 16 paragraphs were added in
+Learn more and nothing was removed or reworded. Its summary, search keywords, crisis notice and closing paragraph ("If you
+are suffering now", with the 988 line) are unchanged. The model pages `unanswered-prayer` and `coping-with-grief` are
+unchanged; the Gethsemane / Hebrews 5:7 proposal stays deferred. A new snapshot
+(`docs/evidence/suffering-snapshot.json`) protects all three pages.
+
+**Topic deepened:** `problem-of-evil` (the strongest case: Mackie and Rowe; defense and theodicy: Plantinga, skeptical
+theism, Hick, marked as philosophy, not doctrine; what evil is: privation in Augustine and Aquinas, without making
+suffering unreal; a good creation: Genesis 1–3, CCC 357, 385, 391, 395; what free will does not explain; providence
+through creatures, never a lesson plan or an excuse; Romans 8:28 in context; Job's friends; the prayer of lament:
+Psalms 13, 22, 42, 88, Lamentations, Ecclesiastes; Israel's suffering and hope: Ezekiel 37, Isaiah 52–53 with Rashi's
+reading kept apart, Daniel 12, 2 Maccabees 7, *Nostra Aetate* 4; Jesus and those who suffer; suffering joined to Christ,
+with its safeguards; answering suffering with love; the hope of resurrection; witnesses: Irenaeus, Athanasius, Augustine,
+Gregory the Great, Aquinas, John Paul II; other voices: Maimonides, the OCA, Westminster, atheists and agnostics). One
+atheist argument (free will does not explain natural evil, granted where fair) and two Fathers added to the debate.
+
+**Links:** related topics added: `creation`, `original-sin`, `why-did-jesus-die`, `resurrection`, `heaven`,
+`anointing-of-the-sick`, `what-is-catholic-social-teaching`, `does-god-exist`. No new objection (the existing "A loving
+God would not allow suffering." already points here).
+
+**Scripture notes:** none (pastoral page). **Resources:** 8 new (2,034). **Apologetics:** common objections 47; debate
+topics 43. **Review items added:** 1.22, 2.36, 6.25, 7.17, 8.13, 10.28 (237 items, 19 release blockers).
+
+**Check changes:** `check:depth` gains the Batch 9 assertions and the suffering snapshot.
