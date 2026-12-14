@@ -367,10 +367,20 @@ Jewish worship is obsolete. No crisis safeguard was changed.
 - Full-page screenshots of both new eras at 390 and 1280 were reviewed by eye: notes with bold labels, chips, people
   list and previous/next render as in A1–A2.
 
-**Mobile length (390 px):** Era 1 20,288 px (8 chips); Era 2 27,073 (15); Era 3 32,298 (15); Era 4 43,067 (20);
-**Era 5 39,762 (17); Era 6 49,810 (22)**. Era 6 is the longest page so far, about 15% longer than Era 4. The chips menu
+**Mobile length (390 px):** Era 1 20,288 px (7 chips); Era 2 27,073 (14); Era 3 32,298 (14); Era 4 43,067 (19);
+**Era 5 39,762 (16); Era 6 49,810 (21)**. Era 6 is the longest page so far, about 15% longer than Era 4. The chips menu
 reaches every section, and every section anchor lands in view; I judged that splitting the era would change the
 approved structure, so it was not split. The owner may want to weigh it (review row 12.15).
+
+**Correction (2026-12-13, NE4A A7 Step 1 closeout; a measurement correction, not an implementation change).** The chip
+counts in the "Mobile length" paragraph above were each one too high; as first recorded they read Era 1 8, Era 2 15, Era 3 15, Era 4 20, Era 5 17, Era 6 22. The
+measuring script counted every link with the rounded style in the page's main area (`main a.rounded-full`). That
+matched the chips and also the "‹ Salvation History" back link at the top of each era page, which has the same style.
+It did not match the Save button (an earlier note attributed the error to the Save button; that was wrong). Rechecked
+in the exports saved from the historical builds: on every era page the selector matched exactly one chip per section
+plus that one back link, and nothing else. The corrected counts equal the section counts, as given above. The heights
+and every other figure stand. No educational content or page changed with this correction, and the pages as built at
+`c49bf4f` are unaffected.
 
 ## 11. Permissions
 

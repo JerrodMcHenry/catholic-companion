@@ -385,7 +385,8 @@ button and was not matched.) Recounted from the content data (one chip per secti
 pages (the links of the "In this era" list), the counts equal the section counts: 7 to 21, Era 11 18, Era 12 16. Only
 the measurement is corrected; no educational content changed, and the heights and every other figure stand. The same
 counting error appears in the A3–A5 evidence reports and in review row 12.17; they are recorded in
-`docs/evidence/ne4a-batch-a7-step-1.md` and left unchanged pending the owner's decision. Since A7 Step 1 the chips
+`docs/evidence/ne4a-batch-a7-step-1.md` and left unchanged pending the owner's decision. (Corrected in the A7 Step 1 closeout, 2026-12-13,
+with the owner's approval; each report now carries its own correction note.) Since A7 Step 1 the chips
 are replaced by a numbered contents list.
 
 ## 15. Files changed

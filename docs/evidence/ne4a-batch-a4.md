@@ -300,14 +300,24 @@ profile in an untracked `undefined/` folder inside the project. A build then fai
 the folder (it held only that Chrome profile, created minutes earlier and never tracked), set the profile to the
 scratch directory, and repeated the build, checks and browser run. Nothing tracked was affected.
 
-**Mobile length (390 px):** Era 1 20,288 px (8 chips); Era 2 27,073 (15); Era 3 32,298 (15); Era 4 43,067 (20);
-Era 5 39,762 (17); Era 6 49,810 (22); **Era 7 50,798 (18); Era 8 50,525 (15)**. Both new eras are about 2% longer than
+**Mobile length (390 px):** Era 1 20,288 px (7 chips); Era 2 27,073 (14); Era 3 32,298 (14); Era 4 43,067 (19);
+Era 5 39,762 (16); Era 6 49,810 (21); **Era 7 50,798 (17); Era 8 50,525 (14)**. Both new eras are about 2% longer than
 Era 6, the length the brief flagged. I avoided repetition by linking 17 topic sections instead of restating them,
 and kept apologetics, the virginal conception, the suffering servant, Daniel 7 and the resurrection in their topics. The
 length comes from the scope (two centuries, six major figures, Isaiah's composition, the exile and the return). Each
 era has fewer chips than Era 6, and every chip lands. I did not split or redesign the pages, as instructed. If the owner
 wants shorter pages, the clearest candidates are Elisha and Jonah (Era 7) and "Voices after the exile" (Era 8). Review
 row 12.16 asks the question.
+
+**Correction (2026-12-13, NE4A A7 Step 1 closeout; a measurement correction, not an implementation change).** The chip
+counts in the "Mobile length" paragraph above were each one too high; as first recorded they read Era 1 8, Era 2 15, Era 3 15, Era 4 20, Era 5 17, Era 6 22, Era 7 18, Era 8 15. The
+measuring script counted every link with the rounded style in the page's main area (`main a.rounded-full`). That
+matched the chips and also the "‹ Salvation History" back link at the top of each era page, which has the same style.
+It did not match the Save button (an earlier note attributed the error to the Save button; that was wrong). Rechecked
+in the exports saved from the historical builds: on every era page the selector matched exactly one chip per section
+plus that one back link, and nothing else. The corrected counts equal the section counts, as given above. The heights
+and every other figure stand. No educational content or page changed with this correction, and the pages as built at
+`584e015` are unaffected.
 
 ## 11. Permissions
 

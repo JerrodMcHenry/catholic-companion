@@ -335,9 +335,9 @@ same words. The era data is compared with the A1–A6 snapshots by `check:salvat
 - **The edit:** the A6 document's "Chips" finding and the inventory column are corrected in place, with a dated
   correction note after §14 that records the error, the method and the corrected counts. No other figure changed. The
   correction does not represent any change to approved educational content.
-- **The same error elsewhere, not changed** (needs the owner's decision):
-  - the "Mobile length" lines of `docs/evidence/ne4a-batch-a3.md`, `ne4a-batch-a4.md` and `ne4a-batch-a5.md`;
-  - review row 12.17 ("18 and 20 chips"; the right figures are 17 and 19).
+- **The same error elsewhere:** the "Mobile length" lines of `docs/evidence/ne4a-batch-a3.md`, `ne4a-batch-a4.md` and
+  `ne4a-batch-a5.md`, and review row 12.17 ("18 and 20 chips"; the right figures are 17 and 19). Corrected in the
+  closeout with the owner's approval (§12a).
 
 ## 11. Remaining A7 decisions reconciled with D1–D10
 
@@ -346,12 +346,12 @@ same words. The era data is compared with the A1–A6 snapshots by `check:salvat
 | D1 Option A+ | Approved; implemented in Step 1 | — |
 | D2 Step 1 scope | Implemented | — |
 | D3 "Heart of this era" | Not implemented, by instruction; lists kept in the assessment | — |
-| D4 Contents open by default for short eras | Not adopted: every era's contents are closed by default, Era 1 included | **Yes:** the brief did not address it. Era 1 (7 sections) could open by default if you prefer |
+| D4 Contents open by default for short eras | Not adopted: every era's contents are closed by default, Era 1 included | Resolved by the owner: Era 1 stays closed (§12a) |
 | D5 Collapsing evidential notes; note landmarks; current-section highlighting | Deferred; nothing changed (each note is still a named landmark) | Awaits human testing |
 | D6 Revelation 21:3 stop; two threads; Home link; nine back-links | Approved in principle for later steps; not built | **Yes, two points:** (a) the "God dwelling with his people" thread note's Shekhinah sentence still needs a source, or should be omitted; (b) whether the nine topics are exactly those listed in the assessment (ten-commandments, pentecost, peter-the-rock, stephen-first-martyr, ascension, original-sin, mass-in-scripture, early-church, what-is-the-bible) |
 | D7 Targeted search terms | Approved in principle; not built | **Yes:** whether Era 12 should be found for "antichrist", "666" and "millennium" (the assessment recommends it as a safeguard). "Rapture" stays excluded |
 | D8 Verified source corrections | Approved in principle; not built | **Yes:** "verified source corrections" clearly covers items 1–2 (wording) and 3, 4 and 6 (adding resources). For items 7–9 (the Maccabean feast, the Hasmonean coins, Lamentations in Holy Week) it is not clear whether to verify and cite, or to apply the qualified wording |
-| D9 Chip-count correction | Done (§10), including the correction of its cause | The same error in the A3–A5 reports and row 12.17: correct or leave? |
+| D9 Chip-count correction | Done (§10), including the correction of its cause; the A3–A5 reports and row 12.17 corrected in the closeout (§12a) | — |
 | D10 Steps as separate batches | Followed | — |
 
 ## 12. Outstanding limitations
@@ -364,6 +364,27 @@ same words. The era data is compared with the A1–A6 snapshots by `check:salvat
 - **The two disclosure edge cases** in §5.
 - **Qualified review:** no review item closed or downgraded. Row 12.19 added for the new presentation. All P0
   requirements and release blockers stand. Crisis detection and crisis-search exclusions unchanged.
+
+## 12a. Owner decisions after review (closeout, 2026-12-13)
+
+Recorded after the owner approved and committed Step 1 (`687b176`). No code or content changed with them.
+
+- **Era 1's contents stay closed by default,** like every other era (resolves D4 in §11).
+- **The wide-screen contents column keeps its four end-matter links** (People, Read it in the Bible, How the story
+  continues, Go deeper). The four extra Tab stops on desktop (§3) are accepted.
+- **Accepted for now:**
+  - **The JavaScript-off fallback for the sources panel:** a direct link to `#sources` shows the closed panel in view,
+    and one tap opens it.
+  - **The repeated "Contents" link:** clicking "Contents" again after closing the contents leaves them closed (the
+    browser fires no hash change). Recorded as a minor usability limitation for future evaluation, in review row 12.19.
+- **No additional JavaScript or architecture** is to be added to resolve these limitations at this stage.
+- **The screenshots are optional evidence** and were not required for documentation completeness. The owner committed
+  them with Step 1.
+- **The D9 follow-up:**
+  - the same chip-count error is corrected in the A3, A4 and A5 evidence reports and in review row 12.17, each with a
+    dated correction note;
+  - each count was checked in the exports saved from the historical builds;
+  - every recorded count was exactly one too high, because of the back link, not the Save button.
 
 ## 13. Changed files
 

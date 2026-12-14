@@ -342,10 +342,20 @@ repository):**
 - Full-page screenshots of both new eras at 390 and 1280 px.
 - `git status` after the runs shows only the intended files; no browser profile or temporary file is in the project.
 
-**Mobile length (390 px):** Era 1 20,288 px (8 chips); Era 2 27,073 (15); Era 3 32,298 (15); Era 4 43,067 (20);
-Era 5 39,762 (17); Era 6 49,810 (22); Era 7 50,859 (18); Era 8 50,552 (15); **Era 9 57,331 (18); Era 10 59,531 (20)**.
+**Mobile length (390 px):** Era 1 20,288 px (7 chips); Era 2 27,073 (14); Era 3 32,298 (14); Era 4 43,067 (19);
+Era 5 39,762 (16); Era 6 49,810 (21); Era 7 50,859 (17); Era 8 50,552 (14); **Era 9 57,331 (17); Era 10 59,531 (19)**.
 Eras 7–8 measure a few dozen pixels more than at A4 (50,798 and 50,525). Their content is identical (the snapshot
 check), so the difference is in rendering, not in the text.
+
+**Correction (2026-12-13, NE4A A7 Step 1 closeout; a measurement correction, not an implementation change).** The chip
+counts in the "Mobile length" paragraph above were each one too high; as first recorded they read Era 1 8, Era 2 15, Era 3 15, Era 4 20, Era 5 17, Era 6 22, Era 7 18, Era 8 15, Era 9 18, Era 10 20. The
+measuring script counted every link with the rounded style in the page's main area (`main a.rounded-full`). That
+matched the chips and also the "‹ Salvation History" back link at the top of each era page, which has the same style.
+It did not match the Save button (an earlier note attributed the error to the Save button; that was wrong). Rechecked
+in the exports saved from the historical builds: on every era page the selector matched exactly one chip per section
+plus that one back link, and nothing else. The corrected counts equal the section counts, as given above. The heights
+and every other figure stand. No educational content or page changed with this correction, and the pages as built at
+`be6f58e` are unaffected.
 
 Eras 9 and 10 are the longest pages so far, about 15% and 20% longer than Eras 7–8. Following the brief, I did not
 optimize for word count or cut meaningful coverage. I linked 48 topic sections instead of restating them, and kept
