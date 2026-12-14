@@ -1,7 +1,7 @@
 # Copyright and permissions review
 
 **Package for:** A copyright attorney or experienced permissions professional; the rights holders themselves for inquiries (the owner sends them).
-**Priority:** High (public release); not a beta blocker behind access control. **Items:** 34 (High (sacramental or obligation) 2; High 25; Medium 6; Low 1); 0 block a private beta. **Estimated time:** 9–19 hours (planning estimate only).
+**Priority:** High (public release); not a beta blocker behind access control. **Items:** 35 (High (sacramental or obligation) 2; High 26; Medium 6; Low 1); 0 block a private beta. **Estimated time:** 10–19 hours (planning estimate only).
 **Status:** not started. This package is a request for review; it is not a review.
 **Content version:** the owner names the commit or date when sending this package; review that version (see `docs/review/feedback-process.md`).
 
@@ -50,6 +50,7 @@ Start with `docs/permissions-inventory.md` ("F4A reconciliation" and the drafts 
 | 10.32 | High | No / Yes | New paraphrases and quotations (NE4A Batch A4) | Eras 7–8; `docs/evidence/ne4a-batch-a4.md` ("Permissions") | Are the quotations within fair use or the public domain? Is any paraphrase too close to its source? |
 | 10.33 | High | No / Yes | New paraphrases and quotations (NE4A Batch A5) | Eras 9–10; `docs/evidence/ne4a-batch-a5.md` ("Permissions") | Are the quotations within fair use or the public domain? Is any paraphrase too close to its source? |
 | 10.34 | High | No / Yes | New paraphrases and quotations (NE4A Batch A6) | Eras 11–12; `docs/evidence/ne4a-batch-a6.md` ("Permissions") | Are the quotations within fair use or the public domain? Is any paraphrase too close to its source? |
+| 10.35 | High | No / Yes | New paraphrases and quotations (NE4B–NE4C) | `content/scripture/books-1.ts` to `books-6.ts`, `content/scripture/how-we-got.ts`, 89 new resources in `content/resources-scripture.ts` | Are the quotations within fair use or the public domain? Is any paraphrase too close to its source? |
 | 10.7 | Medium | No / No (recommended) | Teresa of Calcutta's name and words (`content/topics/saints.ts`) | /topic/teresa-of-calcutta | Is this acceptable? Draft C |
 | 10.8 | Medium | No / No (recommended) | Other traditions' texts (Qur'an translations, LDS, Watchtower, OCA and others) | Debate sections; tradition pages | Acceptable? |
 | 10.10 | Medium | No / No (recommended) | Recordings and printable PDFs | 365 recordings; 4 guides | Confirm that linking needs no permission |

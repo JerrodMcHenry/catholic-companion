@@ -2415,3 +2415,25 @@ corrected (one too high). **Review item added:** 12.19 (286 items, 19 release bl
 - **Search:** per-era search terms (books, places, periods; Era 12's antichrist, millennium and 666), at keyword
   weight. Doctrinal queries still open their topics first; crisis behaviour is unchanged.
 - **Review item added:** 2.43 (287 items, 19 release blockers, none closed).
+
+## NE4B–NE4C: Sacred Scripture, The Books of the Bible and How We Got the Bible (2026-12-14)
+
+- **Learn → Sacred Scripture** (`/learn/scripture`): all 73 books in canonical order, Old Testament first, in nine
+  groups, with the seven deuterocanonical books and the Greek parts of Esther and Daniel marked.
+- **73 book pages** (`/learn/scripture/[book]`): who wrote it, when and where, for whom and why, what kind of book, its
+  place in Salvation History (with era links), and its place in Catholic faith and life; places to begin reading
+  (USCCB links) and further resources. Traditional attributions, scholarly views and Church teaching are kept apart.
+  About 53,000 words of original prose; 83 KJV quotations matched by script; nothing quoted from the NABRE or from the
+  deuterocanonical books.
+- **How We Got the Bible** (`/learn/scripture/how-we-got-the-bible`): eleven sections, from inspiration and oral
+  tradition to the canon, the Fathers, manuscripts, translations, the Reformation and the three canons today.
+- **Resources:** 89 new entries in `content/resources-scripture.ts`: The Bible in a Year period introductions (Jeff
+  Cavins with Fr. Mike Schmitz), Bishop Barron, Brant Pitre, the Word on Fire Bible, the Ignatius Catholic Study Bible
+  (New Testament), Scott Hahn's Catholic Bible Dictionary, St. Thomas Aquinas's commentaries, the Fathers' homilies on
+  New Advent, the remaining Open Yale lectures, and manuscript libraries. Links checked on 2026-12-14; videos are
+  "supplementary" (not watched). The Bergsma–Pitre New Testament volume could not be found and is not listed.
+- **Integration:** a Learn card; Foundations unit 3 and the OCIA Scripture subject link both pages; nine Scripture
+  topics link to them; each era page links the books it draws on; bookmarks; search (book names, other names such as
+  Qoheleth and Paralipomenon, and history-of-the-Bible terms). Book pages are never offered under crisis guidance.
+- **Checks:** `npm run check:scripture-books` (3,957 checks), added to `npm run check`.
+- **Review items added:** 2.44, 2.45, 4.19, 6.32, 8.20, 10.35, 12.20 (294 items, 19 release blockers, none closed).

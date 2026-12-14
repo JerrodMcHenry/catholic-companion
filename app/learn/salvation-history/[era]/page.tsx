@@ -7,6 +7,7 @@ import { OpenOnHash } from "@/components/open-on-hash";
 import { SaveButton } from "@/components/save-button";
 import { resourcesFor } from "@/content";
 import { eraHref, eraNeighbors, findEra, publishedEras, SH_HREF } from "@/content/salvation-history";
+import { bookHref, books } from "@/content/scripture";
 import { findLesson } from "@/content/studies";
 
 export const dynamicParams = false; // Only written, published eras have pages; future eras have none.
@@ -68,6 +69,7 @@ export default async function EraPage({ params }: PageProps<"/learn/salvation-hi
   if (!era) notFound();
   const { prev, next, upcoming } = eraNeighbors(era);
   const lessons = era.deeper.lessons.map((slug) => findLesson(slug)!);
+  const eraBooks = books.filter((b) => b.eras.some((e) => e.era === era.number));
   const lessonHref = (l: (typeof lessons)[number]) => `/learn/studies/${l.subject.slug}/${l.lesson.slug}`;
 
   const total = era.sections.length;
@@ -188,6 +190,20 @@ export default async function EraPage({ params }: PageProps<"/learn/salvation-hi
                 </li>
               ))}
             </ul>
+            {/* NE4B: introductions to the books whose story this era tells. */}
+            {eraBooks.length > 0 && (
+              <p className="mt-5 leading-relaxed text-ink-soft">
+                Introductions to the books:{" "}
+                {eraBooks.map((b, i) => (
+                  <span key={b.slug}>
+                    {i > 0 && " · "}
+                    <a href={bookHref(b)} className="font-medium text-accent underline decoration-accent/45 decoration-1 underline-offset-[3px] hover:decoration-accent">
+                      {b.name}
+                    </a>
+                  </span>
+                ))}
+              </p>
+            )}
           </section>
 
           <section aria-labelledby="continues-title" id="how-the-story-continues" className="mt-12 scroll-mt-6">

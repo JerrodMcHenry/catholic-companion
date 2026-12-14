@@ -4,6 +4,7 @@ import { GuideCard, SectionTitle } from "@/components/cards";
 import { quickLink as topic } from "@/components/quick-link";
 import { commonArguments } from "@/content";
 import { eraHref, publishedEras, SH_HREF } from "@/content/salvation-history";
+import { HOW_WE_GOT_HREF, SCRIPTURE_HREF } from "@/content/scripture";
 
 // The objection count comes from the data, as on Home, so it cannot go stale (NE4A A1; it read "41" while there were 47).
 const objectionCount = commonArguments.reduce((n, g) => n + g.items.length, 0);
@@ -122,6 +123,20 @@ export default function LearnPage() {
               description="The whole story of the Bible, from Creation to the new creation, told era by era."
               icon={icons.story}
               links={publishedEras.map((e) => ({ href: eraHref(e), label: e.title }))}
+            />
+          </li>
+          <li>
+            {/* NE4B–NE4C: Sacred Scripture, the books one by one and how the Bible came to us. */}
+            <GuideCard
+              href={SCRIPTURE_HREF}
+              title="Sacred Scripture"
+              description="All 73 books of the Bible introduced one by one, and how the Bible came to us."
+              icon={icons.bible}
+              links={[
+                { href: `${SCRIPTURE_HREF}#old-testament`, label: "The Old Testament" },
+                { href: `${SCRIPTURE_HREF}#new-testament`, label: "The New Testament" },
+                { href: HOW_WE_GOT_HREF, label: "How We Got the Bible" },
+              ]}
             />
           </li>
           <li>

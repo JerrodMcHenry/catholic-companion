@@ -78,6 +78,7 @@ for (const [route, want] of [
   ["/learn/salvation-history/the-divided-kingdom-and-the-prophets", "/learn"], ["/learn/salvation-history/exile-and-restoration", "/learn"], // NE4A A4
   ["/learn/salvation-history/the-second-temple-world", "/learn"], ["/learn/salvation-history/jesus-christ-and-the-new-covenant", "/learn"], // NE4A A5
   ["/learn/salvation-history/pentecost-and-the-apostolic-church", "/learn"], ["/learn/salvation-history/the-fulfillment-of-gods-plan", "/learn"], // NE4A A6
+  ["/learn/scripture", "/learn"], ["/learn/scripture/genesis", "/learn"], ["/learn/scripture/revelation", "/learn"], ["/learn/scripture/how-we-got-the-bible", "/learn"], // NE4B–NE4C
   ["/topic/real-presence", "/learn"], ["/topic/what-happens-at-mass", "/learn"], ["/category/mary-and-the-saints", "/learn"],
   ["/apologetics", "/apologetics"], ["/apologetics/protestantism", "/apologetics"], ["/topic/sola-scriptura", "/apologetics"], ["/topic/does-god-exist", "/apologetics"],
   ["/live", "/live"], ["/life", "/live"], ["/find-a-parish", "/live"],

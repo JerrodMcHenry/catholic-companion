@@ -25,6 +25,7 @@ import { prayerCollections, prayerHref, prayers } from "./prayers";
 import { foundationsUnits } from "./learning";
 import { lessonSequence, publishedSubjects, studiesSubjects } from "./studies";
 import { eraHref, eraSearchTerms, eras, overview as shOverview, publishedEras, SH_HREF } from "./salvation-history";
+import { bookHref, books as bibleBooks, groupOf, HOW_WE_GOT_HREF, SCRIPTURE_HREF } from "./scripture";
 import type { Topic } from "./types";
 
 const firstSentence = (text = "") => text.match(/^.*?[.?!](\s|$)/)?.[0].trim() ?? text;
@@ -357,6 +358,48 @@ export function searchEntries(): SearchEntry[] {
       ],
     });
   }
+  // NE4B–NE4C: Sacred Scripture. The overview, How We Got the Bible, and one entry per book. A book's names are indexed
+  // at keyword weight, as era titles are, so doctrinal questions still open their topics first.
+  entries.push({
+    kind: "category",
+    title: "The Books of the Bible",
+    href: SCRIPTURE_HREF,
+    label: "Sacred Scripture",
+    description: "Introductions to all 73 books of the Catholic Bible: who wrote them, when and why, and how the Church reads them.",
+    fields: [
+      ["Books of the Bible", WEIGHT.title],
+      ["books of the Bible; list of the books of the Bible; 73 books; Old Testament books; New Testament books; introduction to the Bible; Bible introduction; who wrote the Bible; Sacred Scripture; Pentateuch; historical books; wisdom books; prophets; Gospels; letters of Paul; epistles; Catholic letters", WEIGHT.alias],
+    ],
+  });
+  entries.push({
+    kind: "category",
+    title: "How We Got the Bible",
+    href: HOW_WE_GOT_HREF,
+    label: "Sacred Scripture",
+    description: "Inspiration, oral tradition, the canon, the Church Fathers, manuscripts, translations, and why Catholic, Protestant and Orthodox Bibles differ.",
+    fields: [
+      ["How We Got the Bible", WEIGHT.title],
+      ["how we got the Bible; history of the Bible; how the Bible was written; how was the Bible formed; who wrote the Bible; who decided what books are in the Bible; Bible manuscripts; Dead Sea Scrolls; Codex Sinaiticus; Codex Vaticanus; textual criticism; Masoretic text; Vulgate; Douay-Rheims; King James Bible; Bible translations history; Orthodox Bible; Ethiopian Bible; Protestant Bible; Luther's Bible", WEIGHT.alias],
+    ],
+  });
+  for (const b of bibleBooks) {
+    const names = [b.name, ...(b.alsoCalled ?? []).map((n) => n.replace(/ \(in the [^)]*\)$/, ""))];
+    entries.push({
+      kind: "category",
+      title: b.name,
+      href: bookHref(b),
+      label: `Book of the Bible · ${groupOf(b).title}`,
+      description: b.short,
+      fields: [
+        [b.name, WEIGHT.keyword],
+        // Other names ("Second Chronicles", "Qoheleth", "Apocalypse") at context weight, so "second" or a shared word
+        // does not lift a book above the pages that answer a question.
+        [names.slice(1).join("; "), WEIGHT.context],
+        [`Book of ${b.name}; ${b.name} book of the Bible; who wrote ${b.name}; introduction to ${b.name}`, WEIGHT.keyword],
+        [b.short, WEIGHT.summary],
+      ],
+    });
+  }
   entries.push({
     kind: "category",
     title: "Examination of Conscience",
@@ -620,6 +663,8 @@ export function searchEntries(): SearchEntry[] {
     // Nor is the Salvation History journey: its eras tell of violence and judgment (NE4A A1).
     SH_HREF,
     ...publishedEras.map(eraHref),
+    // Nor are the books of the Bible, for the same reason (NE4B).
+    ...bibleBooks.map(bookHref),
   ]);
   const grief = new Set(["coping-with-grief", "catholic-funerals-and-grief", "what-happens-when-we-die"].map((s) => `/topic/${s}`));
   const abuseHelp = new Set(["abuse-crisis", "what-is-the-church", "raising-children-in-faith"].map((s) => `/topic/${s}`));

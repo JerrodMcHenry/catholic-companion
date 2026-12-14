@@ -18,6 +18,7 @@ export { categories, collectionSlugs, commonArguments, commonQuestions, comparis
 export type * from "./types";
 import { prayerCollections } from "./prayers";
 import { eraHref, overview as shOverview, publishedEras, SH_HREF } from "./salvation-history";
+import { bookHref, books as bibleBooks, groupOf, HOW_WE_GOT_HREF, overview as scriptureOverview, SCRIPTURE_HREF } from "./scripture";
 export { profileLine, resourceLabel, resourceTypeLabel, statusAbbreviation } from "./types";
 
 const topicBySlug = new Map(topics.map((t) => [t.slug, t]));
@@ -86,6 +87,12 @@ export function savableItems(): Record<string, SavedItem> {
   items["page:salvation-history"] = { title: shOverview.title, href: SH_HREF, label: "Salvation History", description: shOverview.short };
   for (const era of publishedEras) {
     items[`page:salvation-history-${era.slug}`] = { title: `${era.title} (Salvation History)`, href: eraHref(era), label: `Salvation History · Era ${era.number}`, description: era.short };
+  }
+  // NE4B–NE4C: Sacred Scripture, each book's introduction, and How We Got the Bible.
+  items["page:scripture"] = { title: "The Books of the Bible", href: SCRIPTURE_HREF, label: "Sacred Scripture", description: scriptureOverview.short };
+  items["page:how-we-got-the-bible"] = { title: "How We Got the Bible", href: HOW_WE_GOT_HREF, label: "Sacred Scripture", description: "Inspiration, the canon, manuscripts, translations, and why Bibles differ." };
+  for (const b of bibleBooks) {
+    items[`page:scripture-${b.slug}`] = { title: `${b.name} (The Books of the Bible)`, href: bookHref(b), label: `Sacred Scripture · ${groupOf(b).title}`, description: b.short };
   }
   for (const r of resources) {
     items[`resource:${r.id}`] = {
