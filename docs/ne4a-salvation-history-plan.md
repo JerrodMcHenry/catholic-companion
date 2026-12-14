@@ -1,9 +1,9 @@
 # NE4A: Salvation History: planning and architecture (2026-12-13)
 
 **Status (updated 2026-12-13):** approved by the owner with refinements and committed (`67cbcdc`). Batch A1 (the
-architecture, the overview, eras 1–2, entry points, search, bookmarks and checks) is implemented and awaiting the
-owner's review: `docs/evidence/ne4a-batch-a1.md`, which records where A1 follows or departs from this plan. Eras 3–12
-are not started. The original status, kept as written: a planning proposal for the owner's review. **Nothing here is implemented.** No page, route, navigation,
+architecture, the overview, eras 1–2, entry points, search, bookmarks and checks) is approved and committed (`5e860ff`):
+`docs/evidence/ne4a-batch-a1.md`. Batch A2 (eras 3–4, with the Foundations and OCIA links of §10) is implemented and
+awaiting the owner's review: `docs/evidence/ne4a-batch-a2.md`. Eras 5–12 are not started. The original status, kept as written: a planning proposal for the owner's review. **Nothing here is implemented.** No page, route, navigation,
 content, check or registry entry has changed. Every claim in a future era page stays *Draft* until qualified review.
 Automated checks are not qualified, human or ecclesiastical review.
 

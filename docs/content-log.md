@@ -2190,3 +2190,34 @@ routes.
 
 **Deferred:** the duplicate PBC 2001 resource (documented, not consolidated; see `docs/educational-vision.md`, "Deferred
 from NE4A Batch A1").
+
+## NE4A Batch A2: Salvation History, Passover, Exodus, Sinai and covenant worship (2026-12-13)
+
+Evidence, sources, verification and uncertainties: `docs/evidence/ne4a-batch-a2.md`. Baseline: the committed `5e860ff`
+(Batch A1, approved). Everything added is *Draft*; nothing is reviewed.
+
+**New pages (the two routes the owner authorized):** `/learn/salvation-history/passover-and-the-exodus` (Era 3, Exodus
+1–18: oppression, Shiphrah and Puah, Moses' birth and flight, the burning bush and the divine name, Moses and Pharaoh,
+the plagues with a note on the hardening of Pharaoh's heart, the Passover with "Passover then and now", the firstborn,
+the Red Sea, the song of Moses and Miriam, manna and water, Amalek and Jethro, with "What history can say");
+`/learn/salvation-history/sinai` (Era 4, Exodus 19–40, Leviticus, Numbers, Deuteronomy: the mountain, the Ten
+Commandments, the covenant sealed with "Reading the hard laws", the golden calf, mercy and renewal, the Tabernacle and
+the ark, priests and Levites, offerings, holiness and purity, the Day of Atonement, the feasts, the wilderness, the
+spies, the bronze serpent, Balaam, the daughters of Zelophehad, Deuteronomy and the Shema with "The Law, grace and
+mercy", the death of Moses with "What history can say", and "Sinai in the light of Christ"). Eras 1–2 unchanged (checked
+against a snapshot of the approved text).
+
+**Distinctions:** dates only in the evidence notes; setting kept apart from composition; evidence for the setting kept
+apart from evidence for events, with neither proof nor disproof claimed; the later Seder not read back into the Exodus
+or the Last Supper; Passover and Yom Kippur as living Jewish feasts; the Law as gift, not legalism; explicit New
+Testament readings kept apart from typology; the Mass makes Christ's one sacrifice present and does not repeat it;
+Israel's institutions not equated with the Church's.
+
+**Connections:** 41 anchored links into existing topics (no topic changed); Foundations unit 3 and the OCIA subject
+"Sacred Scripture" each gain one link to the overview (plan §10). **Search:** two entries, `avoid-in-crisis`.
+**Saved:** both eras. **Overview:** four eras available; the covenant thread's Sinai stop links its section.
+
+**Resources:** 20 new (2,064). **Review items added:** 1.24, 2.38, 6.27, 7.19, 8.15, 10.30, 11.47, 12.14 (253 items, 19
+release blockers, none closed). **Check changes:** `check:salvation-history` extended (291 → 637); `check:navigation`
+covers the two routes. **Liturgy check difference** (33916 → 33919) explained: three new source files in A1, one
+assertion each (evidence §10).

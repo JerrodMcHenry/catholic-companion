@@ -52,6 +52,7 @@ export const foundationsUnits: FoundationsUnit[] = [
       { label: "Catechism 101–141: Sacred Scripture", href: ccc("__PO") },
       { label: "Luke 24:13–35, the road to Emmaus", href: bible("luke/24") },
     ],
+    next: [{ href: "/learn/salvation-history", label: "The Story of Salvation, era by era" }], // NE4A A2 (plan §10)
   },
   {
     id: "unit-4",

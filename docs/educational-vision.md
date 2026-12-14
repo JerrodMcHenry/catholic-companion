@@ -181,7 +181,7 @@ These add to the project's standing rules:
 | NE1 | Navigation and discoverability | Approved after the owner's personal review |
 | NE2 | Prayer experience | R1–R10 implemented and approved (`docs/ne2-prayer-audit.md`, `docs/evidence/ne2-prayer.md`) |
 | NE3 | **Understanding the Why:** deeper biblical, theological, philosophical and historical explanations | Audit and standard approved (`docs/ne3-depth-audit.md`, `docs/ne3-standard.md`); Batch 0 approved and committed (`ffc0ab9`); Batch 1 (God and the Trinity) approved and committed (`af0ed7d`); Batch 2 (Jesus Christ, with the extension and the new page "Understanding the Four Gospels") approved and committed (`10c3cdb`); Batch 3 (the Eucharist and the Mass, with the extension: three more topics and the tradition page "Oriental Orthodoxy") approved and committed (`beca4e3`); Batch 4 (the Church and the papacy, with the new topic on the four marks) implemented, awaiting the owner's review (`docs/evidence/ne3-batch-4.md`); Batches 5–9 not started |
-| NE4A | **Salvation History:** the unified biblical story from Creation through Jesus Christ and the Apostolic Church (2.1) | Plan approved and committed (`67cbcdc`, `docs/ne4a-salvation-history-plan.md`); Batch A1 (architecture, overview, eras 1–2, Learn and topic entry points, search, bookmarks, checks) implemented 2026-12-13, awaiting the owner's review (`docs/evidence/ne4a-batch-a1.md`); eras 3–12 not started |
+| NE4A | **Salvation History:** the unified biblical story from Creation through Jesus Christ and the Apostolic Church (2.1) | Plan approved and committed (`67cbcdc`, `docs/ne4a-salvation-history-plan.md`); Batch A1 (architecture, overview, eras 1–2, Learn and topic entry points, search, bookmarks, checks) implemented 2026-12-13, approved by the owner and committed (`5e860ff`); Batch A2 (eras 3–4: Passover and the Exodus; Sinai: Covenant, Law and Worship; Foundations and OCIA links) implemented 2026-12-13, awaiting the owner's review (`docs/evidence/ne4a-batch-a2.md`); eras 5–12 not started |
 | NE4B | **The Story of Sacred Scripture:** historical introductions to all 73 books of the Catholic Bible (2.4) | Not started |
 | NE4C | **How We Got the Bible:** inspiration, apostolic Tradition, composition, canon formation, Church Fathers, councils, manuscripts, translations and preservation (2.5) | Not started |
 | NE4D | **The History of Christ's Church:** chronological Church history from the apostolic period to the present day (2.2) | Not started |
@@ -347,7 +347,7 @@ Recorded during NE4A Batch A1 (`docs/evidence/ne4a-batch-a1.md`). Each needs its
 | Opportunity | Appropriate phase | Notes |
 |---|---|---|
 | Consolidating the duplicate PBC 2001 resource (`pbc-jewish-people-2001` in `content/resources.ts` and `st-pbc-jewish-people` in `content/resources-studies.ts`, same vatican.va URL) | A later housekeeping batch, owner decision | Genuine duplicate. Removing either id would silently drop readers' saved bookmarks (`resource:<id>`), since Saved skips unknown ids, and there is no alias mechanism. Proposed safe route: a small resource-alias map read by Saved and the bookmark loader, then retire one id. Deferred under D12 ("if safe consolidation requires broader changes, document and defer it") |
-| Eras 3–12 | NE4A Batches A2 onward | Listed on the overview as "in preparation", unlinked, with no pages |
+| Eras 3–12 | NE4A Batches A2 onward | Listed on the overview as "in preparation", unlinked, with no pages. Eras 3–4 published in A2 |
 | An era-by-era link from the Bible-related topics beyond `salvation-history` (for example `creation`, `original-sin`, `who-is-god`) | Later A batch, owner decision | A1 adds the one authorized link, from `/topic/salvation-history` |
 | A short introduction to how the Pentateuch was written (sources, Moses, final form) | NE4B or NE4C | Era 1 mentions it in two sentences and stops |
 
@@ -358,6 +358,24 @@ page) and are not used. Still wanted, from the priority publishers: a Catholic v
 (Abraham to Joseph); Bishop Barron or Dr. Brant Pitre on the binding of Isaac and typology; an Aquinas 101 or similar
 treatment of the Flood and of Babel; a Jewish scholar's talk on the Akedah; and an accessible archaeologist's lecture
 on the patriarchal period. No sensitive recordings were added.
+
+### Deferred from NE4A Batch A2 (recorded 2026-12-13; not authorized for implementation)
+Recorded during NE4A Batch A2 (`docs/evidence/ne4a-batch-a2.md`). Each needs its own approval; nothing has been built.
+
+| Opportunity | Appropriate phase | Notes |
+|---|---|---|
+| Eras 5–12 | NE4A Batches A3 onward | Still "in preparation", unlinked. The conquest and the commands concerning Amalek and the Canaanites are left to A3 |
+| A short topic or note on the Seder and the Haggadah in Jewish practice today | NE4B or NE4C, with a Jewish reviewer | Era 3 describes the Passover's development in four layers and stops |
+| The Congregation for Divine Worship's 2008 letter on the divine name, as a registered resource | A later A batch | Era 3 relies on CCC 209 for the practice of writing "the LORD" |
+| The duplicate PBC 2001 resource (alias mechanism) | Owner decision | Still deferred, as recorded for A1; A2 did not implement the alias mechanism |
+
+**NE5 multimedia gaps found in NE4A Batch A2.** No new video was added; the eras reuse verified items (Bishop Barron on
+the burning bush and on sacrifice, covenant and banquet; Dr. Brant Pitre on Passover and the Last Supper; Karlo
+Broussard on the Mass not repeating Calvary; Christine Hayes's Yale lectures). Still wanted, from the priority
+publishers: a Catholic video introduction to Exodus and the Passover (Jeff Cavins or Dr. Scott Hahn); Dr. Pitre on the
+manna and the new Moses; an Aquinas 101 treatment of the Decalogue and the natural law; a Catholic talk on Leviticus,
+sacrifice and holiness; a Jewish teacher on the Seder and on Yom Kippur; and an Egyptologist's lecture on the evidence
+for the Exodus. No sensitive recordings were added.
 
 ### Candidate NE6 improvements (recorded, not built)
 - **Advanced Studies links to tradition pages** (recorded 2026-12-12, NE3 Batch 3 extension): lessons can link only to
