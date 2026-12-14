@@ -200,13 +200,17 @@ export default async function EraPage({ params }: PageProps<"/learn/salvation-hi
             <span className="text-base text-ink-soft">Next era ›</span>
             <span className="font-medium text-ink">{next.title}</span>
           </Link>
+        ) : upcoming ? (
+          <p className={`${navCard} border-dashed text-right sm:col-start-2`}>
+            <span className="text-base text-ink-soft">Next era, in preparation</span>
+            <span className="font-medium text-ink">{upcoming.title}</span>
+          </p>
         ) : (
-          upcoming && (
-            <p className={`${navCard} border-dashed text-right sm:col-start-2`}>
-              <span className="text-base text-ink-soft">Next era, in preparation</span>
-              <span className="font-medium text-ink">{upcoming.title}</span>
-            </p>
-          )
+          // The last era (A6): no next era, so the way on is back to the overview.
+          <Link href={SH_HREF} className={`${navCard} text-right hover:border-gold sm:col-start-2`}>
+            <span className="text-base text-ink-soft">Overview ›</span>
+            <span className="font-medium text-ink">All twelve eras</span>
+          </Link>
         )}
       </nav>
     </article>

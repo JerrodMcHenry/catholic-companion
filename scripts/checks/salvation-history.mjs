@@ -20,12 +20,12 @@ const S = await import(`${R}/content/studies.ts`);
 const E = await import(`${R}/lib/explanation.ts`);
 const P = await import(`${R}/content/prayers.ts`);
 
-// 1. The approved twelve eras, in order; A1 published eras 1 and 2, A2 eras 3 and 4, A3 eras 5 and 6, A4 eras 7 and 8, A5 publishes eras 9 and 10.
+// 1. The approved twelve eras, in order; A1 published eras 1 and 2, A2 eras 3 and 4, A3 eras 5 and 6, A4 eras 7 and 8, A5 eras 9 and 10, A6 publishes eras 11 and 12.
 const TITLES = ["In the Beginning", "Abraham and the Patriarchs", "Passover and the Exodus", "Sinai: Covenant, Law and Worship", "The Promised Land and the Judges", "David and the Kingdom", "The Divided Kingdom and the Prophets", "Exile and Restoration", "The Second Temple World", "Jesus Christ and the New Covenant", "Pentecost and the Apostolic Church", "The Fulfillment of God's Plan"];
 ok(JSON.stringify(SH.eras.map((e) => e.title)) === JSON.stringify(TITLES), "the twelve approved era titles, in order");
 ok(SH.eras.every((e, i) => e.number === i + 1), "eras are numbered 1–12");
 ok(new Set(SH.eras.map((e) => e.slug)).size === 12 && SH.eras.every((e) => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(e.slug)), "era slugs are unique and URL-safe");
-ok(JSON.stringify(SH.publishedEras.map((e) => e.slug)) === JSON.stringify(["in-the-beginning", "abraham-and-the-patriarchs", "passover-and-the-exodus", "sinai", "the-promised-land-and-the-judges", "david-and-the-kingdom", "the-divided-kingdom-and-the-prophets", "exile-and-restoration", "the-second-temple-world", "jesus-christ-and-the-new-covenant"]), "Batches A1–A5 publish eras 1–10 only");
+ok(JSON.stringify(SH.publishedEras.map((e) => e.slug)) === JSON.stringify(["in-the-beginning", "abraham-and-the-patriarchs", "passover-and-the-exodus", "sinai", "the-promised-land-and-the-judges", "david-and-the-kingdom", "the-divided-kingdom-and-the-prophets", "exile-and-restoration", "the-second-temple-world", "jesus-christ-and-the-new-covenant", "pentecost-and-the-apostolic-church", "the-fulfillment-of-gods-plan"]), "Batches A1–A6 publish all twelve eras");
 // The approved A1 eras stay exactly as approved (docs/evidence/salvation-history-a1-snapshot.json, from commit 5e860ff).
 const snap = JSON.parse(read("docs/evidence/salvation-history-a1-snapshot.json"));
 for (const [i, e] of snap.eras.entries()) ok(JSON.stringify(SH.publishedEras[i]) === JSON.stringify(e), `${e.slug}: unchanged since its approval in Batch A1`);
@@ -41,7 +41,12 @@ for (const e of snap3.eras) ok(JSON.stringify(SH.findEra(e.slug)) === JSON.strin
 const snap4 = JSON.parse(read("docs/evidence/salvation-history-a4-snapshot.json"));
 ok(JSON.stringify(snap4.eras.map((e) => e.slug)) === JSON.stringify(["the-divided-kingdom-and-the-prophets", "exile-and-restoration"]), "the A4 snapshot holds eras 7 and 8");
 for (const e of snap4.eras) ok(JSON.stringify(SH.findEra(e.slug)) === JSON.stringify(e), `${e.slug}: unchanged since its approval in Batch A4`);
+// The approved A5 eras stay exactly as approved (docs/evidence/salvation-history-a5-snapshot.json, from commit be6f58e).
+const snap5 = JSON.parse(read("docs/evidence/salvation-history-a5-snapshot.json"));
+ok(JSON.stringify(snap5.eras.map((e) => e.slug)) === JSON.stringify(["the-second-temple-world", "jesus-christ-and-the-new-covenant"]), "the A5 snapshot holds eras 9 and 10");
+for (const e of snap5.eras) ok(JSON.stringify(SH.findEra(e.slug)) === JSON.stringify(e), `${e.slug}: unchanged since its approval in Batch A5`);
 const future = SH.eras.filter((e) => e.status === "future");
+ok(future.length === 0, "A6: with all twelve eras published, no future-era placeholder remains");
 ok(future.every((e) => Object.keys(e).sort().join() === "number,short,slug,status,title"), "future eras carry only a title and one line (no empty pages)");
 
 // 2. Every link in a published era resolves.
@@ -61,10 +66,16 @@ const topicLink = (href, where) => {
     if (t && hash) ok(E.explanationAnchors(t.explanation ?? []).includes(hash), `${where}: anchor ${href}`);
     return;
   }
+  if (SITE_ROUTES.has(path)) {
+    // A6: era 12 closes with existing next steps (Foundations, OCIA, prayer, Bible study, studies); only those routes, and only #ocia on /start.
+    ok(!hash || (path === "/start" && hash === "ocia"), `${where}: ${href} is an existing page`);
+    return;
+  }
   const era = SH.findEra(path.replace(`${SH.SH_HREF}/`, ""));
   ok(path === SH.SH_HREF || (era && (!hash || era.sections.some((s) => s.id === hash))), `${where}: ${href} is a published page or section`);
 };
-const BOOK = { Genesis: "genesis", Exodus: "exodus", Leviticus: "leviticus", Numbers: "numbers", Deuteronomy: "deuteronomy", Joshua: "joshua", Judges: "judges", Ruth: "ruth", "1 Samuel": "1samuel", "2 Samuel": "2samuel", "1 Kings": "1kings", "2 Kings": "2kings", "2 Chronicles": "2chronicles", Ezra: "ezra", Nehemiah: "nehemiah", Tobit: "tobit", Psalm: "psalms", Proverbs: "proverbs", Ecclesiastes: "ecclesiastes", Wisdom: "wisdom", Sirach: "sirach", Isaiah: "isaiah", Jeremiah: "jeremiah", Lamentations: "lamentations", Baruch: "baruch", Ezekiel: "ezekiel", Daniel: "daniel", Hosea: "hosea", Amos: "amos", Jonah: "jonah", Micah: "micah", Habakkuk: "habakkuk", Zephaniah: "zephaniah", Haggai: "haggai", Zechariah: "zechariah", Malachi: "malachi", "1 Maccabees": "1maccabees", "2 Maccabees": "2maccabees", Judith: "judith", Esther: "esther", Matthew: "matthew", Mark: "mark", Luke: "luke", John: "john", Acts: "acts", "1 Corinthians": "1corinthians", Hebrews: "hebrews" };
+const SITE_ROUTES = new Set(["/learn/foundations", "/start", "/prayer", "/bible-study", "/learn/studies"]);
+const BOOK = { Genesis: "genesis", Exodus: "exodus", Leviticus: "leviticus", Numbers: "numbers", Deuteronomy: "deuteronomy", Joshua: "joshua", Judges: "judges", Ruth: "ruth", "1 Samuel": "1samuel", "2 Samuel": "2samuel", "1 Kings": "1kings", "2 Kings": "2kings", "2 Chronicles": "2chronicles", Ezra: "ezra", Nehemiah: "nehemiah", Tobit: "tobit", Psalm: "psalms", Proverbs: "proverbs", Ecclesiastes: "ecclesiastes", Wisdom: "wisdom", Sirach: "sirach", Isaiah: "isaiah", Jeremiah: "jeremiah", Lamentations: "lamentations", Baruch: "baruch", Ezekiel: "ezekiel", Daniel: "daniel", Hosea: "hosea", Amos: "amos", Jonah: "jonah", Micah: "micah", Habakkuk: "habakkuk", Zephaniah: "zephaniah", Haggai: "haggai", Zechariah: "zechariah", Malachi: "malachi", "1 Maccabees": "1maccabees", "2 Maccabees": "2maccabees", Judith: "judith", Esther: "esther", Matthew: "matthew", Mark: "mark", Luke: "luke", John: "john", Acts: "acts", Romans: "romans", "1 Corinthians": "1corinthians", Galatians: "galatians", "1 Thessalonians": "1thessalonians", Philemon: "philemon", Hebrews: "hebrews", James: "james", "2 Peter": "2peter", Joel: "joel", Revelation: "revelation" };
 const allText = (era) => [...era.intro, era.when, era.contentNote ?? "", era.description, ...era.sections.flatMap((s) => [s.title, ...s.paragraphs, ...(s.note ? [s.note.title, ...s.note.paragraphs] : [])]), ...era.people.map((p) => p.line), ...era.readings.map((r) => r.why), ...era.leads.nt, ...era.leads.tradition, ...era.leads.jewish];
 for (const era of SH.publishedEras) {
   const ids = era.sections.map((s) => s.id);
@@ -83,7 +94,7 @@ for (const era of SH.publishedEras) {
 }
 
 // 3. Nothing links to an unpublished era.
-const futureLink = new RegExp(`${SH.SH_HREF}/(${future.map((e) => e.slug).join("|")})\\b`);
+const futureLink = future.length ? new RegExp(`${SH.SH_HREF}/(${future.map((e) => e.slug).join("|")})\\b`) : /(?!)/; // A6: none remain
 const sources = ["content/learning.ts", "content/ocia.ts", "content/salvation-history.ts", "app/learn/salvation-history/page.tsx", "app/learn/salvation-history/[era]/page.tsx", "app/learn/page.tsx", "app/topic/[slug]/page.tsx", "content/index.ts", "content/search-entries.ts"];
 for (const f of sources) ok(!futureLink.test(read(f)), `${f} links no future era`);
 for (const c of SH.covenantThread) {
@@ -222,7 +233,36 @@ for (const [name, text] of [["era 9", t9], ["era 10", t10]]) {
 }
 ok(e9.readings.concat(e10.readings).filter((r) => /^(Luke|Matthew|Mark|John|Acts|Hebrews|1 Corinthians)/.test(r.passage)).every((r) => /New Testament reading/.test(r.why)), "eras 9–10: New Testament readings are marked as such");
 ok(e5.readings.concat(e6.readings).filter((r) => /^(Psalm 78|Proverbs|Ecclesiastes|Wisdom|Sirach|Luke|Hebrews)/.test(r.passage)).every((r) => /later|New Testament reading/.test(r.why)), "eras 5–6: later and New Testament readings are marked as such");
-for (const [name, text] of [["era 1", t1], ["era 2", t2], ["era 3", t3], ["era 4", t4], ["era 5", t5], ["era 6", t6], ["era 7", t7], ["era 8", t8], ["era 9", t9], ["era 10", t10], ["overview", JSON.stringify(SH.overview) + SH.covenantNote]]) {
+// Era 11 (A6): Pentecost and the apostolic Church.
+const [e11, e12] = [SH.findEra("pentecost-and-the-apostolic-church"), SH.findEra("the-fulfillment-of-gods-plan")];
+const [t11, t12] = [e11, e12].map((e) => allText(e).join("\n"));
+ok(/does not link it with the giving of the law at Sinai/.test(t11) && /Shabbat 86b/.test(t11) && /Pesachim 68b/.test(t11) && /later Christian readings, not statements of Acts/.test(t11) && /Shavuot remains a living feast of the Jewish people/.test(t11), "era 11: Pentecost and Shavuot; the explicit link (Joel) kept apart from later Sinai and Babel readings; Shavuot not erased");
+ok(/did not yet have church buildings, a written New Testament/.test(t11) && /Luke does not hide failure/.test(t11) && /\/topic\/early-church#continuity-and-interpretation/.test(t11) && /belongs to a later part of this course/.test(t11), "era 11: the first community without anachronism; failure shown; continuity and development, detail left to later units");
+ok(/Acts does not describe Peter governing the whole Church/.test(t11) && /not as if Acts alone proved the later office/.test(t11) && /\/topic\/peter-the-rock#the-orthodox-view/.test(t11) && /\/topic\/apostolic-succession#how-christians-differ/.test(t11), "era 11: Peter's role, the Catholic reading and other Christians' views kept distinct");
+ok(/It is not the act of the Jewish people/.test(t11) && /not for his suffering/.test(t11) && /does not ask anyone to seek persecution/.test(t11) && /\/topic\/stephen-first-martyr#his-death/.test(t11) && /stay in an abusive situation/.test(e11.contentNote), "era 11: Stephen without glorifying suffering or collective blame; the existing profile reused");
+ok(/cannot be laid on the Jewish people as a whole/.test(t11) && /Nostra Aetate 4/.test(t11) && /CCC 597/.test(t11), "era 11: no collective blame for the persecution of the first Christians");
+ok(/Paul did not stop being a Jew/.test(t11) && /Acts tells the Damascus story three times/.test(t11) && /The New Testament does not narrate the deaths of Peter or Paul/.test(t11) && /mentioned only in Acts, and historians debate it/.test(t11), "era 11: Paul's Jewish identity; Acts and the letters distinguished; later traditions of his death marked");
+ok(/Galatians 2:1–10/.test(t11) && /The accounts differ/.test(t11) && /does not say that the law of Moses is worthless/.test(t11) && /does not mean that every feature of later councils/.test(t11), "era 11: Acts 15 and Galatians 2 compared; no disparagement of the law; no equation with later councils");
+ok(/almost all scholars accept seven letters/.test(t11) && /authorship and inspiration are different questions/.test(t11) && /Origen said that only God knows/.test(t11), "era 11: traditional authorship and scholarly judgment distinguished");
+ok(/Lucius Junius Gallio/.test(t11) && /about AD 51–52/.test(t11) && /do not by themselves establish what Paul said or did/.test(t11) && /whether they are the same man is uncertain/.test(t11), "era 11: the Gallio inscription and the limits of the evidence");
+ok(/Junia is a woman's name/.test(t11) && /Homilies on Romans 31/.test(t11) && /scholars debate it/.test(t11) && /this page does not argue that question/.test(t11), "era 11: women co-workers presented accurately, without settling questions of office");
+ok(/There was no single moment when Christians and Jews parted/.test(t11) && /never been revoked/.test(t11) && /rejected or accursed by God/.test(t11), "era 11: no single parting of the ways; no replacement");
+// Era 12 (A6): the fulfillment of God's plan.
+ok(/This era has no dates/.test(e12.when) && /It is not for you to know the times or the seasons/.test(e12.when) && /CCC 673/.test(t12) && !/\b(in|by|before|after|around|about|until|year) (AD )?\d{3,4}\b/.test(t12.replace("about AD 180", "")), "era 12: no dates or speculative chronology for the end");
+ok(/not a coded timetable of the future/.test(t12) && /Domitian/.test(t12) && /plausible but not certain/.test(t12) && /scholarly readings of the book's first setting, not certainties/.test(t12), "era 12: Revelation in its genre and setting; authorship and date questions acknowledged");
+ok(/does not identify any person, nation, institution or event of any time with the figures of Revelation/.test(t12) && /refused to pronounce on the name of the Antichrist/.test(t12) && /all such predictions have failed/.test(t12), "era 12: no identification of contemporary figures and no Antichrist or date predictions");
+ok(/Resurrection is not reincarnation/.test(t12) && /CCC 1013/.test(t12) && /Daniel 12:2/.test(t12) && /2 Maccabees 7/.test(t12) && /John 5:28–29/.test(t12) && /John 11:25/.test(t12) && /Romans 8:22/.test(t12) && /1 Corinthians 15:20/.test(t12) && /1 Thessalonians 4:13/.test(t12) && /Revelation 21:4/.test(t12), "era 12: the resurrection passages; resurrection is not reincarnation");
+ok(/CCC 988–1060/.test(t12) && /What the Church teaches:/.test(t12) && /What is image:/.test(t12) && /What is not known:/.test(t12) && /God predestines no one to hell/.test(t12) && /never pronounces that any particular person has been lost/.test(t12) && /CCC 1861/.test(t12), "era 12: defined teaching, imagery and speculation distinguished; no judgment of anyone's destiny");
+ok(/not a sign of weak faith/.test(t12) && /scrupulosity/.test(t12) && /\/topic\/trusting-god-when-anxious#when-anxiety-does-not-lift/.test(t12) && /not a sign of failure in faith/.test(e12.contentNote) && !/\b(terrifying|be afraid|you will burn|eternal torment|lake of fire|turn or burn)\b/i.test(t12), "era 12: hope without fear; distress is not spiritual failure; pastoral links");
+ok(SH.publishedEras.filter((e) => e.number < 12).every((e) => t12.includes(`(${SH.eraHref(e)}#`)) && /Made explicitly in the New Testament/.test(t12) && /Made by later Christian reading/.test(t12) && /never been revoked/.test(t12), "era 12: links into every earlier era; explicit links and later readings distinguished");
+ok(["/learn/foundations", "/start", "/start#ocia", "/prayer", "/bible-study", "/learn/studies", "/topic/who-is-jesus", "/topic/what-is-the-church", "/topic/what-happens-at-mass"].every((h) => t12.includes(`](${h})`)) && /There is no pressure/.test(t12), "era 12: the conclusion offers the existing next steps, without pressure");
+// "the desert road from Jerusalem to Gaza" (Acts 8:26) is the biblical road, not modern commentary.
+for (const [name, text] of [["era 11", t11.replace("road from Jerusalem to Gaza", "road")], ["era 12", t12]]) {
+  ok(!/\b(obsolete|Gaza|West Bank|Zionis\w*|Palestin\w*|State of Israel)\b/i.test(text), `${name}: no claim that Jewish worship is obsolete, and no modern political commentary`);
+  ok(!/\b(rapture|the end will come in|date of the end is|mark of the beast is|the antichrist is)\b/i.test(text), `${name}: no end-times calculations or identifications`);
+}
+ok(e11.readings.concat(e12.readings).filter((r) => /^(Luke|Matthew|Mark|John|Acts|Romans|Galatians|Philemon|James|Hebrews|[12] Corinthians|[12] Thessalonians|[12] Peter|Revelation)\b/.test(r.passage)).every((r) => /New Testament reading/.test(r.why)), "eras 11–12: New Testament readings are marked as such");
+for (const [name, text] of [["era 1", t1], ["era 2", t2], ["era 3", t3], ["era 4", t4], ["era 5", t5], ["era 6", t6], ["era 7", t7], ["era 8", t8], ["era 9", t9], ["era 10", t10], ["era 11", t11], ["era 12", t12], ["overview", JSON.stringify(SH.overview) + SH.covenantNote]]) {
   ok(!/\b(replaced|superseded|rejected by God|Christ-?killers|deicide|perfidious)\b/i.test(text.replace("rejected or accursed by God", "")), `${name}: no replacement or anti-Jewish language`);
   ok(!/\b(proves?|proven|confirms?|verif(y|ies|ied)) (that )?(the Bible|Genesis|Abraham|the patriarchs|the Flood|the Exodus|Moses|the plagues|Sinai|the events|Joshua|the conquest|Jericho|David|Solomon|the Temple|the monarchy|the kingdom|Kings|Elijah|Hezekiah|Isaiah|the exile|Daniel|Cyrus|Ezra|the return|the Maccabees|Hanukkah|Herod|the Septuagint|Jesus|the Gospels|the Incarnation|the virginal conception|the Resurrection|the empty tomb)\b/i.test(text), `${name}: no claim that evidence proves the narrative`);
   ok(!/\byou should\b|\bif you are (being|in)\b/i.test(text), `${name}: no individual pastoral advice`);
@@ -231,7 +271,7 @@ for (const [name, text] of [["era 1", t1], ["era 2", t2], ["era 3", t3], ["era 4
 ok(/never been revoked/.test(JSON.stringify(SH.overview)) && /Nostra Aetate 4/.test(JSON.stringify(SH.overview)), "overview: the Old Covenant never revoked; Nostra Aetate 4");
 ok(SH.publishedEras.every((e) => e.leads.jewish.length > 0), "every era presents Jewish tradition in its own right");
 // Quotations are King James only: every quoted verse is followed by its KJV label or comes from a Church document.
-for (const [name, text] of [["era 1", t1], ["era 2", t2], ["era 3", t3], ["era 4", t4], ["era 5", t5], ["era 6", t6], ["era 7", t7], ["era 8", t8], ["era 9", t9], ["era 10", t10]]) {
+for (const [name, text] of [["era 1", t1], ["era 2", t2], ["era 3", t3], ["era 4", t4], ["era 5", t5], ["era 6", t6], ["era 7", t7], ["era 8", t8], ["era 9", t9], ["era 10", t10], ["era 11", t11], ["era 12", t12]]) {
   const kjv = [...text.matchAll(/\(([1-3]? ?[A-Z][a-z]+ \d+:\d+[^)]*), King James Version\)/g)].length;
   ok(kjv >= 5, `${name}: King James quotations are labelled (found ${kjv})`);
 }
@@ -272,6 +312,14 @@ for (const [q, href] of [["Moses", SH.eraHref(e3)], ["Day of Atonement", SH.eraH
 for (const [q, href] of [["Hanukkah", SH.eraHref(e9)], ["Judas Maccabeus", SH.eraHref(e9)], ["Pharisees", SH.eraHref(e9)], ["Sadducees", SH.eraHref(e9)], ["Essenes", SH.eraHref(e9)], ["Dead Sea Scrolls", SH.eraHref(e9)], ["Herod the Great", SH.eraHref(e9)], ["Hasmoneans", SH.eraHref(e9)], ["Alexander the Great", SH.eraHref(e9)], ["Second Temple", SH.eraHref(e9)], ["Annunciation", SH.eraHref(e10)], ["Pontius Pilate", SH.eraHref(e10)], ["Mary Magdalene", SH.eraHref(e10)], ["Zacchaeus", SH.eraHref(e10)], ["Caiaphas", SH.eraHref(e10)], ["Transfiguration", SH.eraHref(e10)], ["Sermon on the Mount", SH.eraHref(e10)], ["Herod the Great", SH.eraHref(e10)]]) ok(top(q, 5).includes(href), `search "${q}" finds ${href} in the top 5 (${top(q, 5)})`);
 for (const [q, href] of [["Maccabees", SH.eraHref(e9)], ["Messiah", SH.eraHref(e9)], ["Judith", SH.eraHref(e9)], ["Sirach", SH.eraHref(e9)], ["Last Supper", SH.eraHref(e10)], ["Crucifixion", SH.eraHref(e10)], ["John the Baptist", SH.eraHref(e10)], ["birth of Jesus", SH.eraHref(e10)], ["new covenant", SH.eraHref(e10)], ["magi", SH.eraHref(e10)]]) ok(top(q, 15).includes(href), `search "${q}" finds ${href} in the top 15 (${top(q, 15)})`);
 for (const [q, href] of [["original sin", "/topic/original-sin"], ["creation", "/topic/creation"], ["evolution", "/topic/creation-and-evolution"], ["salvation", "/topic/how-are-we-saved"], ["ten commandments", "/topic/ten-commandments"], ["confession", "/topic/confession"], ["psalms", "/prayer/scripture"], ["Isaiah 22", "/topic/peter-the-rock"], ["keys of the kingdom", "/topic/peter-the-rock"], ["Eucharist", "/topic/what-is-the-eucharist"], ["resurrection", "/topic/resurrection"], ["Holy Spirit", "/topic/who-is-the-holy-spirit"], ["Ascension", "/topic/ascension"], ["Last Supper", "/topic/what-is-the-eucharist"], ["Crucifixion", "/topic/was-jesus-crucified"], ["Pilate", "/topic/was-jesus-crucified"], ["purgatory", "/topic/purgatory"], ["Septuagint", "/topic/what-is-the-bible"], ["Messiah", "/topic/who-is-jesus"], ["Beatitudes", "/topic/what-did-jesus-teach"]]) ok(top(q, 1)[0] === href, `search "${q}" still opens ${href} first (${top(q, 1)})`);
+// A6: eras 11 and 12. Names and themes in the top 5; broad book titles, which many resources share, in the top 10.
+const [h11, h12] = [SH.eraHref(e11), SH.eraHref(e12)];
+for (const [q, href] of [["Shavuot", h11], ["Lydia", h11], ["Phoebe", h11], ["Junia", h11], ["Gallio", h11], ["Cornelius", h11], ["Barnabas", h11], ["Priscilla and Aquila", h11], ["Matthias", h11], ["Paul journeys", h11], ["Patmos", h12], ["second coming", h12], ["last judgment", h12]]) ok(top(q, 5).includes(href), `search "${q}" finds ${href} in the top 5 (${top(q, 5)})`);
+for (const [q, href] of [["Acts of the Apostles", h11], ["Council of Jerusalem", h11], ["Ethiopian eunuch", h11], ["Pentecost", h11], ["Book of Revelation", h12], ["end times", h12]]) ok(top(q, 10).includes(href), `search "${q}" finds ${href} in the top 10 (${top(q, 10)})`);
+// Doctrine stays with its topic: the topic that explains the teaching ranks above the era.
+const rank = (q, href) => search(si, q).findIndex((r) => r.entry.href === href);
+for (const [q, topic, href] of [["Pentecost", "/topic/pentecost", h11], ["Stephen", "/topic/stephen-first-martyr", h11], ["hell", "/topic/hell", h12], ["last judgment", "/topic/what-happens-when-we-die", h12]]) ok(rank(q, topic) >= 0 && rank(q, topic) < rank(q, href), `search "${q}": ${topic} ranks above the era`);
+for (const q of ["I am afraid of hell and want to die", "end it all"]) ok(!crisisResults(q, search(si, q)).some((r) => r.entry.href.startsWith(SH.SH_HREF)), `crisis search "${q}" offers no Salvation History page`);
 for (const q of ["I want to kill myself", "I want to die", "my husband hits me", "suicide"]) ok(!crisisResults(q, search(si, q)).some((r) => r.entry.href.startsWith(SH.SH_HREF)), `crisis search "${q}" offers no Salvation History page`);
 
 // 8. Housekeeping (D12): the objection count on Learn is derived from the data.
@@ -296,6 +344,7 @@ else {
   ok(!futureLink.test(all), "no built page links a future era");
   const ov = pages.get(SH.SH_HREF) ?? "";
   ok(future.every((e) => ov.includes(e.title.replace("'", "&#x27;")) || ov.includes(e.title)) && (ov.match(/In preparation<\/span>/g) ?? []).length === future.length, "the overview lists every future era as in preparation");
+  ok(future.length > 0 || (/All twelve eras are written/.test(ov) && !/of 12 eras are written so far/.test(ov) && !/in preparation/i.test(ov)), "A6: the overview no longer speaks of eras in preparation");
   ok(ov.includes(`\\"kind\\":\\"page\\",\\"id\\":\\"salvation-history\\"`), "overview: the Save button uses the registered bookmark id");
   ok(/kind="page"|Save/.test(ov) && /not yet been reviewed/.test(ov) && /Draft/.test(ov), "overview: save button and Draft label");
   for (const era of SH.publishedEras) {
@@ -306,7 +355,8 @@ else {
     ok(h.includes(`\\"kind\\":\\"page\\",\\"id\\":\\"salvation-history-${era.slug}\\"`), `${era.slug}: the Save button uses the registered bookmark id`);
     const { prev, next, upcoming } = SH.eraNeighbors(era);
     ok(prev ? h.includes(`href="${SH.eraHref(prev)}"`) : h.includes("‹ Overview"), `${era.slug}: previous link`);
-    ok(next ? h.includes(`href="${SH.eraHref(next)}"`) : Boolean(upcoming) && h.includes("Next era, in preparation"), `${era.slug}: next link, or the next era shown unlinked`);
+    ok(next ? h.includes(`href="${SH.eraHref(next)}"`) : upcoming ? h.includes("Next era, in preparation") : h.includes("Overview ›") && h.includes(`href="${SH.SH_HREF}"`), `${era.slug}: next link, the next era shown unlinked, or (last era) the overview`);
+    ok(!h.includes("Next era, in preparation") || Boolean(upcoming), `${era.slug}: no stale "in preparation" card`);
   }
   ok((pages.get("/learn") ?? "").includes(`href="${SH.SH_HREF}"`), "Learn links the overview");
   ok((pages.get("/topic/salvation-history") ?? "").includes(`href="${SH.SH_HREF}"`), "the salvation-history topic links the overview");

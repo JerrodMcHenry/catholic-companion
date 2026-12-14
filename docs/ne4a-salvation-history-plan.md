@@ -7,9 +7,13 @@ committed (`3b16a2d`): `docs/evidence/ne4a-batch-a2.md`. Batch A3 (eras 5–6, w
 eras) is approved and committed (`c49bf4f`): `docs/evidence/ne4a-batch-a3.md`. Batch A4 (eras 7–8, with the regression
 snapshot of the A3 eras; the covenant thread's Jeremiah stop moved to Era 8) is approved and committed (`584e015`):
 `docs/evidence/ne4a-batch-a4.md`. Batch A5 (eras 9–10, with the regression snapshot of the A4 eras; the covenant
-thread's last stop linked to Era 10's Last Supper) is implemented and awaiting the owner's review:
-`docs/evidence/ne4a-batch-a5.md`. The owner's A5 brief brought Era 10 forward from A6 (the batch table below is kept as
-originally planned). Eras 11–12 are not started. The original status, kept as written: a planning proposal for the owner's review. **Nothing here is implemented.** No page, route, navigation,
+thread's last stop linked to Era 10's Last Supper) is approved and committed (`be6f58e`): `docs/evidence/ne4a-batch-a5.md`.
+The owner's A5 brief brought Era 10 forward from A6. Batch A6 (eras 11–12, with the regression snapshot of the A5 eras;
+all twelve eras now written, so the overview no longer lists eras in preparation and Era 12 leads back to the overview)
+is implemented and awaiting the owner's review: `docs/evidence/ne4a-batch-a6.md`. The owner's A6 brief brought Era 12
+forward from A7 and redefined A7 as the NE4A presentation evaluation; the original A7 items (other threads on the
+overview, the Home Learn-card link, back-links from topics) are not built. The batch table below is kept as originally
+planned. Completing the content of the twelve eras is not the presentation evaluation and is not qualified review. The original status, kept as written: a planning proposal for the owner's review. **Nothing here is implemented.** No page, route, navigation,
 content, check or registry entry has changed. Every claim in a future era page stays *Draft* until qualified review.
 Automated checks are not qualified, human or ecclesiastical review.
 

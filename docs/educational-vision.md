@@ -181,7 +181,7 @@ These add to the project's standing rules:
 | NE1 | Navigation and discoverability | Approved after the owner's personal review |
 | NE2 | Prayer experience | R1–R10 implemented and approved (`docs/ne2-prayer-audit.md`, `docs/evidence/ne2-prayer.md`) |
 | NE3 | **Understanding the Why:** deeper biblical, theological, philosophical and historical explanations | Audit and standard approved (`docs/ne3-depth-audit.md`, `docs/ne3-standard.md`); Batch 0 approved and committed (`ffc0ab9`); Batch 1 (God and the Trinity) approved and committed (`af0ed7d`); Batch 2 (Jesus Christ, with the extension and the new page "Understanding the Four Gospels") approved and committed (`10c3cdb`); Batch 3 (the Eucharist and the Mass, with the extension: three more topics and the tradition page "Oriental Orthodoxy") approved and committed (`beca4e3`); Batch 4 (the Church and the papacy, with the new topic on the four marks) implemented, awaiting the owner's review (`docs/evidence/ne3-batch-4.md`); Batches 5–9 not started |
-| NE4A | **Salvation History:** the unified biblical story from Creation through Jesus Christ and the Apostolic Church (2.1) | Plan approved and committed (`67cbcdc`, `docs/ne4a-salvation-history-plan.md`); Batch A1 (architecture, overview, eras 1–2, Learn and topic entry points, search, bookmarks, checks) implemented 2026-12-13, approved by the owner and committed (`5e860ff`); Batch A2 (eras 3–4: Passover and the Exodus; Sinai: Covenant, Law and Worship; Foundations and OCIA links) implemented 2026-12-13, approved by the owner and committed (`3b16a2d`); Batch A3 (eras 5–6: The Promised Land and the Judges; David and the Kingdom; the A2 regression snapshot) implemented 2026-12-13, approved by the owner, with Era 6 kept as one page for now, and committed (`c49bf4f`); Batch A4 (eras 7–8: The Divided Kingdom and the Prophets; Exile and Restoration; the A3 regression snapshot) implemented 2026-12-13, approved by the owner and committed (`584e015`; `docs/evidence/ne4a-batch-a4.md`); Batch A5 (eras 9–10: The Second Temple World; Jesus Christ and the New Covenant; the A4 regression snapshot) implemented 2026-12-13, awaiting the owner's review (`docs/evidence/ne4a-batch-a5.md`); eras 11–12 not started |
+| NE4A | **Salvation History:** the unified biblical story from Creation through Jesus Christ and the Apostolic Church (2.1) | Plan approved and committed (`67cbcdc`, `docs/ne4a-salvation-history-plan.md`); Batch A1 (architecture, overview, eras 1–2, Learn and topic entry points, search, bookmarks, checks) implemented 2026-12-13, approved by the owner and committed (`5e860ff`); Batch A2 (eras 3–4: Passover and the Exodus; Sinai: Covenant, Law and Worship; Foundations and OCIA links) implemented 2026-12-13, approved by the owner and committed (`3b16a2d`); Batch A3 (eras 5–6: The Promised Land and the Judges; David and the Kingdom; the A2 regression snapshot) implemented 2026-12-13, approved by the owner, with Era 6 kept as one page for now, and committed (`c49bf4f`); Batch A4 (eras 7–8: The Divided Kingdom and the Prophets; Exile and Restoration; the A3 regression snapshot) implemented 2026-12-13, approved by the owner and committed (`584e015`; `docs/evidence/ne4a-batch-a4.md`); Batch A5 (eras 9–10: The Second Temple World; Jesus Christ and the New Covenant; the A4 regression snapshot) implemented 2026-12-13, approved by the owner and committed (`be6f58e`; `docs/evidence/ne4a-batch-a5.md`); Batch A6 (eras 11–12: Pentecost and the Apostolic Church; The Fulfillment of God's Plan; the A5 regression snapshot; with them all twelve eras are written) implemented 2026-12-13, awaiting the owner's review (`docs/evidence/ne4a-batch-a6.md`). The NE4A presentation evaluation (A7) and qualified review have not begun |
 | NE4B | **The Story of Sacred Scripture:** historical introductions to all 73 books of the Catholic Bible (2.4) | Not started |
 | NE4C | **How We Got the Bible:** inspiration, apostolic Tradition, composition, canon formation, Church Fathers, councils, manuscripts, translations and preservation (2.5) | Not started |
 | NE4D | **The History of Christ's Church:** chronological Church history from the apostolic period to the present day (2.2) | Not started |
@@ -436,6 +436,29 @@ the deuterocanonical books (Jeff Cavins or Dr. Scott Hahn); a Catholic lecture o
 Jewish roots of the Gospels and on the Last Supper chronology; Fr. Mike Schmitz on the Gospels (Bible in a Year); an
 Aquinas 101 treatment of the Incarnation and the Resurrection as history; a Jewish teacher on Hanukkah and on the
 Pharisees; and a historian's lecture on Herod's Temple and the Dead Sea Scrolls. No sensitive recordings were added.
+
+### Deferred from NE4A Batch A6 (recorded 2026-12-13; not authorized for implementation)
+Recorded during NE4A Batch A6 (`docs/evidence/ne4a-batch-a6.md`). Each needs its own approval; nothing has been built.
+
+| Opportunity | Appropriate phase | Notes |
+|---|---|---|
+| The NE4A presentation evaluation: length of all twelve eras, essential narrative and supplementary detail, chips, a possible reading mode | NE4A Batch A7 (owner decision) | Findings and measurements in `docs/evidence/ne4a-batch-a6.md` §10; nothing redesigned, split or shortened |
+| Introductions to Acts, the letters of Paul, Hebrews, the Catholic letters and Revelation | NE4B (the 73-book introductions) | Eras 11–12 introduce them only through the story, the notes and the readings |
+| The formation of the New Testament canon | NE4C | Era 11 links "how the New Testament was recognized" and leaves the history to a later part of the course |
+| The Church after the apostles: the Fathers, bishops, councils and persecutions | NE4D | Era 11 stops where Acts stops and records the traditions of Peter's and Paul's deaths only in a note |
+| Peter's office, the councils and the development of ministry in depth | NE4E and the existing NE3 topics | Era 11 states what Acts shows and links `peter-the-rock`, `apostolic-succession`, `early-church` and `bishops-priests-deacons` |
+| A covenant-thread stop in Era 12 (Revelation 21:3) | Owner decision | The thread is unchanged; Era 12's "The whole story, in twelve eras" makes the connections in prose |
+| Search ranking of the two eras for broad queries ("Antioch", "seven churches", "heaven", "purgatory", "new Jerusalem") | NE4A Batch A7 or NE6 | Names and the main themes find the eras (checked); broad queries rank resource titles and topics first |
+| A Jewish reviewer's reading of Shavuot, Paul and the parting of the ways; a reviewer for apocalyptic anxiety and scrupulosity | Review (rows 6.31, 1.28, 8.19) | Qualified review has not taken place |
+| The duplicate PBC 2001 resource (alias mechanism) | Owner decision | Still deferred; A6 did not implement it |
+
+**NE5 multimedia gaps found in NE4A Batch A6.** No new video was added; the eras reuse Dale B. Martin's Yale lectures
+(Paul as missionary and as Jewish theologian; Hebrews) and add his lecture on Acts. Still wanted, from the priority
+publishers: a Catholic introduction to Acts and to Paul (Dr. Brant Pitre, Jeff Cavins or Dr. Scott Hahn); Bishop
+Barron or Fr. Mike Schmitz on Pentecost; a Catholic lecture on Revelation as liturgy and hope (Dr. Scott Hahn); an
+Aquinas 101 treatment of the last things and the resurrection of the body; a Catholic talk on fear of hell and
+scrupulosity; a Jewish teacher on Shavuot and on Paul; a historian's lecture on Corinth, Ephesus and the Gallio
+inscription. No sensitive recordings were added.
 
 ### Candidate NE6 improvements (recorded, not built)
 - **Advanced Studies links to tradition pages** (recorded 2026-12-12, NE3 Batch 3 extension): lessons can link only to

@@ -2332,3 +2332,46 @@ available.
 **Resources:** 37 new (2,162). **Review items added:** 1.27, 2.41, 6.30, 7.22, 8.18, 10.33, 11.50, 12.17 (277 items, 19
 release blockers, none closed). **Check changes:** `check:salvation-history` extended (1448 → 2012); `check:navigation`
 covers the two routes.
+
+## NE4A Batch A6: Salvation History, Pentecost and the Apostolic Church, and the Fulfillment of God's Plan (2026-12-13)
+
+Evidence, sources, verification and uncertainties: `docs/evidence/ne4a-batch-a6.md`. Baseline: the committed `be6f58e`
+(Batch A5, approved). Everything added is *Draft*; nothing is reviewed. With this batch all twelve eras are written; that
+completes the content development of NE4A, not its presentation evaluation (A7) or qualified review.
+
+**New pages (the two routes the owner authorized):** `/learn/salvation-history/pentecost-and-the-apostolic-church`
+(Era 11: waiting in Jerusalem, Pentecost and Shavuot, Peter's preaching and the first baptisms, the first community in
+Jerusalem, witness and opposition, the Seven and Stephen, Philip in Samaria and the Ethiopian official, the call of
+Saul, Peter and Cornelius, Antioch and the name Christian, Paul's journeys, the Council of Jerusalem, Paul's co-workers,
+women and men, the letters of the New Testament, Peter among the apostles, the road to Rome, Jews and the first
+Christians, and how this era connects the story; 11 boxed notes); `/learn/salvation-history/the-fulfillment-of-gods-plan`
+(Era 12: what God intended from the beginning, a story of faithfulness, Christ at the center, the time of the Church,
+Israel's hope of resurrection, Christ the first fruits, creation set free, the Book of Revelation, the Lamb and the
+throne, the new Jerusalem, the second coming of Christ, death and judgment, heaven, purification and the warning of
+hell, hope without fear, the whole story in twelve eras, and where to go from here; 3 boxed notes). Eras 1–10
+unchanged (checked against snapshots of the approved text; the A5 snapshot
+`docs/evidence/salvation-history-a5-snapshot.json` is new).
+
+**Integration:** the overview now says all twelve eras are written and lists no era "in preparation"; Era 10's "Next
+era" became a link; Era 12, the last, offers "Overview ›" in place of a next era (the one page-component change). The
+covenant thread is unchanged.
+
+**Distinctions and safeguards:** dates only in the evidence notes, none for the end; Pentecost at Shavuot, with Joel as
+the explicit link and the Sinai and Babel readings marked as later tradition (Shabbat 86b; Pesachim 68b), Shavuot a
+living Jewish feast; the first community without anachronism, its failures shown; Peter's role in Acts, the Catholic
+teaching (CCC 552–553, 880–882) and Orthodox and Protestant views kept apart; Stephen without glorified suffering or
+collective blame; Paul's Jewish identity, Acts and the letters distinguished, Acts 15 beside Galatians 2; Phoebe and
+Junia without settling questions of office; traditional and scholarly authorship distinguished (Dei Verbum 11, 19–20);
+no single parting of the ways (Romans 9–11; Nostra Aetate 4); Revelation as apocalyptic and as hope, no identification
+of any figure, no Antichrist or date predictions (CCC 673–677; Irenaeus); resurrection is not reincarnation (CCC 1013);
+the last things from CCC 988–1060 with teaching, imagery and speculation distinguished, no judgment of anyone's destiny
+(CCC 1861); fear and scrupulosity named as no failure of faith, with the existing pastoral topics linked; the conclusion
+offers existing next steps without pressure.
+
+**Connections:** 54 anchored links into existing topics in the text, 24 under "Go deeper", 41 links into the eras (Era
+12 links every earlier era), and six links to existing site pages from Era 12's conclusion (no topic changed).
+**Search:** two entries, `avoid-in-crisis`. **Saved:** both eras. **Overview:** twelve eras available.
+
+**Resources:** 47 new (2,209). **Review items added:** 1.28, 2.42, 6.31, 7.23, 8.19, 10.34, 11.51, 12.18 (285 items, 19
+release blockers, none closed). **Check changes:** `check:salvation-history` extended (2012 → 2610); `check:navigation`
+covers the two routes.

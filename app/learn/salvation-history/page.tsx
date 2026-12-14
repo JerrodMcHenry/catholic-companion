@@ -26,8 +26,9 @@ export default function SalvationHistoryPage() {
       <section aria-labelledby="eras-title" id="eras" className="mt-10 scroll-mt-6">
         <SectionTitle id="eras-title">The twelve eras</SectionTitle>
         <p className="-mt-2 mb-4 leading-relaxed text-ink-soft">
-          {published} of 12 eras are written so far. The others are listed so you can see the whole story; they will be added
-          one at a time.
+          {published === eras.length
+            ? "All twelve eras are written. Read them in order, or start with any era that interests you."
+            : `${published} of 12 eras are written so far. The others are listed so you can see the whole story; they will be added one at a time.`}
         </p>
         <ol className="space-y-3">
           {eras.map((era) =>
