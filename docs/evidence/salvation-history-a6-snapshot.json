@@ -1,0 +1,1048 @@
+{
+ "note": "Eras 11 and 12 exactly as approved in NE4A Batch A6 (commit fb7a358). The salvation-history check compares the live content with this file; change it only with the owner’s approval.",
+ "eras": [
+  {
+   "status": "published",
+   "number": 11,
+   "slug": "pentecost-and-the-apostolic-church",
+   "title": "Pentecost and the Apostolic Church",
+   "short": "The gift of the Holy Spirit, the first Christians and the apostles' mission.",
+   "told": "The Acts of the Apostles; the letters of Paul; Hebrews and the letters of James, Peter, John and Jude; and, outside Scripture, Roman inscriptions and Jewish and Roman writers",
+   "when": "Acts sets these events in the generation after Jesus' death and Resurrection, under the emperors Tiberius, Caligula, Claudius and Nero, from Jerusalem to Rome. An inscription naming the governor Gallio gives one of the few fixed points; most other dates are approximate. See the notes on what history can say below.",
+   "description": "The Acts of the Apostles and the letters: the waiting in Jerusalem with Mary and the choice of Matthias, Pentecost and the Feast of Weeks, Peter's preaching and the first baptisms, the first community in Jerusalem, witness and opposition, the Seven and Stephen, Philip in Samaria and the Ethiopian official, the call of Saul, Peter and Cornelius, the church at Antioch, Paul's journeys and the cities of the Roman world, the meeting in Jerusalem, Paul's co-workers, women and men, the letters of the New Testament, Peter among the apostles, the road to Rome, Jews and the first Christians, and how the story continues.",
+   "contentNote": "This era includes persecution, imprisonment, the stoning of Stephen, the killing of James, sudden deaths, a shipwreck, and passages that Christians have misused against the Jewish people. They are told without graphic detail. The Church teaches that the Jewish people may not be blamed collectively for the persecution of the first Christians or for the death of Jesus, and that suffering is not good in itself: nothing here asks anyone to seek persecution, to stay in an abusive situation or to refuse help. Nothing here concerns any modern state or political question.",
+   "intro": [
+    "Before his Ascension the risen Jesus tells his disciples to wait in Jerusalem for the promise of the Father: “But ye shall receive power, after that the Holy Ghost is come upon you: and ye shall be witnesses unto me both in Jerusalem, and in all Judaea, and in Samaria, and unto the uttermost part of the earth” (Acts 1:8, King James Version). That sentence is the plan of the Acts of the Apostles. The book begins with a small group praying in an upper room in Jerusalem and ends, about thirty years later, with Paul teaching in Rome.",
+    "This page tells that story as Acts tells it, with Paul's letters alongside it, because the letters are the first Christian writings we have and sometimes tell the same events differently. It follows the Spirit given at Pentecost, the first community in Jerusalem, the welcome of Samaritans and Gentiles, Paul's journeys and the letters of the apostles. It does not explain at length what the Church teaches about the Holy Spirit, the Church, Peter, the sacraments or justification; it links to the topics of this site that do. Notes mark where history can help, where Acts and the letters differ, and where the Catholic reading of the evidence goes beyond what the texts themselves state."
+   ],
+   "sections": [
+    {
+     "id": "waiting-in-jerusalem",
+     "title": "Waiting in Jerusalem",
+     "paragraphs": [
+      "After the Ascension the eleven apostles go back to Jerusalem, to the upper room where they are staying. Luke names them, and then adds who else is there: “These all continued with one accord in prayer and supplication, with the women, and Mary the mother of Jesus, and with his brethren” (Acts 1:14, King James Version). It is the last time Mary is named in the New Testament, and she is named at prayer, in the middle of the community. The Church has always remembered this: the time between the Ascension and Pentecost is kept as a time of prayer for the Spirit. More: [preparing for Pentecost](/topic/ascension#preparing-for-pentecost).",
+      "The group is about a hundred and twenty people. Peter stands up among them and speaks about Judas, who had betrayed Jesus and had died. One of the men who had been with them from John's baptism to the Ascension must become, with the eleven, a witness of the Resurrection. Two are proposed, Joseph called Barsabbas and Matthias; the community prays, they cast lots, and the lot falls on Matthias (Acts 1:15–26). The Twelve are complete again, a sign, like the twelve tribes, that God is gathering his people. Catholics see in this choice the first sign that the apostles' charge is handed on, a reading explained in [Matthias](/topic/apostolic-succession#matthias)."
+     ]
+    },
+    {
+     "id": "pentecost",
+     "title": "Pentecost and Shavuot",
+     "paragraphs": [
+      "Fifty days after Passover comes the Feast of Weeks, Shavuot in Hebrew, called Pentecost (“fiftieth”) by Greek-speaking Jews. The law of Moses commands Israel to count seven weeks from the offering of the first sheaf of barley, and then to bring an offering from the new wheat harvest (Leviticus 23:15–21; Deuteronomy 16:9–12). It is one of the three feasts on which Jews went up to Jerusalem, and the city is full of pilgrims from all over the Jewish world.",
+      "Luke tells it simply: “And when the day of Pentecost was fully come, they were all with one accord in one place” (Acts 2:1, King James Version). There is a sound like a rushing wind filling the house, and something like tongues of fire resting on each of them. “And they were all filled with the Holy Ghost, and began to speak with other tongues, as the Spirit gave them utterance” (Acts 2:4, King James Version). A crowd gathers. Jews from Parthia and Mesopotamia, from Egypt and Libya, from Asia Minor, Crete, Arabia and Rome, each hear the disciples speaking in their own language about the mighty works of God. Some are amazed; others scoff that they are drunk.",
+      "For the Church, Pentecost is the fulfillment of Easter: the risen Christ pours out the Spirit he promised, and the Church, which Christ had gathered, is shown openly to the world (CCC 731–732, 767). What the Church teaches about Pentecost and about the Holy Spirit is set out in [Pentecost](/topic/pentecost#its-meaning) and [the Spirit at Pentecost](/topic/who-is-the-holy-spirit#pentecost)."
+     ],
+     "note": {
+      "title": "Pentecost and the Feast of Weeks",
+      "paragraphs": [
+       "What the Bible says: in the law of Moses the Feast of Weeks is a harvest festival, the day of the first fruits of the wheat (Exodus 34:22; Leviticus 23:15–21; Deuteronomy 16:9–12). The Old Testament does not link it with the giving of the law at Sinai. Acts sets the coming of the Spirit on this feast, and Peter explains it with the prophet Joel (F. Scott Spencer, below); Acts itself does not say that Pentecost is a new Sinai.",
+       "Later Jewish tradition: the rabbis worked out from Exodus 19 that the Torah was given on the sixth or the seventh day of the third month, the time of the Feast of Weeks, and called Shavuot the day on which the Torah was given (Talmud, Shabbat 86b; Pesachim 68b). Shavuot is still kept by Jews today as the feast of the giving of the Torah, as well as of the first fruits. Bible Odyssey notes that the link with Sinai belongs to later Jewish tradition (Laura Quick, below). It is not clear how widely it was known in the first century, and scholars disagree.",
+       "Christian readings: many interpreters, ancient and modern, hear echoes of Sinai in Luke's wind and fire (compare Exodus 19:16–19) and see the many languages understood at Pentecost as the reversal of the scattering at Babel (Genesis 11). These are later Christian readings, not statements of Acts, and they do not empty the Jewish feast of its meaning: Shavuot remains a living feast of the Jewish people. St. Augustine already linked the fifty days of Pentecost with the fifty days from the Passover to Sinai (see [the feasts in era 4](/learn/salvation-history/sinai#the-feasts)); see also [Babel in era 1](/learn/salvation-history/in-the-beginning#babel)."
+      ]
+     }
+    },
+    {
+     "id": "peters-preaching",
+     "title": "Peter's preaching and the first baptisms",
+     "paragraphs": [
+      "Peter stands up with the Eleven and speaks to the crowd. These men are not drunk, he says; it is only nine in the morning. This is what the prophet Joel foretold: “And it shall come to pass in the last days, saith God, I will pour out of my Spirit upon all flesh: and your sons and your daughters shall prophesy, and your young men shall see visions, and your old men shall dream dreams” (Acts 2:17, King James Version; Joel 2:28–32). Joel had promised a day when God's Spirit would be given not only to prophets and kings but to the whole people, young and old, men and women, servants and free. Peter says that day has come.",
+      "Then he speaks of Jesus of Nazareth: God worked signs through him, he was put to death, and God raised him up, as the psalm of David had sung that God would not abandon his holy one to corruption (Psalm 16; Acts 2:22–36). Now exalted at God's right hand, Jesus has poured out the Spirit they are seeing and hearing. The hearers are cut to the heart and ask what they must do. Peter answers: repent and be baptized in the name of Jesus Christ for the forgiveness of sins, and you will receive the gift of the Holy Spirit, for the promise is for you and your children and for all who are far off (Acts 2:37–39). About three thousand are baptized that day.",
+      "Peter's words are addressed to his own people, Jews and converts to Judaism gathered for the feast, and the hard words about the death of Jesus are spoken from within Israel, as the prophets had spoken. They are not a charge against the Jewish people as a whole, then or now (Nostra Aetate 4; CCC 597). Baptism and the gift of the Spirit, which belong together in this scene, are explained in [water and the Spirit](/topic/baptism#water-and-the-spirit) and [Confirmation in Scripture](/topic/confirmation#scripture)."
+     ]
+    },
+    {
+     "id": "the-first-community",
+     "title": "The first community in Jerusalem",
+     "paragraphs": [
+      "Luke sums up the life of the new believers in one sentence that the Church has never stopped reading: “And they continued stedfastly in the apostles’ doctrine and fellowship, and in breaking of bread, and in prayers” (Acts 2:42, King James Version). Four things hold them together: the teaching of the apostles, a life shared in common, the breaking of the bread, and the prayers. They still go to the Temple every day, and they break bread in their homes with glad and simple hearts (Acts 2:46). The Catechism finds in this sentence the pattern of the Church's prayer and worship ever since (CCC 1342, 2624).",
+      "They also share their goods. “And the multitude of them that believed were of one heart and of one soul: neither said any of them that ought of the things which he possessed was his own; but they had all things common” (Acts 4:32, King James Version). Those who own land or houses sell them and bring the money to the apostles, to be given to anyone in need. Luke names one of them, Joseph, a Levite from Cyprus, whom the apostles call Barnabas, “son of encouragement” (Acts 4:36–37).",
+      "Luke does not hide failure. A couple, Ananias and Sapphira, sell a property and keep back part of the price while pretending to give all of it; when Peter confronts them, each falls dead, and great fear comes on the whole church (Acts 5:1–11). The story is hard, and Acts does not explain how it happened; it shows how seriously the first community took lying to God and to one another. Soon there is also a complaint that one group of widows is being neglected (Acts 6:1). From the start, the Church is holy because of the Spirit given to it, and made up of people who still fail. More: [holiness and sin](/topic/marks-of-the-church#holiness-and-sin)."
+     ],
+     "note": {
+      "title": "What the first community was, and was not",
+      "paragraphs": [
+       "Acts describes a Jewish community in Jerusalem that believed Jesus was the Messiah, worshiped in the Temple and met in houses. It had the apostles, then elders and the Seven, but it did not yet have church buildings, a written New Testament, or the fully developed offices and liturgy of later centuries. The shared ownership of goods was a free response, not a rule for every Christian community: Peter tells Ananias that the land and the money were his own to keep (Acts 5:4).",
+       "Catholics see real continuity between this community and the Church today: the same apostolic teaching, Baptism, the breaking of the bread and prayer, handed on and developed over time. Other Christians read the same evidence differently. How that continuity and development are understood is explained in [what the sources show](/topic/early-church#what-the-sources-show), [continuity and interpretation](/topic/early-church#continuity-and-interpretation) and [how doctrine develops](/topic/what-is-sacred-tradition#how-doctrine-develops); the history of the Church after the apostles belongs to a later part of this course."
+      ]
+     }
+    },
+    {
+     "id": "witness-and-opposition",
+     "title": "Witness and opposition",
+     "paragraphs": [
+      "One afternoon Peter and John go up to the Temple to pray and meet a man who has been lame from birth, begging at the gate called Beautiful. Peter says he has no silver or gold, but what he has he gives: in the name of Jesus Christ of Nazareth, walk. The man leaps up and goes into the Temple with them, walking and praising God (Acts 3:1–10). Peter speaks to the crowd, and the Temple authorities, troubled that the apostles are preaching the resurrection in Jesus' name, arrest them.",
+      "Before the council Peter and John speak boldly, and the council is surprised, because they are ordinary men without formal training. Ordered to stop teaching in Jesus' name, they answer that they cannot stop speaking of what they have seen and heard. Later, arrested again, they say: “We ought to obey God rather than men” (Acts 5:29, King James Version). It is a Pharisee, Gamaliel, a teacher respected by all the people, who advises the council to leave them alone: if this work is merely human, it will fail; if it is from God, they will not be able to stop it, and might find themselves fighting against God (Acts 5:34–39). The apostles are flogged and released, and they go on teaching.",
+      "Acts shows opposition coming mainly from the high-priestly leadership in Jerusalem, while many ordinary people, including priests, come to believe (Acts 6:7), and a leading Pharisee speaks for patience. The disputes are between Jews about Jesus, the kind of argument the previous eras showed was common within Judaism. The Church teaches that the persecution described in these chapters cannot be laid on the Jewish people as a whole (Nostra Aetate 4)."
+     ]
+    },
+    {
+     "id": "the-seven-and-stephen",
+     "title": "The Seven and Stephen",
+     "paragraphs": [
+      "The Jerusalem community includes Jews whose first language is Greek, from the cities of the diaspora, and Jews whose language is Aramaic. The Greek speakers complain that their widows are being overlooked in the daily distribution of food. The Twelve call the community together: it is not right, they say, for them to neglect preaching to wait on tables. The community chooses seven men, all with Greek names, full of the Spirit and of wisdom; the apostles pray and lay their hands on them (Acts 6:1–6). Acts does not call them deacons, but tradition has seen in them the beginning of the diaconate. More: [the laying on of hands](/topic/bishops-priests-deacons#laying-on-of-hands).",
+      "The first named is Stephen, a man full of faith and of the Spirit, who does great signs among the people. Some members of a synagogue of Greek-speaking Jews dispute with him and cannot answer him; they bring him before the council and accuse him of speaking against the Temple and the law. Stephen answers with a long retelling of Israel's story, from Abraham to Joseph, Moses, the Tabernacle and the Temple of Solomon, ending with the warning that God does not dwell in houses made with hands and with a sharp reproach to his hearers, in the manner of the prophets (Acts 7:1–53).",
+      "His hearers are enraged. Stephen sees the heavens opened and the Son of Man standing at the right hand of God. They drive him out of the city and stone him, and the witnesses lay their cloaks at the feet of a young man named Saul. Stephen prays as Jesus had prayed, commending his spirit to the Lord, and then: “Lord, lay not this sin to their charge” (Acts 7:60, King James Version). He is honored as the first martyr; his story, and how the Church remembers him, is told in [Stephen](/topic/stephen-first-martyr#his-death)."
+     ],
+     "note": {
+      "title": "Reading Stephen's death",
+      "paragraphs": [
+       "Acts presents Stephen's death as the act of an angry crowd and a council, at a moment of conflict among Jews in Jerusalem about Jesus, the Temple and the law. It is not the act of the Jewish people, and it gives no ground for blaming Jews of any time (Nostra Aetate 4). Stephen's speech, like the prophets before him, is a reproach spoken within Israel, not a judgment on Israel from outside.",
+       "The Church honors Stephen for his faithfulness and for his forgiveness, not for his suffering. His story does not ask anyone to seek persecution or to remain in danger or abuse; forgiving those who harm us does not mean staying where we are harmed. Forgiveness and safety are discussed in [what makes a martyr](/topic/martyrdom#what-makes-a-martyr) and in the pastoral topics on forgiveness linked from Stephen's page."
+      ]
+     }
+    },
+    {
+     "id": "philip-and-the-ethiopian",
+     "title": "Philip in Samaria and the Ethiopian official",
+     "paragraphs": [
+      "After Stephen's death a persecution breaks out against the church in Jerusalem, and many believers are scattered through Judea and Samaria; Saul goes from house to house, dragging men and women off to prison (Acts 8:1–3). Those who are scattered take the message with them. Philip, another of the Seven, not the apostle of the same name, goes down to a city of Samaria and proclaims the Messiah. The Samaritans, who kept their own form of the law of Moses and worshiped on Mount Gerizim (see [era 9](/learn/salvation-history/the-second-temple-world#pharisees-sadducees-and-essenes)), listen gladly; many are healed and baptized. Peter and John come from Jerusalem, pray for them and lay hands on them, and they receive the Holy Spirit (Acts 8:4–17).",
+      "Then an angel sends Philip south to the desert road from Jerusalem to Gaza. A chariot passes, carrying a court official of the queen of the Ethiopians, her treasurer, who has been to Jerusalem to worship and is reading the prophet Isaiah aloud. “And Philip ran thither to him, and heard him read the prophet Esaias, and said, Understandest thou what thou readest?” (Acts 8:30, King James Version). The man is reading the passage about the servant led like a sheep to the slaughter (Isaiah 53:7–8), and asks whom the prophet means. Philip begins from that passage and tells him the good news of Jesus. They come to some water, and the official is baptized and goes on his way rejoicing (Acts 8:26–39).",
+      "The story looks forward. The official comes from what was, for Luke's readers, the far edge of the known world, and he is a eunuch, a man whom the law of Moses kept from the assembly (Deuteronomy 23:1) but to whom Isaiah had promised a name better than sons and daughters (Isaiah 56:3–5). His baptism is a sign of what Acts 1:8 promised: the witness is moving outward, toward the ends of the earth."
+     ]
+    },
+    {
+     "id": "the-call-of-saul",
+     "title": "The call of Saul",
+     "paragraphs": [
+      "Saul is a Jew from Tarsus in Cilicia, trained in Jerusalem in the law, a Pharisee, zealous for the traditions of his ancestors (Acts 22:3; Philippians 3:5–6). He sees the followers of Jesus as a danger and sets out for Damascus with letters from the high priest to arrest any he finds there. Near the city a light from heaven flashes around him. “And he fell to the earth, and heard a voice saying unto him, Saul, Saul, why persecutest thou me?” (Acts 9:4, King James Version). He asks who is speaking, and hears: I am Jesus, whom you are persecuting. To persecute the disciples is to persecute Christ himself.",
+      "Blinded, Saul is led by the hand into Damascus, and for three days he neither eats nor drinks. The Lord speaks in a vision to a disciple in Damascus named Ananias, telling him to go to Saul. Ananias is afraid; he has heard what this man has done. But he goes: “Brother Saul, the Lord, even Jesus, that appeared unto thee in the way as thou camest, hath sent me, that thou mightest receive thy sight, and be filled with the Holy Ghost” (Acts 9:17, King James Version). Something like scales fall from Saul's eyes, he is baptized, and soon he is preaching in the synagogues of Damascus that Jesus is the Son of God (Acts 9:1–22). This Ananias is a different person from the Ananias of Acts 5.",
+      "The disciples in Jerusalem are afraid of Saul until Barnabas takes him to the apostles and vouches for him (Acts 9:26–27). Saul, also called by his Roman name, Paul, will become the apostle to the Gentiles. Acts tells the Damascus story three times, with small differences (Acts 9, 22 and 26). Paul himself, in his letters, describes it more briefly, as God revealing his Son to him and calling him by grace, in words that recall the call of the prophets: “But when it pleased God, who separated me from my mother’s womb, and called me by his grace” (Galatians 1:15, King James Version; compare Jeremiah 1:5). What the Church teaches about Paul's life and mission is the subject of the lessons linked below."
+     ],
+     "note": {
+      "title": "A conversion and a call",
+      "paragraphs": [
+       "Paul did not stop being a Jew. Long after Damascus he still calls himself an Israelite, of the tribe of Benjamin (Romans 11:1; Philippians 3:5), and he speaks of his own people with love (Romans 9:1–5). Many scholars therefore prefer to speak of Paul's call, in the manner of the prophets, rather than of a conversion from one religion to another (Paula Fredriksen; Davina C. Lopez, below). Pope Benedict XVI spoke of it as a real conversion of his life, from persecutor to apostle, brought about by his encounter with the risen Christ, without any suggestion that Paul abandoned the God of Israel (Benedict XVI, below).",
+       "The word “conversion” is used on this page in that sense: a turning of Paul's whole life to Christ, not a turning away from the people or the Scriptures of Israel. Reading Damascus as a flight from Judaism has fed Christian contempt for Jews, and scholars of many traditions now warn against it."
+      ]
+     }
+    },
+    {
+     "id": "peter-and-cornelius",
+     "title": "Peter and Cornelius",
+     "paragraphs": [
+      "Peter travels through the towns of Judea and the coast, and Acts tells of healings at Lydda and Joppa, where a disciple named Tabitha, known for her good works and her care for widows, is raised from death (Acts 9:32–43). Then comes a turning point in the story. At Caesarea, the Roman capital of the province, lives a centurion named Cornelius, a devout man who fears God, prays constantly and gives alms to the Jewish people. An angel tells him to send for Peter.",
+      "At Joppa, at about the same hour, Peter sees a vision: a great sheet let down from heaven, full of animals that the law forbids Jews to eat, and a voice saying, kill and eat. Peter refuses; he has never eaten anything unclean. The voice answers: what God has cleansed, do not call common (Acts 10:9–16). While Peter is puzzling over this, Cornelius's messengers arrive. Peter goes with them to Caesarea and enters the house of a Gentile, something he says a Jew would not ordinarily do. “Then Peter opened his mouth, and said, Of a truth I perceive that God is no respecter of persons” (Acts 10:34, King James Version).",
+      "While Peter is still speaking about Jesus, the Holy Spirit falls on everyone listening, and the Jewish believers who came with Peter are astonished that the gift of the Spirit has been poured out even on the Gentiles. Peter asks whether anyone can refuse water to those who have received the Spirit just as we have, and they are baptized (Acts 10:44–48). Back in Jerusalem some criticize Peter for eating with the uncircumcised; when he tells them what happened, they fall silent and praise God (Acts 11:1–18). The question of how Gentiles belong to the people of God, without becoming Jews, will occupy the rest of Acts and many of Paul's letters."
+     ]
+    },
+    {
+     "id": "antioch",
+     "title": "Antioch, and the name Christian",
+     "paragraphs": [
+      "Some of the believers scattered after Stephen's death reach Antioch in Syria, one of the great cities of the Roman East. There, for the first time, some of them speak about Jesus not only to Jews but also to Greeks, and many believe. The church in Jerusalem sends Barnabas, who rejoices at what he finds and goes to Tarsus to bring Saul. For a whole year they teach in Antioch. “And the disciples were called Christians first in Antioch” (Acts 11:26, King James Version). Antioch becomes the second center of the movement; when a famine is foretold, the disciples there send help to the believers in Judea (Acts 11:27–30).",
+      "In Jerusalem, meanwhile, King Herod Agrippa, a grandson of Herod the Great, has James the brother of John, one of the Twelve, put to death with the sword, and he imprisons Peter. The church prays earnestly, and Peter is led out of the prison by an angel. He goes to the house of Mary, the mother of John Mark, where many are praying; a servant girl named Rhoda is so overjoyed to hear his voice that she runs to tell the others and leaves him knocking at the gate. Peter tells them to report this to James and the brothers, and then leaves for another place (Acts 12:1–17). From here on Acts follows Paul, and Peter appears only once more, at the meeting in Jerusalem.",
+      "In the church at Antioch there are prophets and teachers: Barnabas, Simeon called Niger, Lucius of Cyrene, Manaen, who had been brought up with Herod Antipas, and Saul. While they are worshiping and fasting, the Holy Spirit says: set apart for me Barnabas and Saul for the work to which I have called them. After fasting and prayer they lay hands on them and send them off (Acts 13:1–3)."
+     ],
+     "note": {
+      "title": "Two men named James, and the name Christian",
+      "paragraphs": [
+       "The New Testament names several men called James. James the son of Zebedee, brother of John, one of the Twelve, is killed by Herod Agrippa I, who ruled Judea from AD 41 to 44 (Acts 12:2). Another James, called “the brother of the Lord” (Galatians 1:19), leads the church in Jerusalem in later chapters of Acts (Acts 15:13; 21:18), and Paul counts him among the “pillars” (Galatians 2:9). The Jewish historian Josephus records his death at the hands of a high priest, about AD 62 (Antiquities 20.200). Catholics understand “brother” here as a relative, in the broader sense the word had; see [the brothers and sisters of Jesus](/topic/perpetual-virginity#the-brothers-and-sisters-of-jesus).",
+       "The name Christian appears only three times in the New Testament (Acts 11:26; 26:28; 1 Peter 4:16) and came into common use only gradually. For a long time the followers of Jesus called themselves disciples, believers, brothers and sisters, saints, or followers of “the Way” (Acts 9:2), and many of them were Jews who saw no contradiction between their faith in Jesus and their Jewish life (Paula Fredriksen, below)."
+      ]
+     }
+    },
+    {
+     "id": "pauls-journeys",
+     "title": "Paul's journeys",
+     "paragraphs": [
+      "Barnabas and Saul sail to Cyprus, Barnabas's home, and then to the southern part of Asia Minor, to Pisidian Antioch, Iconium, Lystra and Derbe. In each town they go first to the synagogue, where they find Jews and also Gentiles who worship the God of Israel, people Acts calls God-fearers. Some believe; others oppose them, and they are driven out of more than one town. At Lystra the crowd takes them for gods, and Paul and Barnabas tear their clothes and beg them to turn from idols to the living God who made heaven and earth (Acts 13–14). On their way back they appoint elders in each church, with prayer and fasting (Acts 14:23). It is on this journey, on Cyprus, that Acts first calls Saul by his Roman name, Paul (Acts 13:9).",
+      "After the Council of Jerusalem (told in the next section), Paul sets out again, with Silas. At Lystra he is joined by Timothy, the son of a Jewish mother and a Greek father. In a dream at Troas he sees a man of Macedonia pleading, come over and help us, and they cross into Europe (Acts 16:1–10). At Philippi, a Roman colony, they find a place of prayer by the river where women have gathered. “And a certain woman named Lydia, a seller of purple, of the city of Thyatira, which worshipped God, heard us: whose heart the Lord opened” (Acts 16:14, King James Version). She and her household are baptized, and her house becomes the home of the new church. Paul and Silas are beaten and imprisoned, and at midnight, in the stocks, they pray and sing hymns; an earthquake opens the doors, and the jailer and his household are baptized (Acts 16:11–40).",
+      "At Thessalonica some Jews and many God-fearing Greeks believe, but there is uproar and Paul has to leave by night. At Athens he is distressed by the city's idols, debates in the marketplace and speaks before the council of the Areopagus about the altar he has seen inscribed “to an unknown god”: the God who made the world is not far from any of us, “For in him we live, and move, and have our being” (Acts 17:28, King James Version), words in which Paul quotes a Greek poet. When he speaks of the resurrection of the dead some mock, others want to hear more, and a few believe (Acts 17:16–34).",
+      "At Corinth Paul stays a year and a half, working at his trade with Aquila and Priscilla, and is brought before the proconsul Gallio, who refuses to judge a dispute about Jewish law (Acts 18:1–17). On a third journey he spends more than two years at Ephesus, where his preaching so cuts into the trade in silver shrines of the goddess Artemis that the silversmiths fill the theater shouting “Great is Artemis of the Ephesians” (Acts 19). He takes leave of the elders of Ephesus at Miletus, in tears, telling them to shepherd the flock of God (Acts 20:17–38), and then goes up to Jerusalem, knowing that imprisonment awaits him."
+     ],
+     "note": {
+      "title": "What history can say about Paul's world",
+      "paragraphs": [
+       "Paul traveled through a world held together by Roman rule, Roman roads such as the Via Egnatia through Macedonia, sea routes, and the Greek language, spoken in every city of the eastern Mediterranean. Jewish communities lived in most of these cities, with synagogues and their own customs, often alongside Gentiles who were drawn to the God of Israel. Corinth had been refounded as a Roman colony about a century before Paul came; Philippi was also a Roman colony; Thessalonica was the capital of the province of Macedonia; Ephesus was a great port with the famous temple of Artemis (David G. Horrell; Peter Oakes; Olivia Stewart Lester; Sarah F. Porter, below).",
+       "One inscription gives a fixed point. A letter of the emperor Claudius, carved in stone at Delphi, names “Lucius Junius Gallio” as proconsul of Achaia. It is usually dated to about AD 52, so Gallio's term in Corinth, and Paul's appearance before him, are placed about AD 51–52 (C. D. Elledge, below). Pope Benedict XVI called this the one firm date in Paul's life. Most other dates for Paul, including the year of his birth, are reckoned from it and from the letters and are approximate. An inscription at Corinth names an official called Erastus, and Paul sends greetings from an Erastus, the city treasurer (Romans 16:23), but whether they are the same man is uncertain.",
+       "Inscriptions like these show the real places and officials among whom Acts sets its story. They do not by themselves establish what Paul said or did there, which comes to us through Acts and the letters. Scholars also debate how Acts and the letters fit together; Acts tells of three journeys, but that division is Luke's way of ordering the story, and the letters give a fuller and sometimes different picture."
+      ]
+     }
+    },
+    {
+     "id": "the-meeting-in-jerusalem",
+     "title": "The Council of Jerusalem",
+     "paragraphs": [
+      "As more Gentiles believe, a question becomes urgent. Some believers from Judea come to Antioch and teach that Gentiles cannot be saved unless they are circumcised and keep the law of Moses. Paul and Barnabas disagree sharply, and the church sends them to Jerusalem to the apostles and elders (Acts 15:1–2). There some believers who belong to the party of the Pharisees argue for circumcision. After much discussion Peter speaks: God made no distinction between Jews and Gentiles, cleansing their hearts by faith, and we believe that we are saved through the grace of the Lord Jesus, just as they are. Barnabas and Paul tell of the signs God has done among the Gentiles (Acts 15:5–12).",
+      "Then James speaks. He cites the prophet Amos, who foresaw the rebuilding of the fallen tent of David so that the rest of humanity might seek the Lord, and proposes that Gentile believers should not be burdened with circumcision, but should abstain from food offered to idols, from sexual immorality, from what has been strangled and from blood (Acts 15:13–21; Amos 9:11–12). The apostles and elders, with the whole church, send a letter to Antioch: “For it seemed good to the Holy Ghost, and to us, to lay upon you no greater burden than these necessary things” (Acts 15:28, King James Version). The Gentile believers rejoice at its encouragement.",
+      "The meeting does not say that the law of Moses is worthless or that Jewish believers should stop keeping it; in later chapters Paul himself joins in a Temple vow to show that he observes the law (Acts 21:20–26). It says that Gentiles are welcomed into God's people as Gentiles, through the grace of Christ. Tradition calls it the Council of Jerusalem; Pope Benedict XVI called it the Council of the Apostles, and described it as a decision on which the universal Church depended (Benedict XVI, below)."
+     ],
+     "note": {
+      "title": "Acts 15 and Galatians 2",
+      "paragraphs": [
+       "Paul tells of a visit to Jerusalem in Galatians 2:1–10: he went up with Barnabas and Titus, set out his gospel privately before James, Cephas (Peter) and John, who were reputed to be pillars, and they gave him and Barnabas the right hand of fellowship, agreeing that Paul would go to the Gentiles and they to the circumcised, asking only that he remember the poor. Most scholars think this is the same meeting as Acts 15, though some identify it with the famine visit of Acts 11:30. The accounts differ: Paul mentions no decree about food, and he presents the meeting as a private agreement among leaders, while Acts presents a gathering of the church with a letter (Todd Penner, below).",
+       "Paul also tells of a later quarrel at Antioch, when Peter, who had been eating with Gentile believers, drew back after people came from James, and Paul opposed him to his face (Galatians 2:11–14). Acts does not tell this story. The New Testament is candid that the apostles disagreed, sometimes strongly, while holding to one faith.",
+       "Catholic tradition has long seen in this meeting a pattern for later councils of the Church, in which the apostles and elders together, with the Spirit, settled a question of faith and practice (CCC 860–862; compare Lumen Gentium 22). That is a reading of the story's meaning; it does not mean that every feature of later councils was already present in Jerusalem."
+      ]
+     }
+    },
+    {
+     "id": "co-workers",
+     "title": "Paul's co-workers, women and men",
+     "paragraphs": [
+      "Paul never works alone. Acts and the letters name dozens of companions. Barnabas, who first trusted him, travels with him until they part over whether to take John Mark again, after Mark had left them on the first journey; Barnabas takes Mark to Cyprus and Paul takes Silas (Acts 15:36–41). Later letters speak warmly of Mark (Colossians 4:10; 2 Timothy 4:11). Timothy is so close to Paul that Paul calls him his son in the faith and sends him to the churches in his place (Philippians 2:19–22); Titus, a Gentile, goes with him to Jerusalem and is later sent to Corinth to mend a strained relationship (Galatians 2:1–3; 2 Corinthians 7:6–7; 8:16–17).",
+      "Prisca, also called Priscilla, and her husband Aquila are Jews who have had to leave Rome when the emperor Claudius ordered Jews out of the city. Paul meets them in Corinth: “And because he was of the same craft, he abode with them, and wrought: for by their occupation they were tentmakers” (Acts 18:3, King James Version). They travel with him to Ephesus, where a church meets in their house, and they take aside Apollos, a learned Jew of Alexandria and a powerful preacher, to explain the way of God to him more accurately (Acts 18:24–28; 1 Corinthians 16:19). Prisca is often named before her husband, which may mean she was the more prominent of the two (Romans 16:3).",
+      "Paul's letters name women among his fellow workers. “I commend unto you Phebe our sister, which is a servant of the church which is at Cenchrea” (Romans 16:1, King James Version): the Greek word is diakonos, and Paul also calls her a patron or benefactor of many, including himself; she probably carried the letter to Rome. He greets Mary, Tryphaena, Tryphosa and Persis, who have worked hard in the Lord, and two people he calls his kinsfolk and fellow prisoners: “Salute Andronicus and Junia, my kinsmen, and my fellow-prisoners, who are of note among the apostles, who also were in Christ before me” (Romans 16:7, King James Version). At Philippi he begs Euodia and Syntyche, who have struggled beside him in the gospel, to agree in the Lord (Philippians 4:2–3).",
+      "These women and men are not on the edges of the story. Pope Benedict XVI, speaking of the women of the early Church, said that their witness cannot be forgotten (Benedict XVI, below). The Church's teaching on the offices of ministry is not settled by these greetings, and the next note says what they can and cannot show."
+     ],
+     "note": {
+      "title": "Phoebe, Junia and the words for ministry",
+      "paragraphs": [
+       "The words used for ministry in Paul's letters were not yet the technical titles of later centuries. Diakonos means a servant or minister; Paul uses it of himself, of Apollos and of Christ (1 Corinthians 3:5; Romans 15:8). We do not know exactly what Phoebe's role as diakonos of the church at Cenchreae involved (Susan E. Hylen, below). Likewise, “apostle” in Paul's letters can mean more than the Twelve: Paul calls himself an apostle, and Acts calls Barnabas one (Acts 14:14).",
+       "Junia is a woman's name, and the earliest interpreters read it so. St. John Chrysostom, preaching on Romans 16:7, marveled at the devotion of a woman counted worthy to be called an apostle (Homilies on Romans 31). The phrase “of note among the apostles” can be read as meaning that Junia and Andronicus were apostles in this wider sense, or that the apostles held them in high regard; scholars debate it (Yii-Jan Lin, below). The Church's teaching on ordained ministry rests on wider grounds than these verses, and is explained in [the sacrament of Holy Orders](/topic/bishops-priests-deacons#early-witnesses); this page does not argue that question."
+      ]
+     }
+    },
+    {
+     "id": "the-letters",
+     "title": "The letters of the New Testament",
+     "paragraphs": [
+      "While Acts tells the story, most of the New Testament is made of letters: twenty-one of its twenty-seven writings. Paul writes to the churches he has founded or hopes to visit, answering questions, correcting abuses, encouraging, and praying for them. His letters were dictated to a secretary, signed in his own hand, carried by trusted co-workers and read aloud to the gathered community (Romans 16:22; Galatians 6:11; Colossians 4:16). They are the earliest Christian writings we have, earlier than the Gospels in their written form.",
+      "Thirteen letters bear Paul's name. To the Thessalonians, probably his first, he writes about hope for those who have died. To the Galatians, with passion, he insists that Gentile believers are children of Abraham through faith and need not be circumcised: “There is neither Jew nor Greek, there is neither bond nor free, there is neither male nor female: for ye are all one in Christ Jesus” (Galatians 3:28, King James Version). To the Corinthians he writes about divisions, the Lord's Supper, the gifts of the Spirit and the resurrection, and the great hymn to love: “And now abideth faith, hope, charity, these three; but the greatest of these is charity” (1 Corinthians 13:13, King James Version). To the Romans, a church he had not yet visited, he sets out the gospel of God's righteousness revealed in Christ for Jew and Gentile alike, and in chapters 9–11 he wrestles with the place of his own people in God's plan. To the Philippians he writes from prison, full of joy; to Philemon, about a slave named Onesimus, whom he sends back “Not now as a servant, but above a servant, a brother beloved” (Philemon 1:16, King James Version). Ephesians and Colossians speak of Christ as head of the Church, his body; the letters to Timothy and Titus speak of the care of the churches and of their leaders.",
+      "Other letters bear other names. Hebrews, a long sermon on Christ the high priest of the new covenant, names no author. James insists that faith must show itself in deeds: “Even so faith, if it hath not works, is dead, being alone” (James 2:17, King James Version). 1 Peter encourages Christians who suffer as strangers and exiles; 2 Peter and Jude warn against false teachers; the letters of John return again and again to love, because “God is love” (1 John 4:8, King James Version). Through all of them run the same great themes: faith and grace, salvation in Christ, the gift of the Spirit, the unity of the Church, love of neighbor, worship and the Lord's Supper, the moral life, suffering, the resurrection, and the hope of Christ's coming.",
+      "This page only introduces the letters. What they teach is explained elsewhere: on faith and works, [Paul and James](/topic/faith-and-works#paul-and-james) and [faith working through love](/topic/faith-and-works#faith-working-through-love); on grace, [grace in Scripture](/topic/what-is-grace#grace-in-scripture); on the Eucharist, [Paul in Corinth](/topic/mass-in-scripture#paul-in-corinth); on the Church as Christ's body, [body, people, temple and bride](/topic/what-is-the-church#body-people-temple-and-bride). A fuller study of each book belongs to a later part of this course."
+     ],
+     "note": {
+      "title": "Who wrote the letters",
+      "paragraphs": [
+       "Tradition: the Church has received all thirteen letters that bear Paul's name, and Hebrews, James, 1 and 2 Peter, the three letters of John and Jude, as inspired Scripture, and has long attributed them to the apostles and their companions. Early writers already knew that Hebrews was unusual: Origen said that only God knows who wrote it (Eusebius, Church History 6.25).",
+       "Scholarship: almost all scholars accept seven letters as written by Paul himself: Romans, 1 and 2 Corinthians, Galatians, Philippians, 1 Thessalonians and Philemon. Many think that 2 Thessalonians, Colossians and Ephesians, and most think that 1 and 2 Timothy and Titus, were written by followers of Paul in his name, a practice known in the ancient world; others defend Paul's authorship (Cavan W. Concannon, below). Similar questions are asked about James, 1 and 2 Peter and Jude, and about how the Gospel, letters and Revelation of John are related (Joel B. Green; Jeremy F. Hultin; William Brosend, below).",
+       "For faith: the Church teaches that these books are inspired and canonical whatever the answer to these historical questions; authorship and inspiration are different questions (Dei Verbum 11, 19–20; see [how the New Testament was recognized](/topic/what-is-the-bible#how-the-new-testament-was-recognized)). This page uses the traditional names of the letters without settling who held the pen."
+      ]
+     }
+    },
+    {
+     "id": "peter-among-the-apostles",
+     "title": "Peter among the apostles",
+     "paragraphs": [
+      "In the first half of Acts, Peter is the leading figure. He stands up to propose the choice of Matthias, speaks for the Eleven at Pentecost, heals and preaches in the Temple, answers the council, confronts Ananias and Sapphira, goes with John to Samaria, baptizes the first Gentiles in the house of Cornelius, and speaks first at the meeting in Jerusalem. He is also shown as a man who can be wrong and can change his mind: he resists the vision at Joppa, and Paul writes that at Antioch he withdrew from eating with Gentiles and was rebuked (Galatians 2:11–14).",
+      "Peter is never alone. He acts with John, with the Eleven and with the elders; James leads the church in Jerusalem in later chapters; and Paul speaks of James, Cephas and John together as the pillars. “And when James, Cephas, and John, who seemed to be pillars, perceived the grace that was given unto me, they gave to me and Barnabas the right hands of fellowship” (Galatians 2:9, King James Version). After he leaves Jerusalem in Acts 12, the book says no more of his travels, except his speech at the meeting in Jerusalem."
+     ],
+     "note": {
+      "title": "What Acts shows about Peter, and how Christians read it",
+      "paragraphs": [
+       "What the texts show: Peter's leadership among the apostles in the first chapters of Acts, his role in opening the Church to the Gentiles, his place among the pillars, his failures, and the shared leadership of the apostles, elders and James. Acts does not describe Peter governing the whole Church from one city, and it does not use the later language of the papacy.",
+       "The Catholic reading: the Church teaches that Christ made Peter the visible foundation of the Church and that this office, like the apostles' office of shepherding, continues in Peter's successors, the bishops of Rome (CCC 552–553, 880–882). It reads Peter's role in Acts in the light of the Gospels' words to Peter and of the early Church's witness, not as if Acts alone proved the later office. The evidence, and the line between what is explicit and what is inferred, is set out in [Peter in Acts](/topic/peter-the-rock#peter-in-acts) and [what is explicit and what is inferred](/topic/peter-the-rock#what-is-explicit-and-what-is-inferred).",
+       "Other Christians: Orthodox Christians honor Peter as first among the apostles and the bishop of Rome as first among bishops, but do not accept the Catholic understanding of his jurisdiction; many Protestants see Peter's role as personal to him and not passed on. These views are set out in [the Orthodox view](/topic/peter-the-rock#the-orthodox-view) and [how Christians differ](/topic/apostolic-succession#how-christians-differ)."
+      ]
+     }
+    },
+    {
+     "id": "the-road-to-rome",
+     "title": "The road to Rome",
+     "paragraphs": [
+      "In Jerusalem Paul meets James and the elders, who tell him of the many thousands of Jewish believers, all zealous for the law, who have heard that he teaches Jews to abandon Moses. To show that this is not true, Paul joins four men in a vow in the Temple. Some Jews from Asia see him there and accuse him of bringing Gentiles into the Temple; a riot breaks out, and the Roman tribune rescues him by arresting him (Acts 21:17–36). Paul speaks to the crowd in Aramaic, telling of his call, and then, about to be flogged, asks whether it is lawful to flog a Roman citizen. He is held at Caesarea for two years under the governors Felix and Festus, and before King Agrippa II he tells his story once more. When he appeals to Caesar, as a citizen could, he is sent to Rome under guard (Acts 21–26).",
+      "The voyage is told in vivid detail. A storm drives the ship for fourteen days; Paul encourages the frightened crew and passengers, takes bread, gives thanks to God before them all, breaks it and eats, and they take heart. The ship runs aground off Malta and breaks up, but everyone reaches the shore (Acts 27). In the spring they sail on, and believers come out along the Appian Way to meet Paul. In Rome he lives for two years in his own rented lodging, under guard, welcoming all who come to him. Acts ends with him there: “Preaching the kingdom of God, and teaching those things which concern the Lord Jesus Christ, with all confidence, no man forbidding him” (Acts 28:31, King James Version).",
+      "The book ends without telling of Paul's trial or death. The witness has reached the capital of the empire, and the story is left open, to be continued by the Church."
+     ],
+     "note": {
+      "title": "How the story of Peter and Paul ends",
+      "paragraphs": [
+       "The New Testament does not narrate the deaths of Peter or Paul. Early Christian writers do. About the end of the first century, the letter of the church of Rome to the Corinthians known as 1 Clement speaks of Peter and Paul as witnesses who suffered and went to the place of glory (1 Clement 5). Later writers, gathered by Eusebius, say that Peter was crucified and Paul beheaded in Rome under the emperor Nero (Church History 2.25). The Roman historian Tacitus describes Nero's persecution of Christians in Rome after the great fire of AD 64 (Annals 15.44).",
+       "These traditions are early and widely held, and the Church honors both apostles as martyrs of Rome; the exact dates and circumstances are not known. Paul's Roman citizenship is mentioned only in Acts, and historians debate it (Todd Penner, below). What the Church believes about Peter in Rome is set out in [Peter in Rome](/topic/peter-the-rock#peter-in-rome); the history of the Church after the apostles belongs to a later part of this course."
+      ]
+     }
+    },
+    {
+     "id": "jews-and-the-first-christians",
+     "title": "Jews and the first Christians",
+     "paragraphs": [
+      "Every apostle in this story is a Jew, and so is almost every believer in its first chapters. The first Christians pray in the Temple, read Israel's Scriptures as their Bible, and argue about Jesus with other Jews in the language of those Scriptures. Paul goes first to the synagogue in every city. When he writes to the Romans, years after Damascus, he speaks of his own people with grief and love: “Who are Israelites; to whom pertaineth the adoption, and the glory, and the covenants, and the giving of the law, and the service of God, and the promises” (Romans 9:4, King James Version). He is sure that God has not cast off his people, and that “the gifts and calling of God are without repentance” (Romans 11:29, King James Version).",
+      "Acts tells of many disputes between the apostles and other Jews, and some of its language about “the Jews” is sharp. These are arguments within a people, told from one side, at a time when most Jews did not accept Jesus as the Messiah and many Jewish believers still kept the law. There was no single moment when Christians and Jews parted; over several generations, and differently in different places, the two communities came to see themselves as separate. Scholars still study how and when that happened.",
+      "The Church does not read this story as God turning away from Israel. Drawing on Romans 9–11, the Second Vatican Council taught that the Jews remain very dear to God, that God does not take back the gifts he makes or the calling he grants, and that the Jews must not be presented as rejected or accursed by God (Nostra Aetate 4). The Pontifical Biblical Commission has warned that New Testament passages about Jewish opponents must be read in their historical setting and never used to justify contempt (in its document of 2001 on the Jewish people and their Scriptures). More: [not a story of replacement](/topic/salvation-history#not-a-story-of-replacement) and [the Church's roots in Israel](/topic/marks-of-the-church#roots-in-israel)."
+     ]
+    },
+    {
+     "id": "how-this-era-connects",
+     "title": "How this era connects the story",
+     "paragraphs": [
+      "Acts reads the coming of the Spirit as the fulfillment of what God had promised to Israel. The prophets had looked for a time when God's Spirit would be poured out on all his people (Joel 2:28–32) and when God would give a new heart and a new spirit (Ezekiel 36:26–27; see [era 8](/learn/salvation-history/exile-and-restoration)). The welcome of the Gentiles recalls God's promise that through Abraham blessing would reach every family on earth (Genesis 12:3; see [era 2](/learn/salvation-history/abraham-and-the-patriarchs)), and James reads it in the light of Amos's promise of David's fallen tent rebuilt ([era 6](/learn/salvation-history/david-and-the-kingdom)). These are connections the New Testament itself makes.",
+      "Other connections are made by later Christian reading: the Twelve as the new beginning of the twelve tribes, Pentecost as a new Sinai and the undoing of Babel, the Church as the gathered people of God. They are typology, the reading of earlier events as foreshadowing later ones, and they add to the meaning of the earlier stories without taking it away. Israel's covenant has never been revoked (CCC 121).",
+      "The era ends with the Church spread from Jerusalem to Rome, praying, celebrating the Lord's Supper, and waiting for the Lord's return: “For as often as ye eat this bread, and drink this cup, ye do shew the Lord’s death till he come” (1 Corinthians 11:26, King James Version). That waiting, and the hope it carries, is the subject of the [final era](/learn/salvation-history/the-fulfillment-of-gods-plan)."
+     ]
+    }
+   ],
+   "people": [
+    {
+     "name": "Mary, the mother of Jesus",
+     "section": "waiting-in-jerusalem",
+     "line": "At prayer with the apostles before Pentecost; her last appearance in the New Testament."
+    },
+    {
+     "name": "Matthias",
+     "section": "waiting-in-jerusalem",
+     "line": "Chosen by lot to take Judas's place among the Twelve."
+    },
+    {
+     "name": "Peter (Simon, Cephas)",
+     "section": "peter-among-the-apostles",
+     "line": "Leading apostle in the first half of Acts; preaches at Pentecost and baptizes Cornelius."
+    },
+    {
+     "name": "John, son of Zebedee",
+     "section": "witness-and-opposition",
+     "line": "Apostle who goes with Peter to the Temple, the council and Samaria; one of the pillars."
+    },
+    {
+     "name": "Ananias and Sapphira",
+     "section": "the-first-community",
+     "line": "Couple in Jerusalem who lie about the price of their land (not the Ananias of Damascus)."
+    },
+    {
+     "name": "Gamaliel",
+     "section": "witness-and-opposition",
+     "line": "Respected Pharisee who counsels the council to leave the apostles alone."
+    },
+    {
+     "name": "Stephen",
+     "section": "the-seven-and-stephen",
+     "line": "One of the Seven; the first martyr, who dies forgiving his killers."
+    },
+    {
+     "name": "Philip",
+     "section": "philip-and-the-ethiopian",
+     "line": "One of the Seven, not the apostle Philip; preaches in Samaria and baptizes the Ethiopian official."
+    },
+    {
+     "name": "The Ethiopian official",
+     "section": "philip-and-the-ethiopian",
+     "line": "Treasurer of the Ethiopian queen, baptized on the desert road south of Jerusalem."
+    },
+    {
+     "name": "Saul, called Paul",
+     "section": "the-call-of-saul",
+     "line": "Pharisee from Tarsus, persecutor turned apostle to the Gentiles."
+    },
+    {
+     "name": "Ananias of Damascus",
+     "section": "the-call-of-saul",
+     "line": "Disciple who lays hands on Saul so that he sees again."
+    },
+    {
+     "name": "Tabitha (Dorcas)",
+     "section": "peter-and-cornelius",
+     "line": "Disciple of Joppa known for her care of widows, raised by Peter."
+    },
+    {
+     "name": "Cornelius",
+     "section": "peter-and-cornelius",
+     "line": "God-fearing Roman centurion at Caesarea; with his household, the first Gentiles baptized in Acts."
+    },
+    {
+     "name": "Barnabas",
+     "section": "antioch",
+     "line": "Levite from Cyprus; vouches for Saul and leads the first journey."
+    },
+    {
+     "name": "James, son of Zebedee",
+     "section": "antioch",
+     "line": "One of the Twelve, put to death by Herod Agrippa I."
+    },
+    {
+     "name": "James, the brother of the Lord",
+     "section": "the-meeting-in-jerusalem",
+     "line": "Leader of the church in Jerusalem; speaks at the meeting there."
+    },
+    {
+     "name": "Herod Agrippa I",
+     "section": "antioch",
+     "line": "King of Judea, grandson of Herod the Great; kills James and imprisons Peter."
+    },
+    {
+     "name": "John Mark",
+     "section": "co-workers",
+     "line": "Companion of Barnabas and Paul, over whom they part."
+    },
+    {
+     "name": "Silas (Silvanus)",
+     "section": "pauls-journeys",
+     "line": "Paul's companion on his second journey, imprisoned with him at Philippi."
+    },
+    {
+     "name": "Timothy",
+     "section": "co-workers",
+     "line": "Paul's close co-worker, son of a Jewish mother and a Greek father."
+    },
+    {
+     "name": "Titus",
+     "section": "co-workers",
+     "line": "Gentile co-worker of Paul, sent by him to Corinth."
+    },
+    {
+     "name": "Lydia",
+     "section": "pauls-journeys",
+     "line": "Seller of purple cloth from Thyatira, baptized at Philippi; the church meets in her house."
+    },
+    {
+     "name": "Gallio",
+     "section": "pauls-journeys",
+     "line": "Roman proconsul of Achaia who will not judge Paul's case."
+    },
+    {
+     "name": "Priscilla (Prisca) and Aquila",
+     "section": "co-workers",
+     "line": "Jewish tentmakers, Paul's co-workers at Corinth and Ephesus."
+    },
+    {
+     "name": "Apollos",
+     "section": "co-workers",
+     "line": "Learned Jewish preacher from Alexandria, taught by Priscilla and Aquila."
+    },
+    {
+     "name": "Phoebe",
+     "section": "co-workers",
+     "line": "Diakonos of the church at Cenchreae, commended by Paul in Romans."
+    },
+    {
+     "name": "Andronicus and Junia",
+     "section": "co-workers",
+     "line": "Paul's kinsfolk and fellow prisoners, “of note among the apostles”."
+    }
+   ],
+   "readings": [
+    {
+     "passage": "Acts 1:12–26",
+     "url": "https://bible.usccb.org/bible/acts/1",
+     "why": "New Testament reading: prayer in the upper room and the choice of Matthias."
+    },
+    {
+     "passage": "Acts 2:1–47",
+     "url": "https://bible.usccb.org/bible/acts/2",
+     "why": "New Testament reading: Pentecost, Peter's preaching and the first community."
+    },
+    {
+     "passage": "Joel 2:28–32",
+     "url": "https://bible.usccb.org/bible/joel/2",
+     "why": "The prophet's promise of the Spirit poured out on all flesh, quoted by Peter (in some Bibles, Joel 3:1–5)."
+    },
+    {
+     "passage": "Deuteronomy 16:9–12",
+     "url": "https://bible.usccb.org/bible/deuteronomy/16",
+     "why": "The Feast of Weeks in the law of Moses."
+    },
+    {
+     "passage": "Acts 4:32–37",
+     "url": "https://bible.usccb.org/bible/acts/4",
+     "why": "New Testament reading: one heart and one soul."
+    },
+    {
+     "passage": "Acts 6:1–7:60",
+     "url": "https://bible.usccb.org/bible/acts/6",
+     "why": "New Testament reading: the Seven, and Stephen's speech and death (see the note on reading Stephen's death)."
+    },
+    {
+     "passage": "Acts 8:26–40",
+     "url": "https://bible.usccb.org/bible/acts/8",
+     "why": "New Testament reading: Philip and the Ethiopian official."
+    },
+    {
+     "passage": "Acts 9:1–31",
+     "url": "https://bible.usccb.org/bible/acts/9",
+     "why": "New Testament reading: the call of Saul and Ananias of Damascus."
+    },
+    {
+     "passage": "Galatians 1:11–24",
+     "url": "https://bible.usccb.org/bible/galatians/1",
+     "why": "New Testament reading: Paul's own account of his call."
+    },
+    {
+     "passage": "Acts 10:1–48",
+     "url": "https://bible.usccb.org/bible/acts/10",
+     "why": "New Testament reading: Peter and Cornelius."
+    },
+    {
+     "passage": "Acts 15:1–35",
+     "url": "https://bible.usccb.org/bible/acts/15",
+     "why": "New Testament reading: the meeting in Jerusalem."
+    },
+    {
+     "passage": "Galatians 2:1–14",
+     "url": "https://bible.usccb.org/bible/galatians/2",
+     "why": "New Testament reading: Paul's account of the meeting and of the quarrel at Antioch."
+    },
+    {
+     "passage": "Acts 16:11–40",
+     "url": "https://bible.usccb.org/bible/acts/16",
+     "why": "New Testament reading: Lydia and the church at Philippi."
+    },
+    {
+     "passage": "Acts 17:16–34",
+     "url": "https://bible.usccb.org/bible/acts/17",
+     "why": "New Testament reading: Paul at Athens."
+    },
+    {
+     "passage": "Acts 18:1–28",
+     "url": "https://bible.usccb.org/bible/acts/18",
+     "why": "New Testament reading: Corinth, Priscilla and Aquila, Gallio and Apollos."
+    },
+    {
+     "passage": "Acts 20:17–38",
+     "url": "https://bible.usccb.org/bible/acts/20",
+     "why": "New Testament reading: Paul's farewell to the elders of Ephesus."
+    },
+    {
+     "passage": "Acts 27:1–28:31",
+     "url": "https://bible.usccb.org/bible/acts/27",
+     "why": "New Testament reading: the shipwreck and Paul in Rome."
+    },
+    {
+     "passage": "Romans 9:1–5; 11:25–36",
+     "url": "https://bible.usccb.org/bible/romans/9",
+     "why": "New Testament reading: Paul on his own people and the irrevocable gifts of God."
+    },
+    {
+     "passage": "Romans 16:1–16",
+     "url": "https://bible.usccb.org/bible/romans/16",
+     "why": "New Testament reading: Phoebe, Prisca, Junia and Paul's other co-workers."
+    },
+    {
+     "passage": "1 Corinthians 12:4–13:13",
+     "url": "https://bible.usccb.org/bible/1corinthians/12",
+     "why": "New Testament reading: the gifts of the Spirit, one body, and the hymn to love."
+    },
+    {
+     "passage": "Philemon 1–25",
+     "url": "https://bible.usccb.org/bible/philemon/1",
+     "why": "New Testament reading: Paul's shortest letter, about Onesimus."
+    },
+    {
+     "passage": "James 2:14–26",
+     "url": "https://bible.usccb.org/bible/james/2",
+     "why": "New Testament reading: faith shown in works."
+    }
+   ],
+   "leads": {
+    "nt": [
+     "The Spirit promised in the Gospels and given at Pentecost (John 14:16–17, 26; Luke 24:49; Acts 2).",
+     "Paul's letters, the earliest Christian writings, and the other letters of the New Testament.",
+     "Hebrews on Christ the high priest of the new covenant (Hebrews 8–10).",
+     "Revelation's letters to seven churches of Asia, some founded in this era (Revelation 2–3), told in the next era."
+    ],
+    "tradition": [
+     "Pentecost as the fulfillment of Easter and the manifestation of the Church (CCC 731–732, 767, 1076).",
+     "The apostolic teaching, fellowship, breaking of bread and prayers as the pattern of the Church's life (CCC 1342, 2624).",
+     "The apostles and their successors, the bishops, and the office of Peter (CCC 857–862, 880–882).",
+     "Confirmation as perpetuating the grace of Pentecost (CCC 1287–1288).",
+     "The feasts of Pentecost, of Stephen (December 26), of the Conversion of Paul (January 25), and of Peter and Paul (June 29)."
+    ],
+    "jewish": [
+     "Shavuot, still kept by Jews as the feast of the first fruits and of the giving of the Torah (Talmud, Shabbat 86b; Pesachim 68b).",
+     "The Jewish communities of the diaspora, with their synagogues, among whom Paul preached.",
+     "Josephus on the death of James, the brother of Jesus, in Jerusalem (Antiquities 20.200).",
+     "Jewish scholars, such as Paula Fredriksen and Amy-Jill Levine, who study Jesus and Paul as Jews of their time."
+    ]
+   },
+   "deeper": {
+    "topics": [
+     {
+      "href": "/topic/pentecost#its-meaning",
+      "label": "The meaning of Pentecost"
+     },
+     {
+      "href": "/topic/who-is-the-holy-spirit#a-person-in-the-new-testament",
+      "label": "The Spirit in the New Testament"
+     },
+     {
+      "href": "/topic/confirmation#the-spirit-promised-in-the-old-testament",
+      "label": "The Spirit promised and given"
+     },
+     {
+      "href": "/topic/early-church#what-the-sources-show",
+      "label": "The early Church: what the sources show"
+     },
+     {
+      "href": "/topic/apostolic-succession#in-the-new-testament",
+      "label": "Apostolic succession in the New Testament"
+     },
+     {
+      "href": "/topic/peter-the-rock#peter-in-acts",
+      "label": "Peter in Acts"
+     },
+     {
+      "href": "/topic/stephen-first-martyr#chosen-to-serve",
+      "label": "St. Stephen"
+     },
+     {
+      "href": "/topic/faith-and-works#works-of-the-law",
+      "label": "Paul and the works of the law"
+     },
+     {
+      "href": "/topic/what-is-the-church#what-jesus-gave-his-community",
+      "label": "What Jesus gave his community"
+     },
+     {
+      "href": "/topic/what-is-sacred-tradition#handing-on-in-the-new-testament",
+      "label": "Handing on in the New Testament"
+     },
+     {
+      "href": "/topic/marks-of-the-church#roots-in-israel",
+      "label": "The Church's roots in Israel"
+     },
+     {
+      "href": "/topic/salvation-history#death-resurrection-pentecost-and-the-church",
+      "label": "Pentecost and the Church"
+     }
+    ],
+    "lessons": [
+     "the-spirit-in-the-church",
+     "peter-and-the-early-church",
+     "paul-life-and-mission",
+     "paul-and-justification",
+     "church-and-jewish-people"
+    ],
+    "resources": [
+     "st-yale-nt-14",
+     "st-yale-nt-16",
+     "st-yale-nt-21",
+     "yale-rlst152-lecture-10",
+     "bibleodyssey-spencer-pentecost",
+     "bibleodyssey-quick-festivals",
+     "sefaria-shabbat-86b",
+     "sefaria-pesachim-68b",
+     "bibleodyssey-elledge-gallio",
+     "bibleodyssey-horrell-corinth",
+     "bibleodyssey-porter-ephesus",
+     "bibleodyssey-oakes-philippi",
+     "bibleodyssey-lester-thessalonica",
+     "bibleodyssey-cohick-priscilla-aquila",
+     "bibleodyssey-hylen-phoebe",
+     "bibleodyssey-lin-junia",
+     "bibleodyssey-lookadoo-barnabas",
+     "bibleodyssey-fogg-antioch",
+     "bibleodyssey-painter-james-paul",
+     "bibleodyssey-penner-paul-acts",
+     "bibleodyssey-penner-citizenship",
+     "bibleodyssey-concannon-authorship",
+     "bibleodyssey-thorsteinsson-letters",
+     "bibleodyssey-fredriksen-paul-judaism",
+     "bibleodyssey-fredriksen-christian",
+     "bibleodyssey-lopez-new-perspective",
+     "bibleodyssey-das-romans-israel",
+     "bibleodyssey-green-1-peter",
+     "bibleodyssey-hultin-2-peter",
+     "bibleodyssey-holmes-hebrews",
+     "bibleodyssey-brosend-james",
+     "st-b16-paul-conversion",
+     "st-b16-paul-council-jerusalem",
+     "st-b16-peter-apostle",
+     "b16-audience-paul-life",
+     "b16-audience-barnabas-silas-apollos",
+     "b16-audience-priscilla-aquila",
+     "b16-audience-women-early-church",
+     "b16-audience-timothy-titus",
+     "b16-audience-stephen",
+     "chrysostom-romans-31",
+     "clement-1-corinthians",
+     "eusebius-church-history-2",
+     "tacitus-annals-15",
+     "josephus-antiquities",
+     "nostra-aetate",
+     "pbc-jewish-people-2001",
+     "lumen-gentium",
+     "dei-verbum"
+    ]
+   }
+  },
+  {
+   "status": "published",
+   "number": 12,
+   "slug": "the-fulfillment-of-gods-plan",
+   "title": "The Fulfillment of God's Plan",
+   "short": "The Church's hope: Christ's return, the resurrection and a new creation.",
+   "told": "The prophets, the Gospels, the letters of Paul and Peter, and the Book of Revelation, with the Church's teaching on the last things",
+   "when": "This era has no dates. It is not a period of the past but the hope toward which the whole story moves, from the time of the Church to the end of time. Christians believe that Christ will come again, but “It is not for you to know the times or the seasons, which the Father hath put in his own power” (Acts 1:7, King James Version).",
+   "description": "The end of the story and the hope it gives: God's purpose from the beginning, a story of faithfulness, Christ at the center, the time of the Church, Israel's hope of resurrection, Christ the first fruits, creation set free, the Book of Revelation, the Lamb and the throne, the new Jerusalem, Christ's coming in glory, death and judgment, heaven, purification and the warning of hell, hope without fear, the whole story in twelve eras, and where to go from here.",
+   "contentNote": "This era speaks of death, judgment, hell and the end of the world, and of the vivid and sometimes violent images of the Book of Revelation. They are presented without graphic detail and without predictions: no one knows the day or the hour, and nothing here names any person, nation or event as fulfilling a prophecy. The Church does not judge anyone's final destiny. Fear, grief or anxiety about these things is not a sign of failure in faith, and help is available; nothing here concerns any modern state or political question.",
+   "intro": [
+    "Every story is told toward its ending, and Scripture is no different. It begins with God creating a world he saw was good, and it ends with a vision of God dwelling with his people in a new creation: “And God shall wipe away all tears from their eyes; and there shall be no more death, neither sorrow, nor crying, neither shall there be any more pain: for the former things are passed away” (Revelation 21:4, King James Version). Between the first page and the last lies everything told in the eleven eras before this one.",
+    "This last era is different from the others. It does not tell events that have already happened but the hope that Christians hold about what God will do: Christ's coming in glory, the resurrection of the dead, the judgment, and the renewal of all things. The Church calls these the last things. This page gathers what Scripture says about them, distinguishes what the Church teaches from what is images or speculation, and ties together the whole story told in this course. It does not try to predict the future, and it does not dwell on fear. It links to the topics of this site that explain the Church's teaching more fully."
+   ],
+   "sections": [
+    {
+     "id": "what-god-intended",
+     "title": "What God intended from the beginning",
+     "paragraphs": [
+      "The story began with God creating out of love, not out of need. “And God saw every thing that he had made, and, behold, it was very good” (Genesis 1:31, King James Version). Human beings were made in God's image, to know and love him, to care for the earth, and to live in communion with one another (see [creation](/learn/salvation-history/in-the-beginning#creation) and [the image of God](/learn/salvation-history/in-the-beginning#image-of-god)). The Church teaches that the world was made for the glory of God, which is not something God gains from us but the sharing of his goodness with us (CCC 293–294). More: [out of love, not need](/topic/why-did-god-create-us#out-of-love-not-need).",
+      "That purpose has never been withdrawn. Sin wounded the communion God intended, between human beings and God, with one another and with the earth (see [the fall](/learn/salvation-history/in-the-beginning#the-fall)), but it did not change what God wanted. The rest of Scripture is the story of God patiently drawing his people, and through them the whole human family, back into that communion. The end of the story is the beginning fulfilled: God dwelling with his people, and they with him. More: [fulfillment](/topic/why-did-god-create-us#fulfillment)."
+     ]
+    },
+    {
+     "id": "a-story-of-faithfulness",
+     "title": "A story of faithfulness",
+     "paragraphs": [
+      "Looking back over the eras, one thread runs through them all: God keeps faith. After the Flood he makes a covenant with Noah and every living creature (see [Noah](/learn/salvation-history/in-the-beginning#noah)). He calls Abraham and promises that in him all the families of the earth will be blessed (see [the call](/learn/salvation-history/abraham-and-the-patriarchs#the-call)). He hears the cry of his people in Egypt and brings them out at the Passover (see [the Passover](/learn/salvation-history/passover-and-the-exodus#the-passover)). At Sinai he binds himself to Israel in covenant and gives the law, and when they break it with the golden calf he forgives and renews it (see [the covenant sealed](/learn/salvation-history/sinai#the-covenant-sealed) and [mercy and renewal](/learn/salvation-history/sinai#mercy-and-renewal)).",
+      "He gives them the land, and judges when they fall away (see [the cycle of the judges](/learn/salvation-history/the-promised-land-and-the-judges#the-cycle-of-the-judges)); he promises David a house that will last for ever (see [the promise to David](/learn/salvation-history/david-and-the-kingdom#the-promise-to-david)); he sends prophets to call the kings and the people back (see [what is a prophet?](/learn/salvation-history/the-divided-kingdom-and-the-prophets#what-is-a-prophet)). When the kingdom falls and the people go into exile, he promises a new covenant written on the heart and brings a remnant home (see [a new covenant](/learn/salvation-history/exile-and-restoration#a-new-covenant)). Under Persians, Greeks and Romans, faithful Jews keep the law, some at the cost of their lives, and hope for God's kingdom (see [hopes for a Messiah](/learn/salvation-history/the-second-temple-world#hopes-for-a-messiah)).",
+      "Human beings are often unfaithful in this story, kings and priests and ordinary people alike; God is not. Paul sums it up: “For the gifts and calling of God are without repentance” (Romans 11:29, King James Version). That faithfulness is the ground of Christian hope."
+     ]
+    },
+    {
+     "id": "christ-at-the-center",
+     "title": "Christ at the center",
+     "paragraphs": [
+      "Christians believe that the story finds its center in Jesus Christ. In him the Word of God became flesh and lived among us; he proclaimed the kingdom of God, gave his life on the cross, and rose from the dead (see [era 10](/learn/salvation-history/jesus-christ-and-the-new-covenant#the-resurrection)). At the Last Supper he spoke of the new covenant in his blood (see [the Last Supper](/learn/salvation-history/jesus-christ-and-the-new-covenant#the-last-supper)). Paul sets him beside Adam: “For as in Adam all die, even so in Christ shall all be made alive” (1 Corinthians 15:22, King James Version). See [Adam and Christ](/topic/original-sin#adam-and-christ).",
+      "Ephesians speaks of God's plan, hidden for ages and now made known, to gather up all things in Christ, things in heaven and things on earth (Ephesians 1:9–10), and Colossians says that through him God was pleased to reconcile all things to himself, “having made peace through the blood of his cross” (Colossians 1:20, King James Version). The Catechism quotes these words when it speaks of the end: the renewal of all things will be the final realization of this plan (CCC 1043). The end of the story is not something added to Christ's work; it is that work brought to completion."
+     ]
+    },
+    {
+     "id": "the-time-of-the-church",
+     "title": "The time of the Church",
+     "paragraphs": [
+      "Between Christ's Resurrection and his coming in glory lies the time in which we live, the time of the Church. The Catechism calls it the “last days”: with the coming of the Spirit at Pentecost, the kingdom Christ announced is already open to those who believe, “already inherited though not yet consummated” (CCC 732; see [Pentecost](/learn/salvation-history/pentecost-and-the-apostolic-church#pentecost)). Christ already reigns, and the Church is on earth the seed and the beginning of his kingdom, yet the world is not yet transformed and evil is not yet finally overcome (CCC 541, 669–671; Lumen Gentium 5, 48).",
+      "This in-between time is a time of mission. The risen Christ sends his disciples to all nations, and Acts tells how the witness began to spread from Jerusalem (see [the road to Rome](/learn/salvation-history/pentecost-and-the-apostolic-church#the-road-to-rome)). It is a time of worship: every Eucharist proclaims the Lord's death “till he come” (1 Corinthians 11:26), and the Church prays, in words already used by the first Christians in Aramaic, Maranatha, “Our Lord, come!” (1 Corinthians 16:22). It is also a time of patience. When some asked why the Lord was delaying, 2 Peter answered: “The Lord is not slack concerning his promise, as some men count slackness; but is longsuffering to us-ward, not willing that any should perish, but that all should come to repentance” (2 Peter 3:9, King James Version). More: [the Church and the kingdom](/topic/what-is-the-church#the-church-and-the-kingdom)."
+     ]
+    },
+    {
+     "id": "israels-hope-of-resurrection",
+     "title": "Israel's hope of resurrection",
+     "paragraphs": [
+      "The hope of resurrection was born in Israel. For much of the Old Testament the dead go down to Sheol, the shadowy place of all the dead, where they cannot praise God (Psalm 6:5; 88:10–12). Yet the psalmists also trust that God will not abandon them to death (Psalm 16:10–11; 73:23–26), and the prophets use the image of the dead rising for the restoration of God's people (Isaiah 26:19; Ezekiel 37). In the time of persecution under Antiochus, the book of Daniel speaks plainly: “And many of them that sleep in the dust of the earth shall awake, some to everlasting life, and some to shame and everlasting contempt” (Daniel 12:2, King James Version).",
+      "In 2 Maccabees, a mother and her seven sons die rather than break the law, trusting that the King of the universe will raise them up to everlasting life (2 Maccabees 7:9, 14, 23; see [era 9](/learn/salvation-history/the-second-temple-world#the-martyrs-and-the-hope-of-resurrection)). By the time of Jesus many Jews, including the Pharisees, believed in the resurrection of the dead, while the Sadducees did not (Mark 12:18–27; Acts 23:6–8). Jesus taught it firmly, and linked it to himself: “I am the resurrection, and the life: he that believeth in me, though he were dead, yet shall he live” (John 11:25, King James Version). In John's Gospel he speaks of the hour when all who are in the tombs will hear his voice and come out (John 5:28–29).",
+      "This hope remains a Jewish hope: belief in the resurrection of the dead is one of Maimonides' thirteen principles of faith, and Jews still bless God who gives life to the dead in their daily prayer. Christians share it, and believe that it has begun in Christ. More: [Israel's hope of resurrection](/topic/resurrection#israels-hope-of-resurrection)."
+     ]
+    },
+    {
+     "id": "the-first-fruits",
+     "title": "Christ the first fruits",
+     "paragraphs": [
+      "When some Christians in Corinth said there was no resurrection of the dead, Paul answered with the oldest summary of the Easter faith (1 Corinthians 15:3–8) and then with an argument: if the dead are not raised, then Christ has not been raised, and our faith is in vain. “But now is Christ risen from the dead, and become the firstfruits of them that slept” (1 Corinthians 15:20, King James Version). The first fruits were the first part of the harvest offered to God, the sign that the rest was coming. Christ's Resurrection is the beginning of the resurrection of all.",
+      "What will the risen body be like? Paul uses the image of a seed: what is sown perishable is raised imperishable, what is sown in weakness is raised in power (1 Corinthians 15:35–44). The risen Christ was truly himself, with the marks of his wounds, and yet no longer subject to death (see [era 10](/learn/salvation-history/jesus-christ-and-the-new-covenant#the-resurrection)). The Church teaches that we will rise with our own bodies, transformed, and that how this happens goes beyond our imagination and is known only by faith (CCC 997–1000). Paul ends with a cry of victory: “O death, where is thy sting? O grave, where is thy victory?” (1 Corinthians 15:55, King James Version).",
+      "Resurrection is not reincarnation. Christians believe that each person lives one earthly life and dies once (Hebrews 9:27), and that there is no return to other earthly lives after death (CCC 1013). Nor is it only the survival of the soul: the whole person, body and soul, is meant for life with God (CCC 990, 997). More: [the resurrection of the body](/topic/what-happens-when-we-die#the-resurrection-of-the-body) and [not a return to ordinary life](/topic/resurrection#not-a-return-to-ordinary-life)."
+     ]
+    },
+    {
+     "id": "creation-set-free",
+     "title": "Creation set free",
+     "paragraphs": [
+      "The Christian hope is not only for human beings. Isaiah had heard God promise: “For, behold, I create new heavens and a new earth: and the former shall not be remembered, nor come into mind” (Isaiah 65:17, King James Version), with a picture of long life, peace and the wolf and the lamb feeding together. Paul writes that creation itself waits with eager longing to be set free from its bondage to decay: “For we know that the whole creation groaneth and travaileth in pain together until now” (Romans 8:22, King James Version). And 2 Peter: “Nevertheless we, according to his promise, look for new heavens and a new earth, wherein dwelleth righteousness” (2 Peter 3:13, King James Version).",
+      "The Church teaches that at the end of time the universe itself will be renewed and transformed, sharing in the glory of the risen Christ, though we know neither the moment nor the way (CCC 1042–1048). This hope does not make the present world unimportant. The Second Vatican Council taught that the expectation of a new earth should spur Christians on to care for this one, because the good fruits of human work and love will be found again, cleansed and transfigured, in the kingdom (Gaudium et Spes 39, quoted in CCC 1049–1050). More: [the end of the story](/topic/salvation-history#the-end-of-the-story)."
+     ]
+    },
+    {
+     "id": "the-book-of-revelation",
+     "title": "The Book of Revelation",
+     "paragraphs": [
+      "The last book of the Bible is the one most often misunderstood. Its title in Greek is Apokalypsis, an unveiling. It belongs to a kind of writing, known from Jewish books such as Daniel and 1 Enoch, in which a seer is shown heavenly realities in visions full of symbols: beasts, numbers, colors, cosmic battles, angels and thrones. Such writing was meant to give courage to God's people in hard times by showing them, behind the powers of this world, the throne of God and the victory of good (Jacqueline Hidalgo, below).",
+      "The book names its author as John, who was on the island of Patmos: “I John, who also am your brother, and companion in tribulation, and in the kingdom and patience of Jesus Christ, was in the isle that is called Patmos, for the word of God, and for the testimony of Jesus Christ” (Revelation 1:9, King James Version). It opens with messages from the risen Christ to seven churches in the Roman province of Asia, in what is now western Turkey: Ephesus, Smyrna, Pergamum, Thyatira, Sardis, Philadelphia and Laodicea. He praises their faithfulness, warns them against complacency and compromise with the worship of the emperor and the gods of their cities, and promises the one who conquers a share in his victory (Revelation 2–3).",
+      "Pope Benedict XVI said that John wrote to Christians facing persecution and inner tensions, to strengthen their faith, and that all his vivid imagery aims to give consolation (Benedict XVI, below). Revelation is a book of hope, not a coded timetable of the future. Read in its setting, it speaks to Christians of every age who suffer for their faith or are tempted to give their loyalty to the powers of this world instead of to God."
+     ],
+     "note": {
+      "title": "Who wrote Revelation, and when",
+      "paragraphs": [
+       "The author calls himself John (Revelation 1:1, 4, 9; 22:8). Many early Christian writers identified him with John the apostle, the son of Zebedee; already in the third century, scholars debated whether he was the same John as the author of the Gospel and the letters, because the book's Greek and style are so different. Pope Benedict XVI noted this ancient debate and, for convenience, called the author “the Seer of Patmos” (Benedict XVI; James F. McGrath, below). The Church receives the book as inspired Scripture whatever the answer (Dei Verbum 11).",
+       "St. Irenaeus, writing about AD 180, said that the vision was seen toward the end of the reign of the emperor Domitian, that is, in the 90s AD (Against Heresies 5.30.3); some scholars date it earlier, near the time of Nero. Whether John was exiled to Patmos is plausible but not certain (Ian Boxall, below). How far the seven messages reflect particular situations in each city, and how far they are symbolic, is also debated (David Frankfurter, below)."
+      ]
+     }
+    },
+    {
+     "id": "the-lamb-and-the-throne",
+     "title": "The Lamb and the throne",
+     "paragraphs": [
+      "At the heart of Revelation is a vision of worship. John sees a door open in heaven and a throne, surrounded by a rainbow, elders and living creatures who sing day and night: holy, holy, holy (Revelation 4). In the hand of the one on the throne is a scroll sealed with seven seals, and no one can open it. Then John is told that the Lion of the tribe of Judah has conquered, and he looks and sees: “in the midst of the throne and of the four beasts, and in the midst of the elders, stood a Lamb as it had been slain” (Revelation 5:6, King James Version). The conquering lion is a slain lamb: Christ wins his victory not by force but by giving his life, and he alone can open the meaning of history (Revelation 5:1–14).",
+      "The rest of the book unfolds in cycles of visions: seals, trumpets and bowls; a woman clothed with the sun, whom the Church sees as both Mary and the people of God, threatened by a dragon (Revelation 12; see [the woman clothed with the sun](/topic/who-is-mary#the-woman-clothed-with-the-sun)); beasts from the sea and the land who demand worship; and the fall of a great city called Babylon. Through them all, John keeps returning to heaven, where a great multitude “of all nations, and kindreds, and people, and tongues, stood before the throne, and before the Lamb” (Revelation 7:9, King James Version), singing praise.",
+      "The Church hears in this heavenly worship the liturgy in which it already shares at every Mass, joining the praise of the angels and saints (CCC 1137–1139). More: [heaven's worship](/topic/mass-in-scripture#heavens-worship). And it reads the battle with the dragon as a promise of Christ's victory over evil, not as an invitation to fear: [Christ's victory and our confidence](/topic/satan-and-demons#christs-victory-and-our-confidence)."
+     ],
+     "note": {
+      "title": "Reading the symbols",
+      "paragraphs": [
+       "Many of Revelation's symbols drew on the world of its first readers. Most scholars think the beast from the sea stands for the power of Rome demanding worship, that “Babylon”, the name of the empire that had destroyed Jerusalem centuries before, is a code name for Rome, as it also seems to be in 1 Peter 5:13, and that the number 666 most likely spells the name of the emperor Nero in Hebrew letters (David A. deSilva; Nicola Denzey Lewis, below). These are scholarly readings of the book's first setting, not certainties.",
+       "Over the centuries many people have claimed to identify Revelation's beasts, numbers or “Antichrist” with figures of their own day, or to calculate the date of the end; all such predictions have failed (Lorenzo DiTommaso, below). St. Irenaeus already refused to pronounce on the name of the Antichrist (Against Heresies 5.30.3). The word antichrist appears in the New Testament only in the letters of John, which speak of “many antichrists”, those who deny Christ (1 John 2:18–22; 2 John 7), and it has been misused against Jews and others (Jamie Davies, below). The Catechism speaks of a final trial and of deception, without naming any person or date (CCC 675–677). This page does not identify any person, nation, institution or event of any time with the figures of Revelation.",
+       "The thousand years of Revelation 20 have also been read in many ways. St. Augustine understood them as the present time of the Church, in which the saints already reign with Christ (City of God 20.7–9), and the Church has rejected the expectation of a triumphant kingdom of Christ within history before the end (CCC 676; Lynn R. Huber, below)."
+      ]
+     }
+    },
+    {
+     "id": "the-new-jerusalem",
+     "title": "The new Jerusalem",
+     "paragraphs": [
+      "Revelation ends not with destruction but with a wedding and a city. John sees a new heaven and a new earth, and the holy city, the new Jerusalem, coming down out of heaven from God, prepared as a bride adorned for her husband. “And I heard a great voice out of heaven saying, Behold, the tabernacle of God is with men, and he will dwell with them, and they shall be his people, and God himself shall be with them, and be their God” (Revelation 21:3, King James Version). The words gather up the promises of the covenant (Leviticus 26:11–12; Ezekiel 37:27) and the Tabernacle in which God dwelt among his people in the wilderness (see [the Tabernacle](/learn/salvation-history/sinai#the-tabernacle)).",
+      "“And he that sat upon the throne said, Behold, I make all things new” (Revelation 21:5, King James Version). The city has twelve gates named for the twelve tribes of Israel and twelve foundations named for the twelve apostles (Revelation 21:12–14): Israel and the Church together, not one in place of the other. There is no temple in the city, for its temple is God and the Lamb; there is no need of sun or moon, for the glory of God is its light; its gates are never shut, and the nations walk by its light (Revelation 21:22–26).",
+      "Through the city flows the river of the water of life, and on either side of it grows the tree of life, whose fruit is given every month: “and the leaves of the tree were for the healing of the nations” (Revelation 22:2, King James Version). The tree that was lost in the garden at the beginning (Genesis 3:22–24) is given back. The Bible ends where it began, in a garden with God, but now a garden-city where all the nations are healed. More: [heaven](/topic/heaven#beyond-words)."
+     ]
+    },
+    {
+     "id": "christ-will-come-again",
+     "title": "The second coming of Christ",
+     "paragraphs": [
+      "In the Creed the Church professes that Christ “will come again in glory to judge the living and the dead.” The New Testament speaks of this coming in many ways: as the Son of Man coming on the clouds (Mark 13:26), as the master returning to his servants (Matthew 25:14–30), as a thief in the night (1 Thessalonians 5:2), as the bridegroom arriving at the wedding (Matthew 25:1–13). The Greek word often used, parousia, meant the arrival or visit of a king.",
+      "Paul wrote to the Thessalonians, who were grieving for members of their community who had died, so that they would not mourn “even as others which have no hope” (1 Thessalonians 4:13, King James Version). The Lord himself will come, he says, the dead in Christ will rise, and “so shall we ever be with the Lord” (1 Thessalonians 4:17, King James Version). Paul's words are given to comfort the grieving, not to supply a map of events. Pope Benedict XVI noted that this was probably Paul's first letter, and that its message is one of hope and of freedom from fear (Benedict XVI, below).",
+      "Jesus refused to give the day or the hour: no one knows it, not the angels, nor the Son, but only the Father (Mark 13:32). The Church teaches that Christ's coming could happen at any moment, and that no one can know when (CCC 673). Its response is not calculation but readiness: to watch, to pray, to love, and to live each day as a gift. The Bible's last prayer is the Church's prayer still: “Surely I come quickly. Amen. Even so, come, Lord Jesus” (Revelation 22:20, King James Version). More: [he will come again](/topic/ascension#he-will-come-again) and [two comings](/topic/advent#two-comings)."
+     ]
+    },
+    {
+     "id": "death-and-judgment",
+     "title": "Death and judgment",
+     "paragraphs": [
+      "Every human life passes through death. The Church teaches that death entered the world through sin, and that Christ, by his own death and Resurrection, has transformed it: for those who die in him it is a sharing in his death so that they may share his life (CCC 1006–1010). Paul could write: “For to me to live is Christ, and to die is gain” (Philippians 1:21, King James Version). The Church prays at funerals that for the faithful life is changed, not ended (CCC 1012).",
+      "Scripture speaks of judgment in two ways. Each person, at death, meets Christ and receives the reward of his or her life, in what the Church calls the particular judgment (CCC 1021–1022). At the end of time, when Christ returns, all the dead will rise and the Last Judgment will reveal the truth of every life and of all history (CCC 1038–1040). Jesus' own picture of that judgment is about love: what was done or not done for the hungry, the stranger, the sick and the prisoner was done or not done for him (Matthew 25:31–46). St. John of the Cross said that at the evening of life we shall be judged on love (quoted in CCC 1022).",
+      "Judgment in Scripture is good news before it is a threat: it means that the injustices of history will not have the last word, that the truth will come to light and that God's love is stronger than death (CCC 1040). Pope Benedict XVI wrote that the question of justice is the strongest argument for eternal life, and that grace allows us all to hope and to go trustfully to meet the Judge who is also our advocate (Spe Salvi 43, 47). The judgment belongs to Christ alone; the Church never pronounces that any particular person has been lost, and it entrusts the judgment of persons to the justice and mercy of God (CCC 1861). More: [the particular judgment](/topic/what-happens-when-we-die#the-particular-judgment)."
+     ]
+    },
+    {
+     "id": "heaven-purification-and-hell",
+     "title": "Heaven, purification and the warning of hell",
+     "paragraphs": [
+      "Heaven is the fulfillment for which human beings were made: perfect life and communion with the Father, the Son and the Holy Spirit, with the Virgin Mary, the angels and all the saints (CCC 1023–1024). Because it goes beyond all description, Scripture can only point to it through images such as a feast, a home and a city of light (CCC 1027). Its heart is seeing God: “Beloved, now are we the sons of God, and it doth not yet appear what we shall be: but we know that, when he shall appear, we shall be like him; for we shall see him as he is” (1 John 3:2, King James Version). More: [seeing God](/topic/heaven#seeing-god).",
+      "The Church teaches that those who die in God's grace and friendship but still imperfectly purified are assured of their salvation, and undergo a purification after death so as to enter the joy of heaven; it calls this purgatory (CCC 1030–1031). It is entirely different from the punishment of the lost. The tradition speaks of a cleansing fire; Pope Benedict XVI noted the view of some theologians that this fire is Christ himself, whose loving gaze burns away what is false and sets us free (Spe Salvi 47). The Church prays for the dead, a practice already found in 2 Maccabees 12 (see [era 9](/learn/salvation-history/the-second-temple-world#the-martyrs-and-the-hope-of-resurrection)). More: [doctrine and imagery](/topic/purgatory#doctrine-and-imagery).",
+      "The Church also teaches, following the warnings of Jesus, that hell exists and is eternal: the state of definitive self-exclusion from communion with God of those who freely refuse his love to the end (CCC 1033–1035). God predestines no one to hell (CCC 1037). The Church's teaching on hell is a call to take our freedom seriously and to turn to God, not a pronouncement about any person (CCC 1036), and the Church prays that no one will be lost, since God wills all to be saved and nothing is impossible for him (CCC 1058). More: [not God's wish](/topic/hell#not-gods-wish)."
+     ],
+     "note": {
+      "title": "Teaching, images and speculation",
+      "paragraphs": [
+       "What the Church teaches: the resurrection of the body, the return of Christ in glory, the particular and the Last Judgment, heaven, the final purification of the elect, and the existence and eternity of hell (CCC 988–1060). These belong to the faith of the Church.",
+       "What is image: much of Scripture's language about the last things is symbolic, the fire, the gates of pearl, the streets of gold, the trumpet, the clouds. The Church warns that heaven is beyond what words can describe (CCC 1027), and teaches that the chief pain of hell is separation from God (CCC 1035); the images point to realities they cannot fully picture.",
+       "What is not known: the day and hour of Christ's coming (CCC 673), how the universe will be transformed (CCC 1048), how the dead will rise (CCC 1000), and the final state of any particular person (CCC 1861). Detailed timetables, maps of the end, and claims about who is in hell are speculation, and the Church does not teach them."
+      ]
+     }
+    },
+    {
+     "id": "hope-without-fear",
+     "title": "Hope without fear",
+     "paragraphs": [
+      "The last things are meant to give hope. Paul's great words in Romans are written for anyone afraid: “For I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, Nor height, nor depth, nor any other creature, shall be able to separate us from the love of God, which is in Christ Jesus our Lord” (Romans 8:38–39, King James Version). The Church describes Christian hope as a confident trust in God, between two opposites: despair, which gives up on God's mercy, and presumption, which takes it for granted (CCC 2091–2092). More: [hope, presumption and despair](/topic/how-are-we-saved#hope-presumption-and-despair) and [confidence without presumption](/topic/how-are-we-saved#confidence-without-presumption).",
+      "Some people find that thinking about death, judgment, hell or the end of the world brings fear, anxiety or constant worry about sin. That is not a sign of weak faith or of being far from God. Jesus himself was distressed as he faced death (Mark 14:33–34). Worry about sin that will not go away, sometimes called scrupulosity, and anxiety that does not lift, are real burdens that a confessor, a doctor or a counselor can help with; prayer and care work together. More: [when anxiety does not lift](/topic/trusting-god-when-anxious#when-anxiety-does-not-lift), [loved before you did anything](/topic/does-god-still-love-me#loved-before-you-did-anything) and [being afraid of dying](/topic/what-happens-when-we-die#if-you-are-afraid-of-dying).",
+      "Grief for those who have died is not a failure of hope either. Christians grieve, but not as people without hope, and the Church prays for the dead and commends them to God's mercy (CCC 1032, 1055). More: [Christian hope at a funeral](/topic/catholic-funerals-and-grief#christian-hope)."
+     ]
+    },
+    {
+     "id": "the-whole-story",
+     "title": "The whole story, in twelve eras",
+     "paragraphs": [
+      "Seen from its end, the whole story of Scripture comes into view. Some of the connections below are made by the New Testament itself; others are later Christian readings, typology, that see earlier events as foreshadowing later ones. Both are noted, and neither takes away the meaning each event had in its own time, or the meaning these stories still have in Jewish life today.",
+      "Made explicitly in the New Testament: the new creation answers the first creation (Revelation 21:1–5; compare Genesis 1 and Isaiah 65:17) and the tree of life is given back (Revelation 22:2; Genesis 2–3; see [era 1](/learn/salvation-history/in-the-beginning#the-fall)); Christ is set beside Adam (Romans 5:12–21; 1 Corinthians 15:22, 45); the Flood is read as a figure of Baptism (1 Peter 3:20–21; see [Noah](/learn/salvation-history/in-the-beginning#noah)); those who believe are children of Abraham (Galatians 3:6–9; see [era 2](/learn/salvation-history/abraham-and-the-patriarchs#the-covenant)); Christ is called our Passover (1 Corinthians 5:7; see [era 3](/learn/salvation-history/passover-and-the-exodus#the-passover)); the new covenant promised by Jeremiah is quoted in Hebrews (Hebrews 8:8–12; see [era 8](/learn/salvation-history/exile-and-restoration#a-new-covenant)); Jesus is called the son of David (Romans 1:3; see [era 6](/learn/salvation-history/david-and-the-kingdom#the-promise-to-david)); the Spirit promised by Joel is poured out (Acts 2:16–21; see [era 11](/learn/salvation-history/pentecost-and-the-apostolic-church#peters-preaching)); and God's dwelling with his people, first in the Tabernacle, is fulfilled in the new Jerusalem (Revelation 21:3; see [era 4](/learn/salvation-history/sinai#the-tabernacle)).",
+      "Made by later Christian reading: the land promised to Israel read as a sign of the heavenly homeland (compare Hebrews 11:13–16; see [era 5](/learn/salvation-history/the-promised-land-and-the-judges#the-land-in-the-light-of-christ)); Elisha's care for the poor and Elijah's ascent heard as echoes of Jesus' ministry and Ascension (see [era 7](/learn/salvation-history/the-divided-kingdom-and-the-prophets#the-prophets-in-the-light-of-christ)); the Maccabean martyrs seen as forerunners of the Christian martyrs (see [era 9](/learn/salvation-history/the-second-temple-world#the-second-temple-world-in-the-light-of-christ)); and the division of this whole story into twelve eras, which is a way of teaching, not something Scripture itself sets out.",
+      "Through all of it runs the covenant: with Noah, with Abraham, at Sinai, with David, the new covenant promised by the prophets and given in Christ's blood (see [the Last Supper](/learn/salvation-history/jesus-christ-and-the-new-covenant#the-last-supper)), and fulfilled at the end when God dwells with his people. The Church teaches that the covenant with Israel has never been revoked (CCC 121), and that the Church has its roots in Israel's story (Nostra Aetate 4). This is not a story of one people taking the place of another, but of God's faithfulness widening to embrace all the nations. More: [how the Testaments fit together](/topic/salvation-history#how-the-testaments-fit-together) and the [covenant thread on the overview](/learn/salvation-history)."
+     ]
+    },
+    {
+     "id": "where-to-go-from-here",
+     "title": "Where to go from here",
+     "paragraphs": [
+      "This course has told the story of salvation from creation to the end of time in twelve eras. It is an introduction, not a final word: each era opens onto Scripture itself, and onto the Church's teaching, prayer and worship. Nothing more is required to have read it well. Those who want to continue can do so at their own pace, in any order.",
+      "To read Scripture with the Church through the year, the [Liturgical Bible Study](/bible-study) follows the readings of Sunday Mass. To learn the basics of the Catholic faith in order, [Catholic Foundations](/learn/foundations) begins with who God is and who Jesus is. To explore who Jesus is, see [Who is Jesus?](/topic/who-is-jesus); to understand the Church he founded, [What is the Church?](/topic/what-is-the-church); to understand the Mass, where the Church remembers this whole story, [What happens at Mass?](/topic/what-happens-at-mass). To pray, the [prayer pages](/prayer) gather the Church's prayers, including the psalms. For deeper study, [Advanced Catholic Studies](/learn/studies) offers longer courses.",
+      "Anyone thinking about becoming Catholic, or returning to the Church, will find a guide in [Journey to Catholicism & OCIA](/start), including [what OCIA is](/start#ocia). There is no pressure and no timetable: the story told here is God's invitation, and every person is free to respond in his or her own way and time."
+     ]
+    }
+   ],
+   "people": [
+    {
+     "name": "John of Patmos",
+     "section": "the-book-of-revelation",
+     "line": "The seer who wrote the Book of Revelation; tradition has identified him with the apostle John."
+    },
+    {
+     "name": "The seven churches of Asia",
+     "section": "the-book-of-revelation",
+     "line": "Ephesus, Smyrna, Pergamum, Thyatira, Sardis, Philadelphia and Laodicea."
+    },
+    {
+     "name": "The Lamb",
+     "section": "the-lamb-and-the-throne",
+     "line": "Revelation's image of the crucified and risen Christ."
+    },
+    {
+     "name": "The woman clothed with the sun",
+     "section": "the-lamb-and-the-throne",
+     "line": "Revelation 12's figure, read by the Church as Mary and the people of God."
+    },
+    {
+     "name": "The mother and her seven sons",
+     "section": "israels-hope-of-resurrection",
+     "line": "Martyrs of 2 Maccabees 7 who die trusting in the resurrection."
+    },
+    {
+     "name": "Daniel",
+     "section": "israels-hope-of-resurrection",
+     "line": "Book that speaks plainly of the resurrection of the dead (Daniel 12:2)."
+    },
+    {
+     "name": "Paul",
+     "section": "the-first-fruits",
+     "line": "Apostle who writes of Christ as the first fruits of the resurrection."
+    }
+   ],
+   "readings": [
+    {
+     "passage": "Genesis 1:26–31",
+     "url": "https://bible.usccb.org/bible/genesis/1",
+     "why": "God's purpose at the beginning: the very good creation."
+    },
+    {
+     "passage": "Isaiah 65:17–25",
+     "url": "https://bible.usccb.org/bible/isaiah/65",
+     "why": "The prophet's promise of new heavens and a new earth."
+    },
+    {
+     "passage": "Daniel 12:1–3",
+     "url": "https://bible.usccb.org/bible/daniel/12",
+     "why": "The hope of resurrection in Daniel."
+    },
+    {
+     "passage": "2 Maccabees 7:1–42",
+     "url": "https://bible.usccb.org/bible/2maccabees/7",
+     "why": "The mother and her seven sons, who trust in the resurrection (see the content note)."
+    },
+    {
+     "passage": "John 11:17–27",
+     "url": "https://bible.usccb.org/bible/john/11",
+     "why": "New Testament reading: “I am the resurrection and the life.”"
+    },
+    {
+     "passage": "John 5:24–29",
+     "url": "https://bible.usccb.org/bible/john/5",
+     "why": "New Testament reading: the hour when the dead will hear the voice of the Son."
+    },
+    {
+     "passage": "Matthew 25:31–46",
+     "url": "https://bible.usccb.org/bible/matthew/25",
+     "why": "New Testament reading: the judgment of the nations, a judgment on love."
+    },
+    {
+     "passage": "Romans 8:18–39",
+     "url": "https://bible.usccb.org/bible/romans/8",
+     "why": "New Testament reading: creation set free, and nothing can separate us from God's love."
+    },
+    {
+     "passage": "1 Corinthians 15:12–58",
+     "url": "https://bible.usccb.org/bible/1corinthians/15",
+     "why": "New Testament reading: Christ the first fruits and the risen body."
+    },
+    {
+     "passage": "1 Thessalonians 4:13–18",
+     "url": "https://bible.usccb.org/bible/1thessalonians/4",
+     "why": "New Testament reading: hope for those who have died."
+    },
+    {
+     "passage": "2 Peter 3:8–13",
+     "url": "https://bible.usccb.org/bible/2peter/3",
+     "why": "New Testament reading: the Lord's patience and the new heavens and new earth."
+    },
+    {
+     "passage": "Revelation 1:9–20",
+     "url": "https://bible.usccb.org/bible/revelation/1",
+     "why": "New Testament reading: John on Patmos and the vision of the risen Christ."
+    },
+    {
+     "passage": "Revelation 4:1–5:14",
+     "url": "https://bible.usccb.org/bible/revelation/4",
+     "why": "New Testament reading: the throne and the Lamb."
+    },
+    {
+     "passage": "Revelation 7:9–17",
+     "url": "https://bible.usccb.org/bible/revelation/7",
+     "why": "New Testament reading: the great multitude from every nation."
+    },
+    {
+     "passage": "Revelation 21:1–22:5",
+     "url": "https://bible.usccb.org/bible/revelation/21",
+     "why": "New Testament reading: the new Jerusalem and the tree of life."
+    },
+    {
+     "passage": "Revelation 22:16–21",
+     "url": "https://bible.usccb.org/bible/revelation/22",
+     "why": "New Testament reading: “Come, Lord Jesus.”"
+    }
+   ],
+   "leads": {
+    "nt": [
+     "The Lord's coming in the Gospels (Mark 13; Matthew 24–25) and in Paul (1 Thessalonians 4–5; 1 Corinthians 15).",
+     "The Book of Revelation, read as a book of hope for persecuted churches.",
+     "Hebrews on the cloud of witnesses and the heavenly Jerusalem (Hebrews 12:1, 22–24)."
+    ],
+    "tradition": [
+     "The last things: death, judgment, heaven, purgatory and hell, and the resurrection of the body (CCC 988–1060).",
+     "Christ's coming in glory and the time of the Church (CCC 668–682).",
+     "The heavenly liturgy joined at every Mass (CCC 1137–1139).",
+     "Advent, which looks to Christ's second coming as well as to Christmas, and the prayers for the dead, especially in November.",
+     "Pope Benedict XVI's encyclical on Christian hope, Spe Salvi."
+    ],
+    "jewish": [
+     "The resurrection of the dead, one of Maimonides' thirteen principles of faith, and the daily blessing of God “who gives life to the dead” in the Amidah.",
+     "Jewish hope for the days of the Messiah and the world to come, still held by Jews today.",
+     "Daniel 12 and 2 Maccabees 7, the Jewish roots of the hope of resurrection."
+    ]
+   },
+   "deeper": {
+    "topics": [
+     {
+      "href": "/topic/what-happens-when-we-die#christian-hope",
+      "label": "Death and Christian hope"
+     },
+     {
+      "href": "/topic/resurrection#israels-hope-of-resurrection",
+      "label": "The hope of resurrection"
+     },
+     {
+      "href": "/topic/heaven#seeing-god",
+      "label": "Heaven"
+     },
+     {
+      "href": "/topic/purgatory#what-the-church-teaches",
+      "label": "Purgatory"
+     },
+     {
+      "href": "/topic/hell#self-exclusion",
+      "label": "Hell"
+     },
+     {
+      "href": "/topic/ascension#he-will-come-again",
+      "label": "He will come again"
+     },
+     {
+      "href": "/topic/mass-in-scripture#heavens-worship",
+      "label": "Heaven's worship and the Mass"
+     },
+     {
+      "href": "/topic/who-is-mary#the-woman-clothed-with-the-sun",
+      "label": "The woman clothed with the sun"
+     },
+     {
+      "href": "/topic/problem-of-evil#the-hope-of-resurrection",
+      "label": "Suffering and the hope of resurrection"
+     },
+     {
+      "href": "/topic/how-are-we-saved#eternal-life",
+      "label": "Eternal life"
+     },
+     {
+      "href": "/topic/trusting-god-when-anxious#not-a-failure-of-faith",
+      "label": "Anxiety is not a failure of faith"
+     },
+     {
+      "href": "/topic/salvation-history#the-end-of-the-story",
+      "label": "The end of the story"
+     }
+    ],
+    "lessons": [
+     "death-judgment-and-heaven",
+     "purgatory-hell-and-hope",
+     "resurrection-and-new-creation",
+     "typology",
+     "christian-and-jewish-readings"
+    ],
+    "resources": [
+     "bibleodyssey-hidalgo-apocalypse",
+     "bibleodyssey-boxall-patmos",
+     "bibleodyssey-frankfurter-seven-cities",
+     "bibleodyssey-desilva-beast",
+     "bibleodyssey-denzey-lewis-rome",
+     "bibleodyssey-ditommaso-apocalyptic",
+     "bibleodyssey-davies-antichrist",
+     "bibleodyssey-huber-millennium",
+     "bibleodyssey-mcgrath-which-john",
+     "bibleodyssey-hultin-2-peter",
+     "b16-audience-john-seer",
+     "b16-audience-paul-eschatology",
+     "st-b16-resurrection-paul",
+     "irenaeus-against-heresies-5-30",
+     "augustine-city-of-god-20",
+     "augustine-city-of-god-22",
+     "spe-salvi",
+     "lumen-gentium",
+     "dei-verbum",
+     "nostra-aetate",
+     "book-lambs-supper"
+    ]
+   }
+  }
+ ]
+}

@@ -45,6 +45,10 @@ for (const e of snap4.eras) ok(JSON.stringify(SH.findEra(e.slug)) === JSON.strin
 const snap5 = JSON.parse(read("docs/evidence/salvation-history-a5-snapshot.json"));
 ok(JSON.stringify(snap5.eras.map((e) => e.slug)) === JSON.stringify(["the-second-temple-world", "jesus-christ-and-the-new-covenant"]), "the A5 snapshot holds eras 9 and 10");
 for (const e of snap5.eras) ok(JSON.stringify(SH.findEra(e.slug)) === JSON.stringify(e), `${e.slug}: unchanged since its approval in Batch A5`);
+// The approved A6 eras stay exactly as approved (docs/evidence/salvation-history-a6-snapshot.json, from commit fb7a358).
+const snap6 = JSON.parse(read("docs/evidence/salvation-history-a6-snapshot.json"));
+ok(JSON.stringify(snap6.eras.map((e) => e.slug)) === JSON.stringify(["pentecost-and-the-apostolic-church", "the-fulfillment-of-gods-plan"]), "the A6 snapshot holds eras 11 and 12");
+for (const e of snap6.eras) ok(JSON.stringify(SH.findEra(e.slug)) === JSON.stringify(e), `${e.slug}: unchanged since its approval in Batch A6`);
 const future = SH.eras.filter((e) => e.status === "future");
 ok(future.length === 0, "A6: with all twelve eras published, no future-era placeholder remains");
 ok(future.every((e) => Object.keys(e).sort().join() === "number,short,slug,status,title"), "future eras carry only a title and one line (no empty pages)");
@@ -357,6 +361,31 @@ else {
     ok(prev ? h.includes(`href="${SH.eraHref(prev)}"`) : h.includes("‹ Overview"), `${era.slug}: previous link`);
     ok(next ? h.includes(`href="${SH.eraHref(next)}"`) : upcoming ? h.includes("Next era, in preparation") : h.includes("Overview ›") && h.includes(`href="${SH.SH_HREF}"`), `${era.slug}: next link, the next era shown unlinked, or (last era) the overview`);
     ok(!h.includes("Next era, in preparation") || Boolean(upcoming), `${era.slug}: no stale "in preparation" card`);
+    // A7 Step 1 (docs/evidence/ne4a-batch-a7-step-1.md): presentation only; the text is protected by the snapshots above.
+    const t = h.replace(/<!-- -->/g, "");
+    const hrefs = (s) => [...s.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
+    const ids = era.sections.map((s) => s.id);
+    const end = ["people", "read", "how-the-story-continues", "go-deeper"];
+    const contents = t.split('<details id="in-this-era"')[1]?.split("</details>")[0] ?? "";
+    ok(/^[^>]*class="[^"]*group/.test(contents) && !/^[^>]*\sopen/.test(contents) && contents.includes(`· ${ids.length} sections`), `${era.slug}: the contents are a closed disclosure naming ${ids.length} sections`);
+    ok(JSON.stringify(hrefs(contents.split("</ol>")[0])) === JSON.stringify(ids) && JSON.stringify(hrefs(contents.split("</ol>")[1] ?? "")) === JSON.stringify(end), `${era.slug}: the contents link every section in order, then the end matter`);
+    ok(contents.includes('<nav aria-label="In this era"'), `${era.slug}: the contents are a named navigation list`);
+    const side = t.split('<nav aria-label="In this era" class="hidden')[1]?.split("</nav>")[0] ?? "";
+    ok(JSON.stringify(hrefs(side)) === JSON.stringify([...ids, ...end]), `${era.slug}: the wide-screen contents column lists the same links`);
+    ok(t.indexOf('<nav aria-label="In this era" class="hidden') < t.indexOf("<h1"), `${era.slug}: the contents column comes before the article in reading order`);
+    era.sections.forEach((s, i) => {
+      const sec = t.split(`<section id="${s.id}"`)[1]?.split("</section>")[0] ?? "";
+      ok(sec.indexOf(`Section ${i + 1} of ${ids.length}`) >= 0 && sec.indexOf(`Section ${i + 1} of ${ids.length}`) < sec.indexOf(`id="${s.id}-title"`), `${era.slug}#${s.id}: "Section ${i + 1} of ${ids.length}" above its title`);
+      const foot = sec.slice(sec.lastIndexOf("<p "));
+      ok(JSON.stringify(hrefs(foot)) === JSON.stringify(ids[i + 1] ? [ids[i + 1], "in-this-era"] : ["in-this-era"]) && (!ids[i + 1] || foot.includes(`Next: ${s === era.sections[i] ? era.sections[i + 1].title.replace(/'/g, "&#x27;") : ""}`)), `${era.slug}#${s.id}: ends with ${ids[i + 1] ? "Next and " : ""}Contents`);
+      if (s.note) ok(sec.includes(`id="${s.id}-note"`) && /<aside/.test(sec), `${era.slug}#${s.id}: its boxed note is in the section, open`);
+    });
+    ok(!/<details[^>]*>(?:(?!<\/details>)[\s\S])*<aside/.test(t), `${era.slug}: no boxed note is inside a disclosure`);
+    const sources = t.split('<details id="sources"')[1]?.split("</details>")[0] ?? "";
+    const res = C.resourcesFor(era.deeper.resources);
+    ok(!/^[^>]*\sopen/.test(sources) && sources.includes(`Show all ${res.length} sources`), `${era.slug}: the sources are a closed disclosure naming all ${res.length}`);
+    ok(res.every((r) => sources.includes(`href="${r.url.replace(/&/g, "&amp;")}"`)), `${era.slug}: every source of the era is inside the panel`);
+    ok(t.includes(`Era ${era.number} of 12</p>`) && t.includes(`Told in ${era.told.replace(/^The /, "the ")}`.replace(/'/g, "&#x27;")), `${era.slug}: the era number and the books it is told in`);
   }
   ok((pages.get("/learn") ?? "").includes(`href="${SH.SH_HREF}"`), "Learn links the overview");
   ok((pages.get("/topic/salvation-history") ?? "").includes(`href="${SH.SH_HREF}"`), "the salvation-history topic links the overview");

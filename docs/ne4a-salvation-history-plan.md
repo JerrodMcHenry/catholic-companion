@@ -10,9 +10,14 @@ snapshot of the A3 eras; the covenant thread's Jeremiah stop moved to Era 8) is 
 thread's last stop linked to Era 10's Last Supper) is approved and committed (`be6f58e`): `docs/evidence/ne4a-batch-a5.md`.
 The owner's A5 brief brought Era 10 forward from A6. Batch A6 (eras 11–12, with the regression snapshot of the A5 eras;
 all twelve eras now written, so the overview no longer lists eras in preparation and Era 12 leads back to the overview)
-is implemented and awaiting the owner's review: `docs/evidence/ne4a-batch-a6.md`. The owner's A6 brief brought Era 12
-forward from A7 and redefined A7 as the NE4A presentation evaluation; the original A7 items (other threads on the
-overview, the Home Learn-card link, back-links from topics) are not built. The batch table below is kept as originally
+is approved and committed (`fb7a358`): `docs/evidence/ne4a-batch-a6.md`. The owner's A6 brief brought Era 12 forward
+from A7 and redefined A7 as the NE4A presentation evaluation. The A7 assessment
+(`docs/ne4a-a7-presentation-assessment.md`, committed `b0942ba`) is approved in principle, with Option A+ (one
+continuous page per era). A7 Step 1 (the reading experience: numbered contents in a disclosure, a contents column on
+wide screens, section positions and "Next / Contents" links, sources in a disclosure, the A6 regression snapshot) is
+implemented and awaiting the owner's review: `docs/evidence/ne4a-batch-a7-step-1.md`. Steps 2–4 (the Revelation 21:3
+stop, two threads, the Home link, nine back-links, source corrections, search terms) are approved in principle and not
+built. NE4A is not complete. The batch table below is kept as originally
 planned. Completing the content of the twelve eras is not the presentation evaluation and is not qualified review. The original status, kept as written: a planning proposal for the owner's review. **Nothing here is implemented.** No page, route, navigation,
 content, check or registry entry has changed. Every claim in a future era page stays *Draft* until qualified review.
 Automated checks are not qualified, human or ecclesiastical review.

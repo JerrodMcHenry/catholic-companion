@@ -43,7 +43,11 @@ const modules = ["content/index.ts", "content/prayers.ts", "content/devotions.ts
 const loaded = {};
 for (const m of modules) { loaded[m] = await import(`${R}/${m}`); scan(JSON.stringify(loaded[m], (k, v) => (typeof v === "function" ? undefined : v)), m); }
 const walk = (d) => readdirSync(d).flatMap((n) => { const p = `${d}/${n}`; return statSync(p).isDirectory() ? walk(p) : /\.(html|json|body|txt)$/.test(n) ? [p] : []; });
-for (const d of [`${R}/public/bible-study`, `${R}/.next/server/app`]) if (existsSync(d)) for (const f of walk(d)) scan(readFileSync(f, "utf8"), f.replace(R, ""));
+// Next.js splits a page's inline data into several self.__next_f.push(...) scripts, sometimes in the middle of a URL
+// (found in NE4A A7 Step 1, when longer pages moved a split point): join the pieces before scanning, so a split is not
+// read as a broken link. Nothing is skipped: the HTML and the joined data are both scanned.
+const joinFlight = (text) => text.replace(/"\]\)<\/script><script>self\.__next_f\.push\(\[1,"/g, "");
+for (const d of [`${R}/public/bible-study`, `${R}/.next/server/app`]) if (existsSync(d)) for (const f of walk(d)) scan(joinFlight(readFileSync(f, "utf8")), f.replace(R, ""));
 ok(links.size > 100, `links found (${links.size})`);
 
 // 2. Structure of each link. Daily-readings pages (/bible/readings/MMDDYY[-suffix].cfm) are a different kind of link:

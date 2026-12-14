@@ -301,7 +301,8 @@ repository):**
   unchanged, checked by the snapshots). **Era 11 is now the longest page, 64,603 px (about 8% longer than Era 10);
   Era 12 is 38,912 px**, shorter than Eras 6–11.
 - **Section counts:** 7 to 21 per era; 192 in all. Eras 6, 10 and 4 have the most (21, 19, 19); Era 11 has 18.
-- **Chips:** every chip reaches its section (240 anchors in view). The chips row holds 8 to 22 entries; above about 15
+- **Chips:** every chip reaches its section (240 anchors in view). The chips row holds 7 to 21 entries (corrected; see
+  the correction note after §14); above about 15
   it wraps into several lines on a phone, which pushes the opening text down. A7 could weigh a collapsible "On this
   page" list for long eras.
 - **Unusually long sections:** in Era 11, "Paul's journeys" (four paragraphs and a three-paragraph note), "The letters
@@ -359,21 +360,33 @@ Corinth, Ephesus and the Gallio inscription. No sensitive recordings were added.
 
 | Era | Title | Batch (commit) | Sections | Boxed notes | People | Readings | Length at 390 px (chips) |
 |---|---|---|---|---|---|---|---|
-| 1 | In the Beginning | A1 (`5e860ff`) | 7 | 2 | 7 | 6 | 20,288 (8) |
-| 2 | Abraham and the Patriarchs | A1 (`5e860ff`) | 14 | 1 | 16 | 7 | 27,073 (15) |
-| 3 | Passover and the Exodus | A2 (`3b16a2d`) | 14 | 3 | 10 | 9 | 32,298 (15) |
-| 4 | Sinai: Covenant, Law and Worship | A2 (`3b16a2d`) | 19 | 3 | 12 | 10 | 43,067 (20) |
-| 5 | The Promised Land and the Judges | A3 (`c49bf4f`) | 16 | 4 | 16 | 10 | 39,762 (17) |
-| 6 | David and the Kingdom | A3 (`c49bf4f`) | 21 | 7 | 18 | 16 | 49,810 (22) |
-| 7 | The Divided Kingdom and the Prophets | A4 (`584e015`) | 17 | 10 | 22 | 19 | 50,859 (18) |
-| 8 | Exile and Restoration | A4 (`584e015`) | 14 | 10 | 20 | 23 | 50,552 (15) |
-| 9 | The Second Temple World | A5 (`be6f58e`) | 17 | 16 | 21 | 18 | 57,331 (18) |
-| 10 | Jesus Christ and the New Covenant | A5 (`be6f58e`) | 19 | 8 | 27 | 23 | 59,531 (20) |
-| 11 | Pentecost and the Apostolic Church | A6 (not committed) | 18 | 11 | 27 | 22 | **64,603 (19)** |
-| 12 | The Fulfillment of God's Plan | A6 (not committed) | 16 | 3 | 7 | 16 | **38,912 (17)** |
+| 1 | In the Beginning | A1 (`5e860ff`) | 7 | 2 | 7 | 6 | 20,288 (7) |
+| 2 | Abraham and the Patriarchs | A1 (`5e860ff`) | 14 | 1 | 16 | 7 | 27,073 (14) |
+| 3 | Passover and the Exodus | A2 (`3b16a2d`) | 14 | 3 | 10 | 9 | 32,298 (14) |
+| 4 | Sinai: Covenant, Law and Worship | A2 (`3b16a2d`) | 19 | 3 | 12 | 10 | 43,067 (19) |
+| 5 | The Promised Land and the Judges | A3 (`c49bf4f`) | 16 | 4 | 16 | 10 | 39,762 (16) |
+| 6 | David and the Kingdom | A3 (`c49bf4f`) | 21 | 7 | 18 | 16 | 49,810 (21) |
+| 7 | The Divided Kingdom and the Prophets | A4 (`584e015`) | 17 | 10 | 22 | 19 | 50,859 (17) |
+| 8 | Exile and Restoration | A4 (`584e015`) | 14 | 10 | 20 | 23 | 50,552 (14) |
+| 9 | The Second Temple World | A5 (`be6f58e`) | 17 | 16 | 21 | 18 | 57,331 (17) |
+| 10 | Jesus Christ and the New Covenant | A5 (`be6f58e`) | 19 | 8 | 27 | 23 | 59,531 (19) |
+| 11 | Pentecost and the Apostolic Church | A6 (not committed) | 18 | 11 | 27 | 22 | **64,603 (18)** |
+| 12 | The Fulfillment of God's Plan | A6 (not committed) | 16 | 3 | 7 | 16 | **38,912 (16)** |
 
 **Totals:** 12 eras, 192 sections, 78 boxed notes, 203 people entries, 179 readings, 564 built pages in the export.
 Every era is *Draft*; no era has had qualified review.
+
+**Correction (2026-12-13, NE4A A7 Step 1, owner decision D9).** The chip counts first given in §10 and in this table
+were each one too high (8 to 22, Era 11 "19", Era 12 "17"). The measuring script counted every element with the
+rounded class inside the page's main area (`main a.rounded-full`), which matched the chips and also the
+"‹ Salvation History" back link at the top of the page, which has the same rounded style. (The A7 assessment
+attributed the extra count to the Save button; checking the A6 export shows it was the back link. The Save control is a
+button and was not matched.) Recounted from the content data (one chip per section, `era.sections.length`) and from the built
+pages (the links of the "In this era" list), the counts equal the section counts: 7 to 21, Era 11 18, Era 12 16. Only
+the measurement is corrected; no educational content changed, and the heights and every other figure stand. The same
+counting error appears in the A3–A5 evidence reports and in review row 12.17; they are recorded in
+`docs/evidence/ne4a-batch-a7-step-1.md` and left unchanged pending the owner's decision. Since A7 Step 1 the chips
+are replaced by a numbered contents list.
 
 ## 15. Files changed
 

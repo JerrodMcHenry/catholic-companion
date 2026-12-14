@@ -2375,3 +2375,23 @@ offers existing next steps without pressure.
 **Resources:** 47 new (2,209). **Review items added:** 1.28, 2.42, 6.31, 7.23, 8.19, 10.34, 11.51, 12.18 (285 items, 19
 release blockers, none closed). **Check changes:** `check:salvation-history` extended (2012 → 2610); `check:navigation`
 covers the two routes.
+
+## NE4A A7 Step 1: Salvation History reading experience (2026-12-13)
+
+Evidence, measurements, screenshots and verification: `docs/evidence/ne4a-batch-a7-step-1.md`. Baseline: the committed
+`b0942ba` (the A7 assessment, on Batch A6 `fb7a358`). Presentation only: no educational text changed (the twelve eras
+are compared with their approved snapshots, and every text fragment of the previous pages is still present). Everything
+remains *Draft*.
+
+**Era pages (one component, `app/learn/salvation-history/[era]/page.tsx`):** the eyebrow now reads "Era N of 12", and
+the books the era is told in follow the title in sentence case; the chips are replaced by a numbered contents list in a
+closed disclosure ("In this era · N sections"), or, on wide screens, a sticky contents column beside the text; each
+section shows "Section N of M" and ends with "Next: …" and "Contents"; "Sources and further reading" keeps its heading
+and note, with the list in a closed disclosure ("Show all N sources") that opens for a direct link (existing
+`OpenOnHash`). Boxed notes, content notes, people, readings, "How the story continues" and the topic and lesson links
+are unchanged and open. New ids only: `#in-this-era`, `#sources`.
+
+**Regression protection:** `docs/evidence/salvation-history-a6-snapshot.json` (eras 11–12, from `fb7a358`);
+`check:salvation-history` 2610 → 3183 (snapshot and built-page structure). `check:scripture` now joins Next.js's split
+inline data before scanning (a split URL had been read as a broken link). **D9:** the A6 evidence's chip counts are
+corrected (one too high). **Review item added:** 12.19 (286 items, 19 release blockers, none closed).
