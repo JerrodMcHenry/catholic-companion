@@ -181,7 +181,7 @@ These add to the project's standing rules:
 | NE1 | Navigation and discoverability | Approved after the owner's personal review |
 | NE2 | Prayer experience | R1–R10 implemented and approved (`docs/ne2-prayer-audit.md`, `docs/evidence/ne2-prayer.md`) |
 | NE3 | **Understanding the Why:** deeper biblical, theological, philosophical and historical explanations | Audit and standard approved (`docs/ne3-depth-audit.md`, `docs/ne3-standard.md`); Batch 0 approved and committed (`ffc0ab9`); Batch 1 (God and the Trinity) approved and committed (`af0ed7d`); Batch 2 (Jesus Christ, with the extension and the new page "Understanding the Four Gospels") approved and committed (`10c3cdb`); Batch 3 (the Eucharist and the Mass, with the extension: three more topics and the tradition page "Oriental Orthodoxy") approved and committed (`beca4e3`); Batch 4 (the Church and the papacy, with the new topic on the four marks) implemented, awaiting the owner's review (`docs/evidence/ne3-batch-4.md`); Batches 5–9 not started |
-| NE4A | **Salvation History:** the unified biblical story from Creation through Jesus Christ and the Apostolic Church (2.1) | Plan approved and committed (`67cbcdc`, `docs/ne4a-salvation-history-plan.md`); Batch A1 (architecture, overview, eras 1–2, Learn and topic entry points, search, bookmarks, checks) implemented 2026-12-13, approved by the owner and committed (`5e860ff`); Batch A2 (eras 3–4: Passover and the Exodus; Sinai: Covenant, Law and Worship; Foundations and OCIA links) implemented 2026-12-13, awaiting the owner's review (`docs/evidence/ne4a-batch-a2.md`); eras 5–12 not started |
+| NE4A | **Salvation History:** the unified biblical story from Creation through Jesus Christ and the Apostolic Church (2.1) | Plan approved and committed (`67cbcdc`, `docs/ne4a-salvation-history-plan.md`); Batch A1 (architecture, overview, eras 1–2, Learn and topic entry points, search, bookmarks, checks) implemented 2026-12-13, approved by the owner and committed (`5e860ff`); Batch A2 (eras 3–4: Passover and the Exodus; Sinai: Covenant, Law and Worship; Foundations and OCIA links) implemented 2026-12-13, approved by the owner and committed (`3b16a2d`); Batch A3 (eras 5–6: The Promised Land and the Judges; David and the Kingdom; the A2 regression snapshot) implemented 2026-12-13, awaiting the owner's review (`docs/evidence/ne4a-batch-a3.md`); eras 7–12 not started |
 | NE4B | **The Story of Sacred Scripture:** historical introductions to all 73 books of the Catholic Bible (2.4) | Not started |
 | NE4C | **How We Got the Bible:** inspiration, apostolic Tradition, composition, canon formation, Church Fathers, councils, manuscripts, translations and preservation (2.5) | Not started |
 | NE4D | **The History of Christ's Church:** chronological Church history from the apostolic period to the present day (2.2) | Not started |
@@ -376,6 +376,25 @@ publishers: a Catholic video introduction to Exodus and the Passover (Jeff Cavin
 manna and the new Moses; an Aquinas 101 treatment of the Decalogue and the natural law; a Catholic talk on Leviticus,
 sacrifice and holiness; a Jewish teacher on the Seder and on Yom Kippur; and an Egyptologist's lecture on the evidence
 for the Exodus. No sensitive recordings were added.
+
+### Deferred from NE4A Batch A3 (recorded 2026-12-13; not authorized for implementation)
+Recorded during NE4A Batch A3 (`docs/evidence/ne4a-batch-a3.md`). Each needs its own approval; nothing has been built.
+
+| Opportunity | Appropriate phase | Notes |
+|---|---|---|
+| Eras 7–12 | NE4A Batches A4 onward | Still "in preparation", unlinked. The divided kingdom, Elijah and the prophets begin in A4; Isaiah 22 is reserved there |
+| Introductions to Proverbs, Ecclesiastes, the Song of Songs, Wisdom and Sirach | NE4B (the 73-book introductions) | Era 6 introduces them only through Solomon's story and the readings |
+| A Jewish reviewer's reading of Ruth at Shavuot, the Psalms in synagogue prayer and prayer toward Jerusalem | NE4C or review | Era 6 describes them briefly from the Talmud |
+| Splitting or shortening Era 6 (21 sections; the longest page so far) | Owner decision | The chips menu reaches every section; not split, to keep the approved structure |
+| The duplicate PBC 2001 resource (alias mechanism) | Owner decision | Still deferred; A3 did not implement it |
+
+**NE5 multimedia gaps found in NE4A Batch A3.** No new video was added; the eras reuse verified items (Fr. Mike Schmitz
+on the Liturgy of the Hours; Dr. Brant Pitre on the queen mother; Bishop Barron on the kingdom of God; the Ascension
+Bible in a Year; Christine Hayes's Yale lectures). Still wanted, from the priority publishers: a Catholic introduction to
+Joshua, Judges and their hard texts (Jeff Cavins or Dr. Scott Hahn); a Catholic talk on Ruth; Dr. Pitre or Dr. Hahn on
+the Davidic covenant; Bishop Barron on David; an Aquinas 101 treatment of just war that distinguishes it from herem; a
+Catholic introduction to praying the Psalms; a Jewish teacher on Ruth and Shavuot; and an archaeologist's lecture on
+Iron Age Jerusalem. No sensitive recordings were added.
 
 ### Candidate NE6 improvements (recorded, not built)
 - **Advanced Studies links to tradition pages** (recorded 2026-12-12, NE3 Batch 3 extension): lessons can link only to

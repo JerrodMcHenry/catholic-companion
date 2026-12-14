@@ -1,6 +1,6 @@
 // Salvation History (NE4A): the story of the Bible in twelve eras. Plan and decisions: docs/ne4a-salvation-history-plan.md;
-// sources and verification for each batch: docs/evidence/ne4a-batch-a1.md (A1: the overview and eras 1–2) and
-// docs/evidence/ne4a-batch-a2.md (A2: eras 3–4).
+// sources and verification for each batch: docs/evidence/ne4a-batch-a1.md (A1: the overview and eras 1–2),
+// docs/evidence/ne4a-batch-a2.md (A2: eras 3–4) and docs/evidence/ne4a-batch-a3.md (A3: eras 5–6).
 //
 // Rules (approved plan §6–7): topics stay the single home of each doctrine's explanation; an era tells the story and
 // links the topic section (an anchor) instead of repeating it. Dates only where they can be given; none for Genesis 1–11.
@@ -914,8 +914,580 @@ export const eras: Era[] = [
       resources: ["st-yale-ot-8", "yale-rlst145-lecture-9", "st-yale-ot-10", "yale-rlst145-lecture-11", "bibleodyssey-gilders-sacrifice", "bibleodyssey-brettler-day-of-atonement", "bibleodyssey-sommer-sinai", "bibleodyssey-dolansky-shema", "bibleodyssey-schwartz-golden-calf", "bibleodyssey-hackett-balaam", "augustine-letter-55", "sefaria-mishnah-berakhot-2-2", "sefaria-mishnah-yoma-8-9", "sefaria-rosh-hashanah-17b", "sefaria-berakhot-26b", "video-barron-sacrifice-covenant-banquet", "video-broussard-re-crucify", "pbc-interpretation-1993"],
     },
   },
-  { status: "future", number: 5, slug: "the-promised-land-and-the-judges", title: "The Promised Land and the Judges", short: "Israel in the land: Joshua, the Judges and Ruth." },
-  { status: "future", number: 6, slug: "david-and-the-kingdom", title: "David and the Kingdom", short: "Saul, David and Solomon, Jerusalem and the Temple; the Psalms and Israel's wisdom." },
+  {
+    status: "published",
+    number: 5,
+    slug: "the-promised-land-and-the-judges",
+    title: "The Promised Land and the Judges",
+    short: "Israel in the land: Joshua, the Judges and Ruth.",
+    told: "Joshua; Judges; Ruth",
+    when: "No secure dates. Scripture sets these books between the death of Moses and the first king. Archaeology shows many new villages in the hill country at the end of the Late Bronze Age and the start of the Iron Age, but it cannot date the events these books tell. See “What history can say” below.",
+    description: "Joshua, Judges and Ruth: Joshua after Moses, Rahab, the crossing of the Jordan, Jericho and the hard question of war, the land divided, the covenant at Shechem, the judges Deborah, Gideon, Jephthah and Samson, the dark last chapters of Judges, and Ruth, Naomi and Boaz.",
+    contentNote: "This era includes war and the destruction of cities, commands to destroy whole peoples, a father's vow that costs his daughter her life, the rape and death of a woman and the war and abductions that follow, and other killing. They are told here without graphic detail, with what the Church and scholars say about them. Telling a story is not approving it. Nothing in these chapters is a model for harming anyone, and they give no warrant for violence against any people today.",
+    intro: [
+      "After Moses dies, Joshua leads Israel across the Jordan into the land promised to Abraham. The book of Joshua tells of the crossing, the fall of Jericho, the wars that follow, the sharing of the land among the tribes, and a renewal of the covenant. The book of Judges tells of the generations after Joshua, when Israel again and again forgets God, falls under its enemies, cries out, and is rescued by leaders God raises up. It ends in some of the darkest chapters in the Bible. The short book of Ruth, set in the time of the judges, tells a story of loyalty and kindness that ends with the name of David.",
+      "These books raise hard questions, and this era does not avoid them: the stories of war and of the destruction of whole cities, the gap between what Joshua describes and what archaeology has found, and what happens to women in the later chapters of Judges. It tells the story, then sets out what the Church and scholars say. Through all of it runs one question that Joshua puts to the people: whom will they serve?",
+    ],
+    sections: [
+      {
+        id: "joshua-after-moses",
+        title: "Joshua after Moses",
+        paragraphs: [
+          "Moses is dead, and the LORD speaks to Joshua, the son of Nun, who had served Moses since the Exodus. As God was with Moses, so he will be with Joshua (Joshua 1:5). Joshua is to keep the book of the law and meditate on it day and night, and he is not to be afraid: “Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest” (Joshua 1:9, King James Version).",
+          "The book that follows is not only a story of battles. It is about whether a people that has received God's promise will trust him and keep his covenant in the land he gives them. Joshua succeeds because he relies on God, and the book says so at every turn.",
+        ],
+      },
+      {
+        id: "rahab",
+        title: "Rahab",
+        paragraphs: [
+          "Joshua sends two spies to Jericho, and they lodge in the house of Rahab, a prostitute whose house is built into the city wall. When the king of Jericho sends men to seize them, she hides them on her roof under stalks of flax and sends the searchers off in the wrong direction (Joshua 2:1–7). Then she tells the spies what she has heard about Israel's God, and makes a confession of faith: “the LORD your God, he is God in heaven above, and in earth beneath” (Joshua 2:11, King James Version). She asks them to spare her family, and they tell her to tie a scarlet cord in her window. When Jericho falls, Rahab and her household are saved and live among Israel (Joshua 6:22–25).",
+          "Rahab is a Canaanite woman of no standing, yet she is the first person in the land to confess Israel's God, and the story treats her as a heroine. The New Testament remembers her three times: as an ancestor of Jesus in Matthew's genealogy (Matthew 1:5), as an example of faith (Hebrews 11:31), and of faith shown in deeds (James 2:25). Clement of Rome, writing near the end of the first century, saw in the scarlet cord a sign of redemption through the blood of Christ (1 Clement 12). That is a later Christian reading, not the meaning of the story in Joshua.",
+        ],
+      },
+      {
+        id: "crossing-the-jordan",
+        title: "Crossing the Jordan",
+        paragraphs: [
+          "The Jordan is in flood, for it is harvest time. The priests carrying the ark of the covenant go ahead of the people, and when their feet touch the water the river stops flowing and stands up in a heap upstream, and all Israel crosses on dry ground (Joshua 3:14–17). The crossing deliberately recalls the crossing of the sea in the Exodus. Joshua has twelve stones taken from the riverbed and set up at Gilgal, so that when children ask “What mean ye by these stones?” (Joshua 4:6, King James Version), their parents can tell them what God did.",
+          "At Gilgal the men born in the wilderness are circumcised, and Israel keeps the Passover in the land for the first time. The next day the manna stops, and the people eat the produce of the land (Joshua 5:2–12). Near Jericho Joshua meets a man with a drawn sword, the commander of the LORD's army, who tells him to take off his sandals, for the place is holy (Joshua 5:13–15), as Moses was told at the burning bush. The point of the scene is that the war belongs to God, and Joshua is not the one in command.",
+        ],
+      },
+      {
+        id: "jericho",
+        title: "Jericho",
+        paragraphs: [
+          "Jericho is shut up against Israel. At God's command the people march around the city once a day for six days, with seven priests blowing rams' horns before the ark. On the seventh day they march around it seven times, the priests blow the horns, the people shout, and the wall falls down (Joshua 6:1–20). The story reads more like a liturgical procession than a siege. The victory is God's gift.",
+          "The city is then “devoted” to the LORD, and its people are killed (Joshua 6:17, 21). Only Rahab's family is spared. Next, a man named Achan secretly takes some of the devoted spoil, Israel is defeated at the small town of Ai, and Achan and his household are put to death (Joshua 7). Ai is then taken (Joshua 8), and later chapters describe whole regions conquered and their peoples destroyed (Joshua 10:40; 11:20). Joshua then builds an altar on Mount Ebal and reads the whole law before the people, “with the women, and the little ones, and the strangers that were conversant among them” (Joshua 8:35, King James Version).",
+        ],
+        note: {
+          title: "“Devoted to destruction”",
+          paragraphs: [
+            "What the text says: the Hebrew word herem means something set apart for God, beyond human use. Sometimes it means a gift dedicated to God (Leviticus 27:28). In war it means a city whose people and goods are given over to destruction, and Deuteronomy commands it against the peoples of Canaan (Deuteronomy 7:1–2; 20:16–18). Joshua describes it carried out at Jericho and elsewhere, and 1 Samuel 15 applies it to the Amalekites.",
+            "Ancient war writing: kings of the ancient Near East described their victories in sweeping, total terms, claiming to have wiped out enemies who appear again later in their own records, and many scholars read Joshua's summaries in the same way (see Charlie Trimm's survey, below). Joshua itself points that way: after saying that Joshua took the whole land and left no one alive, it says that “there remaineth yet very much land to be possessed” (Joshua 13:1, King James Version), and Judges begins with a long list of peoples still living in the land (Judges 1). How far this explains the commands themselves is disputed, and it does not make them easy to read.",
+            "How the Church reads them: the Pontifical Biblical Commission (a study body, not the Magisterium) addressed these texts in The Inspiration and Truth of Sacred Scripture (2014, paragraph 127, here in our own translation from the Italian). It says that making them a program of nationalist politics to justify violence against other peoples must be condemned without reservation, because it distorts their meaning. It notes that the narratives do not read as historical reports, since walls do not fall at the sound of trumpets in a real war, and that Deuteronomy's law of destruction was written down when the Canaanite peoples could no longer be identified in the land. With the best interpreters among the Fathers, it reads the conquest as a kind of parable with symbolic characters, and asks that the law of destruction be read non-literally, as one reads Jesus' command to cut off a hand that causes sin (Matthew 5:29–30). It finds unconvincing the claim that God simply gave the land to his chosen people, since that ignores the rights of the people already living there. It points instead to themes the Bible itself offers: the weak triumphing over the strong, God's judgment on grave crimes such as the sacrifice of children, and other biblical voices that correct this one. And it says the whole must be read together with the pages that proclaim God's compassion and forgiveness.",
+            "What the Church teaches today: the Catechism teaches that “the extermination of a people, nation, or ethnic minority must be condemned as a mortal sin”, and that one is morally bound to resist orders that command genocide (CCC 2313). It condemns every act of war directed to the indiscriminate destruction of whole cities with their inhabitants (CCC 2314). These chapters give no person, people or state warrant for violence against anyone today.",
+            "What remains hard: scholars, Catholic and others, still disagree about how far any of these explanations goes, and none of them takes away the difficulty of reading these chapters. Pope Benedict XVI asked that such “dark” passages be read in their setting and in the light of Christ, not passed over; see [Hard passages](/topic/inerrancy#hard-passages).",
+          ],
+        },
+      },
+      {
+        id: "the-land-divided",
+        title: "The land divided",
+        paragraphs: [
+          "Not everyone in Canaan is fought. The people of Gibeon trick Israel into a treaty by pretending to come from far away, and when the trick is found out Israel keeps its oath and spares them (Joshua 9). After the summaries of war, the second half of Joshua turns to the sharing of the land. Each tribe receives its portion by lot (Joshua 13–19). Caleb, the faithful scout of the wilderness years, receives Hebron, and his daughter Achsah asks him for springs of water to go with her land, and gets them (Joshua 15:13–19). The daughters of Zelophehad come before Joshua and receive the inheritance Moses had promised them (Joshua 17:3–6; see [The daughters of Zelophehad](/learn/salvation-history/sinai#the-daughters-of-zelophehad)).",
+          "The Levites receive towns to live in instead of a territory, for “the priesthood of the LORD” is their inheritance (Joshua 18:7, King James Version). Six cities of refuge are set apart where someone who has killed by accident can be safe from revenge until a trial (Joshua 20). The Tabernacle is set up at Shiloh (Joshua 18:1). The section ends with a summary of God's faithfulness: “There failed not ought of any good thing which the LORD had spoken unto the house of Israel; all came to pass” (Joshua 21:45, King James Version).",
+        ],
+        note: {
+          title: "What history can say",
+          paragraphs: [
+            "What Scripture narrates: the Bible gives two pictures side by side. The first half of Joshua tells of a swift conquest of the whole land under one leader. Judges 1, and parts of Joshua itself, tell of a slow and partial settlement, tribe by tribe, with many Canaanite towns left standing, among them Jerusalem (Joshua 15:63; Judges 1:21).",
+            "What archaeology shows: in the Late Bronze Age, Canaan was a land of small city-states under Egyptian control. Letters from their rulers to the pharaoh, found at Amarna in Egypt and dated to the fourteenth century BC, show a troubled land. Between the thirteenth and eleventh centuries BC, at the end of the Late Bronze Age and the start of the Iron Age, many cities across the region declined, and many small new villages appeared in the central hill country, the heartland of later Israel. Their pottery and houses are much like those of other Canaanites, but pig bones are largely absent from them. Pharaoh Merneptah's inscription from the late thirteenth century BC already names a people called Israel in Canaan.",
+            "Jericho and Ai: John Garstang thought in the 1930s that he had found walls destroyed by Joshua. Kathleen Kenyon's careful excavations in the 1950s showed that those walls were far older, from the Early Bronze Age, and later work dates the destruction of the last fortified city at Jericho to around 1550 BC, long before the time usually proposed for Joshua. Excavations at the site usually identified as Ai likewise found no city there at that time. A few scholars propose other dates or other sites for these cities; most archaeologists have not been persuaded.",
+            "Hazor: Joshua says Hazor alone was burned (Joshua 11:10–13). The great Canaanite city of Hazor was indeed destroyed by fire in the thirteenth century BC. Who destroyed it is disputed: its excavator Amnon Ben-Tor thinks it was Israel, while Sharon Zuckerman proposed an uprising within the city. Judges 4 still has a king of Hazor ruling the Canaanites.",
+            "What historians infer: scholars have proposed several models for how Israel emerged: a conquest from outside, a gradual and mostly peaceful arrival of newcomers, a revolt of peasants within Canaan, and a slow emergence of Israel from among the Canaanites themselves. Many now combine elements of the last two, and some allow that a group which had come out of Egypt brought the worship of the LORD with it. None of these is settled.",
+            "How the books took shape: many scholars think that Joshua, Judges, Samuel and Kings, with Deuteronomy before them, form one long history shaped by the ideas of Deuteronomy, often called the Deuteronomistic History. Martin Noth proposed this in 1943, and others have since suggested that it grew in stages, under King Josiah in the late seventh century BC, during the exile, and later (see Steven McKenzie's article, below). The stories draw on older traditions and songs, but scholars disagree about how old: the Song of Deborah in Judges 5 has long been counted among the oldest poems in the Bible, while others date it much later. Jewish tradition held that Joshua wrote his own book and that Samuel wrote Judges and Ruth (Talmud, Bava Batra 14b).",
+            "What this means: archaeology does not show that the conquest happened as the first half of Joshua tells it, and it cannot judge what these books teach about God's faithfulness. The Pontifical Biblical Commission says the Bible's historical books are not history in the modern sense of an objective chronicle, but a witness to God at work for his people's salvation (The Inspiration and Truth of Sacred Scripture, 70). Catholic faith does not depend on any one reconstruction of how Israel came to be in the land.",
+          ],
+        },
+      },
+      {
+        id: "choose-this-day",
+        title: "Choose this day",
+        paragraphs: [
+          "Old and near death, Joshua gathers the tribes at Shechem. He retells their story from Abraham, whose fathers served other gods, through Egypt, the wilderness and the land, and then he puts the choice before them: “choose you this day whom ye will serve … but as for me and my house, we will serve the LORD” (Joshua 24:15, King James Version). The people answer that they will serve the LORD. Joshua warns them that this is no light promise, and they answer again. He makes a covenant with them, writes the words in a book, and sets up a great stone under an oak as a witness (Joshua 24:16–27).",
+          "Joshua dies, and Scripture gives him the title it gave Moses: “the servant of the LORD” (Joshua 24:29, King James Version). Israel serves the LORD as long as Joshua and the elders who outlived him are alive (Joshua 24:31). The covenant at Shechem is a renewal of the covenant made at Sinai, not a new covenant; see [The covenant sealed](/learn/salvation-history/sinai#the-covenant-sealed).",
+        ],
+      },
+      {
+        id: "the-cycle-of-the-judges",
+        title: "The cycle of the judges",
+        paragraphs: [
+          "A new generation grows up that does not know the LORD or what he did for Israel (Judges 2:10). Judges explains what follows as a cycle that repeats itself. Israel serves other gods; the LORD gives them into the hands of their enemies; they cry out; and “the LORD raised up judges, which delivered them out of the hand of those that spoiled them” (Judges 2:16, King James Version). The land has rest while the judge lives, and then the people turn away again, each time worse than before (Judges 2:11–19).",
+          "The judges are not mainly judges in a courtroom. They are leaders and rescuers, called by God for a crisis, usually from a single tribe. Some are hardly more than a name. Othniel, of Caleb's family, is the model judge (Judges 1:13; 3:7–11). Ehud is a left-handed Benjaminite who kills a Moabite king by a trick (Judges 3:12–30). Shamgar strikes down Philistines with an ox goad (Judges 3:31). As the book goes on, its heroes become more flawed and their stories darker, and the cycle itself begins to break down.",
+        ],
+      },
+      {
+        id: "deborah",
+        title: "Deborah, Barak and Jael",
+        paragraphs: [
+          "Deborah is a prophet who judges Israel, and people come to her for judgment as she sits under a palm tree in the hill country of Ephraim (Judges 4:4–5). She is the only judge described as settling disputes and the only one also called a prophet. She summons Barak and gives him God's command to fight Sisera, the general of the Canaanite king Jabin of Hazor. Barak will go only if she goes with him. She agrees, but tells him the honor of the victory will go to a woman (Judges 4:6–9).",
+          "Sisera's army is routed, and he flees on foot to the tent of Jael, the wife of Heber the Kenite, whose clan is at peace with Jabin. She welcomes him, gives him milk and covers him, and kills him while he sleeps (Judges 4:17–22). Judges 5 then retells the victory as a song, the Song of Deborah, which praises the tribes who came, scorns those who stayed home, and calls Jael “blessed above women” (Judges 5:24, King James Version). The song ends with Sisera's mother at her window, wondering why her son is so long in coming home (Judges 5:28–30): even in a victory song, the enemy's mother is not forgotten.",
+          "The Church remembers Deborah among the holy women who kept alive the hope of Israel's salvation and prepared for Mary (CCC 64, 489).",
+        ],
+      },
+      {
+        id: "gideon",
+        title: "Gideon",
+        paragraphs: [
+          "Midianite raiders strip the land at every harvest, and Israel hides in caves. The angel of the LORD finds Gideon threshing wheat in secret in a winepress, and greets him as a “mighty man of valour” (Judges 6:12, King James Version). Gideon protests that his clan is the weakest in Manasseh and he is the least in his family. He tears down his father's altar to Baal, and twice asks God for a sign with a fleece (Judges 6:25–40).",
+          "God then cuts Gideon's army down from thousands to three hundred, so that Israel cannot boast that it saved itself (Judges 7:2). With trumpets, jars and torches they throw the Midianite camp into panic. When the people ask Gideon to rule over them and found a dynasty, he refuses: “I will not rule over you, neither shall my son rule over you: the LORD shall rule over you” (Judges 8:23, King James Version). Yet he makes a golden ephod from the spoil, and it becomes a snare to Israel (Judges 8:27). After his death his son Abimelech murders his brothers and makes himself king, and his short reign ends in disaster (Judges 9). The question of kingship has been raised, and it will not go away.",
+        ],
+      },
+      {
+        id: "jephthah",
+        title: "Jephthah and his daughter",
+        paragraphs: [
+          "Jephthah is a fighter driven out by his half-brothers because his mother was a prostitute. When the Ammonites attack, the elders of Gilead bring him back to lead them (Judges 11:1–11). Before the battle he makes a vow: if God gives him victory, whatever comes out of his house to meet him when he returns he will offer as a burnt offering (Judges 11:30–31). He wins. The one who comes out to meet him, dancing with tambourines, is his only child, his daughter (Judges 11:34).",
+          "Jephthah tears his clothes and blames her for his grief. She tells him to keep his vow, and asks only for two months to go into the hills with her companions and mourn that she will never marry. Then he “did with her according to his vow” (Judges 11:39, King James Version). She is never named. Afterwards the young women of Israel go out four days a year to lament her (Judges 11:40).",
+          "The narrator passes no verdict, but the Law Jephthah should have known forbids offering a child to God, calling it something the LORD hates (Deuteronomy 12:31; Leviticus 18:21). The story does not present the vow or its fulfillment as right. Jewish tradition condemned it: a midrash says Jephthah could have had his vow annulled, and that he and the priest of his day both bore guilt for her blood (Leviticus Rabbah 37:4). The Church teaches that a vow is a promise to God of “a possible and better good” (CCC 2102), which a vow to kill can never be. Hebrews names Jephthah among those who acted in faith (Hebrews 11:32), but it praises the deliverance God gave through him, not this vow. What his daughter's story asks of readers is what the women of Israel did: to remember her.",
+        ],
+      },
+      {
+        id: "samson",
+        title: "Samson",
+        paragraphs: [
+          "An angel announces Samson's birth to a woman who has been unable to have children, the wife of Manoah, and tells her that the boy is to be a Nazirite from birth, never to cut his hair, and that he will begin to save Israel from the Philistines (Judges 13). The angel speaks to the woman, not to her husband, and she understands the message better than he does. The Spirit of the LORD comes upon Samson, and he has enormous strength.",
+          "Samson's story is a series of private quarrels and revenge. He marries a Philistine woman against his parents' wishes, kills a lion with his bare hands, sets the Philistines' fields on fire, and kills a thousand men with the jawbone of a donkey (Judges 14–15). He breaks his vows one by one. Finally Delilah, paid by the Philistine rulers, learns the secret of his strength, his hair is cut, and he is captured, blinded and set to grind grain in prison (Judges 16:4–21). At a feast in the temple of the god Dagon he prays for strength once more, pulls down the pillars, and dies with the Philistines inside (Judges 16:23–30).",
+          "Samson is the last of the major judges, and the most troubling. He is a man of great gifts who never seems to understand what they are for, and God still works through him. Hebrews also names him among those of faith (Hebrews 11:32); as with Jephthah, it does not praise everything he did.",
+        ],
+      },
+      {
+        id: "no-king-in-israel",
+        title: "When there was no king in Israel",
+        paragraphs: [
+          "The last chapters of Judges have no judge at all. A man named Micah makes an idol and hires a wandering Levite as his priest. The tribe of Dan, looking for land, steals both the idol and the priest, and destroys the quiet town of Laish (Judges 17–18). A refrain runs through these chapters: “In those days there was no king in Israel, but every man did that which was right in his own eyes” (Judges 17:6, King James Version).",
+          "Then comes one of the darkest stories in Scripture. A Levite and his concubine, a secondary wife, stop for the night at Gibeah in the territory of Benjamin. Men of the town surround the house. To protect himself, the Levite forces his concubine out to them, and they abuse her through the night. At dawn she falls at the door of the house, and when the Levite comes out in the morning she does not answer (Judges 19:22–28). She is never named and never speaks. The Levite summons the tribes to war by a desecration of her body (Judges 19:29–30). The war against Benjamin nearly destroys the tribe, and to provide wives for its survivors the other tribes destroy the town of Jabesh-gilead and carry off its young women, and let the men of Benjamin seize young women dancing at a festival at Shiloh (Judges 20–21). The book ends with its refrain: “In those days there was no king in Israel: every man did that which was right in his own eyes” (Judges 21:25, King James Version).",
+        ],
+        note: {
+          title: "Reading the end of Judges",
+          paragraphs: [
+            "What the text does: Judges tells these stories to show how far Israel had fallen. The refrain is the narrator's verdict: this is what happens when everyone does what is right in his own eyes. The prophet Hosea later remembers “the days of Gibeah” (Hosea 9:9, King James Version) as a byword for corruption (see also Hosea 10:9). The book points toward the need for a king, and the next era will show that kings bring their own failures.",
+            "What it does not do: nothing in these chapters is presented as right. The woman's suffering is not her fault. Many scholars note that the story tells the crime as a wrong done to her husband, and gives her neither a name nor a voice; it falls to readers to give her the attention the story withholds. The abductions at the end are not a model of anything.",
+            "What the Church teaches: rape “is always an intrinsically evil act”, a grave injury to justice and charity that can mark a person for life (CCC 2356). Every person is owed respect for their freedom and their bodily and moral integrity, and no custom of hospitality, war or honor excuses sexual violence.",
+          ],
+        },
+      },
+      {
+        id: "naomi-and-ruth",
+        title: "Naomi and Ruth",
+        paragraphs: [
+          "The book of Ruth is set “in the days when the judges ruled” (Ruth 1:1, King James Version), but its world is quieter. Famine drives Elimelech of Bethlehem, his wife Naomi and their two sons to the land of Moab, Israel's neighbor and old enemy. Elimelech dies, the sons marry Moabite women, Orpah and Ruth, and then the sons die too. Naomi is left a widow in a foreign land, without husband, sons or grandchildren, and so without anyone to support her in old age (Ruth 1:1–5).",
+          "Hearing that the famine is over, Naomi sets out for home and urges her daughters-in-law to go back to their mothers' houses, where they may marry again. Orpah, weeping, goes back. Ruth will not leave her: “whither thou goest, I will go; and where thou lodgest, I will lodge: thy people shall be my people, and thy God my God” (Ruth 1:16, King James Version). The two widows arrive in Bethlehem at the beginning of the barley harvest. Naomi tells the women of the town not to call her Naomi, “pleasant”, but Mara, “bitter”, for she went out full and the LORD has brought her back empty (Ruth 1:19–22).",
+          "Ruth is a foreigner, a widow and poor, from a people the Law kept apart from Israel (Deuteronomy 23:3). Her choice to go with Naomi is an act of loyalty that costs her everything she knew. The Hebrew word that runs through the book is hesed, steadfast love or loyal kindness, the word the Bible uses for God's own faithfulness to his covenant.",
+        ],
+      },
+      {
+        id: "gleaning",
+        title: "Gleaning in the fields",
+        paragraphs: [
+          "The Law told farmers not to harvest the edges of their fields or go back for what they dropped, but to leave it for the poor, the stranger, the widow and the orphan (Leviticus 19:9–10; Deuteronomy 24:19). Ruth goes out to glean behind the reapers, and she happens on the field of Boaz, a wealthy relative of Elimelech (Ruth 2:1–3). Boaz notices her, tells her to stay in his field, orders his young men not to touch her, and has extra grain left for her. When she asks why he is so kind to a foreigner, he answers that he has heard what she did for Naomi, and blesses her in the name of the God of Israel, “under whose wings thou art come to trust” (Ruth 2:12, King James Version).",
+          "The story notices the dangers a woman alone faced in the fields, and the protection Boaz gives her matters. The Catechism names the right to glean among the laws by which the Old Testament answers the duty to the poor (CCC 2449).",
+        ],
+      },
+      {
+        id: "the-redeemer",
+        title: "The redeemer",
+        paragraphs: [
+          "Boaz is one of the family's “redeemers” (go'el), the near relatives whose duty was to buy back family land sold in poverty and to protect relatives in need (Leviticus 25:25). At the end of the harvest Naomi sends Ruth to the threshing floor at night to ask Boaz to act. Ruth asks him to spread his cloak over her, the language of marriage, because he is a redeemer (Ruth 3:9). Boaz praises her loyalty and promises to act, but there is a nearer relative with the first right (Ruth 3).",
+          "At the town gate, before the elders, Boaz offers the nearer relative Elimelech's land. He wants it, until he hears that Ruth comes with it and that the first son will carry on the dead man's name. He gives up his right, and they seal the agreement by the exchange of a sandal (Ruth 4:1–10). Boaz marries Ruth, and she bears a son. The women of Bethlehem tell Naomi that her daughter-in-law, who loves her, is better to her than seven sons, and they name the child Obed: “he is the father of Jesse, the father of David” (Ruth 4:17, King James Version). Naomi, who came home empty, holds a grandson in her arms. The book ends with a short genealogy from Perez to David (Ruth 4:18–22).",
+        ],
+        note: {
+          title: "Reading Ruth",
+          paragraphs: [
+            "Setting and writing: the story is set in the time of the judges, but its language and customs suggest it was written much later. Some scholars date it to the time of the monarchy, and many to the period after the exile, when Ezra and Nehemiah opposed marriages with foreign women (Ezra 9–10; Nehemiah 13:23–27); some read Ruth as a quiet answer to that policy. Others see it mainly as a story about David's ancestry. The book itself does not say. Jewish tradition attributed it to Samuel (Talmud, Bava Batra 14b).",
+            "Ruth in Jewish tradition: Jews read the book of Ruth at the feast of Shavuot (Tractate Soferim 14:18). The Talmud takes Ruth's words to Naomi as the model for receiving someone who wishes to join the Jewish people: once Naomi saw that Ruth was determined, she stopped trying to dissuade her (Yevamot 47b, on Ruth 1:18). A midrash says the book contains no laws of purity or impurity and was written to teach how great is the reward of those who do acts of kindness (Ruth Rabbah 2:14).",
+            "What the book is not: it is a story about loyalty, kindness and God's quiet providence in ordinary lives. It is not a pattern for anyone's marriage or finances today.",
+          ],
+        },
+      },
+      {
+        id: "the-land-in-the-light-of-christ",
+        title: "The land and the judges in the light of Christ",
+        paragraphs: [
+          "Christians read these books in the light of Christ, but they belong first to Israel, and their meaning in their own setting comes first. What follows keeps apart what the New Testament itself says and what later Christian tradition has seen.",
+          "The name of Jesus. Joshua and Jesus are the same name, Yehoshua in Hebrew and Iesous in Greek, meaning “the LORD saves”. The King James Version even writes “Jesus” where the Greek of Hebrews refers to Joshua: “For if Jesus had given them rest, then would he not afterward have spoken of another day” (Hebrews 4:8, King James Version). Hebrews uses this to say that the rest Joshua gave in the land was not God's final rest, which still lies ahead for his people (Hebrews 3–4). That is a New Testament reading. Many Fathers went further and saw Joshua as a figure of Christ, who leads his people into the promised inheritance; that is later typology.",
+          "The women in the genealogy. Matthew's genealogy of Jesus names, among the fathers, four women: Tamar, Rahab, Ruth and “the wife of Urias” (Matthew 1:3–6). Two of them, Rahab and Ruth, belong to this era, and both are foreigners. Matthew does not explain why he names them. Many readers see in them a sign that God's plan has always reached beyond the boundaries people draw.",
+          "Faith and its failures. Hebrews remembers the fall of Jericho, Rahab, Gideon, Barak, Samson and Jephthah among those who acted in faith (Hebrews 11:30–34). The judges also show that God works through flawed people without approving their sins. The Church sees in Deborah and Ruth two of the women through whom God prepared for Mary (CCC 489).",
+          "The promised land. In these books the land is God's gift to Israel and the place where the covenant is to be lived. The New Testament speaks of Abraham's children looking for a better, heavenly country (Hebrews 11:13–16), and Christians hope for the new creation. This page tells the biblical story and what scholars say about its history. It does not address modern political questions.",
+        ],
+      },
+    ],
+    people: [
+      { name: "Joshua", section: "joshua-after-moses", line: "Moses' successor, who leads Israel into the land and renews the covenant at Shechem; “the servant of the LORD”." },
+      { name: "Rahab", section: "rahab", line: "A Canaanite woman of Jericho who hides Israel's spies, confesses Israel's God and is saved with her family; named in Matthew's genealogy." },
+      { name: "Achan", section: "jericho", line: "An Israelite who secretly takes devoted spoil from Jericho, and whose sin brings defeat at Ai." },
+      { name: "Caleb and Achsah", section: "the-land-divided", line: "The faithful scout who receives Hebron, and his daughter, who asks for springs of water and receives them." },
+      { name: "Othniel", section: "the-cycle-of-the-judges", line: "Of Caleb's family; the first judge and the model of the rest." },
+      { name: "Deborah", section: "deborah", line: "Prophet and judge, who summons Barak to war and celebrates the victory in song." },
+      { name: "Barak", section: "deborah", line: "The commander who will not go to battle without Deborah." },
+      { name: "Jael", section: "deborah", line: "The Kenite woman who kills the fleeing general Sisera in her tent." },
+      { name: "Gideon", section: "gideon", line: "A reluctant judge who defeats Midian with three hundred men, refuses to be king, and makes an ephod that becomes a snare." },
+      { name: "Jephthah", section: "jephthah", line: "An outcast who becomes Gilead's leader, and whose reckless vow costs his daughter her life." },
+      { name: "Jephthah's daughter", section: "jephthah", line: "His only child, never named, whom the young women of Israel lamented every year." },
+      { name: "Samson", section: "samson", line: "A Nazirite of great strength who breaks his vows and dies bringing down the temple of Dagon." },
+      { name: "The Levite's concubine", section: "no-king-in-israel", line: "An unnamed woman abused and killed at Gibeah, whose death leads to civil war." },
+      { name: "Naomi", section: "naomi-and-ruth", line: "A widow who loses her husband and sons in Moab and comes home “bitter”, to end the book holding a grandson." },
+      { name: "Ruth", section: "naomi-and-ruth", line: "A Moabite widow whose loyalty to Naomi brings her to Bethlehem; great-grandmother of David." },
+      { name: "Boaz", section: "the-redeemer", line: "A kinsman of Bethlehem who protects Ruth, acts as redeemer and marries her." },
+    ],
+    readings: [
+      { passage: "Joshua 1:1–9", url: bible("joshua/1"), why: "God's charge to Joshua after the death of Moses." },
+      { passage: "Joshua 2", url: bible("joshua/2"), why: "Rahab hides the spies and confesses Israel's God." },
+      { passage: "Joshua 3–4", url: bible("joshua/3"), why: "The crossing of the Jordan and the twelve stones." },
+      { passage: "Joshua 24:1–28", url: bible("joshua/24"), why: "“Choose you this day”: the covenant renewed at Shechem." },
+      { passage: "Judges 2:6–23", url: bible("judges/2"), why: "The cycle of the judges, in the book's own words." },
+      { passage: "Judges 4–5", url: bible("judges/4"), why: "Deborah, Barak and Jael, told in prose and then in song." },
+      { passage: "Judges 6:11–24; 8:22–23", url: bible("judges/6"), why: "Gideon's call, and his refusal to be king." },
+      { passage: "Ruth 1–4", url: bible("ruth/1"), why: "The whole book of Ruth: four short chapters." },
+      { passage: "Psalm 78:52–72", url: bible("psalms/78"), why: "A later psalm that retells the entry into the land, Israel's failures, and God's choice of David." },
+      { passage: "Hebrews 11:30–40", url: bible("hebrews/11"), why: "A New Testament reading: Jericho, Rahab and the judges among the witnesses of faith." },
+    ],
+    leads: {
+      nt: [
+        "Matthew's genealogy names Rahab and Ruth among the ancestors of Jesus, with Boaz, Obed and Jesse (Matthew 1:5–6).",
+        "Hebrews says the rest Joshua gave Israel was not God's final rest (Hebrews 4:8–11), and names Rahab, Gideon, Barak, Samson and Jephthah among those who acted in faith (Hebrews 11:30–32).",
+        "James gives Rahab, with Abraham, as an example of faith shown in action (James 2:25).",
+        "In Acts, Stephen and Paul retell the entry into the land and the time of the judges as part of the story that leads to Jesus (Acts 7:45; 13:19–20).",
+      ],
+      tradition: [
+        "The scarlet cord in Rahab's window as a sign of redemption through the blood of Christ (1 Clement 12).",
+        "Joshua, who bears the name of Jesus and leads his people into their inheritance, as a figure of Christ.",
+        "Deborah, Ruth and other holy women of Israel who “kept alive the hope of Israel's salvation” (CCC 64) and prepared for Mary (CCC 489).",
+        "The laws of gleaning, among the Old Testament's measures for the poor, which Jesus makes his own (CCC 2449).",
+      ],
+      jewish: [
+        "The book of Ruth is read in the synagogue at Shavuot (Tractate Soferim 14:18), and Ruth's words to Naomi are the Talmud's model for receiving someone who wishes to join the Jewish people (Yevamot 47b).",
+        "A midrash teaches that Ruth was written to show the reward of those who do acts of kindness (Ruth Rabbah 2:14).",
+        "Rabbinic tradition condemned Jephthah's vow and held that it could have been annulled (Leviticus Rabbah 37:4).",
+        "Tradition held that Joshua wrote his own book and that Samuel wrote Judges and Ruth (Talmud, Bava Batra 14b).",
+      ],
+    },
+    deeper: {
+      topics: [
+        { href: "/topic/inerrancy#hard-passages", label: "Hard passages in Scripture" },
+        { href: "/topic/how-to-read-the-bible#reading-the-old-testament", label: "Reading the Old Testament" },
+        { href: "/topic/what-is-the-bible#the-old-testament-in-its-own-right", label: "The Old Testament in its own right" },
+        { href: "/topic/who-is-mary#reading-the-old-testament-with-mary-in-view", label: "Reading the Old Testament with Mary in view" },
+        { href: "/topic/salvation-history#not-a-story-of-replacement", label: "Not a story of replacement" },
+      ],
+      lessons: ["church-and-jewish-people"],
+      resources: ["yale-rlst145-lecture-12", "bibleodyssey-mckenzie-deuteronomistic-history", "bibleodyssey-trimm-canaanites", "bibleodyssey-nigro-jericho", "bibleodyssey-steiner-kenyon", "bibleodyssey-killebrew-hazor", "bibleodyssey-kaltner-egypt", "bibleodyssey-obrien-rahab", "bibleodyssey-koosed-deborah", "bibleodyssey-frolov-song-of-deborah", "bibleodyssey-graybill-levites-concubine", "bibleodyssey-linafelt-ruth", "pbc-inspiration-truth-2014", "clement-1-corinthians", "sefaria-yevamot-47b", "sefaria-ruth-rabbah-2-14", "sefaria-vayikra-rabbah-37-4", "sefaria-bava-batra-14b", "ascension-bible-in-a-year", "bk-bergsma-pitre-ot"],
+    },
+  },
+  {
+    status: "published",
+    number: 6,
+    slug: "david-and-the-kingdom",
+    title: "David and the Kingdom",
+    short: "Saul, David and Solomon, Jerusalem and the Temple; the Psalms and Israel's wisdom.",
+    told: "1 and 2 Samuel; 1 Kings 1–11; 1 Chronicles 10–2 Chronicles 9; the Psalms",
+    when: "Scripture places Saul, David and Solomon at the beginning of Israel's monarchy. Historians place David and Solomon early in the Iron Age, but how large and how organized their kingdom was is debated. See “What history can say” below.",
+    description: "1 and 2 Samuel and 1 Kings 1–11: Hannah and Samuel, the request for a king, Saul, David and Goliath, Jonathan, David king in Jerusalem, the ark, God's promise to David (the Davidic covenant), David and Bathsheba, Nathan, Absalom, Solomon's wisdom, the Temple and its dedication, the Psalms, and the road to the divided kingdom.",
+    contentNote: "This era includes war and the killing of prisoners, the death of a man who touched the ark, a king's taking of another man's wife and his arranging of her husband's death, the death of a child, the rape of David's daughter Tamar, revenge and rebellion within a royal family, and harsh measures taken to secure a throne. They are told here without graphic detail. Scripture reports its heroes' sins plainly, without approving them, and nothing in these chapters is a model for abusing power or harming anyone.",
+    intro: [
+      "Israel has no king. The last chapters of Judges have shown where that leads, and the people ask the prophet Samuel to give them a king like the other nations. This era tells of Israel's first kings: Saul, who begins well and is rejected; David, the shepherd from Bethlehem who becomes king, takes Jerusalem and receives God's promise of a lasting house; and Solomon, who builds the Temple and is famed for his wisdom, but whose heart turns from God. It ends with the kingdom about to break in two.",
+      "These books do not idealize their kings. David is a man after God's own heart, and he also commits adultery and murder; his family is torn by rape, revenge and rebellion; Solomon's wisdom does not keep him faithful. Through it all Scripture shows God keeping his promises to people who fail him. Out of this era come Jerusalem and its Temple, much of the Book of Psalms, and the hope for a king of David's line that runs through the rest of the Bible.",
+    ],
+    sections: [
+      {
+        id: "hannah",
+        title: "Hannah",
+        paragraphs: [
+          "Elkanah has two wives, Peninnah, who has children, and Hannah, who has none and whom Peninnah taunts year after year. Elkanah loves Hannah and asks whether he is not better to her than ten sons (1 Samuel 1:1–8). At the sanctuary at Shiloh, Hannah prays in bitter distress, so silently that only her lips move, and the priest Eli takes her for a drunken woman. She tells him she has been pouring out her soul before the LORD. She vows that if God gives her a son, she will give him to the LORD for all his life (1 Samuel 1:9–18).",
+          "Her son is Samuel. When he is weaned she brings him to Shiloh and leaves him to serve the LORD with Eli (1 Samuel 1:24–28). Then she prays a song of praise to the God who turns the world upside down: he brings low and lifts up, “He raiseth up the poor out of the dust, and lifteth up the beggar from the dunghill” (1 Samuel 2:8, King James Version). The song ends by speaking of the LORD's “anointed” king (1 Samuel 2:10), before Israel has a king at all.",
+          "Hannah's song is echoed many centuries later in Mary's Magnificat (Luke 1:46–55), which sings of the same God who lifts up the lowly. Luke does not quote Hannah, but readers have long heard the echo. The Church names Hannah among the women who prepared for Mary (CCC 489), and says that Samuel must have learned from his mother how to stand before the LORD (CCC 2578). Jewish tradition draws rules of prayer from Hannah's quiet, heartfelt prayer (Talmud, Berakhot 31a).",
+        ],
+      },
+      {
+        id: "the-call-of-samuel",
+        title: "The call of Samuel",
+        paragraphs: [
+          "Eli's sons, Hophni and Phinehas, are priests at Shiloh who take for themselves the best of the people's offerings and abuse their office, and Eli does not stop them (1 Samuel 2:12–17, 22–25). In those days “the word of the LORD was precious”, that is, rare (1 Samuel 3:1, King James Version). One night the boy Samuel, sleeping in the sanctuary near the ark, hears his name called. Three times he runs to Eli, until Eli understands that it is the LORD and tells him how to answer. When the call comes again, Samuel says, “Speak; for thy servant heareth” (1 Samuel 3:10, King James Version). The message he receives is a hard one, of judgment on Eli's house, and he tells Eli everything (1 Samuel 3:11–18).",
+          "Samuel grows up, and all Israel recognizes him as a prophet (1 Samuel 3:19–21). In a war with the Philistines, Israel carries the ark into battle as if it could guarantee victory. The ark is captured, Eli's sons are killed, and Eli dies at the news (1 Samuel 4). The ark brings trouble on the Philistine towns, and they send it back (1 Samuel 5–6). Samuel calls the people to put away their foreign gods, and he judges Israel all his life, going on circuit from town to town (1 Samuel 7). He is prophet, judge and, at times, priest, the last of the judges and the one who will anoint the first kings.",
+        ],
+      },
+      {
+        id: "give-us-a-king",
+        title: "“Give us a king”",
+        paragraphs: [
+          "When Samuel is old, his sons, whom he has made judges, take bribes and pervert justice. The elders of Israel come to him and ask for a king “to judge us like all the nations” (1 Samuel 8:5, King James Version). Samuel is displeased, and the LORD tells him to listen to the people: “they have not rejected thee, but they have rejected me, that I should not reign over them” (1 Samuel 8:7, King James Version). Samuel warns them what a king will take: their sons for his army, their daughters for his household, the best of their fields, a tenth of their harvests, and their freedom. The people insist (1 Samuel 8:10–20).",
+          "Scripture is of two minds about kingship. In some passages the request is a rejection of God as Israel's true king, as Gideon had said. In others the king is God's gift and the answer to the chaos at the end of Judges. Deuteronomy allows a king, but one who does not pile up horses, wives or silver, and who reads the Law every day of his life (Deuteronomy 17:14–20). The Catechism observes that after David, Israel gave in to the temptation of becoming a kingdom like the other nations (CCC 709). The books of Samuel and Kings will measure every king by God's standard, not by his power.",
+        ],
+      },
+      {
+        id: "saul",
+        title: "Saul",
+        paragraphs: [
+          "Saul, son of Kish, from the small tribe of Benjamin, is tall and handsome. Sent to look for his father's lost donkeys, he meets Samuel, who anoints him in private (1 Samuel 9:1–10:1). Chosen by lot before the people, he is found hiding among the baggage (1 Samuel 10:17–24). He proves himself by rescuing the town of Jabesh-gilead from the Ammonites, and the people make him king at Gilgal (1 Samuel 11).",
+          "His reign goes wrong. Waiting at Gilgal for Samuel, who is late, Saul offers the sacrifice himself, and Samuel tells him his kingdom will not last (1 Samuel 13:8–14). Later, sent against the Amalekites, he spares their king and the best of the livestock. Samuel rebukes him: “to obey is better than sacrifice” (1 Samuel 15:22, King James Version). On the command against the Amalekites, see the note in the previous era, [“Devoted to destruction”](/learn/salvation-history/the-promised-land-and-the-judges#jericho). The LORD rejects Saul as king (1 Samuel 15:23–26).",
+          "Saul's last years are dark. He is tormented by an evil spirit and by jealousy of David, whom he tries more than once to kill. He has the priests of Nob put to death for helping David (1 Samuel 22:6–19). On the eve of his last battle, God no longer answers him, and he consults a medium at Endor (1 Samuel 28). Saul and three of his sons, Jonathan among them, die in battle against the Philistines on Mount Gilboa (1 Samuel 31). David, whom Saul had hunted, laments them both: “how are the mighty fallen!” (2 Samuel 1:19, King James Version).",
+        ],
+      },
+      {
+        id: "david-anointed",
+        title: "David anointed",
+        paragraphs: [
+          "God sends Samuel to Bethlehem, to the house of Jesse, to anoint a new king. Jesse's sons pass before him one by one, beginning with the tall and impressive Eliab, and each time God says no: “for man looketh on the outward appearance, but the LORD looketh on the heart” (1 Samuel 16:7, King James Version). The youngest, David, is out keeping the sheep. He is sent for, Samuel anoints him in front of his brothers, and the Spirit of the LORD comes upon him from that day on (1 Samuel 16:1–13).",
+          "David first enters Saul's service as a musician, playing the lyre to ease the king's torment (1 Samuel 16:14–23). The great-grandson of Ruth and Boaz (Ruth 4:17), the shepherd boy from Bethlehem, has begun his road to the throne.",
+        ],
+      },
+      {
+        id: "david-and-goliath",
+        title: "David and Goliath",
+        paragraphs: [
+          "The Philistines and Israel face each other across a valley, and every day the Philistine champion Goliath of Gath, a giant in heavy armor, challenges Israel to send a man to fight him. No one dares. David, bringing food to his brothers, is outraged that anyone should defy “the armies of the living God” (1 Samuel 17:26, King James Version). He refuses Saul's armor, goes out with his sling and five stones, and tells Goliath that he comes in the name of the LORD, “for the battle is the LORD's” (1 Samuel 17:47, King James Version). His first stone strikes Goliath down (1 Samuel 17:1–51).",
+          "The story is told as a lesson about trust in God, not about human strength. Scholars note that the books of Samuel contain more than one tradition here. Another passage says that a man named Elhanan killed Goliath (2 Samuel 21:19), and Chronicles, retelling it, says Elhanan killed Goliath's brother (1 Chronicles 20:5). Saul's question about whose son David is (1 Samuel 17:55–58) also sits oddly after David has already served him. The Bible's editors kept these traditions side by side without smoothing them out.",
+        ],
+      },
+      {
+        id: "david-and-jonathan",
+        title: "David and Jonathan",
+        paragraphs: [
+          "Saul's son Jonathan loves David as himself, and the two make a covenant. Jonathan gives David his own robe, armor, sword and bow (1 Samuel 18:1–4). David's victories make him a hero; the women sing that Saul has slain his thousands and David his tens of thousands, and Saul's jealousy turns to murderous hatred. Saul's daughter Michal loves David and marries him, and when Saul sends men to kill him she lets him down through a window to escape (1 Samuel 18:6–30; 19:11–17). Jonathan pleads with his father for David, warns him when the danger is certain, and the two friends part in tears (1 Samuel 19:1–7; 20).",
+          "David becomes an outlaw, gathering a band of the distressed and indebted. Twice he has Saul in his power, once in a cave and once asleep in his camp, and twice he refuses to harm “the LORD's anointed” (1 Samuel 24:6; 26:9–11, King James Version). A wise woman, Abigail, rides out to meet him and talks him out of taking revenge on her foolish husband, and David blesses her for keeping him from bloodshed (1 Samuel 25:23–35). At one point he even serves a Philistine king (1 Samuel 27). When Saul and Jonathan die, David laments them in a song (2 Samuel 1:17–27), and later, as king, he cares for Jonathan's disabled son Mephibosheth, who eats at the king's table for Jonathan's sake (2 Samuel 9).",
+        ],
+      },
+      {
+        id: "king-in-jerusalem",
+        title: "King in Hebron and Jerusalem",
+        paragraphs: [
+          "After Saul's death the men of Judah anoint David king at Hebron, while Saul's son Ish-bosheth rules the northern tribes. A long war follows between the house of Saul and the house of David, full of betrayal and murder that David publicly condemns (2 Samuel 2–4). In the end all the tribes come to Hebron, make a covenant with David, and anoint him king over all Israel (2 Samuel 5:1–3).",
+          "David then takes Jerusalem, a city the tribes had never conquered, from the Jebusites. He makes the stronghold of Zion his home and calls it the city of David (2 Samuel 5:6–10). Jerusalem lay on the border between Judah and the northern tribes, and no tribe had ever held it. From now on it is the center of Israel's story.",
+        ],
+        note: {
+          title: "What history can say",
+          paragraphs: [
+            "What Scripture narrates: Samuel and Kings tell of a united kingdom under Saul, David and Solomon, ruled from Jerusalem, which then divides into Israel in the north and Judah in the south. Chronicles, written later, retells the story of David and Solomon using Samuel and Kings as its main source and leaving out much of David's sin and his family's troubles.",
+            "Outside the Bible: no inscription from the time of David or Solomon names either king. In 1993 and 1995 pieces of an Aramaic inscription were found at Tel Dan in northern Israel, from the ninth century BC, most likely set up by Hazael, king of Damascus. It boasts of victory over a king of Israel and a king of “the house of David”. A few scholars have proposed other readings, but most read “house of David”, the name by which Judah's ruling dynasty was known. The stele is evidence that in the ninth century BC a dynasty bearing David's name ruled in Judah. It is not evidence for the particular events of his life.",
+            "Jerusalem: Jerusalem has been lived in for thousands of years, and excavation there is difficult. On the ridge called the City of David a large stepped stone structure survives that may have supported a palace or citadel, but its date and purpose are still debated. Some archaeologists claim to have found remains of David's palace; many others doubt that interpretation. The evidence for a large city becomes clear only from the eighth century BC.",
+            "How large was the kingdom: scholars disagree. Some date impressive gates and buildings at Hazor, Megiddo and Gezer to Solomon's time and see in them a strong central government. Others, following a lower chronology for the Iron Age argued by Israel Finkelstein and others, date those buildings about a century later, and picture David and Solomon as rulers of a small kingdom in the hill country. Scripture's description of Solomon ruling from the Euphrates to Egypt (1 Kings 4:21) is widely read as an ideal, not a map. Many historians think there were real kings behind the stories of David and Solomon, though some doubt it, and how large their kingdom was remains disputed.",
+            "How the books took shape: Samuel and Kings belong to the history shaped by Deuteronomy (see the note in the previous era), drawing on older sources that Kings sometimes names, such as “the book of the acts of Solomon” (1 Kings 11:41, King James Version). Chronicles was written later still, after the exile. As with the earlier eras, Catholic faith does not depend on any one reconstruction of this history.",
+          ],
+        },
+      },
+      {
+        id: "the-ark-comes-to-jerusalem",
+        title: "The ark comes to Jerusalem",
+        paragraphs: [
+          "David brings the ark of the covenant up to Jerusalem. On the way, when the oxen stumble, a man named Uzzah reaches out to steady the ark and dies on the spot (2 Samuel 6:1–7). Readers have long been troubled by this story. Chronicles explains that the ark had not been carried by the Levites, as the Law required (1 Chronicles 15:13–15). David, angry and afraid, leaves the ark at the house of Obed-edom, and the LORD blesses that household (2 Samuel 6:8–11).",
+          "Three months later David brings the ark into the city with shouting and trumpets, and “David danced before the LORD with all his might” (2 Samuel 6:14, King James Version), wearing a priest's linen garment. Michal, watching from a window, despises him for dancing before the servant girls, and he answers that he will make himself still lower before the LORD (2 Samuel 6:12–23). The ark is set in a tent, and David offers sacrifices and blesses the people. Chronicles adds that David appointed Levites to sing and give thanks before the ark (1 Chronicles 15–16). With the ark in Jerusalem, the city of the king becomes the city of God's presence.",
+        ],
+      },
+      {
+        id: "the-promise-to-david",
+        title: "God's promise to David",
+        paragraphs: [
+          "Settled in his palace of cedar, David is troubled that the ark of God lives in a tent, and he tells the prophet Nathan that he will build God a house. That night God sends Nathan back with a different message. God has never asked for a house. He took David from following the sheep to be ruler of his people, and now he makes a promise: David will not build God a house; God will build David a house, a dynasty (2 Samuel 7:1–11). David's son will build a house for God's name, and God will establish his throne for ever: “I will be his father, and he shall be my son.” If he does wrong, God will discipline him “with the rod of men”, but he will not take his steadfast love from him, as he took it from Saul (2 Samuel 7:12–15, King James Version). “And thine house and thy kingdom shall be established for ever before thee: thy throne shall be established for ever” (2 Samuel 7:16, King James Version).",
+          "David goes in and sits before the LORD and prays: “Who am I, O Lord GOD? and what is my house, that thou hast brought me hitherto?” (2 Samuel 7:18, King James Version). The Catechism sees in David the king who prays for his people and in their name, and whose prayer is a faithful trust in God's promise (CCC 2579).",
+          "In its first setting, the promise concerns David's son Solomon, who will build the Temple, and the kings of Judah after him. In that setting it makes the king God's son by adoption and calling, not by nature, and it binds God to David's line for ever, even when its kings fail.",
+        ],
+        note: {
+          title: "A covenant with David",
+          paragraphs: [
+            "The word itself: 2 Samuel 7 does not use the word “covenant”. Other passages do. David's last words say that God “hath made with me an everlasting covenant” (2 Samuel 23:5, King James Version), and Psalm 89 has God say, “I have made a covenant with my chosen, I have sworn unto David my servant” (Psalm 89:3, King James Version). Psalm 132 recalls God's oath to David and adds a condition for his sons: “If thy children will keep my covenant” (Psalm 132:12, King James Version).",
+            "With the earlier covenants: God had promised Abraham that kings would come from him (Genesis 17:6). The covenant of Sinai remains the covenant of the whole people, and the king is to live under its Law (Deuteronomy 17:18–20); the promise to David does not set Sinai aside. Many Christian writers count the covenants with Noah, Abraham, Moses and David as stages in one story, and this site's covenant thread follows them. Such schemes are helpful frameworks, not Church doctrine; see [the covenant thread](/learn/salvation-history#covenants).",
+            "When the promise seemed to fail: Psalm 89 praises God's oath to David at length, and then laments that God seems to have broken it, for the king has been defeated and his crown thrown down (Psalm 89:38–51). After the kingdom fell, the prophets spoke of a future shoot from the stump of Jesse, a righteous branch for David, and a shepherd like David over God's people (Isaiah 11:1; Jeremiah 23:5; Ezekiel 34:23–24). That hope belongs to the eras that follow.",
+          ],
+        },
+      },
+      {
+        id: "davids-wars",
+        title: "David's wars",
+        paragraphs: [
+          "2 Samuel 8 sums up David's wars. He defeats the Philistines, Moab, the Aramean kingdoms and Edom, and the text says that “the LORD preserved David whithersoever he went” (2 Samuel 8:6, King James Version). It also records harsh treatment of prisoners, in which David has two thirds of the defeated Moabites put to death (2 Samuel 8:2). Scripture does not hide this. Chronicles later says that David was not allowed to build the Temple because he had shed much blood (1 Chronicles 22:8). The same chapter says that David “executed judgment and justice unto all his people” (2 Samuel 8:15, King James Version), the ideal of a king.",
+        ],
+      },
+      {
+        id: "david-and-bathsheba",
+        title: "David, Bathsheba and Uriah",
+        paragraphs: [
+          "At the turn of the year, the time when kings go out to war, David sends his army out and stays in Jerusalem. One evening, walking on the roof of the palace, he sees a woman bathing. He asks who she is and is told that she is Bathsheba, the wife of Uriah the Hittite, one of his own soldiers, who is away at the war. “David sent messengers, and took her” (2 Samuel 11:4, King James Version). She becomes pregnant and sends word to the king (2 Samuel 11:1–5).",
+          "David tries to cover it up. He brings Uriah home from the front and urges him to go down to his house. Uriah refuses to go home while the ark and the army are camped in the open field, and even when David makes him drunk he does not go (2 Samuel 11:6–13). So David sends Uriah back to the army carrying a letter to the commander, Joab, ordering him to put Uriah in the fiercest fighting and draw back from him. Uriah is killed, and other soldiers with him (2 Samuel 11:14–25). When Bathsheba hears that her husband is dead, she mourns for him. Then David brings her into his house, she becomes his wife, and she bears him a son. “But the thing that David had done displeased the LORD” (2 Samuel 11:27, King James Version).",
+        ],
+        note: {
+          title: "Reading this story with care",
+          paragraphs: [
+            "What the text says: every decision in the story is David's. He stays home, he looks, he asks, he sends, he takes, he plots, he kills. Bathsheba is summoned by the king; apart from sending word that she is pregnant, she is never shown choosing anything. The narrator's verdict falls on David alone, Nathan's accusation and the judgment are spoken to David (2 Samuel 12:7–12), and in Nathan's parable the one taken is a poor man's lamb. Uriah, a foreigner, is loyal to the end, and his integrity puts the king to shame.",
+            "What it does not say: the text does not tell us what Bathsheba thought or felt, or whether she could have refused. Many later readers and artists portrayed her as a temptress, but nothing in the text supports blaming her. Many scholars today read the episode as an abuse of royal power over a woman who could not refuse a king, and some call it rape; others think the text leaves this unclear (see Hilary Lipka's article, below). On any reading, Scripture places the responsibility on David.",
+            "What the Church teaches: those who hold authority are to exercise it as a service, and no one may command what is contrary to the dignity of persons (CCC 2235). The Catechism uses Nathan's parable to show where envy can lead (CCC 2538).",
+          ],
+        },
+      },
+      {
+        id: "nathan",
+        title: "Nathan and David's repentance",
+        paragraphs: [
+          "God sends Nathan to David with a story about a rich man who, rather than take one of his own flocks, takes a poor man's only lamb, which was like a daughter to him, to feed a guest. David is furious and declares that the man deserves to die. Nathan tells him that he is that man (2 Samuel 12:1–7). Nathan names what David did and announces its consequences: the sword will never depart from his house, and trouble will rise against him from within his own family (2 Samuel 12:9–12). David confesses that he has sinned against the LORD, and Nathan tells him that the LORD has put away his sin (2 Samuel 12:13). On what this scene shows about sin and confession, see [David and Nathan](/topic/what-is-sin#david-and-nathan) and, on confession, [David and Nathan](/topic/confession#david-and-nathan).",
+          "The child born to Bathsheba falls ill and dies, and the text presents this as a consequence of David's sin (2 Samuel 12:14–23). Readers have long been troubled that a child bears it. David fasts and lies on the ground while the child is sick; when the child dies, he gets up, worships and eats, saying that he will go to the child, but the child will not return to him. He comforts Bathsheba, and she bears another son, Solomon, whom the LORD loves and whom Nathan names Jedidiah, “beloved of the LORD” (2 Samuel 12:24–25).",
+          "David's repentance is real, and so is God's forgiveness. Neither undoes what was done: Uriah is still dead, and the consequences Nathan foretold unfold in David's family. Scripture does not suggest that forgiveness cancels a person's responsibility for harm done, or that those who were harmed owe anything to the one who harmed them. Psalm 51, whose heading links it with this moment, has become one of the great prayers of repentance: “Create in me a clean heart, O God; and renew a right spirit within me” (Psalm 51:10, King James Version).",
+        ],
+      },
+      {
+        id: "absalom",
+        title: "Absalom and a divided house",
+        paragraphs: [
+          "Nathan's words come true. David's eldest son, Amnon, tricks his half-sister Tamar into his room and rapes her, then throws her out. She tears her royal robe and lives desolate in the house of her brother Absalom. David is very angry, but he does nothing (2 Samuel 13:1–22). Two years later Absalom has Amnon killed and flees (2 Samuel 13:23–39). Tamar's suffering is not her fault, and the story shows how a father's failure to act left her without justice.",
+          "After years in exile, Absalom returns, wins the hearts of the people, and rebels. David flees Jerusalem, going up the Mount of Olives weeping, barefoot and with his head covered (2 Samuel 15:30). Absalom takes possession of his father's city and of the concubines David left behind, as Nathan had foretold (2 Samuel 16:21–22; 12:11). In the battle that follows, Absalom is caught by his head in an oak tree, and Joab kills him against David's express order. David's grief is famous: “O my son Absalom, my son, my son Absalom! would God I had died for thee, O Absalom, my son, my son!” (2 Samuel 18:33, King James Version).",
+          "David returns to Jerusalem a diminished king. At the end of his life he buys a threshing floor from Araunah the Jebusite to build an altar (2 Samuel 24:18–25), the place where, according to Chronicles, the Temple would stand (2 Chronicles 3:1). Among his last words he is called “the sweet psalmist of Israel” (2 Samuel 23:1, King James Version).",
+        ],
+      },
+      {
+        id: "solomon-becomes-king",
+        title: "Solomon becomes king",
+        paragraphs: [
+          "David is old, and his son Adonijah, now the eldest, has himself proclaimed king. Nathan and Bathsheba go to David and remind him that he had sworn that Solomon would reign after him. David has Solomon anointed by the priest Zadok and the prophet Nathan, and the people rejoice (1 Kings 1). Before he dies, David charges Solomon to keep God's law so that the promise may stand (1 Kings 2:1–4).",
+          "Solomon secures his throne harshly. When Adonijah asks Bathsheba to request for him David's young attendant Abishag as a wife, the king rises to meet his mother, bows to her, and “caused a seat to be set for the king's mother; and she sat on his right hand” (1 Kings 2:19, King James Version). Then he refuses her request and has Adonijah killed. He banishes the priest Abiathar and has Joab and Shimei put to death (1 Kings 2:13–46). The kingdom is established in his hand, but at a price the text does not hide.",
+        ],
+        note: {
+          title: "The king's mother",
+          paragraphs: [
+            "In the kingdom of Judah the king's mother held an honored place. The books of Kings name the mother of almost every king of Judah when his reign begins, and the Hebrew title gebirah, “great lady”, is used of a queen mother (1 Kings 15:13; Jeremiah 13:18). A queen mother could also lose that place, as 1 Kings 15:13 shows.",
+            "Catholics read Mary's queenship in the light of this office, since she is the mother of the king of David's line. That is later typology, not something the New Testament states. On what it shows and what it does not, see [The queen mother, and its limits](/topic/why-honor-mary#the-queen-mother-and-its-limits). Not every institution of Israel's monarchy foreshadows something in the Church. The royal steward of Isaiah 22, often discussed in connection with St. Peter, belongs to a later era.",
+          ],
+        },
+      },
+      {
+        id: "solomons-wisdom",
+        title: "Solomon asks for wisdom",
+        paragraphs: [
+          "At the high place of Gibeon, God appears to Solomon in a dream and tells him to ask for whatever he wants. Solomon calls himself a little child who does not know how to lead, and asks for “an understanding heart to judge thy people, that I may discern between good and bad” (1 Kings 3:9, King James Version). God is pleased that he has not asked for long life, riches or the death of his enemies, and gives him wisdom, and riches and honor besides (1 Kings 3:5–14).",
+          "The first test is a case no witness can settle. Two women who share a house each claim the same baby. Solomon calls for a sword and orders the child divided between them; the real mother begs him to give the baby to the other woman rather than let it die, and Solomon gives it to her (1 Kings 3:16–28). The people see that the wisdom of God is in him to do justice. Scripture says that his wisdom surpassed that of all the East and of Egypt, that he spoke three thousand proverbs, and that people came from all nations to hear him, among them the queen of Sheba (1 Kings 4:29–34; 10:1–13).",
+          "In the Bible, wisdom is more than cleverness. It is the art of living well before God, and it begins with reverence for him: “The fear of the LORD is the beginning of knowledge” (Proverbs 1:7, King James Version). Solomon's story also shows its limits, for the wisest of kings did not stay faithful.",
+        ],
+        note: {
+          title: "Solomon and the wisdom books",
+          paragraphs: [
+            "Tradition: several books are linked with Solomon. Proverbs opens with “The proverbs of Solomon” (Proverbs 1:1, King James Version), but it also contains collections copied by the men of King Hezekiah (Proverbs 25:1) and sayings of Agur and of King Lemuel's mother (Proverbs 30–31). Ecclesiastes speaks as “the son of David, king in Jerusalem” (Ecclesiastes 1:1, King James Version), and the Song of Songs is headed as Solomon's. The Book of Wisdom, written in Greek and part of the Catholic Old Testament, speaks in Solomon's voice and retells his prayer for wisdom (Wisdom 9). Sirach names its own author, Jesus son of Sirach, and praises David and Solomon (Sirach 47; 50:27).",
+            "History: most scholars think these books took shape long after Solomon, gathering wisdom from many generations, and that Ecclesiastes and Wisdom are among the latest books of the Old Testament, the Book of Wisdom probably written in Greek in the last century or two before Christ. They read the link with Solomon as a way of placing the books in the tradition of Israel's wisest king. The Talmud itself says that Hezekiah and his colleagues wrote Proverbs, the Song of Songs and Ecclesiastes (Bava Batra 15a). The Church has not defined who wrote these books. Each of them deserves its own introduction, which is beyond this page.",
+          ],
+        },
+      },
+      {
+        id: "the-temple",
+        title: "The Temple",
+        paragraphs: [
+          "Solomon builds the house that David had wanted to build. Hiram, king of Tyre, sends cedar and cypress and skilled workers, and Solomon raises a great levy of labor from Israel (1 Kings 5). The Temple takes seven years to build (1 Kings 6:38). It has a porch, a large main hall, and an inner sanctuary, the Holy of Holies, where two great cherubs of olive wood covered in gold spread their wings (1 Kings 6). Two bronze pillars stand at the entrance (1 Kings 7:15–22). In the main hall stands the table for the bread of the Presence (1 Kings 7:48).",
+          "When the Temple is finished, the priests bring the ark into the Holy of Holies, together with the tent of meeting and its vessels, so that the Temple takes up the Tabernacle's role as God's dwelling among his people. A cloud fills the house, and the priests cannot stand to minister, “for the glory of the LORD had filled the house of the LORD” (1 Kings 8:11, King James Version), as the cloud once filled the Tabernacle in the wilderness. See [The Tabernacle](/learn/salvation-history/sinai#the-tabernacle).",
+        ],
+        note: {
+          title: "What history can say about the Temple",
+          paragraphs: [
+            "What is known: no trace of Solomon's Temple has been found. It stood on the Temple Mount, where excavation is not permitted because the site is holy to Jews and Muslims. What we know of it comes from the Bible's descriptions (1 Kings 6–7; 2 Chronicles 3–4).",
+            "What comparison shows: temples from the Iron Age found to the north of Israel, such as those at 'Ain Dara and Tell Tayinat, have a similar three-part plan, and this fits the Bible's account of craftsmen from Tyre (see Dan Pioske's article, below). Such parallels show that the description fits its world. They do not verify the biblical account in its details.",
+            "What lies ahead: the destruction of this Temple, the building of a second one and its later history belong to the eras that follow.",
+          ],
+        },
+      },
+      {
+        id: "solomons-prayer",
+        title: "Solomon's prayer",
+        paragraphs: [
+          "At the dedication, during the feast of Tabernacles, Solomon stands before the altar with his hands spread toward heaven and prays (1 Kings 8:22–53). He thanks God for keeping his promise to David. He knows that no building can hold God: “behold, the heaven and heaven of heavens cannot contain thee; how much less this house that I have builded?” (1 Kings 8:27, King James Version). He asks God to hear the prayers made toward this place, from Israel and from the foreigner who comes from a far country, and to forgive: in times of sin, drought, famine, sickness, war and even exile, when the people turn back to him (1 Kings 8:28–53).",
+          "The Catechism sees in this prayer a model of prayer that relies on God's promise and asks forgiveness for the king, the people and generations to come (CCC 2580). The Temple was to be Israel's school of prayer, with its pilgrimages, feasts and sacrifices (CCC 2581). Three times a year Israel's men were to appear before the LORD (Deuteronomy 16:16), and pilgrims going up to Jerusalem sang the Songs of Ascents (Psalms 120–134): “I was glad when they said unto me, Let us go into the house of the LORD” (Psalm 122:1, King James Version). Priests of the line of Zadok served at the altar, and Levites sang and kept the house.",
+          "Solomon's prayer shaped Jewish prayer long after the Temple. The Talmud draws from it the rule that Jews everywhere turn toward the land of Israel, Jerusalem and the Temple when they pray (Berakhot 30a), and Jews still pray facing Jerusalem. On how the Temple's sacrifices and its bread of the Presence were later read by Christians, see the last section of this era.",
+        ],
+      },
+      {
+        id: "the-psalms",
+        title: "The Psalms",
+        paragraphs: [
+          "David is remembered as a musician and singer, and the Book of Psalms is the great prayer book of Israel. Its 150 psalms give words to every kind of prayer. There are hymns of praise (Psalm 103; 150) and songs of thanksgiving (Psalm 30). There are laments, in which the one praying cries out to God from pain, fear or abandonment (Psalm 13; 22), and psalms of repentance (Psalm 51). There are psalms of trust: “The LORD is my shepherd; I shall not want” (Psalm 23:1, King James Version). There are royal psalms that pray for the king of David's line (Psalm 2; 72; 89; 110; 132), songs of pilgrimage (Psalms 120–134), and psalms of worship in the Temple (Psalm 95; 100). The Catechism describes them as both personal and communal, recalling God's deeds in the past and looking to the future, and they were gathered gradually into five books (CCC 2585–2588).",
+          "The Psalms are still at the heart of Jewish prayer. The Talmud praises whoever recites Psalm 145 three times a day (Berakhot 4b), and it is said in the daily prayers. Jesus prayed the Psalms, even on the cross (Mark 15:34; Luke 23:46), and the Church prays them every day in the Liturgy of the Hours and at every Mass. The Catechism calls them, prayed and fulfilled in Christ, “an essential and permanent element of the prayer of the Church” (CCC 2597). See [Praying the Psalms](/prayer/scripture#psalms), [The Liturgy of the Hours](/prayer/liturgy-of-the-hours), [The responsorial psalm](/topic/mass-responsorial-psalm), and, on praying in suffering, [The prayer of lament](/topic/problem-of-evil#the-prayer-of-lament).",
+        ],
+        note: {
+          title: "David and the Psalter",
+          paragraphs: [
+            "The headings: 73 of the 150 psalms are headed “of David” in Hebrew, a phrase that can mean by David, for David or belonging to David. A few headings link a psalm with a moment in his life, such as Psalm 51 with Nathan's visit and Psalm 3 with his flight from Absalom. Other psalms are headed with the names of Asaph, the sons of Korah, Solomon or Moses (for example Psalms 50; 42; 72; 90), and many have no heading at all.",
+            "Tradition: the Talmud says that David compiled the Book of Psalms with the help of ten elders, including psalms by Abraham, Moses and others (Bava Batra 14b). St. Augustine thought David had written all 150, though he knew others in his day held that only those headed with his name were David's (City of God 17.14).",
+            "History: many scholars think the headings were added later, and that the psalms were written over several centuries, some of them during or after the exile (Psalm 137 remembers weeping by the rivers of Babylon). Some may go back to the time of the monarchy. The Catechism speaks of the Psalter as growing from the time of David to the coming of the Messiah (CCC 2585). Catholic faith does not depend on any one view of who wrote each psalm; David stands at the head of the tradition of Israel's prayer.",
+          ],
+        },
+      },
+      {
+        id: "solomons-failures",
+        title: "Solomon's failures and a kingdom divided",
+        paragraphs: [
+          "Solomon grows rich beyond measure. He trades in horses and chariots from Egypt and gathers gold and silver until silver is as common in Jerusalem as stones (1 Kings 10:14–29), the very things Deuteronomy told the king not to multiply (Deuteronomy 17:16–17). He marries many foreign wives, among them Pharaoh's daughter, and in his old age “his wives turned away his heart after other gods” (1 Kings 11:4, King James Version). He builds shrines for Chemosh, the god of Moab, and Molech, the god of the Ammonites (1 Kings 11:1–8).",
+          "God tells Solomon that the kingdom will be torn from his son, except for one tribe, for the sake of David and of Jerusalem (1 Kings 11:9–13). Enemies rise against him. The prophet Ahijah tears his new cloak into twelve pieces and gives ten of them to Jeroboam, one of Solomon's officials, as a sign that he will rule ten tribes, and Solomon seeks to kill him (1 Kings 11:26–40). The burden of Solomon's building projects falls heavily on the people (1 Kings 5:13–14; 12:4). Solomon dies after reigning forty years (1 Kings 11:42), and the kingdom is about to split in two. That is the story of the next era.",
+        ],
+      },
+      {
+        id: "the-kingdom-in-the-light-of-christ",
+        title: "The kingdom in the light of Christ",
+        paragraphs: [
+          "The promise to David first concerned Solomon and the kings of Judah, and Israel's psalms and prophets kept hoping in it when the kingdom failed. Christians believe the promise finds its fullness in Jesus, without taking that history away from Israel. In Jesus' time Jewish hopes took many forms: some looked for a king of David's line, as in the Psalms of Solomon, while others looked for other figures, or for God himself to act. Jesus accepted the title Messiah with some reserve, because many understood it in too political a sense (CCC 439). On the hope and its fulfillment, see [What Israel hoped for](/topic/who-is-jesus#what-israel-hoped-for).",
+          "What the New Testament says. Matthew opens with “the son of David” (Matthew 1:1, King James Version), and his genealogy names Uriah's wife as “her that had been the wife of Urias” (Matthew 1:6, King James Version), keeping David's sin in view. Gabriel tells Mary that “the Lord God shall give unto him the throne of his father David” (Luke 1:32, King James Version), and Jesus is born in Bethlehem, the city of David (Luke 2:4–11; Micah 5:2). At Pentecost, Peter says that David, as a prophet, knew that God had sworn to seat one of his descendants on his throne, and proclaims the risen Jesus as that king (Acts 2:29–36). Paul calls Jesus descended from David according to the flesh and Son of God in power (Romans 1:3–4). Hebrews applies to Christ the words of Psalm 2 and of the promise to David, “I will be to him a Father, and he shall be to me a Son” (Hebrews 1:5, King James Version). Revelation calls him “the Root of David” (Revelation 5:5, King James Version) and has Jesus say, “I am the root and the offspring of David” (Revelation 22:16, King James Version). See [Psalm 110 in its setting](/topic/ascension#psalm-110-in-its-setting) and [Psalm 22](/topic/why-did-jesus-die#psalm-22).",
+          "A different kind of kingship. Jesus proclaims that the kingdom of God is at hand (Mark 1:15; CCC 541). He enters Jerusalem, the city of his father David, not by force but in humility (CCC 559), and tells Pilate, “My kingdom is not of this world” (John 18:36, King James Version). He says that someone greater than Solomon is here (Matthew 12:42) and speaks of the temple of his body (John 2:19–21). The Catechism says that Jesus presented himself as God's definitive dwelling place among men (CCC 586), and that the risen Christ is “Lord of the cosmos and of history” (CCC 668). The Church is not simply the Kingdom; see [The Church and the Kingdom](/topic/what-is-the-church#the-church-and-the-kingdom).",
+          "Later Christian readings. St. Augustine argued that God's promises to David were not fulfilled in Solomon but most fully in Christ, and read Hannah's song as a prophecy of the Church (City of God 17.4; 17.8). Christian tradition has seen in the Temple's bread of the Presence and in Israel's sacrifices of thanksgiving a preparation for the Eucharist; see [The bread of the Presence](/topic/mass-in-scripture#the-bread-of-the-presence) and [The thanksgiving sacrifice](/topic/mass-in-scripture#thanksgiving-sacrifice). Luke's account of the Visitation echoes the ark's journey to Jerusalem, and the Church reads Mary as the ark of the covenant; see the last section of [Sinai](/learn/salvation-history/sinai#sinai-in-the-light-of-christ). These are readings from Christian tradition. They show how the Church contemplates Christ, Mary and the sacraments, and they do not erase what these texts meant in Israel.",
+        ],
+      },
+    ],
+    people: [
+      { name: "Hannah", section: "hannah", line: "A woman who prays for a child at Shiloh, gives her son Samuel to God, and sings of the God who lifts up the lowly." },
+      { name: "Eli", section: "the-call-of-samuel", line: "The aged priest of Shiloh who teaches Samuel to listen, but does not restrain his corrupt sons." },
+      { name: "Samuel", section: "the-call-of-samuel", line: "Prophet and last of the judges, who anoints Israel's first two kings." },
+      { name: "Saul", section: "saul", line: "Israel's first king, chosen and anointed, then rejected; he dies in battle on Mount Gilboa." },
+      { name: "Jonathan", section: "david-and-jonathan", line: "Saul's son, who makes a covenant with David and stays loyal to him against his father." },
+      { name: "Michal", section: "david-and-jonathan", line: "Saul's daughter and David's wife, who saves his life and later despises him for dancing before the ark." },
+      { name: "Abigail", section: "david-and-jonathan", line: "A wise woman who keeps David from taking bloody revenge, and later becomes his wife." },
+      { name: "David", section: "david-anointed", line: "Shepherd, musician, warrior and king, who receives God's promise of a lasting house, sins gravely and repents." },
+      { name: "Goliath", section: "david-and-goliath", line: "The Philistine champion of Gath whom David strikes down with a sling." },
+      { name: "Bathsheba", section: "david-and-bathsheba", line: "Uriah's wife, taken by David; mother of Solomon, who secures his succession and sits at the king's right hand." },
+      { name: "Uriah the Hittite", section: "david-and-bathsheba", line: "A loyal soldier whose death David arranges to hide his own sin." },
+      { name: "Nathan", section: "nathan", line: "The prophet who brings God's promise to David and later confronts him with his sin." },
+      { name: "Tamar", section: "absalom", line: "David's daughter, raped by her half-brother Amnon and left without justice by her father." },
+      { name: "Absalom", section: "absalom", line: "David's son, who avenges Tamar, rebels against his father and dies in the war, mourned by David." },
+      { name: "Joab", section: "absalom", line: "David's ruthless commander, who carries out the order to have Uriah killed and kills Absalom against David's command." },
+      { name: "Solomon", section: "solomons-wisdom", line: "David's son, who asks for wisdom, builds the Temple, and whose heart is turned to other gods." },
+      { name: "Hiram of Tyre", section: "the-temple", line: "The Phoenician king who supplies cedar and craftsmen for the Temple." },
+      { name: "Jeroboam", section: "solomons-failures", line: "One of Solomon's officials, to whom the prophet Ahijah promises ten tribes." },
+    ],
+    readings: [
+      { passage: "1 Samuel 1:1–2:10", url: bible("1samuel/1"), why: "Hannah's prayer, Samuel's birth and Hannah's song." },
+      { passage: "1 Samuel 3", url: bible("1samuel/3"), why: "The call of Samuel." },
+      { passage: "1 Samuel 8", url: bible("1samuel/8"), why: "Israel asks for a king, and Samuel's warning." },
+      { passage: "1 Samuel 16:1–13", url: bible("1samuel/16"), why: "David anointed: God looks on the heart." },
+      { passage: "2 Samuel 7", url: bible("2samuel/7"), why: "God's promise to David, and David's prayer." },
+      { passage: "2 Samuel 11:1–12:25", url: bible("2samuel/11"), why: "David, Bathsheba and Uriah; Nathan; David's repentance." },
+      { passage: "Psalm 51", url: bible("psalms/51"), why: "The great psalm of repentance, linked by its heading with Nathan's visit." },
+      { passage: "1 Kings 3:3–28", url: bible("1kings/3"), why: "Solomon asks for wisdom, and judges between two mothers." },
+      { passage: "1 Kings 8:22–61", url: bible("1kings/8"), why: "Solomon's prayer at the dedication of the Temple." },
+      { passage: "Psalm 89:1–37", url: bible("psalms/89"), why: "The covenant with David, sung as a psalm." },
+      { passage: "Psalm 23", url: bible("psalms/23"), why: "A psalm of trust: the LORD is my shepherd." },
+      { passage: "Proverbs 1:1–7", url: bible("proverbs/1"), why: "The opening of Proverbs, a later collection linked with Solomon's name." },
+      { passage: "Ecclesiastes 1:1–11", url: bible("ecclesiastes/1"), why: "A later wisdom book that speaks as “the son of David”." },
+      { passage: "Wisdom 9", url: bible("wisdom/9"), why: "A later book's prayer for wisdom, in Solomon's voice." },
+      { passage: "Sirach 47:1–22", url: bible("sirach/47"), why: "A later book's praise of David and Solomon, written by Jesus son of Sirach." },
+      { passage: "Luke 1:26–33", url: bible("luke/1"), why: "A New Testament reading: Gabriel promises Mary a son who will have the throne of David." },
+    ],
+    leads: {
+      nt: [
+        "Jesus is “the son of David” (Matthew 1:1, King James Version); Matthew's genealogy runs through David and Solomon and names Uriah's wife (Matthew 1:6).",
+        "Gabriel promises that God will give Jesus “the throne of his father David” (Luke 1:32–33, King James Version), and Jesus is born in Bethlehem, the city of David (Luke 2:4–11).",
+        "Peter proclaims the risen Jesus as the descendant God swore to set on David's throne (Acts 2:29–36), and Paul calls him descended from David according to the flesh (Romans 1:3–4).",
+        "Hebrews applies Psalm 2 and the promise to David to Christ (Hebrews 1:5), and Revelation calls him the Root of David (Revelation 5:5; 22:16).",
+        "Jesus reads Psalm 110 as David speaking of one greater than himself (Mark 12:35–37), prays Psalm 22 on the cross (Mark 15:34), and says that someone greater than Solomon is here (Matthew 12:42).",
+      ],
+      tradition: [
+        "God's promises to David fulfilled not in Solomon but most fully in Christ, and Hannah's song as a prophecy of the Church (St. Augustine, City of God 17.4; 17.8).",
+        "David as the king who prays for his people, “the first prophet of Jewish and Christian prayer” (CCC 2579), and the Psalms, prayed and fulfilled in Christ, as “an essential and permanent element of the prayer of the Church” (CCC 2597).",
+        "Mary's queenship read in the light of the Davidic queen mother: a typological reading, not an identity (see the note on the king's mother).",
+        "Jesus as God's definitive dwelling place among men (CCC 586), and the Temple's bread of the Presence and sacrifices of thanksgiving as a preparation for the Eucharist.",
+        "Christ the King: “Lord of the cosmos and of history” (CCC 668), whose kingdom the Church serves as its seed and beginning (CCC 541).",
+      ],
+      jewish: [
+        "Rules of prayer drawn from Hannah's prayer and Solomon's (Talmud, Berakhot 31a), and the custom of praying toward Jerusalem and the Temple, from Solomon's prayer (Berakhot 30a).",
+        "The Psalms in daily prayer: whoever recites Psalm 145 three times a day is praised in the Talmud (Berakhot 4b).",
+        "The tradition that David compiled the Psalms with the help of ten elders, and that Hezekiah and his colleagues wrote Proverbs, the Song of Songs and Ecclesiastes (Bava Batra 14b–15a).",
+        "The hope for a Messiah of David's line who will restore his kingdom, rebuild the Temple and gather Israel's exiles (Maimonides, Mishneh Torah, Kings and Wars 11:1).",
+      ],
+    },
+    deeper: {
+      topics: [
+        { href: "/topic/who-is-jesus#what-israel-hoped-for", label: "What Israel hoped for" },
+        { href: "/topic/what-is-sin#david-and-nathan", label: "David and Nathan" },
+        { href: "/topic/ascension#psalm-110-in-its-setting", label: "Psalm 110 in its setting" },
+        { href: "/topic/why-honor-mary#the-queen-mother-and-its-limits", label: "The queen mother, and its limits" },
+        { href: "/topic/what-is-the-church#priests-kings-and-the-twelve", label: "Priests, kings and the Twelve" },
+        { href: "/topic/what-did-jesus-teach#the-kingdom-has-begun", label: "The kingdom has begun" },
+        { href: "/topic/mass-responsorial-psalm", label: "The responsorial psalm" },
+        { href: "/topic/salvation-history#the-prophets-and-the-wisdom-books", label: "The prophets and the wisdom books" },
+      ],
+      lessons: ["church-and-jewish-people"],
+      resources: ["yale-rlst145-lecture-13", "yale-rlst145-lecture-14", "st-yale-ot-21", "bibleodyssey-rollston-tel-dan", "bibleodyssey-moore-house-of-david", "bibleodyssey-darby-jerusalem", "bibleodyssey-pioske-first-temple", "bibleodyssey-fidler-hannah", "bibleodyssey-bodner-goliath", "bibleodyssey-lipka-bathsheba", "bibleodyssey-solvang-royal-mothers", "bibleodyssey-malena-solomon", "augustine-city-of-god-17", "sefaria-berakhot-31a", "sefaria-berakhot-30a", "sefaria-berakhot-4b", "sefaria-bava-batra-14b", "chabad-mt-kings-11", "video-schmitz-liturgy-of-hours", "video-pitre-queen-mother", "video-barron-kingdom-of-god", "pbc-interpretation-1993"],
+    },
+  },
   { status: "future", number: 7, slug: "the-divided-kingdom-and-the-prophets", title: "The Divided Kingdom and the Prophets", short: "Two kingdoms, and the prophets who called them back to God." },
   { status: "future", number: 8, slug: "exile-and-restoration", title: "Exile and Restoration", short: "The fall of Jerusalem, exile in Babylon, the return and the rebuilding of the Temple." },
   { status: "future", number: 9, slug: "the-second-temple-world", title: "The Second Temple World", short: "Jewish life and hope from the return to the time of Jesus, including the Maccabees." },
@@ -929,7 +1501,7 @@ export const covenantThread: { title: string; passage: string; text: string; era
   { title: "Noah", passage: "Genesis 9:8–17", era: 1, section: "noah", text: "God's first covenant, with Noah, his descendants and every living creature: never again a flood to destroy all life. Its sign is the rainbow." },
   { title: "Abraham", passage: "Genesis 15; 17", era: 2, section: "the-covenant", text: "God binds himself to Abraham: a land, descendants, and blessing for all nations. Its sign is circumcision." },
   { title: "Sinai", passage: "Exodus 19–24", era: 4, section: "the-covenant-sealed", text: "Israel becomes God's own people and receives the Law, sealed with “the blood of the covenant” (Exodus 24:8)." },
-  { title: "David", passage: "2 Samuel 7; Psalm 89", era: 6, text: "God promises David a lasting royal house. 2 Samuel 7 does not use the word “covenant”; Psalm 89 and 2 Samuel 23:5 do." },
+  { title: "David", passage: "2 Samuel 7; Psalm 89", era: 6, section: "the-promise-to-david", text: "God promises David a lasting royal house. 2 Samuel 7 does not use the word “covenant”; Psalm 89 and 2 Samuel 23:5 do." },
   { title: "A new covenant promised", passage: "Jeremiah 31:31–34", era: 7, text: "Through the prophets God promises a new covenant, written on the heart." },
   { title: "The New Covenant in Christ", passage: "Luke 22:20; 1 Corinthians 11:25", era: 10, text: "At the Last Supper Jesus calls the cup the new covenant in his blood." },
 ];

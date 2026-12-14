@@ -2221,3 +2221,37 @@ Israel's institutions not equated with the Church's.
 release blockers, none closed). **Check changes:** `check:salvation-history` extended (291 → 637); `check:navigation`
 covers the two routes. **Liturgy check difference** (33916 → 33919) explained: three new source files in A1, one
 assertion each (evidence §10).
+
+## NE4A Batch A3: Salvation History, the Promised Land, the Judges, David and the Kingdom (2026-12-13)
+
+Evidence, sources, verification and uncertainties: `docs/evidence/ne4a-batch-a3.md`. Baseline: the committed `3b16a2d`
+(Batch A2, approved). Everything added is *Draft*; nothing is reviewed.
+
+**New pages (the two routes the owner authorized):** `/learn/salvation-history/the-promised-land-and-the-judges` (Era 5,
+Joshua, Judges, Ruth: Joshua after Moses, Rahab, the Jordan, Jericho with "“Devoted to destruction”", the land divided
+with "What history can say", Shechem, the judges cycle, Deborah, Barak and Jael, Gideon, Jephthah and his daughter,
+Samson, the end of Judges with "Reading the end of Judges", Naomi and Ruth, gleaning, the redeemer with "Reading Ruth",
+and "The land and the judges in the light of Christ"); `/learn/salvation-history/david-and-the-kingdom` (Era 6, 1 and 2
+Samuel, 1 Kings 1–11, Chronicles, the Psalms: Hannah, Samuel, the request for a king, Saul, David anointed, Goliath,
+Jonathan, Hebron and Jerusalem with "What history can say", the ark, God's promise to David with "A covenant with
+David", David's wars, Bathsheba and Uriah with "Reading this story with care", Nathan and repentance, Absalom, Solomon's
+accession with "The king's mother", Solomon's wisdom with "Solomon and the wisdom books", the Temple with "What history
+can say about the Temple", Solomon's prayer, the Psalms with "David and the Psalter", Solomon's failures, and "The
+kingdom in the light of Christ"). Eras 1–2 and 3–4 unchanged (checked against snapshots of the approved text; the A2
+snapshot `docs/evidence/salvation-history-a2-snapshot.json` is new).
+
+**Distinctions and safeguards:** dates only in the evidence notes; what Scripture narrates, archaeology shows,
+historians infer, is disputed and doctrine requires kept apart; no proof or disproof claimed for Joshua, David or the
+Temple; herem, Jephthah and Judges 19–21 framed with the Biblical Commission (2014) and CCC 2313–2314, 2102 and 2356,
+with no justification of violence and no warrant for violence today; Bathsheba not blamed; repentance does not remove
+accountability or bind those harmed; Ruth without personal advice; the Davidic covenant's wording given exactly;
+Psalms attribution distinguished from authorship; the queen mother and Mary labelled typology, Isaiah 22 reserved;
+non-replacement throughout; no modern political commentary.
+
+**Connections:** 23 anchored links into existing topics, plus the prayer pages for the Psalms and the Liturgy of the
+Hours (no topic or prayer page changed). **Search:** two entries, `avoid-in-crisis`. **Saved:** both eras.
+**Overview:** six eras available; the covenant thread's David stop links its section.
+
+**Resources:** 30 new (2,094). **Review items added:** 1.25, 2.39, 6.28, 7.20, 8.16, 10.31, 11.48, 12.15 (261 items, 19
+release blockers, none closed). **Check changes:** `check:salvation-history` extended (637 → 1013); `check:navigation`
+covers the two routes.

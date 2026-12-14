@@ -1,7 +1,7 @@
 # Human accessibility and usability testing
 
 **Package for:** An accessibility specialist; screen-reader users (VoiceOver and TalkBack); older adults; low-vision users; beta testers per `docs/beta-testing-plan.md`.
-**Priority:** High (P0-5 blocks public release). **Items:** 14 (High 2; Medium 12); 0 block a private beta. **Estimated time:** 15–30 hours (about 10–14 participant sessions of 45–60 minutes, plus a specialist's 6–10 hour review and analysis) (planning estimate only).
+**Priority:** High (P0-5 blocks public release). **Items:** 15 (High 2; Medium 13); 0 block a private beta. **Estimated time:** 15–30 hours (about 10–14 participant sessions of 45–60 minutes, plus a specialist's 6–10 hour review and analysis) (planning estimate only).
 **Status:** not started. This package is a request for review; it is not a review.
 **Content version:** the owner names the commit or date when sending this package; review that version (see `docs/review/feedback-process.md`).
 
@@ -37,6 +37,7 @@ Tasks: `docs/beta-testing-plan.md` (T1–T10, the F3A addendum, and F3-1 to F3-1
 | 12.12 | Medium | No / No (recommended) | F3C refinements | Home (Today card actions, six pathways), Today (new order, closed guide disclosures, Today's Rosary), Discover (four sections), Faith & Life (two questions per category with "more questions" disclosures; support cards), the Rosary (steps with prayer disclosures; four collapsed sets; Watch and Listen links), the regional Ascension heading fix | Are these clear with VoiceOver, TalkBack, a keyboard and real zoom? Can an older adult find the daily tasks without help? |
 | 12.13 | Medium | No / No (recommended) | `/learn/salvation-history` and its two era pages, the Learn card and the topic link (NE4A Batch A1) | Long narrative pages with an in-page menu of chips, boxed notes, a people list linking to sections, external Bible links, a dashed "in preparation" list of ten future eras, and previous/next navigation | Are the long pages comfortable with VoiceOver, TalkBack, a keyboard and real zoom? Is "in preparation" understood as not yet available? |
 | 12.14 | Medium | No / No (recommended) | The two new era pages (NE4A Batch A2) and the two new links from Foundations unit 3 and the OCIA subject "Sacred Scripture" | Two long narrative pages (14 and 19 sections, five boxed notes with bold labels), the Era 2 "next" link now live, the overview listing four available eras and eight in preparation | Are the long pages comfortable with VoiceOver, TalkBack, a keyboard and real zoom? Is the length manageable with the chips menu? |
+| 12.15 | Medium | No / No (recommended) | The two new era pages (NE4A Batch A3) | Two long narrative pages (16 and 21 sections, nine boxed notes with bold labels; Era 6 is the longest page so far, about 49,800 px at 390 px wide), the Era 4 "next" link now live, the overview listing six available eras and six in preparation | Are the long pages comfortable with VoiceOver, TalkBack, a keyboard and real zoom? Is Era 6's length manageable with the chips menu, or should it be split? |
 
 **Common questions for every item:** Is anything stated as Church teaching that is only opinion? Is anything inaccurate, unfair, or likely to mislead someone in distress? What exact correction do you recommend?
 

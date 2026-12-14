@@ -74,6 +74,7 @@ for (const [route, want] of [
   ["/start", "/learn"], ["/topic/what-is-ocia", "/learn"], ["/learn/foundations", "/learn"], ["/learn/studies", "/learn"], ["/explore", "/learn"], ["/bible-study", "/learn"],
   ["/learn/salvation-history", "/learn"], ["/learn/salvation-history/in-the-beginning", "/learn"], ["/learn/salvation-history/abraham-and-the-patriarchs", "/learn"], // NE4A A1
   ["/learn/salvation-history/passover-and-the-exodus", "/learn"], ["/learn/salvation-history/sinai", "/learn"], // NE4A A2
+  ["/learn/salvation-history/the-promised-land-and-the-judges", "/learn"], ["/learn/salvation-history/david-and-the-kingdom", "/learn"], // NE4A A3
   ["/topic/real-presence", "/learn"], ["/topic/what-happens-at-mass", "/learn"], ["/category/mary-and-the-saints", "/learn"],
   ["/apologetics", "/apologetics"], ["/apologetics/protestantism", "/apologetics"], ["/topic/sola-scriptura", "/apologetics"], ["/topic/does-god-exist", "/apologetics"],
   ["/live", "/live"], ["/life", "/live"], ["/find-a-parish", "/live"],

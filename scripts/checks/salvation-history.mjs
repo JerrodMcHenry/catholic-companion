@@ -1,7 +1,7 @@
 // Salvation History regression check (NE4A). npm run check:salvation-history
-// Content: the twelve approved eras in order; only written eras are published (A1: eras 1–2; A2: eras 3–4); every
+// Content: the twelve approved eras in order; only written eras are published (A1: eras 1–2; A2: eras 3–4; A3: eras 5–6); every
 // section id, person, reading, topic link, anchor, lesson and resource resolves; no page or link exists for a future era;
-// the approved A1 eras are unchanged. Dating: no calendar dates (BC numbers, "years ago") in the narrated eras; from
+// the approved A1 and A2 eras are unchanged. Dating: no calendar dates (BC numbers, "years ago") in the narrated eras; from
 // Exodus on, BC dates only inside the boxed notes that weigh historical evidence. Safeguards: content notes, the hard passages framed,
 // non-replacement wording, no explanation copied from a topic, Draft labels, never offered under crisis guidance.
 // Integration (needs `npm run build`): routes, anchors, previous/next, Learn card, topic link, bookmarks, search.
@@ -18,16 +18,21 @@ const C = await import(`${R}/content/index.ts`);
 const SH = await import(`${R}/content/salvation-history.ts`);
 const S = await import(`${R}/content/studies.ts`);
 const E = await import(`${R}/lib/explanation.ts`);
+const P = await import(`${R}/content/prayers.ts`);
 
-// 1. The approved twelve eras, in order; A1 published eras 1 and 2, A2 publishes eras 3 and 4.
+// 1. The approved twelve eras, in order; A1 published eras 1 and 2, A2 eras 3 and 4, A3 publishes eras 5 and 6.
 const TITLES = ["In the Beginning", "Abraham and the Patriarchs", "Passover and the Exodus", "Sinai: Covenant, Law and Worship", "The Promised Land and the Judges", "David and the Kingdom", "The Divided Kingdom and the Prophets", "Exile and Restoration", "The Second Temple World", "Jesus Christ and the New Covenant", "Pentecost and the Apostolic Church", "The Fulfillment of God's Plan"];
 ok(JSON.stringify(SH.eras.map((e) => e.title)) === JSON.stringify(TITLES), "the twelve approved era titles, in order");
 ok(SH.eras.every((e, i) => e.number === i + 1), "eras are numbered 1–12");
 ok(new Set(SH.eras.map((e) => e.slug)).size === 12 && SH.eras.every((e) => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(e.slug)), "era slugs are unique and URL-safe");
-ok(JSON.stringify(SH.publishedEras.map((e) => e.slug)) === JSON.stringify(["in-the-beginning", "abraham-and-the-patriarchs", "passover-and-the-exodus", "sinai"]), "Batches A1–A2 publish eras 1–4 only");
+ok(JSON.stringify(SH.publishedEras.map((e) => e.slug)) === JSON.stringify(["in-the-beginning", "abraham-and-the-patriarchs", "passover-and-the-exodus", "sinai", "the-promised-land-and-the-judges", "david-and-the-kingdom"]), "Batches A1–A3 publish eras 1–6 only");
 // The approved A1 eras stay exactly as approved (docs/evidence/salvation-history-a1-snapshot.json, from commit 5e860ff).
 const snap = JSON.parse(read("docs/evidence/salvation-history-a1-snapshot.json"));
 for (const [i, e] of snap.eras.entries()) ok(JSON.stringify(SH.publishedEras[i]) === JSON.stringify(e), `${e.slug}: unchanged since its approval in Batch A1`);
+// The approved A2 eras stay exactly as approved (docs/evidence/salvation-history-a2-snapshot.json, from commit 3b16a2d).
+const snap2 = JSON.parse(read("docs/evidence/salvation-history-a2-snapshot.json"));
+ok(JSON.stringify(snap2.eras.map((e) => e.slug)) === JSON.stringify(["passover-and-the-exodus", "sinai"]), "the A2 snapshot holds eras 3 and 4");
+for (const e of snap2.eras) ok(JSON.stringify(SH.findEra(e.slug)) === JSON.stringify(e), `${e.slug}: unchanged since its approval in Batch A2`);
 const future = SH.eras.filter((e) => e.status === "future");
 ok(future.every((e) => Object.keys(e).sort().join() === "number,short,slug,status,title"), "future eras carry only a title and one line (no empty pages)");
 
@@ -36,6 +41,12 @@ const lessonSlugs = new Set(S.lessonSequence.map((l) => l.lesson.slug));
 const resourceIds = new Set(C.resources.map((r) => r.id));
 const topicLink = (href, where) => {
   const [path, hash] = href.split("#");
+  if (path.startsWith("/prayer/")) {
+    // A3: the Psalms link the existing prayer pages (a collection, and optionally one of its sections).
+    const c = P.getPrayerCollection(path.slice(8));
+    ok(c && (!hash || c.sections.some((s) => s.id === hash)), `${where}: prayer page ${href}`);
+    return;
+  }
   if (path.startsWith("/topic/")) {
     const t = C.getTopic(path.slice(7));
     ok(t, `${where}: topic ${path}`);
@@ -45,7 +56,7 @@ const topicLink = (href, where) => {
   const era = SH.findEra(path.replace(`${SH.SH_HREF}/`, ""));
   ok(path === SH.SH_HREF || (era && (!hash || era.sections.some((s) => s.id === hash))), `${where}: ${href} is a published page or section`);
 };
-const BOOK = { Genesis: "genesis", Exodus: "exodus", Leviticus: "leviticus", Numbers: "numbers", Deuteronomy: "deuteronomy", Psalm: "psalms", Wisdom: "wisdom", "1 Corinthians": "1corinthians", Hebrews: "hebrews" };
+const BOOK = { Genesis: "genesis", Exodus: "exodus", Leviticus: "leviticus", Numbers: "numbers", Deuteronomy: "deuteronomy", Joshua: "joshua", Judges: "judges", Ruth: "ruth", "1 Samuel": "1samuel", "2 Samuel": "2samuel", "1 Kings": "1kings", Psalm: "psalms", Proverbs: "proverbs", Ecclesiastes: "ecclesiastes", Wisdom: "wisdom", Sirach: "sirach", Luke: "luke", "1 Corinthians": "1corinthians", Hebrews: "hebrews" };
 const allText = (era) => [...era.intro, era.when, era.contentNote ?? "", era.description, ...era.sections.flatMap((s) => [s.title, ...s.paragraphs, ...(s.note ? [s.note.title, ...s.note.paragraphs] : [])]), ...era.people.map((p) => p.line), ...era.readings.map((r) => r.why), ...era.leads.nt, ...era.leads.tradition, ...era.leads.jewish];
 for (const era of SH.publishedEras) {
   const ids = era.sections.map((s) => s.id);
@@ -119,16 +130,41 @@ ok(/This is typology/.test(t4) && /New Testament does not state it outright/.tes
 ok(/Yom Kippur, remains the holiest of the year/.test(t4) && /Mishnah Berakhot 2:2/.test(t4), "era 4: the Shema and Yom Kippur in living Jewish practice");
 ok(/does not require any one theory of how the Torah was composed/.test(t4) && /No one knows where Mount Sinai was/.test(t4), "era 4: the limits of evidence and the composition of the Torah are stated");
 ok(/Hebrews 9/.test(e4.readings.map((r) => r.passage).join()) && /Wisdom 10/.test(e3.readings.map((r) => r.passage).join()) && e3.readings.concat(e4.readings).filter((r) => /^(Wisdom|1 Corinthians|Hebrews)/.test(r.passage)).every((r) => /later|New Testament reading/.test(r.why)), "eras 3–4: later and New Testament readings are marked as such");
-for (const [name, text] of [["era 1", t1], ["era 2", t2], ["era 3", t3], ["era 4", t4], ["overview", JSON.stringify(SH.overview) + SH.covenantNote]]) {
+// Era 5 (A3): the land, the judges and Ruth.
+const [e5, e6] = [SH.findEra("the-promised-land-and-the-judges"), SH.findEra("david-and-the-kingdom")];
+const [t5, t6] = [e5, e6].map((e) => allText(e).join("\n"));
+ok(/paragraph 127/.test(t5) && /condemned without reservation/.test(t5) && /How far this explains the commands themselves is disputed/.test(t5) && /none of them takes away the difficulty/.test(t5), "era 5: the herem texts are explained with the Biblical Commission, disputed explanations marked, the difficulty not dissolved");
+ok(/CCC 2313/.test(t5) && /CCC 2314/.test(t5) && /give no person, people or state warrant for violence against anyone today/.test(t5), "era 5: genocide and religious violence condemned with the Church's teaching; no warrant today");
+ok(/does not present the vow or its fulfillment as right/.test(t5) && /Leviticus Rabbah 37:4/.test(t5) && /CCC 2102/.test(t5), "era 5: Jephthah's vow is not presented as right");
+ok(/nothing in these chapters is presented as right/.test(t5) && /The woman's suffering is not her fault/.test(t5) && /CCC 2356/.test(t5), "era 5: the end of Judges is framed; sexual violence condemned, the victim not blamed");
+ok(/Achsah/.test(t5) && /Jael/.test(t5) && /only judge described as settling disputes/.test(t5) && /to remember her/.test(t5), "era 5: the women of Joshua and Judges are given their place");
+ok(/hesed/.test(t5) && /go'el/.test(t5) && /Yevamot 47b/.test(t5) && /not a pattern for anyone's marriage or finances/.test(t5) && /Matthew 1:3–6/.test(t5), "era 5: Ruth as a book in its own right, in Jewish tradition and in Matthew; no personal advice");
+ok(/does not show that the conquest happened as the first half of Joshua tells it/.test(t5) && /Kenyon/.test(t5) && /Merneptah/.test(t5) && /None of these is settled/.test(t5) && /does not depend on any one reconstruction/.test(t5) && /Deuteronomistic History/.test(t5), "era 5: the evidence for the settlement, its limits and the composition of the books are stated");
+ok(/does not address modern political questions/.test(t5), "era 5: no modern political claims drawn from the land");
+// Era 6 (A3): David and the kingdom.
+ok(/every decision in the story is David's/.test(t6) && /nothing in the text supports blaming her/.test(t6) && /Scripture places the responsibility on David/.test(t6) && /CCC 2235/.test(t6), "era 6: Bathsheba is not blamed; David's abuse of power is named");
+ok(/does not suggest that forgiveness cancels a person's responsibility/.test(t6) && /owe anything to the one who harmed them/.test(t6) && /Tamar's suffering is not her fault/.test(t6), "era 6: repentance does not remove accountability or bind those harmed");
+ok(/It is not evidence for the particular events of his life/.test(t6) && /most read “house of David”/.test(t6) && /lower chronology/.test(t6) && /remains disputed/.test(t6), "era 6: the Tel Dan stele and the size of the kingdom, without over-claiming");
+ok(/no trace of Solomon's Temple has been found/i.test(t6) && /do not verify the biblical account in its details/.test(t6), "era 6: no archaeological claim for Solomon's Temple");
+ok(/73 of the 150 psalms/.test(t6) && /does not depend on any one view of who wrote each psalm/.test(t6) && /City of God 17\.14/.test(t6), "era 6: Davidic attribution of the Psalms is distinguished from history");
+ok(/2 Samuel 7 does not use the word “covenant”/.test(t6) && /Psalm 132/.test(t6) && /not Church doctrine/.test(t6), "era 6: the covenant with David, with its wording and the status of covenant schemes");
+ok(/That is later typology, not something the New Testament states/.test(t6) && /Isaiah 22/.test(t6) && /Not every institution of Israel's monarchy foreshadows something in the Church/.test(t6), "era 6: the queen mother and Marian typology are labelled; Isaiah 22 is reserved");
+ok(/The Church has not defined who wrote these books/.test(t6), "era 6: Solomon's link with the wisdom books is not presented as authorship");
+ok(/Jewish hopes took many forms/.test(t6) && /without taking that history away from Israel/.test(t6) && /CCC 439/.test(t6) && /Jews still pray facing Jerusalem/.test(t6), "era 6: messianic hopes not presented as uniform; the promise not taken from Israel; Jewish prayer today");
+for (const [name, text] of [["era 5", t5], ["era 6", t6]]) {
+  ok(!/\b(obsolete|Gaza|West Bank|Zionis\w*|Palestin\w*|State of Israel)\b/i.test(text), `${name}: no claim that Jewish worship is obsolete, and no modern political commentary`);
+}
+ok(e5.readings.concat(e6.readings).filter((r) => /^(Psalm 78|Proverbs|Ecclesiastes|Wisdom|Sirach|Luke|Hebrews)/.test(r.passage)).every((r) => /later|New Testament reading/.test(r.why)), "eras 5–6: later and New Testament readings are marked as such");
+for (const [name, text] of [["era 1", t1], ["era 2", t2], ["era 3", t3], ["era 4", t4], ["era 5", t5], ["era 6", t6], ["overview", JSON.stringify(SH.overview) + SH.covenantNote]]) {
   ok(!/\b(replaced|superseded|rejected by God|Christ-?killers|deicide|perfidious)\b/i.test(text.replace("rejected or accursed by God", "")), `${name}: no replacement or anti-Jewish language`);
-  ok(!/\b(proves?|proven|confirms?) (that )?(the Bible|Genesis|Abraham|the patriarchs|the Flood|the Exodus|Moses|the plagues|Sinai|the events)\b/i.test(text), `${name}: no claim that evidence proves the narrative`);
+  ok(!/\b(proves?|proven|confirms?|verif(y|ies|ied)) (that )?(the Bible|Genesis|Abraham|the patriarchs|the Flood|the Exodus|Moses|the plagues|Sinai|the events|Joshua|the conquest|Jericho|David|Solomon|the Temple|the monarchy|the kingdom)\b/i.test(text), `${name}: no claim that evidence proves the narrative`);
   ok(!/\byou should\b|\bif you are (being|in)\b/i.test(text), `${name}: no individual pastoral advice`);
   ok(!/New American Bible|NABRE/.test(text), `${name}: Scripture is quoted only from the King James Version`);
 }
 ok(/never been revoked/.test(JSON.stringify(SH.overview)) && /Nostra Aetate 4/.test(JSON.stringify(SH.overview)), "overview: the Old Covenant never revoked; Nostra Aetate 4");
 ok(SH.publishedEras.every((e) => e.leads.jewish.length > 0), "every era presents Jewish tradition in its own right");
 // Quotations are King James only: every quoted verse is followed by its KJV label or comes from a Church document.
-for (const [name, text] of [["era 1", t1], ["era 2", t2], ["era 3", t3], ["era 4", t4]]) {
+for (const [name, text] of [["era 1", t1], ["era 2", t2], ["era 3", t3], ["era 4", t4], ["era 5", t5], ["era 6", t6]]) {
   const kjv = [...text.matchAll(/\(([1-3]? ?[A-Z][a-z]+ \d+:\d+[^)]*), King James Version\)/g)].length;
   ok(kjv >= 5, `${name}: King James quotations are labelled (found ${kjv})`);
 }
@@ -162,9 +198,10 @@ const top = (q, n) => search(si, q).slice(0, n).map((r) => r.entry.href);
 for (const q of ["salvation history", "story of the bible", "bible timeline"]) ok(top(q, 3).includes(SH.SH_HREF), `search "${q}" finds the overview in the top 3 (${top(q, 3)})`);
 for (const [q, href] of [["Noah", SH.eraHref(e1)], ["Tower of Babel", SH.eraHref(e1)], ["Joseph in Egypt", SH.eraHref(e2)], ["patriarchs", SH.eraHref(e2)], ["Hagar", SH.eraHref(e2)]]) ok(top(q, 5).includes(href), `search "${q}" finds ${href} in the top 5 (${top(q, 5)})`);
 for (const [q, href] of [["Exodus", SH.eraHref(e3)], ["Passover", SH.eraHref(e3)], ["burning bush", SH.eraHref(e3)], ["Red Sea", SH.eraHref(e3)], ["plagues of Egypt", SH.eraHref(e3)], ["Sinai", SH.eraHref(e4)], ["golden calf", SH.eraHref(e4)], ["Tabernacle", SH.eraHref(e4)]]) ok(top(q, 5).includes(href), `search "${q}" finds ${href} in the top 5 (${top(q, 5)})`);
+for (const [q, href] of [["Jericho", SH.eraHref(e5)], ["Rahab", SH.eraHref(e5)], ["Judges", SH.eraHref(e5)], ["Deborah", SH.eraHref(e5)], ["Gideon", SH.eraHref(e5)], ["Jephthah", SH.eraHref(e5)], ["Samson", SH.eraHref(e5)], ["Ruth", SH.eraHref(e5)], ["Naomi", SH.eraHref(e5)], ["promised land", SH.eraHref(e5)], ["King David", SH.eraHref(e6)], ["Saul", SH.eraHref(e6)], ["Goliath", SH.eraHref(e6)], ["Jonathan", SH.eraHref(e6)], ["Bathsheba", SH.eraHref(e6)], ["Nathan", SH.eraHref(e6)], ["Absalom", SH.eraHref(e6)], ["Solomon", SH.eraHref(e6)], ["Davidic covenant", SH.eraHref(e6)]]) ok(top(q, 5).includes(href), `search "${q}" finds ${href} in the top 5 (${top(q, 5)})`);
 // Doctrine stays with its topic: these find the era, but the topic that explains the teaching still ranks above it.
-for (const [q, href] of [["Moses", SH.eraHref(e3)], ["Day of Atonement", SH.eraHref(e4)], ["Ten Commandments", SH.eraHref(e4)], ["Shema", SH.eraHref(e4)]]) ok(top(q, 15).includes(href), `search "${q}" finds ${href} in the top 15 (${top(q, 15)})`);
-for (const [q, href] of [["original sin", "/topic/original-sin"], ["creation", "/topic/creation"], ["evolution", "/topic/creation-and-evolution"], ["salvation", "/topic/how-are-we-saved"], ["ten commandments", "/topic/ten-commandments"]]) ok(top(q, 1)[0] === href, `search "${q}" still opens ${href} first (${top(q, 1)})`);
+for (const [q, href] of [["Moses", SH.eraHref(e3)], ["Day of Atonement", SH.eraHref(e4)], ["Ten Commandments", SH.eraHref(e4)], ["Shema", SH.eraHref(e4)], ["Joshua", SH.eraHref(e5)], ["Hannah", SH.eraHref(e6)], ["David", SH.eraHref(e6)], ["Temple", SH.eraHref(e6)]]) ok(top(q, 15).includes(href), `search "${q}" finds ${href} in the top 15 (${top(q, 15)})`);
+for (const [q, href] of [["original sin", "/topic/original-sin"], ["creation", "/topic/creation"], ["evolution", "/topic/creation-and-evolution"], ["salvation", "/topic/how-are-we-saved"], ["ten commandments", "/topic/ten-commandments"], ["confession", "/topic/confession"], ["psalms", "/prayer/scripture"]]) ok(top(q, 1)[0] === href, `search "${q}" still opens ${href} first (${top(q, 1)})`);
 for (const q of ["I want to kill myself", "I want to die", "my husband hits me", "suicide"]) ok(!crisisResults(q, search(si, q)).some((r) => r.entry.href.startsWith(SH.SH_HREF)), `crisis search "${q}" offers no Salvation History page`);
 
 // 8. Housekeeping (D12): the objection count on Learn is derived from the data.

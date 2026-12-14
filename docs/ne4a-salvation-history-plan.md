@@ -2,8 +2,9 @@
 
 **Status (updated 2026-12-13):** approved by the owner with refinements and committed (`67cbcdc`). Batch A1 (the
 architecture, the overview, eras 1–2, entry points, search, bookmarks and checks) is approved and committed (`5e860ff`):
-`docs/evidence/ne4a-batch-a1.md`. Batch A2 (eras 3–4, with the Foundations and OCIA links of §10) is implemented and
-awaiting the owner's review: `docs/evidence/ne4a-batch-a2.md`. Eras 5–12 are not started. The original status, kept as written: a planning proposal for the owner's review. **Nothing here is implemented.** No page, route, navigation,
+`docs/evidence/ne4a-batch-a1.md`. Batch A2 (eras 3–4, with the Foundations and OCIA links of §10) is approved and
+committed (`3b16a2d`): `docs/evidence/ne4a-batch-a2.md`. Batch A3 (eras 5–6, with the regression snapshot of the A2
+eras) is implemented and awaiting the owner's review: `docs/evidence/ne4a-batch-a3.md`. Eras 7–12 are not started. The original status, kept as written: a planning proposal for the owner's review. **Nothing here is implemented.** No page, route, navigation,
 content, check or registry entry has changed. Every claim in a future era page stays *Draft* until qualified review.
 Automated checks are not qualified, human or ecclesiastical review.
 
