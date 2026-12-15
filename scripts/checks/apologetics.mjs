@@ -1,5 +1,5 @@
 // Defend the Faith (2026-12-14): the subjects, the pathway and the resources link only to what exists; every objection
-// stays reachable in two steps; the abuse help stays visible; and the owner's acceptance scenarios hold in the built
+// stays reachable in two steps; and the owner's acceptance scenarios hold in the built
 // pages. Run after `npm run build`: npm run check:apologetics
 import { existsSync, readFileSync } from "node:fs";
 const R = new URL("../../", import.meta.url).pathname.replace(/\/$/, "");
@@ -50,9 +50,9 @@ for (const s of A.apologeticsSubjects) ok(links(defend, A.subjectHref(s)), `/apo
 for (const t of C.traditions.filter((t) => C.hasPage(t))) ok(links(defend, `/apologetics/${t.slug}`), `/apologetics links /apologetics/${t.slug}`);
 for (const o of objections) ok(links(defend, `/topic/${o.slug}`), `/apologetics lists the objection "${o.claim}"`);
 ok(/id="defend-search"/.test(defend) && /role="search"/.test(defend), "/apologetics has its search");
-// The abuse help is outside every closed group: before the first <details> on the page.
-const beforeGroups = defend.slice(0, defend.indexOf("<details"));
-ok(links(beforeGroups, "/topic/abuse-crisis"), "/apologetics: the abuse help is visible, not inside a closed group");
+// No standalone abuse callouts on the landing page (owner, 2026-12-14): the abuse page is linked once, as the answer to
+// its objection in the "Church history and credibility" group.
+ok((defend.match(/href="\/topic\/abuse-crisis"/g) ?? []).length === 1 && !/Help, reporting and accountability|Troubled by abuse/.test(defend), "/apologetics: no standalone abuse callouts");
 ok((defend.match(/<details/g) ?? []).length >= C.commonArguments.length, "/apologetics: objection groups are labelled disclosures");
 
 // 3. Subject pages: two steps from Defend to every objection's answer.
@@ -89,7 +89,10 @@ ok(links(sub("jesus-christ"), "/topic/divinity-of-jesus") && links(sub("jesus-ch
 ok(links(defend, "/apologetics/islam") && page("/apologetics/islam").includes('id="objections"'), "scenario: a conversation with a Muslim");
 ok(links(sub("church-and-papacy"), "/topic/peter-the-rock") && links(sub("church-and-papacy"), BL.beliefHref(BL.findBelief("papacy-and-succession"))), "scenario: the biblical and historical case for the papacy");
 ok((defend.split('id="pathway"')[1] ?? "").split('id="arguments"')[0].match(/<li /g)?.length >= 9, "scenario: a structured preparation pathway");
-ok(links(beforeGroups, "/topic/abuse-crisis") && links(sub("church-and-papacy"), "/topic/abuse-crisis"), "scenario: abuse help without obstruction");
+// Someone questioning the Church's credibility because of abuse: the objection is in its group on Defend and on the
+// Church & Papacy subject, and its answer page opens with help and reporting (checked in depth.mjs).
+const credibility = defend.split(`id="objections-${C.commonArguments.findIndex((g) => g.items.some((i) => i.slug === "abuse-crisis")) + 1}"`)[1]?.split("</details>")[0] ?? "";
+ok(links(credibility, "/topic/abuse-crisis") && links(sub("church-and-papacy"), "/topic/abuse-crisis"), "scenario: the abuse question and its guidance, two steps from Defend");
 
 console.log(fail ? `${pass}/${pass + fail} apologetics checks passed` : `${pass}/${pass} apologetics checks passed`);
 if (fail) process.exit(1);

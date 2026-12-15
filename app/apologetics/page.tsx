@@ -18,7 +18,8 @@ import { bible } from "@/content/topics/refs";
 // Studies). The route and internal ids stay "apologetics"; the anchors #arguments, #questions, #traditions,
 // #christians-title, #scripture, #history, #reason, #more and #resources are kept, and #objections-1 to -6 now name
 // the objection groups, which open when linked. Every objection is one or two steps away: open its group, or choose
-// its subject. The help and reporting guidance for abuse is always visible, never inside a closed group.
+// its subject. The question about abuse in the Church is answered like any other objection, in its group and its
+// subject; the help and reporting guidance is on that answer's page (2026-12-14: no standalone callouts here).
 export const metadata: Metadata = {
   title: "Defend the Faith: Catholic Apologetics",
   description: "Know what you believe and why: answers to common objections, with Scripture, the early Church, history and reason, other traditions compared, and a path for preparing.",
@@ -195,13 +196,6 @@ export default function DefendPage() {
             })}
           </ul>
         </div>
-        <p className="mt-4 max-w-3xl rounded-2xl bg-tint px-4 py-3 leading-relaxed text-ink">
-          <span className="font-semibold">Troubled by abuse in the Church, or hurt by it?</span>{" "}
-          <Link href="/topic/abuse-crisis" className="font-medium text-accent underline decoration-accent/45 underline-offset-[3px]">
-            Help, reporting and accountability
-          </Link>
-          : where to get help and how to report abuse, then the Church&rsquo;s failures and what it owes.
-        </p>
       </section>
 
       {/* Comparative apologetics: every tradition page, grouped as before (#traditions, #christians-title kept). */}
@@ -373,9 +367,6 @@ export default function DefendPage() {
               </div>
             </details>
           )}
-        </div>
-        <div className="mt-3 max-w-3xl">
-          <CardLink href="/topic/abuse-crisis" eyebrow="Abuse in the Church" title="Help, reporting and accountability" description="If you have been harmed, start here: where to get help and how to report abuse, then the Church's failures and the accountability it owes." />
         </div>
       </section>
 
