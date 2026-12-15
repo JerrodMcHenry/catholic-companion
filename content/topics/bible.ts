@@ -226,6 +226,56 @@ export const bibleTopics: Topic[] = [
     },
     resources: ["video-pitre-biblical-inerrancy", "augustine-letter-82", "clement-1-corinthians", "nabre-intro-tobit", "nabre-intro-jonah", "trent-session-4", "baptist-faith-message", "westminster-confession", "oca-bible"],
     related: ["inspiration-of-scripture", "how-to-read-the-bible", "what-is-the-bible", "understanding-the-four-gospels", "faith-and-science", "divine-revelation", "sola-scriptura"],
+    debate: {
+      catholicPosition: {
+        summary:
+          "God is the author of Scripture through its human authors, so the books of the Bible teach faithfully and without error the truth God wished to be set down for our salvation (Dei Verbum 11; CCC 105–107). Inspiration is a teaching of faith received in the Church, not a conclusion drawn from the quality of the manuscripts. Historical evidence can show that the texts have been carefully handed on and that their witness is credible; it cannot prove that God is their author.",
+        authority: "doctrine",
+      },
+      perspectives: [
+        {
+          tradition: "atheism",
+          position:
+            "Atheists regard the Bible as a human collection of ancient writings, valuable as history and literature but not inspired by God. Many point to scientific and historical claims they consider mistaken, to changes introduced in copying, and to the circularity of using the Bible to prove that the Bible is God's word.",
+          variations: "Some atheists value the Bible highly as literature or as a historical source; others see it chiefly as a record of ancient ideas that science and modern ethics have left behind.",
+          arguments: [
+            {
+              id: "manuscripts-changed",
+              claim: "We do not have the original texts, and the copies contain hundreds of thousands of variants, so we cannot know what the Bible originally said.",
+              response:
+                "The originals are lost, as they are for every ancient book, and the copies do differ. But the number of variants is large because the number of manuscripts is large: thousands of Greek manuscripts of the New Testament survive, more than for any other ancient text, along with early translations and quotations in the Fathers. Most variants are differences of spelling or word order that do not affect the meaning. The few significant ones, such as the longer ending of Mark (16:9–20) and the account of the woman caught in adultery (John 7:53–8:11), are well known and marked in Catholic Bibles, so nothing is hidden.",
+              authority: "apologetic-argument",
+              reply: { objection: "Even granting that, a carefully copied text proves nothing about God. Plenty of well-preserved books are not inspired.", response: "Catholics agree. The manuscript evidence shows that we can know with good confidence what the authors wrote; it does not show that God inspired them, and the Church does not argue that it does. Inspiration is believed on the authority of God who reveals, and the Church recognized which books are inspired in the canon (Dei Verbum 11; CCC 120). The textual evidence answers a narrower question: whether the Bible we read is substantially the Bible that was written." },
+              standing: "Textual scholars, believing and not, broadly agree that the New Testament text can be reconstructed with a high degree of confidence, while some passages remain uncertain. The Church receives passages such as the longer ending of Mark as part of canonical Scripture, while scholars discuss their origin. Whether the text is the word of God is a question of faith, not of textual criticism.",
+              verses: ["Mark 16:9–20"],
+              ask: ["The Bible has been changed", "We don't have the original Bible", "The Bible was corrupted"],
+            },
+            {
+              id: "inspiration-circular",
+              claim: "Believing the Bible is inspired because it says so is circular reasoning.",
+              response:
+                "It would be circular to argue that the Bible is inspired only because it claims to be. That is not the Catholic argument. Catholics can begin with the Gospels as historical sources like any others, which show what Jesus claimed, his death and the apostles' witness to his Resurrection, and from there his commissioning of the apostles and the Church they led. The Church in turn recognized which books were inspired and handed them on (CCC 120). The reasons are historical and cumulative, and faith rests finally on God who reveals, not on a proof.",
+              authority: "apologetic-argument",
+              reply: { objection: "Then the circle has only moved: you trust the Church because of the Bible, and the Bible because of the Church.", response: "Catholics answer that the steps are different in kind. The Gospels are first used as reliable history, not as inspired texts, to reach Jesus and the Church he founded; only then is the Church's witness received about which books are inspired. The argument moves forward rather than round in a circle. Whether its first step succeeds depends on the historical case, which can be examined on its own terms." },
+              standing: "Every view of the world rests on some first commitments, and Catholics do not claim to prove inspiration without faith. What can be discussed is whether the historical case for Jesus and the Church is strong enough to make it reasonable to trust the Church's recognition of the canon. Protestants share belief in inspiration but ground the canon differently, which is a debate of its own (see sola Scriptura).",
+              ask: ["The Bible is inspired because it says so", "Inspiration is circular"],
+            },
+            {
+              id: "science-errors",
+              claim: "The Bible contains scientific and historical errors, such as a six-day creation and waters above a solid sky.",
+              response:
+                "Catholic teaching does not read every passage as a scientific report. Following St. Augustine, Pope Leo XIII wrote that the sacred writers did not intend to teach the inner nature of the visible world, and described nature as it appears or in the language of their own time (Providentissimus Deus). The Church asks what each author meant to assert, and in what kind of writing (CCC 110). The creation accounts use the images of the ancient Near East to teach that God alone made everything, that creation is good and that human beings bear his image; they do not teach a cosmology.",
+              authority: "apologetic-argument",
+              reply: { objection: "That sounds like a retreat: whatever turns out to be false is reclassified as poetry.", response: "The worry is fair if the kind of writing were decided after the fact. But literary form is judged from the text and its ancient setting, as with any ancient book, and Christian readers recognized figurative language in Genesis long before modern science: St. Augustine's commentary on the literal meaning of Genesis did not take the six days as ordinary days. At the same time the Church does not reduce the Bible to myth. It holds that the Gospels hand on real history (Dei Verbum 19), and that Genesis, in figurative language, affirms real events, such as a fall at the beginning of human history (CCC 390)." },
+              standing: "Catholics, Protestants and skeptics disagree about how literally to read particular passages, and Catholic scholars do too, within the limits the Church sets. Few dispute that ancient writers used the cosmological images of their time. The open question is where history ends and other kinds of writing begin in particular books, which the Church leaves largely to careful study.",
+              verses: ["Genesis 1:6–8"],
+              ask: ["The Bible is unscientific", "The Bible has errors", "The Bible teaches a flat earth"],
+            },
+          ],
+          sources: ["sep-atheism-agnosticism", "sep-naturalism"],
+        },
+      ],
+    },
   },
   {
     slug: "how-to-read-the-bible",
@@ -429,5 +479,55 @@ export const bibleTopics: Topic[] = [
       "what-is-the-bible", "where-to-start-reading-the-bible", "how-to-read-the-bible", "inspiration-of-scripture", "did-jesus-exist", "who-is-jesus",
       "resurrection", "what-did-jesus-teach", "divine-revelation", "council-of-nicaea",
     ],
+    debate: {
+      catholicPosition: {
+        summary:
+          "The Church holds that the four Gospels are of apostolic origin and that they faithfully hand on what Jesus “really did and taught” (Dei Verbum 18–19). It does not ask readers to treat historical study as a proof of faith, nor does it settle every question of authorship and dating by decree: Catholic scholars weigh that evidence like anyone else. The claim is that the Gospels are trustworthy witnesses, written within living memory of the events, whose differences are those of real testimony.",
+        authority: "doctrine",
+      },
+      perspectives: [
+        {
+          tradition: "agnosticism",
+          position:
+            "Many historians and readers who are agnostic, and some believers, hold that the Gospels are not eyewitness reports but anonymous writings composed decades after Jesus, shaped by the faith of later communities and in places inconsistent with one another. On this view the Gospels preserve real memories of Jesus, but they cannot easily be separated from later belief, and they cannot be read as straightforward history.",
+          variations: "Skeptical scholars differ widely. Some regard the Gospels as late and often contradictory sources; others are confident of their core reliability while doubting particular episodes. Very few historians doubt that Jesus existed or that he was crucified.",
+          arguments: [
+            {
+              id: "gospels-anonymous",
+              claim: "The Gospels are anonymous. The names Matthew, Mark, Luke and John were attached later by tradition.",
+              response:
+                "It is true that none of the four names its author in the text, and Catholic scholars discuss authorship openly. But anonymity was common in ancient histories and biographies, and the attributions are early and uniform. Papias, writing around 135 and quoted by Eusebius, already connects written Gospels with Mark and Matthew (Church History 3.39), and Irenaeus around 180 names all four (Against Heresies 3.1.1). No rival names for these books are known. The choice of Mark and Luke, who were not apostles, is also hard to explain if names were invented simply to lend authority.",
+              authority: "apologetic-argument",
+              reply: { objection: "An early attribution is still not evidence. Papias may not be describing our Matthew at all, and Irenaeus wrote a century and a half after the events.", response: "Catholics grant that Papias's remark that Matthew wrote in Hebrew is hard to match with our Greek Matthew, and that scholars disagree about it. The question is not whether the tradition can be proved beyond doubt, but whether a uniform early tradition is better explained by memory than by invention. The Church's own claim is careful: it holds that the four Gospels are of apostolic origin, handing on what the apostles preached, written down by apostles and by others close to them (Dei Verbum 18). That claim does not depend on settling who held the pen in every case." },
+              standing: "Historians agree that the Gospel texts do not name their authors and that the traditional names were attached by the second century. Whether the traditions are reliable is disputed: many critical scholars doubt that apostles wrote Matthew and John, while others defend the traditional attributions. Catholic teaching affirms the Gospels' apostolic origin without defining every question of authorship, and their trustworthiness does not rest on authorship alone.",
+              ask: ["Nobody knows who wrote the Gospels", "The Gospels are anonymous"],
+            },
+            {
+              id: "written-too-late",
+              claim: "The Gospels were written forty to seventy years after Jesus, long enough for legends to grow.",
+              response:
+                "Most scholars date Mark to around 65–75 and the other Gospels to the following decades; some date them earlier. That is within the lifetime of people who had known Jesus, and far earlier than the main surviving sources for many figures of ancient history: the fullest accounts of Alexander the Great were written centuries after his death. Paul's letters, written in the 50s, are earlier still, and hand on a summary of the faith that Paul says he himself received: that Christ died for our sins, was buried, was raised and appeared to Peter and to others (1 Corinthians 15:3–7). The core of the Gospel was being proclaimed within a few years of the events.",
+              authority: "apologetic-argument",
+              reply: { objection: "Memory is unreliable, and stories change as they are retold. A few decades is plenty of time for embellishment.", response: "Catholics agree that the way the stories were told was shaped in the retelling: the Church itself teaches that the evangelists selected, summarized and explained what had been handed on (CCC 126). But the first communities had recognized witnesses and teachers responsible for the tradition, and Paul speaks of handing on what he had received, the language of careful transmission. Development in wording and emphasis is not the same as inventing events, and the Church does not claim that the Gospels record Jesus' words like a transcript." },
+              standing: "The approximate dates are broadly agreed, give or take a decade or two. How well oral tradition preserved the memory of Jesus is debated among scholars of memory and oral cultures. Historical study can show that the Gospels are early and in contact with tradition reaching back to eyewitnesses; it cannot by itself show that every episode happened as told.",
+              verses: ["1 Corinthians 15:3–7"],
+              ask: ["The Gospels were written too late", "The Gospels were written decades after Jesus"],
+            },
+            {
+              id: "gospels-contradict",
+              claim: "The Gospels contradict each other, for example about who went to the tomb and how many angels were there, so they cannot be reliable.",
+              response:
+                "The differences are real, and the Church does not hide them; it asks readers to understand how the evangelists wrote. They selected and arranged their material, did not always follow chronological order and did not report sayings word for word (Dei Verbum 19). In the Resurrection accounts they agree on the substance: women disciples, among them Mary Magdalene, found the tomb empty on the first day of the week, and the risen Jesus then appeared to his disciples. Differences in secondary details are what independent testimony usually looks like; identical accounts would rather suggest copying.",
+              authority: "apologetic-argument",
+              reply: { objection: "Some differences cannot be harmonized, such as the day of the Crucifixion in John and in the other Gospels. If one account is wrong, inerrancy fails.", response: "Catholic teaching locates the truth of Scripture in what the human authors assert, read according to the kind of writing they used (Dei Verbum 11–12; CCC 109–110). Some differences, such as John's timing of the Passover, may reflect theological arrangement or the use of different calendars; scholars propose several explanations and do not agree. The Church does not require every detail to be forced into harmony, and St. Augustine already allowed that when something in Scripture seemed contrary to the truth, the fault could lie with the copy, the translation or the reader (Letter 82)." },
+              standing: "Everyone agrees that the Gospels differ in details. Whether a difference amounts to an error depends on what the author meant to assert and on how freely ancient historians were expected to arrange and paraphrase. Some differences have plausible explanations; others remain open questions among believing scholars too. Agreement on the central events is broad.",
+              verses: ["Matthew 28:1–8", "Luke 24:1–10", "John 19:14"],
+              ask: ["The Gospels contradict each other", "Contradictions in the Gospels"],
+            },
+          ],
+          sources: ["sep-atheism-agnosticism"],
+        },
+      ],
+    },
   },
 ];

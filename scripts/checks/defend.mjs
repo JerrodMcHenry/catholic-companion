@@ -34,7 +34,7 @@ for (const { t, a } of all) {
   for (const q of a.ask ?? []) ok(q.trim().length > 3 && !/\?$/.test(q), `${t.slug}#${a.id}: everyday wording "${q}" is a statement (questions open the topic page)`);
 }
 for (const t of C.debateTopics) for (const f of t.debate.fathers ?? []) if (f.limits !== undefined) ok(f.limits.length > 40, `${t.slug}: ${f.name}: what the witness does not show is written`);
-// The second rounds reach the priority subjects of the brief (moral teaching has no objections yet; see the report).
+// The second rounds reach the priority subjects of the brief.
 const rounds = (slugs) => all.filter((x) => slugs.includes(x.t.slug) && x.a.reply).length;
 for (const [subject, slugs] of Object.entries({
   "God's existence": ["does-god-exist"],
@@ -50,6 +50,9 @@ for (const [subject, slugs] of Object.entries({
   Purgatory: ["purgatory"],
   "The Trinity and Christ's divinity": ["trinity-in-scripture", "divinity-of-jesus"],
   "Evil and suffering": ["problem-of-evil"],
+  "The reliability of the Gospels": ["understanding-the-four-gospels"],
+  "Inspiration, inerrancy and the manuscripts": ["inerrancy"],
+  "Objective morality and natural law": ["how-catholics-decide-right-and-wrong"],
 })) ok(rounds(slugs) >= 1, `${subject}: at least one objection is answered a second time`);
 // The objections the owner named, each answered as its own objection.
 for (const [slug, id] of [["praying-directly-to-god", "one-mediator-saints"], ["apostolic-succession", "call-no-man-father"], ["perpetual-virginity", "brothers-of-jesus"], ["immaculate-conception", "all-have-sinned"], ["mass-as-sacrifice", "once-for-all"], ["faith-and-works", "thief-on-the-cross"], ["statues-and-images", "second-commandment"], ["real-presence", "figurative-speech"], ["faith-and-works", "faith-alone"], ["purgatory", "not-in-scripture"], ["why-honor-mary", "worship-mary"], ["divinity-of-jesus", "never-said-i-am-god"]])
@@ -72,6 +75,33 @@ for (const g of C.commonArguments) for (const i of g.items) ok(links(defend, C.o
 ok(defend.includes('id="verses"'), "/apologetics: objections by Bible verse");
 for (const { t, a } of all) if (a.verses?.length) ok(links(defend, `/topic/${t.slug}#objection-${a.id}`), `/apologetics#verses links ${t.slug}#${a.id}`);
 ok(links(page("/apologetics/protestantism"), "/topic/faith-and-works#objection-faith-alone"), "/apologetics/protestantism links the further exchange on faith alone");
+
+// 2b. Defend's four experiences (2026-12-15): each with its own address, the earlier anchors inside them, counts
+// computed from the content, every objection reachable without search, the curated list labelled as such.
+const { apologeticsSubjects, featuredObjections, evidenceStrands } = await import(`${R}/content/apologetics.ts`);
+const text = defend.replaceAll("<!-- -->", "");
+for (const id of ["find", "compare", "evidence", "study"]) ok(defend.includes(`id="${id}" data-experience`) && links(defend, `#${id}`), `/apologetics: the ${id} experience has its own address`);
+for (const id of ["subjects", "verses", "arguments", "questions", "more", "traditions", "christians-title", "case", "history", "scripture", "reason", "pathway", "resources", ...C.commonArguments.map((_, i) => `objections-${i + 1}`)])
+  ok(defend.includes(`id="${id}"`), `/apologetics: the anchor #${id} is kept`);
+ok(text.includes(`${all.length} objections are answered on ${C.debateTopics.length} topic pages`), `/apologetics: the objection total (${all.length}) is computed and shown`);
+ok(defend.includes("Common objections, in everyday words"), "/apologetics: the curated objections are labelled as such");
+const curated = C.commonArguments.flatMap((g) => g.items).length;
+ok(text.includes(`${curated} objections as people usually put them`), `/apologetics: the curated count (${curated}) is shown`);
+for (const { t, a } of all) ok(links(defend, `/topic/${t.slug}#objection-${a.id}`), `/apologetics: ${t.slug}#${a.id} can be reached without search`);
+for (const s of apologeticsSubjects) {
+  const ts = [...s.key, ...s.more].map((x) => C.getTopic(x)).filter((t) => t.debate);
+  const n = ts.reduce((k, t) => k + t.debate.perspectives.reduce((j, p) => j + p.arguments.length, 0), 0);
+  if (n) ok(text.includes(`${n} objection${n === 1 ? "" : "s"} answered on ${ts.length} page`), `/apologetics: ${s.title} says what its count means (${n} objections)`);
+  const sp = page(`/apologetics/subjects/${s.slug}`);
+  if (n) ok(sp.includes('id="every-objection"') && ts.every((t) => t.debate.perspectives.every((p) => p.arguments.every((a) => links(sp, `/topic/${t.slug}#objection-${a.id}`)))), `/apologetics/subjects/${s.slug}: every objection on its pages is listed`);
+}
+for (const [slug, id] of featuredObjections) ok(links(defend, `/topic/${slug}#objection-${id}`) && all.some((x) => x.t.slug === slug && x.a.id === id), `/apologetics: featured objection ${slug}#${id} exists and is linked`);
+for (const s of evidenceStrands) ok(defend.includes(s.title) && s.limit.length > 40, `/apologetics: the evidence strand "${s.title}" says what it cannot show alone`);
+for (const href of ["/learn/bible/connections", "/learn/church-explorer", "/apologetics/beliefs-through-history", "/topic/who-are-the-church-fathers", "/topic/apostolic-succession", "/learn/scripture/how-we-got-the-bible", "/learn/faith-journeys"])
+  ok(defend.includes(`href="${href}`), `/apologetics: Explore the Evidence links ${href}`);
+ok((defend.match(/role="tab"/g) ?? []).length >= 9, "/apologetics: the pathway, traditions and verses are selectable");
+ok((defend.match(/<noscript>/g) ?? []).length >= 1, "/apologetics: everything shows without JavaScript");
+for (const t of C.debateTopics) ok(/aria-label="Parts of the case"/.test(page(`/topic/${t.slug}`)) && page(`/topic/${t.slug}`).includes("The Catholic claim:"), `/topic/${t.slug}: the case map states the claim and its parts`);
 
 // 3. Every link to an objection anywhere in the build names an objection that exists on that page.
 const ids = new Set(all.map(({ t, a }) => `/topic/${t.slug}#objection-${a.id}`));

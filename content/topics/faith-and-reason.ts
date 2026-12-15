@@ -136,6 +136,8 @@ export const faithAndReason: Topic[] = [
               response:
                 "Science explains how natural things act and develop. The arguments for God ask a different question: why anything exists and continues to exist at all (CCC 31–34). The Church teaches that methodical research in every field “can never conflict with the faith” (CCC 159). A scientific account of a process does not answer why there is a world to explain.",
               authority: "apologetic-argument",
+              reply: { objection: "Asking why anything exists at all assumes there must be an answer. The universe could simply be a brute fact.", response: "That is a possible position, and some philosophers hold it. Catholics reply that we do not normally accept brute facts: science itself proceeds on the expectation that things have explanations, and it would be strange to drop that expectation only for the existence of everything. The classical arguments ask what could explain why things that need not exist exist at all, and conclude that the explanation must be something that does not itself depend on anything else, which is what believers mean by God (CCC 31–34)." },
+              standing: "Whether the universe needs an explanation beyond itself is one of the basic disagreements between theists and atheists, and serious philosophers hold each view. Science does not settle it, because the question is why there are things and laws at all, not how they behave.",
               ask: ["Science disproves God","Science explains everything"],
             },
             {

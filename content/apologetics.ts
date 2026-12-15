@@ -243,3 +243,49 @@ export const apologeticsResources: { title: string; description: string; ids: st
     ids: ["video-schmitz-why-be-catholic", "video-schmitz-worship-saints"],
   },
 ];
+
+// Find an Answer (2026-12-15): the objections shown first on Defend, as [topic, objection id]. Each is answered on its
+// topic page; scripts/checks/defend.mjs checks that every one exists.
+export const featuredObjections: [string, string][] = [
+  ["why-honor-mary", "worship-mary"],
+  ["sola-scriptura", "scripture-equips"],
+  ["real-presence", "figurative-speech"],
+  ["faith-and-works", "faith-alone"],
+  ["purgatory", "not-in-scripture"],
+  ["why-confess-to-a-priest", "only-god-forgives"],
+  ["divinity-of-jesus", "never-said-i-am-god"],
+  ["perpetual-virginity", "brothers-of-jesus"],
+];
+
+// Explore the Evidence (2026-12-15): the kinds of evidence behind Catholic answers, what each can show and what it
+// cannot show on its own, so that no single strand is presented as proving every conclusion.
+export const evidenceStrands = [
+  {
+    id: "scripture",
+    title: "Scripture",
+    glyph: "scroll",
+    asks: "What did God reveal, and what did the biblical authors mean?",
+    limit: "A verse needs reading in context; Christians who share the Bible still disagree about what some passages teach.",
+  },
+  {
+    id: "early-church",
+    title: "The early Church",
+    glyph: "quill",
+    asks: "How did the first Christians, taught by the apostles and their successors, understand the faith?",
+    limit: "One early writer shows what some Christians believed at a time and place, not always what all believed.",
+  },
+  {
+    id: "history",
+    title: "History",
+    glyph: "church",
+    asks: "What happened, and how did beliefs and practices develop over the centuries?",
+    limit: "Historical study weighs probabilities. It can show that a belief is early or well attested, not that it is revealed by God.",
+  },
+  {
+    id: "reason",
+    title: "Philosophy and reason",
+    glyph: "creation",
+    asks: "What can careful thinking show about God, the human person and the reasonableness of faith?",
+    limit: "Reason can show that faith is reasonable and answer objections; it does not reach what God alone reveals.",
+  },
+] as const;

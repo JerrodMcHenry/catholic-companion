@@ -39,6 +39,95 @@ export const morality: Topic[] = [
     },
     resources: ["ca-conscience-heschmeyer", "video-ti-natural-law", "video-barron-modernity-morality"],
     related: ["conscience", "ten-commandments", "what-is-sin", "mortal-and-venial-sin", "thomas-more-and-john-fisher"],
+    debate: {
+      catholicPosition: {
+        summary:
+          "Catholics hold that there are objective moral truths, grounded in God and in human nature, that reason can know: the natural law, which God has also revealed more fully in Scripture and in Christ (CCC 1954–1960). Moral teaching protects the goods that let human beings flourish rather than imposing arbitrary rules. Conscience must be followed, and it must also be formed, with the help of the Church's teaching (CCC 1776–1802, 2039).",
+        authority: "doctrine",
+      },
+      perspectives: [
+        {
+          tradition: "atheism",
+          position:
+            "Atheists hold a wide range of moral views. Many are moral realists who think that moral truths exist without God; others think that morality is a human creation, rooted in evolution, culture and agreement. Many object that religious morality is arbitrary or authoritarian, and that individuals, not churches, should decide moral questions for themselves.",
+          variations: "Secular ethics includes consequentialists, Kantians, virtue ethicists and relativists, who disagree with one another as much as with Catholics. Some of these objections are also made by religious believers, including some Catholics.",
+          arguments: [
+            {
+              id: "morality-is-relative",
+              claim: "Morality is relative: cultures disagree about right and wrong, so there is no objective moral truth.",
+              response:
+                "That people disagree does not show there is no truth, any more than old disagreements about the shape of the earth showed it had none. Cultures also agree more than the objection suggests: all forbid some killing, value fairness and loyalty, and honor the care of children. Above all, we speak of moral progress, as when slavery was abolished; if morality were only custom, abolition would be a change of fashion, not an improvement. The Church teaches that the natural law is known by reason and binds all people, though not everyone perceives its precepts clearly (CCC 1956, 1960).",
+              authority: "apologetic-argument",
+              reply: { objection: "Talk of moral progress only means that today's values judge yesterday's. It assumes the standard it is trying to prove.", response: "Catholics reply that almost no one can live as if that were true: to say that slavery was only different, not wrong, gives up something nearly everyone knows. Relativists also usually commend tolerance as binding on everyone, which is itself an objective moral claim. This does not prove the Catholic account of morality, but it shows that denying objective morality comes at a high cost, and that the burden of argument does not fall only on those who affirm it." },
+              standing: "Whether there are objective moral truths is an open question in philosophy, and many philosophers, religious and not, defend moral realism. Catholics add a further claim, that moral truth is grounded in God and in human nature, which secular realists do not accept. Agreement that some things are really wrong is the common ground from which that further discussion can begin.",
+              ask: ["Morality is relative", "There is no objective morality", "Right and wrong are just opinions"],
+            },
+            {
+              id: "good-without-god",
+              claim: "You do not need God to be good. Atheists can be just as moral as believers.",
+              response:
+                "Catholics agree. The Church teaches that the moral law is written on the human heart and can be known by reason, so people who do not believe in God can know and do much that is good (CCC 1954–1956; Romans 2:14–15). The question is not whether atheists can be good but what makes goodness real and binding. If there is no God and human beings are only the product of blind processes, it is hard to say why moral claims bind us, rather than expressing feelings or social pressure.",
+              authority: "apologetic-argument",
+              reply: { objection: "Grounding morality in God fails too. Either something is good because God commands it, which makes morality arbitrary, or God commands it because it is good, which makes God unnecessary. This is the dilemma of Plato's Euthyphro.", response: "Catholic theology, following Aquinas, takes a third way. God does not invent goodness by decree, nor does he look to a standard outside himself: God is goodness itself, and his commands express his nature and his wisdom in creating human beings with a nature that has its own good. Moral truths are therefore neither arbitrary nor independent of God, and because they are known through the nature he created, reason can grasp them before faith does." },
+              standing: "Both sides agree that unbelievers can recognize and do good. The disagreement concerns the foundation of morality: whether objective moral truths can exist in a universe without God. Philosophers defend secular moral realism with serious arguments, and theists reply that such views leave the binding force of morality unexplained. Neither side has an argument the other accepts as decisive.",
+              verses: ["Romans 2:14–15"],
+              ask: ["You don't need God to be good", "Atheists can be moral"],
+            },
+            {
+              id: "is-ought",
+              claim: "Natural law commits a fallacy: you cannot derive what we ought to do from facts about nature.",
+              response:
+                "David Hume famously argued that no “ought” follows from an “is” alone. Natural law theory does not try to deduce morality from biological facts. Aquinas held that practical reason grasps its first principle directly: “good is to be done and pursued, and evil is to be avoided” (Summa Theologiae I-II, q. 94, a. 2). Reason then recognizes what is good for beings with our nature, such as preserving life, raising children, knowing the truth and living in society. The “ought” is there from the start, in reason's grasp of the good.",
+              authority: "apologetic-argument",
+              reply: { objection: "Nature has no purposes. Evolution explains our inclinations, and some natural inclinations, such as aggression, are bad, so “natural” cannot be a guide.", response: "Catholics agree that not every inclination is a guide: the natural law is a law of reason, and the passions are good only when reason orders them to the good (CCC 1767). “Natural” here does not mean what is frequent or biologically driven, but what fulfills a human being as a rational and social creature. Whether nature has purposes is a real philosophical question. The Catholic view stands in the tradition of Aristotle, and its defenders argue that we cannot describe living things, including health and illness, without some idea of what they are for." },
+              standing: "Whether moral truths can be grounded in human nature depends on whether nature has ends, a question on which philosophers deeply disagree. Natural law thinkers themselves differ about how to state the theory, and some of its applications are disputed among them. The Catholic claim is modest at its base: that reason can know basic human goods without first accepting revelation.",
+              ask: ["Natural law is a fallacy", "You can't get an ought from an is"],
+            },
+            {
+              id: "arbitrary-rules",
+              claim: "Catholic moral teaching is a list of arbitrary restrictions, especially about sex, that limit people's freedom.",
+              response:
+                "The Church presents its moral teaching with reasons, not as bare rules: each precept protects a good, such as life, marriage, truthfulness or the dignity of the body, and can be examined and argued for (CCC 1950–1953). It also understands freedom differently. Freedom is not only the absence of limits but the power to choose the good; the Catechism teaches that the more a person does what is good, the freer he becomes, and that choosing evil is an abuse of freedom that leads to slavery to sin (CCC 1731–1733).",
+              authority: "apologetic-argument",
+              reply: { objection: "Even many Catholics, and some who accept natural law, reject some of these teachings, such as the teaching on contraception. That suggests the reasons are not as clear as claimed.", response: "Catholics grant that some teachings are hard to accept and that their arguments do not persuade everyone; the Church itself says that not everyone perceives the natural law clearly and immediately (CCC 1960). It does not rest these teachings on argument alone: it teaches them with authority and asks Catholics to receive its authentic teaching with religious submission of mind and will, even when it is not solemnly defined (Lumen Gentium 25). Disagreement shows that moral questions can be hard, not that the teachings are arbitrary; each comes with reasons that can be studied." },
+              standing: "That the Church gives reasons for its moral teaching is clear from its documents. Whether those reasons succeed is contested, most sharply in sexual ethics, where many people, including some Catholics, reject the conclusions. The deeper disagreement is about what freedom and human fulfillment are.",
+              ask: ["Catholic rules are arbitrary", "The Church is obsessed with sex", "Catholic morality restricts freedom"],
+            },
+            {
+              id: "conscience-decides",
+              claim: "Each person should follow their own conscience; no church has the authority to tell adults what is right.",
+              response:
+                "The Church agrees that a person must follow the certain judgment of conscience (CCC 1790), and that no one may be forced to act against it. But conscience is not a source of its own moral truths: it is a judgment of reason that applies a law it did not make, and it can be mistaken (CCC 1778, 1790–1791). For that reason it must be formed, and Catholics believe Christ gave the Church authority to teach moral truth as part of the faith (CCC 2032–2036). Personal conscience and the Church's teaching are meant to work together, not to compete (CCC 2039).",
+              authority: "apologetic-argument",
+              reply: { objection: "If conscience must always be obeyed, then whenever a person's conscience disagrees with the Church, that person is right to follow conscience.", response: "A person must follow a certain conscience, even an erring one, and is not guilty of an error that comes from ignorance for which he is not responsible (CCC 1790–1793). But the duty to follow conscience comes with a duty to form it honestly, which for a Catholic includes taking the Church's teaching as a guide, not as one opinion among others (CCC 1783–1785). Disagreement is therefore a reason to study, pray and seek counsel; a conscience can be sincere and still mistaken." },
+              standing: "Catholics and secular thinkers agree that conscience must not be coerced and that people are responsible for following it. They differ about authority: whether a teaching office can know moral truth that binds those who do not see it. Within the Church, how conscience relates to particular teachings is discussed seriously, but the principle that conscience is to be formed by the Church's teaching is itself Church teaching (CCC 2039; Veritatis Splendor 64).",
+              ask: ["Follow your conscience", "My conscience is my guide", "The Church can't tell me what's right"],
+            },
+            {
+              id: "free-will-illusion",
+              claim: "Neuroscience shows that free will is an illusion, so no one is really morally responsible.",
+              response:
+                "Experiments such as Benjamin Libet's, which recorded brain activity before people reported deciding to move, are often cited for this. But they concern simple, unplanned movements, and what they show is disputed among neuroscientists and philosophers; later research suggested that the measured activity may reflect a general readiness rather than a decision. The Church teaches that freedom is real (CCC 1730–1731) and also that responsibility can be diminished by ignorance, fear, habit and other factors (CCC 1735), so it does not claim that every choice is fully free.",
+              authority: "apologetic-argument",
+              reply: { objection: "Even without neuroscience, every event has prior causes. If our choices are caused by our brains and our past, they are not free in any meaningful sense.", response: "This is the old problem of determinism, and philosophers are divided on it: many argue that freedom is compatible with causes, others that it is not. Catholics hold that the human person is not only a material process, because the spiritual soul is the form of the body (CCC 365), and that a free agent is moved by reasons, not only by causes. The objection also struggles in practice: those who make it still praise, blame and argue as if others could weigh reasons and change their minds." },
+              standing: "Whether free will exists, and what it is, is among the most disputed questions in philosophy, and neuroscience has not settled it. Catholic teaching holds that freedom is real but limited, and that judging an act and judging a person's responsibility for it are different things.",
+              ask: ["Free will is an illusion", "There is no free will"],
+            },
+            {
+              id: "dignity-is-religious",
+              claim: "Human dignity is a religious idea. Human beings are animals, and moral status depends on abilities such as reason and self-awareness.",
+              response:
+                "Many people who are not religious also defend equal human dignity, which is affirmed in declarations of human rights. The Catholic reason for it is that every human being is created in God's image, someone rather than something (CCC 357, 1700). If moral worth depended on present abilities, it would rise and fall with intelligence, age and health, and newborns, people with severe disabilities and people with dementia would count for less. The Catholic view grounds dignity in what a human being is, not in what he or she can do at the moment.",
+              authority: "apologetic-argument",
+              reply: { objection: "Views based on abilities can still protect infants and disabled people by other means, such as their relationships, their potential or the interests of others.", response: "Some do, and their defenders take that protection seriously. Catholics reply that protection then depends on other people's interests, or on a capacity that some human beings will never have, so it remains conditional. Equal dignity is most secure if it belongs to every human being by nature. This is a philosophical argument made by people of many beliefs; the Church adds that faith confirms and deepens what reason can see." },
+              standing: "That every human being has equal dignity is very widely affirmed, including in the Universal Declaration of Human Rights (1948), but its foundation is debated. Some philosophers defend views on which moral status depends on capacities, with consequences for the beginning and end of life. The Catholic position, shared by many who are not Catholic, is that dignity belongs to every human being by nature.",
+              ask: ["Humans are just animals", "Human dignity is a religious idea"],
+            },
+          ],
+          sources: ["sep-moral-realism", "sep-moral-anti-realism"],
+        },
+      ],
+    },
   },
   {
     slug: "conscience",

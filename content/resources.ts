@@ -370,6 +370,22 @@ const general: Resource[] = [
     url: "https://plato.stanford.edu/entries/atheism-agnosticism/",
     note: "What philosophers mean by atheism and agnosticism.",
   },
+  {
+    id: "sep-moral-realism",
+    type: "source",
+    title: "Moral Realism",
+    source: "Stanford Encyclopedia of Philosophy",
+    url: "https://plato.stanford.edu/entries/moral-realism/",
+    note: "The view that there are objective moral facts, and the arguments for and against it.",
+  },
+  {
+    id: "sep-moral-anti-realism",
+    type: "source",
+    title: "Moral Anti-Realism",
+    source: "Stanford Encyclopedia of Philosophy",
+    url: "https://plato.stanford.edu/entries/moral-anti-realism/",
+    note: "The views that deny objective moral facts, including relativism and error theory.",
+  },
 
   // Articles
   {

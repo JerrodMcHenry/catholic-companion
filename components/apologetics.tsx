@@ -3,7 +3,7 @@
 // witnesses, for use in a conversation. The full answer stays on the topic page.
 
 import Link from "next/link";
-import { cite, getTopic, objectionHref, type CommonArgument, type Resource, type Topic } from "@/content";
+import { cite, getTopic, getTradition, objectionHref, type CommonArgument, type Resource, type Topic } from "@/content";
 import { mediaLine } from "@/content/types";
 import { SaveButton } from "@/components/save-button";
 import { Segments } from "@/components/segments";
@@ -111,6 +111,103 @@ export function RecordingRows({ resources }: { resources: Resource[] }) {
           <SaveButton kind="resource" id={r.id} title={r.title} compact />
         </li>
       ))}
+    </ul>
+  );
+}
+
+/** The first sentence of a response, for a short preview (not after "St.", "ch." and the like). */
+export function firstSentence(text: string, min = 0): string {
+  const one = firstSentenceOnly(text);
+  if (one.length >= min || one.length === text.length) return one;
+  return `${one} ${firstSentence(text.slice(one.length).trimStart(), min - one.length)}`;
+}
+
+function firstSentenceOnly(text: string) {
+  const end = /[.?!](?=\s+[“"(A-Z])/g;
+  for (let m = end.exec(text); m; m = end.exec(text)) {
+    if (/\b(St|ch|cf|Dr|vol|art|nos?|e\.g|i\.e)$/i.test(text.slice(Math.max(0, m.index - 4), m.index))) continue;
+    return text.slice(0, m.index + 1);
+  }
+  return text;
+}
+
+/** Every objection answered on the given topic pages (2026-12-15), grouped by page, each linking to the objection
+ *  itself, with who raises it and whether it has a further exchange. */
+export function ObjectionsByTopic({ topics }: { topics: Topic[] }) {
+  return (
+    <div className="space-y-5">
+      {topics.map((t) => {
+        const args = t.debate!.perspectives.flatMap((p) => p.arguments.map((a) => ({ a, tradition: getTradition(p.tradition)!.name })));
+        return (
+          <div key={t.slug}>
+            <p className="leading-snug font-semibold text-ink">
+              <Link href={`/topic/${t.slug}#objections`} className="hover:text-accent hover:underline">
+                {t.question}
+              </Link>{" "}
+              <span className="font-normal text-ink-soft">({args.length})</span>
+            </p>
+            <ul className="mt-1.5 divide-y divide-line border-y border-line">
+              {args.map(({ a, tradition }) => (
+                <li key={a.id}>
+                  <Link href={`/topic/${t.slug}#objection-${a.id}`} className="group flex min-h-11 items-center gap-3 py-2">
+                    <span className="flex-1 leading-snug">
+                      <span className="text-ink group-hover:text-accent">&ldquo;{a.claim}&rdquo;</span>
+                      <span className="mt-0.5 block text-[0.9375rem] text-ink-soft">
+                        {tradition}
+                        {a.reply ? " · with a further exchange" : ""}
+                      </span>
+                    </span>
+                    {chevron}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+const mediaIcon = { "aria-hidden": true, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+
+/** Recordings as cards (2026-12-15): a drawn tile that says at a glance whether it is a video or audio, its length, the
+ *  title, who presents it and for whom, the review label, and Save. No thumbnails are loaded from other sites (no
+ *  outside requests, nothing embedded); the link opens the publisher's own page. */
+export function MediaCards({ resources }: { resources: Resource[] }) {
+  return (
+    <ul className="grid gap-3 md:grid-cols-2">
+      {resources.map((r) => {
+        const audio = r.type === "podcast";
+        const kind = audio ? "Audio" : "Video";
+        return (
+          <li key={r.id} data-media-kind={kind} className="flex min-w-0 items-stretch gap-2">
+            <a href={r.url} target="_blank" rel="noopener noreferrer" className="group flex min-w-0 flex-1 overflow-hidden rounded-2xl border border-line bg-card transition-colors hover:border-gold">
+              <span aria-hidden="true" className="relative flex w-16 shrink-0 flex-col items-center justify-center gap-1.5 bg-tint text-accent sm:w-28">
+                <svg {...mediaIcon} className="size-7 sm:size-9">
+                  {audio ? (
+                    <path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15h3.5v5.5H5.5A1.5 1.5 0 0 1 4 19zm16 0h-3.5v5.5h2A1.5 1.5 0 0 0 20 19z" />
+                  ) : (
+                    <>
+                      <rect x="2.5" y="5" width="19" height="14" rx="3" />
+                      <path d="m10 9 5 3-5 3z" fill="currentColor" />
+                    </>
+                  )}
+                </svg>
+                <span className="text-[0.75rem] font-semibold tracking-wide text-gold-ink uppercase">{kind}</span>
+                {r.duration && <span className="text-[0.8125rem] font-medium text-ink-soft">{r.duration}</span>}
+              </span>
+              <span className="min-w-0 flex-1 px-3.5 py-3 [overflow-wrap:anywhere]">
+                <span className="block leading-snug font-semibold text-ink group-hover:text-accent group-hover:underline">{r.title}</span>
+                <span className="mt-0.5 block text-base leading-snug text-ink-soft">{[r.presenter, r.source !== r.presenter && r.source].filter(Boolean).join(" · ")}</span>
+                <span className="mt-1 block text-[0.9375rem] leading-snug text-ink-soft">{[kind, r.duration, mediaLine(r)].filter(Boolean).join(" · ")}</span>
+                <span className="sr-only">(opens in a new tab)</span>
+              </span>
+            </a>
+            <SaveButton kind="resource" id={r.id} title={r.title} compact />
+          </li>
+        );
+      })}
     </ul>
   );
 }

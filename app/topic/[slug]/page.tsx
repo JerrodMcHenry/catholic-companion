@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CrisisNotice } from "@/components/crisis-notice";
 import { BackLink, CardLink, PdfGuide, MediaList, ResourceList, SectionTitle, TopicList } from "@/components/cards";
-import { DebateSections, Fathers } from "@/components/debate";
+import { CaseMap, DebateSections, Fathers } from "@/components/debate";
 import { CopyShare } from "@/components/copy-share";
-import { Glyph } from "@/components/explorer-ui";
 import { SaveButton } from "@/components/save-button";
 import { ProfileFacts, ProfileLessons, ProfilePeople, YoungMartyrNote } from "@/components/profile";
 import { Segments } from "@/components/segments";
@@ -155,51 +153,12 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
       {topic.debate &&
         (() => {
           const subject = apologeticsSubjects.find((s) => s.key.includes(topic.slug) || s.more.includes(topic.slug));
-          const args = topic.debate.perspectives.flatMap((p) => p.arguments);
-          const replies = args.filter((a) => a.reply).length;
-          const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
-          const parts: { href: string; glyph: string; label: string; size: string }[] = [
-            ...(scripture.length ? [{ href: "#teaching", glyph: "scroll", label: "Scripture", size: plural(scripture.length, "passage", "passages") }] : []),
-            ...(fathers?.length ? [{ href: "#from-the-fathers", glyph: "quill", label: "The early Church", size: plural(fathers.length, "witness", "witnesses") }] : []),
-            ...(catechism.length ? [{ href: "#church-teaching", glyph: "book", label: "Church teaching", size: plural(catechism.length, "Catechism reference", "Catechism references") }] : []),
-            {
-              href: "#objections",
-              glyph: "people",
-              label: "Objections",
-              size: `${args.length} answered${replies ? `, ${replies} in depth` : ""}`,
-            },
-          ];
           return (
-            <nav aria-label="In this answer" className="mt-6">
-              <p className="mb-2 text-base text-ink-soft">How the case is built. Each part supports the answer in its own way; none settles it alone. Choose one to go to it.</p>
-              <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                {parts.map((p) => (
-                  <li key={p.href}>
-                    <a
-                      href={p.href}
-                      className="flex h-full min-h-16 items-start gap-2.5 rounded-2xl border border-line bg-card px-3 py-2.5 transition-colors hover:border-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-ink"
-                    >
-                      <span className="mt-0.5 text-gold-ink">
-                        <Glyph name={p.glyph} className="size-5" />
-                      </span>
-                      <span>
-                        <span className="block font-semibold leading-snug text-accent">{p.label}</span>
-                        <span className="block text-[0.9375rem] leading-snug text-ink-soft">{p.size}</span>
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              {subject && (
-                <ul className="mt-2 flex flex-wrap gap-2">
-                  <li>
-                    <Link href={subjectHref(subject)} className="inline-flex min-h-11 items-center rounded-full border border-accent bg-card px-3.5 text-base font-medium text-accent hover:border-gold">
-                      Defend: {subject.title}
-                    </Link>
-                  </li>
-                </ul>
-              )}
-            </nav>
+            <CaseMap
+              topic={topic}
+              scriptureHref={(passage, hasNote, url) => (hasNote ? `#scripture-${slugify(passage)}` : url)}
+              subject={subject && { href: subjectHref(subject), title: subject.title }}
+            />
           );
         })()}
 

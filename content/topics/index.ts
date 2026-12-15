@@ -136,11 +136,11 @@ export const commonArguments: { group: string; items: CommonArgument[] }[] = [
       { claim: "There is no evidence that God exists.", slug: "does-god-exist" },
       { claim: "Jesus never claimed to be God.", slug: "divinity-of-jesus", objection: "never-said-i-am-god" },
       { claim: "The Trinity is a man-made doctrine.", slug: "trinity-in-scripture" },
-      { claim: "The Gospels contradict each other and were written too late to be trusted.", slug: "understanding-the-four-gospels" },
+      { claim: "The Gospels contradict each other and were written too late to be trusted.", slug: "understanding-the-four-gospels", objection: "gospels-contradict" },
       { claim: "Science contradicts Christianity.", slug: "faith-and-science" },
       { claim: "A loving God would not allow suffering.", slug: "problem-of-evil", objection: "logical-problem" },
       { claim: "All religions lead to God.", slug: "do-all-religions-lead-to-god" },
-      { claim: "Catholic moral teaching is out of step with modern society.", slug: "how-catholics-decide-right-and-wrong" },
+      { claim: "Catholic moral teaching is out of step with modern society.", slug: "how-catholics-decide-right-and-wrong", objection: "arbitrary-rules" },
     ],
   },
 ];

@@ -2,7 +2,10 @@
 // so that page stays short; it is rendered there and nowhere else.
 
 import Link from "next/link";
+import { firstSentence } from "@/components/apologetics";
+import { Chooser } from "@/components/chooser";
 import { CopyShare } from "@/components/copy-share";
+import { Glyph } from "@/components/explorer-ui";
 import { getTradition, resourcesFor, type Argument, type Authority, type Debate, type Topic } from "@/content";
 
 // Plain-language labels, so readers can tell Church teaching from apologetic reasoning.
@@ -223,5 +226,160 @@ export function TraditionObjections({ groups, family }: { groups: { title: strin
         </div>
       ))}
     </div>
+  );
+}
+
+const yearOf = (work: string) => Number(work.match(/\((?:about |around |c\. |before |after )?(\d{2,4})\)\s*$/)?.[1]) || undefined;
+
+/** How the case is built (2026-12-15): a compact map of a topic that answers objections. It states the Catholic claim
+ *  and its level of teaching, then the kinds of support behind it, one at a time: what each passage, early witness or
+ *  Church text contributes, and where other Christians and others read the evidence differently. The full sections stay
+ *  below; each part links to its own. It claims no more than the content does: no part is shown as a proof. */
+export function CaseMap({ topic, scriptureHref, subject }: { topic: Topic; scriptureHref: (passage: string, hasNote: boolean, url: string) => string; subject?: { href: string; title: string } }) {
+  const debate = topic.debate!;
+  const scripture = [...(topic.teaching.scripture ?? [])].sort((a, b) => Number(Boolean(b.note)) - Number(Boolean(a.note)));
+  const fathers = [...(debate.fathers ?? [])].map((f, i) => ({ ...f, year: yearOf(f.work), i })).sort((a, b) => (a.year ?? 9999) - (b.year ?? 9999) || a.i - b.i);
+  const catechism = topic.teaching.catechism ?? [];
+  const args = debate.perspectives.flatMap((p) => p.arguments.map((a) => ({ a, tradition: getTradition(p.tradition)!.name })));
+  const standing = args.filter((x) => x.a.standing);
+  const more = "mt-3 inline-flex min-h-11 items-center gap-1 font-semibold text-accent hover:underline";
+  const tab = (glyph: string, label: string, n: number) => (
+    <span className="flex w-full flex-col gap-1">
+      <span className="flex items-center justify-between">
+        <Glyph name={glyph} className="size-5" />
+        <span className="rounded-full bg-page/80 px-1.5 text-[0.8125rem] font-semibold text-ink">{n}</span>
+      </span>
+      <span className="leading-snug font-semibold">{label}</span>
+    </span>
+  );
+  const items = [
+    scripture.length > 0 && {
+      id: "scripture",
+      tab: tab("scroll", "Scripture", scripture.length),
+      panel: (
+        <div className="mt-2 rounded-xl border border-line bg-page px-4 py-3">
+          <p className="text-base text-ink-soft">The biblical basis, each passage read in its own context.</p>
+          <ul className="mt-2 space-y-2">
+            {scripture.slice(0, 4).map((r) => (
+              <li key={r.passage} className="leading-snug">
+                <a href={scriptureHref(r.passage, Boolean(r.note), r.url)} {...(r.note ? {} : { target: "_blank", rel: "noopener noreferrer" })} className={`font-semibold ${externalLink}`}>
+                  {r.passage}
+                  {!r.note && <span className="sr-only"> (opens in a new tab)</span>}
+                </a>
+                {r.note && <span className="mt-0.5 block text-base text-ink-soft">{firstSentence(r.note)}</span>}
+              </li>
+            ))}
+          </ul>
+          <a href="#teaching" className={more}>
+            All {scripture.length} passages, with notes <Glyph name="next" className="size-4" />
+          </a>
+        </div>
+      ),
+    },
+    fathers.length > 0 && {
+      id: "early-church",
+      tab: tab("quill", "The early Church", fathers.length),
+      panel: (
+        <div className="mt-2 rounded-xl border border-line bg-page px-4 py-3">
+          <p className="text-base text-ink-soft">How the first Christians understood it, in order of date, with what each witness does not show.</p>
+          <ol className="relative mt-3 space-y-3 border-l-2 border-gold/50 pl-4">
+            {fathers.map((f) => (
+              <li key={f.url} className="relative">
+                <span aria-hidden="true" className="absolute top-1.5 -left-[1.3rem] size-2.5 rounded-full bg-gold" />
+                <p className="leading-snug">
+                  {f.year && <span className="mr-1.5 font-semibold text-gold-ink">c. {f.year}</span>}
+                  <span className="font-semibold text-ink">{f.name}</span>
+                </p>
+                <p className="mt-0.5 text-base leading-snug text-ink-soft">{firstSentence(f.note)}</p>
+                {f.limits && (
+                  <p className="mt-0.5 text-base leading-snug text-ink-soft">
+                    <span className="font-medium text-ink">Does not show: </span>
+                    {firstSentence(f.limits)}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ol>
+          <a href="#from-the-fathers" className={more}>
+            The witnesses in full <Glyph name="next" className="size-4" />
+          </a>
+        </div>
+      ),
+    },
+    catechism.length > 0 && {
+      id: "church-teaching",
+      tab: tab("book", "Church teaching", catechism.length),
+      panel: (
+        <div className="mt-2 rounded-xl border border-line bg-page px-4 py-3">
+          <p className="leading-snug text-ink">
+            <span className="font-semibold">Level of teaching: </span>
+            {authorityLabel[debate.catholicPosition.authority]}
+          </p>
+          <p className="mt-1 text-base text-ink-soft">Where the Church states it, in the Catechism of the Catholic Church:</p>
+          <ul className="mt-1 flex flex-wrap gap-x-4">
+            {catechism.map((c) => (
+              <li key={c.paragraphs}>
+                <a href={c.url} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center ${externalLink}`}>
+                  CCC {c.paragraphs}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a href="#church-teaching" className={more}>
+            Church teaching and documents <Glyph name="next" className="size-4" />
+          </a>
+        </div>
+      ),
+    },
+    {
+      id: "views-differ",
+      tab: tab("people", "Where views differ", args.length),
+      panel: (
+        <div className="mt-2 rounded-xl border border-line bg-page px-4 py-3">
+          <p className="text-base text-ink-soft">
+            {debate.perspectives.map((p) => getTradition(p.tradition)!.name).join(", ")}: their objections and the Catholic responses
+            {standing.length ? ", with where the disagreement stands" : ""}.
+          </p>
+          {standing.length > 0 && (
+            <ul className="mt-2 space-y-2.5">
+              {standing.slice(0, 3).map(({ a, tradition }) => (
+                <li key={a.id} className="leading-snug">
+                  <a href={`#objection-${a.id}`} className="font-semibold text-accent underline decoration-line underline-offset-4 hover:decoration-accent">
+                    &ldquo;{a.claim}&rdquo;
+                  </a>
+                  <span className="mt-0.5 block text-base text-ink-soft">
+                    {tradition}. <span className="font-medium text-ink">Where it stands: </span>
+                    {firstSentence(a.standing!)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+          <a href="#objections" className={more}>
+            All {args.length} objections and responses <Glyph name="next" className="size-4" />
+          </a>
+        </div>
+      ),
+    },
+  ].filter((x) => x !== false);
+  return (
+    <nav aria-label="In this answer" className="mt-6 rounded-2xl border border-line bg-card px-4 py-4 sm:px-5">
+      <p className="text-[0.8125rem] font-semibold tracking-wide text-gold-ink uppercase">How the case is built</p>
+      <p className="mt-1 leading-snug text-ink">
+        <span className="font-semibold">The Catholic claim: </span>
+        {firstSentence(debate.catholicPosition.summary)}{" "}
+        <span className="text-[0.9375rem] font-medium text-gold-ink">({authorityLabel[debate.catholicPosition.authority]})</span>
+      </p>
+      <p className="mt-2 text-base text-ink-soft">Each kind of support does its own work, and none settles the question alone. Choose one to see what it shows.</p>
+      <Chooser label="Parts of the case" items={items} variant="tiles" listClassName="grid grid-cols-2 gap-2 md:grid-cols-4" className="mt-2" />
+      {subject && (
+        <p className="mt-3">
+          <Link href={subject.href} className="inline-flex min-h-11 items-center rounded-full border border-accent bg-card px-3.5 text-base font-medium text-accent hover:border-gold">
+            Defend: {subject.title}
+          </Link>
+        </p>
+      )}
+    </nav>
   );
 }
