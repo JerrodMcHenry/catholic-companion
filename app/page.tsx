@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SearchHandoffForm } from "@/components/search-handoff-form";
 import { GuideCard, SectionTitle } from "@/components/cards";
 import { quickLink } from "@/components/quick-link";
@@ -111,10 +112,10 @@ const questions: (Omit<Question, "deeper" | "answer" | "watch"> & { answer: stri
   },
 ];
 
-// NE1 (2026-12-11): the homepage welcomes, then offers the paths in the order of the destinations: Journey to
-// Catholicism & OCIA first, then Learn, Defend, Pray and Live; the Daily Catholic Companion; Life's Greatest Questions,
-// visible as eight compact questions (each answer opens on request); and Find a Parish. The most-asked objections are
-// direct links on the Defend card rather than a separate section, to keep the page short.
+// Homepage order (owner, 2026-12-14): the hero, Scripture and search; Life's Greatest Questions, visible as eight compact
+// questions (each answer opens on request); the Daily Catholic Companion; Find Your Catholic Community (the parish
+// locator); then Your Journey in the Catholic Faith: Journey to Catholicism & OCIA first, then Learn, Defend, Pray and
+// Live. The most-asked objections are direct links on the Defend card rather than a separate section.
 // Every card leads straight to an existing page.
 const icons = {
   journey: <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14" />,
@@ -128,7 +129,29 @@ const icons = {
       <circle cx="12" cy="10" r="2.3" />
     </>
   ),
+  // The chalice used for the Mass on Learn, and the key used for Confession on Live.
+  mass: <path d="M6.5 3h11c0 4.7-2.4 7.5-5.5 7.5S6.5 7.7 6.5 3zM12 10.5V18M8 21h8M9.5 18h5" />,
+  confession: (
+    <>
+      <circle cx="8" cy="16" r="4" />
+      <path d="m11 13 8.5-8.5M16 8l2 2M14 10l2 2" />
+    </>
+  ),
+  community: (
+    <>
+      <circle cx="9" cy="8" r="3" />
+      <path d="M3.5 20v-1a5.5 5.5 0 0 1 11 0v1M16 5.2a3 3 0 0 1 0 5.6M17.5 14a5.5 5.5 0 0 1 3 5v1" />
+    </>
+  ),
 };
+
+// Find Your Catholic Community: four reasons to visit a parish, each to the guidance that already exists for it.
+const community = [
+  { href: "/topic/first-time-at-mass", title: "Attend Mass", description: "What to expect at your first Mass.", icon: icons.mass },
+  { href: "/topic/how-to-go-to-confession", title: "Go to Confession", description: "How to go, step by step.", icon: icons.confession },
+  { href: "/start#considering", title: "Explore Catholicism", description: "Ask about OCIA at a parish near you.", icon: icons.journey },
+  { href: "/topic/finding-a-parish", title: "Connect with a parish", description: "Finding and joining a parish community.", icon: icons.community },
+];
 
 const objectionCount = commonArguments.reduce((n, g) => n + g.items.length, 0);
 
@@ -243,6 +266,59 @@ export default function HomePage() {
         </SearchHandoffForm>
       </section>
 
+      {/* NE1: Life's Greatest Questions, visible as eight compact questions; each answer opens on request. */}
+      <section aria-labelledby="questions">
+        <SectionTitle id="questions">Life&rsquo;s Greatest Questions</SectionTitle>
+        <p className="-mt-2 mb-4 max-w-2xl text-ink-soft">God, purpose, Jesus, suffering, salvation, death and truth: choose a question for a short answer.</p>
+        <QuestionGrid questions={grid} />
+      </section>
+
+      {/* The Daily Catholic Companion (formerly Today with Christ): a compact card; the hero and search never wait for it. */}
+      <TodayCard />
+
+      {/* Find Your Catholic Community (2026-12-14): the existing parish locator, raised to its own section. Nothing here
+          says that Mass or Confession times have been checked: visitors are asked to confirm them with the parish. */}
+      <section aria-labelledby="community" className="scroll-mt-6">
+        <SectionTitle id="community">Find Your Catholic Community</SectionTitle>
+        <div className="@container rounded-2xl border border-line bg-card p-4 sm:p-6">
+          <div className="grid gap-5 @min-[45rem]:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] @min-[45rem]:items-center @min-[45rem]:gap-8">
+            <div>
+              <p className="type-lead text-ink">
+                You don&rsquo;t have to walk this journey alone. Find a Catholic church near you and discover the beauty of living
+                your faith in community.
+              </p>
+              <Link
+                href="/find-a-parish"
+                className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-xl bg-accent px-5 font-semibold text-on-accent transition-colors hover:bg-accent-strong"
+              >
+                <svg {...lineIcon} strokeWidth={2} className="size-5 shrink-0">
+                  {icons.parish}
+                </svg>
+                Find a Parish Near You
+              </Link>
+              <p className="mt-3 text-base text-ink-soft">Please confirm Mass and Confession times with the parish before you go.</p>
+            </div>
+            <ul className="grid gap-2 @min-[30rem]:grid-cols-2">
+              {community.map((c) => (
+                <li key={c.href}>
+                  <Link href={c.href} className="flex min-h-11 items-start gap-3 rounded-xl border border-line bg-page p-3 transition-colors hover:border-gold">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-tint text-accent">
+                      <svg {...lineIcon} strokeWidth={2} className="size-5">
+                        {c.icon}
+                      </svg>
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block font-semibold text-ink">{c.title}</span>
+                      <span className="block text-base leading-snug text-ink-soft">{c.description}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <section aria-labelledby="journey">
         <SectionTitle id="journey">Your Journey in the Catholic Faith</SectionTitle>
         <p className="-mt-2 mb-4 max-w-2xl text-ink-soft">
@@ -250,6 +326,7 @@ export default function HomePage() {
           the faith, find guidance for every step of your journey.
         </p>
         <GuideCard
+          compact
           href="/start"
           title="Journey to Catholicism & OCIA"
           description="Considering becoming Catholic, or preparing in OCIA? Practical steps, a companion for your parish sessions, and what comes after."
@@ -262,15 +339,16 @@ export default function HomePage() {
         />
         {/* Columns follow the text size (2026-12-12, reflow): 45rem is exactly 768px and up at the standard text size. */}
         <div className="@container">
-        <ul className="mt-3 grid gap-3 @min-[45rem]:grid-cols-3">
+        <ul className="mt-3 grid items-start gap-3 @min-[45rem]:grid-cols-3">
           {/* #defend and #seasons: the homepage anchors from before NE1, kept for old links. */}
           {paths.map((d) => (
             <li key={d.href} id={d.href === "/apologetics" ? "defend" : undefined} className="scroll-mt-6">
-              <GuideCard {...d} />
+              <GuideCard compact {...d} />
             </li>
           ))}
           <li id="seasons" className="scroll-mt-6 @min-[45rem]:col-span-3">
             <GuideCard
+              compact
               href="/live"
               title="Live the Faith"
               description="God's love, mercy and hope in every season of life, in joy and in sorrow, and guidance for living the faith each day."
@@ -282,17 +360,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* The Daily Catholic Companion (formerly Today with Christ): a compact card; the hero and search never wait for it. */}
-      <TodayCard />
-
-      {/* NE1: Life's Greatest Questions, visible as eight compact questions; each answer opens on request. */}
-      <section aria-labelledby="questions">
-        <SectionTitle id="questions">Life&rsquo;s Greatest Questions</SectionTitle>
-        <p className="-mt-2 mb-4 max-w-2xl text-ink-soft">God, purpose, Jesus, suffering, salvation, death and truth: choose a question for a short answer.</p>
-        <QuestionGrid questions={grid} />
-      </section>
-
-      <GuideCard href="/find-a-parish" title="Find a Parish" description="Catholic churches near you, for Mass, Confession and OCIA." icon={icons.parish} level={2} />
     </div>
   );
 }

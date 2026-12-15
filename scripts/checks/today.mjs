@@ -33,11 +33,11 @@ ok(/^https:\/\/www\.wordonfire\.org\/reflections\/$/.test(T.dailyReflection.url)
 // Navigation and pages.
 const nav = readFileSync(`${R}/components/nav.tsx`, "utf8");
 // NE1 (2026-12-11) with the owner's correction of 2026-12-12: seven destinations, Home, Today, Learn, Defend, Pray,
-// Live and Spiritual Warfare. Today is its own destination, second as before NE1, and its pages and the calendar are marked under it; Pray
+// Live and Spiritual Warfare; Parishes (Find a Parish) added at the owner's request, 2026-12-14. Today is its own destination, second as before NE1, and its pages and the calendar are marked under it; Pray
 // stays a separate destination that links /today without repeating its card; the homepage keeps the card (below).
 const ids = [...nav.matchAll(/\bid: "(\w+)", label:|^\s{4}id: "(\w+)",$/gm)].map((m) => m[1] ?? m[2]);
 ok(/id: "today"[\s\S]*?href: "\/today"/.test(nav), "navigation: Today must be a destination");
-ok(JSON.stringify(ids) === JSON.stringify(["home", "today", "learn", "defend", "pray", "live", "warfare"]), `navigation order: ${ids}`);
+ok(JSON.stringify(ids) === JSON.stringify(["home", "today", "learn", "defend", "pray", "live", "warfare", "parishes"]), `navigation order: ${ids}`);
 const { routeDestination } = await import(`${R}/content/navigation.ts`);
 ok(routeDestination.today === "today" && routeDestination["liturgical-calendar"] === "today", "navigation: Today and the calendar should be marked under Today");
 const prayHub = readFileSync(`${R}/app/prayer/page.tsx`, "utf8");
@@ -46,7 +46,10 @@ const todayPage = readFileSync(`${R}/app/today/page.tsx`, "utf8");
 ok(todayPage.includes('href="/live"') && /how-to-go-to-confession/.test(todayPage) && /what-happens-at-mass/.test(todayPage), "Today must link Live the Faith, the Mass and Confession");
 for (const id of ["morning", "walking", "evening", "study"]) ok(todayPage.includes(`id="${id}"`), `Today section ${id} missing`);
 const home = readFileSync(`${R}/app/page.tsx`, "utf8");
-ok(home.indexOf("<TodayCard />") > home.indexOf("</Form>") && home.indexOf("<TodayCard />") < home.indexOf('aria-labelledby="questions"'), "homepage: the Today card belongs right below the hero and search");
+// Homepage order (owner, 2026-12-14): hero and search, Life's Greatest Questions, the Today card, Find Your Catholic
+// Community, then Your Journey in the Catholic Faith.
+const homeOrder = ["</SearchHandoffForm>", 'aria-labelledby="questions"', "<TodayCard />", 'aria-labelledby="community"', 'aria-labelledby="journey"'].map((s) => home.indexOf(s));
+ok(homeOrder.every((n, i) => n > 0 && (i === 0 || n > homeOrder[i - 1])), `homepage: sections out of order (${homeOrder})`);
 ok(/1 John 4:19/.test(home) && /home-search/.test(home) && /find-a-parish/.test(home), "homepage: verse, search and Find a Parish kept");
 
 // Privacy: nothing stored, no permission requested.

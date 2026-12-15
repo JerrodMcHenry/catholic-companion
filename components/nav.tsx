@@ -1,7 +1,8 @@
 "use client";
 
 // Site navigation (NE1, 2026-12-11; Today and Spiritual Warfare restored as destinations at the owner's request,
-// 2026-12-12). Seven destinations: Home, Today, Learn, Defend, Pray, Live and Spiritual Warfare. Today is the Daily
+// 2026-12-12; Parishes added 2026-12-14). Eight destinations: Home, Today, Learn, Defend, Pray, Live, Spiritual Warfare
+// and Parishes (Find a Parish). Today is the Daily
 // Catholic Companion (/today) and keeps its card on the homepage; Faith Through Every Season of Life sits inside Live. Wide screens show the destinations in the header; narrower screens show a bottom
 // tab bar. Search and Saved are utilities that stay in the header at every width.
 // A client component only because it highlights the current section.
@@ -49,6 +50,18 @@ const tabs: { id: Section; label: string; short?: React.ReactNode; href: string;
     href: "/category/spiritual-warfare",
     icon: <path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6zM12 8v7.5M9.3 10.7h5.4" />,
   },
+  // The location pin used for Find a Parish on the homepage.
+  {
+    id: "parishes",
+    label: "Parishes",
+    href: "/find-a-parish",
+    icon: (
+      <>
+        <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" />
+        <circle cx="12" cy="10" r="2.3" />
+      </>
+    ),
+  },
 ];
 
 // The destination each page and category belongs to is data, in content/navigation.ts (shared with the layout and
@@ -87,11 +100,12 @@ export function HeaderNav({ map }: { map: SectionMap }) {
   const active = currentSection(pathname, map);
   return (
     <div className="flex min-w-0 flex-wrap items-center justify-end gap-1">
-      {/* All seven destinations as text links, on one line from 1024px at normal text sizes; with enlarged text they wrap
-          onto further lines rather than overflow (DL2). Icons are used in the mobile tab bar. The same seven, in the same
+      {/* All eight destinations as text links, on one line from 1024px at normal text sizes; with enlarged text they wrap
+          onto further lines rather than overflow (DL2). Icons are used in the mobile tab bar. The same eight, in the same
           order, at every width. */}
       <nav aria-label="Main" className="hidden lg:block">
-        <ul className="flex flex-wrap items-center justify-end gap-1">
+        {/* Eight destinations (2026-12-14): tighter padding so they stay on the wordmark's line from 1024px; each is still at least 44px. */}
+        <ul className="flex flex-wrap items-center justify-end xl:gap-1">
           {tabs.map((tab) => {
               const on = active === tab.id;
               const warfare = tab.id === "warfare";
@@ -100,8 +114,13 @@ export function HeaderNav({ map }: { map: SectionMap }) {
                   <Link
                     href={tab.href}
                     aria-current={on ? "page" : undefined}
-                    className={`flex min-h-11 items-center gap-2 rounded-full px-2.5 font-medium whitespace-nowrap transition-colors xl:px-4 ${
-                      on ? (warfare ? "bg-feature text-ink dark:text-feature-ink" : "bg-tint text-accent") : "text-ink-soft hover:bg-tint hover:text-ink"
+                    // Hover (2026-12-14) underlines the name; only the current destination has the filled pill.
+                    className={`flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full px-1.5 font-medium whitespace-nowrap underline-offset-[6px] transition-colors xl:px-3 ${
+                      on
+                        ? warfare
+                          ? "bg-feature text-ink dark:text-feature-ink"
+                          : "bg-tint text-accent"
+                        : "text-ink-soft decoration-gold decoration-2 hover:text-ink hover:underline"
                     }`}
                   >
                     {tab.label}
@@ -135,12 +154,12 @@ export function HeaderNav({ map }: { map: SectionMap }) {
 
 // The bar below 1024px, in three states chosen by container queries in rem (which follow the text size, so enlarged
 // text moves between them as a narrower screen would). Every destination stays visible in all three; none is hidden,
-// scrolled away, truncated or shrunk. A tab needs about 3.15rem: the widest label ("Warfare", semibold) is 2.9rem,
-// plus its padding.
-// - 22.25rem and wider (seven tabs fit): a fixed bar of one row. Every phone from about 356px at the standard text size.
-// - 12.75rem to 22.25rem: a fixed bar of two rows, four and three. For example 320px at the standard text size, or a
-//   390px phone with text at 125% to 150%.
-// - Below 12.75rem (not even four fit, e.g. 320px with text at 160% or more, or 390px at 200%): a fixed bar would cover
+// scrolled away, truncated or shrunk. A tab needs about 3.4rem: the widest label ("Parishes", semibold, since
+// 2026-12-14) is about 3.15rem, plus its padding.
+// - 27.5rem and wider (eight tabs fit): a fixed bar of one row. From about 440px at the standard text size, and tablets.
+// - 13.75rem to 27.5rem: a fixed bar of two rows of four. Most phones at the standard text size (320px to 430px), or
+//   a wider screen with enlarged text.
+// - Below 13.75rem (not even four fit, e.g. 320px with text at 150% or more, or 390px at 200%): a fixed bar would cover
 //   a third of the screen or more, so the same navigation is drawn in the page instead, under the header, wrapping as
 //   needed. It scrolls away with the page and covers nothing.
 // It sits right after the header in the page (as the header's navigation does on wide screens), so it is read and
@@ -151,19 +170,19 @@ export function TabBar({ map }: { map: SectionMap }) {
     <div className="@container lg:hidden">
       <nav
         aria-label="Main"
-        className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-card pb-[env(safe-area-inset-bottom)] @max-[12.75rem]:static @max-[12.75rem]:border-t-0 @max-[12.75rem]:border-b @max-[12.75rem]:pb-0"
+        className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-card pb-[env(safe-area-inset-bottom)] @max-[13.75rem]:static @max-[13.75rem]:border-t-0 @max-[13.75rem]:border-b @max-[13.75rem]:pb-0"
       >
-        <ul className="mx-auto grid max-w-xl grid-cols-7 @max-[22.25rem]:grid-cols-4 @max-[12.75rem]:flex @max-[12.75rem]:flex-wrap @max-[12.75rem]:justify-center">
+        <ul className="mx-auto grid max-w-xl grid-cols-8 @max-[27.5rem]:grid-cols-4 @max-[13.75rem]:flex @max-[13.75rem]:flex-wrap @max-[13.75rem]:justify-center">
           {tabs.map((tab) => {
             const on = active === tab.id;
             const warfare = tab.id === "warfare";
             return (
-              <li key={tab.id} className="@max-[12.75rem]:w-[3.3rem]">
+              <li key={tab.id} className="@max-[13.75rem]:w-[3.45rem]">
                 <Link
                   href={tab.href}
                   aria-current={on ? "page" : undefined}
                   className={`flex min-h-16 flex-col items-center justify-center gap-1 px-0.5 text-xs ${
-                    on ? (warfare ? "font-semibold text-ink dark:text-feature-ink" : "font-semibold text-accent") : "text-ink-soft"
+                    on ? (warfare ? "font-semibold text-ink dark:text-feature-ink" : "font-semibold text-accent") : "text-ink-soft hover:text-ink hover:underline decoration-gold decoration-2 underline-offset-4"
                   }`}
                 >
                   <span
@@ -187,7 +206,7 @@ export function TabBar({ map }: { map: SectionMap }) {
 export function TabBarSpacer() {
   return (
     <div aria-hidden="true" className="@container lg:hidden">
-      <div className="h-[calc(4rem+1px+env(safe-area-inset-bottom))] @max-[22.25rem]:h-[calc(8rem+1px+env(safe-area-inset-bottom))] @max-[12.75rem]:h-0" />
+      <div className="h-[calc(4rem+1px+env(safe-area-inset-bottom))] @max-[27.5rem]:h-[calc(8rem+1px+env(safe-area-inset-bottom))] @max-[13.75rem]:h-0" />
     </div>
   );
 }

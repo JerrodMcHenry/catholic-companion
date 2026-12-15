@@ -28,11 +28,11 @@ const pages = new Map();
 })(APP);
 const html = (route) => pages.get(route);
 
-const TABS = [["/", "Home"], ["/today", "Today"], ["/learn", "Learn"], ["/apologetics", "Defend"], ["/prayer", "Pray"], ["/live", "Live"], ["/category/spiritual-warfare", "Warfare"]];
+const TABS = [["/", "Home"], ["/today", "Today"], ["/learn", "Learn"], ["/apologetics", "Defend"], ["/prayer", "Pray"], ["/live", "Live"], ["/category/spiritual-warfare", "Warfare"], ["/find-a-parish", "Parishes"]];
 const navs = (h) => [...h.matchAll(/<nav aria-label="Main"[^>]*>([\s\S]*?)<\/nav>/g)].map((m) => m[1]);
 const current = (nav) => [...nav.matchAll(/<a [^>]*aria-current="page"[^>]*href="([^"]+)"/g)].map((m) => m[1]);
 
-// 1. The seven destinations, in order, at every width (header and tab bar), on every page.
+// 1. The eight destinations, in order, at every width (header and tab bar), on every page.
 for (const [route, h] of pages) {
   if (route.startsWith("/_")) continue; // Next's internal not-found shell
   const ns = navs(h);
@@ -50,7 +50,7 @@ for (const [route, h] of pages) {
 for (const [route, h] of pages) ok(!/Attempted to call [^"]* from the server/.test(h), `${route}: a client-module export was rendered as text`);
 
 // 2. The highlighted destination.
-const tabFor = (d) => ({ home: "/", today: "/today", learn: "/learn", defend: "/apologetics", pray: "/prayer", live: "/live", warfare: "/category/spiritual-warfare" })[d];
+const tabFor = (d) => ({ home: "/", today: "/today", learn: "/learn", defend: "/apologetics", pray: "/prayer", live: "/live", warfare: "/category/spiritual-warfare", parishes: "/find-a-parish" })[d];
 const expected = (route) => {
   if (route === "/") return "/";
   const [, first, second] = route.split("/");
@@ -83,7 +83,7 @@ for (const [route, want] of [
   ["/apologetics/beliefs-through-history", "/apologetics"], ["/apologetics/beliefs-through-history/mary", "/apologetics"], // NE4E
   ["/topic/real-presence", "/learn"], ["/topic/what-happens-at-mass", "/learn"], ["/category/mary-and-the-saints", "/learn"],
   ["/apologetics", "/apologetics"], ["/apologetics/protestantism", "/apologetics"], ["/topic/sola-scriptura", "/apologetics"], ["/topic/does-god-exist", "/apologetics"],
-  ["/live", "/live"], ["/life", "/live"], ["/find-a-parish", "/live"],
+  ["/live", "/live"], ["/life", "/live"], ["/find-a-parish", "/find-a-parish"],
   ["/category/spiritual-warfare", "/category/spiritual-warfare"], ["/topic/temptation", "/category/spiritual-warfare"], ["/topic/spiritual-warfare", "/category/spiritual-warfare"], ["/topic/coping-with-grief", "/live"], ["/topic/virtues", "/live"],
   ["/search", null], ["/saved", null], ["/privacy", null],
 ]) {
@@ -94,7 +94,7 @@ for (const [route, want] of [
 
 // 3. Routes and anchors from before NE1 still exist.
 const anchors = {
-  "/": ["journey", "defend", "seasons", "questions"], // #defend and #seasons from before NE1
+  "/": ["journey", "defend", "seasons", "questions", "community"], // #defend and #seasons from before NE1
   "/explore": ["start", "understand", "questions", "deeper"],
   "/learn": ["start", "understand", "questions", "deeper"],
   "/apologetics": ["questions", "arguments", "traditions", "christians-title"],
@@ -148,7 +148,7 @@ const codeFiles = [];
 (function w(d) { for (const f of readdirSync(`${R}/${d}`)) { const p = `${d}/${f}`; if (statSync(`${R}/${p}`).isDirectory()) w(p); else if (/\.tsx?$/.test(f)) codeFiles.push(p); } })("components");
 for (const f of codeFiles) ok(!/\bbreak-words\b/.test(src(f)), `${f}: break-words counts a long word in its box's minimum width; use wrap-anywhere`);
 const navSrc = src("components/nav.tsx"), layout = src("app/layout.tsx");
-ok(/grid-cols-7 @max-\[22\.25rem\]:grid-cols-4 @max-\[12\.75rem\]:flex/.test(navSrc) && /@max-\[12\.75rem\]:static/.test(navSrc), "tab bar: one row, two rows, or in the page, by text size");
+ok(/grid-cols-8 @max-\[27\.5rem\]:grid-cols-4 @max-\[13\.75rem\]:flex/.test(navSrc) && /@max-\[13\.75rem\]:static/.test(navSrc), "tab bar: one row, two rows, or in the page, by text size");
 ok(layout.indexOf("<TabBar ") > layout.indexOf("</header>") && layout.indexOf("<TabBar ") < layout.indexOf("<main") && layout.indexOf("<TabBarSpacer") > layout.indexOf("</footer>"), "layout: the tab bar follows the header, and its spacer ends the page");
 for (const [route, h] of pages) {
   if (route.startsWith("/_")) continue;

@@ -1,30 +1,31 @@
-# Navigation Architecture (updated 2026-12-12, NE1 with the owner's correction)
+# Navigation Architecture (updated 2026-12-14: Parishes added)
 
-Catholic Companion has seven primary destinations, the same on every screen size: **Home, Today, Learn, Defend, Pray,
-Live and Spiritual Warfare**. NE1 first retired Today and Spiritual Warfare as tabs; after using it, the owner restored
+Catholic Companion has eight primary destinations, the same on every screen size: **Home, Today, Learn, Defend, Pray,
+Live, Spiritual Warfare and Parishes**. Parishes (Find a Parish) was added at the owner's request on 2026-12-14. NE1 first retired Today and Spiritual Warfare as tabs; after using it, the owner restored
 both (2026-12-12) and set the rule that no destination or feature is removed, consolidated or diminished without their
 explicit approval. Search and Saved are utilities in the header on every page. Evidence and measurements are in
 `docs/evidence/ne1-navigation.md`; the planning audit is `docs/next-evolution-audit.md`.
 
 | Destination | Route | Purpose |
 |---|---|---|
-| Home | `/` | Welcome and search. Your Journey (Journey to Catholicism & OCIA, then Learn, Defend, Pray, Live). The Daily Catholic Companion card. Life's Greatest Questions (visible). Find a Parish |
+| Home | `/` | Welcome, Scripture and search. Life's Greatest Questions (visible). The Daily Catholic Companion card. Find Your Catholic Community (the parish locator). Your Journey (Journey to Catholicism & OCIA, then Learn, Defend, Pray, Live) |
 | Today | `/today` | The Daily Catholic Companion, unchanged from before NE1: the day's celebration, Mass readings, morning, daytime and evening prayer, the Rosary, the saint, the season and novenas, Sunday's Bible study, and living the faith. The Liturgical Calendar sits under it |
 | Learn | `/learn` | Journey to Catholicism & OCIA, Catholic Foundations, beliefs, Scripture & Tradition, the Mass & sacraments, Mary & the saints, Church history, Advanced Catholic Studies, Bible Study, Resources |
 | Defend | `/apologetics` | All 41 objections (visible), common questions, biblical and historical foundations, faith & reason, other traditions and religions, apologetics resources |
 | Pray | `/prayer` | The library of prayer: every prayer collection, novenas & devotions, Examination of Conscience, the Church's year, prayer in every season, spiritual protection. It links Today (a line under the title) but does not repeat its card: Today is the day, Pray is every prayer |
 | Live | `/live` | Faith Through Every Season of Life (`/life`), the moral life & holiness, a link to Spiritual Warfare, Mass, Confession & parish, everyday Catholic life |
 | Spiritual Warfare | `/category/spiritual-warfare` | Unchanged from before NE1, with its gold styling in the navigation; its page has no back link because it is a destination |
+| Parishes | `/find-a-parish` | The existing parish locator, unchanged. A destination since 2026-12-14, so its page no longer has a back link to Live; Live still links it |
 
-**Desktop (1024px and up):** wordmark (links Home), then the seven destinations as text links ("Spiritual Warfare" in
+**Desktop (1024px and up):** wordmark (links Home), then the eight destinations as text links ("Spiritual Warfare" in
 full), then Search and Saved as icon buttons; one line from 1024px at the standard text size, wrapping with enlarged
-text as before NE1. **Below 1024px:** wordmark with Search and Saved in the header; the seven destinations in a bottom
+text as before NE1. Hover underlines a destination's name; only the current destination has the filled pill. **Below 1024px:** wordmark with Search and Saved in the header; the eight destinations in a bottom
 bar with icons and visible labels ("Warfare", read out as "Spiritual Warfare"). No tab is ever hidden, scrolled away,
 truncated or shrunk. The bar has three states, chosen by container queries in rem, which follow the text size:
-- **One row** (22.25rem and wider): a fixed bar. Every phone from about 356px at the standard text size.
-- **Two rows of four and three** (12.75–22.25rem): a fixed bar. For example 320px at the standard text size, or a phone
-  with text at 125–150%.
-- **In the page** (narrower than 12.75rem): when even two rows will not fit, for example a 390px phone at 200% text. A
+- **One row** (27.5rem and wider): a fixed bar. From about 440px at the standard text size, and tablets.
+- **Two rows of four** (13.75–27.5rem): a fixed bar. Most phones (320–430px) at the standard text size, or a wider
+  screen with enlarged text. "Parishes" is the widest label, so eight tabs no longer fit one row on most phones.
+- **In the page** (narrower than 13.75rem): when even two rows will not fit, for example a 390px phone at 200% text. A
   fixed bar would cover a third of the screen or more, so the same navigation is drawn under the header, wrapping as
   needed, and scrolls away with the page.
 
@@ -45,14 +46,15 @@ clear of it.
 | Learn | `/learn`, `/explore` (alias), `/start`, `/bible-study`, `/resources` | beliefs, Church, Bible, history, Mary & the saints, sacraments, Mass, becoming Catholic |
 | Defend | `/apologetics/**` | objections, faith & reason |
 | Pray | `/prayer/**`, `/novenas-and-devotions`, `/spiritual-journeys`, `/examination-of-conscience` | prayer, Church year |
-| Live | `/live`, `/life`, `/find-a-parish` | morality, Catholic life, spiritual life, Faith & Life |
+| Live | `/live`, `/life` | morality, Catholic life, spiritual life, Faith & Life |
 | Spiritual Warfare | `/category/spiritual-warfare` | spiritual warfare |
+| Parishes | `/find-a-parish` | (none) |
 
 **Preserved URLs:**
 - Every route from before NE1 still exists.
 - `/explore` (Discover until NE1) renders the Learn page, with its anchors `#start`, `#understand`, `#questions` and
   `#deeper`. It carries `noindex, follow` and needs no hosting redirect.
-- Section anchors kept: `/#defend`, `/#seasons`; `/apologetics#questions`, `#arguments`, `#traditions`, `#christians-title`; `/live#essentials`, `#grow`;
+- Section anchors kept: `/#journey`, `/#questions`, `/#defend`, `/#seasons` (and `/#community` since 2026-12-14); `/apologetics#questions`, `#arguments`, `#traditions`, `#christians-title`; `/live#essentials`, `#grow`;
   `/prayer#g-…`; `/life#life-…`; and all of `/start`'s anchors.
 
 **History:**
