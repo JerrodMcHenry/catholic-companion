@@ -147,6 +147,29 @@ export const sacraments: Topic[] = [
     resources: ["ca-early-infant-baptism", "cyprian-letter-fidus", "video-schmitz-infant-baptism", "video-staples-infant-baptism", "vid-is-infant-baptism-biblical-circumcision-and-the"],
     related: ["baptism", "confirmation", "catechumen-or-candidate", "are-catholics-christians", "raising-children-in-faith"],
     debate: {
+      fathers: [
+        {
+          name: "St. Irenaeus of Lyons",
+          work: "Against Heresies, Book 2, Chapter 22, section 4 (about 180)",
+          note: "Christ came to save all “who through Him are born again to God — infants, and children, and boys, and youths, and old men.”",
+          url: "https://www.newadvent.org/fathers/0103222.htm",
+          limits: "Irenaeus does not mention Baptism here, though he elsewhere links being born again to God with Baptism; the passage is evidence for infant Baptism only on that reading.",
+        },
+        {
+          name: "Tertullian",
+          work: "On Baptism, Chapter 18 (about 200)",
+          note: "Advises that “the delay of baptism is preferable; principally, however, in the case of little children,” because of the responsibility of sponsors and the seriousness of the sacrament.",
+          url: "https://www.newadvent.org/fathers/0321.htm",
+          limits: "Tertullian argues against baptizing children, which shows both that the practice existed in his day and that it was questioned. He does not say it was new.",
+        },
+        {
+          name: "St. Cyprian and a council of sixty-six bishops",
+          work: "Letter to Fidus, on the Baptism of Infants (about 253)",
+          note: "Answers a bishop who wanted to wait until the eighth day, as with circumcision: the council “thought very differently,” and no newborn should be kept from Baptism.",
+          url: "https://www.newadvent.org/fathers/050658.htm",
+          limits: "By the mid-third century, African bishops treated infant Baptism as normal; the only question was how soon. The letter does not show the practice in the first century.",
+        },
+      ],
       catholicPosition: {
         summary:
           "The Church baptizes infants because Baptism is a free gift of God's grace that children need too. They are baptized in the faith of the Church, which their parents and godparents profess and promise to hand on, and that faith must then grow. The practice is attested from at least the second century (CCC 1250–1255).",
@@ -161,18 +184,28 @@ export const sacraments: Topic[] = [
             "Protestants are divided on this question. Lutheran, Reformed, Anglican, and Methodist churches baptize infants. The Augsburg Confession teaches “that children are to be baptized” (Article IX), and the Westminster Confession that “the infants of one, or both, believing parents, are to be baptized” (28.4).",
           arguments: [
             {
+              id: "believe-first",
               claim: "In the New Testament, people believed first and then were baptized.",
               response:
                 "Catholics agree that adults come to Baptism through faith, and the New Testament mostly describes converts. It also records whole households being baptized (Acts 16:15, 33), and Peter says God's promise is for his hearers and for their children (Acts 2:39). Whether those households included infants is not stated; the Catechism calls it “quite possible” (CCC 1252).",
               authority: "apologetic-argument",
+              reply: { objection: "Every baptism the New Testament describes follows repentance and faith (Acts 2:38; 8:12). An infant can do neither, and the household texts never mention infants.", response: "The commands to repent and believe are addressed to adults hearing the preaching, and Catholics apply them to adults. Catholics also point out that Paul links Baptism to circumcision, which Israel gave to infants (Colossians 2:11–12), and that by about 180 Irenaeus speaks of Christ saving all who are born again to God, including infants (Against Heresies 2.22.4). Around 253 a council of sixty-six bishops under Cyprian told a bishop that infants need not wait until the eighth day to be baptized (Letter to Fidus). Tertullian, about 200, advised waiting, which shows both that infants were being baptized and that some questioned it (On Baptism 18)." },
+              standing: "The New Testament neither describes nor forbids the baptism of infants. By the early third century the practice is attested, and soon after it is treated as normal. Baptists and many evangelicals hold that the New Testament pattern of faith before Baptism is decisive. Catholics, the Orthodox, Lutherans, Anglicans, Methodists and Reformed Christians baptize infants, though for different reasons: Catholics, Orthodox and Lutherans because Baptism gives new birth, Reformed Christians because children belong to God's covenant.",
+              verses: ["Acts 2:38","Acts 2:39","Acts 16:33","Colossians 2:11–12"],
+              ask: ["Infant baptism is unbiblical","Babies cannot believe","Believer's baptism"],
             },
             {
+              id: "symbol-of-faith",
               claim: "Baptism is a symbol of a believer's own faith, so it cannot mean anything for someone who cannot yet believe.",
               response:
                 "Catholics hold that Baptism is first God's action, not ours: Paul says God saved us through the washing of new birth and the renewal the Holy Spirit gives (Titus 3:5). “The sheer gratuitousness of the grace of salvation is particularly manifest in infant Baptism” (CCC 1250). The child is baptized in the faith of the Church (CCC 1253).",
               authority: "doctrine",
+              reply: { objection: "Titus 3:5 speaks of a spiritual washing by the Holy Spirit, not of water. Peter says Baptism saves not by removing dirt from the body but as an appeal to God for a good conscience (1 Peter 3:21): it is the believer's response.", response: "Catholics agree that the water saves only by the Spirit's power. But the same verse in 1 Peter begins by saying that Baptism now saves you, through the resurrection of Jesus Christ; it links salvation to the rite, not only to the believer's response. Jesus speaks of being born of water and the Spirit (John 3:5), and on that point Lutherans, Anglicans and the Orthodox agree with Catholics: the Augsburg Confession teaches that Baptism is necessary to salvation and that through it the grace of God is offered (Article IX)." },
+              verses: ["Titus 3:5","1 Peter 3:21","John 3:5"],
+              ask: ["Baptism is only a symbol","Baptism is an outward sign"],
             },
             {
+              id: "baptized-without-faith",
               claim: "Infant baptism produces people who are baptized but never come to personal faith.",
               response:
                 "Catholics share this concern. The Church teaches that faith must grow after Baptism and that parents and godparents take on the duty of helping it grow (CCC 1254–1255). The remedy the Church proposes is formation in faith, not withholding the gift.",
@@ -412,24 +445,36 @@ export const sacraments: Topic[] = [
             "The differences are large. Lutherans teach that “the Body and Blood of Christ are truly present” in the Supper (Augsburg Confession X) and that the bread and wine “are the true body and blood of Christ,” while rejecting transubstantiation (Smalcald Articles III.6). The Formula of Concord explains this “on account of the sacramental union,” a presence “not in a gross, carnal, Capernaitic, but in a supernatural, incomprehensible way” (Epitome VII; Solid Declaration VII.64); the Lutheran confessions do not use the word “consubstantiation,” which others have often applied to them. The Reformed teach that believers receive Christ “really, but spiritually,” by faith, and that his body is not “corporally or carnally” in the bread and wine (Westminster 29.7). The Heidelberg Catechism says that to eat Christ's body means to accept his death with a believing heart, and adds, “But it means more”: through the Holy Spirit believers are united more and more to his body (Q&A 76). John Calvin confessed of this mystery, “I rather feel than understand it” (Institutes 4.17.32). Anglicans differ widely among themselves; the Thirty-Nine Articles, a historic Anglican standard, reject transubstantiation and say that Christ's body is eaten “only after an heavenly and spiritual manner” (Article XXVIII). Baptists describe the Supper as “a symbolic act of obedience” in which the church memorializes Christ's death and anticipates his return (Baptist Faith and Message, VII).",
           arguments: [
             {
+              id: "figurative-speech",
               claim: "Jesus spoke figuratively, as when he said “I am the gate” or “I am the vine.” “This is my body” means “This represents my body.”",
               response:
-                "Catholics point to how Jesus answered those who took him literally in John 6. He did not soften his words but repeated them, saying that unless they ate the flesh of the Son of Man and drank his blood they would have no life in them (John 6:53), and many disciples turned back and stopped following him (John 6:66). Paul warns that whoever eats the bread unworthily will be held guilty of sinning against the body and blood of the Lord (1 Corinthians 11:27).",
+                "Jesus did speak in images, and Catholics read the door and the vine as images. They read his words about his body and blood differently because of how he and his hearers treated them. In John 6, when many took him to mean real eating, he did not explain the saying as a figure but repeated it more strongly (John 6:53–56), and he let many disciples leave (John 6:66), which happens after none of his images. At the Last Supper he called the bread his body and the cup his blood of the covenant, at a Passover meal in which the lamb was really eaten. Paul writes that the bread and the cup are a sharing in Christ's body and blood (1 Corinthians 10:16), and that whoever eats unworthily will answer for the body and blood of the Lord (1 Corinthians 11:27), words that are hard to explain if the bread only represents him.",
               authority: "apologetic-argument",
+              reply: { objection: "The disciples who left in John 6 thought Jesus meant cannibalism. Jesus then explained that his words are spirit and life (John 6:63). The walkout proves only that they misunderstood.", response: "Catholics agree that Jesus was not speaking of cannibalism: the Church teaches that Christ is present in a sacramental way, under the appearances of bread and wine, not cut up or consumed as ordinary flesh (CCC 1374, 1377). But when they left, Jesus neither called them back nor said he was speaking only of believing. He asked the Twelve whether they too would leave, and Peter answered that Jesus has the words of eternal life (John 6:67–68). Catholics read this as a hard saying held in faith, not withdrawn." },
+              standing: "Grammar cannot decide what “is” means in “This is my body,” and Catholics should not claim it can. The Catholic reading rests on a cumulative case: the realism of John 6:51–58, Paul's words about sharing in the body and blood (1 Corinthians 10:16) and being answerable for them (11:27), and the earliest Christian witnesses such as Ignatius and Justin. Lutherans also confess a true bodily presence; Reformed Christians confess a real spiritual feeding; many Baptists and evangelicals hold a memorial view. Each reads the same texts within a different theology of the sacraments.",
+              verses: ["Matthew 26:26","John 6:53","John 10:9","John 15:1"],
+              ask: ["The Eucharist is symbolic","The Eucharist is only a symbol","This represents my body","Communion is just a symbol","I am the door"],
             },
             {
+              id: "flesh-profits-nothing",
               claim: "Jesus himself said that the flesh profits nothing (John 6:63), so he meant spiritual eating.",
               response:
                 "In the same verse Jesus says that it is the Spirit who gives life and that his words are spirit and life. Catholics read this as contrasting a merely natural, unbelieving understanding with faith, not as denying his earlier words; he speaks of “the flesh,” not “my flesh.” The Church receives the Eucharist as a mystery accepted in faith (CCC 1381).",
               authority: "apologetic-argument",
+              reply: { objection: "But Jesus himself says that his words are spirit. He is explaining that eating his flesh means believing in him, as he said earlier: whoever comes to him will never hunger, and whoever believes in him will never thirst (John 6:35).", response: "John 6 does join coming to Jesus with eating, and Catholics hold that faith is required to receive the sacrament with profit. But from verse 51 the discourse moves from belief in the bread from heaven to eating the flesh he will give for the life of the world, and the language becomes more physical, not less. “Spirit” in John means the life of God, not “symbolic.” The Spirit is the one who gives life in the sacrament (CCC 1353), and the flesh that profits nothing is human nature judging by itself (compare John 3:6; 8:15)." },
+              standing: "John 6:63 is the strongest text for a spiritual reading, and the Catholic answer is an interpretation, not a proof. Scholars, including some Catholics, debate how much of John 6 speaks directly of the Eucharist. The Catholic reading is supported by the realism of verses 51–58 and by how the first Christians understood the sacrament; those who hold a spiritual reading read verses 51–58 through verse 63.",
+              verses: ["John 6:63"],
+              ask: ["The flesh profits nothing","Spirit and life"],
             },
             {
+              id: "medieval-philosophy",
               claim: "Transubstantiation depends on medieval philosophy that the Bible does not teach.",
               response:
                 "The Church distinguishes the reality from the term. Belief that the Eucharist is Christ's body is witnessed long before the medieval period, for example by Ignatius of Antioch and Justin Martyr (see below). The Council of Trent taught that the change of substance is real and that transubstantiation is a fitting and proper name for it (CCC 1376).",
               authority: "doctrine",
             },
             {
+              id: "augustine-figurative",
               claim: "Augustine read John 6 figuratively, so the early Church did not believe in a real presence.",
               response:
                 "Augustine did call the command to eat Christ's flesh a figure (On Christian Doctrine 3.16.24), and he insisted that the sacrament be “spiritually understood” (Exposition on Psalm 99, 8). But he also wrote that “in a certain manner the sacrament of Christ's body is Christ's body” (Letter 98.9), and that no one eats that flesh without first adoring it (Exposition on Psalm 99, 8). For the Fathers a sacramental sign was not the opposite of a real presence. See “What did the early Christians believe about the Eucharist?”",
@@ -446,12 +491,14 @@ export const sacraments: Topic[] = [
             "Orthodox teaching has used different language at different times. The Synod of Jerusalem of 1672 (the Confession of Dositheus) used the Greek word for transubstantiation, metousiōsis, while declaring the manner of the change wholly incomprehensible except to God (Decree 17). The Orthodox Church in America's catechism, by contrast, does not use the term and speaks of the change of the gifts as a mystery.",
           arguments: [
             {
+              id: "too-rationalistic",
               claim: "Western theology made the mystery too rationalistic by explaining it with philosophical terms.",
               response:
                 "Catholics agree that the Eucharist is a mystery received in faith that “surpasses our understanding” (Ecclesia de Eucharistia 15; CCC 1381). The Church uses “transubstantiation” to name what changes, not to explain how, and St. Paul VI taught that its formulas are not bound to any one theological school (Mysterium Fidei 24). Catholics and Orthodox share the faith that the gifts truly become Christ's Body and Blood.",
               authority: "doctrine",
             },
             {
+              id: "epiclesis",
               claim: "The gifts are changed by the invocation of the Holy Spirit (the epiclesis), not only by the words of institution.",
               response:
                 "The Catholic liturgy also prays for the Holy Spirit to come on the gifts. The Catechism describes both the epiclesis, in which the Church asks the Father to send the Holy Spirit so that the bread and wine may become the body and blood of Jesus Christ, and the institution narrative, in which the power of Christ's words and of the Holy Spirit makes his body and blood sacramentally present (CCC 1353). In the fourth century Cyril of Jerusalem already described the Church asking God to send his Holy Spirit on the gifts (Catechetical Lecture 23.7).",
@@ -468,6 +515,7 @@ export const sacraments: Topic[] = [
             "Each Church has its own liturgical tradition and language, and, as in the Byzantine East, the prayer for the Holy Spirit over the gifts has a central place. The Catholic Church recognizes that these Churches have a true priesthood and Eucharist (Unitatis Redintegratio 15), but full communion has not been restored, and the 1984 common declaration with the Syriac Orthodox Church says the Eucharist “cannot yet be concelebrated” by them.",
           arguments: [
             {
+              id: "chalcedon",
               claim: "The Churches that rejected Chalcedon hold a different faith in Christ, so their Eucharist means something different.",
               response:
                 "Modern common declarations, beginning with Pope Paul VI and Pope Shenouda III in 1973, confess together that Christ is “perfect God with respect to His divinity, perfect man with respect to His humanity.” The Catholic Church does not regard these Churches as denying Christ's humanity, and it shares with them faith in his true presence in the Eucharist; the differences that remain concern communion and authority (see the Oriental Orthodoxy page).",
@@ -483,12 +531,14 @@ export const sacraments: Topic[] = [
           work: "Letter to the Smyrnaeans, Chapter 7 (c. 107)",
           note: "Warns against those who “confess not the Eucharist to be the flesh of our Saviour Jesus Christ.”",
           url: "https://www.newadvent.org/fathers/0109.htm",
+          limits: "That the Eucharist was confessed as Christ's flesh, and denying it marked a group as outside the Church, around 107. Not how the change happens, a question later theology took up; the people Ignatius opposes also denied that Christ truly suffered in the flesh, which is part of his point.",
         },
         {
           name: "St. Justin Martyr",
           work: "First Apology, Chapter 66 (c. 155)",
           note: "“Not as common bread and common drink do we receive these,” but as the flesh and blood of the incarnate Jesus.",
           url: "https://www.newadvent.org/fathers/0126.htm",
+          limits: "Justin describes the belief and the rite for outsiders, around 155. He does not use later terms such as transubstantiation, and scholars discuss exactly how he understood the change.",
         },
         {
           name: "St. Cyril of Jerusalem",
@@ -624,36 +674,50 @@ export const sacraments: Topic[] = [
             "Their reasons differ. Lutherans kept the Mass and confess that Christ's Body and Blood are truly present (Augsburg Confession X, XXIV), but they objected to the belief that the Mass takes away sins by the outward act, which they held contrary to Christ's offering once for all and to justification by faith (Article XXIV). Luther argued that a sacrament is something we receive, while a sacrifice is something we offer (The Babylonian Captivity). Calvin wrote that the Lord “has given us a table at which we may feast, not an altar on which a victim may be offered” (Institutes 4.18.12). The Reformed hold a spiritual rather than bodily presence (Westminster 29.7), and Baptists a memorial of Christ's death (Baptist Faith and Message, VII).",
           arguments: [
             {
+              id: "once-for-all",
               claim: "Hebrews says Christ offered himself “once for all.” A sacrifice offered at every Mass contradicts that.",
               response:
                 "Catholics agree that Christ's sacrifice is unique and complete (CCC 614, 1545). The Mass does not repeat or add to it: it makes the sacrifice of the Cross present, without adding to it or multiplying it (Ecclesia de Eucharistia 12). The Eucharist is a sacrifice “because it re-presents (makes present) the sacrifice of the cross” (CCC 1366). Hebrews itself presents the risen Christ as a priest who lives for ever to intercede (Hebrews 7:25); and St. John Chrysostom, commenting on Hebrews, said that the Church's offering is a remembrance that “is one and not many.”",
               authority: "doctrine",
+              reply: { objection: "Calling it “re-presentation” changes only the word. Trent says the Mass is truly propitiatory, but Hebrews says that where sins are forgiven there is no longer any offering for sin (Hebrews 10:18).", response: "Trent teaches that in the Mass the victim is one and the same, Christ, who once offered himself on the cross; only the manner of offering differs (Session 22, ch. 2). It is propitiatory because it is that sacrifice made present, not a new one with power of its own. Catholics agree with Hebrews that no other offering for sin can be added. Many Protestants already hold that the one sacrifice is applied through Word and sacrament without being repeated; the Catholic claim is that in the Eucharist it is made present." },
+              standing: "Both sides agree that Christ's sacrifice is unique, complete and sufficient. The disagreement is whether the Eucharist can be the sacramental presence of that one sacrifice. Ecumenical dialogues have found common ground in the biblical idea of memorial: the Anglican–Roman Catholic International Commission, for example, found in it, the making effective in the present of an event in the past, a way to understand how the Eucharist relates to Christ's sacrifice (Eucharistic Doctrine, 1971, 5). Many Reformed, Baptist and evangelical Christians reject any sacrificial sense of the Lord's Supper.",
+              verses: ["Hebrews 10:10","Hebrews 10:14","Hebrews 7:27","Hebrews 9:28","John 19:30"],
+              ask: ["It is finished","Once for all","Jesus is sacrificed again at Mass","Re-sacrificing Jesus"],
             },
             {
+              id: "only-a-remembrance",
               claim: "Jesus said “do this in remembrance of me.” The Lord's Supper is a memorial, not a sacrifice.",
               response:
                 "Catholics agree that the Eucharist is a memorial. In the Bible a memorial is “not merely the recollection of past events but the proclamation of the mighty works wrought by God for men,” which become present to those who celebrate them (CCC 1363–1364). The case does not rest on that one word but on the whole account of the Supper and on Paul's comparison with sacrificial meals (1 Corinthians 10:16–21). The Council of Trent rejected the view that the Mass is “a bare commemoration of the sacrifice consummated on the cross” (Session 22, canon 3).",
               authority: "dogma",
+              verses: ["Luke 22:19","1 Corinthians 11:24"],
+              ask: ["Do this in remembrance of me"],
             },
             {
+              id: "not-sufficient",
               claim: "If the Mass is offered for sins, Christ's sacrifice on the cross was not enough, and the Mass takes glory from it.",
               response:
                 "The Mass presupposes that the Cross was enough: it adds nothing to it but applies its fruit (CCC 1366). The Council of Trent taught that the fruits of the bloody sacrifice are received through the unbloody one, which is so far from detracting from the Cross that it is the means of receiving it (Session 22, ch. 2). Its benefits are received by those who take part with faith and the right dispositions; the Church does not teach that it works mechanically (CCC 1128).",
               authority: "dogma",
             },
             {
+              id: "christ-dies-again",
               claim: "At every Mass Catholics believe Christ is killed again.",
               response:
                 "No. Christ, risen from the dead, dies no more (Romans 6:9). He is not crucified again, does not suffer again and does not die again; the one sacrifice is offered “in an unbloody manner” (CCC 1367), and the Mass “does not add to that sacrifice nor does it multiply it” (Ecclesia de Eucharistia 12).",
               authority: "doctrine",
+              ask: ["Catholics crucify Jesus again"],
             },
             {
+              id: "one-high-priest",
               claim: "Jesus is our one High Priest (Hebrews 7:24–25), so Christians need no other priests.",
               response:
                 "The Church agrees that Christ is the one priest: “Only Christ is the true priest, the others being only his ministers” (CCC 1545). Ordained priests do not add a priesthood of their own; they act in the person of Christ, who is the one who offers (CCC 1410, 1548). The Church also teaches that “the whole community of believers is, as such, priestly” (CCC 1546), and that the ministerial priesthood and the common priesthood of the faithful each participate “in its own proper way, in the one priesthood of Christ” (CCC 1547).",
               authority: "doctrine",
+              verses: ["Hebrews 7:24–25"],
             },
             {
+              id: "medieval-invention",
               claim: "The idea of the Mass as a sacrifice is a medieval invention.",
               response:
                 "The earliest sources call the Eucharist a sacrifice: the Didache (14), Justin Martyr (Dialogue with Trypho 41), Irenaeus (Against Heresies IV.17.5), Cyprian (Letter 62.14) and Cyril of Jerusalem (Mystagogic Catechesis 5.8). They do not use the later vocabulary of Trent, and they also speak of praise and of the Christian life as sacrifice; but the sacrificial understanding is early, and by 1520 even Luther acknowledged it as the general belief of the Church.",
@@ -776,18 +840,22 @@ export const sacraments: Topic[] = [
             "Lutherans confess that Christ's body and blood are truly present in the Supper (Formula of Concord VII). The Reformed churches hold that Christ is received spiritually by faith. In 2006 the Christian Reformed Church placed the last paragraphs of Q&A 80 in brackets, saying that they do not accurately reflect the official teaching and practice of today's Catholic Church.",
           arguments: [
             {
+              id: "idolatry",
               claim: "Adoring the Host is idolatry: it is worship given to a created thing.",
               response:
                 "Catholics do not adore bread. They adore Christ, whom they believe to be truly present under the appearances of bread (CCC 1374, 1378), giving him “the worship of latria, which is due to the true God” (Council of Trent, Session 13, ch. 5). The question is therefore whether Christ is truly present; if he is, worship is due to him. St. Augustine already wrote that “no one eats that flesh, unless he has first worshipped” (Exposition on Psalm 99).",
               authority: "dogma",
+              ask: ["Worshipping bread","Eucharistic adoration is idolatry"],
             },
             {
+              id: "take-and-eat",
               claim: "Jesus said “take and eat,” not “look and adore.” The Eucharist is meant to be received.",
               response:
                 "The Church agrees that the Eucharist is given to be received, and teaches that adoration outside Mass comes from the celebration and leads back to Communion (Eucharisticum Mysterium 3, 50; Ecclesia de Eucharistia 25). Pope Benedict XVI answered the objection that the bread was given to be eaten and not looked at by calling it “a false dichotomy”: receiving Christ and adoring him belong together (Sacramentum Caritatis 66).",
               authority: "doctrine",
             },
             {
+              id: "medieval-inventions",
               claim: "Exposition and Benediction are medieval inventions unknown to the early Church.",
               response:
                 "The forms are indeed later: monstrances, exposition and Benediction developed from the thirteenth century onward, and the Church does not claim otherwise. What is early is the belief that the consecrated bread is Christ's body and the care for it outside the celebration: Justin Martyr describes the Eucharist being carried to the absent (First Apology 67). The later forms express that faith; they are recommended, not required.",
@@ -860,12 +928,14 @@ export const sacraments: Topic[] = [
             "The Augsburg Confession says that in Lutheran churches “none are admitted except they be first examined” (Article XXIV). The Westminster Confession holds that “all ignorant and ungodly persons” are “unworthy of the Lord's table” (29.8). The Baptist Faith and Message makes baptism, which it defines as the immersion of a believer, “prerequisite to the privileges of church membership and to the Lord's Supper” (VII).",
           arguments: [
             {
+              id: "christs-table",
               claim: "The table belongs to Christ, not to the Church; turning fellow believers away divides the Body of Christ.",
               response:
                 "Catholics feel the pain of division too: “The more painful the experience of the divisions in the Church which break the common participation in the table of the Lord, the more urgent are our prayers” for unity (CCC 1398). They believe Communion is a sign of unity already complete in faith, sacraments, and ministry, so sharing it before that unity exists would signify something not yet true (CCC 1400). It is not a judgment on anyone's faith or sincerity.",
               authority: "doctrine",
             },
             {
+              id: "if-protestants-are-christians",
               claim: "If Catholics accept Protestants as Christians, they should share Communion with them.",
               response:
                 "The Church teaches that baptized believers in Christ are in “a certain, although imperfect, communion” with the Catholic Church (CCC 838). Eucharistic communion expresses full communion. Because communities that came from the Reformation lack the sacrament of Holy Orders, the Church judges that they “have not preserved the proper reality of the Eucharistic mystery in its fullness,” so intercommunion is not possible (CCC 1400), apart from the cases of grave necessity in canon 844 §4.",
@@ -1049,40 +1119,54 @@ export const sacraments: Topic[] = [
             "Practice varies. Lutherans teach that “Private Absolution ought to be retained in the churches, although in confession an enumeration of all sins is not necessary” (Augsburg Confession, Article XI), and that absolution should be prized “as being the voice of God” (Article XXV). The Anglican Book of Common Prayer offers private confession and absolution to those who cannot quiet their conscience. Calvin commended voluntary confession to one's pastor while rejecting any obligation (Institutes 3.4.12). Baptists and many evangelicals stress confession to God and lifelong repentance of particular sins (Second London Confession 15.4).",
           arguments: [
             {
+              id: "only-god-forgives",
               claim: "Only God can forgive sins.",
               response:
                 "Catholics agree (CCC 1441). Yet Jesus showed that the Son of Man has authority on earth to forgive sins (Mark 2:10), the crowds praised God for giving such authority to human beings (Matthew 9:8), and on Easter evening he told the apostles that the sins they forgave would be forgiven (John 20:23). The priest forgives not by his own power but in Christ's name.",
               authority: "doctrine",
+              verses: ["Mark 2:7","Matthew 9:8"],
+              ask: ["Only God can forgive sins","Why confess to a man"],
             },
             {
+              id: "one-mediator",
               claim: "Christ is the one mediator between God and us; a priest puts a man in between.",
               response:
                 "Catholics affirm 1 Timothy 2:5. The priest is not a second mediator but Christ's minister: he is “not the master of God's forgiveness, but its servant” (CCC 1466). Paul writes that God has reconciled us to himself through Christ and entrusted to us the ministry of reconciliation (2 Corinthians 5:18). Catholics also confess to God directly every day; perfect contrition already obtains forgiveness when it includes the resolution to go to Confession (CCC 1452).",
               authority: "doctrine",
+              verses: ["1 Timothy 2:5"],
             },
             {
+              id: "only-the-apostles",
               claim: "John 20:23 was given to the apostles, not to priests who came later.",
               response:
                 "The Church teaches that bishops, as successors of the apostles, and priests, as their co-workers, exercise this ministry by virtue of Holy Orders (CCC 1461–1462). Early Christians confessed their sins in the assembly (Didache 4), and in the third century St. Cyprian praises those who “confess this very thing to God's priests” even when their sins were only of thought (On the Lapsed 28).",
               authority: "apologetic-argument",
+              reply: { objection: "John 20:23 gives the whole Church the authority to declare forgiveness through the gospel; it says nothing about a confessional or a sacrament of penance.", response: "Many Protestants do read it as the declaration of the gospel, and Lutherans still keep private confession and absolution (Augsburg Confession XI). Catholics note that Jesus gives a power to forgive or to retain, which requires judging particular sins, and so knowing them; that is why confession belongs with absolution. The early Church exercised this power through bishops and presbyters in public penance, and the private form came later (CCC 1447)." },
+              standing: "That Christians confessed sins and that the Church, through its bishops, reconciled penitents is well attested from the early centuries. The form changed greatly, from public penance, often granted once, to the repeatable private confession common since the early Middle Ages, and the Church acknowledges this. The disagreement is whether forgiving and retaining sins is a sacrament tied to ordained ministry.",
+              verses: ["John 20:23"],
             },
             {
+              id: "invented-in-1215",
               claim: "Confession to a priest was invented in the Middle Ages, at the Fourth Lateran Council (1215).",
               response:
                 "The Fourth Lateran Council made yearly confession a duty for everyone; it did not invent confession (Council of Trent, Session 14, chapter 5). The Didache (Didache 4), Tertullian (On Repentance 9–10) and Cyprian (On the Lapsed 28) witness to confession and penance centuries earlier, and private, repeatable confession was spreading from the seventh century (CCC 1447). The early forms differed from today's, and historians debate how they related; Calvin himself granted that the use of confession was “very ancient” (Institutes 3.4.7).",
               authority: "apologetic-argument",
+              standing: "Lateran IV in 1215 made yearly confession obligatory; it did not invent confession. The history of penance shows real change in form, and historians debate how the early public discipline and later private confession relate. That the Church reconciled sinners through its ministers is early; that the private form is ancient in every detail is not claimed.",
             },
             {
+              id: "adds-works",
               claim: "Penance adds human works to Christ's finished work.",
               response:
                 "The Church teaches that forgiveness is given in absolution, not bought by the penance. Trent said our satisfaction is never “so our own, as not to be through Jesus Christ,” and the Catechism says penances help configure us to Christ, “who alone expiated our sins once for all” (Session 14, chapter 8; CCC 1460). The penance helps repair harm and heal what sin has wounded (CCC 1459).",
               authority: "doctrine",
             },
             {
+              id: "confess-to-one-another",
               claim: "James 5:16 tells Christians to confess to one another, not to a priest.",
               response:
                 "Catholics agree that James 5:16 is addressed to all believers, and it is not by itself a proof of confession to a priest. The Catholic case rests on Christ's gift to the apostles in John 20:22–23 and on the Church's practice and teaching, with James as one witness among others that confession of sins belonged to Christian life from the beginning (CCC 1444–1448).",
               authority: "apologetic-argument",
+              verses: ["James 5:16"],
             },
           ],
           sources: ["westminster-confession", "augsburg-confession", "luther-small-catechism-confession", "calvin-institutes-3-4", "bcp-1662-communion"],
@@ -1095,6 +1179,7 @@ export const sacraments: Topic[] = [
             "Orthodox prayers and customs for confession differ from the Latin Church's. The Orthodox Church in America teaches that not every sin requires formal sacramental penance, but that it is necessary before Communion after grave sins or a long separation from the Eucharist, and that Christians are expected to use it periodically for guidance from their pastor.",
           arguments: [
             {
+              id: "legal-not-healing",
               claim: "Western theology turned repentance into a legal transaction, while the sacrament is a healing.",
               response:
                 "Catholic teaching calls Penance a sacrament of healing (CCC 1421). John Paul II wrote that its judgment takes place before “a tribunal of mercy rather than of strict and rigorous justice” and that the sacrament also has “a healing of a medicinal character” (Reconciliatio et Paenitentia 31). Trent used the same image of the physician (Session 14, chapter 5). Catholics and Orthodox share the faith that Christ forgives sins through his Church.",

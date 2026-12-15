@@ -3,7 +3,7 @@
 // witnesses, for use in a conversation. The full answer stays on the topic page.
 
 import Link from "next/link";
-import { cite, getTopic, type Resource, type Topic } from "@/content";
+import { cite, getTopic, objectionHref, type CommonArgument, type Resource, type Topic } from "@/content";
 import { mediaLine } from "@/content/types";
 import { SaveButton } from "@/components/save-button";
 import { Segments } from "@/components/segments";
@@ -15,12 +15,13 @@ const chevron = (
 );
 
 /** Objections as people put them, each to the topic that answers it. */
-export function ObjectionList({ items }: { items: { claim: string; slug: string }[] }) {
+// Each objection links to its answer: the objection itself on the topic page where one is named (it opens there).
+export function ObjectionList({ items }: { items: CommonArgument[] }) {
   return (
     <ul className="divide-y divide-line border-y border-line">
       {items.map((item) => (
         <li key={item.claim}>
-          <Link href={`/topic/${item.slug}`} className="group flex min-h-12 items-center gap-3 py-2.5 transition-colors">
+          <Link href={objectionHref(item)} className="group flex min-h-12 items-center gap-3 py-2.5 transition-colors">
             <span className="flex-1">
               <span className="block leading-snug font-medium text-ink group-hover:text-accent">&ldquo;{item.claim}&rdquo;</span>
               <span className="mt-0.5 block text-base leading-snug text-ink-soft">Answered in: {getTopic(item.slug)!.question}</span>

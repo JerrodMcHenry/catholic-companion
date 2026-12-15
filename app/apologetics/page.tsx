@@ -11,6 +11,7 @@ import { studiesSubjects } from "@/content/studies";
 import { BELIEFS_HREF, beliefHref, beliefs } from "@/content/beliefs";
 import { CHURCH_HISTORY_HREF } from "@/content/church-history";
 import { bible } from "@/content/topics/refs";
+import { books } from "@/content/scripture";
 
 // Defend the Faith (redesigned 2026-12-14; NE1 2026-12-11; "Common Questions & Objections" before). A reference and
 // preparation center at three connected depths: quick reference (search, the subjects and their quick answers),
@@ -102,6 +103,18 @@ export default function DefendPage() {
   const subjectCount = (slugs: string[]) => allObjections.filter((i) => slugs.includes(i.slug)).length;
   const compared = (slug: string) => debatesFor(slug).length;
   const protestantism = traditionPages.find((t) => t.slug === "protestantism")!;
+  // Every verse an objection names, in Bible order (book, chapter, verse), with the objections that turn on it.
+  const byVerse = new Map<string, { href: string; claim: string }[]>();
+  for (const t of debateTopics)
+    for (const p of t.debate!.perspectives)
+      for (const a of p.arguments) for (const v of a.verses ?? []) byVerse.set(v, [...(byVerse.get(v) ?? []), { href: `/topic/${t.slug}#objection-${a.id}`, claim: a.claim }]);
+  const order = (v: string) => {
+    const m = v.match(/^(.+) (\d+):(\d+)/);
+    const book = m ? books.findIndex((b) => b.name === m[1]) : -1;
+    if (!m || book < 0) throw new Error(`Content error: objection verse "${v}" is not a reference to a book of the Bible`);
+    return book * 1e6 + Number(m[2]) * 1e3 + Number(m[3]);
+  };
+  const verseRows = [...byVerse].sort((a, b) => order(a[0]) - order(b[0]));
   const denominations = traditions.filter((t) => t.parent === "protestantism");
   return (
     <div className="mx-auto max-w-5xl">
@@ -349,6 +362,37 @@ export default function DefendPage() {
               </div>
             </details>
           ))}
+          {/* By Bible verse (2026-12-15): the verses an objection turns on, in Bible order, each leading to that objection. */}
+          <details id="verses" className={disclosure}>
+            <summary className={summaryRow}>
+              <span className="font-semibold text-ink">
+                By Bible verse <span className="font-normal text-ink-soft">({verseRows.length})</span>
+              </span>
+              {openChevron}
+            </summary>
+            <div className="border-t border-line px-4 pb-2 sm:px-5">
+              <p className="pt-3 text-base leading-relaxed text-ink-soft">Verses people often quote in these conversations, in Bible order, each with the objection that turns on it.</p>
+              <ul className="mt-2 divide-y divide-line border-y border-line">
+                {verseRows.map(([verse, items]) => (
+                  <li key={verse} className="py-2.5">
+                    <p className="font-semibold text-ink">{verse}</p>
+                    <ul>
+                      {items.map((i) => (
+                        <li key={i.href}>
+                          <Link
+                            href={i.href}
+                            className="inline-flex min-h-11 items-center py-1 leading-snug font-medium text-accent underline decoration-line underline-offset-4 hover:decoration-accent"
+                          >
+                            &ldquo;{i.claim}&rdquo;
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </details>
           <details id="questions" className={disclosure}>
             <summary className={summaryRow}>
               <span className="font-semibold text-ink">

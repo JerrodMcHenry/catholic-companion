@@ -9,6 +9,7 @@ import { dailyExamen, examGroups, examinationTopics } from "@/content/examinatio
 import { prayers } from "@/content/prayers";
 import { bible, ccc } from "@/content/topics/refs";
 import type { Resource } from "@/content/types";
+import { journeyHref } from "@/content/faith-journeys";
 
 export const metadata: Metadata = {
   title: "Examination of Conscience",
@@ -223,6 +224,7 @@ export default function ExaminationPage() {
 
       <section aria-labelledby="learn" className="scroll-mt-6">
         <SectionTitle id="learn">Learn more</SectionTitle>
+        <CardLink href={journeyHref("confession", "foundations")} eyebrow="Connected Faith Journey" title="Confession: from Scripture to everyday life" description="Where the sacrament comes from in the Bible and the early Church, what the Church teaches, and the common questions." />
         {cards([...examinationTopics.confession, ...examinationTopics.moral])}
       </section>
     </div>

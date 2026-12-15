@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { CrisisNotice } from "@/components/crisis-notice";
 import { BackLink, CardLink, PdfGuide, MediaList, ResourceList, SectionTitle, TopicList } from "@/components/cards";
 import { DebateSections, Fathers } from "@/components/debate";
+import { CopyShare } from "@/components/copy-share";
+import { Glyph } from "@/components/explorer-ui";
 import { SaveButton } from "@/components/save-button";
 import { ProfileFacts, ProfileLessons, ProfilePeople, YoungMartyrNote } from "@/components/profile";
 import { Segments } from "@/components/segments";
@@ -17,6 +19,7 @@ import { SH_HREF, eraHref, publishedEras, salvationHistoryTopics, storyTopics } 
 import { scriptureTopics } from "@/content/scripture";
 import { EXPLORER_HREF, themeForTopic } from "@/content/bible-explorer";
 import { councils as chCouncils, directory as chPeople, links as chLinks } from "@/content/church-explorer";
+import { journeyHref, journeyStageOf, journeyStages } from "@/content/faith-journeys";
 import { beliefHref, beliefTopics, findBelief } from "@/content/beliefs";
 import { CHURCH_HISTORY_HREF, findPeriod, historyOverviewTopics, historyTopics, overview as chOverview, periodHref } from "@/content/church-history";
 import { cite, commonArguments, getCategory, getTopic, massNeighbors, massSections, resourcesFor, topics, topicsFor } from "@/content";
@@ -120,33 +123,85 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
         )}
       </section>
 
-      {/* Defend the Faith (2026-12-14): on a topic that answers objections, the way to each part of the answer, and the
-          subject it belongs to. #objections opens its closed section. */}
-      {topic.debate && (() => {
-        const subject = apologeticsSubjects.find((s) => s.key.includes(topic.slug) || s.more.includes(topic.slug));
-        const objectionCount = topic.debate.perspectives.reduce((n, p) => n + p.arguments.length, 0);
-        const jumps: [string, string][] = [
-          ...((topic.teaching.scripture?.length ?? 0) + (topic.teaching.catechism?.length ?? 0) > 0 || topic.debate.fathers ? [["#teaching", "Scripture & Church teaching"] as [string, string]] : []),
-          ...(topic.debate.fathers?.length ? [["#from-the-fathers", "Early Church"] as [string, string]] : []),
-          ["#objections", `Objections & responses (${objectionCount})`],
-          ...(media.length > 0 ? [["#watch", "Watch & Learn"] as [string, string]] : []),
-          ...(subject ? [[subjectHref(subject), `Defend: ${subject.title}`] as [string, string]] : []),
-        ];
-        return (
-          <nav aria-label="In this answer" className="mt-5">
-            <ul className="flex flex-wrap gap-2">
-              {jumps.map(([href, label]) => {
-                const cls = `inline-flex min-h-11 items-center rounded-full border bg-card px-3.5 text-base font-medium text-accent hover:border-gold ${href.startsWith("/") ? "border-accent" : "border-line"}`;
-                return (
-                  <li key={href}>
-                    {href.startsWith("/") ? <Link href={href} className={cls}>{label}</Link> : <a href={href} className={cls}>{label}</a>}
+      {/* Defend the Faith (2026-12-15): on a topic that answers objections, the key Scripture with the short answer, a way
+          to copy or share it, and a map of how the case is built: each part of the evidence, with its size, one tap
+          away. #objections is the open objections section. */}
+      {topic.debate &&
+        (() => {
+          const key = [...notedScripture, ...plainScripture].slice(0, 3); // The same three Defend shows: passages with a note first.
+          const copyText = [topic.question, topic.summary, key.length ? `Key Scripture: ${key.map((r) => r.passage).join("; ")}` : ""].filter(Boolean).join("\n\n");
+          return (
+            <div className="mt-4 space-y-3">
+              {key.length > 0 && (
+                <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span className="font-medium text-ink">Key Scripture:</span>
+                  {key.map((r) => (
+                    <a
+                      key={r.passage}
+                      href={r.note ? `#scripture-${slugify(r.passage)}` : r.url}
+                      {...(r.note ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                      className="inline-flex min-h-11 items-center font-medium text-accent underline decoration-line underline-offset-4 hover:decoration-accent"
+                    >
+                      {r.passage}
+                      {!r.note && <span className="sr-only"> (opens in a new tab)</span>}
+                    </a>
+                  ))}
+                </p>
+              )}
+              <CopyShare text={copyText} title={topic.question} />
+            </div>
+          );
+        })()}
+      {topic.debate &&
+        (() => {
+          const subject = apologeticsSubjects.find((s) => s.key.includes(topic.slug) || s.more.includes(topic.slug));
+          const args = topic.debate.perspectives.flatMap((p) => p.arguments);
+          const replies = args.filter((a) => a.reply).length;
+          const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+          const parts: { href: string; glyph: string; label: string; size: string }[] = [
+            ...(scripture.length ? [{ href: "#teaching", glyph: "scroll", label: "Scripture", size: plural(scripture.length, "passage", "passages") }] : []),
+            ...(fathers?.length ? [{ href: "#from-the-fathers", glyph: "quill", label: "The early Church", size: plural(fathers.length, "witness", "witnesses") }] : []),
+            ...(catechism.length ? [{ href: "#church-teaching", glyph: "book", label: "Church teaching", size: plural(catechism.length, "Catechism reference", "Catechism references") }] : []),
+            {
+              href: "#objections",
+              glyph: "people",
+              label: "Objections",
+              size: `${args.length} answered${replies ? `, ${replies} in depth` : ""}`,
+            },
+          ];
+          return (
+            <nav aria-label="In this answer" className="mt-6">
+              <p className="mb-2 text-base text-ink-soft">How the case is built. Each part supports the answer in its own way; none settles it alone. Choose one to go to it.</p>
+              <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                {parts.map((p) => (
+                  <li key={p.href}>
+                    <a
+                      href={p.href}
+                      className="flex h-full min-h-16 items-start gap-2.5 rounded-2xl border border-line bg-card px-3 py-2.5 transition-colors hover:border-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-ink"
+                    >
+                      <span className="mt-0.5 text-gold-ink">
+                        <Glyph name={p.glyph} className="size-5" />
+                      </span>
+                      <span>
+                        <span className="block font-semibold leading-snug text-accent">{p.label}</span>
+                        <span className="block text-[0.9375rem] leading-snug text-ink-soft">{p.size}</span>
+                      </span>
+                    </a>
                   </li>
-                );
-              })}
-            </ul>
-          </nav>
-        );
-      })()}
+                ))}
+              </ul>
+              {subject && (
+                <ul className="mt-2 flex flex-wrap gap-2">
+                  <li>
+                    <Link href={subjectHref(subject)} className="inline-flex min-h-11 items-center rounded-full border border-accent bg-card px-3.5 text-base font-medium text-accent hover:border-gold">
+                      Defend: {subject.title}
+                    </Link>
+                  </li>
+                </ul>
+              )}
+            </nav>
+          );
+        })()}
 
       {topic.profile?.martyr && topic.profile.young && <YoungMartyrNote />}
       {topic.profile && <ProfileFacts profile={topic.profile} />}
@@ -191,6 +246,18 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
           </div>
         )
       )}
+
+      {/* Connected Faith Journeys: the step of a belief's journey this topic belongs to. */}
+      {(() => {
+        const at = journeyStageOf(`/topic/${topic.slug}`);
+        if (!at) return null;
+        const stage = journeyStages.find((s) => s.id === at.stage)!;
+        return (
+          <div className="mt-6">
+            <CardLink href={journeyHref(at.journey.id, at.stage)} eyebrow="Connected Faith Journey" title={`${at.journey.title}: from Scripture to everyday life`} description={`See where this fits: the step “${stage.label}”, with the Bible, the Church's history, its teaching and how to live it.`} />
+          </div>
+        );
+      })()}
 
       {/* The Church History Explorer: the council this topic is about, or this saint among the people of the Church's story. */}
       {(() => {
@@ -371,7 +438,7 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
             {fathers && <Fathers fathers={fathers} />}
             {catechism.length > 0 && (
               <div>
-                <h3 className="mb-3 font-semibold text-ink">Catechism of the Catholic Church</h3>
+                <h3 id="church-teaching" className="mb-3 scroll-mt-6 font-semibold text-ink">Catechism of the Catholic Church</h3>
                 <ul className="flex flex-wrap gap-2">
                   {catechism.map((ref) => (
                     <li key={ref.paragraphs}>
@@ -422,7 +489,7 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
         </section>
       )}
 
-      {topic.debate && <DebateSections debate={topic.debate} />}
+      {topic.debate && <DebateSections debate={topic.debate} question={topic.question} />}
 
       {massStep && (
         <nav aria-labelledby="follow" className="mt-12">

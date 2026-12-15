@@ -103,22 +103,29 @@ export const bibleTopics: Topic[] = [
             "Protestant traditions differ in how they regard and use these books. Catholics and Protestants agree on the 27 books of the New Testament.",
           arguments: [
             {
+              id: "added-at-trent",
               claim: "The Church added these books to the Bible at the Council of Trent.",
               response:
                 "Trent defined the list but did not create it. Centuries earlier, the African Council of Carthage of 419 listed Tobit, Judith, and two books of Maccabees among the Scriptures, as it had “received from our fathers,” and St. Augustine's list of canonical books includes them (On Christian Doctrine 2.8). The Church took the Greek Old Testament, the Septuagint, as her own from the beginning (Dei Verbum 22), and it included several books written in the Hellenistic period, though scholars still discuss exactly which books first-century Jews and Christians counted as Scripture.",
               authority: "apologetic-argument",
+              reply: { objection: "St. Jerome rejected these books, the Jewish canon never included them, and the New Testament never quotes them.", response: "Jerome did distinguish them from the Hebrew canon, though he translated several of them and his judgment was not followed by Augustine or the African councils. The New Testament also never quotes some books all Christians accept, such as Esther, Ecclesiastes and the Song of Songs, so quotation is not the test. How and when the Jewish canon was fixed is debated; the older theory of a decisive council at Jamnia (Yavneh) is now widely doubted." },
+              standing: "Trent defined the canon in 1546; the books had been read as Scripture in the Western Church since at least the councils of Hippo (393) and Carthage (397, 419). Early Christian lists varied, especially in the East, and the Orthodox Churches today include these books and some others. Luther printed them in a separate section as useful but not equal to Scripture, and the Anglican Articles let them be read for example of life but not to establish doctrine (Article VI). The deeper question is who has the authority to recognize the canon.",
+              ask: ["Catholics added books to the Bible","Apocrypha","Deuterocanonical books"],
             },
             {
+              id: "early-doubts",
               claim: "Some early Christian writers did not accept these books as fully canonical.",
               response:
                 "That is true, and it is why they are called “deuterocanonical”: their place in the canon was settled after the others. The Catholic Church holds that the question was resolved by the Church's received use and teaching, and finally defined at Trent; “deuterocanonical” does not mean less inspired.",
               authority: "apologetic-argument",
             },
             {
+              id: "kept-for-doctrine",
               claim: "These books contain teachings, such as prayer for the dead, that support Catholic doctrine, which is why Catholics keep them.",
               response:
                 "The Church received these books long before the controversies of the Reformation, and her teaching on prayer for the dead rests on Tradition and the Church's practice as well as on 2 Maccabees (CCC 1032). Scholars on both sides continue to discuss the history of the canon, including the role of the Septuagint and how the Jewish canon took shape.",
               authority: "apologetic-argument",
+              verses: ["2 Maccabees 12:46"],
             },
           ],
           sources: ["westminster-confession"],

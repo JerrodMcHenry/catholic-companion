@@ -37,6 +37,7 @@ function useSearchIndex() {
 
 const groupTitles: Record<SearchKind, string> = {
   topic: "Topics and questions",
+  objection: "Objections answered",
   tradition: "Religious traditions",
   category: "Categories",
   lesson: "Advanced Catholic Studies",

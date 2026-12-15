@@ -231,14 +231,31 @@ export type Authority =
 export type Debate = {
   catholicPosition: { summary: string; authority: Authority };
   perspectives: Perspective[];
-  fathers?: { name: string; work: string; note: string; url: string }[]; // Early Church witnesses.
+  // Early Church witnesses. `limits`: what the witness does not show on its own (2026-12-15), so a source is not made
+  // to carry more than it says.
+  fathers?: { name: string; work: string; note: string; url: string; limits?: string }[];
+};
+
+// One objection and the Catholic answer to it (2026-12-15: given a stable id, so each has its own link,
+// /topic/<slug>#objection-<id>, and its own search result).
+export type Argument = {
+  id: string;
+  claim: string; // The objection, as those who make it would put it.
+  response: string;
+  authority: Authority;
+  // A second round: how an informed holder of the view would answer the response, and the Catholic reply to that.
+  reply?: { objection: string; response: string };
+  // Where things stand: what the evidence establishes and what remains in dispute, and why.
+  standing?: string;
+  verses?: string[]; // The Bible verses the objection turns on ("Matthew 23:9"), listed on Defend and searchable.
+  ask?: string[]; // Everyday ways of putting it ("Call no man father"), for search only.
 };
 
 export type Perspective = {
   tradition: string; // Tradition slug.
   position: string; // A fair statement of the view, as its holders would put it.
   variations?: string; // How views differ within the tradition.
-  arguments: { claim: string; response: string; authority: Authority }[]; // Strongest first.
+  arguments: Argument[]; // Strongest first.
   sources: string[]; // Resource ids of the tradition's own primary sources.
 };
 

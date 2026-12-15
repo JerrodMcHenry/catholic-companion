@@ -9,6 +9,7 @@ import { CHURCH_HISTORY_HREF } from "@/content/church-history";
 import { HOW_WE_GOT_HREF, SCRIPTURE_HREF } from "@/content/scripture";
 import { EXPLORER_HREF, explorerModes } from "@/content/bible-explorer";
 import { CH_EXPLORER_HREF, churchModes } from "@/content/church-explorer-modes";
+import { JOURNEYS_HREF, journeys } from "@/content/faith-journeys";
 
 // The objection count comes from the data, as on Home, so it cannot go stale (NE4A A1; it read "41" while there were 47).
 const objectionCount = commonArguments.reduce((n, g) => n + g.items.length, 0);
@@ -123,6 +124,16 @@ export default function LearnPage() {
         {/* Learn layout (2026-12-14): related cards are grouped (belief and worship, the Bible, the Church's history), and
             each card is only as tall as its content. */}
         <div className="@container space-y-8">
+          {/* Connected Faith Journeys (2026-12-16): one belief at a time, from Scripture to everyday life. */}
+          <GuideCard
+            feature
+            level={3}
+            href={JOURNEYS_HREF}
+            title="How does everything in the Catholic faith fit together?"
+            description="Connected Faith Journeys: follow a belief such as the Eucharist from the Bible and the first Christians to what the Church teaches today, the questions people ask, and how to live it."
+            icon={icons.beliefs}
+            links={journeys.map((j) => ({ href: `${JOURNEYS_HREF}#${j.id}`, label: j.title }))}
+          />
           <Group id="belief-and-worship" title="Belief and worship">
             <li>
               <GuideCard

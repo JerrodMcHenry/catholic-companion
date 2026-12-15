@@ -8,6 +8,7 @@ import { historyMediaFor } from "@/content/resources-history-media";
 import { resourcesFor, topicsFor } from "@/content";
 import { BELIEFS_HREF, beliefHref, beliefs, claimLabel, findBelief } from "@/content/beliefs";
 import { CHURCH_HISTORY_HREF } from "@/content/church-history";
+import { journeyHref, journeysOfBelief } from "@/content/faith-journeys";
 
 export const dynamicParams = false;
 
@@ -194,6 +195,11 @@ export default async function BeliefPage({ params }: PageProps<"/apologetics/bel
           </>
         )}
         <ul className="mt-8 space-y-3">
+          {journeysOfBelief(belief.slug).map((j) => (
+            <li key={j.id}>
+              <CardLink href={journeyHref(j.id, "early")} eyebrow="Connected Faith Journey" title={`${j.title}: from Scripture to everyday life`} description="This history alongside the Bible, the Church's teaching today, common questions and how to live it." />
+            </li>
+          ))}
           <li>
             <CardLink href={`/learn/church-explorer/beliefs#${belief.slug}`} eyebrow="Church History Explorer" title="Follow this belief through history" description="Step through these milestones one at a time, with the councils, people and periods behind them." />
           </li>

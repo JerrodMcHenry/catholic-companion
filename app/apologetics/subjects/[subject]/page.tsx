@@ -8,6 +8,7 @@ import { Chips } from "@/components/topic-lists";
 import { commonArguments, getTopic, getTradition, hasPage, topicsFor } from "@/content";
 import { apologeticsSubjects, findSubject, foundationsUnit, studiesLesson } from "@/content/apologetics";
 import { beliefHref, findBelief } from "@/content/beliefs";
+import { journeyHref, journeysOfSubject } from "@/content/faith-journeys";
 
 // What Do You Want to Defend? (2026-12-14): one subject at a time, so nobody scrolls past unrelated objections. The
 // objections people raise, the short answers with their key Scripture and early witnesses, how other traditions see
@@ -105,6 +106,11 @@ export default async function SubjectPage({ params }: PageProps<"/apologetics/su
       <section id="history" aria-labelledby="history-title" className="mt-12 scroll-mt-6">
         <SectionTitle id="history-title">Through history</SectionTitle>
         <ul className="space-y-3">
+          {journeysOfSubject(s.slug).map((j) => (
+            <li key={j.id}>
+              <CardLink href={journeyHref(j.id, "questions")} eyebrow="Connected Faith Journey" title={`${j.title}: from Scripture to everyday life`} description="The Bible, the first Christians, the Church's teaching, these questions and how to live it, in one view." />
+            </li>
+          ))}
           {beliefs.map((b) => (
             <li key={b.slug}>
               <CardLink href={beliefHref(b)} eyebrow="Catholic Beliefs Through History" title={b.title} description={b.short} />

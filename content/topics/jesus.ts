@@ -165,18 +165,21 @@ export const jesus: Topic[] = [
             "Many non-Christian scholars reject mythicism. The New Testament scholar Bart Ehrman writes that “virtually every sane historian on the planet” has concluded that Jesus existed and that “Jesus certainly existed.” Rejecting mythicism does not mean accepting Christian beliefs about Jesus.",
           arguments: [
             {
+              id: "no-roman-records",
               claim: "No Roman records from Jesus' own lifetime mention him.",
               response:
                 "Ehrman notes that the Roman sources of the time “mention scarcely anyone from his time and place,” not even Pontius Pilate in some cases. Within a few years of Jesus' death, Paul knew his closest disciple Peter and his brother James (Galatians 1:18–19), and later Tacitus and Josephus mention him.",
               authority: "apologetic-argument",
             },
             {
+              id: "copied-from-pagan-myths",
               claim: "The story of Jesus was modeled on pagan gods who were born of virgins, died, and rose again.",
               response:
                 "Ehrman judges that such alleged parallels “in most instances reside in the modern imagination.” He also points out that no Jews before Christianity expected a crucified messiah, so it is not the kind of figure someone inventing a savior would create.",
               authority: "apologetic-argument",
             },
             {
+              id: "sources-are-biased",
               claim: "The sources about Jesus are Christian and therefore biased.",
               response:
                 "Ehrman answers that “historians can never dismiss sources simply because they are biased”; they sift biased sources for reliable information, as they do for any ancient figure.",
@@ -350,12 +353,14 @@ export const jesus: Topic[] = [
             "Many Protestants, especially in the Reformed and evangelical traditions, teach that Christ, in the place of sinners, bore the punishment their sins deserved and so satisfied God's justice, a view often called penal substitution. The Reformed Westminster Confession says that Christ “endured most grievous torments immediately in his soul, and most painful sufferings in his body,” and that “by his perfect obedience, and sacrifice of himself … hath fully satisfied the justice of his Father” (8.4–8.5).",
           arguments: [
             {
+              id: "punishment-brings-peace",
               claim: "Scripture says the punishment that brings us peace fell on the Servant (Isaiah 53:5) and that Christ became a curse for us (Galatians 3:13): he bore the penalty of our sin in our place.",
               response:
                 "Catholics accept these texts and also speak of substitution and satisfaction: by his obedience unto death Jesus “accomplished the substitution of the suffering Servant” and “made satisfaction for our sins to the Father” (CCC 615). The difference lies in the explanation. The Church stresses that the Son offers the Father a gift of love and obedience greater than all sin, rather than receiving the Father's wrath as though he were guilty: he “did not experience reprobation as if he himself had sinned” (CCC 603), and it is love that gives his sacrifice its value (CCC 616).",
               authority: "doctrine",
             },
             {
+              id: "justice-requires-penalty",
               claim: "God's justice requires that the penalty for sin be paid; otherwise God could not justly forgive.",
               response:
                 "St. Thomas Aquinas held that the Passion was not necessary on God's part, as if God could not otherwise forgive, but was the most fitting way, because it shows how much God loves us and moves us to love him in return (Summa Theologiae III, q. 46, a. 1, 3). The Father handed his Son over not in anger but “by the infusion of charity, He inspired Him with the will to suffer for us” (III, q. 47, a. 3).",
@@ -370,6 +375,7 @@ export const jesus: Topic[] = [
             "Jewish tradition does not see the death of Jesus as an atonement for the world. Rashi, the great medieval commentator, reads Isaiah's suffering servant as Israel, the righteous among the people, who suffer among the nations; he notes that the prophet often speaks of all Israel as one man.",
           arguments: [
             {
+              id: "isaiah-53-is-israel",
               claim: "The servant of Isaiah 53 is Israel, not the Messiah.",
               response:
                 "Isaiah does call the servant Israel (Isaiah 49:3), yet distinguishes him from the people, who confess that he suffered for their sins; the New American Bible's notes describe the servant as both identified with Israel and distinguished from it. Christians see in Jesus the faithful Israelite who fulfils Israel's calling. Catholics respect the Jewish reading, which is ancient and grounded in the text, and do not claim that the passage compels the Christian one.",
@@ -443,12 +449,14 @@ export const jesus: Topic[] = [
             "Muslim interpreters understand “it was only made to appear so” in different ways. A view reported by al-Tabari and Ibn Kathir, which SeekersGuidance calls the strongest position, is that God “cast the likeness of Isa upon another,” who was crucified in his place, while Jesus was raised. Wahiduddin Khan's commentary stresses that God protected his messenger against the plots of his enemies without describing how. The Ahmadiyya Muslim Community teaches that Jesus was put on the cross but did not die there, and rejects the substitution theory.",
           arguments: [
             {
+              id: "only-made-to-appear",
               claim: "Jesus was not crucified at all; it was only made to appear so.",
               response:
                 "Catholics respect the Qur'an's concern to honor Jesus, but the crucifixion is attested by the earliest Christian writings, including Paul's letters, written within about twenty-five years (1 Corinthians 15:3), and by the Roman historian Tacitus, who records that “Christus … had undergone the death penalty in the reign of Tiberius, by sentence of the procurator Pontius Pilatus” (Annals 15.44).",
               authority: "apologetic-argument",
             },
             {
+              id: "god-would-not-abandon-a-prophet",
               claim: "God would not abandon his prophet to such a death.",
               response:
                 "Christians believe that Jesus was not overcome by death but went to it freely; he said that no one takes his life from him, but that he lays it down of his own accord (John 10:18). They see God's vindication of Jesus in the Resurrection, not in his escape from the cross (see “Did Jesus really rise from the dead?”).",
@@ -543,22 +551,34 @@ export const jesus: Topic[] = [
             "Skeptics hold that a resurrection from the dead cannot be established historically, because a miracle will always be the least likely explanation of the evidence. The philosopher David Hume argued that “a miracle is a violation of the laws of nature,” and that “no testimony is sufficient to establish a miracle, unless the testimony be of such a kind, that its falsehood would be more miraculous, than the fact, which it endeavours to establish” (Enquiry, Section X).",
           arguments: [
             {
+              id: "dead-do-not-rise",
               claim: "Dead people do not rise; no historical evidence could be strong enough to prove a miracle.",
               response:
                 "Catholics agree that resurrection is not a natural process and that historical study alone cannot prove a miracle. The Church distinguishes what historians can examine, such as the empty tomb and the disciples' encounters with the risen Christ, from the conclusion of faith that God raised him, which “transcends and surpasses history” (CCC 647). Whether the evidence is best explained by a resurrection depends partly on whether one believes God exists and can act.",
               authority: "apologetic-argument",
+              standing: "Historians across belief agree on several facts: Jesus died by crucifixion, his followers soon proclaimed that he had appeared to them, and the movement spread from Jerusalem. Whether a resurrection is the best explanation depends on whether one allows that God exists and can act; history can weigh the evidence but cannot by itself compel faith (CCC 647).",
+              ask: ["Resurrection is impossible","Miracles are impossible"],
             },
             {
+              id: "grief-visions",
               claim: "The disciples had visions born of grief and hope.",
               response:
                 "The Gospels show disciples who were not expecting a resurrection: they were “demoralized” and frightened, and dismissed the women's report as “an idle tale” (CCC 643). Paul lists appearances to individuals and groups, including more than five hundred at once, most of whom, he notes, were still alive when he wrote (1 Corinthians 15:6). Catholics argue that grief visions do not easily explain group appearances, the empty tomb, or the conversion of a persecutor like Paul.",
               authority: "apologetic-argument",
+              reply: { objection: "Group experiences can be explained by expectation and social influence, and the five hundred are mentioned only by Paul, with no names we can check.", response: "Catholics grant that Paul's list cannot be checked name by name. But he gives it about twenty-five years after the events, says most of the witnesses are still alive, and hands it on as tradition he himself received (1 Corinthians 15:3–8). Visions of a dead loved one were familiar in the ancient world and were never taken to mean that the person had risen bodily. That the disciples spoke of resurrection, together with the empty tomb and the conversion of Paul and of James, the brother of the Lord, whose kin had not believed in Jesus during his ministry (John 7:5; 1 Corinthians 15:7), fits poorly with grief alone." },
+              standing: "That the first disciples sincerely believed they had seen Jesus alive is accepted by most historians, including skeptical ones. What caused those experiences is where explanations divide. The Christian explanation is a resurrection; others propose visions or hallucinations. Each must account for the same evidence, and the choice between them depends partly on prior beliefs about God and miracles.",
+              verses: ["1 Corinthians 15:6"],
+              ask: ["The disciples hallucinated","Jesus' followers saw visions"],
             },
             {
+              id: "empty-tomb-legend",
               claim: "The empty tomb is a later legend; the earliest source, Paul, never mentions it.",
               response:
                 "Paul does not describe the tomb, but the formula he hands on says that Christ died, “was buried,” and was raised (1 Corinthians 15:3–4), which implies that the body was no longer in the grave. Matthew records that the first opponents did not point to a body but claimed the disciples had stolen it (Matthew 28:11–15). The Church itself grants that the empty tomb “in itself … is not a direct proof” (CCC 640): it is a sign that, with the appearances, invites faith.",
               authority: "apologetic-argument",
+              reply: { objection: "Mark, the earliest Gospel, ends with the women telling no one (Mark 16:8). That looks like a story explaining why no one had heard of the empty tomb before.", response: "Mark 16:8 says the women said nothing to anyone because they were afraid, which can be read as their reaction at the tomb rather than lasting silence; the same Gospel has the young man send them to tell the disciples (16:7). Catholics also note that a legend made up later would hardly choose women as its first witnesses, whose testimony carried less weight in that culture, and that the earliest Jewish answer, according to Matthew, assumed the tomb was empty and blamed the disciples (Matthew 28:13)." },
+              standing: "Many historians accept the empty tomb as probable, and some do not. The Church itself says it is not a direct proof (CCC 640). The empty tomb matters as part of a cumulative case, together with the appearances and the rise of the Easter faith, not as a proof on its own.",
+              verses: ["Mark 16:8","1 Corinthians 15:3–4"],
             },
           ],
           sources: ["hume-of-miracles"],
@@ -569,6 +589,7 @@ export const jesus: Topic[] = [
             "Islam teaches that Jesus was not killed or crucified but that “Allah raised him up to Himself” (Qur'an 4:158). Muslims therefore do not believe in his death and resurrection as Christians do; many hold that Jesus was raised alive to God. The interpretations of these verses are set out under “Was Jesus really crucified?”",
           arguments: [
             {
+              id: "messenger-would-not-die",
               claim: "God would not let his messenger die a shameful death; he rescued Jesus instead.",
               response:
                 "Christians believe God's power was shown not in sparing Jesus from death but in raising him from it. Jesus foretold that he must suffer, be killed, and rise after three days (Mark 8:31), and he “freely accepted his Passion and death” out of love (CCC 609).",

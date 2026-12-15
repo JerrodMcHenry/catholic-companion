@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ChurchExplorerShell } from "@/components/church-explorer-shell";
 import { BeliefsExplorer, type BeliefView } from "@/components/church-explorer";
 import { themes } from "@/content/bible-explorer";
+import { journeyHref, journeysOfBelief } from "@/content/faith-journeys";
 import { beliefPath, beliefSteps, beliefs, bibleThemes, claimKinds, claimLabel, councils, links, stages, subjects } from "@/content/church-explorer";
 
 export const metadata: Metadata = {
@@ -29,6 +30,7 @@ export default function BeliefsPage() {
       link: m.link,
     })),
     bible: (bibleThemes[b.slug] ?? []).map((t) => ({ href: links.theme(t), label: `${themes.find((x) => x.id === t)!.title} in the Bible` })),
+    journeys: journeysOfBelief(b.slug).map((j) => ({ href: journeyHref(j.id, "development"), label: `Connected Faith Journey: ${j.title}` })),
     councils: councils.filter((c) => c.beliefs.includes(b.slug)).map((c) => ({ href: links.council(c.id), label: c.name })),
     page: links.beliefPage(b.slug),
     next: beliefSteps(b),

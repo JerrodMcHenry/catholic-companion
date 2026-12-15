@@ -3,7 +3,9 @@
 
 import { categories, pillars } from "./categories";
 import { resources } from "./resources";
-import { commonArguments, commonQuestions, comparisonTopics, massOrder, topics } from "./topics";
+import { commonArguments, commonQuestions, comparisonTopics, massOrder, objectionHref, topics } from "./topics";
+export { objectionHref };
+export type { CommonArgument } from "./topics";
 import { traditions } from "./traditions";
 import { lifeGroups } from "./faith-and-life";
 import { journeySlugs } from "./journey";
@@ -22,6 +24,7 @@ import { eraHref, overview as shOverview, publishedEras, SH_HREF } from "./salva
 import { bookHref, books as bibleBooks, groupOf, HOW_WE_GOT_HREF, overview as scriptureOverview, SCRIPTURE_HREF } from "./scripture";
 import { explorerModes } from "./bible-explorer-modes";
 import { churchModes } from "./church-explorer-modes";
+import { JOURNEYS_HREF } from "./faith-journeys";
 import { BELIEFS_HREF, beliefHref, beliefs, overview as beliefsOverview } from "./beliefs";
 import { CHURCH_HISTORY_HREF, overview as chOverview, periodHref, periods } from "./church-history";
 export { profileLine, resourceLabel, resourceTypeLabel, statusAbbreviation } from "./types";
@@ -97,6 +100,7 @@ export function savableItems(): Record<string, SavedItem> {
   items["page:scripture"] = { title: "The Books of the Bible", href: SCRIPTURE_HREF, label: "Sacred Scripture", description: scriptureOverview.short };
   for (const m of explorerModes)
     items[`page:bible-explorer-${m.id}`] = { title: `${m.title} (Bible Explorer)`, href: m.href, label: "Bible Explorer", description: m.short };
+  items["page:faith-journeys"] = { title: "Connected Faith Journeys", href: JOURNEYS_HREF, label: "Learn", description: "How everything in the Catholic faith fits together, belief by belief." };
   for (const m of churchModes)
     items[`page:church-explorer-${m.id}`] = { title: `${m.title} (Church History Explorer)`, href: m.href, label: "Church History Explorer", description: m.short };
   items["page:how-we-got-the-bible"] = { title: "How We Got the Bible", href: HOW_WE_GOT_HREF, label: "Sacred Scripture", description: "Inspiration, the canon, manuscripts, translations, and why Bibles differ." };

@@ -28,6 +28,7 @@ import { eraHref, eraSearchTerms, eras, overview as shOverview, publishedEras, S
 import { bookHref, books as bibleBooks, groupOf, HOW_WE_GOT_HREF, SCRIPTURE_HREF } from "./scripture";
 import { explorerModes } from "./bible-explorer-modes";
 import { churchModes } from "./church-explorer-modes";
+import { JOURNEYS_HREF, journeys } from "./faith-journeys";
 import { BELIEFS_HREF, beliefHref, beliefs } from "./beliefs";
 import { apologeticsSubjects, subjectHref } from "./apologetics";
 import { CHURCH_HISTORY_HREF, periodHref, periodSearchTerms, periods } from "./church-history";
@@ -100,6 +101,8 @@ export const searchCorrections: [href: string, phrases: string[], weight: number
   ["/topic/why-become-catholic", ["why should I become Catholic"], WEIGHT.alias],
   // F3D closeout: questions about praying to Mary first reach the explanation, then the Marian prayers.
   ["/topic/why-honor-mary", ["why do Catholics pray to Mary; praying to Mary; pray to Mary"], WEIGHT.alias],
+  // Defend (2026-12-15): questions people ask in conversation reach the answer page; statements reach the objection.
+  ["/topic/peter-the-rock", ["where does Jesus establish the papacy; where did Jesus make Peter pope; where is the pope in the Bible"], WEIGHT.alias],
 ];
 
 export function searchEntries(): SearchEntry[] {
@@ -149,6 +152,33 @@ export function searchEntries(): SearchEntry[] {
         ],
       ],
     });
+  }
+
+  // Defend (2026-12-15): each objection is its own result, leading straight to it on its topic page, where it opens.
+  // Found by its own wording, the everyday ways people put it ("Call no man father") and the Bible verses it turns on
+  // ("Matthew 23:9"), each a field of its own so an exact match ranks first (WEIGHT.phrasing, WEIGHT.reference). Listed under "Objections answered", apart
+  // from teaching pages. Never shown under crisis guidance: an argument is not help.
+  for (const t of topics) {
+    for (const p of t.debate?.perspectives ?? []) {
+      for (const a of p.arguments) {
+        entries.push({
+          kind: "objection",
+          title: a.claim,
+          href: `/topic/${t.slug}#objection-${a.id}`,
+          label: `${getTradition(p.tradition)!.name} · answered in “${t.question}”`,
+          description: `Catholic response: ${firstSentence(a.response)}`,
+          safety: "avoid-in-crisis",
+          parent: `/topic/${t.slug}`,
+          fields: [
+            [a.claim, WEIGHT.phrasing],
+            ...(a.ask ?? []).map((q): [string, number] => [q, WEIGHT.phrasing]),
+            ...(a.verses ?? []).map((v): [string, number] => [v, WEIGHT.reference]),
+            [t.question, WEIGHT.context],
+            [[a.response, a.reply?.objection, a.reply?.response, a.standing].filter(Boolean).join(" "), WEIGHT.detail],
+          ],
+        });
+      }
+    }
   }
 
   // Each person in a shared profile is found by name and leads to their own section of the page,
@@ -408,6 +438,18 @@ export function searchEntries(): SearchEntry[] {
       ],
     });
   }
+  // Connected Faith Journeys: the page, found by what it answers and by the beliefs it follows.
+  entries.push({
+    kind: "category",
+    title: "Connected Faith Journeys",
+    href: JOURNEYS_HREF,
+    label: "Learn",
+    description: "How does everything in the Catholic faith fit together? Follow a belief from Scripture to everyday life.",
+    fields: [
+      ["Connected Faith Journeys", WEIGHT.keyword],
+      [`how does the Catholic faith fit together; faith journeys; belief journeys; from Scripture to everyday life; ${journeys.map((j) => `${j.title} journey`).join("; ")}`, WEIGHT.alias],
+    ],
+  });
   // The Church History Explorer: one entry per mode.
   const churchAliases: Record<string, string> = {
     story: "Church History Explorer; Church history timeline; timeline of Church history; history of the Catholic Church; story of the Church; Christian history",

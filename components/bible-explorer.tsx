@@ -31,6 +31,7 @@ import {
   type Edge,
   type LineStyle,
 } from "@/components/explorer-ui";
+import { journeyHref, journeyOfTheme } from "@/content/faith-journeys";
 
 /** A quiet card for one part of a panel (people, readings, events…). */
 function Part({ glyph, title, children, className = "" }: { glyph: string; title: string; children: ReactNode; className?: string }) {
@@ -1358,7 +1359,9 @@ export function ConnectionsExplorer({ themes, kinds }: { themes: ThemeView[]; ki
     document.getElementById(stopId(next))?.focus();
   };
   const counted = (id: string) => theme.stops.filter((x) => stageOf(x) === id).length;
+  const journey = journeyOfTheme(theme.id);
   const deeper = [
+    ...(journey ? [{ href: journeyHref(journey.id), label: `Connected Faith Journey: ${journey.title}, from Scripture to everyday life` }] : []),
     theme.objections,
     ...[
       ...new Map(

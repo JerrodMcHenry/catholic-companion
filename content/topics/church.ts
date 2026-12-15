@@ -330,18 +330,21 @@ export const church: Topic[] = [
             "Protestants differ. Lutherans define the Church by Word and sacraments and say that for its true unity “it is enough to agree concerning the doctrine of the Gospel and the administration of the Sacraments” (Augsburg Confession VII). The Anglican Thirty-Nine Articles describe the visible Church as a congregation of faithful people where the Word is preached and the sacraments duly ministered, and add that the churches of Jerusalem, Alexandria, Antioch and Rome have all erred (Article XIX). The Baptist Faith and Message describes the church first as an autonomous local congregation of baptized believers, and also as the Body of Christ that includes all the redeemed of all ages (Article VI).",
           arguments: [
             {
+              id: "invisible-church-marks",
               claim: "The true Church is invisible: the company of all real believers, not a visible organization.",
               response:
                 "Catholics agree that the Church has a spiritual, invisible dimension and that only God sees hearts: someone can belong to the Church “in body” but not “in heart” (CCC 837). But the Church is not two realities; it is one complex reality, at once a visible society and a spiritual communion (Lumen Gentium 8; CCC 771, 779). In the New Testament the Church is something a dispute can be brought to (Matthew 18:17), that has appointed leaders (Acts 14:23; 20:28) and that gathers for the Lord's Supper (1 Corinthians 11:18–20).",
               authority: "doctrine",
             },
             {
+              id: "unity-in-the-gospel",
               claim: "Christian unity means agreement in the Gospel, not communion with one bishop.",
               response:
                 "Catholics agree that unity requires one faith and the sacraments; the Catechism names them first among the visible bonds of unity. It adds a third bond, apostolic succession through Holy Orders (CCC 815), and holds that Christ gave the Church a visible principle of unity in Peter and his successors (CCC 882). Catholic teaching also recognizes a real, though imperfect, communion with all the baptized (CCC 838).",
               authority: "apologetic-argument",
             },
             {
+              id: "sinners-and-scandals",
               claim: "A Church with so many sinners and scandals cannot be called holy.",
               response:
                 "Catholics agree that the sins of members and ministers, including the grave crimes of abuse and their cover-up, are real and must be named and repaired, not explained away. The Church's holiness is Christ's gift and the life of the Spirit, not a claim about its members' conduct; the Church is “at once holy and always in need of purification” (CCC 827). The same holds for every Christian community: holiness is received from God, not achieved.",
@@ -356,6 +359,7 @@ export const church: Topic[] = [
             "Orthodox Christians profess the same Creed and believe that the one, holy, catholic and apostolic Church is fully present in the Orthodox Church. According to the Orthodox Church in America, the Church's unity comes from God alone, not from any human or juridical authority; the Church cannot be divided, though people can leave it; and “catholic” means full and complete, with nothing lacking, so that each local church gathered around its bishop with apostolic doctrine and sacraments is the catholic Church. From the Orthodox side, the papacy is one of the obstacles that keep others from that unity.",
           arguments: [
             {
+              id: "catholicity-in-each-church",
               claim: "Catholicity is the fullness of the Church in each local Church around its bishop, not communion with Rome.",
               response:
                 "Catholics share much of this. The Catechism's first meaning of “catholic” is fullness, and it teaches that the Church of Christ is truly present in each particular Church gathered around its bishop (CCC 830, 832–833). The Catholic Church recognizes the Orthodox Churches as true particular Churches with apostolic succession, the priesthood and the Eucharist. The difference is that Catholics hold communion with the bishop of Rome to be one of the internal principles of each particular Church, so that a Church without it lacks something (CDF, Responses 2007, question 4).",
@@ -525,12 +529,14 @@ export const church: Topic[] = [
             "Muslims read Qur'an 2:62, which promises reward to “the believers, Jews, Christians, and Sabians” who believe in God and the Last Day and do good, in different ways. SeekersGuidance (Sunni) reads it of those who lived before Muhammad's mission or who later accepted Islam. The Shia commentator Allamah Tabatabai, in his commentary al-Mizan, reads it as teaching that religious names gain nothing by themselves: “The only criterion, the only standard, of honour and happiness is the real belief in Allah and the Day of Resurrection, accompanied by good deeds.” Each reading is one interpreter's, not that of all Sunni or all Shia Muslims.",
           arguments: [
             {
+              id: "sincerity-is-enough",
               claim: "What counts is real faith in God and good deeds, not religious labels (a reading of Qur'an 2:62).",
               response:
                 "Catholics agree that God's grace can reach those who, through no fault of their own, do not know the Gospel but seek God sincerely and try to do his will (Lumen Gentium 16; CCC 847). But they are saved by Christ's grace, not because their religion is an equal path: all salvation “comes from Christ the Head through the Church which is his Body” (CCC 846).",
               authority: "doctrine",
             },
             {
+              id: "same-god",
               claim: "Muslims and Christians worship the same one God, so the differences between the religions do not really matter.",
               response:
                 "Catholics affirm that Muslims “adore the one, merciful God” together with Christians (CCC 841). But the two faiths differ about who God has revealed himself to be: Christians believe in one God in three persons and in Jesus as the Son of God made man, which Islam denies. Respect for Muslims does not require treating those differences as unimportant (Dominus Iesus 22).",

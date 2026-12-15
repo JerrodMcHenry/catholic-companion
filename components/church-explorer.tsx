@@ -1074,7 +1074,7 @@ export function ChurchPeopleExplorer({
 // Beliefs Through History: a belief's milestones as a path, from Scripture to today's teaching.
 
 export type MilestoneView = { id: string; stage: string; date: string; title: string; text: string; kind: string; kindLabel: string; defined: boolean; link?: Ext };
-export type BeliefView = { slug: string; title: string; question: string; short: string; milestones: MilestoneView[]; bible: Ref[]; councils: Ref[]; page: string; next: Step[] };
+export type BeliefView = { slug: string; title: string; question: string; short: string; milestones: MilestoneView[]; bible: Ref[]; journeys: Ref[]; councils: Ref[]; page: string; next: Step[] };
 
 export function BeliefsExplorer({
   beliefs,
@@ -1249,6 +1249,11 @@ export function BeliefsExplorer({
                 Later <span aria-hidden>→</span>
               </button>
             </div>
+            {b.journeys.length > 0 && (
+              <Block title="From Scripture to everyday life" glyph="heart">
+                <ChipLinks items={b.journeys} />
+              </Block>
+            )}
             {b.bible.length > 0 && (
               <Block title="In the Bible Explorer" glyph="book">
                 <ChipLinks items={b.bible} />

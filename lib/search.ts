@@ -1,7 +1,7 @@
 // Local search: text normalization, a small in-memory index, and ranking.
 // Pure functions with no dependencies, so they run anywhere and are easy to test.
 
-export type SearchKind = "topic" | "tradition" | "category" | "lesson" | "resource";
+export type SearchKind = "topic" | "objection" | "tradition" | "category" | "lesson" | "resource";
 
 export type SearchEntry = {
   kind: SearchKind;
@@ -17,6 +17,10 @@ export type SearchEntry = {
   // searching a prayer's name opens the prayer itself rather than the page about it (NE2). Questions with more words
   // ("what does the Our Father mean") are not exact matches and rank as before.
   exact?: number;
+  // The page this entry is part of (an objection's topic page, 2026-12-15). Unless the query is exactly one of this
+  // entry's phrasings, it counts for less (PART_SHARE) and never ranks above that page, so questions and topic words keep
+  // opening the full answer and the pages they opened before.
+  parent?: string;
 };
 
 export type SearchResult = { entry: SearchEntry; score: number };
@@ -25,7 +29,15 @@ export type SearchResult = { entry: SearchEntry; score: number };
 // External resources use `resourceTitle`: strong, but below the app's own pages (including topic
 // keywords) and below the threshold for phrase bonuses, so an article never outranks the topic
 // it supports.
-export const WEIGHT = { title: 10, alias: 8, keyword: 6, resourceTitle: 5, context: 3, summary: 2, detail: 1 } as const;
+// `phrasing` and `reference` (2026-12-15): an objection's own wording and the everyday ways of putting it, and the Bible
+// verses it turns on. They get the phrase bonus only when the whole query is that phrasing or verse, so "Call no man
+// father" or "Matthew 23:9" opens the objection, while questions and topic words ("Is purgatory biblical?",
+// "Maccabees") still open the pages they opened before.
+export const WEIGHT = { title: 10, alias: 8, phrasing: 7, keyword: 6, resourceTitle: 5, reference: 4, context: 3, summary: 2, detail: 1 } as const;
+const EXACT_ONLY: number[] = [WEIGHT.phrasing, WEIGHT.reference];
+
+// The share of its score a part of a page keeps when the query is not exactly one of its phrasings (see `parent`).
+const PART_SHARE = 0.4;
 
 // Words too common to signal meaning. Ignored unless the query has nothing else.
 // Contractions appear without their apostrophes, because normalize() removes them.
@@ -126,7 +138,7 @@ export function search({ items, vocabulary }: SearchIndex, query: string): Searc
     return matches ? Math.log(1 + items.length / matches) : 0;
   });
 
-  const ranked: (SearchResult & { base: number })[] = [];
+  const ranked: (SearchResult & { base: number; exactMatch: boolean })[] = [];
   items.forEach((item, k) => {
     const matched = scores[k].filter((s) => s > 0).length;
     if (!matched) return;
@@ -134,13 +146,22 @@ export function search({ items, vocabulary }: SearchIndex, query: string): Searc
     const base = (scores[k].reduce((sum, s, i) => sum + s * rarity[i], 0) * matched) / terms.length;
     let bonus = 0;
     for (const field of item.fields) {
-      if (field.weight < WEIGHT.alias) continue; // Phrase bonuses only for titles, questions, and alternative names.
+      const exactOnly = EXACT_ONLY.includes(field.weight); // See WEIGHT.
+      if (field.weight < WEIGHT.alias && !exactOnly) continue; // Phrase bonuses only for titles, questions, and alternative names.
       if (field.text === phrase || withoutArticle(field.text) === withoutArticle(phrase)) bonus = Math.max(bonus, 60 + (item.entry.exact ?? 0));
-      else if (phrase.length >= 4 && field.text.includes(phrase)) bonus = Math.max(bonus, 20);
+      else if (!exactOnly && phrase.length >= 4 && field.text.includes(phrase)) bonus = Math.max(bonus, 20);
     }
-    ranked.push({ entry: item.entry, score: base + bonus, base });
+    ranked.push({ entry: item.entry, score: base + bonus, base, exactMatch: bonus >= 60 });
   });
 
+  // Parts of a page (objections) that the query does not name exactly: listed, but after the pages people usually want,
+  // and never above their own page.
+  const scoreOf = new Map(ranked.map((r) => [r.entry.href, r.score]));
+  for (const r of ranked) {
+    if (!r.entry.parent || r.exactMatch) continue;
+    const parent = scoreOf.get(r.entry.parent);
+    r.score = Math.min(r.score * PART_SHARE, parent === undefined ? Infinity : parent - 0.01);
+  }
   ranked.sort((a, b) => b.score - a.score);
   // Drop weak, incidental matches. The cutoff ignores phrase bonuses, so an exact
   // title match ranks first without hiding other relevant results.

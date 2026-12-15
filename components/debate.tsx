@@ -2,7 +2,8 @@
 // so that page stays short; it is rendered there and nowhere else.
 
 import Link from "next/link";
-import { getTradition, resourcesFor, type Authority, type Debate, type Topic } from "@/content";
+import { CopyShare } from "@/components/copy-share";
+import { getTradition, resourcesFor, type Argument, type Authority, type Debate, type Topic } from "@/content";
 
 // Plain-language labels, so readers can tell Church teaching from apologetic reasoning.
 const authorityLabel: Record<Authority, string> = {
@@ -25,70 +26,119 @@ const chevron = (
   </svg>
 );
 
-// Shown after the Catholic answer and closed by default, so readers meet what Catholics
-// believe first and open the objections only if they want them.
-export function DebateSections({ debate }: { debate: Debate }) {
+const label = "text-[0.8125rem] font-semibold tracking-wide uppercase";
+
+/** The text "Copy answer" copies for one objection: the objection and the Catholic response. */
+export const objectionText = (a: Argument) => `Objection: ${a.claim}\nCatholic response: ${a.response}`;
+
+/** One objection as an exchange (2026-12-15): the objection, the Catholic response, then, where written, how an informed
+ *  holder of the view would answer and the Catholic reply to that, and where things stand. Each has its own link,
+ *  #objection-<id>, which opens it (OpenOnHash). The objection stays visible; one tap shows the whole exchange. */
+export function Exchange({ a, title }: { a: Argument; title: string }) {
+  return (
+    <details id={`objection-${a.id}`} className="group/arg scroll-mt-6 rounded-2xl border border-line bg-card target:border-gold target:ring-2 target:ring-gold/40">
+      <summary className="flex min-h-14 cursor-pointer list-none items-start gap-4 rounded-2xl px-4 py-3.5 hover:bg-tint sm:px-5">
+        <span className="flex-1">
+          <span className={`${label} block text-ink-soft`}>Objection{a.reply ? " · with a further reply" : ""}</span>
+          <span className="mt-0.5 block font-medium leading-snug text-ink">{a.claim}</span>
+        </span>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          className="mt-1 size-5 shrink-0 text-gold-ink transition-transform group-open/arg:rotate-180"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </summary>
+      <div className="border-t border-line px-4 pt-4 pb-5 sm:px-5">
+        <h4 className="font-semibold text-accent">Catholic response</h4>
+        <p className="mt-1.5 leading-relaxed">{a.response}</p>
+        <AuthorityNote authority={a.authority} />
+        {a.reply && (
+          <div className="mt-5 space-y-4 border-l-2 border-line pl-4">
+            <div>
+              <h4 className={`${label} text-ink-soft`}>A further objection</h4>
+              <p className="mt-1.5 leading-relaxed">{a.reply.objection}</p>
+            </div>
+            <div>
+              <h4 className="font-semibold text-accent">Catholic reply</h4>
+              <p className="mt-1.5 leading-relaxed">{a.reply.response}</p>
+            </div>
+          </div>
+        )}
+        {a.standing && (
+          <div className="mt-5 rounded-xl bg-tint px-4 py-3">
+            <h4 className={`${label} text-gold-ink`}>Where things stand</h4>
+            <p className="mt-1.5 leading-relaxed">{a.standing}</p>
+          </div>
+        )}
+        <div className="mt-5">
+          <CopyShare text={objectionText(a)} title={title} anchor={`objection-${a.id}`} />
+        </div>
+      </div>
+    </details>
+  );
+}
+
+// Shown after the Catholic answer. Open since 2026-12-15 (closed before), so every objection is one tap from its
+// response and a link to an objection never has to open two levels.
+export function DebateSections({ debate, question }: { debate: Debate; question: string }) {
+  const count = debate.perspectives.reduce((n, p) => n + p.arguments.length, 0);
+  const replies = debate.perspectives.reduce((n, p) => n + p.arguments.filter((a) => a.reply).length, 0);
   return (
     <section aria-labelledby="objections" className="mt-12">
-      <details className="group rounded-2xl border border-line bg-card">
-        <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-4">
-          <span id="objections" className="type-h3 text-ink">
-            Common objections and Catholic responses
-          </span>
-          {chevron}
-        </summary>
-        <div className="space-y-8 border-t border-line px-5 pt-5 pb-6">
-          <div>
-            <h3 className="font-medium text-accent">What Catholics believe</h3>
-            <p className="mt-2 leading-relaxed">{debate.catholicPosition.summary}</p>
-            <AuthorityNote authority={debate.catholicPosition.authority} />
-          </div>
-          {debate.perspectives.map((p) => {
-            const tradition = getTradition(p.tradition)!;
-            return (
-              <div key={p.tradition}>
-                <h3 className="-my-1 text-lg font-semibold text-ink">
-                  <Link href={`/apologetics/${tradition.slug}`} className="inline-flex min-h-11 items-center text-accent hover:underline">
-                    {tradition.name}
-                  </Link>
-                </h3>
-                <p className="mt-2 leading-relaxed">{p.position}</p>
-                {p.variations && <p className="mt-3 leading-relaxed text-ink-soft">{p.variations}</p>}
-                <ul className="mt-4 space-y-3">
-                  {p.arguments.map((a) => (
-                    <li key={a.claim}>
-                      <details className="group/arg rounded-2xl border border-line">
-                        <summary className="flex min-h-14 cursor-pointer list-none items-start gap-4 rounded-2xl px-5 py-4">
-                          <span className="flex-1 leading-snug">{a.claim}</span>
-                          <svg aria-hidden="true" viewBox="0 0 24 24" className="mt-0.5 size-5 shrink-0 text-gold-ink transition-transform group-open/arg:rotate-180" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="m6 9 6 6 6-6" />
-                          </svg>
-                        </summary>
-                        <div className="border-t border-line px-5 pt-4 pb-5">
-                          <h4 className="font-medium text-accent">Catholic response</h4>
-                          <p className="mt-2 leading-relaxed">{a.response}</p>
-                          <AuthorityNote authority={a.authority} />
-                        </div>
-                      </details>
-                    </li>
-                  ))}
-                </ul>
-                <h4 className="mt-4 text-[0.8125rem] font-semibold tracking-wide text-gold-ink uppercase">In their own words</h4>
-                <ul className="mt-1 space-y-1">
-                  {resourcesFor(p.sources).map((r) => (
-                    <li key={r.id}>
-                      <a href={r.url} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center py-1.5 leading-snug ${externalLink}`}>
-                        {r.title}
-                        <span className="sr-only"> (opens in a new tab)</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })}
+      <h2 id="objections" className="type-h2 mb-2 scroll-mt-6 text-ink">
+        Objections and Catholic responses
+      </h2>
+      <p className="mb-6 leading-relaxed text-ink-soft">
+        {count === 1 ? "One objection" : `${count} objections`}, each put as those who hold it would put it. Choose one to see the Catholic response
+        {replies > 0 ? `; ${replies === 1 ? "one has" : `${replies} have`} a further reply and a note on where the disagreement stands` : ""}.
+      </p>
+      <div className="space-y-10">
+        <div className="rounded-2xl border border-line bg-card px-4 py-4 sm:px-5">
+          <h3 className="font-semibold text-accent">What Catholics believe</h3>
+          <p className="mt-2 leading-relaxed">{debate.catholicPosition.summary}</p>
+          <AuthorityNote authority={debate.catholicPosition.authority} />
         </div>
-      </details>
+        {debate.perspectives.map((p) => {
+          const tradition = getTradition(p.tradition)!;
+          return (
+            <div key={p.tradition}>
+              <h3 className="-my-1 text-lg font-semibold text-ink">
+                <Link href={`/apologetics/${tradition.slug}`} className="inline-flex min-h-11 items-center text-accent hover:underline">
+                  {tradition.name}
+                </Link>
+              </h3>
+              <h4 className={`${label} mt-2 text-gold-ink`}>Their view</h4>
+              <p className="mt-1 leading-relaxed">{p.position}</p>
+              {p.variations && <p className="mt-3 leading-relaxed text-ink-soft">{p.variations}</p>}
+              <ul className="mt-4 space-y-3">
+                {p.arguments.map((a) => (
+                  <li key={a.id}>
+                    <Exchange a={a} title={question} />
+                  </li>
+                ))}
+              </ul>
+              <h4 className={`${label} mt-4 text-gold-ink`}>In their own words</h4>
+              <ul className="mt-1 space-y-1">
+                {resourcesFor(p.sources).map((r) => (
+                  <li key={r.id}>
+                    <a href={r.url} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center py-1.5 leading-snug ${externalLink}`}>
+                      {r.title}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
+      </div>
     </section>
   );
 }
@@ -107,6 +157,12 @@ export function Fathers({ fathers }: { fathers: NonNullable<Debate["fathers"]> }
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
             <p className="text-base leading-snug text-ink-soft">{f.note}</p>
+            {f.limits && (
+              <p className="mt-2 text-base leading-snug text-ink-soft">
+                <span className="font-medium text-ink">What it does not show: </span>
+                {f.limits}
+              </p>
+            )}
           </li>
         ))}
       </ul>
@@ -140,11 +196,16 @@ export function TraditionObjections({ groups, family }: { groups: { title: strin
                         {p.variations && <p className="mt-2 leading-relaxed text-ink-soft">{p.variations}</p>}
                         <ul className="mt-4 space-y-4">
                           {p.arguments.map((a) => (
-                            <li key={a.claim} className="border-l-2 border-gold pl-4">
+                            <li key={a.id} className="border-l-2 border-gold pl-4">
                               <p className="font-medium leading-snug text-ink">{a.claim}</p>
                               <h5 className="mt-2 font-medium text-accent">Catholic response</h5>
                               <p className="mt-1 leading-relaxed">{a.response}</p>
                               <AuthorityNote authority={a.authority} />
+                              {(a.reply || a.standing) && (
+                                <Link href={`/topic/${t.slug}#objection-${a.id}`} className="mt-1 inline-flex min-h-11 items-center font-medium text-accent underline decoration-line underline-offset-4 hover:decoration-accent">
+                                  {a.reply ? "A further objection, the reply, and where things stand" : "Where things stand"}
+                                </Link>
+                              )}
                             </li>
                           ))}
                         </ul>

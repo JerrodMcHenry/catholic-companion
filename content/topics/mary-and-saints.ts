@@ -112,18 +112,32 @@ export const maryAndSaints: Topic[] = [
             "Lutheran confessions keep a high regard for Mary: the Formula of Concord confesses that “she is truly the mother of God” (Solid Declaration VIII), and the Apology grants that she may pray for the Church while rejecting prayers addressed to her. Reformed confessions direct all religious worship to God alone (Westminster 21.2).",
           arguments: [
             {
+              id: "worship-mary",
+              claim: "Catholics worship Mary.",
+              response: "The Church teaches that worship belongs to God alone. The honor given to Mary, though special, differs in kind from the adoration given to God and to the incarnate Word (CCC 971). The Mass, the Church's central act of worship, is offered to God alone, never to Mary or a saint. Prayers to Mary, such as the Hail Mary, ask her to pray for us: they are requests for her intercession, like asking another Christian to pray, and they praise God's work in her, as Elizabeth did (Luke 1:42).",
+              authority: "doctrine",
+              reply: { objection: "Whatever the official teaching, the practice looks like worship: processions, crowned statues, hymns and prayers that ask Mary for help directly.", response: "The Church judges devotion by its own teaching, and it warns against both exaggeration and narrow-mindedness: the Second Vatican Council asked theologians and preachers to avoid every exaggeration as well as narrowness, and to show how Mary's gifts lead to Christ (Lumen Gentium 67). Crowning, singing and processions are forms of honor long used for kings, queens and mothers, not only for God. Where popular practice blurs the line, the Church's answer is to correct the practice, not to abandon the honor Scripture itself gives her (Luke 1:48)." },
+              standing: "Catholics and Orthodox honor Mary with intense devotion and hold that it is not worship; Lutherans honor her as Mother of God but reject prayers addressed to her; Reformed and many evangelical Christians hold that such devotion risks giving a creature what belongs to God. The disagreement is less about whether Mary may be honored than about where honor ends and worship begins.",
+              verses: ["Luke 1:48", "Luke 1:42"],
+              ask: ["Catholics worship Mary","Mary worship"],
+            },
+            {
+              id: "mediatrix-titles",
               claim: "Titles such as Advocate, Mediatrix, and Queen of Heaven give Mary roles that belong to Christ.",
               response:
                 "The Church uses some of these titles, always in a sense that takes nothing from Christ. Mary's role “in no way obscures or diminishes this unique mediation of Christ, but rather shows its power”; it “rests on his mediation, depends entirely on it, and draws all its power from it” (CCC 970). Calling her Advocate or Mediatrix “neither takes away from nor adds anything to the dignity and efficaciousness of Christ the one Mediator” (Lumen Gentium 62). In 2025 the Holy See judged the title “Co-redemptrix” always inappropriate, and asked for special prudence with “Mediatrix,” which may be used only in a subordinate sense (Mater Populi Fidelis 22, 24–25). The title of queen draws on the queen mother of the Davidic kings, whose dignity came entirely from her son's kingship (1 Kings 2:19).",
               authority: "doctrine",
+              ask: ["Mary co-redemptrix","Queen of Heaven"],
             },
             {
+              id: "jesus-turned-attention-away",
               claim: "Jesus himself turned attention away from his mother, saying that those who hear God's word and keep it are even more blessed (Luke 11:28).",
               response:
                 "Catholics read this as praising what Mary did above all: she heard God's word and accepted it with her whole life (Luke 1:38). The same Gospel records her prophecy that all ages would call her blessed (Luke 1:48). Honoring her is a way of honoring the faith Jesus praised.",
               authority: "apologetic-argument",
             },
             {
+              id: "apparitions-required",
               claim: "Catholics are required to believe in Marian apparitions and to practice devotions like the Rosary.",
               response:
                 "No. Private revelations, including approved apparitions, “do not belong … to the deposit of faith” (CCC 67), so Catholics are not bound to believe them. The Church recommends Marian prayer such as the Rosary (CCC 971), but such devotions are not articles of faith; what Catholics must believe about Mary concerns Christ and is found in the Creed and the Church's defined teaching.",
@@ -194,18 +208,21 @@ export const maryAndSaints: Topic[] = [
             "Protestants affirm with the early councils that Jesus is one person, true God and true man. Lutheran confessions use the title: the Formula of Concord says Mary “is truly the mother of God” (Solid Declaration VIII). The Westminster Confession teaches the same union of “two whole, perfect, and distinct natures” in “one person,” conceived in the virgin Mary “of her substance,” without using the title (8.2). Some Protestants avoid the title and prefer “mother of Jesus” or “mother of the Lord.”",
           arguments: [
             {
+              id: "god-has-no-mother",
               claim: "God is eternal and has no mother; Mary is the mother of Jesus' human nature only.",
               response:
                 "A mother is mother of a person, not of a nature, and the one Mary conceived is the eternal Son. The Church calls her Mother of God “not as though the nature of the Word or his godhead received the origin of their being from the holy virgin,” but because the Word was united to the flesh born of her (St. Cyril, in the acts of the Council of Ephesus). Denying the title risks dividing Christ into two persons (CCC 466).",
               authority: "doctrine",
             },
             {
+              id: "title-not-in-the-bible",
               claim: "The title “Mother of God” is not in the Bible.",
               response:
                 "Elizabeth, filled with the Holy Spirit, greets Mary as the mother of her Lord (Luke 1:41–43), and John writes that the Word became flesh (John 1:14). The title states in one word what these passages teach, much as the word “Trinity” names what Scripture reveals (see “Is the Trinity in the Bible?”).",
               authority: "apologetic-argument",
             },
             {
+              id: "exalts-mary-over-christ",
               claim: "The title exalts Mary instead of Christ.",
               response:
                 "The council confessed the title to protect the truth about Christ: his humanity “has no other subject than the divine person of the Son of God” (CCC 466). The title is first a statement about who Jesus is.",
@@ -281,22 +298,34 @@ export const maryAndSaints: Topic[] = [
             "Protestants generally hold that Scripture does not teach the Immaculate Conception and that every human being except Christ inherits original sin. They point to Mary's own words, in which she rejoices in God her Savior (Luke 1:47), and to Paul's teaching that all have sinned and fall short of God's glory (Romans 3:23). The Westminster Confession teaches that the corruption of original sin is “conveyed to all their posterity descending from them by ordinary generation” (6.3).",
           arguments: [
             {
+              id: "mary-needed-a-savior",
               claim: "Mary called God her Savior (Luke 1:47), so she was a sinner who needed saving.",
               response:
                 "Catholics agree that Mary needed a Savior. The dogma says she was preserved “by virtue of the merits of Jesus Christ, Saviour of the human race” (CCC 491): she was “redeemed, in a more exalted fashion, by reason of the merits of her Son” (CCC 492), saved in advance rather than cleansed afterward.",
               authority: "doctrine",
+              standing: "On this point Catholics and Protestants agree more than it seems: Mary needed a Savior and had one. They differ on how she was saved: by being preserved from sin, as the dogma teaches, or by being forgiven like everyone else. Luke 1:47 is consistent with both, so it cannot decide between them.",
+              verses: ["Luke 1:47"],
+              ask: ["Mary called God her Savior","Mary was a sinner"],
             },
             {
+              id: "all-have-sinned",
               claim: "Paul's statement that all have sinned (Romans 3:23) leaves no room for exceptions.",
               response:
                 "Catholics read Paul as describing humanity's universal need for grace rather than listing every individual; Christ himself is the obvious exception. The Church holds that God's grace also preserved Mary, so that her holiness “comes wholly from Christ” (CCC 492).",
               authority: "apologetic-argument",
+              reply: { objection: "Christ is an exception because Scripture explicitly says so: he was tempted in every way, yet without sin (Hebrews 4:15). No text says that of Mary.", response: "That is true, and Catholics do not claim that Scripture states the Immaculate Conception. The point is narrower: Romans 3:23 cannot rule it out, since Paul is showing that Jews and Gentiles alike need God's grace (Romans 3:9, 22–24), and the dogma agrees that Mary needed grace and received it. Catholics believe the doctrine because the Church received and defined it, finding it fitting with Mary's call as the one the angel greeted as full of grace (Luke 1:28) and with her role as the new Eve." },
+              standing: "Romans 3:23 does not refute the Immaculate Conception, and Scripture does not state it either. Catholics hold it as revealed truth handed on in the Church and defined in 1854. Protestants who reject it, and the Orthodox, who honor Mary as all-holy but do not accept the definition, differ chiefly on the authority that defined it. That is the deeper disagreement.",
+              verses: ["Romans 3:23","Romans 3:10","Hebrews 4:15"],
+              ask: ["All have sinned","All have sinned and fall short","Mary was not sinless","No one is righteous"],
             },
             {
+              id: "defined-only-in-1854",
               claim: "The doctrine is not in Scripture and was defined only in 1854.",
               response:
                 "The Church holds that this truth belongs to revelation and was grasped more fully over time: “Through the centuries the Church has become ever more aware that Mary, ‘full of grace’ through God, was redeemed from the moment of her conception” (CCC 491). Catholics cite the angel's greeting to Mary as one full of God's favor (Luke 1:28), and the Eastern Fathers' title for Mary, “the All-Holy” (CCC 493).",
               authority: "apologetic-argument",
+              verses: ["Luke 1:28"],
+              ask: ["Full of grace"],
             },
           ],
           sources: ["westminster-confession"],
@@ -309,18 +338,21 @@ export const maryAndSaints: Topic[] = [
             "The same Orthodox source notes that the Orthodox Church has not developed as detailed a Marian theology as the West, and Orthodox explanations of Mary's holiness vary in emphasis.",
           arguments: [
             {
+              id: "inherited-guilt",
               claim: "The doctrine assumes that everyone inherits the guilt of Adam's sin, which the Orthodox do not accept.",
               response:
                 "Part of this difference is terminology. The Catechism teaches that original sin “does not have the character of a personal fault in any of Adam's descendants”; it is “a deprivation of original holiness and justice” (CCC 405). The dogma affirms that Mary possessed grace and holiness from her first moment, not that others bear personal guilt for Adam's act. Substantive differences remain in theological anthropology, how East and West understand original sin and its effects, and in doctrinal authority, whether a dogma could be defined in the West without an ecumenical council of East and West.",
               authority: "doctrine",
             },
             {
+              id: "freedom-of-marys-yes",
               claim: "If Mary was preserved from sin from conception, her free “yes” at the Annunciation would mean less.",
               response:
                 "The Church teaches that grace makes freedom possible rather than removing it: Mary gave “the free assent of her faith” at the Annunciation because she was “wholly borne by God's grace” (CCC 490), and she gave herself to her Son's work “without a single sin to restrain her” (CCC 494).",
               authority: "doctrine",
             },
             {
+              id: "defined-without-a-council",
               claim: "The pope defined this dogma alone, without an ecumenical council of East and West.",
               response:
                 "Catholics hold that the pope's solemn definitions express the infallibility of the whole Church (CCC 891) and that the definition expressed a faith already present, including in the Eastern liturgy's praise of the Mother of God as “All-Holy” and free from every stain (CCC 493). How doctrines defined in the West after the separation relate to Eastern theology remains a question for Catholic–Orthodox dialogue.",
@@ -392,24 +424,36 @@ export const maryAndSaints: Topic[] = [
             "The Lutheran confessions keep the older belief: the Formula of Concord says Mary “remained a virgin” (Solid Declaration VIII), and the Smalcald Articles call her “always” virgin (Part I, Article IV). Evangelical and Baptist statements of faith commonly affirm the virginal conception without addressing Mary's later life.",
           arguments: [
             {
+              id: "brothers-of-jesus",
               claim: "The Gospels plainly name Jesus' brothers and sisters (Mark 6:3), and the natural reading is that they were Mary's children.",
               response:
                 "The Gospels never call them Mary's children, and two of them, James and Joses, are elsewhere named as sons of another Mary (Mark 15:40; Matthew 27:56). In biblical usage “brother” also covered nephews and other kinsmen (Genesis 13:8; 29:15). The Church therefore reads them as close relations of Jesus (CCC 500), while granting that these passages alone do not settle the question.",
               authority: "doctrine",
+              reply: { objection: "Mark 6:3 names them alongside Jesus' mother in a passage about his family, and Greek had a word for cousin (anepsios, Colossians 4:10). If they were cousins, why not say so?", response: "Catholics grant that Mark 6:3, read alone, could suggest siblings. But the Gospels never call these men Mary's sons, and two of the names, James and Joses, are given for the sons of another Mary at the cross (Mark 15:40), though it is debated whether they are the same men. The Gospels were written in a Jewish-Greek idiom shaped by the Greek Old Testament, which uses “brother” for wider kin. And at the cross Jesus entrusts his mother to the beloved disciple (John 19:26–27), which would be strange if she had other living sons." },
+              standing: "Scripture alone does not settle the question: the texts are compatible with brothers, half-brothers or cousins. Early Christians held two views consistent with Mary's lifelong virginity: the brothers were Joseph's children by an earlier marriage (the view of the second-century Protoevangelium of James and of Epiphanius, still common in the East), or they were cousins (Jerome, against Helvidius, about 383). The belief is old, held also by Luther, Zwingli and the Lutheran confessions; whether it is binding depends on the authority of Tradition, which is where Catholics and many Protestants differ.",
+              verses: ["Mark 6:3","Matthew 13:55","Galatians 1:19"],
+              ask: ["Jesus had brothers","Jesus had brothers and sisters","Did Mary have other children","Brothers of Jesus"],
             },
             {
+              id: "until-she-bore-a-son",
               claim: "Matthew 1:25 says Joseph did not know Mary “until” she bore a son, which implies that he did afterward.",
               response:
                 "The Greek heōs marks what happened up to a point without implying a change afterward, as when Michal had no child unto the day of her death (2 Samuel 6:23). Matthew's concern is that Jesus was conceived and born without a human father; he says nothing about Mary's later life.",
               authority: "apologetic-argument",
+              standing: "“Until” does not by itself imply what happened afterwards, nor does it rule it out: the verse is about the virgin birth and leaves Mary's later life untouched. Those who believe Mary had other children and those who do not can both read Matthew 1:25 consistently; the question is decided on other grounds.",
+              verses: ["Matthew 1:25"],
+              ask: ["Joseph knew her not until","Mary and Joseph had relations after Jesus was born"],
             },
             {
+              id: "firstborn-son",
               claim: "Luke calls Jesus Mary's “firstborn” son (Luke 2:7), implying later children.",
               response:
                 "“Firstborn” was a legal title for the son who opened the womb and was consecrated to God at his presentation (Exodus 13:2; Luke 2:22–23). It was given whether or not other children followed.",
               authority: "apologetic-argument",
+              verses: ["Luke 2:7"],
             },
             {
+              id: "ascetic-ideal",
               claim: "The doctrine reflects a later ascetic ideal that looked down on marriage.",
               response:
                 "The Church holds marriage holy and the union of spouses good (CCC 2362). It teaches Mary's virginity as a sign of God's initiative in the Incarnation and of her total gift to God (CCC 503, 506), not as a rule for others. The belief was indeed defended in an age that prized virginity, but it is attested before the rise of monasticism, in the second-century Protoevangelium of James.",
@@ -488,18 +532,22 @@ export const maryAndSaints: Topic[] = [
             "Some Anglicans and Lutherans honor Mary with a feast on 15 August without affirming a bodily assumption; most other Protestant churches keep no such feast.",
           arguments: [
             {
+              id: "not-in-the-bible",
               claim: "The Bible never mentions the Assumption.",
               response:
                 "Catholics agree that Scripture does not narrate it. The Church holds that revelation is handed on through Scripture and Tradition together (CCC 80–82), and Pius XII presented the Assumption as fitting what Scripture shows of Mary's union with her Son and his victory over death (Munificentissimus Deus 38–39). Scripture also tells of Enoch and Elijah being taken by God (Genesis 5:24; 2 Kings 2:11), so the idea is not foreign to it.",
               authority: "apologetic-argument",
+              ask: ["The Assumption is not in the Bible"],
             },
             {
+              id: "apocryphal-legends",
               claim: "The earliest stories of the Assumption are apocryphal legends from the fifth century or later.",
               response:
                 "The narratives are indeed late and legendary in their details, and the Church does not rely on them. Historians such as Stephen Shoemaker argue that they draw on older traditions, but Catholics hold the doctrine as part of the faith handed down and solemnly confirmed by the Church, not as a conclusion from these texts.",
               authority: "apologetic-argument",
             },
             {
+              id: "early-silence",
               claim: "If the Assumption were apostolic, early writers would have mentioned it; Epiphanius said he did not know how Mary's life ended.",
               response:
                 "The early silence and Epiphanius's uncertainty are real, and Catholic historians acknowledge them. Catholics hold that the Church's understanding of what was handed down can grow over time (CCC 94), so that a truth may be believed and celebrated before it is expressly formulated.",
@@ -516,12 +564,14 @@ export const maryAndSaints: Topic[] = [
             "Orthodox writers differ in how they express the belief; their objections concern the papal definition, and its connection with the 1854 dogma of the Immaculate Conception, more than the Dormition itself.",
           arguments: [
             {
+              id: "did-mary-die",
               claim: "Mary truly died; the Catholic definition seems to avoid saying so.",
               response:
                 "The Catholic Church also celebrates her passing, and its own liturgy long spoke of her death (Munificentissimus Deus 17). The definition leaves the question open; it does not deny that she died, and many Catholics share the Eastern belief that she died and was then raised.",
               authority: "doctrine",
             },
             {
+              id: "no-need-to-define",
               claim: "A belief kept in the liturgy did not need to be made a dogma by the pope alone.",
               response:
                 "Catholics hold that the pope's solemn definitions express the infallibility promised to the whole Church (CCC 891), and Pius XII defined the Assumption after consulting the bishops and pointing to the ancient liturgies of East and West (Munificentissimus Deus 12, 16). How doctrines defined in the West after the separation relate to Orthodox faith remains a question for dialogue.",
@@ -714,18 +764,22 @@ export const maryAndSaints: Topic[] = [
             "The Lutheran Apology also criticized legends and “invented” miracle stories attached to devotions (Article XXI). Reformed confessions direct all religious worship to God alone (Westminster 21.2).",
           arguments: [
             {
+              id: "saints-cannot-hear",
               claim: "The saints cannot hear millions of prayers at once unless they are all-knowing like God.",
               response:
                 "Catholics do not claim that the saints are all-knowing or hear by their own power; whatever they know of our needs they know in God. Those in glory “contemplate God, praise him and constantly care for those whom they have left on earth” (CCC 2683), and in Revelation the prayers of God's holy ones are presented before his throne (Revelation 5:8).",
               authority: "apologetic-argument",
+              ask: ["How can saints hear our prayers"],
             },
             {
+              id: "patron-saints-and-favors",
               claim: "Patron saints, novenas, and requests for favors turn the saints into little gods.",
               response:
                 "Catholics agree that worship belongs to God alone. The Council of Trent taught that the saints “offer up their own prayers to God for men” and that their help is sought “for obtaining benefits from God, through His Son, Jesus Christ our Lord, who is our alone Redeemer and Saviour” (Session 25). Devotions that obscured this would be abuses, which Trent itself told bishops to correct.",
               authority: "doctrine",
             },
             {
+              id: "how-know-who-is-in-heaven",
               claim: "How can the Church know who is in heaven?",
               response:
                 "Canonization is the Church's solemn recognition that a person “practiced heroic virtue and lived in fidelity to God's grace” (CCC 828). Asking the prayers of the saints is older than formal canonization: St. Augustine explains that the Church remembers the martyrs at the altar not to pray for them, “but rather that they should do so for us.”",
@@ -793,12 +847,18 @@ export const maryAndSaints: Topic[] = [
             "The Westminster Larger Catechism likewise forbids “the making any representation of God, of all or of any of the three persons” (Question 109). The Heidelberg Catechism allows that creatures may be portrayed, but not worshiped or used to serve God (Question 97). Protestant churches differ in their practice.",
           arguments: [
             {
+              id: "second-commandment",
               claim: "The second commandment forbids making images (Exodus 20:4–5).",
               response:
                 "God forbade Israel to make any image of him (CCC 2129), yet he himself commanded images for his sanctuary, such as the cherubim of the ark, and the bronze serpent (Exodus 25:18–22; Numbers 21:8–9; CCC 2130). The commandment forbids idols, not every image.",
               authority: "doctrine",
+              reply: { objection: "The cherubim were never venerated. When Israel burned incense to the bronze serpent, Hezekiah destroyed it (2 Kings 18:4). Bowing to statues and lighting candles before them is the very thing that happened then.", response: "The Hezekiah episode shows the line Catholics also draw: once an image is treated as divine, it has become an idol and must go. Bowing in Scripture can be a sign of honor given to people as well as worship given to God (Genesis 23:7; 1 Kings 2:19), and the Church teaches that the honor shown to an image passes to the person it represents, words the Second Council of Nicaea took from St. Basil (On the Holy Spirit 18.45; CCC 2132). The Church also tells bishops to correct practices that blur the line (Council of Trent, Session 25)." },
+              standing: "Christians differ widely here. Lutherans keep crucifixes and images; the Reformed Heidelberg Catechism forbids images of God and their use in worship (Questions 97–98); Orthodox and Catholics venerate images. The question is whether outward acts such as bowing and candles can be distinguished from worship. Catholics and Orthodox say the Church's teaching and the worshipper's intention fix their meaning; critics point to popular practice, where the line can blur.",
+              verses: ["Exodus 20:4–5","Deuteronomy 5:8"],
+              ask: ["Catholics worship statues","Graven images","Catholics worship idols"],
             },
             {
+              id: "god-cannot-be-portrayed",
               claim: "God cannot be portrayed, so an image of Christ either divides his natures or tries to depict his divinity.",
               response:
                 "In Christ the invisible God became visible: Paul calls him the image of the invisible God (Colossians 1:15). An icon portrays the incarnate Son as he was seen, which is the basis on which the Second Council of Nicaea defended icons (CCC 2131). St. John of Damascus wrote: “I do not worship matter, I worship the God of matter, who became matter for my sake.”",
@@ -813,6 +873,7 @@ export const maryAndSaints: Topic[] = [
             "Islam calls people to worship the one God alone and condemns associating anything with him. The Qur'an recalls Abraham's challenge to his father and his people: “What are these statues to which you are so devoted?” (21:52). A hadith in Sahih al-Bukhari reports the Prophet saying that angels “do not enter a house wherein there is a dog or a picture of a living creature” (3225).",
           arguments: [
             {
+              id: "bowing-is-shirk",
               claim: "Bowing before statues and images is a form of associating creatures with God.",
               response:
                 "Catholics agree that giving worship to any creature would be idolatry. The honor shown to images is “not the adoration due to God alone” (CCC 2132), and the Church teaches that no divinity or power is believed to be in images (Council of Trent, Session 25). The deeper difference is the Incarnation: Catholics believe God became man in Jesus and so can be depicted, which Muslims do not accept (see “Is Jesus truly God?”).",
@@ -829,10 +890,12 @@ export const maryAndSaints: Topic[] = [
             "Jewish thought also distinguishes holy objects from idols. Reflecting on the golden calf, Rabbi Elliot Kukla writes that the problem with idols is that “instead of serving as symbols of holiness, they replace holiness.”",
           arguments: [
             {
+              id: "images-forbidden-to-israel",
               claim: "God forbade Israel to make images, and Christian images break that commandment.",
               response:
                 "Catholics affirm that God, who revealed himself to Israel without any visible form, forbade every representation of himself (CCC 2129), a commandment the Church received from Israel. They also note that God commanded images for the sanctuary, such as the cherubim of the ark (Exodus 25:18–22; CCC 2130). Catholics believe that by becoming incarnate the Son of God introduced a new “economy” of images (CCC 2131), a conviction rooted in faith in Jesus that Jews do not share.",
               authority: "doctrine",
+              verses: ["Exodus 20:4–5"],
             },
           ],
           sources: ["sefaria-mt-images", "mjl-idolatry", "chabad-thirteen-principles"],
@@ -844,6 +907,13 @@ export const maryAndSaints: Topic[] = [
           work: "Apologia Against Those Who Decry Holy Images (c. 730)",
           note: "Defends icons from the Incarnation: “I do not worship matter, I worship the God of matter, who became matter for my sake.”",
           url: "https://sourcebooks.fordham.edu/basis/johndamascus-images.asp",
+        },
+        {
+          name: "St. Basil the Great",
+          work: "On the Holy Spirit, Chapter 18, section 45 (about 375)",
+          note: "Explains why worship of the Son does not make two gods: “the honour paid to the image passes on to the prototype.” The Second Council of Nicaea (787) applied his words to holy images (CCC 2132).",
+          url: "https://www.newadvent.org/fathers/3203.htm",
+          limits: "Basil is speaking of the Son as the image of the Father, not of pictures; the application to icons was made by later writers and by the council.",
         },
       ],
     },

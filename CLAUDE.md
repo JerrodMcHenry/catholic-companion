@@ -43,3 +43,34 @@ Deviation on record: during DL6B a file deletion was staged with `git rm --cache
   word against `scripts/checks/data/douay-rheims.json`. When a new quotation cites a verse the fixture lacks, download
   pg1581.txt outside the repository and run `node scripts/scripture/build-douay-rheims-fixture.mjs <path>`. The full
   Bible text is never added to the repository or the app.
+
+## Visual experience standard (owner, 2026-12-15)
+
+Catholic Companion must not feel like a static textbook, encyclopedia or bibliography. It applies to every destination
+(Home, Today, Learn, Defend, Pray, Live, Warfare, Parishes) and to all future work.
+
+- **Choose the best presentation for each purpose.** Not every page needs to be interactive. Where it helps, use:
+  - authentic sacred art, historical paintings and icons;
+  - interactive timelines and selectable milestones;
+  - relationship diagrams, and argument and evidence maps;
+  - connected journeys, interactive directories and comparative panels;
+  - multimedia cards and guided prayer.
+- **Interaction must earn its place.** It has to improve understanding, discovery, navigation or participation. That
+  means no decorative animation, no gamification, and nothing that hides essential information. Give useful defaults,
+  clear selection states, accessible controls, stable links, and brief guidance where an interaction isn't obvious.
+- **Images and media are authentic and verified.** Prefer appropriately licensed authentic artwork over generic
+  AI-generated religious imagery. Verify attribution, reproduction rights and historical context, and distinguish an
+  artistic depiction from historical documentation. Multimedia shows verified titles and creators, thumbnails where
+  permitted, durations where known, direct links and its existing review classification.
+- **Keep the visual identity.** Keep the typography, Marian blue, restrained gold, light and dark themes, Catholic
+  symbolism and accessibility standards. Reuse the Explorer components and patterns. Build a new component only for a
+  genuine recurring need. Add no new dependencies or competing styles, and avoid piling up cards, pills or nested
+  panels.
+- **Write for first-time users without losing depth.** Organize around what people want to do, keep theological
+  accuracy and source integrity, and connect knowledge to prayer, worship and daily life. Keep mobile use,
+  accessibility and performance excellent.
+- **Preserve everything.** Never remove, diminish, consolidate or bury a feature, route, anchor, bookmark or content
+  without explicit approval. Solve density problems by design.
+- **Improve selectively.** Do not start an app-wide redesign because of this standard. Improve existing experiences
+  where presentation or navigation is genuinely weak, prefer meaningful changes to cosmetic ones, and verify the
+  rendered pages on desktop and mobile.

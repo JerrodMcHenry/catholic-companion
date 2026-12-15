@@ -1,0 +1,122 @@
+// Defend: answers to objections (2026-12-15). Each objection has a stable id and link that the built page carries; the
+// second rounds, "where things stand" notes, verses and early witnesses are complete; Defend's lists link to the
+// objection itself; search finds an objection from the words people use and from the verse it turns on, without
+// displacing the pages questions already reach, and never under crisis guidance. Structural only: it cannot judge
+// whether an argument is sound or a source fairly read. Run after `npm run build`: npm run check:defend
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+const R = new URL("../../", import.meta.url).pathname.replace(/\/$/, "");
+const C = await import(`${R}/content/index.ts`);
+const { books } = await import(`${R}/content/scripture/index.ts`);
+const { searchEntries } = await import(`${R}/content/search-entries.ts`);
+const { buildIndex, search } = await import(`${R}/lib/search.ts`);
+const { crisisResults } = await import(`${R}/lib/crisis.ts`);
+let pass = 0, fail = 0;
+const ok = (cond, msg) => (cond ? pass++ : (fail++, console.log(`✗ ${msg}`)));
+const page = (route) => {
+  const f = `${R}/.next/server/app${route}.html`;
+  return existsSync(f) ? readFileSync(f, "utf8") : "";
+};
+const links = (h, href) => h.includes(`href="${href.replaceAll("&", "&amp;")}"`);
+
+// 1. Data: ids, exchanges, verses, witnesses.
+const all = C.debateTopics.flatMap((t) => t.debate.perspectives.flatMap((p) => p.arguments.map((a) => ({ t, p, a }))));
+ok(all.length >= 172, `every objection is counted (${all.length})`);
+ok(new Set(all.map((x) => x.a.id)).size === all.length, "objection ids are unique");
+for (const { t, a } of all) {
+  ok(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(a.id), `${t.slug}: id "${a.id}" is a plain link name`);
+  if (a.reply) ok(a.reply.objection.length > 40 && a.reply.response.length > 80, `${t.slug}#${a.id}: the further objection and its reply are both written`);
+  if (a.standing) ok(a.standing.length > 80, `${t.slug}#${a.id}: where things stand is written`);
+  for (const v of a.verses ?? []) {
+    const m = v.match(/^(.+) (\d+):(\d+)(?:[–-](\d+))?$/);
+    const book = m && books.find((b) => b.name === m[1]);
+    ok(Boolean(book) && Number(m[2]) <= book.chapters, `${t.slug}#${a.id}: verse "${v}" names a book and chapter of the Bible`);
+  }
+  for (const q of a.ask ?? []) ok(q.trim().length > 3 && !/\?$/.test(q), `${t.slug}#${a.id}: everyday wording "${q}" is a statement (questions open the topic page)`);
+}
+for (const t of C.debateTopics) for (const f of t.debate.fathers ?? []) if (f.limits !== undefined) ok(f.limits.length > 40, `${t.slug}: ${f.name}: what the witness does not show is written`);
+// The second rounds reach the priority subjects of the brief (moral teaching has no objections yet; see the report).
+const rounds = (slugs) => all.filter((x) => slugs.includes(x.t.slug) && x.a.reply).length;
+for (const [subject, slugs] of Object.entries({
+  "God's existence": ["does-god-exist"],
+  "Jesus and the Resurrection": ["resurrection", "divinity-of-jesus"],
+  "Scripture, Tradition and the canon": ["sola-scriptura", "catholic-bible-books"],
+  "The Church and the papacy": ["peter-the-rock", "did-jesus-found-a-church", "apostolic-succession"],
+  "The Eucharist and the Mass": ["real-presence", "mass-as-sacrifice"],
+  Salvation: ["faith-and-works"],
+  Mary: ["perpetual-virginity", "immaculate-conception", "why-honor-mary"],
+  "Saints and images": ["praying-directly-to-god", "statues-and-images"],
+  Confession: ["why-confess-to-a-priest"],
+  Baptism: ["infant-baptism"],
+  Purgatory: ["purgatory"],
+  "The Trinity and Christ's divinity": ["trinity-in-scripture", "divinity-of-jesus"],
+  "Evil and suffering": ["problem-of-evil"],
+})) ok(rounds(slugs) >= 1, `${subject}: at least one objection is answered a second time`);
+// The objections the owner named, each answered as its own objection.
+for (const [slug, id] of [["praying-directly-to-god", "one-mediator-saints"], ["apostolic-succession", "call-no-man-father"], ["perpetual-virginity", "brothers-of-jesus"], ["immaculate-conception", "all-have-sinned"], ["mass-as-sacrifice", "once-for-all"], ["faith-and-works", "thief-on-the-cross"], ["statues-and-images", "second-commandment"], ["real-presence", "figurative-speech"], ["faith-and-works", "faith-alone"], ["purgatory", "not-in-scripture"], ["why-honor-mary", "worship-mary"], ["divinity-of-jesus", "never-said-i-am-god"]])
+  ok(all.some((x) => x.t.slug === slug && x.a.id === id), `the objection ${slug}#${id} exists`);
+for (const g of C.commonArguments) for (const i of g.items) if (i.objection) ok(all.some((x) => x.t.slug === i.slug && x.a.id === i.objection), `"${i.claim}" points to an objection on its page (${i.slug}#${i.objection})`);
+
+// 2. Built pages: each objection's anchor, the open section, the answer's tools.
+for (const t of C.debateTopics) {
+  const h = page(`/topic/${t.slug}`);
+  ok(h.length > 0, `/topic/${t.slug} was built`);
+  for (const p of t.debate.perspectives) for (const a of p.arguments) ok(h.includes(`id="objection-${a.id}"`), `/topic/${t.slug}: #objection-${a.id} is on the page`);
+  ok(!/<details[^>]*>\s*<summary[^>]*>\s*<span id="objections"/.test(h) && h.includes('id="objections"'), `/topic/${t.slug}: the objections section is open, not a closed disclosure`);
+  ok(h.includes("Copy answer") && h.includes("Share link"), `/topic/${t.slug}: the answer can be copied and shared`);
+  ok(h.includes("How the case is built") && h.includes('aria-label="In this answer"'), `/topic/${t.slug}: the map of how the case is built`);
+  if ((t.teaching.scripture ?? []).length) ok(h.includes("Key Scripture:"), `/topic/${t.slug}: key Scripture with the short answer`);
+  if (t.teaching.catechism?.length) ok(h.includes('id="church-teaching"'), `/topic/${t.slug}: Church teaching has its anchor`);
+}
+const defend = page("/apologetics");
+for (const g of C.commonArguments) for (const i of g.items) ok(links(defend, C.objectionHref(i)), `/apologetics links "${i.claim}" to ${C.objectionHref(i)}`);
+ok(defend.includes('id="verses"'), "/apologetics: objections by Bible verse");
+for (const { t, a } of all) if (a.verses?.length) ok(links(defend, `/topic/${t.slug}#objection-${a.id}`), `/apologetics#verses links ${t.slug}#${a.id}`);
+ok(links(page("/apologetics/protestantism"), "/topic/faith-and-works#objection-faith-alone"), "/apologetics/protestantism links the further exchange on faith alone");
+
+// 3. Every link to an objection anywhere in the build names an objection that exists on that page.
+const ids = new Set(all.map(({ t, a }) => `/topic/${t.slug}#objection-${a.id}`));
+let objectionLinks = 0;
+const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${dir}/${e.name}`) : e.name.endsWith(".html") ? [`${dir}/${e.name}`] : []));
+for (const f of walk(`${R}/.next/server/app`)) {
+  for (const m of readFileSync(f, "utf8").matchAll(/href="(\/topic\/[a-z0-9-]+#objection-[a-z0-9-]+)"/g)) {
+    objectionLinks++;
+    ok(ids.has(m[1]), `${f.slice(R.length)}: ${m[1]} names an objection`);
+  }
+}
+ok(objectionLinks > 100, `links to objections across the app (${objectionLinks})`);
+
+// 4. Search: the words people use, and the verse, reach the objection; questions still reach the topic; crisis
+// searches never list an argument.
+const idx = buildIndex(searchEntries());
+const top = (q) => crisisResults(q, search(idx, q))[0]?.entry.href;
+for (const [q, href] of [
+  ["Jesus is the only mediator", "/topic/praying-directly-to-god#objection-one-mediator-saints"],
+  ["Call no man father", "/topic/apostolic-succession#objection-call-no-man-father"],
+  ["Jesus had brothers", "/topic/perpetual-virginity#objection-brothers-of-jesus"],
+  ["All have sinned", "/topic/immaculate-conception#objection-all-have-sinned"],
+  ["It is finished", "/topic/mass-as-sacrifice#objection-once-for-all"],
+  ["The thief on the cross wasn't baptized", "/topic/faith-and-works#objection-thief-on-the-cross"],
+  ["Catholics worship statues", "/topic/statues-and-images#objection-second-commandment"],
+  ["The Eucharist is symbolic", "/topic/real-presence#objection-figurative-speech"],
+  ["Faith alone saves us", "/topic/faith-and-works#objection-faith-alone"],
+  ["Purgatory isn't in the Bible", "/topic/purgatory#objection-not-in-scripture"],
+  ["Catholics worship Mary", "/topic/why-honor-mary#objection-worship-mary"],
+  ["Matthew 23:9", "/topic/apostolic-succession#objection-call-no-man-father"],
+  ["Romans 3:23", "/topic/immaculate-conception#objection-all-have-sinned"],
+  ["2 Timothy 3:16-17", "/topic/sola-scriptura#objection-scripture-equips"],
+  ["John 6:63", "/topic/real-presence#objection-flesh-profits-nothing"],
+  ["James 2:24", "/topic/faith-and-works#objection-faith-alone"],
+  ["Mark 6:3", "/topic/perpetual-virginity#objection-brothers-of-jesus"],
+  ["Matthew 16:18", "/topic/peter-the-rock#objection-petros-and-petra"],
+  ["Why do Catholics pray to Mary?", "/topic/why-honor-mary"],
+  ["Why do Catholics confess to priests?", "/topic/why-confess-to-a-priest"],
+  ["Why do Catholics have more books in the Bible?", "/topic/catholic-bible-books"],
+  ["Where does Jesus establish the papacy?", "/topic/peter-the-rock"],
+  ["Is purgatory biblical?", "/topic/purgatory"],
+])
+  ok(top(q) === href, `search "${q}" opens ${href} first (got ${top(q)})`);
+for (const q of ["I want to die", "I want to kill myself", "my husband hits me", "I was abused by a priest", "suicide"]) ok(!crisisResults(q, search(idx, q)).some((r) => r.entry.kind === "objection"), `crisis search "${q}" lists no objection`);
+ok(searchEntries().filter((e) => e.kind === "objection").length === all.length, "every objection is in search");
+
+console.log(fail ? `${pass}/${pass + fail} Defend checks passed` : `${pass}/${pass} Defend checks passed`);
+if (fail) process.exit(1);

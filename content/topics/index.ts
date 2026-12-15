@@ -61,14 +61,17 @@ export const commonQuestions = [
 ];
 
 // "Common arguments and Catholic responses" on the Common Questions page: objections people
-// often meet, each answered in an existing topic. Also indexed for search.
-export const commonArguments: { group: string; items: { claim: string; slug: string }[] }[] = [
+// often meet, each answered in an existing topic. Also indexed for search. `objection` (2026-12-15): the id of the
+// objection on that topic page that answers it, so the link opens that objection itself.
+export type CommonArgument = { claim: string; slug: string; objection?: string };
+export const objectionHref = (a: CommonArgument) => `/topic/${a.slug}${a.objection ? `#objection-${a.objection}` : ""}`;
+export const commonArguments: { group: string; items: CommonArgument[] }[] = [
   {
     group: "Scripture and authority",
     items: [
       { claim: "Catholics follow man-made traditions instead of the Bible.", slug: "what-is-sacred-tradition" },
-      { claim: "Scripture alone is the authority for Christians.", slug: "sola-scriptura" },
-      { claim: "Catholics added books to the Bible.", slug: "catholic-bible-books" },
+      { claim: "Scripture alone is the authority for Christians.", slug: "sola-scriptura", objection: "scripture-equips" },
+      { claim: "Catholics added books to the Bible.", slug: "catholic-bible-books", objection: "added-at-trent" },
       { claim: "The Bible is full of errors and contradictions.", slug: "inerrancy" },
       { claim: "The books of the Bible were chosen at the Council of Nicaea.", slug: "what-is-the-bible" },
       { claim: "The Catholic Church changed the Ten Commandments.", slug: "ten-commandments" },
@@ -79,24 +82,24 @@ export const commonArguments: { group: string; items: { claim: string; slug: str
   {
     group: "Mary and the saints",
     items: [
-      { claim: "Catholics worship Mary.", slug: "why-honor-mary" },
+      { claim: "Catholics worship Mary.", slug: "why-honor-mary", objection: "worship-mary" },
       { claim: "Catholics worship the saints, and praying to them is unbiblical.", slug: "praying-to-saints" },
-      { claim: "Jesus is the only mediator, so asking saints to pray for us is wrong.", slug: "praying-directly-to-god" },
-      { claim: "Catholics worship statues and idols.", slug: "statues-and-images" },
-      { claim: "Mary had other children.", slug: "perpetual-virginity" },
+      { claim: "Jesus is the only mediator, so asking saints to pray for us is wrong.", slug: "praying-directly-to-god", objection: "one-mediator-saints" },
+      { claim: "Catholics worship statues and idols.", slug: "statues-and-images", objection: "second-commandment" },
+      { claim: "Mary had other children.", slug: "perpetual-virginity", objection: "brothers-of-jesus" },
       { claim: "The Immaculate Conception is unbiblical.", slug: "immaculate-conception" },
-      { claim: "The Assumption of Mary is not in the Bible.", slug: "assumption" },
+      { claim: "The Assumption of Mary is not in the Bible.", slug: "assumption", objection: "not-in-the-bible" },
     ],
   },
   {
     group: "Salvation and forgiveness",
     items: [
       { claim: "Catholics aren't Christians.", slug: "are-catholics-christians" },
-      { claim: "Catholics try to earn salvation by works; we are saved by faith alone.", slug: "faith-and-works" },
+      { claim: "Catholics try to earn salvation by works; we are saved by faith alone.", slug: "faith-and-works", objection: "faith-alone" },
       { claim: "Once saved, always saved.", slug: "how-are-we-saved" },
-      { claim: "Only God can forgive sins, not priests.", slug: "why-confess-to-a-priest" },
-      { claim: "Confession to a priest was invented in the Middle Ages.", slug: "why-confess-to-a-priest" },
-      { claim: "Purgatory is unbiblical.", slug: "purgatory" },
+      { claim: "Only God can forgive sins, not priests.", slug: "why-confess-to-a-priest", objection: "only-god-forgives" },
+      { claim: "Confession to a priest was invented in the Middle Ages.", slug: "why-confess-to-a-priest", objection: "invented-in-1215" },
+      { claim: "Purgatory is unbiblical.", slug: "purgatory", objection: "not-in-scripture" },
       { claim: "Indulgences let Catholics buy forgiveness.", slug: "purgatory" },
       { claim: "The Catholic Church teaches that all non-Catholics go to hell.", slug: "salvation-of-non-christians" },
     ],
@@ -104,13 +107,13 @@ export const commonArguments: { group: string; items: { claim: string; slug: str
   {
     group: "The Mass, sacraments, and practices",
     items: [
-      { claim: "The Eucharist is only a symbol.", slug: "real-presence" },
+      { claim: "The Eucharist is only a symbol.", slug: "real-presence", objection: "figurative-speech" },
       { claim: "The first Christians did not believe the Eucharist was Christ's body and blood.", slug: "fathers-on-the-eucharist" },
-      { claim: "The Mass sacrifices Jesus again and again.", slug: "mass-as-sacrifice" },
-      { claim: "Infant Baptism is unbiblical.", slug: "infant-baptism" },
+      { claim: "The Mass sacrifices Jesus again and again.", slug: "mass-as-sacrifice", objection: "christ-dies-again" },
+      { claim: "Infant Baptism is unbiblical.", slug: "infant-baptism", objection: "believe-first" },
       { claim: "Baptism is only a symbol, and only immersion counts.", slug: "baptism" },
       { claim: "Repeated prayers like the Rosary go against Jesus' teaching.", slug: "the-rosary" },
-      { claim: "Jesus forbade calling priests ‘Father.’", slug: "bishops-priests-deacons" },
+      { claim: "Jesus forbade calling priests ‘Father.’", slug: "apostolic-succession", objection: "call-no-man-father" },
       { claim: "The Catholic Church has too many rules.", slug: "after-becoming-catholic" },
     ],
   },
@@ -131,11 +134,11 @@ export const commonArguments: { group: string; items: { claim: string; slug: str
     group: "Questions about God and Christianity",
     items: [
       { claim: "There is no evidence that God exists.", slug: "does-god-exist" },
-      { claim: "Jesus never claimed to be God.", slug: "divinity-of-jesus" },
+      { claim: "Jesus never claimed to be God.", slug: "divinity-of-jesus", objection: "never-said-i-am-god" },
       { claim: "The Trinity is a man-made doctrine.", slug: "trinity-in-scripture" },
       { claim: "The Gospels contradict each other and were written too late to be trusted.", slug: "understanding-the-four-gospels" },
       { claim: "Science contradicts Christianity.", slug: "faith-and-science" },
-      { claim: "A loving God would not allow suffering.", slug: "problem-of-evil" },
+      { claim: "A loving God would not allow suffering.", slug: "problem-of-evil", objection: "logical-problem" },
       { claim: "All religions lead to God.", slug: "do-all-religions-lead-to-god" },
       { claim: "Catholic moral teaching is out of step with modern society.", slug: "how-catholics-decide-right-and-wrong" },
     ],

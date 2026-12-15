@@ -48,7 +48,7 @@ ok(defend.length > 0, "/apologetics was built");
 for (const id of ["subjects", "traditions", "christians-title", "case", "history", "scripture", "reason", "pathway", "arguments", "questions", "more", "resources", ...C.commonArguments.map((_, i) => `objections-${i + 1}`)]) ok(defend.includes(`id="${id}"`), `/apologetics#${id} exists`);
 for (const s of A.apologeticsSubjects) ok(links(defend, A.subjectHref(s)), `/apologetics links the ${s.slug} subject`);
 for (const t of C.traditions.filter((t) => C.hasPage(t))) ok(links(defend, `/apologetics/${t.slug}`), `/apologetics links /apologetics/${t.slug}`);
-for (const o of objections) ok(links(defend, `/topic/${o.slug}`), `/apologetics lists the objection "${o.claim}"`);
+for (const o of objections) ok(links(defend, C.objectionHref(o)), `/apologetics lists the objection "${o.claim}"`);
 ok(/id="defend-search"/.test(defend) && /role="search"/.test(defend), "/apologetics has its search");
 // No standalone abuse callouts on the landing page (owner, 2026-12-14): the abuse page is linked once, as the answer to
 // its objection in the "Church history and credibility" group.
@@ -59,7 +59,7 @@ ok((defend.match(/<details/g) ?? []).length >= C.commonArguments.length, "/apolo
 for (const s of A.apologeticsSubjects) {
   const h = page(A.subjectHref(s));
   ok(h.length > 0, `${A.subjectHref(s)} was built`);
-  for (const o of objections.filter((o) => [...s.key, ...s.more].includes(o.slug))) ok(links(h, `/topic/${o.slug}`), `${s.slug}: links the answer to "${o.claim}"`);
+  for (const o of objections.filter((o) => [...s.key, ...s.more].includes(o.slug))) ok(links(h, C.objectionHref(o)), `${s.slug}: links the answer to "${o.claim}"`);
   for (const slug of s.key) ok(links(h, `/topic/${slug}`), `${s.slug}: quick answer ${slug}`);
   for (const b of s.beliefs) ok(links(h, BL.beliefHref(BL.findBelief(b))), `${s.slug}: links belief ${b}`);
   ok(links(h, "/apologetics#subjects"), `${s.slug}: back link to Defend`);

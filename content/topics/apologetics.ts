@@ -77,25 +77,36 @@ export const apologeticsTopics: Topic[] = [
             "Protestant churches apply this principle in different ways. The Lutheran Formula of Concord, for example, holds Scripture as the only rule and norm of teaching while receiving the ancient creeds as faithful witnesses to it. Churches and theologians differ in how much weight they give to the creeds and the early Church.",
           arguments: [
             {
+              id: "scripture-equips",
               claim:
                 "Scripture is inspired by God and equips believers for every good work (2 Timothy 3:16–17). If it fully equips us, nothing else is needed.",
               response:
                 "Catholics fully agree that Scripture is inspired and profitable. But the passage says Scripture equips us; it does not say Scripture is the only authority. In the same letter, Paul tells Timothy to pass on what he heard from Paul to trustworthy people who can teach others (2 Timothy 2:2). And when Paul wrote, the New Testament had not yet been gathered into one collection.",
               authority: "apologetic-argument",
+              reply: { objection: "The traditions Paul mentions (2 Thessalonians 2:15) were the apostles' own teaching, and everything necessary from it was later written down. Unwritten traditions claimed today cannot be checked against the apostles.", response: "Catholics agree that Tradition hands on the apostles' teaching, not new revelation (CCC 81, 86). But that everything necessary was written down is not itself taught in Scripture, and some things every Christian relies on come to us through the Church's handing on: the list of the New Testament books above all. Catholic Tradition is not a store of secret doctrines. It is the faith as the Church has prayed, confessed and lived it, and it can be traced in the Fathers, the liturgy and the councils." },
+              standing: "All sides agree that Scripture is inspired and that it equips the Christian; 2 Timothy 3:16–17 does not say that Scripture alone is the rule. The real disagreement concerns where final authority to interpret lies. Many Protestants, Lutherans and Anglicans especially, receive the creeds and councils as faithful but subordinate to Scripture. Catholics hold that Christ gave the Church a teaching office guarded from error, a claim that rests in the end on accepting the Church's authority.",
+              verses: ["2 Timothy 3:16–17"],
+              ask: ["The Bible is the only authority","Sola Scriptura","Bible alone","All Scripture is inspired"],
             },
             {
+              id: "traditions-of-men",
               claim:
                 "Jesus condemned people who set aside God's commandment in order to keep merely human tradition (Mark 7:8). Tradition can override God’s word.",
               response:
                 "Jesus was criticizing particular human customs that contradicted God’s commandments, not everything handed down. Paul tells the Thessalonians to stand firm and keep the traditions they were taught, whether by word of mouth or by letter (2 Thessalonians 2:15). The Church distinguishes the Tradition that comes from the apostles from changeable human customs.",
               authority: "apologetic-argument",
+              reply: { objection: "Even if Paul praises some traditions, Catholic additions such as Marian dogmas and indulgences are exactly the kind of human tradition Jesus condemned.", response: "Jesus condemned traditions that set aside God's commandment, such as using a vow to avoid supporting one's parents (Mark 7:9–13). Whether a Catholic teaching does that has to be shown teaching by teaching; it cannot be assumed from the word “tradition.” The Church itself distinguishes apostolic Tradition from the customs and devotions that grew up in particular places, which can be changed or corrected (CCC 83)." },
+              verses: ["Mark 7:8","Matthew 15:3","Colossians 2:8"],
+              ask: ["Traditions of men","Man-made traditions"],
             },
             {
+              id: "councils-err",
               claim:
                 "Church leaders and councils have made mistakes. Only Scripture is guaranteed to be without error, so it must judge everything else.",
               response:
                 "Catholics agree that individual leaders can sin and err, and that Scripture is without error. The Church teaches that its teaching office “is not superior to the Word of God, but is its servant” (CCC 86, drawing on Dei Verbum 10), relying on Christ’s promise that the Spirit would guide his disciples to all truth (John 16:13). Catholics also point out that the Bible contains no inspired list of its own books: the Church recognized the canon through apostolic Tradition.",
               authority: "apologetic-argument",
+              standing: "Catholics and Protestants agree that leaders can err and that Scripture cannot. Catholics argue that a Church that could err in defining the faith could not settle the canon or the creeds either. Protestants answer that the canon was recognized, not created, by the Church, and that God can preserve truth without an infallible office. Both arguments have force, and here the disagreement about authority comes into the open.",
             },
           ],
           sources: ["westminster-confession", "formula-of-concord", "anglican-articles-of-religion", "second-london-confession", "baptist-faith-message"],
@@ -108,6 +119,7 @@ export const apologeticsTopics: Topic[] = [
             "Orthodox writers stress that Tradition is a single living whole rather than a second source beside Scripture. The Orthodox Church counts among the books of the Old Testament those that others call apocryphal.",
           arguments: [
             {
+              id: "tradition-without-a-pope",
               claim:
                 "Tradition is the life of the whole Church in the Spirit, expressed above all in its councils and worship; it does not depend on a single visible teaching authority, and later Western definitions went beyond the common Tradition.",
               response:
@@ -292,18 +304,34 @@ export const apologeticsTopics: Topic[] = [
             "Muslims read these passages within different traditions of interpretation. This summary follows the Qur’an’s own statements rather than any one school.",
           arguments: [
             {
+              id: "never-said-i-am-god",
+              claim: "Jesus never said, “I am God; worship me.”",
+              response: "The Gospels do not put those words in Jesus' mouth. They show him claiming what belongs to God alone: he forgives sins, which onlookers say only God can do (Mark 2:5–7); he calls himself Lord of the Sabbath (Mark 2:28); he says that before Abraham came to be, I AM, and his hearers take up stones (John 8:58–59); he says that he and the Father are one, and they accuse him of making himself God (John 10:30–33). He accepts Thomas's confession of him as his Lord and his God (John 20:28), and the worship of his disciples (Matthew 14:33; 28:9, 17). At his trial he claims to be the Son of Man who will come on the clouds of heaven, and he is condemned for blasphemy (Mark 14:61–64).",
+              authority: "apologetic-argument",
+              reply: { objection: "Most of these sayings come from John, the latest Gospel. In Mark, the earliest, Jesus even asks a man why he calls him good, since no one is good but God alone (Mark 10:18).", response: "Several of the claims come from Mark itself: the forgiveness of sins, the Lord of the Sabbath and the trial. In Mark 10 Jesus does not deny his goodness but challenges the man to consider what he is saying, and then calls him to leave everything and follow him (Mark 10:21), putting himself where the commandments stood. Catholics read the Gospels together, and John as drawing out what the first three already show." },
+              standing: "The Gospels do not record Jesus saying the words in the objection; the Catholic case rests on what he claimed and did, and on the worship his first followers gave him. Scholars debate how much of John's Gospel reports Jesus' own words. Muslims hold that the Gospels were altered and accept the Qur'an's account of Jesus, so the disagreement is finally about which sources and which revelation to trust.",
+              verses: ["John 8:58", "John 10:30", "John 20:28", "Mark 14:62", "Mark 10:18"],
+              ask: ["Jesus never claimed to be God","Where did Jesus say he is God","Jesus never said I am God"],
+            },
+            {
+              id: "god-has-no-son",
               claim:
                 "God is one. Saying that God has a son, or that God is three, compromises his absolute oneness.",
               response:
                 "Catholics also confess that there is only one God. The Trinity is not three gods, but one God in three persons, each of whom is God whole and entire. The Church professes that the Son is eternally begotten of the Father, not made: “Son” names an eternal relationship within the one God, not a physical birth or a partner beside God. The Qur’an asks, “How could He have a son when He does not have a companion?” (Qur’an 6:101, Sahih International); Christians also reject the idea of a son born of a divine consort.",
               authority: "doctrine",
+              ask: ["God has no son","Trinity is three gods"],
             },
             {
+              id: "original-message",
               claim:
                 "Jesus’ original message was that of a prophet. Belief in his divinity was a later development, made official centuries later at the Council of Nicaea.",
               response:
                 "Belief in Jesus’ divinity appears in the earliest Christian writings. Paul's letters, written within a few decades of Jesus' death, describe Christ as existing in the very form of God before he emptied himself (Philippians 2:6). Around the year 110, St. Ignatius of Antioch called Jesus “our God.” The Council of Nicaea in 325 defended this existing faith against a new teaching; it did not invent it.",
               authority: "apologetic-argument",
+              reply: { objection: "Paul is not Jesus. Paul's letters show what Paul believed, not what Jesus taught; the Christ of Paul is Paul's own creation.", response: "Paul's letters include material he received from others: the creed of 1 Corinthians 15:3–5, and, many scholars think, the hymn of Philippians 2:6–11. He also preserves an Aramaic cry, Marana tha, usually read as a prayer asking the risen Jesus, the Lord, to come (1 Corinthians 16:22): words that must come from the Aramaic-speaking first Christians. The Gospels, including Mark, the earliest, have Jesus forgive sins, which onlookers say only God can do (Mark 2:5–7), and claim before the high priest to be the Son of Man who will come on the clouds (Mark 14:61–64)." },
+              standing: "Many historians hold that devotion to Jesus as divine appears very early, within the first Christian generation, though they debate how it arose and whether Jesus himself claimed divinity. Muslims accept the Qur'an, written down some six centuries later, as God's word, and its account of Jesus as true. At its root the disagreement is about which revelation to trust, not only about the historical evidence.",
+              ask: ["Jesus was only a prophet","Paul invented Christianity"],
             },
           ],
           sources: ["quran-4-171", "quran-5-116", "quran-112"],
@@ -316,25 +344,35 @@ export const apologeticsTopics: Topic[] = [
             "This summary follows the movement’s official publications on jw.org. Individual Witnesses may explain their beliefs in their own ways.",
           arguments: [
             {
+              id: "john-1-1",
               claim:
                 "John 1:1 should read “the Word was a god,” as in the New World Translation, because the Greek has no definite article before the final word for God.",
               response:
-                "Catholic Bibles, including the New American Bible used by the U.S. bishops, translate the verse “the Word was God.” Catholics read the Greek as describing what the Word is, fully divine, while the Word remains distinct from the Father. The same Gospel ends with Thomas confessing the risen Jesus as his Lord and his God (John 20:28).",
+                "The missing article does not show that the Word is a lesser god. In Greek a noun placed before the verb without the article often describes what something is, so the clause can be rendered “what God was, the Word was”: fully divine, while the Word is distinct from the Father, with whom he was in the beginning. The next verses say that all things came to be through the Word and nothing came to be without him (John 1:3), which leaves no room for the Word to be a creature. The same Gospel ends with Thomas confessing the risen Jesus as his Lord and his God (John 20:28).",
               authority: "apologetic-argument",
+              reply: { objection: "Scripture can call beings other than God “gods”: Jesus himself quotes Psalm 82, “you are gods” (John 10:34–35). So “a god” in John 1:1 need not mean the one God.", response: "In John 10 Jesus argues from the lesser to the greater: if Scripture can call human judges gods, he is not blaspheming in calling himself the Son of God. John 1 is speaking of something else, the one through whom all things were made, without whom nothing came to be (John 1:3), which places the Word on the side of the Creator. Isaiah has God say that no god was formed before him or after him (Isaiah 43:10), which leaves no room for a second, created god who creates everything else." },
+              standing: "Greek grammar alone does not decide the verse: a noun without the article can describe a quality (“the Word was divine in nature”) or be indefinite (“a god”). Most grammarians and translators, Protestant and Catholic, read it as describing what the Word is: fully God, while distinct from the Father. The decisive evidence is the context of John's Gospel as a whole, from 1:3 to Thomas's confession in 20:28. Jehovah's Witnesses read that same context differently, so the disagreement is about the whole Gospel, not one word.",
+              verses: ["John 1:1"],
+              ask: ["The Word was a god","New World Translation John 1:1"],
             },
             {
+              id: "firstborn-colossians",
               claim:
                 "Colossians 1:15 calls Jesus the firstborn of all creation, so he must be the first created being.",
               response:
                 "In the Bible, “firstborn” can mean first in rank and heir, not only first in time. God says he will make King David his firstborn, the highest of the kings of the earth (Psalm 89:28). The very next verse in Colossians says that all things in heaven and on earth were created in Christ (Colossians 1:16), which Catholics read as placing him outside creation, not within it.",
               authority: "apologetic-argument",
+              verses: ["Colossians 1:15"],
             },
             {
+              id: "father-is-greater",
               claim:
                 "Jesus said that the Father is greater than he is (John 14:28). He cannot be equal to God.",
               response:
                 "Catholics believe the eternal Son truly became man. As man, he prayed to the Father, obeyed him, and could say the Father was greater. This does not cancel the many passages where Jesus speaks and acts as only God can, such as forgiving sins (Mark 2:5–7) and declaring that before Abraham was, he is, using God's own name, I AM (John 8:58).",
               authority: "apologetic-argument",
+              standing: "Christians and their critics both have texts to explain: on one side the Son's obedience to the Father, on the other his divine acts and titles. The Church's teaching that the Son is equal to the Father in divinity yet truly became man holds both sets of texts together. Those who deny the Trinity hold that the texts of subordination are decisive. Neither side can settle the question with one verse.",
+              verses: ["John 14:28"],
             },
           ],
           sources: ["jw-who-is-jesus", "jw-john-1-1", "jw-michael"],
@@ -456,25 +494,34 @@ export const apologeticsTopics: Topic[] = [
             "Atheists weigh this argument differently, and not every atheist bases their view on it.",
           arguments: [
             {
+              id: "logical-problem",
               claim:
                 "A perfectly good God would prevent all evil, and an all-powerful God could. Evil exists, so such a God does not exist.",
               response:
                 "There is no contradiction if God has a good reason to permit evil. One such reason is the gift of real freedom, which makes love possible but also makes it possible to do wrong. The Church teaches that God permits moral evil because he respects the freedom of his creatures, and that he can bring good even out of evil. The Christian philosopher Alvin Plantinga’s “free will defense” is a well-known version of this reply.",
               authority: "apologetic-argument",
+              standing: "Many philosophers, including many atheists, accept that the logical problem of evil, the claim that God and evil are strictly incompatible, is answered by the free will defense. The harder question is the evidential one: whether the amount and kind of evil make God unlikely. That debate continues; see the objections that follow.",
+              ask: ["Epicurus problem of evil"],
             },
             {
+              id: "pointless-suffering",
               claim:
                 "Even if some suffering serves a purpose, much seems pointless: a natural disaster that kills thousands, or an animal dying slowly where no one ever sees it.",
               response:
                 "Catholics argue that our inability to see a reason does not show there is none; a finite mind should expect not to grasp all the purposes of an infinite God. The Church also teaches that God created a world “in a state of journeying” toward its final perfection, in which physical evil exists alongside physical good until creation is complete.",
               authority: "apologetic-argument",
+              reply: { objection: "Appealing to reasons we cannot see could excuse anything. If no amount of suffering could ever count as evidence against God, the belief cannot be tested.", response: "Catholics grant that this response, sometimes called skeptical theism, must not become a way of dismissing suffering, and that it does not show what God's reasons are. They hold that belief in God does not rest on explaining every evil, but on other grounds: the arguments of reason, the life, death and resurrection of Jesus, and the witness of the Church. Given those grounds, the existence of evil whose purpose we cannot see is a real difficulty, not a refutation." },
+              standing: "The evidential problem of evil is one of the strongest arguments against belief in God, and philosophers continue to debate it. Christian replies limit its force; none removes it entirely. The Christian answer is finally the Cross and resurrection: God's response to suffering is to enter it and overcome it, not to explain it away (CCC 309).",
+              ask: ["Natural disasters prove there is no God"],
             },
             {
+              id: "natural-evil",
               claim:
                 "Free will may explain the evil people do, but not earthquakes, disease or the suffering of animals over millions of years.",
               response:
                 "This is a fair point, and Catholics should grant it: the free-will defense answers moral evil, not natural evil. The Church places natural evil within a creation still journeying toward its perfection, where constructive and destructive forces exist together, and links death and disorder to the first sin; some philosophers add that a stable world of natural laws is needed for free action to matter at all. None of these claims to explain why a particular person or creature suffers, and Christians rest their hope on the Cross and resurrection rather than on a finished explanation.",
               authority: "apologetic-argument",
+              ask: ["Animal suffering"],
             },
           ],
           sources: ["sep-problem-of-evil"],
@@ -487,6 +534,7 @@ export const apologeticsTopics: Topic[] = [
             "For some people this is mainly an intellectual question; for others it comes from personal experience of grief or loss.",
           arguments: [
             {
+              id: "divine-hiddenness",
               claim:
                 "If God exists and cares, why is he so silent and hidden when people suffer?",
               response:
@@ -571,12 +619,16 @@ export const apologeticsTopics: Topic[] = [
             "Protestants differ considerably on church structure: some churches are led by bishops, others by elders, others by their congregations. The Westminster Confession and the Augsburg Confession, for example, define the Church differently from each other (Westminster 25.1–2; Augsburg VII), and both differ from Catholic teaching.",
           arguments: [
             {
+              id: "invisible-church",
               claim: "The true Church is the invisible company of all who believe; outward institutions mix believers and unbelievers and cannot be identified with the Body of Christ.",
               response:
                 "Catholics agree that membership in a church does not guarantee holiness and that God alone knows hearts. But the New Testament Church is visible: it has leaders, baptizes, excludes and readmits members (Matthew 18:17; 1 Corinthians 5), and holds a council to settle a dispute (Acts 15). Catholics hold that the visible society and the spiritual communion are “one complex reality” (CCC 771).",
               authority: "apologetic-argument",
+              reply: { objection: "Visible discipline proves that local congregations are visible, not that one worldwide institution is the Church of Christ.", response: "Catholics agree that the New Testament speaks of local churches. It also speaks of one Church: the body that Christ loves (Ephesians 5:25), for which he prays that it may be one so that the world may believe (John 17:21), which settles a dispute binding on churches in other cities (Acts 15:22–29; 16:4). The early Christians called this communion of churches “catholic” (Ignatius, Smyrnaeans 8, about 110)." },
+              standing: "Both sides agree that the Church is both a spiritual communion and something visible. They differ on whether Christ's Church subsists in one visible communion, the Catholic Church (Lumen Gentium 8), while elements of sanctification and truth are found outside it. That is a judgment of faith that history and Scripture support but do not compel.",
             },
             {
+              id: "word-and-sacraments",
               claim: "What makes a church faithful is the pure preaching of the Gospel and right administration of the sacraments, not continuity of institution.",
               response:
                 "Catholics agree that the Gospel and the sacraments are essential. They add that Christ also gave the apostles a lasting office, which they handed on (2 Timothy 2:2; CCC 861–862), and that early Christians pointed to succession from the apostles as a sign of the true Church (Irenaeus, Against Heresies 3.3).",
@@ -663,60 +715,81 @@ export const apologeticsTopics: Topic[] = [
             "Protestants agree in rejecting the papacy's claim to universal jurisdiction, but they differ on how to read Matthew 16 and on whether any ministry of unity is desirable. The Anglican Thirty-Nine Articles say that the Church of Rome has erred in matters of faith and that the bishop of Rome has no jurisdiction in England (Articles XIX, XXXVII); the Lutheran Smalcald Articles reject the pope's claim to be head of all Christendom by divine right (Part II, Article IV). Dialogue continues: the Lutheran–Catholic Joint Declaration lists ecclesial authority and ministry among questions still needing clarification (43), and St. John Paul II invited other Christians into dialogue on how the papal primacy is exercised (Ut Unum Sint 95–96).",
           arguments: [
             {
+              id: "petros-and-petra",
               claim: "In Greek, Peter is “Petros” and rock is “petra”: different words, so Jesus built the Church on Peter's faith, not on Peter.",
               response:
                 "Catholics reply that “Petros” is the masculine form of the word, used because it is a man's name, and that Jesus spoke Aramaic, in which Peter's name, Cephas (John 1:42), and “rock” are the same word. The Catechism also connects the rock with the faith Peter confessed: “Because of the faith he confessed Peter will remain the unshakeable rock of the Church” (CCC 552).",
               authority: "apologetic-argument",
+              reply: { objection: "The Aramaic is a guess, since Matthew was written in Greek. And many Fathers read the rock as Peter's faith, or as Christ himself.", response: "The Aramaic is not only a guess: the New Testament itself calls Peter Kēphas, the Aramaic word for rock (John 1:42; Galatians 2:9). It is true that the Fathers read the rock in several ways, including Peter, his faith and Christ, and Catholics do not have to deny those readings; the Catechism itself links the rock with Peter's faith (CCC 552, 424). The Greek wordplay, Petros and petra, makes most sense if the rock is linked to Peter himself, which is why many Protestant scholars, such as the Lutheran Oscar Cullmann, have read it of Peter." },
+              standing: "Many scholars of different traditions now accept that the rock refers to Peter, or to Peter as the one who confesses the faith. Where they still disagree is whether Peter's role was meant to continue in successors, and whether it belongs to the bishop of Rome. Those are historical and theological questions, not ones the grammar of Matthew 16:18 can settle.",
+              verses: ["Matthew 16:18"],
+              ask: ["Peter is not the rock","Upon this rock","Petros petra"],
             },
             {
+              id: "christ-the-only-foundation",
               claim: "Christ is the only foundation (1 Corinthians 3:11); calling Peter the rock takes Christ's place.",
               response:
                 "Scripture uses foundation imagery in more than one way: the Church is also built on the foundation of the apostles and prophets, with Christ Jesus himself as the cornerstone (Ephesians 2:20). Catholics see Peter's role as a ministry entirely dependent on Christ, who remains the “living Stone” (CCC 552).",
               authority: "apologetic-argument",
+              verses: ["1 Corinthians 3:11"],
             },
             {
+              id: "no-successors",
               claim: "Nothing in Scripture says Peter's role would be passed on, or that it belongs to the bishop of Rome.",
               response:
                 "Catholics point to the succession of the royal steward in Isaiah 22, to Christ's promise that the Church would last, and to early writers such as Irenaeus, who traced the succession of the bishops of Rome, and Cyprian, who saw in Peter the origin of the Church's unity (Against Heresies 3.3; The Unity of the Church 4). The historical argument is debated, as the Ravenna Document acknowledges.",
               authority: "apologetic-argument",
+              reply: { objection: "Isaiah 22 is only an analogy, and Irenaeus's lists show a succession of teachers, not of rulers. Cyprian also insisted that all bishops share one episcopate.", response: "Catholics agree that Isaiah 22 is an analogy that the keys recall, not a proof. The argument is cumulative: Christ gives Peter a role for the Church's foundation; the Church was meant to last; and the church of Rome soon held a recognized standing, writing to correct Corinth in about 96 (1 Clement) and being greeted by Ignatius as presiding in love (Romans, greeting). Cyprian did teach that all bishops share one episcopate, yet he also saw in the chair of Peter the origin of unity (The Unity of the Church 4), and he disputed with Rome. The evidence points to a primacy whose form developed." },
+              standing: "The early sources show Rome's special standing, its link with Peter and Paul, and appeals to its judgment, and they also show resistance to it. They do not settle whether that standing was a primacy of jurisdiction over the whole Church. The Catholic–Orthodox commission recorded that this was understood in different ways even in the first millennium (Ravenna 41), and it remains the central disagreement.",
+              ask: ["Peter had no successors","Where does the Bible say the pope succeeds Peter"],
             },
             {
+              id: "one-among-equals",
               claim: "Peter was only one apostle among equals; James, Cephas and John were all called pillars (Galatians 2:9).",
               response:
                 "Catholics agree that all the apostles shared one apostolic office, and that bishops are not delegates of the pope (CCC 880, 895). The question is whether one among them was also given a distinct role of strengthening and shepherding the others; Catholics see it in Luke 22:32, John 21:15–17 and Peter's place first in every list. St. Jerome held both together: the Church is founded on all the apostles, yet one is chosen as head “so that when a head has been appointed, there may be no occasion for schism” (Against Jovinianus 1.26).",
               authority: "apologetic-argument",
             },
             {
+              id: "binding-given-to-all",
               claim: "In Matthew 18:18 Jesus gives the power to bind and loose to all the disciples, so Matthew 16 gives Peter nothing special.",
               response:
                 "Catholic teaching agrees that binding and loosing was also given to the college of apostles united with its head (CCC 881; Lumen Gentium 22). The keys, however, are promised to Peter alone. The NABRE notes report both readings: many scholars think Matthew 18:18 extends to all what was given to Peter, while the different context suggests that 18:18 concerns excommunication; either way, they note, the promise of the keys is to Peter alone.",
               authority: "apologetic-argument",
+              verses: ["Matthew 18:18"],
             },
             {
+              id: "paul-rebuked-peter",
               claim: "Paul rebuked Peter publicly at Antioch (Galatians 2:11–14), which shows Peter had no authority over the other apostles.",
               response:
                 "The incident concerned Peter's conduct, withdrawing from table fellowship with Gentile believers under pressure, not a teaching; Paul accuses him of acting against the truth of the gospel he himself held. Catholics agree that a pope can act wrongly and be rightly corrected. The same letter says Paul went to Jerusalem to visit Cephas and stayed with him fifteen days (Galatians 1:18).",
               authority: "apologetic-argument",
+              verses: ["Galatians 2:11"],
             },
             {
+              id: "james-presided",
               claim: "James, not Peter, presided at the council of Jerusalem and gave the decision (Acts 15:13–21).",
               response:
                 "Acts presents Peter speaking first on the principle, from his experience with Cornelius, after which the assembly fell silent; James, the leader of the Jerusalem church, then proposed the practical decree (Acts 15:7–21). Catholics see a council acting together, in which Peter's word on the question of faith was decisive and the local leader's role was respected. The narrative is brief, and the NABRE notes suggest it may combine two occasions, so both readings are interpretations.",
               authority: "apologetic-argument",
+              verses: ["Acts 15:13–21"],
             },
             {
+              id: "never-called-pope",
               claim: "Scripture never calls Peter “pope” or bishop of Rome.",
               response:
                 "That is true. “Pope,” meaning father, became a title of the bishops of Rome later, and was also used of other bishops; the patriarch of the Coptic Church is still called Pope of Alexandria. Catholics do not claim the title is biblical; they claim the office is: what Christ gave Peter, continued in his successors. Other words used to state Christian belief, such as “Trinity,” are also later than Scripture.",
               authority: "apologetic-argument",
             },
             {
+              id: "peter-in-rome",
               claim: "It is uncertain that Peter was ever in Rome.",
               response:
                 "The New Testament does not narrate it, but 1 Peter is sent from “Babylon,” a code name for Rome (1 Peter 5:13), and 1 Clement (about 96), Ignatius (about 110), Irenaeus (about 180) and Gaius (about 200) all connect Peter with Rome (1 Clement 5; Ignatius, Romans 4; Against Heresies 3.3; Eusebius, Church History 2.25). On the strength of these sources many scholars accept that Peter was martyred in Rome under Nero; whether he founded the Roman church or served as its first bishop is disputed, and archaeology has not settled where he was buried.",
               authority: "apologetic-argument",
             },
             {
+              id: "later-titles",
               claim: "Even if Peter led the apostles, later papal claims to universal power grew out of medieval politics, not the Gospel.",
               response:
                 "Catholics agree that papal authority was at times exercised in worldly and excessive ways, and that much in medieval claims was never defined as doctrine. What was defined in 1870 is the pope's primacy and infallibility; the Second Vatican Council set it within the college of bishops (Lumen Gentium 22), and the Congregation for the Doctrine of the Faith stresses that the pope is subject to the word of God and “does not make arbitrary decisions” (The Primacy of the Successor of Peter 7). Whether the defined doctrine is a legitimate development is the real question, and it remains under dialogue.",
@@ -733,18 +806,22 @@ export const apologeticsTopics: Topic[] = [
             "Orthodox Churches agree in rejecting papal supremacy but describe primacy among themselves differently. In an official position prepared at the request of its Holy Synod (2013), the Moscow Patriarchate holds that the primacy of honour once held by Rome passed to the Patriarch of Constantinople “as the first among equal Primates of Local Orthodox Churches,” carrying no powers of governance over the whole Church, and it disagreed with the Ravenna Document's section on primacy at the universal level. In January 2014, Metropolitan Elpidophoros of Bursa, a hierarch of the Ecumenical Patriarchate and professor of theology, replied that the Ecumenical Patriarch is “first without equals” (primus sine paribus). Each text speaks from one Church's side of a continuing disagreement, not for all Orthodoxy. The joint commission's Chieti document (2016) records that the Western understanding of Rome's primacy with reference to Peter “was not adopted in the East” (16), and its Alexandria document (2023) concludes that for Roman Catholics synodality is not merely consultative and for Orthodox primacy is not merely honorific (5.1). These dialogue texts are not binding on either Church.",
           arguments: [
             {
+              id: "primacy-of-honor",
               claim: "The early Church knew a primacy of honor, not of jurisdiction; the councils' canons give the bishop of Rome no authority over other Churches.",
               response:
                 "Catholics and Orthodox agree that Rome held the first place in the first millennium. The joint commission records that they disagree on how to interpret the evidence about the bishop of Rome's prerogatives, which was already understood in different ways during the first thousand years (Ravenna 41). Both sides cite the Council of Chalcedon (451): an Orthodox account records that the bishops cried out at the reading of Pope Leo's letter, “Peter has spoken through Leo!”, and adds that the letter “was not the last word” but was examined by the council. Catholics see there a recognized Petrine authority; Orthodox see conciliar reception.",
               authority: "apologetic-argument",
+              standing: "Catholics and Orthodox agree on a primacy of Rome in the first millennium; they disagree on what it included. Both can cite councils, popes and Fathers, and both must explain evidence that fits the other's reading less easily, such as Rome's appellate role at Sardica or the twenty-eighth canon of Chalcedon. The question is open in dialogue.",
             },
             {
+              id: "christ-alone-is-head",
               claim: "Christ alone is the head of the Church; its unity comes from the one faith and the one Eucharist, not from one bishop's jurisdiction.",
               response:
                 "Catholics agree that Christ is the head of the Church and that the Eucharist makes the Church. They hold that Christ also gave the Church a visible principle of unity in Peter and his successors (CCC 882). St. John Paul II acknowledged the difficulties the papacy has caused other Christians and committed himself to seeking a way of exercising the primacy that gives up nothing essential to its mission yet is open to a new situation (Ut Unum Sint 95).",
               authority: "doctrine",
             },
             {
+              id: "universal-bishop",
               claim: "Pope Gregory the Great himself rejected the title “universal bishop,” which condemns the later papacy.",
               response:
                 "Gregory rejected the title because it seemed to make one bishop the only true bishop and the others not; he wrote that his honour was “the honour of the universal Church” and the strength of his brothers (Register 8.30). Yet he also wrote that the care of the whole Church was committed to Peter (Register 5.20). The First Vatican Council quoted Gregory to show that papal primacy supports the bishops' own authority rather than replacing it (Pastor Aeternus, ch. 3). Orthodox readers see in Gregory a stronger rejection of later claims.",
@@ -868,18 +945,22 @@ export const apologeticsTopics: Topic[] = [
             "Protestant confessions agree in rejecting papal infallibility. Many Protestants still receive the ancient creeds as faithful witnesses to Scripture; the Lutheran Formula of Concord, for example, holds Scripture as the only rule while receiving the ancient creeds.",
           arguments: [
             {
+              id: "popes-erred",
               claim: "Some popes taught errors or lived scandalously, which disproves infallibility.",
               response:
                 "Catholics agree that popes can sin gravely and can err in ordinary teaching or personal opinion. Infallibility is a narrow claim about solemn definitions of faith and morals for the whole Church, not about a pope's holiness or every statement he makes (Pastor Aeternus, ch. 4; CCC 891–892).",
               authority: "apologetic-argument",
+              ask: ["Popes are not infallible","Bad popes"],
             },
             {
+              id: "invented-in-1870",
               claim: "Infallibility was invented in 1870; the early Church knew nothing of it.",
               response:
                 "Catholics hold that 1870 defined, rather than invented, the belief. They point to the conviction that the Church cannot fail in the faith (Matthew 16:18; Luke 22:32), to Irenaeus's statement that every church must agree with the church of Rome (Against Heresies 3.3), and to appeals made to Rome in disputes, such as those the Council of Sardica allowed (343). Those appeals were not always accepted: Cyprian, for example, resisted Pope Stephen. Historians on both sides debate how this developed, and the Ravenna Document notes that the bishop of Rome's prerogatives were understood in different ways even in the first millennium.",
               authority: "apologetic-argument",
             },
             {
+              id: "honorius",
               claim: "Pope Honorius was condemned as a heretic by an ecumenical council, so popes can teach heresy.",
               response:
                 "Catholics accept that the Third Council of Constantinople condemned Honorius and that Pope Leo II confirmed the condemnation. They argue that Honorius's letters were not definitions addressed to the whole Church, so they fall outside the First Vatican Council's conditions, and that he was condemned chiefly for failing to oppose heresy. This is a historical and theological argument, not a teaching of the Church, and it is disputed.",
@@ -896,12 +977,14 @@ export const apologeticsTopics: Topic[] = [
             "The Encyclical of the Eastern Patriarchs (1848), written in reply to Pope Pius IX, expressed the conviction that the faith is safeguarded by the whole Church: “the protector of religion is the very body of the Church, even the people themselves.”",
           arguments: [
             {
+              id: "whole-church",
               claim: "Infallibility belongs to the whole Church gathered in council, not to one bishop.",
               response:
                 "Catholics agree that infallibility is first a gift to the whole Church: the People of God, guided by the Spirit, “unfailingly adheres” to the faith (CCC 889), and the bishops teach infallibly together, above all in an ecumenical council (CCC 891). The disagreement is whether the bishop of Rome can, in certain solemn acts, express that infallibility of the Church on his own, as the First Vatican Council taught.",
               authority: "doctrine",
             },
             {
+              id: "irreformable",
               claim: "Saying that papal definitions are irreformable without the consent of the Church sets the pope above the Church.",
               response:
                 "The Second Vatican Council repeats that such definitions are irreformable of themselves, not because the Church consents to them (Lumen Gentium 25, following the First Vatican Council). Catholics read this as excluding a later veto, not as separating the pope from the Church's faith: he defines what belongs to the deposit of faith, and the Spirit's assistance is given to guard it, not to reveal new doctrine. How the First Vatican Council's teaching should be understood in light of the first millennium is, in the joint commission's words, a crucial question for dialogue (Ravenna 45).",
@@ -973,12 +1056,24 @@ export const apologeticsTopics: Topic[] = [
             "Protestant churches differ on bishops. The Lutheran reformers wrote that it was their “greatest wish to maintain church-polity and the grades in the Church,” the government of bishops, while regarding it as established by human authority (Apology XIV). Other Protestant churches are governed by elders or by congregations. Views on whether any form of succession matters vary within and between traditions.",
           arguments: [
             {
+              id: "call-no-man-father",
+              claim: "Jesus said to call no one on earth your father (Matthew 23:9), yet Catholics call their priests “Father.”",
+              response: "Jesus said it while warning against religious leaders who love places of honor and titles (Matthew 23:5–7), and in the same breath he says not to be called teacher (23:8, 10). Yet the New Testament freely uses both words for Christian leaders: Paul says he became the Corinthians' father in Christ Jesus through the Gospel (1 Corinthians 4:15), calls Timothy his son (1 Timothy 1:2), and lists teachers among Christ's gifts to the Church (Ephesians 4:11). Catholics read Jesus' words as forbidding anyone to take the place of God the Father or to seek honor for themselves, not as banning the word. Calling a priest “Father” expresses spiritual fatherhood of the kind Paul describes.",
+              authority: "apologetic-argument",
+              reply: { objection: "Paul uses the image to describe how he brought them to faith; he never makes it a title. Addressing a clergyman as “Father” is exactly the kind of honorific Jesus forbade.", response: "Catholics grant that the New Testament never uses “Father” as a form of address for a Christian minister, and that the custom is later; for centuries it was used of monks, abbots and bishops before it became common for parish priests. The question is whether Jesus forbade a title or the attitude behind it. If the words themselves were forbidden, “teacher” and “doctor” would be forbidden too, and Christians would not call their own fathers “father.” Catholics also agree with Jesus' warning: a priest who sought honor for himself through the title would be failing his calling." },
+              standing: "This is a disagreement about how to apply a command, not about what it says. Some Christians avoid the title out of reverence, and Catholics need not regard that as unreasonable. The Catholic reading is supported by the way Paul and John speak of spiritual fatherhood (1 Corinthians 4:15; 1 John 2:13); those who avoid the title hold that Jesus' words are best kept literally.",
+              verses: ["Matthew 23:9", "1 Corinthians 4:15"],
+              ask: ["Call no man father","Call no one father","Why do Catholics call priests Father"],
+            },
+            {
+              id: "succession-no-guarantee",
               claim: "A line of bishops does not guarantee true doctrine; bishops in succession have taught error.",
               response:
                 "Catholics agree that individual bishops can err and sin. Succession does not replace fidelity to the apostolic faith but serves it; the Church's teaching office is the servant of the word of God (CCC 86). Early writers like Irenaeus used succession precisely as a safeguard of apostolic teaching.",
               authority: "apologetic-argument",
             },
             {
+              id: "bishop-and-presbyter",
               claim: "The New Testament uses “bishop” and “presbyter” interchangeably and does not describe a single bishop over each church.",
               response:
                 "Catholics acknowledge that New Testament terminology is fluid and that historians debate how quickly a single bishop presided in every church, as “What do bishops, priests, and deacons do?” notes. They hold that the apostles' authority was nonetheless handed on, as 1 Clement shows around 96, and they note that Ignatius of Antioch, around 110, writes to churches in Asia Minor each led by one bishop with presbyters and deacons (Magnesians 6; Trallians 3). His letter to Rome mentions no bishop, and historians still debate how quickly that pattern spread everywhere.",
@@ -1058,16 +1153,24 @@ export const apologeticsTopics: Topic[] = [
             "Protestants commonly ask living Christians to pray for them. The Lutheran Confessions grant that the saints in heaven “pray for the Church in general,” while holding that Scripture does not teach invoking them (Augsburg Confession XXI; Apology XXI). Reformed confessions reject invocation as well (Westminster 21.2). Practice and belief vary among other Protestant churches.",
           arguments: [
             {
+              id: "one-mediator-saints",
               claim: "There is one mediator, Christ Jesus (1 Timothy 2:5); going through saints adds other mediators.",
               response:
                 "Catholics agree that Christ alone is mediator in the unique sense of being both God and man and redeeming us. Asking others to pray for us does not add mediators in that sense; Paul urges intercession for all in the same passage (1 Timothy 2:1). Catholics argue that if asking a living friend to pray does not violate Christ's mediation, asking a saint does not either.",
               authority: "apologetic-argument",
+              reply: { objection: "Asking living believers to pray for us is commanded in Scripture; asking the departed is never modelled there. We should not add practices Scripture does not show.", response: "Catholics grant that the New Testament contains no example of a request addressed to a departed saint. Their case is that the practice follows from what Scripture does teach: God is the God of the living, not of the dead (Mark 12:27); the prayer of a righteous person is powerful (James 5:16); and the heavenly worship includes the prayers of the saints (Revelation 5:8; 8:3–4). Early Christians drew that conclusion: third-century graffiti at the shrine of Peter and Paul on the Appian Way in Rome ask the two apostles to pray for those who wrote them." },
+              standing: "The practice is early and is shared by the Orthodox and Oriental Orthodox Churches. Scripture neither commands nor forbids it, and whether the departed know our prayers is inferred rather than stated. Many Protestants hold that worship should follow what Scripture teaches; the Augsburg Confession, for example, honors the saints as examples but says that Scripture does not teach calling on them, since it sets before us Christ the one Mediator (Article XXI). The disagreement turns on that principle.",
+              verses: ["1 Timothy 2:5"],
+              ask: ["Jesus is the only mediator","One mediator between God and men"],
             },
             {
+              id: "contacting-the-dead",
               claim: "Scripture forbids contacting the dead, and nothing shows that the dead can hear our prayers.",
               response:
                 "Catholics agree with Scripture's ban on necromancy, the attempt to summon or consult the dead. Asking a saint for prayer is a request to someone alive in Christ, not an attempt to obtain hidden knowledge. Catholics point to Revelation 5:8 and Hebrews 12:1 as signs that those in heaven are aware of and join in the prayers of the Church on earth. These texts suggest rather than prove it: many Protestant interpreters read the “witnesses” of Hebrews 12:1 as those who bore witness by their faith (Hebrews 11), not as onlookers, and Revelation 5:8 shows the elders holding bowls of incense that are the prayers of God's people, without saying the prayers were addressed to them; interpreters also differ on whether the elders represent departed believers.",
               authority: "apologetic-argument",
+              verses: ["Deuteronomy 18:10–11"],
+              ask: ["Praying to saints is necromancy","Talking to the dead"],
             },
           ],
           sources: ["westminster-confession", "augsburg-confession", "apology-augsburg-confession"],
@@ -1120,18 +1223,21 @@ export const apologeticsTopics: Topic[] = [
             "Sunni and Shia Muslims share these beliefs about Muhammad and the Qur'an, but differ over leadership after him: Shia Muslims hold that God designated Imams as his successors (WikiShia).",
           arguments: [
             {
+              id: "inimitable-quran",
               claim: "The Qur'an's unique beauty and inimitability show that it comes from God.",
               response:
                 "Catholics respect the Qur'an's religious and literary significance for Muslims. But Christians believe God's definitive self-revelation is a person, not a book: Christianity is “not a ‘religion of the book’” but “the religion of the ‘Word’ of God, ‘not a written and mute word, but incarnate and living’” (CCC 108).",
               authority: "apologetic-argument",
             },
             {
+              id: "seal-of-the-prophets",
               claim: "Muhammad is the seal of the prophets, who completed and confirmed earlier revelations.",
               response:
                 "Catholics believe that in these last days God has spoken to us through his Son (Hebrews 1:2) and that in Christ he “has said everything; there will be no other word than this one” (CCC 65). Christian faith therefore “cannot accept ‘revelations’ that claim to surpass or correct the Revelation of which Christ is the fulfilment” (CCC 67).",
               authority: "doctrine",
             },
             {
+              id: "honor-jesus-as-prophet",
               claim: "Muslims honor Jesus, so Christians should honor Muhammad as Muslims honor Jesus.",
               response:
                 "The difference is not whether Jesus is honored but who he is. The Qur'an teaches that Jesus is a messenger and not God's Son (Qur'an 4:171), while Christians confess him as the eternal Son made man, crucified and risen. Catholics can respect Muslims' devotion while disagreeing on this central point.",

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BackLink, SectionTitle } from "@/components/cards";
+import { BackLink, CardLink, SectionTitle } from "@/components/cards";
 import { CrisisNotice } from "@/components/crisis-notice";
 import { PrayerBlock, RelatedCollections, SourceNotes } from "@/components/prayer";
 import { SaveButton } from "@/components/save-button";
 import { getPrayerCollection, prayerCollections, prayerLabel } from "@/content/prayers";
+import { journeyHref, journeyStageOf } from "@/content/faith-journeys";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -93,6 +94,10 @@ export default async function PrayerCollectionPage({ params }: PageProps<"/praye
           </section>
         )}
         <SourceNotes ids={c.sections.flatMap((s) => s.blocks.flatMap((b) => (b.kind === "prayers" ? b.ids : b.kind === "rosary-steps" ? b.steps.flatMap((x) => x.prayers ?? []) : [])))} />
+        {(() => {
+          const at = journeyStageOf(`/prayer/${c.slug}`);
+          return at ? <CardLink href={journeyHref(at.journey.id, "living")} eyebrow="Connected Faith Journey" title={`${at.journey.title}: the belief behind this prayer`} description="Follow it from Scripture and the first Christians to the Church's teaching today." /> : null;
+        })()}
         <section aria-labelledby="more">
           <SectionTitle id="more">More from the Prayer Companion</SectionTitle>
           <RelatedCollections items={(related[c.slug] ?? []).map((s) => getPrayerCollection(s)!)} />

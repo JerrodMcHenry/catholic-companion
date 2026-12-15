@@ -109,18 +109,21 @@ export const foundations: Topic[] = [
             "Protestant judgments differ. The Westminster Confession teaches that the visible church “consists of all those throughout the world that profess the true religion” (25.2), yet warns that some churches “have so degenerated, as to become no churches of Christ” (25.5) and denies that the pope can “in any sense” be head of the Church (25.6). Evangelical statements of faith stress personal faith in Christ and the new birth (NAE Statement of Faith).",
           arguments: [
             {
+              id: "works-and-sacraments-added",
               claim: "Catholics add works, sacraments, and the Church to Christ, so they do not trust in Christ alone for salvation.",
               response:
                 "Catholics believe salvation is God's free gift in Christ: “no one can merit the initial grace of forgiveness and justification” (CCC 2010). Catholics and Lutherans confessed together that God accepts us by grace alone, through faith in Christ's saving work, and not because of any merit of ours (Joint Declaration 15). The sacraments are Christ's own actions, not human achievements. See “How are we saved?” and “Are we saved by faith or by works?”",
               authority: "doctrine",
             },
             {
+              id: "honor-belongs-to-god",
               claim: "Catholics give to Mary and the saints honor that belongs to God alone.",
               response:
                 "The Church teaches that devotion to Mary “differs essentially from the adoration” given to God (CCC 971), and that veneration of images is “not the adoration due to God alone” (CCC 2132). Catholics worship God alone. See “Do Catholics worship Mary?”",
               authority: "doctrine",
             },
             {
+              id: "rituals-not-relationship",
               claim: "Being Catholic is about rituals and membership, not a personal relationship with Jesus.",
               response:
                 "Catholics agree that faith must be personal. The Catechism defines faith as “a personal adherence of the whole man to God who reveals himself” (CCC 176) and says the faithful are to live “in a vital and personal relationship with the living and true God” (CCC 2558). Catholics would add that a sacramental, liturgical life is one of the ways that relationship is lived.",

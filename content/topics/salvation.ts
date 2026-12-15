@@ -151,18 +151,21 @@ export const salvation: Topic[] = [
             "Other Protestant traditions teach differently. The Lutheran Formula of Concord holds that God's eternal election “extends only over the godly, beloved children of God, being a cause of their salvation,” while his foreknowledge of evil “is not the cause of evil” nor of anyone's ruin; election is to be sought in Christ and the Gospel, Christ “is in earnest” in calling all sinners, and the Formula rejects the teaching that God is unwilling that all should be saved (Epitome XI). The Methodist Articles of Religion teach that “we have no power to do good works, pleasant and acceptable to God, without the grace of God by Christ preventing us, that we may have a good will, and working with us, when we have that good will” (Article VIII); “preventing” has its older sense of going before.",
           arguments: [
             {
+              id: "election-depends-on-us",
               claim: "If God's choice depends on anything in us, salvation is no longer by grace (Romans 9:16).",
               response:
                 "Catholics agree that election is not earned: grace goes before every good movement of the will, and no one can merit the first grace (CCC 2010; Aquinas, Summa Theologiae I-II, q. 114, a. 5). They do not accept a decree to everlasting death prior to a person's own sin: “God predestines no one to go to hell” (CCC 1037), and Christ died for all without exception (CCC 605). The NABRE note on Romans 9:14–18 reads the passage as showing that faith is a gift of God's mercy, not as an invitation to theorize about those not chosen.",
               authority: "doctrine",
             },
             {
+              id: "election-wholly-gods-work",
               claim: "Election to salvation is wholly God's work, and no one may search God's hidden decree to learn whether they are chosen (the Lutheran view).",
               response:
                 "Catholics agree that election is God's gracious work and that God predestines no one to hell (CCC 1037). They also warn against trying to read God's hidden counsel: the Council of Trent taught that no one can know for certain that they are among the predestined without a special revelation (Session 6, ch. 12). Catholics and Lutherans differ more on how grace and the human will cooperate in justification.",
               authority: "doctrine",
             },
             {
+              id: "grace-goes-before-everything",
               claim: "God's grace goes before every human response, but it can be resisted (the Methodist view).",
               response:
                 "Catholics agree. The Council of Trent taught that justification begins from God's prevenient grace, which calls people “without any merits existing on their parts,” and that a person can also reject that grace (Session 6, ch. 5).",
@@ -177,6 +180,7 @@ export const salvation: Topic[] = [
             "Orthodox teaching describes salvation above all as deification (theosis). The Orthodox Church in America's catechism teaches that to bear the image of God is, “in the words of the holy fathers, to become by divine grace all that God Himself is by nature,” a growth that never ends. It reads the scriptural language of ransom and price as metaphor, “not in some legalistic or juridical or economic meaning.”",
           arguments: [
             {
+              id: "deification-not-legal",
               claim: "Salvation is deification, not a legal transaction.",
               response:
                 "Catholics share this hope: grace is “a participation in the life of God” (CCC 1997), and the Catechism quotes Athanasius and Aquinas on becoming gods by grace (CCC 460). Catholics also keep the language of justification and satisfaction (CCC 615), which they read as another way of describing the same mystery of love, not as a legal fiction (CCC 616).",
@@ -251,30 +255,61 @@ export const salvation: Topic[] = [
             "Protestant traditions explain the relation in different ways. The Westminster Confession describes justification as God “pardoning their sins” and “imputing the obedience and satisfaction of Christ unto them,” “not by infusing righteousness into them” (11.1). The Lutheran Formula of Concord holds that the regenerate are bound to do good works, but that works must be excluded “in the question concerning salvation as in the article of justification” (Epitome IV). The Baptist Faith and Message calls justification God's “gracious and full acquittal” of sinners who repent and believe, followed by sanctification (Article IV). The Anglican Thirty-Nine Articles teach that “we are justified by Faith only,” “a most wholesome Doctrine, and very full of comfort” (Article XI); good works cannot put away our sins, yet they “are pleasing and acceptable to God in Christ, and do spring out necessarily of a true and lively Faith,” so that a living faith is known by them “as a tree discerned by the fruit” (Article XII), while works done before the grace of Christ “are not pleasant to God” (Article XIII). The Methodist Articles of Religion teach that “we are accounted righteous before God only for the merit of our Lord and Saviour Jesus Christ, by faith, and not for our own works or deservings” (Article IX), and that good works, “which are the fruits of faith, and follow after justification,” cannot put away our sins (Article X). The Joint Declaration of 1999 was signed by Lutherans and Catholics; other churches have since associated themselves with it, as described above.",
           arguments: [
             {
+              id: "faith-alone",
+              claim: "We are saved by faith alone: Paul says a person is justified by faith apart from works of the law (Romans 3:28), and that we are saved by grace through faith, not by works, so that no one may boast (Ephesians 2:8–9).",
+              response: "Catholics agree that salvation is a free gift received by faith and not earned by works: the Council of Trent taught that nothing before justification, whether faith or works, merits it (Session 6, ch. 8). In Romans 3 the works Paul excludes are works of the law, and his point is that Jews and Gentiles are justified in the same way, since God is God of both (Romans 3:29–30). The only time the New Testament speaks of justification by faith alone is to deny it: “by works a man is justified; and not by faith only” (James 2:24, Douay-Rheims). Catholics hold that the faith that justifies is faith working through love (Galatians 5:6).",
+              authority: "doctrine",
+              reply: { objection: "James means that works show faith to be real before others (James 2:18), not that they justify before God. And Paul excludes all works, not only the law of Moses: to one who works, wages are owed, but to one who trusts God who justifies the ungodly, faith is credited as righteousness (Romans 4:4–5).", response: "Catholics agree with Romans 4: justification cannot be earned, and no one can put God in his debt (CCC 2007, 2010). But James uses the same verb as Paul and the same example, Abraham, and asks whether faith without works can save (James 2:14, 21–24); his question is about salvation, not only reputation. Many Protestants make a similar point: justifying faith is never alone, but is always a living faith that bears fruit, as the Westminster Confession says (11.2). The real difference lies elsewhere: in whether justification also makes us inwardly righteous, and whether grace once received can be lost." },
+              standing: "Since the Joint Declaration on the Doctrine of Justification (1999), Lutherans and Catholics have confessed together that we are accepted by God by grace alone, in faith in Christ's saving work and not because of any merit of ours (15); Methodists, Reformed and Anglicans have since associated themselves with it. Differences remain on how justification and renewal relate, on merit, on assurance, and on whether justifying grace can be lost through grave sin. Many Baptists and evangelicals have not taken part in that agreement.",
+              verses: ["Romans 3:28", "Ephesians 2:8–9", "James 2:24", "Galatians 2:16", "Romans 4:5"],
+              ask: ["Faith alone saves us","Saved by faith alone","Sola fide","Not by works","Justified by faith"],
+            },
+            {
+              id: "thief-on-the-cross",
+              claim: "The thief on the cross was saved without Baptism or good works (Luke 23:39–43), so neither is necessary for salvation.",
+              response: "Catholics agree that the thief was saved by grace, through faith in Christ: he admitted his guilt, confessed Jesus' innocence and asked to be remembered in his kingdom. The Church teaches that God has bound salvation to the sacrament of Baptism, but he himself is not bound by his sacraments (CCC 1257). Those who die for Christ, or who desire Baptism but cannot receive it, receive its fruit without the rite (CCC 1258–1259). Christian Baptism into Christ's death and resurrection was also commanded after the Resurrection (Matthew 28:19), while the thief died on the same day as Jesus.",
+              authority: "doctrine",
+              reply: { objection: "If God can save without Baptism, then Baptism is not really necessary.", response: "The Church distinguishes what is necessary for those to whom the Gospel has been preached and who are able to ask for Baptism from what God can do where that is impossible (CCC 1257). Jesus says that no one can enter the kingdom of God without being born of water and the Spirit (John 3:5), and Peter tells the crowd to repent and be baptized for the forgiveness of sins (Acts 2:38). A rule God himself makes exceptions to is still the rule he gives us to follow." },
+              standing: "Both sides agree that the thief was saved by Christ's grace through faith. The passage shows that God can save someone who cannot be baptized; it does not settle whether Baptism is ordinarily necessary. That question depends on texts like John 3:5, Acts 2:38 and 1 Peter 3:21, which Lutherans, Anglicans and the Orthodox, like Catholics, read as teaching that Baptism saves, and which many Baptists and evangelicals read as describing an outward sign of salvation already received.",
+              verses: ["Luke 23:43", "John 3:5", "Acts 2:38"],
+              ask: ["The thief on the cross wasn't baptized","The thief on the cross","Today you will be with me in paradise"],
+            },
+            {
+              id: "earning-salvation",
               claim: "Catholics teach that people earn salvation by their works.",
               response:
                 "The Catholic Church teaches that “no one can merit the initial grace of forgiveness and justification” (CCC 2010) and that the merit of good works “is to be attributed in the first place to the grace of God” (CCC 2008). The Council of Trent taught that nothing that precedes justification, “whether faith or works,” merits it (Session 6, ch. 8).",
               authority: "doctrine",
+              standing: "The charge that Catholics teach salvation by earning misstates Catholic teaching: grace comes first, and the first grace cannot be merited (CCC 2010). Real differences remain in how justification is described, in merit and in assurance. These are treated in the objections on this page that follow.",
+              ask: ["Catholics earn salvation","Works salvation","Catholics believe in salvation by works"],
             },
             {
+              id: "legal-declaration",
               claim: "Justification is God's legal declaration that we are righteous for Christ's sake, not an inner renewal.",
               response:
                 "Catholics hold that God's declaration is effective: justification “is not only the remission of sins, but also the sanctification and renewal of the interior man” (CCC 1989), and God “makes us inwardly just by the power of his mercy” (CCC 1992). The Lutheran explanation in the Joint Declaration also confesses that in Christ justification and renewal belong together (26), though the two traditions still differ in emphasis.",
               authority: "doctrine",
+              verses: ["Romans 4:5","2 Corinthians 5:21"],
+              ask: ["Imputed righteousness"],
             },
             {
+              id: "merit-and-assurance",
               claim: "If good works merit eternal life, believers cannot have assurance; they must trust their own performance.",
               response:
                 "The Church teaches that “our merits are God's gifts” (CCC 2009) and that the faithful “rightly hope for the grace of final perseverance” from God's mercy (CCC 2016). In the Joint Declaration, Catholics explain that speaking of merit is meant to stress responsibility for one's actions, not to deny that good works are gifts, and still less to deny that justification always remains a gift of grace that no one earns (38). Catholics and Protestants still differ on what assurance of salvation a believer can have.",
               authority: "doctrine",
+              verses: ["1 John 5:13"],
+              ask: ["Assurance of salvation","Once saved always saved"],
             },
             {
+              id: "works-before-justification",
               claim: "Works done before justification have the nature of sin (Thirty-Nine Articles, Article XIII).",
               response:
                 "Catholics agree that nothing before justification merits it (Council of Trent, Session 6, ch. 8). But Trent rejected the view that all works done before justification “are truly sins” (canon 7): the first movements toward God, prompted by his prevenient grace, are good, though they do not earn justification (ch. 5).",
               authority: "doctrine",
             },
             {
+              id: "works-are-fruit",
               claim: "Good works are the fruit of faith after justification; they cannot take away sin (Methodist Articles, Article X).",
               response:
                 "Catholics agree that works do not earn forgiveness and that good works are the fruit of grace (CCC 2008, 2010). They add, with the Council of Trent, that by God's promise works done in grace are also rewarded, so that eternal life is given “both as a grace mercifully promised” and “as a reward” (Session 6, ch. 16). The World Methodist Council associated itself with the Joint Declaration in 2006.",
@@ -396,18 +431,21 @@ export const salvation: Topic[] = [
             "Jehovah's Witnesses teach that the Bible words translated “hell,” Sheol and Hades, refer to “the common grave of mankind,” where the dead are unconscious, and that death, not torment, is the penalty for sin. They hold that “the idea of eternal torment is repugnant to God,” that “God will annihilate, or permanently destroy, the wicked,” and that Gehenna means “eternal destruction.”",
           arguments: [
             {
+              id: "sheol-means-grave",
               claim: "Sheol and Hades simply mean the grave, so the Bible's “hell” is not a place of punishment.",
               response:
                 "Catholics agree that Sheol and Hades usually mean the abode of the dead, which the Creed calls “hell” when it says Christ descended there (CCC 633); that is different from the hell of the damned. Catholic teaching on eternal punishment rests on Jesus' warnings about Gehenna and its fire that is never put out (Mark 9:43) and on the final judgment, at which the wicked go away to eternal punishment and the righteous to eternal life (Matthew 25:46).",
               authority: "doctrine",
             },
             {
+              id: "loving-god-would-not-punish",
               claim: "A loving God would not punish anyone forever; the wages of sin is death (Romans 6:23).",
               response:
                 "The Church teaches that God “predestines no one to go to hell” (CCC 1037) and that hell is the self-chosen state of those who refuse his love to the end (CCC 1033); its chief pain is separation from the God for whom we were made (CCC 1035). Mortal sin requires grave matter, “full knowledge and deliberate consent” (CCC 1857), and the Church never declares that any particular person is lost (CCC 1861). How eternal loss is reconciled with God's mercy remains a question theologians continue to reflect on.",
               authority: "doctrine",
             },
             {
+              id: "annihilation",
               claim: "“Eternal destruction” means that the wicked simply cease to exist.",
               response:
                 "Catholics read Jesus' parallel between eternal punishment and eternal life (Matthew 25:46) as describing two lasting destinies, and Paul's description of everlasting ruin as separation from the presence of the Lord (2 Thessalonians 1:9), not annihilation.",
@@ -476,16 +514,26 @@ export const salvation: Topic[] = [
             "The Lutheran Smalcald Articles objected especially to the belief that the Mass frees souls from sins “in purgatory,” insisting that “only the Lamb of God shall and must do this” (Part II, Article II).",
           arguments: [
             {
+              id: "denies-christs-sacrifice",
               claim: "Purgatory denies that Christ's sacrifice is sufficient.",
               response:
                 "Catholics believe Christ's sacrifice alone saves. Those being purified are already saved (CCC 1030); purification completes Christ's work in them rather than adding a payment to it. Paul speaks of a person whose work is tested on the day of judgment and who comes through, but as if through flames (1 Corinthians 3:15).",
               authority: "doctrine",
+              reply: { objection: "If Christ's righteousness is credited to the believer, nothing remains to be purified. To be absent from the body is to be present with the Lord (2 Corinthians 5:8).", response: "Catholics agree that those in purgatory are saved by Christ alone. They understand justification as both forgiveness and a real renewal of the person, which is completed only when we are wholly conformed to Christ; nothing unclean shall enter the heavenly city (Revelation 21:27). Paul's words express the hope of being with the Lord; they do not say how the soul is made ready. Catholics do not claim to know how long such purification lasts in our terms of time." },
+              standing: "The disagreement over purgatory is largely a disagreement about justification: whether it is a declaration that makes nothing further necessary, or a declaration that also heals and must be completed. Where Christians differ on justification, they will differ here.",
+              verses: ["2 Corinthians 5:8","Revelation 21:27","John 19:30"],
+              ask: ["Purgatory denies the cross","Purgatory means Jesus' sacrifice was not enough"],
             },
             {
+              id: "not-in-scripture",
               claim: "Purgatory is not in Scripture, and 2 Maccabees is not even in the Protestant Bible.",
               response:
-                "The prayer for the dead in 2 Maccabees 12:46 belongs to the Old Testament the Church received (see “Why do Catholic Bibles have more books?”). The Church also cites Christ's words about a sin that will not be forgiven in this age or in the age to come (Matthew 12:32; CCC 1031) and the Church's practice of praying for the dead from the beginning (CCC 1032).",
+                "The word is later, but Catholics hold that the reality is supported by a cumulative case. 2 Maccabees 12:42–46, which the Church received as Scripture, shows that Jews prayed and offered sacrifice for the dead before Christ, whatever one decides about the book's place in the canon. Jesus speaks of a sin that will not be forgiven in this age or in the age to come (Matthew 12:32), and Paul of a person whose work is burned up on the day of judgment, who is saved, but only as through fire (1 Corinthians 3:15); the Church reads both as pointing to a purification after death (CCC 1031). And Christians prayed for the dead from the early centuries (CCC 1032), which only makes sense if the dead can be helped.",
               authority: "apologetic-argument",
+              reply: { objection: "Prayer for the dead is not the same as purgatory. The Orthodox pray for the dead without accepting purgatory, and 1 Corinthians 3 is about the testing of ministers' work at the Last Judgment, not a process after death.", response: "Catholics agree that the case is cumulative and that no single verse defines purgatory. What the Church has defined is limited: that there is a purification after death for those who die in God's grace, and that the prayers of the faithful help them; it has not defined a place, a length of time or the nature of the fire (Council of Trent, Session 25; CCC 1030–1032). Prayer for the dead, which Jews and Christians practiced early, makes sense only if the dead can be helped. That is the point on which the Catholic doctrine rests." },
+              standing: "Christians prayed for the dead from at least the late second century: Tertullian describes offerings for the dead on their anniversaries and a widow praying for her husband's soul. That practice is evidence that early Christians believed the departed could be helped. It does not by itself establish the later Western doctrine, and the Orthodox share the practice without the doctrine. Protestants who reject purgatory usually do so because they hold that the justified are made fully ready for God at death and that 2 Maccabees is not Scripture.",
+              verses: ["2 Maccabees 12:46","1 Corinthians 3:15","Matthew 12:32"],
+              ask: ["Purgatory isn't in the Bible","Purgatory is not biblical","Where is purgatory in the Bible","Praying for the dead"],
             },
           ],
           sources: ["westminster-confession", "smalcald-articles-ii"],
@@ -498,12 +546,15 @@ export const salvation: Topic[] = [
             "Orthodox explanations of the state of the departed vary. The Confession of Dositheus, adopted by the Synod of Jerusalem in 1672 to answer the Calvinist-leaning confession attributed to Patriarch Cyril Lucaris, taught that the souls of those who repented but did not bring forth fruits of repentance suffer for their sins after death and can be delivered through the prayers of priests, the almsgiving of their relatives, and above all the bloodless sacrifice of the Liturgy (Decree 18). It does not use the word purgatory. It is a seventeenth-century text written for a particular controversy, and Orthodox writers today, such as those cited above, do not all explain the state of the departed in its terms.",
           arguments: [
             {
+              id: "third-place",
               claim: "Purgatory turns the afterlife into a third place of punishment between heaven and hell.",
               response:
                 "Catholics agree that there is no third final destiny. Purgatory is the final purification of those already saved, “entirely different from the punishment of the damned” (CCC 1031). The Church does not define how this purification takes place; Pope Benedict XVI noted that some theologians understand the purifying fire as Christ himself, whose gaze heals us through a transformation that is truly painful (Spe Salvi 47).",
               authority: "doctrine",
+              ask: ["Purgatory is a third place"],
             },
             {
+              id: "legal-ideas-foreign-to-the-east",
               claim: "Legal ideas of temporal punishment and indulgences are foreign to an Eastern understanding of salvation as healing.",
               response:
                 "Catholic teaching also speaks of purification as healing. The Catechism says temporal punishment “must not be conceived of as a kind of vengeance inflicted by God from without, but as following from the very nature of sin” (CCC 1472), and Spe Salvi describes the encounter with Christ as a pain that is also blessed (47). Catholics and Orthodox share prayer for the departed; the open question is how to express what that prayer achieves.",
@@ -519,6 +570,28 @@ export const salvation: Topic[] = [
           work: "Confessions, Book 9, Chapter 11 (c. 397)",
           note: "His dying mother, St. Monica, asks: “This only I ask, that you will remember me at the Lord's altar, wherever you be.”",
           url: "https://www.newadvent.org/fathers/110109.htm",
+          limits: "That remembering the dead at the Eucharist was ordinary Christian practice in the late fourth century. Augustine elsewhere speaks of purifying punishments after death, but this passage does not describe them.",
+        },
+        {
+          name: "Tertullian",
+          work: "The Chaplet (De Corona), Chapter 3 (about 211)",
+          note: "Lists among customs received by tradition: “As often as the anniversary comes round, we make offerings for the dead as birthday honours.”",
+          url: "https://www.newadvent.org/fathers/0304.htm",
+          limits: "That Christians in North Africa made offerings for the dead around 200, a custom Tertullian calls traditional rather than written. Not what they believed those offerings achieved.",
+        },
+        {
+          name: "Tertullian",
+          work: "On Monogamy, Chapter 10 (about 210)",
+          note: "A faithful widow “prays for his soul, and requests refreshment for him meanwhile,” and makes offerings on the anniversaries of his death.",
+          url: "https://www.newadvent.org/fathers/0406.htm",
+          limits: "That praying for the dead and asking refreshment for them was expected of a Christian widow. Tertullian wrote this in his Montanist period, and he does not describe a purification.",
+        },
+        {
+          name: "The Passion of Perpetua and Felicity",
+          work: "Chapters 7–8 (about 203)",
+          note: "In prison, the martyr Perpetua prays for her little brother Dinocrates, who had died, and in a vision sees him relieved: “he was translated from the place of punishment.”",
+          url: "https://www.newadvent.org/fathers/0324.htm",
+          limits: "That a Christian martyr of about 203 believed her prayer could help one who had died. It is the account of a vision, not a teaching, and the boy may not have been baptized, which is not what the later doctrine of purgatory describes.",
         },
       ],
     },
@@ -580,12 +653,14 @@ export const salvation: Topic[] = [
             "The same Covenant affirms that “God loves everyone, not wishing that any should perish but that all should repent,” and rejects “every kind of syncretism and dialogue which implies that Christ speaks equally through all religions and ideologies.”",
           arguments: [
             {
+              id: "nature-cannot-save",
               claim: "General revelation in nature cannot save; only explicit faith in Christ can.",
               response:
                 "Catholics agree that nature alone does not save and that there is salvation only through Christ (Acts 4:12; CCC 846). The Catholic teaching is not that people are saved by natural knowledge or by their own religion, but that Christ's grace can reach those who, through no fault of their own, have not received the Gospel, “in ways known to himself” (CCC 848; Lumen Gentium 16).",
               authority: "doctrine",
             },
             {
+              id: "why-evangelize",
               claim: "If non-Christians can be saved, there is no reason for mission.",
               response:
                 "The Church teaches that, although God can lead people to faith in ways known to himself, she “still has the obligation and also the sacred right to evangelize all men” (CCC 848). Those outside the Church who receive grace are still, “objectively speaking,” in “a gravely deficient situation” compared with those who have the fullness of the means of salvation (Dominus Iesus 22).",
@@ -600,6 +675,7 @@ export const salvation: Topic[] = [
             "Judaism does not require non-Jews to become Jewish in order to have a share in the world to come. Maimonides teaches that a non-Jew who accepts and carefully observes the seven commandments given to the descendants of Noah, because God commanded them in the Torah, “is considered one of ‘the pious among the gentiles’ and will merit a share in the world to come” (Mishneh Torah, Kings and Wars 8:11).",
           arguments: [
             {
+              id: "covenant-with-israel",
               claim: "God's covenant with Israel remains, so Jews do not need Christ in order to be saved.",
               response:
                 "The Church teaches that God's covenant with Israel “has never been revoked” (CCC 121) and that the Jewish faith is “a response to God's revelation in the Old Covenant” (CCC 839). She also confesses Christ as the Savior of all. A 2015 reflection of the Vatican's Commission for Religious Relations with the Jews, which states that it is not a magisterial document, says that Jews' share in God's salvation is beyond theological doubt, but that how this is possible without explicitly confessing Christ remains a divine mystery we cannot fathom.",

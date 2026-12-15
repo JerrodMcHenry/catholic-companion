@@ -1,7 +1,7 @@
 "use client";
 
-// Used by the Rosary page (F3C) and Journey to Catholicism (the homepage's questions stopped using it in NE1): content
-// kept in closed disclosures, where a link to something inside one should open it.
+// Used by the Rosary page (F3C), Journey to Catholicism, topic pages ("Learn more", and each objection since
+// 2026-12-15) and Defend: content kept in closed disclosures, where a link to something inside one should open it.
 import { useEffect } from "react";
 
 /** Opens a closed disclosure when the address points into it (a set of mysteries, or a prayer in the steps), on
@@ -11,8 +11,13 @@ export function OpenOnHash() {
     const open = () => {
       const id = decodeURIComponent(location.hash.slice(1));
       const el = id ? document.getElementById(id) : null;
-      const d = el?.closest("details");
-      if (el && d && !d.open) { d.open = true; el.scrollIntoView(); }
+      if (!el) return;
+      // The target itself when it is a disclosure (an objection, #objection-…), and every disclosure around it.
+      let opened = false;
+      for (let d = el.closest("details"); d; d = d.parentElement?.closest("details") ?? null) {
+        if (!d.open) { d.open = true; opened = true; }
+      }
+      if (opened) el.scrollIntoView();
     };
     open();
     window.addEventListener("hashchange", open);

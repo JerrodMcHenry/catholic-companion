@@ -91,12 +91,14 @@ export const historyTopics: Topic[] = [
             "Latter-day Saints and Jehovah's Witnesses both speak of an apostasy, but they describe it differently and point to different restorations: Latter-day Saints to the restoration of priesthood authority through Joseph Smith, Jehovah's Witnesses to the work of the Bible Students and their successors. Their views should not be treated as one.",
           arguments: [
             {
+              id: "authority-lost",
               claim: "Priesthood authority was lost when the apostles died.",
               response:
                 "Writers who knew the apostolic generation describe the opposite: Clement of Rome (about 96) says the apostles provided that “other approved men should succeed them in their ministry” (1 Clement 44), and Irenaeus (about 180) lists the bishops of Rome in succession from the apostles (Against Heresies 3.3). Catholics also point to Christ's promise that the gates of the netherworld would not prevail against his Church (Matthew 16:18).",
               authority: "apologetic-argument",
             },
             {
+              id: "teaching-corrupted",
               claim: "Early Christian teaching about God was corrupted by Greek philosophy, which shaped the later creeds.",
               response:
                 "The Church grants that it “had to develop her own terminology with the help of certain notions of philosophical origin” (CCC 251), but holds that these terms safeguarded what Scripture already taught. Belief in Christ's divinity is attested before the great councils: around 110, Ignatius of Antioch called Christ “Jesus Christ, our God” (Ephesians, greeting).",
@@ -111,12 +113,14 @@ export const historyTopics: Topic[] = [
             "Jehovah's Witnesses' publications teach that “soon after the death of the apostles, apostate teachers from within the congregation began to take control of it,” so that “true Christianity was eclipsed by a counterfeit called Christendom,” a development they see foretold in Jesus' parable of the wheat and the weeds. They hold that Jesus' true congregation has been restored in the present “conclusion of a system of things.”",
           arguments: [
             {
+              id: "foretold-apostasy",
               claim: "Jesus foretold the apostasy in the parable of the wheat and the weeds (Matthew 13:24–30, 36–43).",
               response:
                 "In the parable the master lets the wheat and the weeds grow side by side until the harvest (Matthew 13:30): the good seed is not destroyed but remains in the field throughout. Catholics read it as describing a Church that always contains sinners, not one that disappears for centuries.",
               authority: "apologetic-argument",
             },
             {
+              id: "clergy-took-control",
               claim: "A clergy class arose and took control of the congregation.",
               response:
                 "Bishops, presbyters, and deacons appear in the New Testament (1 Timothy 3; Titus 1:5) and in writings from within a few decades of the apostles (1 Clement 42, 44; Ignatius, Smyrnaeans 8). Catholics see this ministry as continuous with the apostles rather than a later takeover.",
@@ -230,12 +234,14 @@ export const historyTopics: Topic[] = [
             "Orthodox Churches and theologians differ in tone and in their engagement with Catholic dialogue; the OCA itself notes that some Orthodox are “less than charitable” toward other confessions.",
           arguments: [
             {
+              id: "primacy-from-councils",
               claim: "The early councils gave the bishop of Rome a primacy of honor, not jurisdiction over other Churches.",
               response:
                 "Catholics hold that the pope's primacy is part of Peter's ministry and includes universal jurisdiction (CCC 882). At the same time, St. John Paul II acknowledged the request to find a way of exercising the primacy that gives up nothing essential to its mission yet is open to a new situation (Ut Unum Sint 95), so how the primacy is exercised remains a subject of dialogue.",
               authority: "doctrine",
             },
             {
+              id: "filioque",
               claim: "The West added the filioque to the Creed without the agreement of an ecumenical council.",
               response:
                 "The Catechism acknowledges that the filioque “does not appear in the Creed confessed in 381” and was gradually admitted into the Latin liturgy (CCC 247). It teaches that the Western formula is legitimate and that, rightly understood, it complements the Eastern confession that the Spirit comes from the Father through the Son (CCC 248).",

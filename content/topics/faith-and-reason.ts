@@ -113,24 +113,33 @@ export const faithAndReason: Topic[] = [
             "Atheism is not one position. In a looser, psychological sense, an atheist is simply someone who lacks belief in God; in philosophy the word usually means affirming that God does not exist.",
           arguments: [
             {
+              id: "who-made-god",
               claim: "If everything needs a cause, what caused God?",
               response:
                 "The cosmological arguments do not claim that everything needs a cause, but that whatever is changeable or dependent, and could have not existed, depends on something else. Their conclusion is a reality that is not dependent, “Being itself, which alone is without origin or end” (CCC 34). Whether the reasoning succeeds is debated among philosophers.",
               authority: "apologetic-argument",
+              reply: { objection: "Then why stop at God? If the universe could simply exist without depending on anything, the step to God adds nothing.", response: "The argument does not assume that the universe needs a cause because it is large or old, but because each thing in it has an existence it does not own: it could fail to exist, and it depends now on other things. Something whose existence depends on nothing would have to be different in kind, not one more link in the chain. Whether the universe as a whole could be that kind of reality is the real point of dispute, and philosophers such as Bertrand Russell held that the universe is simply there and needs no explanation." },
+              standing: "The question “What caused God?” misreads the argument, which is about dependent things, not about everything. What the argument then establishes, and whether a necessary reality must be personal and good, is debated among philosophers. Catholics hold that reason can know God from the world (CCC 36), while granting that many thoughtful people are not persuaded by these arguments.",
+              ask: ["Who made God","Who created God","If God made everything who made God"],
             },
             {
+              id: "infinite-regress",
               claim: "An endless chain of causes needs no first cause: each link is explained by the one before it.",
               response:
                 "Aquinas agreed that reason cannot rule out an endless series in time (Summa Theologiae I, q. 46, a. 2). His argument concerns causes acting here and now, each of which acts only because another is acting on it, like a hand moving a staff. Such a chain, however long, has no power of its own unless something has that power without receiving it. Critics, following David Hume, reply that once the cause of each member of a series has been given, the whole is “sufficiently explained in explaining the cause of the parts” (Dialogues Concerning Natural Religion, Part IX). Thomists answer that this holds for a series in time but not for a chain of causes acting here and now; the debate continues among philosophers.",
               authority: "apologetic-argument",
+              standing: "This is a live debate in philosophy, not a settled proof either way. The Thomist distinction between a series in time and a chain of causes acting now is widely discussed; critics answer that the whole needs no explanation beyond its parts. The argument establishes at most a first cause that does not receive its existence; that this cause is the God of the Bible is a further step that Catholics take with revelation.",
             },
             {
+              id: "science-explains-it",
               claim: "Science can explain the universe without God.",
               response:
                 "Science explains how natural things act and develop. The arguments for God ask a different question: why anything exists and continues to exist at all (CCC 31–34). The Church teaches that methodical research in every field “can never conflict with the faith” (CCC 159). A scientific account of a process does not answer why there is a world to explain.",
               authority: "apologetic-argument",
+              ask: ["Science disproves God","Science explains everything"],
             },
             {
+              id: "evidence-from-evil",
               claim: "The amount of evil and suffering in the world makes a good and all-powerful God unlikely.",
               response:
                 "The Church takes this question with full seriousness: “no quick answer will suffice,” and “only Christian faith as a whole constitutes the answer” (CCC 309). It is treated at length in “Why does God allow suffering?”",
@@ -147,12 +156,14 @@ export const faithAndReason: Topic[] = [
             "The Stanford Encyclopedia of Philosophy distinguishes several forms of agnosticism, from the modest view that the question is unresolved to more ambitious claims that it cannot be resolved.",
           arguments: [
             {
+              id: "too-balanced",
               claim: "The evidence for and against God is too balanced to justify belief either way.",
               response:
                 "The Church holds that reason can reach certainty about God's existence from the world (CCC 36), while acknowledging the real obstacles people meet (CCC 37). Faith goes further, resting on God who reveals himself, yet it is “in accordance with reason,” supported by signs such as Christ's miracles and the Church's life (CCC 156).",
               authority: "doctrine",
             },
             {
+              id: "reason-cannot-know",
               claim: "Human reason cannot know anything beyond what we experience.",
               response:
                 "Catholics hold that reason, starting from experience, can reach truths beyond it, as every philosophy of causes attempts to do. St. John Paul II compared faith and reason to two wings that together lift the human spirit to contemplate the truth (Fides et Ratio, opening).",
@@ -210,12 +221,14 @@ export const faithAndReason: Topic[] = [
             "Not all atheists hold the conflict model. The same encyclopedia reports that it is at present a minority position among scholars of science and religion.",
           arguments: [
             {
+              id: "god-of-the-gaps",
               claim: "Science keeps replacing religious explanations, so eventually it will explain everything.",
               response:
                 "Catholics welcome scientific explanations of natural processes; faith does not depend on gaps in science. A 2004 study of the International Theological Commission warns against inserting divine action to fill “gaps” in scientific understanding (Communion and Stewardship 70). The claim that nothing exists beyond nature is a philosophical position, not a scientific finding.",
               authority: "apologetic-argument",
             },
             {
+              id: "galileo",
               claim: "The Church opposed science, as the Galileo affair shows.",
               response:
                 "The Galileo affair is a real episode of conflict, but historians caution against treating it as typical. The Church teaches today that honest research “can never conflict with the faith” (CCC 159) and that scientific discoveries “invite us to even greater admiration for the greatness of the Creator” (CCC 283).",
@@ -273,18 +286,21 @@ export const faithAndReason: Topic[] = [
             "Many atheists hold that evolution by natural selection explains the apparent design of living things without any Creator, and see it as support for philosophical naturalism, the view that nature is all there is and that everything can in principle be explained by natural causes.",
           arguments: [
             {
+              id: "evolution-explains-design",
               claim: "Evolution explains the design of living things, so God is unnecessary.",
               response:
                 "Catholics distinguish the scientific question of how living things developed from the question of why anything exists and acts at all. God is “the first cause who operates in and through secondary causes” (CCC 308), so a natural explanation of a process does not exclude the Creator. St. John Paul II noted that there are several theories of evolution, interpreted in materialist, reductionist, and spiritualist ways; materialism is a philosophy, not a finding of biology.",
               authority: "doctrine",
             },
             {
+              id: "soul-and-evolution",
               claim: "If humans evolved, the soul and human dignity are illusions.",
               response:
                 "The Church teaches that each human soul is created directly by God (CCC 366) and that the human person “is not just something, but someone” (CCC 357). St. John Paul II spoke of a difference, a leap, in the very order of being in the human person that biological description alone does not capture.",
               authority: "doctrine",
             },
             {
+              id: "first-couple",
               claim: "Original sin requires a single first couple, which modern genetics rules out.",
               response:
                 "The doctrine of original sin is established Catholic teaching: a real first sin, freely committed by our first parents at the beginning of human history and described in figurative language in Genesis 3, whose consequences are passed on to all (CCC 390, 402–405). Humani Generis judged that it was not apparent how belief in many first parents could be reconciled with that doctrine (37). What remains open is not the doctrine itself but how it is to be related to scientific findings about early human populations, which theologians continue to study.",

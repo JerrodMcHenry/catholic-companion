@@ -266,12 +266,15 @@ export const god: Topic[] = [
             "Jehovah's Witnesses teach that God, Jehovah, is not a Trinity. Jesus “was created by Jehovah God before everything else,” which is why he is called “the firstborn of all creation,” and the holy spirit is “God's power in action, his active force,” not a person. They translate John 1:1 as “the Word was a god.”",
           arguments: [
             {
+              id: "firstborn-of-creation",
               claim: "Scripture calls Jesus the firstborn of all creation (Colossians 1:15), so he is a creature.",
               response:
                 "The next verse says that all things in heaven and on earth were created in him (Colossians 1:16), placing the Son on the Creator's side. Catholics read “firstborn” as a title of preeminence, as when God calls Israel his firstborn son (Exodus 4:22).",
               authority: "apologetic-argument",
+              verses: ["Colossians 1:15"],
             },
             {
+              id: "john-1-1-a-god",
               claim: "John 1:1 should read “the Word was a god.”",
               response:
                 "Most translations render the final clause of John 1:1 as saying that the Word was God, and the Gospel ends with Thomas confessing Jesus as his Lord and his God (John 20:28). A second, lesser god would also conflict with Scripture's insistence that there is only one God (Deuteronomy 6:4).",
@@ -286,6 +289,7 @@ export const god: Topic[] = [
             "The Qur'an affirms God's absolute oneness: “He is Allah—One ˹and Indivisible˺ … He has never had offspring, nor was He born” (Qur'an 112). It addresses Christians directly: “do not say, ‘Trinity.’ Stop!—for your own good. Allah is only One God. Glory be to Him! He is far above having a son!” (Qur'an 4:171).",
           arguments: [
             {
+              id: "son-not-god",
               claim: "Calling Jesus the Son of God, or speaking of three, compromises God's oneness.",
               response:
                 "Christians agree that God is one and do not confess three gods (CCC 253). “Son” does not mean that God had offspring in a physical sense; it names an eternal relation within the one God (CCC 254–255).",
@@ -300,10 +304,12 @@ export const god: Topic[] = [
             "Judaism's central confession is the Shema: “Hear O' Israel, the Lord is our God, the Lord is One.” Maimonides teaches that “this God is one. He is not two or more, but one, unified in a manner which [surpasses] any unity that is found in the world” (Mishneh Torah, Foundations of the Torah 1:7). Jews do not accept Jesus as divine.",
           arguments: [
             {
+              id: "shema-one-god",
               claim: "The Shema teaches that God is one, which excludes any plurality in God.",
               response:
                 "Christians pray the same Shema; Jesus himself called it the first commandment (Mark 12:29). Catholic teaching holds that God's oneness is not numerical sameness of persons but the unity of one divine nature, which the Trinity does not divide (CCC 253–254). Catholics also acknowledge that this understanding of God was revealed fully only in Christ and was “inaccessible to … Israel's faith” before the Incarnation (CCC 237).",
               authority: "apologetic-argument",
+              verses: ["Deuteronomy 6:4"],
             },
           ],
           sources: ["mjl-shema", "sefaria-mt-foundations-1-7"],
@@ -316,16 +322,19 @@ export const god: Topic[] = [
             "Latter-day Saints and Jehovah's Witnesses both reject the Trinity, but for different reasons: Witnesses hold that only the Father is God, while Latter-day Saints hold that Father, Son, and Holy Ghost are three distinct divine beings.",
           arguments: [
             {
+              id: "three-separate-beings",
               claim: "The Father, Son, and Holy Ghost are separate beings, united in purpose.",
               response:
                 "Catholic teaching agrees that the three are really distinct, but holds that they are one God, not three: each is “that supreme reality, viz., the divine substance, essence or nature” (CCC 253). Scripture insists there is only one God (Deuteronomy 6:4; Isaiah 45:5). In 2001 the Congregation for the Doctrine of the Faith judged the difference so great that it does not recognize Latter-day Saint baptism as valid.",
               authority: "doctrine",
             },
             {
+              id: "father-has-a-body",
               claim: "God the Father has a glorified physical body (Doctrine and Covenants 130:22).",
               response:
                 "Catholics believe that God is spirit (John 4:24), indeed “pure spirit” (CCC 370), and that only the Son took a human body, at the Incarnation (CCC 461–463).",
               authority: "doctrine",
+              verses: ["John 4:24"],
             },
           ],
           sources: ["lds-godhead", "lds-articles-of-faith", "lds-dc-130"],
@@ -440,12 +449,14 @@ export const god: Topic[] = [
             "Jehovah's Witnesses teach that “the holy spirit is God's power in action, his active force,” and that it is not a person. They note that the Bible refers to God's spirit as his “hands,” “fingers,” or “breath” and compares it to water, which they take to show its impersonal nature.",
           arguments: [
             {
+              id: "spirit-is-a-force",
               claim: "The Bible calls the spirit God's hand, finger, or breath, so it is a force God uses, not a person.",
               response:
                 "Scripture also describes the Spirit acting as only a person can: the Spirit teaches and reminds the disciples (John 14:26), speaks (Acts 13:2), can be lied to (Acts 5:3), and can be grieved (Ephesians 4:30). Figurative images do not make the Spirit impersonal, any more than calling God a rock makes him a stone.",
               authority: "apologetic-argument",
             },
             {
+              id: "1-john-5-7-added",
               claim: "The words about “the Father, the Word, and the Holy Ghost” in 1 John 5:7 (King James Version) were added later, so the Trinity has no real biblical support.",
               response:
                 "Catholics agree that those words are a later addition; the NABRE does not include them, and the Church does not rely on them. It points instead to passages such as Matthew 28:19, which joins Father, Son, and Spirit in one name, and Acts 5:3–4, where lying to the Holy Spirit is described as lying not to people but to God.",
