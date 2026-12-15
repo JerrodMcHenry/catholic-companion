@@ -25,7 +25,7 @@ export function slugify(text: string): string {
 }
 
 // Ids the topic page already uses for its own sections. A label never takes one of these: it gets "-note" added.
-export const TOPIC_PAGE_IDS = ["explanation", "learn-more", "teaching", "watch", "watch-title", "deeper", "go-deeper", "objections", "related", "related-objections", "steps", "follow", "people", "lessons", "words"];
+export const TOPIC_PAGE_IDS = ["explanation", "learn-more", "teaching", "watch", "watch-title", "deeper", "go-deeper", "objections", "related", "related-objections", "steps", "follow", "people", "lessons", "words", "from-the-fathers"];
 
 /** One anchor per paragraph (undefined for an unlabelled paragraph). A repeated label gets "-2", "-3"…; `reserved`
  *  holds ids already on the page (the page's sections, and a profile's people). */

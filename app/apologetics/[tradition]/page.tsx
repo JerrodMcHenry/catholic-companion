@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BackLink, CardLink, MediaList, ResourceList, SectionTitle, TopicList } from "@/components/cards";
 import { SaveButton } from "@/components/save-button";
+import { TraditionObjections } from "@/components/debate";
+import { apologeticsSubjects } from "@/content/apologetics";
 import {
   debatesFor,
   getTradition,
@@ -34,7 +36,24 @@ export default async function TraditionPage({ params }: PageProps<"/apologetics/
   const media = resourcesFor(tradition.resources).filter((r) => isMedia(r.type));
   const reading = resourcesFor(tradition.resources).filter((r) => !isMedia(r.type));
   const questions = debatesFor(tradition.slug);
-  const related = topicsFor(tradition.related);
+  // 2026-12-14: the page follows one order for every tradition: what they believe, where Catholics differ, their
+  // objections and the Catholic responses (grouped by the Defend subjects), the history, their sources, resources.
+  const family = [tradition.slug, ...denominations.map((d) => d.slug)];
+  const groups = [...apologeticsSubjects.map((s) => ({ title: s.title, slugs: [...s.key, ...s.more] })), { title: "Other questions", slugs: questions.map((q) => q.slug) }]
+    .map((g, _, all) => ({
+      title: g.title,
+      topics: questions.filter((q) => g.slugs.includes(q.slug) && all.findIndex((x) => x.slugs.includes(q.slug)) === all.indexOf(g)),
+    }))
+    .filter((g) => g.topics.length);
+  const related = topicsFor(tradition.related).filter((t) => !questions.includes(t));
+  const menu: [string, string, boolean][] = [
+    ["beliefs", "What they believe", true],
+    ["differences", "Differences", Boolean(tradition.differences)],
+    ["objections", "Objections & responses", questions.length > 0],
+    ["history", "History", Boolean(traditionHistory[tradition.slug])],
+    ["sources", "Their sources", Boolean(tradition.sources)],
+    [media.length ? "watch" : "catholic-resources", "Resources", media.length + reading.length > 0],
+  ];
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -46,8 +65,22 @@ export default async function TraditionPage({ params }: PageProps<"/apologetics/
         <SaveButton kind="tradition" id={tradition.slug} title={tradition.name} />
       </div>
       <h1 className="type-h1 mt-4 text-ink">{tradition.name}</h1>
+      <nav aria-label="On this page" className="mt-4">
+        <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+          {menu.filter(([, , on]) => on).map(([id, label]) => (
+            <li key={id} className="shrink-0">
+              <a href={`#${id}`} className="inline-flex min-h-11 items-center rounded-full border border-line bg-card px-4 font-medium whitespace-nowrap text-accent hover:border-gold">
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
-      <div className="mt-5 space-y-4 leading-relaxed">
+      <div className="mt-8">
+        <SectionTitle id="beliefs">What they believe</SectionTitle>
+      </div>
+      <div className="space-y-4 leading-relaxed">
         {tradition.overview.map((paragraph, i) => (
           <p key={paragraph} className={i === 0 ? "text-lg" : undefined}>
             {paragraph}
@@ -76,22 +109,9 @@ export default async function TraditionPage({ params }: PageProps<"/apologetics/
         </div>
       )}
 
-      {traditionHistory[tradition.slug] && (
-        <section aria-labelledby="history" className="mt-12">
-          <SectionTitle id="history">In Church history</SectionTitle>
-          <ul className="space-y-3">
-            {traditionHistory[tradition.slug].map((c) => (
-              <li key={c.href}>
-                <CardLink href={c.href} eyebrow={c.eyebrow} title={c.title} />
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
       {tradition.differences && (
-        <section aria-labelledby="differences" className="mt-12">
-          <SectionTitle id="differences">Main differences</SectionTitle>
+        <section aria-labelledby="differences" className="mt-12 scroll-mt-6">
+          <SectionTitle id="differences">Where Catholics differ</SectionTitle>
           <ul className="space-y-3 rounded-2xl border border-line bg-card px-5 py-5">
             {tradition.differences.map((d) => (
               <li key={d} className="flex gap-3 leading-snug">
@@ -103,16 +123,40 @@ export default async function TraditionPage({ params }: PageProps<"/apologetics/
         </section>
       )}
 
-      {questions.length + related.length > 0 && (
+      {questions.length > 0 && (
+        <section aria-labelledby="objections" className="mt-12 scroll-mt-6">
+          <SectionTitle id="objections">Their objections and the Catholic response</SectionTitle>
+          <p className="-mt-2 mb-4 leading-relaxed text-ink-soft">
+            On each question: the view as its holders put it, their objections to Catholic teaching, and the Catholic responses,
+            each marked as Church teaching or as apologetic argument.
+          </p>
+          <TraditionObjections groups={groups} family={family} />
+        </section>
+      )}
+
+      {traditionHistory[tradition.slug] && (
+        <section aria-labelledby="history" className="mt-12 scroll-mt-6">
+          <SectionTitle id="history">In Church history</SectionTitle>
+          <ul className="space-y-3">
+            {traditionHistory[tradition.slug].map((c) => (
+              <li key={c.href}>
+                <CardLink href={c.href} eyebrow={c.eyebrow} title={c.title} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {related.length > 0 && (
         <section aria-labelledby="questions" className="mt-12">
-          <SectionTitle id="questions">Questions to explore</SectionTitle>
-          <TopicList topics={[...questions, ...related]} />
+          <SectionTitle id="questions">Related questions</SectionTitle>
+          <TopicList topics={related} />
         </section>
       )}
 
       {tradition.sources && (
-        <section aria-labelledby="sources" className="mt-12">
-          <SectionTitle id="sources">Sources for this view</SectionTitle>
+        <section aria-labelledby="sources" className="mt-12 scroll-mt-6">
+          <SectionTitle id="sources">In their own words</SectionTitle>
           <ResourceList resources={resourcesFor(tradition.sources)} />
         </section>
       )}
@@ -125,7 +169,7 @@ export default async function TraditionPage({ params }: PageProps<"/apologetics/
       )}
 
       {reading.length > 0 && (
-        <section aria-labelledby="catholic-resources" className="mt-12">
+        <section aria-labelledby="catholic-resources" className="mt-12 scroll-mt-6">
           <SectionTitle id="catholic-resources">Catholic resources</SectionTitle>
           <ResourceList resources={reading} />
         </section>

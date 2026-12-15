@@ -12,6 +12,7 @@ import { lessonSequence, studiesOrder, studiesParts, studiesSubjects } from "./s
 import { collectionSlugs, doctorsOfTheChurch, SAINTS_CATEGORY, saintCollections } from "./saints";
 import { citationData, citeSegments } from "../lib/citations";
 import { resourceLabel, statusAbbreviation, type Tradition } from "./types";
+import { apologeticsSubjects, subjectHref } from "./apologetics";
 import { categoryDestination } from "./navigation";
 
 export { categories, collectionSlugs, commonArguments, commonQuestions, comparisonTopics, lifeGroups, pillars, resources, SAINTS_CATEGORY, saintCollections, topics, traditions };
@@ -104,6 +105,10 @@ export function savableItems(): Record<string, SavedItem> {
   items["page:beliefs-through-history"] = { title: beliefsOverview.title, href: BELIEFS_HREF, label: "Defend the Faith", description: beliefsOverview.short };
   for (const b of beliefs) {
     items[`page:beliefs-${b.slug}`] = { title: `${b.title} (Beliefs Through History)`, href: beliefHref(b), label: "Beliefs Through History", description: b.short };
+  }
+  // Defend the Faith (2026-12-14): each subject page.
+  for (const s of apologeticsSubjects) {
+    items[`page:defend-${s.slug}`] = { title: `${s.title} (Defend the Faith)`, href: subjectHref(s), label: "Defend the Faith", description: s.short };
   }
   for (const r of resources) {
     items[`resource:${r.id}`] = {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CrisisNotice } from "@/components/crisis-notice";
 import { BackLink, CardLink, PdfGuide, MediaList, ResourceList, SectionTitle, TopicList } from "@/components/cards";
@@ -8,6 +9,7 @@ import { ProfileFacts, ProfileLessons, ProfilePeople, YoungMartyrNote } from "@/
 import { Segments } from "@/components/segments";
 import { OpenOnHash } from "@/components/open-on-hash";
 import { lessonsForTopic } from "@/content/studies";
+import { apologeticsSubjects, subjectHref } from "@/content/apologetics";
 import { levelLabel } from "@/content/types";
 import { explanationAnchors, slugify, splitExplanation, TOPIC_PAGE_IDS } from "@/lib/explanation";
 import { EXAMINATION_HREF, examinationTopics } from "@/content/examination";
@@ -115,6 +117,34 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
           </a>
         )}
       </section>
+
+      {/* Defend the Faith (2026-12-14): on a topic that answers objections, the way to each part of the answer, and the
+          subject it belongs to. #objections opens its closed section. */}
+      {topic.debate && (() => {
+        const subject = apologeticsSubjects.find((s) => s.key.includes(topic.slug) || s.more.includes(topic.slug));
+        const objectionCount = topic.debate.perspectives.reduce((n, p) => n + p.arguments.length, 0);
+        const jumps: [string, string][] = [
+          ...((topic.teaching.scripture?.length ?? 0) + (topic.teaching.catechism?.length ?? 0) > 0 || topic.debate.fathers ? [["#teaching", "Scripture & Church teaching"] as [string, string]] : []),
+          ...(topic.debate.fathers?.length ? [["#from-the-fathers", "Early Church"] as [string, string]] : []),
+          ["#objections", `Objections & responses (${objectionCount})`],
+          ...(media.length > 0 ? [["#watch", "Watch & Learn"] as [string, string]] : []),
+          ...(subject ? [[subjectHref(subject), `Defend: ${subject.title}`] as [string, string]] : []),
+        ];
+        return (
+          <nav aria-label="In this answer" className="mt-5">
+            <ul className="flex flex-wrap gap-2">
+              {jumps.map(([href, label]) => {
+                const cls = `inline-flex min-h-11 items-center rounded-full border bg-card px-3.5 text-base font-medium text-accent hover:border-gold ${href.startsWith("/") ? "border-accent" : "border-line"}`;
+                return (
+                  <li key={href}>
+                    {href.startsWith("/") ? <Link href={href} className={cls}>{label}</Link> : <a href={href} className={cls}>{label}</a>}
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        );
+      })()}
 
       {topic.profile?.martyr && topic.profile.young && <YoungMartyrNote />}
       {topic.profile && <ProfileFacts profile={topic.profile} />}
@@ -241,7 +271,7 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
         </details>
       )}
       {/* A link to a paragraph under "Learn more" opens it. */}
-      {explanation.more.some((p) => p.id) && <OpenOnHash />}
+      {(explanation.more.some((p) => p.id) || topic.debate) && <OpenOnHash />}
 
       {topic.profile && <ProfilePeople profile={topic.profile} />}
       {topic.profile && <ProfileLessons profile={topic.profile} />}

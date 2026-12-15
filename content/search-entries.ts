@@ -27,6 +27,7 @@ import { lessonSequence, publishedSubjects, studiesSubjects } from "./studies";
 import { eraHref, eraSearchTerms, eras, overview as shOverview, publishedEras, SH_HREF } from "./salvation-history";
 import { bookHref, books as bibleBooks, groupOf, HOW_WE_GOT_HREF, SCRIPTURE_HREF } from "./scripture";
 import { BELIEFS_HREF, beliefHref, beliefs } from "./beliefs";
+import { apologeticsSubjects, subjectHref } from "./apologetics";
 import { CHURCH_HISTORY_HREF, periodHref, periodSearchTerms, periods } from "./church-history";
 import type { Topic } from "./types";
 
@@ -456,6 +457,21 @@ export function searchEntries(): SearchEntry[] {
       ],
     });
   }
+  // Defend the Faith (2026-12-14): each subject page. Keyword weight only, so a topic that answers the question itself
+  // still comes first; the subject page is found by "defend…" and "apologetics…" searches.
+  for (const s of apologeticsSubjects) {
+    entries.push({
+      kind: "category",
+      title: s.title,
+      href: subjectHref(s),
+      label: "Defend the Faith",
+      description: s.short,
+      fields: [
+        [`defend ${s.title}; defending ${s.title}; apologetics ${s.title}; objections to ${s.title}; ${s.title} apologetics`, WEIGHT.keyword],
+        [s.short, WEIGHT.summary],
+      ],
+    });
+  }
   entries.push({
     kind: "category",
     title: "Examination of Conscience",
@@ -726,6 +742,8 @@ export function searchEntries(): SearchEntry[] {
     ...periods.map(periodHref),
     BELIEFS_HREF,
     ...beliefs.map(beliefHref),
+    // Nor are the Defend subject pages: they gather arguments, not help (2026-12-14).
+    ...apologeticsSubjects.map(subjectHref),
   ]);
   const grief = new Set(["coping-with-grief", "catholic-funerals-and-grief", "what-happens-when-we-die"].map((s) => `/topic/${s}`));
   const abuseHelp = new Set(["abuse-crisis", "what-is-the-church", "raising-children-in-faith"].map((s) => `/topic/${s}`));
