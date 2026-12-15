@@ -17,8 +17,8 @@ export default function BibleExplorerPage() {
       intro={
         <>
           <p>
-            The Bible tells one story, from Creation to the new creation, and Jesus Christ stands at its center. Choose an
-            era to see where it fits, who is in it, where to read it and how it points to Christ.
+            The Bible tells one story, from Creation to the new creation, with Jesus Christ at its center. Choose an era
+            to see who is in it, where to read it and how it points to Christ.
           </p>
           <p className="mt-2 text-base text-ink-soft">
             {readingNotes.setting.text} The full journey is in{" "}

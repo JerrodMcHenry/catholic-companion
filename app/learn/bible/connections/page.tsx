@@ -15,13 +15,11 @@ export default function ConnectionsExplorerPage() {
       intro={
         <>
           <p>
-            Choose a belief and follow it through the Bible, from the Old Testament to the New and on to the first
-            Christians, then to the Church&apos;s teaching and answers to common objections.
+            Follow a belief through the Bible, from the Old Testament to the New and the first Christians, then to the
+            Church&apos;s teaching and the common questions.
           </p>
           <p className="mt-2 text-base text-ink-soft">
-            Not every connection is a prophecy or a proof. Each stop is marked with the kind of connection it makes: what a
-            passage says itself, where the New Testament reads the Old, a Christian figure or type, the Church&apos;s
-            interpretation, or the witness of history.
+            Not every connection is a prophecy or a proof: each stop says what kind of connection it makes.
           </p>
         </>
       }

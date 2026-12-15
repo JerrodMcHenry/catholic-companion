@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ExplorerShell } from "@/components/bible-explorer-shell";
 import { CovenantExplorer } from "@/components/bible-explorer";
-import { covenantId, covenantNote, covenants, people, readingNotes } from "@/content/bible-explorer";
+import { connectionsIn, covenantNote, covenants, people, readingNotes, refsOf } from "@/content/bible-explorer";
+import { findBook } from "@/content/scripture";
 
 export const metadata: Metadata = {
   title: "Bible Explorer: God's Covenants",
@@ -13,25 +14,30 @@ export default function CovenantExplorerPage() {
   return (
     <ExplorerShell
       mode="covenants"
-      intro={
-        <p>
-          Again and again in Scripture God binds himself to his people by covenant. Follow the covenants in order, from
-          Noah to the New Covenant in Christ and the hope of God dwelling with his people for ever.
-        </p>
-      }
+      intro={<p>Again and again God binds himself to his people by covenant: from Noah to the New Covenant in Christ, and the hope of God dwelling with his people for ever.</p>}
     >
       <CovenantExplorer
         covenants={covenants.map((c) => ({
-          id: `covenant-${covenantId(c.title)}`,
+          id: c.id,
           title: c.title,
           passage: c.passage,
           url: c.url,
           text: c.text,
           kind: c.kind,
+          form: c.form,
+          symbol: c.symbol,
+          promise: c.promise,
           era: c.era,
           eraTitle: c.eraTitle,
           href: c.href,
           people: c.people.map((id) => ({ id, name: name[id] })),
+          // The book that tells it, and Biblical Connections stops at the very passage.
+          next: [
+            ...refsOf(c.passage)
+              .slice(0, 1)
+              .map((r) => ({ href: `/learn/bible/books#${r.book}`, label: findBook(r.book)!.name, note: "The book that tells it", glyph: "book" })),
+            ...connectionsIn({ at: refsOf(c.passage) }),
+          ],
         }))}
       />
       <div className="mt-8 grid gap-4 @min-[52rem]:grid-cols-2">
