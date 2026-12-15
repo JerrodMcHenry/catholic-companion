@@ -84,11 +84,16 @@ const ANCHOR_ALLOW = /^\/bible-study\.html#study-/; // Study anchors are rendere
 // A Biblical Connections stop is rendered in the browser once its theme is chosen; every stop id linked as a next step is
 // checked against the content by check:bible-explorer, and the interaction tests open one.
 const STOP_ALLOW = /^\/learn\/bible\/connections\.html#[a-z]+-stop-\d+$/;
-for (const [k, n] of missingAnchors) if (!ANCHOR_ALLOW.test(k) && !STOP_ALLOW.test(k)) fail(`missing anchor ${k} (${n} links)`);
+// Likewise a milestone of a belief in the Church History Explorer, and the popes of a period (a filter, not an element);
+// check:church-explorer checks every such link against the content.
+const CH_ALLOW = /^\/learn\/church-explorer\/(beliefs\.html#[a-z-]+-m-\d+|popes\.html#period-\d+)$/;
+for (const [k, n] of missingAnchors) if (!ANCHOR_ALLOW.test(k) && !STOP_ALLOW.test(k) && !CH_ALLOW.test(k)) fail(`missing anchor ${k} (${n} links)`);
 const allowed = [...missingAnchors.keys()].filter((k) => ANCHOR_ALLOW.test(k)).length;
 if (allowed) console.log(`  ${allowed} Bible Study anchors are client-rendered (checked by check:bible-study and in the browser)`);
 const stops = [...missingAnchors.keys()].filter((k) => STOP_ALLOW.test(k)).length;
 if (stops) console.log(`  ${stops} Biblical Connections stop anchors are client-rendered (checked by check:bible-explorer and in the browser)`);
+const chAnchors = [...missingAnchors.keys()].filter((k) => CH_ALLOW.test(k)).length;
+if (chAnchors) console.log(`  ${chAnchors} Church History Explorer anchors are client-rendered (checked by check:church-explorer and in the browser)`);
 
 if (problems.length) { console.error(`\n${problems.length} problem(s):\n- ` + problems.slice(0, 60).join("\n- ")); process.exit(1); }
 console.log("\nExport verified.");

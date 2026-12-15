@@ -16,6 +16,7 @@ import { EXAMINATION_HREF, examinationTopics } from "@/content/examination";
 import { SH_HREF, eraHref, publishedEras, salvationHistoryTopics, storyTopics } from "@/content/salvation-history";
 import { scriptureTopics } from "@/content/scripture";
 import { EXPLORER_HREF, themeForTopic } from "@/content/bible-explorer";
+import { councils as chCouncils, directory as chPeople, links as chLinks } from "@/content/church-explorer";
 import { beliefHref, beliefTopics, findBelief } from "@/content/beliefs";
 import { CHURCH_HISTORY_HREF, findPeriod, historyOverviewTopics, historyTopics, overview as chOverview, periodHref } from "@/content/church-history";
 import { cite, commonArguments, getCategory, getTopic, massNeighbors, massSections, resourcesFor, topics, topicsFor } from "@/content";
@@ -190,6 +191,25 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
           </div>
         )
       )}
+
+      {/* The Church History Explorer: the council this topic is about, or this saint among the people of the Church's story. */}
+      {(() => {
+        const council = chCouncils.find((c) => c.topics?.[0] === topic.slug);
+        const person = chPeople.find((p) => p.topic === topic.slug);
+        if (council)
+          return (
+            <div className="mt-6">
+              <CardLink href={chLinks.council(council.id)} eyebrow="Church History Explorer" title={`${council.name}: why it met and what it taught`} description="With the popes and people involved, its documents, who recognizes it, and the beliefs it shaped." />
+            </div>
+          );
+        if (person)
+          return (
+            <div className="mt-6">
+              <CardLink href={chLinks.person(person.id)} eyebrow="Church History Explorer" title={`${person.name.replace(/ \(.*\)$/, "")} in the Church's story`} description="Their period, the councils and beliefs they are part of, and the people around them." />
+            </div>
+          );
+        return null;
+      })()}
 
       {(scriptureTopics[topic.slug] ?? []).map((c) => (
         <div key={c.href} className="mt-6">

@@ -1373,6 +1373,17 @@ export function ConnectionsExplorer({ themes, kinds }: { themes: ThemeView[]; ki
           ]),
       ).values(),
     ],
+    // The same beliefs, followed through the centuries in the Church History Explorer.
+    ...[
+      ...new Map(
+        theme.stops
+          .filter((x) => x.kind === "history" && x.from.href.startsWith("/apologetics/beliefs-through-history/"))
+          .map((x) => {
+            const slug = x.from.href.split("#")[0].split("/").pop();
+            return [slug, { href: `/learn/church-explorer/beliefs#${slug}`, label: `Church History Explorer: ${x.from.label}` }];
+          }),
+      ).values(),
+    ],
   ];
   const indexed = theme.stops.map((x, n) => ({ x, n }));
   const linkNode = "flex min-h-11 w-full items-center gap-2 rounded-xl border-2 border-line bg-card px-3 py-2 text-left leading-snug text-ink hover:border-accent";

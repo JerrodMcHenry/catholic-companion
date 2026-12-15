@@ -8,6 +8,7 @@ import { BELIEFS_HREF } from "@/content/beliefs";
 import { CHURCH_HISTORY_HREF } from "@/content/church-history";
 import { HOW_WE_GOT_HREF, SCRIPTURE_HREF } from "@/content/scripture";
 import { EXPLORER_HREF, explorerModes } from "@/content/bible-explorer";
+import { CH_EXPLORER_HREF, churchModes } from "@/content/church-explorer-modes";
 
 // The objection count comes from the data, as on Home, so it cannot go stale (NE4A A1; it read "41" while there were 47).
 const objectionCount = commonArguments.reduce((n, g) => n + g.items.length, 0);
@@ -226,6 +227,18 @@ export default function LearnPage() {
           </Group>
 
           <Group id="church-history" title="The Church's history" columns={2}>
+            <li className="@min-[45rem]:col-span-2">
+              {/* The Church History Explorer (2026-12-15): the Church's history in six interconnected modes. */}
+              <GuideCard
+                feature
+                level={4}
+                href={CH_EXPLORER_HREF}
+                title="Church History Explorer"
+                description="Explore two thousand years: follow the story of the Church from Pentecost to today, meet the apostles and those who came after them, all 267 popes, the 21 councils and the saints, and trace beliefs such as the Eucharist from Scripture to the Church's teaching today."
+                icon={icons.history}
+                links={churchModes.map((m) => ({ href: m.href, label: m.title }))}
+              />
+            </li>
             <li>
               {/* NE4D: the chronological history, twelve periods from the apostles to today. */}
               <GuideCard

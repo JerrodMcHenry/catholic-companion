@@ -27,6 +27,7 @@ import { lessonSequence, publishedSubjects, studiesSubjects } from "./studies";
 import { eraHref, eraSearchTerms, eras, overview as shOverview, publishedEras, SH_HREF } from "./salvation-history";
 import { bookHref, books as bibleBooks, groupOf, HOW_WE_GOT_HREF, SCRIPTURE_HREF } from "./scripture";
 import { explorerModes } from "./bible-explorer-modes";
+import { churchModes } from "./church-explorer-modes";
 import { BELIEFS_HREF, beliefHref, beliefs } from "./beliefs";
 import { apologeticsSubjects, subjectHref } from "./apologetics";
 import { CHURCH_HISTORY_HREF, periodHref, periodSearchTerms, periods } from "./church-history";
@@ -404,6 +405,28 @@ export function searchEntries(): SearchEntry[] {
       fields: [
         [m.title, WEIGHT.keyword],
         [explorerAliases[m.id], WEIGHT.alias],
+      ],
+    });
+  }
+  // The Church History Explorer: one entry per mode.
+  const churchAliases: Record<string, string> = {
+    story: "Church History Explorer; Church history timeline; timeline of Church history; history of the Catholic Church; story of the Church; Christian history",
+    apostles: "what happened to the apostles; the twelve apostles; deaths of the apostles; apostolic succession; first bishops; early bishops",
+    popes: "list of popes; all the popes; popes in order; line of popes; succession of popes; antipopes; current pope; Pope Leo XIV",
+    councils: "ecumenical councils; list of councils; the 21 councils; Church councils; councils of the Church",
+    people: "saints and martyrs; Church Fathers list; Doctors of the Church; famous saints; people in Church history",
+    beliefs: "history of Catholic beliefs; where Catholic beliefs come from; when was it defined",
+  };
+  for (const m of churchModes) {
+    entries.push({
+      kind: "category",
+      title: `${m.title} (Church History Explorer)`,
+      href: m.href,
+      label: "Church History Explorer",
+      description: m.short,
+      fields: [
+        [m.title, WEIGHT.keyword],
+        [churchAliases[m.id], WEIGHT.alias],
       ],
     });
   }

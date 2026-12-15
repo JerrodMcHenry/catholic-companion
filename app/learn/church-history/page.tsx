@@ -26,6 +26,10 @@ export default function ChurchHistoryPage() {
       <h1 className="type-h1 mt-4 text-ink">{overview.title}</h1>
       <Paragraphs items={overview.intro} className="mt-3 space-y-3 sm:text-lg" />
 
+      <div className="mt-6">
+        <CardLink href="/learn/church-explorer" eyebrow="Interactive" title="Church History Explorer" description="Explore the same history by choosing: a timeline of the periods, the apostles and their successors, all 267 popes, the 21 councils, the saints and beliefs through history." />
+      </div>
+
       <nav aria-label="On this page" className="mt-6">
         <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
           {[["periods", "The twelve periods"], ["continuity", "Apostolic continuity"], ["difficult-chapters", "Difficult chapters"], ["other-traditions", "Other traditions"]].map(([id, label]) => (

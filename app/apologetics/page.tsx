@@ -261,6 +261,9 @@ export default function DefendPage() {
           <div className="@container mt-3">
             <ul className="grid gap-3 @min-[34rem]:grid-cols-2 @min-[52rem]:grid-cols-3">
               <li>
+                <CardLink href="/learn/church-explorer" eyebrow="Learn" title="Church History Explorer" description="The apostles and their successors, all 267 popes, the 21 councils and the saints: explore the history behind the answers." />
+              </li>
+              <li>
                 <CardLink href={CHURCH_HISTORY_HREF} eyebrow="Learn" title="The History of Christ's Church" description="Two thousand years, period by period, with the evidence for apostolic continuity and the difficult chapters told honestly." />
               </li>
               <li>

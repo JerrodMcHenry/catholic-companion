@@ -195,6 +195,9 @@ export default async function BeliefPage({ params }: PageProps<"/apologetics/bel
         )}
         <ul className="mt-8 space-y-3">
           <li>
+            <CardLink href={`/learn/church-explorer/beliefs#${belief.slug}`} eyebrow="Church History Explorer" title="Follow this belief through history" description="Step through these milestones one at a time, with the councils, people and periods behind them." />
+          </li>
+          <li>
             <CardLink href={CHURCH_HISTORY_HREF} eyebrow="Learn" title="The History of Christ's Church" description="The centuries in which these beliefs were handed on, defended and defined." />
           </li>
         </ul>

@@ -49,6 +49,9 @@ export default function BeliefsThroughHistoryPage() {
         <SectionTitle id="more-title">The history behind them</SectionTitle>
         <ul className="space-y-3">
           <li>
+            <CardLink href="/learn/church-explorer/beliefs" eyebrow="Church History Explorer" title="Follow each belief through history" description="Each belief as a path of milestones from Scripture to today, linked to the councils, people and periods behind them." />
+          </li>
+          <li>
             <CardLink href={CHURCH_HISTORY_HREF} eyebrow="Learn" title="The History of Christ's Church" description="Two thousand years, period by period: the councils, the Fathers, the divisions and the reforms." />
           </li>
         </ul>
