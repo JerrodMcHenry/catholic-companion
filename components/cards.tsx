@@ -236,20 +236,23 @@ type GuideCardProps = {
   title: string;
   description?: string;
   icon: React.ReactNode; // Line-icon paths (24×24).
-  links?: { href: string; label: string }[]; // A few direct links to the most-needed topics in this area.
+  links?: { href: string; label: string; strong?: boolean }[]; // A few direct links to the most-needed topics in this area.
   feature?: boolean; // Soft-yellow Spiritual Warfare styling.
-  level?: 2 | 3;
+  level?: 2 | 3 | 4;
+  // Learn (2026-12-14): content sits at the top and the card is only as tall as its content, with tighter padding.
+  // Touch targets stay at least 44px. Other pages keep the original card.
+  compact?: boolean;
 };
 
 // A destination card for the landing pages: an icon, a title and short description that link to the area,
 // and optional quick links below it so the most-needed topics are one step away.
-export function GuideCard({ href, title, description, icon: glyph, links, feature, level = 3 }: GuideCardProps) {
+export function GuideCard({ href, title, description, icon: glyph, links, feature, level = 3, compact = false }: GuideCardProps) {
   const Heading = `h${level}` as const;
   return (
-    <div className={`flex h-full flex-col rounded-2xl border ${feature ? "border-feature-line bg-feature" : "border-line bg-card"}`}>
+    <div className={`flex flex-col rounded-2xl border ${compact ? "" : "h-full"} ${feature ? "border-feature-line bg-feature" : "border-line bg-card"}`}>
       <Link
         href={href}
-        className={`flex flex-1 items-center gap-3 p-4 transition-colors sm:gap-4 ${links?.length ? "rounded-t-2xl" : "rounded-2xl"} ${
+        className={`flex gap-3 transition-colors sm:gap-4 ${compact ? "min-h-11 items-start px-4 py-3" : "flex-1 items-center p-4"} ${links?.length ? "rounded-t-2xl" : "rounded-2xl"} ${
           feature ? "hover:bg-feature-well" : "hover:bg-tint"
         }`}
       >
@@ -264,21 +267,26 @@ export function GuideCard({ href, title, description, icon: glyph, links, featur
           <Heading className="text-lg leading-snug font-semibold text-ink">{title}</Heading>
           {description && <p className="mt-0.5 text-base leading-snug text-ink-soft">{description}</p>}
         </div>
-        <svg {...icon} className={`size-5 shrink-0 ${feature ? "text-feature-ink" : "text-gold-ink"}`}>
+        <svg {...icon} className={`size-5 shrink-0 ${compact ? "mt-0.5" : ""} ${feature ? "text-feature-ink" : "text-gold-ink"}`}>
           <path d="m9 6 6 6-6 6" />
         </svg>
       </Link>
       {links && links.length > 0 && (
-        <ul className={`flex flex-wrap gap-2 border-t px-4 pt-3 pb-4 ${feature ? "border-feature-line" : "border-line"}`}>
+        <ul className={`flex flex-wrap gap-2 border-t px-4 ${compact ? "py-3" : "pt-3 pb-4"} ${feature ? "border-feature-line" : "border-line"}`}>
           {links.map((l) => (
             <li key={l.href}>
               <Link
                 href={l.href}
-                className={`inline-flex min-h-11 items-center rounded-full border bg-page px-3.5 text-base font-medium transition-colors ${
-                  feature ? "border-feature-line text-accent hover:border-accent" : "border-line text-accent hover:border-gold"
+                className={`inline-flex min-h-11 items-center rounded-full border bg-page px-3.5 text-base transition-colors ${
+                  l.strong ? "gap-1.5 border-accent font-semibold text-accent hover:bg-tint" : feature ? "border-feature-line font-medium text-accent hover:border-accent" : "border-line font-medium text-accent hover:border-gold"
                 }`}
               >
                 {l.label}
+                {l.strong && (
+                  <svg {...icon} className="size-4 shrink-0">
+                    <path d="m9 6 6 6-6 6" />
+                  </svg>
+                )}
               </Link>
             </li>
           ))}

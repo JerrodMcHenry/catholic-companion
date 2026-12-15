@@ -3,7 +3,7 @@ import Link from "next/link";
 import { GuideCard, SectionTitle } from "@/components/cards";
 import { quickLink as topic } from "@/components/quick-link";
 import { commonArguments } from "@/content";
-import { eraHref, publishedEras, SH_HREF } from "@/content/salvation-history";
+import { publishedEras, SH_HREF } from "@/content/salvation-history";
 import { BELIEFS_HREF } from "@/content/beliefs";
 import { CHURCH_HISTORY_HREF } from "@/content/church-history";
 import { HOW_WE_GOT_HREF, SCRIPTURE_HREF } from "@/content/scripture";
@@ -49,6 +49,18 @@ function Section({ id, title, intro, children }: { id: string; title: string; in
   );
 }
 
+// A titled group of cards inside a section. Columns follow the text size, as in Start Here.
+function Group({ id, title, columns = 3, children }: { id: string; title: string; columns?: 2 | 3; children: React.ReactNode }) {
+  return (
+    <div role="group" aria-labelledby={`${id}-title`}>
+      <h3 id={`${id}-title`} className="type-h3 mb-3 text-ink">
+        {title}
+      </h3>
+      <ul className={`grid items-start gap-3 @min-[45rem]:grid-cols-2 ${columns === 3 ? "@min-[60rem]:grid-cols-3" : ""}`}>{children}</ul>
+    </div>
+  );
+}
+
 export default function LearnPage() {
   return (
     <div className="mx-auto max-w-5xl">
@@ -62,9 +74,10 @@ export default function LearnPage() {
       <Section id="start" title="Start Here" intro="Wherever you are coming from, begin here.">
         {/* Columns follow the text size (2026-12-12, reflow): 45rem is exactly 768px and up at the standard text size. */}
         <div className="@container">
-        <ul className="grid gap-3 @min-[45rem]:grid-cols-3">
+        <ul className="grid items-start gap-3 @min-[45rem]:grid-cols-3">
           <li>
             <GuideCard
+              compact
               href="/topic/what-do-catholics-believe"
               title="New here? Start here"
               description="Exploring Catholicism for the first time? The Catholic faith in a nutshell, a few minutes' read, with a path to every question."
@@ -74,6 +87,7 @@ export default function LearnPage() {
           </li>
           <li>
             <GuideCard
+              compact
               href="/start"
               title="Journey to Catholicism & OCIA"
               description="Considering becoming Catholic, or preparing in OCIA (the parish preparation for adults)? Practical steps and a companion for your sessions."
@@ -86,6 +100,7 @@ export default function LearnPage() {
           </li>
           <li>
             <GuideCard
+              compact
               href="/learn/foundations"
               title="Catholic Foundations"
               description="Learning step by step: ten short units on what Catholics believe, and how they worship, pray and live. Free, self-paced, no tests."
@@ -97,105 +112,129 @@ export default function LearnPage() {
       </Section>
 
       <Section id="understand" title="Understand the Catholic Faith" intro="What the Church believes, where it comes from, how Catholics worship, and the people who lived it.">
-        <div className="@container">
-        <ul className="grid gap-3 @min-[45rem]:grid-cols-2">
-          <li>
-            <GuideCard
-              href="/category/beliefs"
-              title="What Catholics Believe"
-              description="God, Jesus Christ, the Holy Spirit, the Church, salvation, and eternal life."
-              icon={icons.beliefs}
-              links={[topic("who-is-jesus", "Jesus Christ"), topic("what-is-the-trinity", "The Trinity"), topic("how-are-we-saved", "Salvation"), { href: "/category/church", label: "The Church" }]}
-            />
-          </li>
-          <li>
-            <GuideCard
-              href="/category/bible"
-              title="The Bible & Sacred Tradition"
-              description="How God speaks through Scripture and Tradition, and how to read the Bible."
-              icon={icons.bible}
-              links={[topic("what-is-sacred-tradition", "Sacred Tradition"), topic("catholic-bible-books", "The Catholic Bible"), topic("where-to-start-reading-the-bible", "Where to start reading")]}
-            />
-          </li>
-          <li>
-            {/* NE4A A1: the Salvation History journey. Only published eras are linked (content/salvation-history.ts). */}
-            <GuideCard
-              href={SH_HREF}
-              title="The Story of Salvation"
-              description="The whole story of the Bible, from Creation to the new creation, told era by era."
-              icon={icons.story}
-              links={publishedEras.map((e) => ({ href: eraHref(e), label: e.title }))}
-            />
-          </li>
-          <li>
-            {/* NE4B–NE4C: Sacred Scripture, the books one by one and how the Bible came to us. */}
-            <GuideCard
-              href={SCRIPTURE_HREF}
-              title="Sacred Scripture"
-              description="All 73 books of the Bible introduced one by one, and how the Bible came to us."
-              icon={icons.bible}
-              links={[
-                { href: `${SCRIPTURE_HREF}#old-testament`, label: "The Old Testament" },
-                { href: `${SCRIPTURE_HREF}#new-testament`, label: "The New Testament" },
-                { href: HOW_WE_GOT_HREF, label: "How We Got the Bible" },
-              ]}
-            />
-          </li>
-          <li>
-            <GuideCard
-              href="/category/sacraments"
-              title="The Mass & the Sacraments"
-              description="What the sacraments are, what happens at Mass, and why the Eucharist is the center of Catholic life."
-              icon={icons.mass}
-              links={[
-                topic("what-happens-at-mass", "The Mass, step by step"),
-                { href: "/category/mass", label: "The Mass" },
-                topic("seven-sacraments", "All seven sacraments"),
-                topic("what-is-the-eucharist", "The Eucharist"),
-              ]}
-            />
-          </li>
-          <li>
-            <GuideCard
-              href="/category/mary-and-the-saints"
-              title="Mary, Saints & Martyrs"
-              description="The Blessed Virgin Mary, and lives of faith, courage and holiness throughout history."
-              icon={icons.saints}
-              links={[
-                // Each opens its collection on the category page (ids in content/saints.ts); every collection is linked.
-                { href: "/category/mary-and-the-saints#mary", label: "The Blessed Virgin Mary" },
-                { href: "/category/mary-and-the-saints#young-saints", label: "Young Saints & Martyrs" },
-                { href: "/category/mary-and-the-saints#martyrs", label: "Christian Martyrs" },
-                { href: "/category/mary-and-the-saints#understanding", label: "Understanding the Saints" },
-                { href: "/category/mary-and-the-saints#doctors", label: "Doctors of the Church" },
-                { href: "/category/mary-and-the-saints#modern", label: "Modern Saints" },
-              ]}
-            />
-          </li>
-          <li>
-            {/* NE4D: the chronological history, twelve periods from the apostles to today. */}
-            <GuideCard
-              href={CHURCH_HISTORY_HREF}
-              title="The History of Christ's Church"
-              description="Two thousand years, period by period: the martyrs and Fathers, the councils, East and West, the Reformations and the modern Church."
-              icon={icons.history}
-              links={[
-                { href: `${CHURCH_HISTORY_HREF}#periods`, label: "The twelve periods" },
-                { href: `${CHURCH_HISTORY_HREF}#continuity`, label: "Apostolic continuity" },
-                { href: `${CHURCH_HISTORY_HREF}#difficult-chapters`, label: "Difficult chapters" },
-              ]}
-            />
-          </li>
-          <li>
-            <GuideCard
-              href="/category/history"
-              title="The Early Church & Church History"
-              description="What the first Christians believed, and the councils and turning points since."
-              icon={icons.history}
-              links={[topic("early-church", "The early Church"), topic("who-are-the-church-fathers", "Church Fathers"), topic("council-of-nicaea", "Nicaea")]}
-            />
-          </li>
-        </ul>
+        {/* Learn layout (2026-12-14): related cards are grouped (belief and worship, the Bible, the Church's history), and
+            each card is only as tall as its content. */}
+        <div className="@container space-y-8">
+          <Group id="belief-and-worship" title="Belief and worship">
+            <li>
+              <GuideCard
+                compact
+                level={4}
+                href="/category/beliefs"
+                title="What Catholics Believe"
+                description="God, Jesus Christ, the Holy Spirit, the Church, salvation, and eternal life."
+                icon={icons.beliefs}
+                links={[topic("who-is-jesus", "Jesus Christ"), topic("what-is-the-trinity", "The Trinity"), topic("how-are-we-saved", "Salvation"), { href: "/category/church", label: "The Church" }]}
+              />
+            </li>
+            <li>
+              <GuideCard
+                compact
+                level={4}
+                href="/category/sacraments"
+                title="The Mass & the Sacraments"
+                description="What the sacraments are, what happens at Mass, and why the Eucharist is the center of Catholic life."
+                icon={icons.mass}
+                links={[
+                  topic("what-happens-at-mass", "The Mass, step by step"),
+                  { href: "/category/mass", label: "The Mass" },
+                  topic("seven-sacraments", "All seven sacraments"),
+                  topic("what-is-the-eucharist", "The Eucharist"),
+                ]}
+              />
+            </li>
+            <li>
+              <GuideCard
+                compact
+                level={4}
+                href="/category/mary-and-the-saints"
+                title="Mary, Saints & Martyrs"
+                description="The Blessed Virgin Mary, and lives of faith, courage and holiness throughout history."
+                icon={icons.saints}
+                links={[
+                  // Each opens its collection on the category page (ids in content/saints.ts); every collection is linked.
+                  { href: "/category/mary-and-the-saints#mary", label: "The Blessed Virgin Mary" },
+                  { href: "/category/mary-and-the-saints#young-saints", label: "Young Saints & Martyrs" },
+                  { href: "/category/mary-and-the-saints#martyrs", label: "Christian Martyrs" },
+                  { href: "/category/mary-and-the-saints#understanding", label: "Understanding the Saints" },
+                  { href: "/category/mary-and-the-saints#doctors", label: "Doctors of the Church" },
+                  { href: "/category/mary-and-the-saints#modern", label: "Modern Saints" },
+                ]}
+              />
+            </li>
+          </Group>
+
+          <Group id="the-bible" title="The Bible">
+            <li>
+              {/* NE4B–NE4C: Sacred Scripture, the books one by one and how the Bible came to us. */}
+              <GuideCard
+                compact
+                level={4}
+                href={SCRIPTURE_HREF}
+                title="Sacred Scripture"
+                description="All 73 books of the Bible introduced one by one, and how the Bible came to us."
+                icon={icons.bible}
+                links={[
+                  { href: `${SCRIPTURE_HREF}#old-testament`, label: "The Old Testament" },
+                  { href: `${SCRIPTURE_HREF}#new-testament`, label: "The New Testament" },
+                  { href: HOW_WE_GOT_HREF, label: "How We Got the Bible" },
+                ]}
+              />
+            </li>
+            <li>
+              {/* NE4A A1: the Salvation History journey. Every era is listed on its overview page. */}
+              <GuideCard
+                compact
+                level={4}
+                href={SH_HREF}
+                title="The Story of Salvation"
+                description="The whole story of the Bible, from Creation to the new creation, told era by era."
+                icon={icons.story}
+                links={[{ href: `${SH_HREF}#eras`, label: `Explore all ${publishedEras.length} eras`, strong: true }]}
+              />
+            </li>
+            <li>
+              <GuideCard
+                compact
+                level={4}
+                href="/category/bible"
+                title="The Bible & Sacred Tradition"
+                description="How God speaks through Scripture and Tradition, and how to read the Bible."
+                icon={icons.bible}
+                links={[topic("what-is-sacred-tradition", "Sacred Tradition"), topic("catholic-bible-books", "The Catholic Bible"), topic("where-to-start-reading-the-bible", "Where to start reading")]}
+              />
+            </li>
+          </Group>
+
+          <Group id="church-history" title="The Church's history" columns={2}>
+            <li>
+              {/* NE4D: the chronological history, twelve periods from the apostles to today. */}
+              <GuideCard
+                compact
+                level={4}
+                href={CHURCH_HISTORY_HREF}
+                title="The History of Christ's Church"
+                description="Two thousand years, period by period: the martyrs and Fathers, the councils, East and West, the Reformations and the modern Church."
+                icon={icons.history}
+                links={[
+                  { href: `${CHURCH_HISTORY_HREF}#periods`, label: "The twelve periods" },
+                  { href: `${CHURCH_HISTORY_HREF}#continuity`, label: "Apostolic continuity" },
+                  { href: `${CHURCH_HISTORY_HREF}#difficult-chapters`, label: "Difficult chapters" },
+                ]}
+              />
+            </li>
+            <li>
+              <GuideCard
+                compact
+                level={4}
+                href="/category/history"
+                title="Church Fathers & Historical Topics"
+                description="Single questions from history: what the first Christians believed, the Church Fathers, the councils and turning points."
+                icon={icons.history}
+                links={[topic("early-church", "The early Church"), topic("who-are-the-church-fathers", "Church Fathers"), topic("council-of-nicaea", "Nicaea")]}
+              />
+            </li>
+          </Group>
         </div>
       </Section>
 
@@ -203,6 +242,7 @@ export default function LearnPage() {
       <Section id="questions" title="Questions & Objections" intro="Honest answers for the curious, the skeptical, and those coming from another faith.">
         <div className="space-y-3">
         <GuideCard
+          compact
           href="/apologetics"
           title="Common Questions & Objections"
           description="In Defend the Faith: the objections people most often raise, answered from Scripture, history, reason and Church teaching."
@@ -211,6 +251,7 @@ export default function LearnPage() {
         />
         {/* NE4E: lives in Defend the Faith; reached from here too. */}
         <GuideCard
+          compact
           href={BELIEFS_HREF}
           title="Catholic Beliefs Through History"
           description="In Defend the Faith: where Catholic beliefs and practices come from, from Scripture and the earliest evidence to today."
@@ -225,18 +266,29 @@ export default function LearnPage() {
       </Section>
 
       <Section id="deeper" title="Go Deeper" intro="For study at a university level, with Sunday's Scripture, or in the Church's own sources.">
-        <div className="@container">
-        <ul className="grid gap-3 @min-[45rem]:grid-cols-3">
-          <li>
-            <GuideCard href="/learn/studies" title="Advanced Catholic Studies" description="A structured guide to Catholic philosophy and theology, from college to graduate level, built on primary sources and free scholarship." icon={icons.learn} />
-          </li>
-          <li>
-            <GuideCard href="/bible-study" title="Liturgical Bible Study" description="Study each Sunday's readings during the week." icon={icons.bible} />
-          </li>
-          <li>
-            <GuideCard href="/resources" title="Trusted Catholic Resources" description="Scripture, Church documents, the Church Fathers, books, articles, and videos." icon={icons.studies} />
-          </li>
-        </ul>
+        <div className="@container space-y-3">
+          <GuideCard
+            compact
+            feature
+            href="/learn/studies"
+            title="Advanced Catholic Studies"
+            description="A structured guide to Catholic philosophy and theology, from college to graduate level, built on primary sources and free scholarship."
+            icon={icons.learn}
+            links={[
+              { href: "/learn/studies", label: "Browse all subjects", strong: true },
+              { href: "/learn/studies/introduction", label: "Begin with the introduction" },
+              { href: "/learn/studies/sacred-scripture", label: "Sacred Scripture" },
+              { href: "/learn/studies/church-history-councils", label: "Church history & the councils" },
+            ]}
+          />
+          <ul className="grid items-start gap-3 @min-[45rem]:grid-cols-2">
+            <li>
+              <GuideCard compact href="/bible-study" title="Liturgical Bible Study" description="Study each Sunday's readings during the week." icon={icons.bible} />
+            </li>
+            <li>
+              <GuideCard compact href="/resources" title="Trusted Catholic Resources" description="Scripture, Church documents, the Church Fathers, books, articles, and videos." icon={icons.studies} />
+            </li>
+          </ul>
         </div>
       </Section>
 
