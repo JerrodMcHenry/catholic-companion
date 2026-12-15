@@ -24,8 +24,8 @@ export const books: BookText[] = [
     ],
     genre: [
       "Ephesians reads like a letter wrapped around a sermon or a prayer. Chapters 1–3 are praise, prayer and teaching on God's plan; chapters 4–6 draw out a way of life marked by unity, truthful speech and forgiveness, ending with the image of God's armor (Ephesians 6:10–17).",
-      "Its great themes are grace, the Church as the body and bride of Christ, and unity. One line sums up the first half: “For by grace are ye saved through faith; and that not of yourselves: it is the gift of God” (Ephesians 2:8, King James Version).",
-      "The letter also contains a “household code” (Ephesians 5:21–6:9), a list of duties for wives and husbands, children and parents, slaves and masters, modeled on moral teaching common in the Greco-Roman world. It begins with a call that applies to everyone: “Submitting yourselves one to another in the fear of God” (Ephesians 5:21, King James Version). It asks husbands to love their wives as Christ loved the Church and gave himself up for her, and warns masters that they and their slaves have the same Master in heaven (Ephesians 6:9). It takes for granted the institutions of its time, including slavery, which it does not condemn.",
+      "Its great themes are grace, the Church as the body and bride of Christ, and unity. One line sums up the first half: “For by grace you are saved through faith: and that not of yourselves, for it is the gift of God” (Ephesians 2:8, Douay-Rheims).",
+      "The letter also contains a “household code” (Ephesians 5:21–6:9), a list of duties for wives and husbands, children and parents, slaves and masters, modeled on moral teaching common in the Greco-Roman world. It begins with a call that applies to everyone: “Being subject one to another, in the fear of Christ” (Ephesians 5:21, Douay-Rheims). It asks husbands to love their wives as Christ loved the Church and gave himself up for her, and warns masters that they and their slaves have the same Master in heaven (Ephesians 6:9). It takes for granted the institutions of its time, including slavery, which it does not condemn.",
     ],
     story: [
       "Ephesians stands at the point where the good news, first preached to Jews, has been welcomed by many Gentiles. It sees that moment as the mystery hidden for ages and now made known: God's plan to gather up all things in Christ (Ephesians 1:9–10; 3:5–6).",
@@ -74,7 +74,7 @@ export const books: BookText[] = [
       "He also urges unity, especially between two women, Euodia and Syntyche, who had struggled beside him for the gospel (Philippians 4:2–3), and warns against teachers who insisted that Gentile believers be circumcised (Philippians 3:2–11).",
     ],
     genre: [
-      "Philippians is a warm letter of friendship. Its key word is joy: “Rejoice in the Lord alway: and again I say, Rejoice” (Philippians 4:4, King James Version), written by a man in chains. Other themes are partnership, humility, and pressing on toward the goal.",
+      "Philippians is a warm letter of friendship. Its key word is joy: “Rejoice in the Lord always: again, I say, rejoice” (Philippians 4:4, Douay-Rheims), written by a man in chains. Other themes are partnership, humility, and pressing on toward the goal.",
       "At its heart is a poem about Christ (Philippians 2:6–11): though he was in the form of God, he emptied himself, took the form of a slave, became obedient to death on a cross, and was exalted, so that every knee should bend at his name. Many scholars think it is an early Christian hymn that Paul quotes; others think he composed it.",
     ],
     story: [
@@ -82,7 +82,7 @@ export const books: BookText[] = [
     ],
     catholic: [
       "The Church sings the hymn of Philippians 2 as the mystery of the Incarnation (CCC 461), proclaims it on Palm Sunday, and prays it as the canticle at Evening Prayer on Saturday night, at the start of each Sunday. The Third Sunday of Advent takes its old name, Gaudete, from the opening word of the entrance antiphon drawn from Philippians 4:4. See [the Incarnation](/topic/incarnation).",
-      "Paul's words “For to me to live is Christ, and to die is gain” (Philippians 1:21, King James Version) have consoled the dying and the grieving for centuries. Pope Benedict XVI noted how Paul's hope of being with Christ frees Christians from fear of death.",
+      "Paul's words “For to me, to live is Christ: and to die is gain” (Philippians 1:21, Douay-Rheims) have consoled the dying and the grieving for centuries. Pope Benedict XVI noted how Paul's hope of being with Christ frees Christians from fear of death.",
     ],
     keyPassages: [
       { ref: "Philippians 1:12–26", chapter: 1, why: "Paul in prison weighs life and death and finds Christ in both." },
@@ -115,7 +115,7 @@ export const books: BookText[] = [
       "Someone at Colossae was urging a teaching that the letter calls a “philosophy” (Colossians 2:8): rules about food and festivals, new moons and sabbaths, severe treatment of the body, and some kind of worship of angels or visionary experience (Colossians 2:16–23). Its exact nature is debated. The letter answers that Christ is enough: in him the whole fullness of God dwells bodily, and believers have already been given fullness of life in him.",
     ],
     genre: [
-      "Colossians moves from thanksgiving and teaching about Christ (chapters 1–2) to the new life that follows (chapters 3–4). Its center is a hymn: “Who is the image of the invisible God, the firstborn of every creature” (Colossians 1:15, King James Version), in whom and for whom all things were created and in whom all things hold together (Colossians 1:15–20).",
+      "Colossians moves from thanksgiving and teaching about Christ (chapters 1–2) to the new life that follows (chapters 3–4). Its center is a hymn: “Who is the image of the invisible God, the firstborn of every creature” (Colossians 1:15, Douay-Rheims), in whom and for whom all things were created and in whom all things hold together (Colossians 1:15–20).",
       "Chapter 3 calls believers to put on compassion, kindness, humility and love, for in the new life there is neither Greek nor Jew, slave nor free, but Christ is all (Colossians 3:11). It then gives a short household code (Colossians 3:18–4:1) like that of Ephesians, addressed to wives and husbands, children and fathers, slaves and masters. It assumes the ancient household, including slavery; it tells masters to treat slaves justly and fairly, remembering that they too have a Master in heaven.",
     ],
     story: [
@@ -148,14 +148,14 @@ export const books: BookText[] = [
     ],
     setting: [
       "Acts tells how Paul, Silas and Timothy preached in Thessalonica, the capital of the Roman province of Macedonia, and were soon forced to leave (Acts 17:1–10). Paul, anxious for the new believers, sent Timothy back to them; when Timothy returned with good news, Paul wrote this letter, most likely from Corinth about AD 50–51. An inscription naming Gallio, the governor before whom Paul appeared in Corinth (Acts 18:12), helps to fix this date.",
-      "The believers were mostly Gentiles who had “turned to God from idols” (1 Thessalonians 1:9), and they were suffering hostility from their own neighbors.",
+      "The believers were mostly Gentiles who had “turned to God from idols” (1 Thessalonians 1:9, Douay-Rheims), and they were suffering hostility from their own neighbors.",
     ],
     purpose: [
       "Paul thanks God for their faith, love and hope, recalls his time with them, and encourages them to keep going. He teaches about holiness in sexual life, love for one another and quiet daily work.",
       "Above all he answers a grief: some of their members had died, and they feared these would miss the Lord's coming. Paul assures them that the dead in Christ will rise and that all will be with the Lord, and he writes so that they will not grieve as those who have no hope (1 Thessalonians 4:13–18).",
     ],
     genre: [
-      "A short, affectionate letter: a long thanksgiving (chapters 1–3) followed by teaching and exhortation (chapters 4–5). Faith, love and hope appear together here for the first time in Paul (1 Thessalonians 1:3; 5:8). The letter ends with a string of brief commands, among them “Pray without ceasing” (1 Thessalonians 5:17, King James Version).",
+      "A short, affectionate letter: a long thanksgiving (chapters 1–3) followed by teaching and exhortation (chapters 4–5). Faith, love and hope appear together here for the first time in Paul (1 Thessalonians 1:3; 5:8). The letter ends with a string of brief commands, among them “Pray without ceasing” (1 Thessalonians 5:17, Douay-Rheims).",
       "One hard passage (1 Thessalonians 2:14–16) speaks bitterly of those in Judea who persecuted the churches there, using the words “the Jews”, and says they killed the Lord. Paul, himself a Jew, is writing in the heat of a particular conflict; a few scholars think these lines were added later. They must never be read as blaming the Jewish people as a whole, which the Church firmly rejects (CCC 597; Nostra Aetate 4).",
     ],
     story: [
@@ -239,7 +239,7 @@ export const books: BookText[] = [
       "It tells Timothy how to conduct himself in the household of God, the Church, which it calls the pillar and foundation of the truth (1 Timothy 3:15). It covers prayer for all people, including rulers, because God wills everyone to be saved (1 Timothy 2:1–6); the qualities required of bishops (overseers) and deacons; the care of widows; the honor due to elders; and warnings about the love of money.",
     ],
     genre: [
-      "A letter of instruction from a senior apostle to a younger leader, mixing personal encouragement with church order and moral teaching. It includes short creed-like sayings, such as the hymn to Christ “manifest in the flesh” (1 Timothy 3:16).",
+      "A letter of instruction from a senior apostle to a younger leader, mixing personal encouragement with church order and moral teaching. It includes short creed-like sayings, such as the hymn to Christ “manifested in the flesh” (1 Timothy 3:16, Douay-Rheims).",
       "Some passages are hard for modern readers. 1 Timothy 2:9–15 tells women to learn in silence and not to teach or have authority over men, and 1 Timothy 6:1–2 tells slaves to honor their masters. These reflect the social world of the time and the letter's concern for how the young church was seen by outsiders. The Church reads them in the light of the equal dignity of women and men and of every person (CCC 1934–1935) and condemns enslavement (CCC 2414); they never justify abuse or domination.",
     ],
     story: [
@@ -284,14 +284,14 @@ export const books: BookText[] = [
     ],
     genre: [
       "2 Timothy reads as a farewell testament, a form known in Jewish and Greco-Roman writing, in which a dying teacher hands on his charge. Its most famous lines are Paul's summary of his life: he has fought the good fight, finished the race and kept the faith (2 Timothy 4:7).",
-      "It also contains a central verse on Scripture: “All scripture is given by inspiration of God, and is profitable for doctrine, for reproof, for correction, for instruction in righteousness” (2 Timothy 3:16, King James Version). In context, the Scriptures Timothy knew from childhood were Israel's Scriptures, what Christians call the Old Testament.",
+      "It also contains a central verse on Scripture: “All scripture, inspired of God, is profitable to teach, to reprove, to correct, to instruct in justice” (2 Timothy 3:16, Douay-Rheims). In context, the Scriptures Timothy knew from childhood were Israel's Scriptures, what Christians call the Old Testament.",
     ],
     story: [
       "The letter stands at the end of the apostolic generation and points to the next: what Timothy has heard he must entrust to faithful people who will teach others (2 Timothy 2:2). It is a portrait of the handing on of the faith across generations.",
     ],
     catholic: [
       "The Church reads 2 Timothy 1:6 as a witness to ordination by the laying on of hands (CCC 1590), and 2 Timothy 3:16 among its texts on the inspiration of Scripture (see [the inspiration of Scripture](/topic/inspiration-of-scripture)). Paul's prayer for Onesiphorus, who may have died by then (2 Timothy 1:16–18), has often been read by Catholics as a prayer for the dead; this reading is possible but not certain.",
-      "2 Timothy is read on Sundays of Year C in the autumn, and on the feast of Sts. Timothy and Titus. Its charge to preach the word “in season, out of season” (2 Timothy 4:2) has long been applied to every minister of the gospel.",
+      "2 Timothy is read on Sundays of Year C in the autumn, and on the feast of Sts. Timothy and Titus. Its charge to preach the word “in season, out of season” (2 Timothy 4:2, Douay-Rheims) has long been applied to every minister of the gospel.",
     ],
     keyPassages: [
       { ref: "2 Timothy 1:3–14", chapter: 1, why: "Timothy's faith received from his grandmother and mother, and the gift to be rekindled." },
@@ -321,7 +321,7 @@ export const books: BookText[] = [
       "The letter lists the qualities needed in elders and bishops, warns against teachers who are upsetting whole households, and tells Titus how to guide older and younger men and women and slaves. Its aim is a community whose good life will make the gospel attractive to outsiders. The letter's warning about Cretans (Titus 1:12) quotes a proverb of the time, a stereotype that should not be repeated as a judgment on any people.",
     ],
     genre: [
-      "A short letter of three chapters, much like 1 Timothy in form. Its heart is two compact summaries of the gospel. The first begins: “For the grace of God that bringeth salvation hath appeared to all men” (Titus 2:11, King James Version), teaching us to live soberly and justly while we wait for the appearing of Christ. The second speaks of salvation not by our works but by God's mercy, through the washing of rebirth and renewal by the Holy Spirit (Titus 3:4–7).",
+      "A short letter of three chapters, much like 1 Timothy in form. Its heart is two compact summaries of the gospel. The first begins: “For the grace of God our Saviour hath appeared to all men” (Titus 2:11, Douay-Rheims), teaching us to live soberly and justly while we wait for the appearing of Christ. The second speaks of salvation not by our works but by God's mercy, through the washing of rebirth and renewal by the Holy Spirit (Titus 3:4–7).",
       "Like other household instructions of its time, Titus 2 asks slaves to be submissive and wives to be subject to their husbands. The Church reads such passages in the light of equal dignity (CCC 1934–1935) and its condemnation of enslavement (CCC 2414); they never justify abuse.",
     ],
     story: [
@@ -399,8 +399,8 @@ export const books: BookText[] = [
       "Two passages warn that those who deliberately fall away after enlightenment cannot be renewed to repentance (Hebrews 6:4–6; 10:26–31). The Church has never read them as limits on God's mercy: there is no sin, however serious, that the Church cannot forgive for one who truly repents (CCC 982). They are warnings against hardening one's heart, not a verdict on anyone who returns.",
     ],
     genre: [
-      "Hebrews is a sermon with a letter's ending. It opens majestically: “God, who at sundry times and in divers manners spake in time past unto the fathers by the prophets, Hath in these last days spoken unto us by his Son” (Hebrews 1:1–2, King James Version). It reads Israel's Scriptures closely, especially Psalm 110, Psalm 95, Jeremiah's promise of a new covenant, and the rites of the Day of Atonement.",
-      "Its structure alternates teaching and appeal. Christ is greater than the angels (chapters 1–2) and than Moses (chapter 3); there remains a sabbath rest for God's people (chapter 4); Christ is a high priest in the line of Melchizedek (chapters 5–7); he has entered the true sanctuary with his own blood and offered one sacrifice for all time (chapters 8–10). Chapter 11 is a great roll call of faith, from Abel to the prophets and martyrs; chapter 12 pictures the cloud of witnesses and the heavenly Jerusalem; chapter 13 gives closing instructions. One line sums up its confidence: “Jesus Christ the same yesterday, and to day, and for ever” (Hebrews 13:8, King James Version).",
+      "Hebrews is a sermon with a letter's ending. It opens majestically: “God, who, at sundry times and in divers manners, spoke in times past to the fathers by the prophets, last of all, In these days, hath spoken to us by his Son” (Hebrews 1:1–2, Douay-Rheims). It reads Israel's Scriptures closely, especially Psalm 110, Psalm 95, Jeremiah's promise of a new covenant, and the rites of the Day of Atonement.",
+      "Its structure alternates teaching and appeal. Christ is greater than the angels (chapters 1–2) and than Moses (chapter 3); there remains a sabbath rest for God's people (chapter 4); Christ is a high priest in the line of Melchizedek (chapters 5–7); he has entered the true sanctuary with his own blood and offered one sacrifice for all time (chapters 8–10). Chapter 11 is a great roll call of faith, from Abel to the prophets and martyrs; chapter 12 pictures the cloud of witnesses and the heavenly Jerusalem; chapter 13 gives closing instructions. One line sums up its confidence: “Jesus Christ, yesterday, and today: and the same for ever” (Hebrews 13:8, Douay-Rheims).",
     ],
     story: [
       "No other New Testament book reflects so fully on how Christ fulfills Israel's worship. Hebrews reads the Tabernacle, the priesthood and the sacrifices of the Law as true but partial signs pointing to Christ. See [the Day of Atonement](/learn/salvation-history/sinai#the-day-of-atonement) and [Melchizedek](/learn/salvation-history/abraham-and-the-patriarchs#melchizedek).",
@@ -438,18 +438,18 @@ export const books: BookText[] = [
     short:
       "Practical wisdom for living the faith: endurance in trials, care for the poor, control of the tongue, and a faith that shows itself in deeds.",
     authorship: [
-      "The letter is from “James, a servant of God and of the Lord Jesus Christ” (James 1:1). Tradition identifies him with James, “the Lord's brother” (Galatians 1:19), leader of the church in Jerusalem, who according to the Jewish historian Josephus was put to death about AD 62. Catholic tradition understands “brother” here as a close relative of Jesus, not a son of Mary (see [the perpetual virginity of Mary](/topic/perpetual-virginity)).",
+      "The letter is from “James, the servant of God and of our Lord Jesus Christ” (James 1:1, Douay-Rheims). Tradition identifies him with James, “the Lord's brother” (Galatians 1:19), leader of the church in Jerusalem, who according to the Jewish historian Josephus was put to death about AD 62. Catholic tradition understands “brother” here as a close relative of Jesus, not a son of Mary (see [the perpetual virginity of Mary](/topic/perpetual-virginity)).",
       "Scholars disagree. Some think James of Jerusalem wrote it, pointing to its deeply Jewish character and its many echoes of Jesus' sayings in the Sermon on the Mount. Others think a later writer used his name, because of its fine Greek and because the letter was slow to be accepted: in the fourth century Eusebius still listed it among books disputed by some (Church History 2.23). The Church accepts the letter as inspired whatever the answer.",
     ],
     setting: [
-      "If James wrote it, it dates from before his death about AD 62; if not, from about AD 80–100. It is addressed to “the twelve tribes which are scattered abroad” (James 1:1), probably Jewish Christians outside the land of Israel, or the whole Church understood as God's renewed people living in the world.",
+      "If James wrote it, it dates from before his death about AD 62; if not, from about AD 80–100. It is addressed to “the twelve tribes which are scattered abroad” (James 1:1, Douay-Rheims), probably Jewish Christians outside the land of Israel, or the whole Church understood as God's renewed people living in the world.",
     ],
     purpose: [
       "James wants believers to be whole, not divided: hearers who are also doers of the word, who treat rich and poor alike in the assembly, who control their speech, seek wisdom from above, avoid quarrels, and pray with faith. It speaks with prophetic sharpness to the rich who cheat their workers (James 5:1–6).",
     ],
     genre: [
       "James is more a collection of wisdom teaching than a letter, close in style to Proverbs, Sirach and the sayings of Jesus. It moves from topic to topic in short units. Jesus is named only twice, yet the letter breathes his teaching.",
-      "Its best-known passage concerns faith and works (James 2:14–26): faith without works is dead, as the body without the spirit. “Ye see then how that by works a man is justified, and not by faith only” (James 2:24, King James Version).",
+      "Its best-known passage concerns faith and works (James 2:14–26): faith without works is dead, as the body without the spirit. “Do you see that by works a man is justified, and not by faith only?” (James 2:24, Douay-Rheims).",
     ],
     story: [
       "James gives a window into the Jewish-Christian wing of the early Church, centered in Jerusalem, faithful to Israel's wisdom and law while confessing Jesus as Lord. It reminds the whole Church that the gospel shapes how one treats the poor, the worker and the neighbor.",
@@ -484,21 +484,21 @@ export const books: BookText[] = [
     short:
       "A letter of hope to Christians living as strangers in a hostile society: born anew through Christ's Resurrection, they share his sufferings and his glory.",
     authorship: [
-      "The letter is from “Peter, an apostle of Jesus Christ” (1 Peter 1:1), who calls himself a fellow elder and a witness of Christ's sufferings (1 Peter 5:1). It says it was written “by Silvanus” (1 Peter 5:12), who may have been the secretary or the carrier, and sends greetings from Mark and from the church “at Babylon”, a common early Christian name for Rome. Tradition received it as Peter's from very early times.",
+      "The letter is from “Peter, an apostle of Jesus Christ” (1 Peter 1:1, Douay-Rheims), who calls himself a fellow elder and a witness of Christ's sufferings (1 Peter 5:1). It says it was written “by Silvanus” (1 Peter 5:12), who may have been the secretary or the carrier, and sends greetings from Mark and from the church “at Babylon”, a common early Christian name for Rome. Tradition received it as Peter's from very early times.",
       "Many scholars think it was written after Peter's martyrdom by a disciple or a circle linked with him in Rome, pointing to its polished Greek and its use of the Greek Old Testament. Others hold that Peter wrote it with Silvanus' help. The Church receives the letter as inspired whatever the answer.",
     ],
     setting: [
       "If Peter wrote it, the date is shortly before his death in Rome under Nero, about AD 62–64; otherwise about AD 70–95. It is addressed to believers scattered across five regions of Asia Minor (1 Peter 1:1), most of them Gentiles who had left their former way of life (1 Peter 1:18; 4:3–4). Their suffering seems to come mainly from suspicion, slander and social pressure rather than an organized persecution.",
     ],
     purpose: [
-      "Peter calls his readers “strangers and pilgrims”, exiles in their own towns, and encourages them to stand firm. Their new birth has given them a living hope; their suffering joins them to Christ; and their good conduct can silence slander and even win others over. He urges them to be ready to explain their faith gently: “be ready always to give an answer to every man that asketh you a reason of the hope that is in you with meekness and fear” (1 Peter 3:15, King James Version).",
+      "Peter calls his readers “strangers and pilgrims” (1 Peter 2:11, Douay-Rheims), exiles in their own towns, and encourages them to stand firm. Their new birth has given them a living hope; their suffering joins them to Christ; and their good conduct can silence slander and even win others over. He urges them to be ready to explain their faith gently: “being ready always to satisfy every one that asketh you a reason of that hope which is in you” (1 Peter 3:15, Douay-Rheims).",
     ],
     genre: [
       "A circular letter with the feel of a baptismal homily. It applies to the Church titles that Exodus gave to Israel: a chosen people, a royal priesthood, a holy nation (1 Peter 2:9). Christians read this as a sharing in Israel's calling, not a taking of it away.",
       "It includes a household code (1 Peter 2:13–3:7). It asks slaves to endure even harsh masters as Christ endured unjust suffering, and wives with unbelieving husbands to win them by their conduct; it asks husbands to honor their wives as co-heirs of the grace of life. These words were addressed to people with almost no legal power, in a hostile society. They do not teach that anyone should accept abuse, and they never justify it. The Church teaches the equal dignity of every person (CCC 1934–1935), condemns enslavement (CCC 2414), and recognizes that spouses may need to separate for their safety (CCC 2383). Anyone who is being harmed should seek safety and help.",
     ],
     story: [
-      "1 Peter shows the Church, a generation after Pentecost, learning to live as a minority across the Roman world: neither withdrawing nor conforming, but witnessing through hope and good lives. Its mention of Christ preaching to “the spirits in prison” (1 Peter 3:19) is one source of the Creed's article on his descent to the dead (CCC 632). See [Peter among the apostles](/learn/salvation-history/pentecost-and-the-apostolic-church#peter-among-the-apostles).",
+      "1 Peter shows the Church, a generation after Pentecost, learning to live as a minority across the Roman world: neither withdrawing nor conforming, but witnessing through hope and good lives. Its mention of Christ preaching to “those spirits that were in prison” (1 Peter 3:19, Douay-Rheims) is one source of the Creed's article on his descent to the dead (CCC 632). See [Peter among the apostles](/learn/salvation-history/pentecost-and-the-apostolic-church#peter-among-the-apostles).",
     ],
     catholic: [
       "The Church draws on 1 Peter for the common priesthood of all the baptized, “living stones” built into a spiritual house (CCC 1268, 1546), and for the image of the elders as shepherds under Christ, the chief Shepherd. The letter is read on the Sundays of Easter in Year A, when the Church celebrates the newly baptized, and 1 Peter 2:21–24 is prayed as a canticle at Evening Prayer on Sundays in Lent.",
@@ -533,13 +533,13 @@ export const books: BookText[] = [
     ],
     genre: [
       "2 Peter is written as a testament, a farewell speech by a great figure before his death, a form well known in Jewish writing. It has three short chapters: growth in grace (chapter 1), a warning against false teachers (chapter 2), and the promise of the Lord's day and of new heavens and a new earth (chapter 3).",
-      "It states that prophecy did not come by human will: “holy men of God spake as they were moved by the Holy Ghost” (2 Peter 1:21, King James Version).",
+      "It states that prophecy did not come by human will: “the holy men of God spoke, inspired by the Holy Ghost” (2 Peter 1:21, Douay-Rheims).",
     ],
     story: [
       "2 Peter belongs to the time when the apostles had died and the Church had to live by their handed-on witness. Its answer to the delay of the end still shapes Christian hope: the time of waiting is a time of mercy. See [the time of the Church](/learn/salvation-history/the-fulfillment-of-gods-plan#the-time-of-the-church).",
     ],
     catholic: [
-      "The Catechism quotes 2 Peter's promise that we become “partakers of the divine nature” (2 Peter 1:4) as the purpose of the Incarnation (CCC 460), and its hope of “new heavens and a new earth” in its teaching on the last things (CCC 1043). The letter's account of the Transfiguration is read on that feast, August 6, and its words on patience and new heavens are read in Advent in Year B. See [the inspiration of Scripture](/topic/inspiration-of-scripture).",
+      "The Catechism quotes 2 Peter's promise that we become “partakers of the divine nature” (2 Peter 1:4, Douay-Rheims) as the purpose of the Incarnation (CCC 460), and its hope of “new heavens and a new earth” in its teaching on the last things (CCC 1043). The letter's account of the Transfiguration is read on that feast, August 6, and its words on patience and new heavens are read in Advent in Year B. See [the inspiration of Scripture](/topic/inspiration-of-scripture).",
     ],
     keyPassages: [
       { ref: "2 Peter 1:3–11", chapter: 1, why: "Sharers in the divine nature, growing step by step toward love." },
@@ -564,13 +564,13 @@ export const books: BookText[] = [
       "Its language is very close to the Fourth Gospel: light and darkness, truth, abiding, love, the new commandment. Many scholars think it comes from the same circle of disciples, perhaps from the figure who calls himself “the elder” in 2 and 3 John, written after the Gospel. Who exactly wrote it, and how the Johannine writings are related, are open questions; the letter's inspiration does not depend on them.",
     ],
     setting: [
-      "It is usually dated about AD 90–110, and tradition links John's last years with Ephesus. A painful split had taken place: some members “went out from us” (1 John 2:19) and denied that Jesus Christ had come in the flesh (1 John 4:2–3).",
+      "It is usually dated about AD 90–110, and tradition links John's last years with Ephesus. A painful split had taken place: some members “went out from us” (1 John 2:19, Douay-Rheims) and denied that Jesus Christ had come in the flesh (1 John 4:2–3).",
     ],
     purpose: [
       "The letter is written to steady those who remained, to give them assurance that they have eternal life, and to give tests for telling true faith from false: confessing Jesus as the Christ come in the flesh, keeping God's commandments, and loving one another.",
     ],
     genre: [
-      "More a sermon than a letter, 1 John circles its themes like a spiral. God is light; we must walk in the light and confess our sins, for Christ is our advocate (1 John 1:5–2:2). God is love: “God is love; and he that dwelleth in love dwelleth in God, and God in him” (1 John 4:16, King James Version). Love of God and love of one's brother or sister cannot be separated.",
+      "More a sermon than a letter, 1 John circles its themes like a spiral. God is light; we must walk in the light and confess our sins, for Christ is our advocate (1 John 1:5–2:2). God is love: “God is charity: and he that abideth in charity abideth in God, and God in him” (1 John 4:16, Douay-Rheims). Love of God and love of one's brother or sister cannot be separated.",
       "In the whole Bible the word antichrist appears only in 1 and 2 John, here of the “many antichrists” who deny the Father and the Son (1 John 2:18–22). A sentence about three witnesses in heaven (1 John 5:7–8), found in the King James Version and in older Latin Bibles, is absent from the early Greek manuscripts and is left out of modern Catholic translations.",
     ],
     story: [
@@ -602,7 +602,7 @@ export const books: BookText[] = [
       "The writer calls himself simply “the elder” (2 John 1). Tradition has identified him with John the apostle; early writers such as Papias also spoke of a “John the Elder”, and whether these were one person or two was debated even in antiquity. Most scholars think the three letters of John come from the same author or circle. In the fourth century Eusebius listed 2 and 3 John among the books disputed by some, but the Church received them into the canon.",
     ],
     setting: [
-      "It is usually dated with 1 John, about AD 90–110. It addresses “the elect lady and her children” (2 John 1), most likely a local church and its members, greeted from a sister church (2 John 13).",
+      "It is usually dated with 1 John, about AD 90–110. It addresses “the lady Elect and her children” (2 John 1:1, Douay-Rheims), most likely a local church and its members, greeted from a sister church (2 John 13).",
     ],
     purpose: [
       "The elder repeats the commandment heard from the beginning, that we love one another (2 John 5), and warns against deceivers who do not confess Jesus Christ coming in the flesh (2 John 7). He tells the church not to receive such teachers into the house or greet them (2 John 10–11).",
@@ -643,7 +643,7 @@ export const books: BookText[] = [
       "The elder praises Gaius for welcoming the brothers who went out “for his name's sake” without taking support from the pagans, and asks him to send them on in a manner worthy of God. He criticizes Diotrephes, “who loveth to have the preeminence”, for refusing the elder's letter, turning away the missionaries and expelling those who would welcome them (3 John 9–10). He commends Demetrius, perhaps the bearer of the letter.",
     ],
     genre: [
-      "A private letter of only a few verses, close in form to ordinary letters of the time. It is the only New Testament book that never mentions Jesus or Christ by name, speaking only of “the Name”. Its warmth shows in the line “I have no greater joy than to hear that my children walk in truth” (3 John 1:4, King James Version).",
+      "A private letter of only a few verses, close in form to ordinary letters of the time. It is the only New Testament book that never mentions Jesus or Christ by name, speaking only of “the Name” (3 John 7). Its warmth shows in the line “I have no greater grace than this, to hear that my children walk in truth” (3 John 1:4, Douay-Rheims).",
     ],
     story: [
       "3 John is a small but real window into church life at the end of the apostolic age: hospitality, mission, tension over authority, and the hope of meeting face to face.",
@@ -668,14 +668,14 @@ export const books: BookText[] = [
     short:
       "A brief, urgent letter calling believers to contend for the faith against intruders, drawing on Israel's Scriptures and Jewish tradition, and ending in a great doxology.",
     authorship: [
-      "The writer calls himself “Jude, the servant of Jesus Christ, and brother of James” (Jude 1). This most naturally points to Jude (Judas), one of the relatives of Jesus named in the Gospels (Mark 6:3), the brother of James of Jerusalem. Western tradition has often identified him with the apostle Jude, also called Thaddeus; many scholars distinguish the two.",
+      "The writer calls himself “Jude, the servant of Jesus Christ and brother of James” (Jude 1:1, Douay-Rheims). This most naturally points to Jude (Judas), one of the relatives of Jesus named in the Gospels (Mark 6:3), the brother of James of Jerusalem. Western tradition has often identified him with the apostle Jude, also called Thaddeus; many scholars distinguish the two.",
       "Some scholars accept that the Lord's relative wrote it, perhaps in the 50s or 60s; many others think it was written later in his name, about AD 80–100. Its date cannot be fixed with confidence. It was disputed by some in the early Church, but it was received into the canon, and the Church holds it as inspired whatever the answer.",
     ],
     setting: [
       "The readers are not named. They seem to be Jewish-Christian or mixed communities familiar with Jewish traditions, troubled by intruders who, the letter says, turn God's grace into license and reject authority.",
     ],
     purpose: [
-      "Jude had meant to write about the salvation they share but felt he had to urge them to “earnestly contend for the faith which was once delivered unto the saints” (Jude 1:3, King James Version). He warns them using examples of judgment from Israel's story, then encourages them to build themselves up in faith, pray in the Holy Spirit, keep themselves in God's love, and show mercy to those who waver.",
+      "Jude had meant to write about the salvation they share but felt he had to urge them “to contend earnestly for the faith once delivered to the saints” (Jude 1:3, Douay-Rheims). He warns them using examples of judgment from Israel's story, then encourages them to build themselves up in faith, pray in the Holy Spirit, keep themselves in God's love, and show mercy to those who waver.",
     ],
     genre: [
       "A short letter of 25 verses, with vivid images: clouds without water, autumn trees without fruit, wandering stars. Besides the Old Testament (Cain, Sodom, Balaam, Korah), Jude draws on Jewish writings outside the Bible. Verses 14–15 quote a prophecy of “Enoch, the seventh from Adam” found in 1 Enoch, and verse 9 tells of the archangel Michael disputing with the devil over the body of Moses, which early writers traced to a work about Moses' death.",
@@ -715,7 +715,7 @@ export const books: BookText[] = [
     ],
     purpose: [
       "Revelation was written to give courage and clear sight. It pulls back the curtain on the world, showing that behind the power and glamour of Rome stands the throne of God, and that the Lamb who was slain has already won the victory. It calls its readers to endure, to refuse idolatry, and to remain faithful even unto death.",
-      "It also challenges churches that have grown lukewarm. To Laodicea, the risen Christ says: “Behold, I stand at the door, and knock: if any man hear my voice, and open the door, I will come in to him, and will sup with him, and he with me” (Revelation 3:20, King James Version).",
+      "It also challenges churches that have grown lukewarm. To Laodicea, the risen Christ says: “Behold, I stand at the gate and knock. If any man shall hear my voice and open to me the door, I will come in to him and will sup with him: and he with me” (Revelation 3:20, Douay-Rheims).",
     ],
     genre: [
       "Revelation is an apocalypse, a Jewish and early Christian kind of writing in which hidden heavenly realities are unveiled through symbolic visions, like parts of Daniel and the Jewish book 1 Enoch. It is also a prophecy and a letter. It is saturated with the language of Israel's Scriptures, especially Exodus, Isaiah, Ezekiel, Daniel and Zechariah, though it seldom quotes them directly.",

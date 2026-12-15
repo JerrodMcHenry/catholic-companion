@@ -7,6 +7,7 @@ import { publishedEras, SH_HREF } from "@/content/salvation-history";
 import { BELIEFS_HREF } from "@/content/beliefs";
 import { CHURCH_HISTORY_HREF } from "@/content/church-history";
 import { HOW_WE_GOT_HREF, SCRIPTURE_HREF } from "@/content/scripture";
+import { EXPLORER_HREF, explorerModes } from "@/content/bible-explorer";
 
 // The objection count comes from the data, as on Home, so it cannot go stale (NE4A A1; it read "41" while there were 47).
 const objectionCount = commonArguments.reduce((n, g) => n + g.items.length, 0);
@@ -24,6 +25,12 @@ const icons = {
   start: <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14" />,
   learn: <path d="M2.5 9 12 4.5 21.5 9 12 13.5zM6.5 11v5c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-5M21.5 9v6" />,
   beliefs: <path d="M12 3v18M7 8h10" />,
+  explorer: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="m15.5 8.5-2 5-5 2 2-5z" />
+    </>
+  ),
   saints: (
     <>
       <path d="M8 4.5c1-1 7-1 8 0M7 4.8c-.3.7.2 1.5 1.4 2M17 4.8c.3.7-.2 1.5-1.4 2" />
@@ -165,6 +172,18 @@ export default function LearnPage() {
           </Group>
 
           <Group id="the-bible" title="The Bible">
+            <li className="@min-[45rem]:col-span-2 @min-[60rem]:col-span-3">
+              {/* The Bible Explorer (2026-12-14): the flagship way into Scripture, in five modes. */}
+              <GuideCard
+                feature
+                level={4}
+                href={EXPLORER_HREF}
+                title="Bible Explorer"
+                description="Explore the whole Bible: walk the story of salvation era by era with Christ at its center, browse all 73 books, meet its people, follow God's covenants, and trace beliefs such as the Eucharist from the Old Testament to the New."
+                icon={icons.explorer}
+                links={[...explorerModes.map((m) => ({ href: m.href, label: m.title })), { href: HOW_WE_GOT_HREF, label: "How We Got the Bible" }]}
+              />
+            </li>
             <li>
               {/* NE4B–NE4C: Sacred Scripture, the books one by one and how the Bible came to us. */}
               <GuideCard

@@ -23,3 +23,23 @@ Deviation on record: during DL6B a file deletion was staged with `git rm --cache
 - Work is phase-gated: do only the milestone the owner has approved, and stop for approval at its end.
 - Verify at each implementation checkpoint the owner names, not only at the end; report honestly if a step was combined.
 - Never describe automated checks as qualified, human or ecclesiastical review.
+
+## Scripture translation standard (owner, 2026-12-14)
+
+- **Quote Scripture from the Douay-Rheims Bible (Challoner revision, 1749–1752).** It is the default and only source for
+  reproduced English Scripture. The verified source is the public-domain Project Gutenberg eBook #1581; its SHA-256 is
+  recorded in `scripts/scripture/build-douay-rheims-fixture.mjs`.
+- **Label every quotation with the modern reference first.** Use `(Exodus 12:14, Douay-Rheims)`. Where the
+  Douay-Rheims numbers the verse differently, use `(Psalm 22:1; Psalm 21:2 in the Douay-Rheims)`. This applies to most
+  Psalms, to 1–2 Samuel (1–2 Kings in the Douay-Rheims), to 1–2 Kings (3–4 Kings) and to some verse shifts. Copy the
+  wording exactly, including the old spellings (Melchisedech, Sion). You may shorten a quotation or omit words with "…".
+- **Link to the NABRE (bible.usccb.org) for reading.** Never reproduce NABRE wording or notes, or any other modern
+  copyrighted translation, beyond what its owner permits.
+- **Name the King James or another non-Catholic version only when the page compares translations.** That means
+  comparative apologetics, textual or numbering comparison, or translation history. Always name it there.
+- **Keep paraphrase visibly different from quotation.** Explanations in our own words carry no quotation marks.
+  Church documents, the Fathers and other attributed texts keep the wording of the translation they cite.
+- **Verify before finishing.** Run `npm run check:scripture-quotations`. It verifies every Douay-Rheims label word for
+  word against `scripts/checks/data/douay-rheims.json`. When a new quotation cites a verse the fixture lacks, download
+  pg1581.txt outside the repository and run `node scripts/scripture/build-douay-rheims-fixture.mjs <path>`. The full
+  Bible text is never added to the repository or the app.

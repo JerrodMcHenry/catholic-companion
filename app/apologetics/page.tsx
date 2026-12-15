@@ -280,6 +280,9 @@ export default function DefendPage() {
             <div className="mb-3">
               <CardLink href="/learn/scripture/how-we-got-the-bible" eyebrow="Learn" title="How We Got the Bible" description="Inspiration, the canon, manuscripts and translations." />
             </div>
+            <div className="mb-3">
+              <CardLink href="/learn/bible/connections" eyebrow="Bible Explorer" title="Biblical Connections" description="Follow the Eucharist, the papacy, Mary and more from the Old Testament to the New, with each link marked for what it is." />
+            </div>
             <Chips slugs={foundations.scripture} />
           </div>
           <div id="reason" className="scroll-mt-6">

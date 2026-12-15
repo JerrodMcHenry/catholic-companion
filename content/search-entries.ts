@@ -26,6 +26,7 @@ import { foundationsUnits } from "./learning";
 import { lessonSequence, publishedSubjects, studiesSubjects } from "./studies";
 import { eraHref, eraSearchTerms, eras, overview as shOverview, publishedEras, SH_HREF } from "./salvation-history";
 import { bookHref, books as bibleBooks, groupOf, HOW_WE_GOT_HREF, SCRIPTURE_HREF } from "./scripture";
+import { explorerModes } from "./bible-explorer-modes";
 import { BELIEFS_HREF, beliefHref, beliefs } from "./beliefs";
 import { apologeticsSubjects, subjectHref } from "./apologetics";
 import { CHURCH_HISTORY_HREF, periodHref, periodSearchTerms, periods } from "./church-history";
@@ -385,6 +386,27 @@ export function searchEntries(): SearchEntry[] {
       ["how we got the Bible; history of the Bible; how the Bible was written; how was the Bible formed; who wrote the Bible; who decided what books are in the Bible; canon of Scripture; Bible canon; formation of the canon; Bible manuscripts; Dead Sea Scrolls; Codex Sinaiticus; Codex Vaticanus; textual criticism; Masoretic text; Vulgate; Douay-Rheims; King James Bible; Bible translations history; Orthodox Bible; Ethiopian Bible; Protestant Bible; Luther's Bible", WEIGHT.alias],
     ],
   });
+  // The Bible Explorer: one entry per mode, found by what each mode is for.
+  const explorerAliases: Record<string, string> = {
+    story: "Bible Explorer; interactive Bible; Bible timeline; timeline of the Bible; story of the Bible; overview of the Bible; salvation history timeline",
+    books: "books of the Bible chart; Bible bookshelf; Bible book overview; sections of the Bible",
+    people: "people in the Bible; Bible characters; biblical figures; who's who in the Bible; Bible people",
+    covenants: "covenants in the Bible; biblical covenants; Noahic covenant; Abrahamic covenant; Mosaic covenant; Davidic covenant; new covenant",
+    connections: "Old Testament and New Testament; Old Testament in the New; Old Testament foreshadowing; Bible connections",
+  };
+  for (const m of explorerModes) {
+    entries.push({
+      kind: "category",
+      title: `${m.title} (Bible Explorer)`,
+      href: m.href,
+      label: "Bible Explorer",
+      description: m.short,
+      fields: [
+        [m.title, WEIGHT.keyword],
+        [explorerAliases[m.id], WEIGHT.alias],
+      ],
+    });
+  }
   for (const b of bibleBooks) {
     const names = [b.name, ...(b.alsoCalled ?? []).map((n) => n.replace(/ \(in the [^)]*\)$/, ""))];
     entries.push({

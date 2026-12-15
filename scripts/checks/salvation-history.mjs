@@ -41,34 +41,43 @@ const CORRECTIONS = {
   ],
   "the-fulfillment-of-gods-plan": [[`"augustine-city-of-god-22","spe-salvi",`, `"augustine-city-of-god-22","spe-salvi","chabad-thirteen-principles","mjl-amidah",`]],
 };
+// The Catholic Scripture translation standard (owner, 2026-12-14): the King James quotations replaced with verified
+// Douay-Rheims wording, recorded string by string (docs/evidence/salvation-history-douay-rheims-corrections.json) and
+// applied after the A7 corrections; the snapshots themselves stay as approved.
+const DOUAY_RHEIMS = JSON.parse(read("docs/evidence/salvation-history-douay-rheims-corrections.json")).corrections;
 const corrected = (e) => {
   let s = JSON.stringify(e);
   for (const [from, to] of CORRECTIONS[e.slug] ?? []) { ok(s.split(from).length === 2, `${e.slug}: the correction "${from.slice(0, 40)}…" applies exactly once`); s = s.replace(from, to); }
+  for (const [from, to] of DOUAY_RHEIMS[e.slug] ?? []) {
+    const a = JSON.stringify(from).slice(1, -1), b = JSON.stringify(to).slice(1, -1);
+    ok(s.split(`"${a}"`).length === 2, `${e.slug}: the Douay-Rheims correction "${from.slice(0, 40)}…" applies exactly once`);
+    s = s.replace(`"${a}"`, () => `"${b}"`);
+  }
   return s;
 };
 // The approved A1 eras stay exactly as approved (docs/evidence/salvation-history-a1-snapshot.json, from commit 5e860ff).
 const snap = JSON.parse(read("docs/evidence/salvation-history-a1-snapshot.json"));
-for (const [i, e] of snap.eras.entries()) ok(JSON.stringify(SH.publishedEras[i]) === JSON.stringify(e), `${e.slug}: unchanged since its approval in Batch A1`);
+for (const [i, e] of snap.eras.entries()) ok(JSON.stringify(SH.publishedEras[i]) === corrected(e), `${e.slug}: unchanged since its approval in Batch A1 (except the Douay-Rheims standard)`);
 // The approved A2 eras stay exactly as approved (docs/evidence/salvation-history-a2-snapshot.json, from commit 3b16a2d).
 const snap2 = JSON.parse(read("docs/evidence/salvation-history-a2-snapshot.json"));
 ok(JSON.stringify(snap2.eras.map((e) => e.slug)) === JSON.stringify(["passover-and-the-exodus", "sinai"]), "the A2 snapshot holds eras 3 and 4");
-for (const e of snap2.eras) ok(JSON.stringify(SH.findEra(e.slug)) === JSON.stringify(e), `${e.slug}: unchanged since its approval in Batch A2`);
+for (const e of snap2.eras) ok(JSON.stringify(SH.findEra(e.slug)) === corrected(e), `${e.slug}: unchanged since its approval in Batch A2 (except the Douay-Rheims standard)`);
 // The approved A3 eras stay exactly as approved (docs/evidence/salvation-history-a3-snapshot.json, from commit c49bf4f).
 const snap3 = JSON.parse(read("docs/evidence/salvation-history-a3-snapshot.json"));
 ok(JSON.stringify(snap3.eras.map((e) => e.slug)) === JSON.stringify(["the-promised-land-and-the-judges", "david-and-the-kingdom"]), "the A3 snapshot holds eras 5 and 6");
-for (const e of snap3.eras) ok(JSON.stringify(SH.findEra(e.slug)) === JSON.stringify(e), `${e.slug}: unchanged since its approval in Batch A3`);
+for (const e of snap3.eras) ok(JSON.stringify(SH.findEra(e.slug)) === corrected(e), `${e.slug}: unchanged since its approval in Batch A3 (except the Douay-Rheims standard)`);
 // The approved A4 eras stay exactly as approved (docs/evidence/salvation-history-a4-snapshot.json, from commit 584e015).
 const snap4 = JSON.parse(read("docs/evidence/salvation-history-a4-snapshot.json"));
 ok(JSON.stringify(snap4.eras.map((e) => e.slug)) === JSON.stringify(["the-divided-kingdom-and-the-prophets", "exile-and-restoration"]), "the A4 snapshot holds eras 7 and 8");
-for (const e of snap4.eras) ok(JSON.stringify(SH.findEra(e.slug)) === corrected(e), `${e.slug}: unchanged since its approval in Batch A4 (except the approved A7 source corrections)`);
+for (const e of snap4.eras) ok(JSON.stringify(SH.findEra(e.slug)) === corrected(e), `${e.slug}: unchanged since its approval in Batch A4 (except the approved A7 source corrections and the Douay-Rheims standard)`);
 // The approved A5 eras stay exactly as approved (docs/evidence/salvation-history-a5-snapshot.json, from commit be6f58e).
 const snap5 = JSON.parse(read("docs/evidence/salvation-history-a5-snapshot.json"));
 ok(JSON.stringify(snap5.eras.map((e) => e.slug)) === JSON.stringify(["the-second-temple-world", "jesus-christ-and-the-new-covenant"]), "the A5 snapshot holds eras 9 and 10");
-for (const e of snap5.eras) ok(JSON.stringify(SH.findEra(e.slug)) === corrected(e), `${e.slug}: unchanged since its approval in Batch A5 (except the approved A7 source corrections)`);
+for (const e of snap5.eras) ok(JSON.stringify(SH.findEra(e.slug)) === corrected(e), `${e.slug}: unchanged since its approval in Batch A5 (except the approved A7 source corrections and the Douay-Rheims standard)`);
 // The approved A6 eras stay exactly as approved (docs/evidence/salvation-history-a6-snapshot.json, from commit fb7a358).
 const snap6 = JSON.parse(read("docs/evidence/salvation-history-a6-snapshot.json"));
 ok(JSON.stringify(snap6.eras.map((e) => e.slug)) === JSON.stringify(["pentecost-and-the-apostolic-church", "the-fulfillment-of-gods-plan"]), "the A6 snapshot holds eras 11 and 12");
-for (const e of snap6.eras) ok(JSON.stringify(SH.findEra(e.slug)) === corrected(e), `${e.slug}: unchanged since its approval in Batch A6 (except the approved A7 source corrections)`);
+for (const e of snap6.eras) ok(JSON.stringify(SH.findEra(e.slug)) === corrected(e), `${e.slug}: unchanged since its approval in Batch A6 (except the approved A7 source corrections and the Douay-Rheims standard)`);
 const future = SH.eras.filter((e) => e.status === "future");
 ok(future.length === 0, "A6: with all twelve eras published, no future-era placeholder remains");
 ok(future.every((e) => Object.keys(e).sort().join() === "number,short,slug,status,title"), "future eras carry only a title and one line (no empty pages)");
@@ -131,13 +140,13 @@ const COVENANT_A6 = ["Noah", "Abraham", "Sinai", "David", "A new covenant promis
 ok(JSON.stringify(SH.covenantThread.slice(0, 6).map((c) => c.title)) === JSON.stringify(COVENANT_A6) && SH.covenantThread.length === 7, "covenant thread: the six earlier stops, then one more");
 const last = SH.covenantThread[6];
 ok(last.era === 12 && last.section === "the-new-jerusalem" && JSON.stringify(SH.findEra("the-fulfillment-of-gods-plan").sections.find((s) => s.id === "the-new-jerusalem")).includes("Revelation 21:3"), "covenant thread: the last stop links the new Jerusalem, which quotes Revelation 21:3");
-ok(/does not use the word “covenant”/.test(last.text) && /never been revoked/.test(last.text) && /King James Version/.test(last.text), "covenant thread: the last stop says the verse does not use the word, keeps the non-replacement safeguard and labels its quotation");
+ok(/does not use the word “covenant”/.test(last.text) && /never been revoked/.test(last.text) && /Douay-Rheims\)/.test(last.text), "covenant thread: the last stop says the verse does not use the word, keeps the non-replacement safeguard and labels its quotation");
 ok(JSON.stringify(SH.threads.map((x) => x.id)) === JSON.stringify(["presence", "king-and-messiah"]), "two more threads: God's presence, and the King and the Messiah");
 for (const th of SH.threads) {
   for (const s of th.stops) {
     const era = SH.publishedEras.find((e) => e.number === s.era);
     ok(era?.sections.some((x) => x.id === s.section), `${th.id}: ${s.title} links a published section (${s.era}#${s.section})`);
-    ok(!/“/.test(s.text) || /King James Version/.test(s.text), `${th.id}: ${s.title} labels its quotation`);
+    ok(!/“/.test(s.text) || /Douay-Rheims\)/.test(s.text), `${th.id}: ${s.title} labels its quotation`);
   }
   ok(th.stops.every((s, i) => i === 0 || s.era >= th.stops[i - 1].era), `${th.id}: stops in the order of the story`);
 }
@@ -182,7 +191,7 @@ ok(/not the later Seder/.test(t3) && /Mishnah Pesachim 10:4–5/.test(t3) && /ab
 ok(/remains one of the great feasts of the Jewish people/.test(t3) && /does not make the Jewish celebration a dead letter/.test(t3) && /CCC 121/.test(t3), "era 3: Passover is not presented as obsolete");
 ok(/speculative and find no support in Egyptian records/.test(t3) && /proposed sites are guesses/.test(t3), "era 3: no naturalistic plague theory or speculative crossing site is adopted");
 ok(/do not establish particular events/.test(t3) && /does not show that nothing happened/.test(t3) && /does not require belief in any date/.test(t3) && /Merneptah/.test(t3), "era 3: evidence for the setting is kept apart from evidence for events; no proof or disproof claimed");
-ok(/The Greek word is exodos/.test(t3) && /Christ our passover is sacrificed for us/.test(t3) && /1 Corinthians 10:1–13/.test(t3), "era 3: the explicit New Testament readings (Luke 9:31, 1 Corinthians 5:7 and 10)");
+ok(/The Greek word is exodos/.test(t3) && /Christ our pasch is sacrificed/.test(t3) && /1 Corinthians 10:1–13/.test(t3), "era 3: the explicit New Testament readings (Luke 9:31, 1 Corinthians 5:7 and 10)");
 // Era 4: covenant, law and worship.
 ok(/God loved his people first/.test(t4) && /The Law begins with a gift/.test(t4), "era 4: the covenant begins with God's initiative");
 ok(/Reading the Law as a way to earn God's love misreads it/.test(t4) && /not a claim that Judaism lacks grace, mercy or forgiveness/.test(t4) && /CCC 1964/.test(t4), "era 4: the Law is not presented legalistically, and Judaism is not presented as lacking grace");
@@ -237,7 +246,7 @@ ok(/It is not a prediction of Peter or of the papacy/.test(t7) && /does not by i
 ok(/Not a warrant for hatred/.test(t7) && /Megillah 31a/.test(t7), "era 7: Nahum read alongside Jonah; Jonah in Jewish practice");
 // Era 8 (A4): exile and restoration.
 ok(/nothing here explains anyone's suffering, then or now, as a punishment for their own sins/.test(e8.contentNote) && /not a teaching that every suffering is caused by the sufferer's own sins/.test(t8), "era 8: suffering is not tied to personal sin");
-ok(/house of Israel, and with the house of Judah/.test(t8) && /Jeremiah 31:35–37/.test(t8) && /CCC 121/.test(t8) && /Nostra Aetate 4/.test(t8) && /New does not mean replacement/.test(t8), "era 8: the new covenant addressed to Israel and Judah; God's faithfulness to Israel; no replacement");
+ok(/house of Israel, and with the house of Juda\b/.test(t8) && /Jeremiah 31:35–37/.test(t8) && /CCC 121/.test(t8) && /Nostra Aetate 4/.test(t8) && /New does not mean replacement/.test(t8), "era 8: the new covenant addressed to Israel and Judah; God's faithfulness to Israel; no replacement");
 ok(/\/topic\/mass-as-sacrifice#the-last-supper-and-the-new-covenant/.test(t8) && /CCC 1965/.test(t8), "era 8: the new covenant linked to the Eucharist and the New Law, without repeating the topic");
 ok(/Rashi on Isaiah 53/.test(t8) && /Catholics are asked to respect it/.test(t8) && /CCC 601/.test(t8) && /\/topic\/why-did-jesus-die#the-suffering-servant-in-context/.test(t8), "era 8: Isaiah 53 in four ways; the Jewish reading respected");
 ok(/give no permission to shame, control or harm/.test(t8) && /Ezekiel 16:60–63/.test(t8), "era 8: Ezekiel 16 and 23 framed; no warrant for abuse");
@@ -297,7 +306,7 @@ ok(/Lucius Junius Gallio/.test(t11) && /about AD 51–52/.test(t11) && /do not b
 ok(/Junia is a woman's name/.test(t11) && /Homilies on Romans 31/.test(t11) && /scholars debate it/.test(t11) && /this page does not argue that question/.test(t11), "era 11: women co-workers presented accurately, without settling questions of office");
 ok(/There was no single moment when Christians and Jews parted/.test(t11) && /never been revoked/.test(t11) && /rejected or accursed by God/.test(t11), "era 11: no single parting of the ways; no replacement");
 // Era 12 (A6): the fulfillment of God's plan.
-ok(/This era has no dates/.test(e12.when) && /It is not for you to know the times or the seasons/.test(e12.when) && /CCC 673/.test(t12) && !/\b(in|by|before|after|around|about|until|year) (AD )?\d{3,4}\b/.test(t12.replace("about AD 180", "")), "era 12: no dates or speculative chronology for the end");
+ok(/This era has no dates/.test(e12.when) && /It is not for you to know the times or moments/.test(e12.when) && /CCC 673/.test(t12) && !/\b(in|by|before|after|around|about|until|year) (AD )?\d{3,4}\b/.test(t12.replace("about AD 180", "")), "era 12: no dates or speculative chronology for the end");
 ok(/not a coded timetable of the future/.test(t12) && /Domitian/.test(t12) && /plausible but not certain/.test(t12) && /scholarly readings of the book's first setting, not certainties/.test(t12), "era 12: Revelation in its genre and setting; authorship and date questions acknowledged");
 ok(/does not identify any person, nation, institution or event of any time with the figures of Revelation/.test(t12) && /refused to pronounce on the name of the Antichrist/.test(t12) && /all such predictions have failed/.test(t12), "era 12: no identification of contemporary figures and no Antichrist or date predictions");
 ok(/Resurrection is not reincarnation/.test(t12) && /CCC 1013/.test(t12) && /Daniel 12:2/.test(t12) && /2 Maccabees 7/.test(t12) && /John 5:28–29/.test(t12) && /John 11:25/.test(t12) && /Romans 8:22/.test(t12) && /1 Corinthians 15:20/.test(t12) && /1 Thessalonians 4:13/.test(t12) && /Revelation 21:4/.test(t12), "era 12: the resurrection passages; resurrection is not reincarnation");
@@ -315,14 +324,16 @@ for (const [name, text] of [["era 1", t1], ["era 2", t2], ["era 3", t3], ["era 4
   ok(!/\b(replaced|superseded|rejected by God|Christ-?killers|deicide|perfidious)\b/i.test(text.replace("rejected or accursed by God", "")), `${name}: no replacement or anti-Jewish language`);
   ok(!/\b(proves?|proven|confirms?|verif(y|ies|ied)) (that )?(the Bible|Genesis|Abraham|the patriarchs|the Flood|the Exodus|Moses|the plagues|Sinai|the events|Joshua|the conquest|Jericho|David|Solomon|the Temple|the monarchy|the kingdom|Kings|Elijah|Hezekiah|Isaiah|the exile|Daniel|Cyrus|Ezra|the return|the Maccabees|Hanukkah|Herod|the Septuagint|Jesus|the Gospels|the Incarnation|the virginal conception|the Resurrection|the empty tomb)\b/i.test(text), `${name}: no claim that evidence proves the narrative`);
   ok(!/\byou should\b|\bif you are (being|in)\b/i.test(text), `${name}: no individual pastoral advice`);
-  ok(!/New American Bible|NABRE/.test(text), `${name}: Scripture is quoted only from the King James Version`);
+  ok(!/New American Bible|NABRE/.test(text), `${name}: Scripture is not quoted from the NABRE (it is linked)`);
 }
 ok(/never been revoked/.test(JSON.stringify(SH.overview)) && /Nostra Aetate 4/.test(JSON.stringify(SH.overview)), "overview: the Old Covenant never revoked; Nostra Aetate 4");
 ok(SH.publishedEras.every((e) => e.leads.jewish.length > 0), "every era presents Jewish tradition in its own right");
-// Quotations are King James only: every quoted verse is followed by its KJV label or comes from a Church document.
+// Quotations are from the Douay-Rheims (the Catholic standard, CLAUDE.md), labelled; check:scripture-quotations verifies
+// the wording. No King James quotation remains.
 for (const [name, text] of [["era 1", t1], ["era 2", t2], ["era 3", t3], ["era 4", t4], ["era 5", t5], ["era 6", t6], ["era 7", t7], ["era 8", t8], ["era 9", t9], ["era 10", t10], ["era 11", t11], ["era 12", t12]]) {
-  const kjv = [...text.matchAll(/\(([1-3]? ?[A-Z][a-z]+ \d+:\d+[^)]*), King James Version\)/g)].length;
-  ok(kjv >= 5, `${name}: King James quotations are labelled (found ${kjv})`);
+  const dr = [...text.matchAll(/(?:, Douay-Rheims| in the Douay-Rheims)\)/g)].length;
+  ok(dr >= 5, `${name}: Douay-Rheims quotations are labelled (found ${dr})`);
+  ok(!/, King James Version\)/.test(text), `${name}: no King James quotation`);
 }
 
 // 6. No explanation copied from a topic: no 12-word run shared with any topic paragraph.

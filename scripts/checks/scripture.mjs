@@ -63,9 +63,9 @@ for (const b of SB.books) {
   ok(b.resources.every((r) => resourceIds.has(r)) && new Set(b.resources).size === b.resources.length, `${b.slug}: every resource exists, once (${b.resources.filter((r) => !resourceIds.has(r))})`);
   for (const f of FIELDS) for (const p of b[f]) for (const h of links(p)) ok(linkOk(h), `${b.slug}: the link ${h} resolves`);
   const all = FIELDS.flatMap((f) => b[f]).join(" ");
-  // Quotations are from the King James Version, labelled; never from the NABRE, whose text is linked instead.
+  // Quotations are from the Douay-Rheims, labelled and verified (check:scripture-quotations); never from the NABRE, whose text is linked instead.
   ok(!/New American Bible|NABRE/.test(all), `${b.slug}: no NABRE wording or notes reproduced`);
-  if (b.deutero) ok(!/King James Version/.test(all) || b.deutero === "parts", `${b.slug}: no King James quotation of a book that version does not contain`);
+  ok(!/, King James Version\)|\(KJV\)/.test(all), `${b.slug}: no King James quotation (the Douay-Rheims is the standard)`);
 }
 // The Old Testament in its own right, and the covenant never revoked, where Christian readings are given.
 for (const b of SB.books.filter((x) => x.testament === "old")) ok(b.story.concat(b.catholic).join(" ").length > 200, `${b.slug}: its own place in the story and in Catholic faith`);

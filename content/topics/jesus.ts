@@ -297,7 +297,7 @@ export const jesus: Topic[] = [
         {
           passage: "Exodus 24:3–8",
           url: bible("exodus/24"),
-          note: "The covenant at Sinai is sealed with sacrificial blood, sprinkled on the altar and on the people, who promise to do all that the Lord has said. Jesus' words over the cup at the Last Supper echo the “blood of the covenant” (Mark 14:24).",
+          note: "The covenant at Sinai is sealed with sacrificial blood, sprinkled on the altar and on the people, who promise to do all that the Lord has said. Jesus' words over the cup at the Last Supper echo the blood of the covenant (Mark 14:24).",
         },
         {
           passage: "Leviticus 16",

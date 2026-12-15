@@ -3,6 +3,7 @@ import { BackLink, CardLink, ResourceList, SectionTitle, TopicList } from "@/com
 import { SaveButton } from "@/components/save-button";
 import { resourcesFor, topicsFor } from "@/content";
 import { SH_HREF } from "@/content/salvation-history";
+import { EXPLORER_HREF } from "@/content/bible-explorer";
 import { bookHref, booksIn, groups, HOW_WE_GOT_HREF, overview, scriptureResources } from "@/content/scripture";
 
 export const metadata: Metadata = { title: overview.title, description: overview.short };
@@ -24,6 +25,9 @@ export default function ScripturePage() {
       </div>
 
       <ul className="mt-6 space-y-3">
+        <li>
+          <CardLink href={`${EXPLORER_HREF}/books`} eyebrow="Bible Explorer" title="Explore the books on their shelves" description="Browse all 73 books by section, see each one's place in the story of salvation, and move on to its people, covenants and connections." />
+        </li>
         <li>
           <CardLink href={HOW_WE_GOT_HREF} eyebrow="Guide" title="How We Got the Bible" description="From the spoken word to the written page: inspiration, the canon, the Church Fathers, manuscripts, translations, and why Catholic, Protestant and Orthodox Bibles differ." />
         </li>

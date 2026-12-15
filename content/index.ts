@@ -20,6 +20,7 @@ export type * from "./types";
 import { prayerCollections } from "./prayers";
 import { eraHref, overview as shOverview, publishedEras, SH_HREF } from "./salvation-history";
 import { bookHref, books as bibleBooks, groupOf, HOW_WE_GOT_HREF, overview as scriptureOverview, SCRIPTURE_HREF } from "./scripture";
+import { explorerModes } from "./bible-explorer-modes";
 import { BELIEFS_HREF, beliefHref, beliefs, overview as beliefsOverview } from "./beliefs";
 import { CHURCH_HISTORY_HREF, overview as chOverview, periodHref, periods } from "./church-history";
 export { profileLine, resourceLabel, resourceTypeLabel, statusAbbreviation } from "./types";
@@ -93,6 +94,8 @@ export function savableItems(): Record<string, SavedItem> {
   }
   // NE4B–NE4C: Sacred Scripture, each book's introduction, and How We Got the Bible.
   items["page:scripture"] = { title: "The Books of the Bible", href: SCRIPTURE_HREF, label: "Sacred Scripture", description: scriptureOverview.short };
+  for (const m of explorerModes)
+    items[`page:bible-explorer-${m.id}`] = { title: `${m.title} (Bible Explorer)`, href: m.href, label: "Bible Explorer", description: m.short };
   items["page:how-we-got-the-bible"] = { title: "How We Got the Bible", href: HOW_WE_GOT_HREF, label: "Sacred Scripture", description: "Inspiration, the canon, manuscripts, translations, and why Bibles differ." };
   for (const b of bibleBooks) {
     items[`page:scripture-${b.slug}`] = { title: `${b.name} (The Books of the Bible)`, href: bookHref(b), label: `Sacred Scripture · ${groupOf(b).title}`, description: b.short };

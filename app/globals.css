@@ -169,6 +169,22 @@ summary::-webkit-details-marker {
   }
 }
 
+/* Bible Explorer (components/bible-explorer.tsx): a short fade when the selected item changes, none with reduced motion. */
+@keyframes explorer-fade {
+  from {
+    opacity: 0;
+    transform: translateY(0.25rem);
+  }
+}
+.explorer-fade {
+  animation: explorer-fade 180ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .explorer-fade {
+    animation: none;
+  }
+}
+
 /* Find a Parish map (components/parish-map.tsx). Numbered markers match the numbered list. */
 .parish-marker {
   display: flex;

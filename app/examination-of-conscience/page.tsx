@@ -65,8 +65,8 @@ export default function ExaminationPage() {
         </div>
         <p className="mt-3 max-w-2xl text-ink-soft sm:text-lg">
           Looking at your life honestly, in the light of God&apos;s love, to thank him, to ask his mercy and to prepare
-          for Confession. Begin with his love, not with fear: “If we acknowledge our sins, he is faithful and just and
-          will forgive our sins” (1 John 1:9).
+          for Confession. Begin with his love, not with fear:
+          “If we confess our sins, he is faithful and just, to forgive us our sins” (1 John 1:9, Douay-Rheims).
         </p>
         <nav aria-label="On this page" className="mt-5">
           <ul className="flex flex-wrap gap-2">

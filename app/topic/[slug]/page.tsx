@@ -15,6 +15,7 @@ import { explanationAnchors, slugify, splitExplanation, TOPIC_PAGE_IDS } from "@
 import { EXAMINATION_HREF, examinationTopics } from "@/content/examination";
 import { SH_HREF, eraHref, publishedEras, salvationHistoryTopics, storyTopics } from "@/content/salvation-history";
 import { scriptureTopics } from "@/content/scripture";
+import { EXPLORER_HREF, themeForTopic } from "@/content/bible-explorer";
 import { beliefHref, beliefTopics, findBelief } from "@/content/beliefs";
 import { CHURCH_HISTORY_HREF, findPeriod, historyOverviewTopics, historyTopics, overview as chOverview, periodHref } from "@/content/church-history";
 import { cite, commonArguments, getCategory, getTopic, massNeighbors, massSections, resourcesFor, topics, topicsFor } from "@/content";
@@ -175,6 +176,19 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
         <div className="mt-6">
           <CardLink href={SH_HREF} eyebrow="Salvation History" title="The story of salvation, era by era" description="The whole story of the Bible, from Creation to the new creation, told in twelve eras." />
         </div>
+      )}
+
+      {/* The Bible Explorer: a belief's path through Scripture, or the Explorer itself for questions about the Bible. */}
+      {themeForTopic[topic.slug] ? (
+        <div className="mt-6">
+          <CardLink href={`${EXPLORER_HREF}/connections#${themeForTopic[topic.slug].id}`} eyebrow="Bible Explorer" title={`${themeForTopic[topic.slug].title}: follow it through the Bible`} description="Stop by stop from the Old Testament to the New and the first Christians, each marked as Scripture, typology, interpretation or history." />
+        </div>
+      ) : (
+        (scriptureTopics[topic.slug] || salvationHistoryTopics.includes(topic.slug)) && (
+          <div className="mt-6">
+            <CardLink href={EXPLORER_HREF} eyebrow="Bible Explorer" title="Explore the whole Bible" description="The story of salvation with Christ at its center, all 73 books, biblical people, God's covenants and connections from the Old Testament to the New." />
+          </div>
+        )
       )}
 
       {(scriptureTopics[topic.slug] ?? []).map((c) => (

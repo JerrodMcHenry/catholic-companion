@@ -164,6 +164,7 @@ const paths = [
     icon: icons.learn,
     links: [
       { href: "/learn/foundations", label: "Catholic Foundations" },
+      { href: "/learn/bible", label: "Bible Explorer" },
       { href: "/learn/studies", label: "Advanced Catholic Studies" },
       { href: "/bible-study", label: "Liturgical Bible Study" },
       { href: "/learn/salvation-history", label: "The Story of Salvation" },

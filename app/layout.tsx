@@ -97,9 +97,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="mx-auto mt-5 max-w-2xl space-y-1.5 border-t border-line pt-4 text-sm leading-relaxed text-ink-soft">
             <p className="font-semibold tracking-wider text-ink-soft uppercase">Sources and copyright</p>
             <p>
-              Scripture passages are explained in our own words; Scripture links lead to the New American Bible, Revised Edition on the
-              USCCB website. The verse on the home page is quoted from the Douay-Rheims Bible (Challoner revision), which is in the public
-              domain.
+              Scripture passages are explained in our own words. Direct quotations of Scripture are from the Douay-Rheims Bible
+              (Challoner revision), which is in the public domain, and are labelled; a few passages comparing translations name
+              another version. Scripture links lead to the New American Bible, Revised Edition on the USCCB website.
             </p>
             <p>
               Excerpts from the English translation of the Catechism of the Catholic Church for use in the United States of America

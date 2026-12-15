@@ -20,11 +20,11 @@ export const books: BookText[] = [
     ],
     purpose: [
       "Job is written for anyone who has suffered without being able to see why, and for anyone tempted to explain another person's suffering too quickly. It challenges a belief common in the ancient world and still common today: that the good always prosper and that misfortune proves that the sufferer has sinned.",
-      "Job's three friends defend that belief at length, and Job refuses it, insisting on his innocence and demanding a hearing from God. At the end God says to the friends that “ye have not spoken of me the thing that is right, as my servant Job hath” (Job 42:7, King James Version). The book thus teaches that suffering is not always punishment, and that honest protest addressed to God can be a form of faith.",
+      "Job's three friends defend that belief at length, and Job refuses it, insisting on his innocence and demanding a hearing from God. At the end God says to the friends that “you have not spoken the thing that is right before me, as my servant Job hath” (Job 42:7, Douay-Rheims). The book thus teaches that suffering is not always punishment, and that honest protest addressed to God can be a form of faith.",
     ],
     genre: [
       "Job is a work of wisdom literature, written mostly in poetry inside a prose frame. The prose prologue (chapters 1–2) shows a scene in God's heavenly court, where “the satan”, the accuser, claims that Job serves God only because he is blessed; Job loses his children, his wealth and his health, yet blesses the name of the LORD. Then Job curses the day of his birth (chapter 3), and three rounds of speeches with his friends follow, then Job's final defense, the Elihu speeches, God's speeches from the whirlwind (chapters 38–41) and a prose epilogue in which Job's fortunes are restored.",
-      "God's answer is surprising. He does not explain the wager in heaven, which Job never learns about. Instead he asks, “Where wast thou when I laid the foundations of the earth?” (Job 38:4, King James Version), and leads Job through a tour of creation, from the stars to the wild ox and the monsters of the sea. Job, who has now seen God and not only heard of him, falls silent and repents in dust and ashes (Job 42:1–6). Readers still debate exactly what he repents of, and the ending's restoration does not cancel the losses that came before.",
+      "God's answer is surprising. He does not explain the wager in heaven, which Job never learns about. Instead he asks, “Where wast thou when I laid the foundations of the earth?” (Job 38:4, Douay-Rheims), and leads Job through a tour of creation, from the stars to the wild ox and the monsters of the sea. Job, who has now seen God and not only heard of him, falls silent and repents in dust and ashes (Job 42:1–6). Readers still debate exactly what he repents of, and the ending's restoration does not cancel the losses that came before.",
     ],
     story: [
       "Job does not narrate an event in Israel's history, so it does not belong to any one era of salvation history. It stands beside the Psalms of lament, Lamentations and Ecclesiastes as part of Israel's honest wrestling with God when life does not match the promises. It shows that the covenant relationship has room for complaint and argument, as with Abraham, Moses, Jeremiah and the psalmists.",
@@ -72,7 +72,7 @@ export const books: BookText[] = [
     ],
     story: [
       "The Psalms gather the whole story of Israel into prayer, from creation and the exodus to the Temple, the exile and the hope of return, and some retell that history outright (Psalms 78, 105, 106, 136). The royal psalms keep alive God's promise to David (Psalms 2, 89, 110, 132), and as the kingdom failed they became a source of hope for a coming anointed king.",
-      "The New Testament quotes the Psalms more than almost any other book. Jesus prays them, even on the cross, crying out the opening of Psalm 22, “My God, my God, why hast thou forsaken me?” (Psalm 22:1, King James Version; Mark 15:34), and entrusting his spirit to the Father in the words of Psalm 31 (Luke 23:46). The first Christians read Psalms 2, 16, 110 and 118 as pointing to his resurrection and exaltation. On the Psalter's place in David's story, see [The Psalms](/learn/salvation-history/david-and-the-kingdom#the-psalms).",
+      "The New Testament quotes the Psalms more than almost any other book. Jesus prays them, even on the cross, crying out the opening of Psalm 22, “O God my God, … why hast thou forsaken me?” (Psalm 22:1; Psalm 21:2 in the Douay-Rheims; Mark 15:34), and entrusting his spirit to the Father in the words of Psalm 31 (Luke 23:46). The first Christians read Psalms 2, 16, 110 and 118 as pointing to his resurrection and exaltation. On the Psalter's place in David's story, see [The Psalms](/learn/salvation-history/david-and-the-kingdom#the-psalms).",
     ],
     catholic: [
       "The Church has prayed the Psalms from the beginning. The Catechism says that, prayed and fulfilled in Christ, they are “an essential and permanent element of the prayer of the Church” (CCC 2597), and that the Psalms are the great school of trust in God (CCC 304). They form the backbone of the Liturgy of the Hours, which since the reform after the Second Vatican Council distributes the Psalter over four weeks (CCC 1174–1177), and a psalm is sung at every Mass as the responsorial psalm, the assembly's answer to the first reading; see [The Responsorial Psalm](/topic/mass-responsorial-psalm).",
@@ -101,7 +101,7 @@ export const books: BookText[] = [
     short:
       "Short sayings and longer teachings on living well before God, from speech and work to friendship and family, opened by the call of Lady Wisdom.",
     authorship: [
-      "The book opens with “The proverbs of Solomon” (Proverbs 1:1, King James Version), and Jewish and Christian tradition honored Solomon, famed for wisdom (1 Kings 4:29–34), as its chief author. The book itself names other contributors as well: collections called the words of the wise (22:17; 24:23), proverbs of Solomon copied by the men of King Hezekiah (25:1), the words of Agur (chapter 30) and the teaching that King Lemuel's mother gave him (chapter 31). The Talmud credits Hezekiah and his colleagues with writing Proverbs (Bava Batra 15a).",
+      "The book opens with “The parables of Solomon” (Proverbs 1:1, Douay-Rheims), and Jewish and Christian tradition honored Solomon, famed for wisdom (1 Kings 4:29–34), as its chief author. The book itself names other contributors as well: collections called the words of the wise (22:17; 24:23), proverbs of Solomon copied by the men of King Hezekiah (25:1), the words of Agur (chapter 30) and the teaching that King Lemuel's mother gave him (chapter 31). The Talmud credits Hezekiah and his colleagues with writing Proverbs (Bava Batra 15a).",
       "Most scholars today see Proverbs as an anthology gathered over centuries from royal court schools, families and teachers, with Solomon's name heading it as Israel's patron of wisdom. Some of the sayings may well go back to the monarchy. The Church has not defined who wrote the individual collections.",
     ],
     setting: [
@@ -109,7 +109,7 @@ export const books: BookText[] = [
       "Israel's sages were part of a wider world of wisdom. Egypt and Mesopotamia had their own instruction literature, and most scholars agree that the section beginning at Proverbs 22:17 closely resembles an Egyptian work, the Instruction of Amenemope. Israel took up what was wise wherever it was found and set it under the fear of the LORD.",
     ],
     purpose: [
-      "Proverbs was written to form character, especially of the young: “The fear of the LORD is the beginning of knowledge” (Proverbs 1:7, King James Version). It speaks as a parent to a son, teaching honesty, diligence, self-control, care with words, fairness to the poor, faithfulness in marriage and the danger of violence and easy money.",
+      "Proverbs was written to form character, especially of the young: “The fear of the Lord is the beginning of wisdom” (Proverbs 1:7, Douay-Rheims). It speaks as a parent to a son, teaching honesty, diligence, self-control, care with words, fairness to the poor, faithfulness in marriage and the danger of violence and easy money.",
       "Its sayings are observations, not promises. They describe how life generally works when people live wisely, and other books, especially Job and Ecclesiastes, remind readers that the righteous sometimes suffer and the wicked sometimes prosper. Scripture holds these voices together.",
     ],
     genre: [
@@ -121,7 +121,7 @@ export const books: BookText[] = [
       "Jewish tradition reads Wisdom in Proverbs as the Torah, God's teaching, and the capable woman of chapter 31 is sung in many Jewish homes on Friday evening in honor of the wife and mother.",
     ],
     catholic: [
-      "Christians from the New Testament on read the figure of Wisdom in the light of Christ, “the wisdom of God” (1 Corinthians 1:24), and Proverbs 8:22–31 is read at Mass on Trinity Sunday in Year C. In the fourth century this passage was at the center of the debate with Arius, who used the Greek wording “the Lord created me” to argue that the Son was a creature; the Fathers who defended the Council of Nicaea answered that the passage must be read in a way consistent with the Son's eternal divinity. The Church's tradition has also read the most beautiful texts on wisdom in relation to Mary, honored as Seat of Wisdom (CCC 721).",
+      "Christians from the New Testament on read the figure of Wisdom in the light of Christ, “the wisdom of God” (1 Corinthians 1:24, Douay-Rheims), and Proverbs 8:22–31 is read at Mass on Trinity Sunday in Year C. In the fourth century this passage was at the center of the debate with Arius, who used the Greek wording “the Lord created me” to argue that the Son was a creature; the Fathers who defended the Council of Nicaea answered that the passage must be read in a way consistent with the Son's eternal divinity. The Church's tradition has also read the most beautiful texts on wisdom in relation to Mary, honored as Seat of Wisdom (CCC 721).",
       "The poem on the capable woman is among the readings offered for weddings. Proverbs' practical teaching on prudence, justice, temperance and courage feeds the Church's moral tradition of the virtues; see [Virtue and growing in holiness](/topic/virtues).",
     ],
     keyPassages: [
@@ -152,7 +152,7 @@ export const books: BookText[] = [
       "The book reflects a world of commerce, officials and uncertain fortunes, where hard work can be lost to an heir who never earned it. In the Jewish synagogue Ecclesiastes is read at the feast of Sukkot (Tabernacles), the festival of harvest joy, perhaps as a reminder that joy and mortality belong together. The rabbis debated whether the book belonged in Scripture before affirming that it did (Mishnah Yadayim 3:5).",
     ],
     purpose: [
-      "Qoheleth writes for thoughtful people who have noticed that life does not add up as neatly as the sayings promise. His refrain, “Vanity of vanities, saith the Preacher, vanity of vanities; all is vanity” (Ecclesiastes 1:2, King James Version), uses the Hebrew word hebel, “breath” or “vapor”: things are fleeting and cannot be grasped, not necessarily worthless.",
+      "Qoheleth writes for thoughtful people who have noticed that life does not add up as neatly as the sayings promise. His refrain, “Vanity of vanities, said Ecclesiastes: vanity of vanities, and all is vanity” (Ecclesiastes 1:2, Douay-Rheims), uses the Hebrew word hebel, “breath” or “vapor”: things are fleeting and cannot be grasped, not necessarily worthless.",
       "He does not end in despair. Again and again he counsels receiving food, drink, work and love as gifts from God's hand, in their time, and he closes with the call to fear God and keep his commandments.",
     ],
     genre: [
@@ -187,7 +187,7 @@ export const books: BookText[] = [
     short:
       "Love poems between a woman and a man, read by Jews as the love of God and Israel, and by Christians as Christ's love for the Church and the soul.",
     authorship: [
-      "The book's heading calls it “The song of songs, which is Solomon's” (Song of Solomon 1:1, King James Version), a Hebrew way of saying the finest of songs. Jewish and Christian tradition long ascribed it to Solomon, who is said to have composed over a thousand songs (1 Kings 4:32). The Talmud credits Hezekiah and his colleagues with writing it (Bava Batra 15a).",
+      "The book's heading calls it the Song of Songs, which is Solomon's (Song of Solomon 1:1), a Hebrew way of saying the finest of songs. Jewish and Christian tradition long ascribed it to Solomon, who is said to have composed over a thousand songs (1 Kings 4:32). The Talmud credits Hezekiah and his colleagues with writing it (Bava Batra 15a).",
       "Most scholars today think the heading links the book to Solomon as the king of Israel's golden age rather than naming its poet, and that the poems may come from more than one hand. Solomon appears in the poems mostly as a distant, splendid figure. No one knows who wrote them.",
     ],
     setting: [
@@ -195,7 +195,7 @@ export const books: BookText[] = [
       "Love poetry with similar images is known from ancient Egypt, which suggests that Israel shared in a wider tradition of songs for lovers and weddings.",
     ],
     purpose: [
-      "Read in its plain sense, the Song celebrates the love and longing of a woman and a man, their delight in each other, separation and seeking, and union. The woman speaks more than anyone else, boldly and freely. It affirms that human love and the body are good gifts of the Creator, and it climaxes in the claim that “love is strong as death” (Song of Solomon 8:6, King James Version) and that many waters cannot quench it (8:7).",
+      "Read in its plain sense, the Song celebrates the love and longing of a woman and a man, their delight in each other, separation and seeking, and union. The woman speaks more than anyone else, boldly and freely. It affirms that human love and the body are good gifts of the Creator, and it climaxes in the claim that “love is strong as death” (Song of Solomon 8:6; Canticle of Canticles 8:6 in the Douay-Rheims) and that many waters cannot quench it (8:7).",
       "God is not clearly named in the book, which is one reason the rabbis debated it. Yet it was received as Scripture, and both Jews and Christians have read it on more than one level at once.",
     ],
     genre: [
@@ -335,7 +335,7 @@ export const books: BookText[] = [
     ],
     genre: [
       "Isaiah is a prophetic book of 66 chapters, mostly poetry: oracles of judgment and salvation, oracles against foreign nations (13–23), an apocalyptic-style vision of the world's judgment and renewal (24–27), and narratives about Isaiah and King Hezekiah (36–39) that parallel 2 Kings 18–20. Chapters 40–55 are among the most lyrical in the Bible.",
-      "Its great themes are God's holiness (“Holy, holy, holy, is the LORD of hosts”, Isaiah 6:3, King James Version), justice for the oppressed, the faithful remnant, a coming king of David's line, the servant of the LORD, the comfort of Zion and the hope of new heavens and a new earth.",
+      "Its great themes are God's holiness, “Holy, holy, holy, the Lord God of hosts” (Isaiah 6:3, Douay-Rheims), justice for the oppressed, the faithful remnant, a coming king of David's line, the servant of the LORD, the comfort of Zion and the hope of new heavens and a new earth.",
     ],
     story: [
       "Isaiah spans two eras of salvation history: the divided kingdom under Assyria and the exile and return. Two passages have been read very differently by Jews and Christians, and both readings deserve respect. In Isaiah 7:14 the prophet gives King Ahaz the sign of a child called Immanuel, “God with us”. In its first setting the sign points to a child of Isaiah's own day; the Hebrew word means a young woman and does not by itself say whether she is a virgin, and Jewish interpreters such as Rashi have read it of a child born then. The Greek translation made by Jews before Christ rendered it “virgin”, and Matthew, quoting the Greek, sees the sign fulfilled in Jesus' conception (Matthew 1:22–23). See [Immanuel and the child of David](/learn/salvation-history/the-divided-kingdom-and-the-prophets#immanuel).",
@@ -384,7 +384,7 @@ export const books: BookText[] = [
     ],
     genre: [
       "Jeremiah is a prophetic book that mixes poetry and prose. Broadly, chapters 1–25 contain oracles against Judah and Jerusalem; chapters 26–45 contain stories of Jeremiah's life and the so-called Book of Consolation (30–33); chapters 46–51 are oracles against the nations; and chapter 52 is a historical appendix. The arrangement is not strictly chronological.",
-      "Its themes include God's call even before birth (“Before I formed thee in the belly I knew thee”, Jeremiah 1:5, King James Version), true and false prophecy, the heart as the place of sin and of renewal, symbolic actions such as the ruined loincloth, the potter's clay and the yoke, the grief of God and his prophet over the people, and hope beyond catastrophe.",
+      "Its themes include God's call even before birth, “Before I formed thee in the bowels of thy mother, I knew thee” (Jeremiah 1:5, Douay-Rheims), true and false prophecy, the heart as the place of sin and of renewal, symbolic actions such as the ruined loincloth, the potter's clay and the yoke, the grief of God and his prophet over the people, and hope beyond catastrophe.",
     ],
     story: [
       "Jeremiah stands at one of the great turning points of salvation history, the end of the kingdom of Judah and the beginning of the exile. In its darkest hours he buys a field as a sign that life will return to the land (Jeremiah 32), and he announces a new covenant with the house of Israel and the house of Judah, in which God will write his law on their hearts and forgive their sin (Jeremiah 31:31–34); see [A new covenant](/learn/salvation-history/exile-and-restoration#a-new-covenant).",
@@ -432,7 +432,7 @@ export const books: BookText[] = [
     ],
     genre: [
       "The book is five poems. The first four are acrostics, each stanza beginning with the next letter of the Hebrew alphabet; chapter 3 triples the pattern, three verses for each letter. The fifth poem has twenty-two verses, the number of letters, but is not an acrostic; it is a communal prayer. Many poems use the rhythm of the funeral dirge, and Jerusalem is pictured as a widow weeping in the night.",
-      "At the center of the book is its turn toward hope: “It is of the LORD's mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness” (Lamentations 3:22–23, King James Version). The book ends without a resolution, asking God to restore his people unless he has utterly rejected them.",
+      "At the center of the book is its turn toward hope: “The mercies of the Lord that we are not consumed: because his commiserations have not failed. … They are new every morning, great is thy faithfulness” (Lamentations 3:22–23, Douay-Rheims). The book ends without a resolution, asking God to restore his people unless he has utterly rejected them.",
     ],
     story: [
       "Lamentations belongs to the exile, the moment when the land, the king and the Temple were lost and the promises seemed to fail; see [Lamentations and the songs of exile](/learn/salvation-history/exile-and-restoration#lamentations). It does not say that every person who suffered deserved it. The Catechism describes the exile as the apparent failure of the promises that was in fact a sign of God's mysterious faithfulness and the beginning of a promised restoration (CCC 710).",

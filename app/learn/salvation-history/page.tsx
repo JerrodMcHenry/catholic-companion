@@ -52,6 +52,9 @@ export default function SalvationHistoryPage() {
           <p key={p}>{p}</p>
         ))}
       </div>
+      <div className="mt-6">
+        <CardLink href="/learn/bible" eyebrow="Bible Explorer" title="See the story as a timeline" description="All twelve eras on one line, with Christ at the center: choose an era to see its people, books, covenants and readings at a glance." />
+      </div>
 
       <section aria-labelledby="eras-title" id="eras" className="mt-10 scroll-mt-6">
         <SectionTitle id="eras-title">The twelve eras</SectionTitle>

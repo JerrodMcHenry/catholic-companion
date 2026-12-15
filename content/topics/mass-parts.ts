@@ -799,7 +799,7 @@ export const massParts: Topic[] = [
         {
           passage: "Matthew 26:26–28",
           url: bible("matthew/26"),
-          note: "At the Passover meal Jesus takes bread, blesses, breaks and gives it as his body, and gives the cup as his blood of the covenant, shed for many. Matthew alone adds that it is shed “for the remission of sins” (King James wording).",
+          note: "At the Passover meal Jesus takes bread, blesses, breaks and gives it as his body, and gives the cup as his blood of the covenant, shed for many. Matthew alone adds that it is shed “unto remission of sins” (Matthew 26:28, Douay-Rheims).",
         },
         {
           passage: "Mark 14:22–24",
