@@ -7,6 +7,8 @@
 // #eucharist-and-mass-m-9), so it can be shared, bookmarked and reached by Back.
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { ArtCaption, ArtImage } from "@/components/art-image";
+import type { Artwork } from "@/content/art-types";
 import {
   arrowKeys,
   BackToChooser,
@@ -129,6 +131,7 @@ const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCa
 // Story of the Church: twelve periods on one line, from Pentecost to today.
 
 export type PeriodView = {
+  art?: Artwork;
   number: number;
   id: string;
   title: string;
@@ -203,6 +206,14 @@ export function ChurchStoryExplorer({ periods }: { periods: PeriodView[] }) {
         <PanelTitle eyebrow={`Period ${p.number} of 12 · ${p.dates}`} glyph={p.glyph}>
           {p.title}
         </PanelTitle>
+        {p.art && (
+          <figure className="float-right mt-3 mb-2 ml-4 w-28 @min-[44rem]:w-44">
+            <div className="overflow-hidden rounded-xl border border-line">
+              <ArtImage art={p.art} sizes="11rem" className="aspect-[4/5] object-cover" />
+            </div>
+            <ArtCaption art={p.art} caption="none" className="text-[0.75rem]" />
+          </figure>
+        )}
         <p className="mt-3 text-lg leading-relaxed text-ink">{p.short}</p>
         <Block title="What happened" glyph="scroll">
           <p>{p.happened}</p>
@@ -212,7 +223,7 @@ export function ChurchStoryExplorer({ periods }: { periods: PeriodView[] }) {
             <p>{p.matters}</p>
           </Block>
         )}
-        <div className="mt-5 grid gap-3 @min-[44rem]:grid-cols-2">
+        <div className="clear-both mt-5 grid gap-3 @min-[44rem]:grid-cols-2">
           <Part glyph="people" title="Important people">
             <ChipLinks items={p.people} />
           </Part>

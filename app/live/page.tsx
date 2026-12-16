@@ -3,6 +3,7 @@ import { GuideCard, SectionTitle } from "@/components/cards";
 import { CrisisNotice } from "@/components/crisis-notice";
 import { quickLink as topic } from "@/components/quick-link";
 import { lifeGroups } from "@/content";
+import { ArtHeader } from "@/components/artwork";
 
 export const metadata: Metadata = {
   title: "Live the Catholic Faith",
@@ -51,11 +52,13 @@ const MENU: [string, string][] = [["seasons", "Every season of life"], ["warfare
 export default function LivePage() {
   return (
     <div className="mx-auto max-w-5xl">
-      <h1 className="type-h1 text-ink">Live the Faith</h1>
-      <p className="mt-3 max-w-2xl text-ink-soft sm:text-lg">
-        Put your faith into practice and grow closer to Jesus Christ in every season of life: at home, at work, in your
-        parish, and in times of joy and of sorrow.
-      </p>
+      <ArtHeader at={["page", "live"]}>
+        <h1 className="type-h1 text-ink">Live the Faith</h1>
+        <p className="mt-3 max-w-2xl text-ink-soft sm:text-lg">
+          Put your faith into practice and grow closer to Jesus Christ in every season of life: at home, at work, in your
+          parish, and in times of joy and of sorrow.
+        </p>
+      </ArtHeader>
       <nav aria-label="On this page" className="mt-5">
         <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
           {MENU.map(([id, label]) => (
@@ -209,7 +212,7 @@ export default function LivePage() {
               title="New and Returning Catholics"
               description="After you're received, or if you have been away: Sunday Mass, Confession, prayer, and the Church year."
               icon={icons.path}
-              links={[topic("after-becoming-catholic", "After becoming Catholic"), topic("returning-to-the-church", "Coming back to the Church")]}
+              links={[topic("after-becoming-catholic", "After becoming Catholic"), { href: "/start#after-ocia", label: "Life after OCIA" }, topic("returning-to-the-church", "Coming back to the Church")]}
             />
           </li>
         </ul>

@@ -51,6 +51,11 @@ export default function PrivacyPage() {
           <strong>Examination of Conscience.</strong> Nothing you read or select on that page is stored or sent.
         </li>
         <li>
+          <strong>The OCIA Companion.</strong> The background you choose there (for example, whether you have been baptized) only
+          changes what the page shows: it is not stored, sent or added to the page address. The milestone you select appears in the
+          page address (for example <code>#period-catechumenate</code>), like any link within a page, so that it can be shared.
+        </li>
+        <li>
           <strong>Today&rsquo;s date.</strong> Daily content follows your device&rsquo;s date; nothing about it is stored or
           sent.
         </li>

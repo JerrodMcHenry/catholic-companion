@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { SaveButton } from "@/components/save-button";
 import { saveRow, saveRowMain } from "@/components/save-row";
-import { mediaLine, mediaReviewLabel, profileLine, resourceLabel, resourceTypeLabel, type Resource, type Topic } from "@/content/types";
+import { mediaLine, mediaReviewLabel, profileLine, resourceLabel, type Resource, type Topic } from "@/content/types";
 
 const card =
   "flex min-h-14 items-center gap-3 rounded-xl border border-line bg-card px-4 py-3 transition-colors hover:border-gold hover:bg-tint sm:gap-4 sm:px-5";
@@ -99,37 +99,49 @@ export function ResourceList({ resources }: { resources: Resource[] }) {
 // Watch & Learn: videos and audio, with who presents them, where they are published, how long they run,
 // and how much of their content has been reviewed. Links go to the original recording; nothing is embedded.
 // compact: inside a narrow panel (the homepage answers), the decorative play icon is hidden on phones to give the text room.
-export function MediaList({ resources, compact = false }: { resources: Resource[]; compact?: boolean }) {
+/** A recording, recognizable at a glance (2026-12-15): a drawn tile in the proportions of a video still, with the kind
+ *  (video or audio) and its length shown once; then who presents it and for whom, the title, an optional note, how
+ *  deep it goes and how much of it has been reviewed. Publisher thumbnails are not copied or loaded from other sites
+ *  (their reuse is not documented, and loading them would send readers' requests elsewhere), so the tile is drawn here
+ *  and never stands for a particular recording. The link opens the publisher's own page; nothing is embedded. */
+export function MediaCard({ resource: r, note = true, compact = false }: { resource: Resource; note?: boolean; compact?: boolean }) {
+  const audio = r.type === "podcast";
+  const kind = audio ? "Audio" : "Video";
+  const byline = [r.presenter, r.source !== r.presenter && r.source].filter(Boolean).join(" · ");
   return (
-    <ul className="space-y-3">
+    <a href={r.url} target="_blank" rel="noopener noreferrer" className="group flex h-full items-start gap-3 rounded-xl border border-line bg-card p-3 transition-colors hover:border-gold hover:bg-tint sm:gap-4">
+      <span
+        aria-hidden="true"
+        className={`relative grid aspect-video shrink-0 place-items-center overflow-hidden rounded-lg border border-line bg-gradient-to-br from-well to-tint text-accent ${compact ? "w-24" : "w-28 sm:w-40"}`}
+      >
+        <span className={`grid place-items-center rounded-full bg-accent text-on-accent shadow-sm transition-transform group-hover:scale-105 motion-reduce:transition-none ${compact ? "size-8" : "size-9 sm:size-11"}`}>
+          <svg {...icon} strokeWidth={1.8} className={compact ? "size-4" : "size-4 sm:size-5"}>
+            {audio ? <path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H5a1 1 0 0 1-1-1zm16 0h-3v5h2a1 1 0 0 0 1-1z" /> : <path d="m9 7 9 5-9 5z" fill="currentColor" />}
+          </svg>
+        </span>
+        <span className="absolute top-1.5 left-1.5 rounded bg-card/90 px-1.5 text-[0.6875rem] font-semibold tracking-wide text-gold-ink uppercase">{kind}</span>
+        {r.duration && <span className="absolute right-1.5 bottom-1.5 rounded bg-ink/80 px-1.5 text-[0.75rem] font-semibold text-page">{r.duration}</span>}
+      </span>
+      <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+        <span className="sr-only">{[kind, r.duration].filter(Boolean).join(", ")}: </span>
+        {byline && <span className="block text-[0.8125rem] font-semibold tracking-wide text-gold-ink uppercase">{byline}</span>}
+        <span className="mt-0.5 block leading-snug font-semibold text-ink group-hover:text-accent group-hover:underline">{r.title}</span>
+        {note && r.note && !compact && <span className="mt-1 block text-base leading-snug text-ink-soft">{r.note}</span>}
+        {mediaLine(r) && <span className="mt-1 block text-[0.9375rem] leading-snug text-ink-soft">{mediaLine(r)}</span>}
+        <span className="sr-only"> (opens in a new tab)</span>
+      </span>
+    </a>
+  );
+}
+
+export function MediaList({ resources, compact = false, grid = false }: { resources: Resource[]; compact?: boolean; grid?: boolean }) {
+  return (
+    <ul className={grid ? "grid gap-3 md:grid-cols-2" : "space-y-3"}>
       {resources.map((r) => (
-        <li key={r.id} className={saveRow}>
-          <a href={r.url} target="_blank" rel="noopener noreferrer" className={`${card} ${saveRowMain}`}>
-            <span className={`${compact ? "hidden sm:flex" : "flex"} size-10 shrink-0 items-center justify-center rounded-lg bg-well text-accent`}>
-              <svg {...icon} strokeWidth={1.7} className="size-6">
-                {r.type === "podcast" ? (
-                  <path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1zm16 0h-3v6h2a1 1 0 0 0 1-1z" />
-                ) : (
-                  <>
-                    <circle cx="12" cy="12" r="9" />
-                    <path d="m10 8.5 5.5 3.5-5.5 3.5z" />
-                  </>
-                )}
-              </svg>
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="mb-1 block text-[0.8125rem] font-semibold tracking-wide text-gold-ink uppercase">
-                {[resourceTypeLabel[r.type], r.presenter, r.source !== r.presenter && r.source, r.duration].filter(Boolean).join(" · ")}
-              </span>
-              <span className="block font-medium text-ink">{r.title}</span>
-              {r.note && <span className="mt-0.5 block text-base leading-snug text-ink-soft">{r.note}</span>}
-              {mediaLine(r) && <span className="mt-1.5 block text-base text-ink-soft">{mediaLine(r)}</span>}
-              <span className="sr-only">(opens in a new tab)</span>
-            </span>
-            <svg {...icon} className="size-5 shrink-0 text-gold-ink">
-              <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
-            </svg>
-          </a>
+        <li key={r.id} data-media-kind={r.type === "podcast" ? "Audio" : "Video"} className="flex min-w-0 items-stretch gap-2">
+          <div className="min-w-0 flex-1">
+            <MediaCard resource={r} compact={compact} note={!grid} />
+          </div>
           <SaveButton kind="resource" id={r.id} title={r.title} compact />
         </li>
       ))}

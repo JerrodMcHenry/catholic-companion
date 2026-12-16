@@ -183,6 +183,38 @@ See `docs/find-a-parish-plan.md` (Part A). None of these has been done.
 - [ ] Maintenance: decide whether to apply the lockfile-only `typescript-eslint` 8.74.0 update (development-only advisory).
 - [ ] Phase 8: decide whether the search page's 7.5-second readiness on 3G needs work.
 
+## 5e. The OCIA Companion (added 2026-12-15)
+
+`/start`, `content/ocia-companion.ts`, `components/ocia-journey.tsx`; guarded by `npm run check:ocia`. Automated checks
+confirm structure, links and wording only: they do not establish theological accuracy, pastoral suitability or usability.
+
+- [ ] **Ritual verification (open limitation):** the current approved U.S. ritual book, the *Order of Christian Initiation
+  of Adults*, was not available and has not been consulted, and usccb.org was not fetched. The milestone names, the rites
+  listed for each, the statement that the catechumenate has four periods with the celebration of the sacraments as the
+  step between the third and fourth, the Rite of Welcoming and the Call to Continuing Conversion ("according to
+  catechetical guides"), the optional Rite of Sending, the penitential rite for baptized candidates and the minor
+  exorcisms all follow the app's existing OCIA pages and the Catechism. None is verified against the ritual text.
+- [ ] **OCIA director or catechist:** the five milestones and their taglines; the baptismal-background selector and what
+  it shows for each background; "Which sacraments will I receive?", including baptized Catholics who have already
+  received First Communion and Orthodox and other Eastern Christians (CCEO canon 35); the fifteen practical questions.
+- [ ] **Canonist (2026-12-15 wording):** for baptized candidates and baptized Catholics, Confirmation is described as
+  received only if not already validly received (CCC 1304: given only once) and First Communion only if the Eucharist
+  has not been received; Orthodox and other Eastern Christians as usually received by a profession of faith alone and
+  normally belonging to the corresponding Eastern Catholic Church (CCEO canon 35). Checked against the Catechism and the
+  app's existing pages (`already-baptized`, `who-can-receive-communion`), not against the ritual book or the National
+  Statutes, which were not consulted for this wording.
+- [ ] **Priest or canonist:** Communion during OCIA and the limited exceptions (canon 844); Confession by background
+  (no Confession before Baptism; baptized candidates prepared before reception); cohabitation and previous marriage
+  answers (both send the person to the parish).
+- [ ] **Pastoral and clinical:** "When You Are Struggling Spiritually", "Worth remembering" and "Telling struggles
+  apart": that psychological symptoms are not presented as evidence of demonic activity, that treatment is never
+  discouraged, that the minor exorcisms and Scrutinies are distinguished from solemn exorcism, and that the tone is hope
+  rather than fear.
+- [ ] **Recordings:** the seven OCIA recordings added on 2026-12-15 (`content/resources-ocia-media.ts`) are
+  "supplementary" until someone watches them.
+- [ ] **Usability:** sessions on a phone and a desktop with someone who has never attended Mass, a current OCIA
+  participant, a Protestant considering the Church, and someone newly received.
+
 ## 6. Personal usability testing
 
 - [ ] The homepage on a phone: opening message, search, the eight question cards (open, close with ×, Escape, or tapping the card again), and the three Explore the Faith cards.

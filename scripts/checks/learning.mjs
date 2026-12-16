@@ -59,10 +59,10 @@ if (built) {
   // Foundations course), then the beliefs. /explore is a compatibility alias that renders the same page, so its old
   // anchors (#start, #understand, #questions, #deeper) still land on their sections.
   const d = page("/learn");
-  const order = ["Start Here", "New here? Start here", "Journey to Catholicism &amp; OCIA", "Catholic Foundations", "Understand the Catholic Faith", "What Catholics Believe", "Questions &amp; Objections", "Go Deeper"].map((t) => d.indexOf(`>${t}<`));
+  const order = ["Start Here", "New here? Start here", "The OCIA Companion", "Catholic Foundations", "Understand the Catholic Faith", "What Catholics Believe", "Questions &amp; Objections", "Go Deeper"].map((t) => d.indexOf(`>${t}<`));
   ok(order.every((i) => i > 0) && order.every((x, i) => i === 0 || order[i - 1] < x), `Learn: the sections and starting points in order (${order})`);
   const cardHref = (title) => d.match(new RegExp(`href="([^"]+)"[^>]*>(?:(?!</a>)[\\s\\S])*?>${title.replace(/[?]/g, "\\$&")}<`))?.[1];
-  const starts = ["New here? Start here", "Journey to Catholicism &amp; OCIA", "Catholic Foundations"].map(cardHref);
+  const starts = ["New here? Start here", "The OCIA Companion", "Catholic Foundations"].map(cardHref);
   ok(JSON.stringify(starts) === JSON.stringify(["/topic/what-do-catholics-believe", "/start", "/learn/foundations"]), `Learn: the three starting points lead to different places: ${starts}`);
   ok(!/>Educational Paths</.test(d) && !/>Discover the Faith</.test(d), "Learn: the old names are gone");
   for (const h of ["/start#ocia", "/learn/foundations", "/learn/studies", "/bible-study", "/resources", "/apologetics", "/category/becoming-catholic", "/category/sacraments", "/category/mass"]) ok(d.includes(`href="${h}"`) && resolves(h), `Learn links ${h}`);
@@ -103,7 +103,10 @@ for (const [q, href] of [
   ["Advanced Catholic Studies", "/learn/studies"],
   ["educational paths", "/learn"],
   ["Journey to Catholicism", "/start"],
-  ["OCIA companion", "/start#ocia"], // NE1: the companion itself on /start (the top of /start before)
+  ["OCIA companion", "/start"], // 2026-12-15: the whole of /start is the OCIA Companion (NE1: /start#ocia)
+  ["OCIA sessions", "/start#ocia"],
+  ["scrutinies", "/start#growth-scrutinies"],
+  ["minor exorcisms", "/start#growth-minor-exorcisms"],
   ["Learn the Faith", "/learn"],
   ["Discover the Faith", "/learn"], // the old name of the Learn destination
   ["how to become Catholic", "/topic/how-to-become-catholic"],

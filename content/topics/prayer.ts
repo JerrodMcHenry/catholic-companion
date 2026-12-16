@@ -37,7 +37,7 @@ export const prayerTopics: Topic[] = [
       ],
       documents: ["compendium-ccc"],
     },
-    resources: ["therese-story-of-a-soul", "teresa-way-of-perfection", "benedict-rule", "video-barron-on-prayer", "video-cc-prayer", "video-schmitz-liturgy-of-hours"],
+    resources: ["therese-story-of-a-soul", "teresa-way-of-perfection", "benedict-rule", "video-barron-on-prayer", "video-cc-prayer", "video-schmitz-liturgy-of-hours", "vid-schmitz-tips-for-praying", "vid-schmitz-4-keys-prayer"],
     related: ["how-to-pray", "our-father", "basic-catholic-prayers", "praying-directly-to-god", "thanking-god-for-blessings", "unanswered-prayer"],
   },
   {

@@ -264,6 +264,9 @@ export type Tradition = {
   name: string;
   group: "christian" | "religion" | "worldview";
   parent?: string; // Denominations point to "protestantism".
+  /** How the tradition is described where its group alone would mislead (2026-12-15): its own self-identification
+   *  first, then the point of difference, in neutral words. Shown in place of "Christian" on Compare Beliefs. */
+  classification?: { label: string; note: string };
   keywords?: string[]; // Other names people search for: "Muslim", "Watchtower".
   // Everything below is optional: a tradition gets a page only once it has an overview.
   overview?: string[];

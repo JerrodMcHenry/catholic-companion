@@ -9,6 +9,7 @@ import { historyMediaFor } from "@/content/resources-history-media";
 import { getTopic, resourcesFor, topicsFor } from "@/content";
 import { BELIEFS_HREF } from "@/content/beliefs";
 import { CHURCH_HISTORY_HREF, findPeriod, kindLabel, periodHref, periods } from "@/content/church-history";
+import { ArtPlate } from "@/components/artwork";
 
 export const dynamicParams = false;
 
@@ -46,6 +47,7 @@ export default async function PeriodPage({ params }: PageProps<"/learn/church-hi
       </p>
       <h1 className="type-h1 mt-1 text-ink">{period.title}</h1>
       <Paragraphs items={period.intro} className="mt-4 space-y-3 sm:text-lg" />
+      <ArtPlate at={["period", period.slug]} className="mt-6" />
 
       <nav aria-label="On this page" className="mt-6 rounded-2xl border border-line bg-card px-5 py-4">
         <p className="font-semibold text-ink">On this page</p>

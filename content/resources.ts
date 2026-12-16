@@ -3,6 +3,8 @@ import { studyResources } from "./resources-studies";
 import { scriptureLibrary } from "./resources-scripture";
 import { historyLibrary } from "./resources-history";
 import { historyMedia } from "./resources-history-media";
+import { saintsMedia } from "./resources-saints-media";
+import { ociaMedia } from "./resources-ocia-media";
 
 // The shared resource registry. Every URL here was opened and checked by hand.
 // Advanced Catholic Studies resources live in their own file (resources-studies.ts) and are merged in at the end.
@@ -9659,4 +9661,4 @@ const general: Resource[] = [
   { id: "video-ascension-guadalupe", type: "video", title: "What People Forget About Our Lady of Guadalupe", source: "Ascension Presents", url: "https://www.youtube.com/watch?v=8_UFq1AFoBM", duration: "9 min", note: "The apparition to St. Juan Diego and the image on his tilma.", review: "supplementary", verified: "2026-12-14" },
 ];
 
-export const resources: Resource[] = [...general, ...studyResources, ...scriptureLibrary, ...historyLibrary, ...historyMedia];
+export const resources: Resource[] = [...general, ...studyResources, ...scriptureLibrary, ...historyLibrary, ...historyMedia, ...saintsMedia, ...ociaMedia];

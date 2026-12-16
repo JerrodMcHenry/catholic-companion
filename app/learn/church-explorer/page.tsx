@@ -18,6 +18,7 @@ import {
 } from "@/content/church-explorer";
 import { resourcesFor } from "@/content";
 import { kindLabel, periodHref } from "@/content/church-history";
+import { artFor } from "@/content/art";
 
 export const metadata: Metadata = {
   title: "Church History Explorer: Story of the Church",
@@ -41,6 +42,7 @@ export default function ChurchStoryPage() {
       happened: plain(p.intro[0]),
       matters: p.intro[1] ? plain(p.intro[1]) : undefined,
       glyph: periodGlyphs[p.number - 1],
+      art: artFor("period", p.slug),
       href: periodHref(p),
       people: peopleInPeriod(p.number).map((x) => ({ href: links.person(x.id), label: x.name.replace(/ \(.*\)$/, "") })),
       popes: notable.slice(0, 8).map((x) => ({ href: links.pope(x.n), label: x.name })),

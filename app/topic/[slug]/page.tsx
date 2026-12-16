@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CrisisNotice } from "@/components/crisis-notice";
 import { BackLink, CardLink, PdfGuide, MediaList, ResourceList, SectionTitle, TopicList } from "@/components/cards";
+import { ArtHeader } from "@/components/artwork";
 import { CaseMap, DebateSections, Fathers } from "@/components/debate";
 import { CopyShare } from "@/components/copy-share";
 import { SaveButton } from "@/components/save-button";
@@ -97,7 +98,8 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
         <BackLink {...back} />
         <SaveButton kind="topic" id={topic.slug} title={topic.question} />
       </div>
-      <h1 className="type-h1 mt-4 text-ink">
+      <ArtHeader at={["topic", topic.slug]} className="mt-4">
+      <h1 className="type-h1 text-ink">
         {topic.question}
       </h1>
       {alsoKnownAs.length > 0 && (
@@ -120,6 +122,7 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
           </a>
         )}
       </section>
+      </ArtHeader>
 
       {/* Defend the Faith (2026-12-15): on a topic that answers objections, the key Scripture with the short answer, a way
           to copy or share it, and a map of how the case is built: each part of the evidence, with its size, one tap

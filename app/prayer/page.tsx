@@ -4,6 +4,7 @@ import { Chips } from "@/components/topic-lists";
 import Link from "next/link";
 import { collectionLabel, getPrayerCollection, prayerHref } from "@/content/prayers";
 import { novenas } from "@/content/devotions";
+import { ArtHeader } from "@/components/artwork";
 
 export const metadata: Metadata = {
   title: "Pray",
@@ -51,15 +52,17 @@ export default function PrayPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-10">
       <header>
-        <h1 className="type-h1 text-ink">Pray</h1>
-        <p className="mt-3 max-w-2xl text-ink-soft sm:text-lg">
-          Prayer is a conversation with God, who always takes the first step. Choose prayers for every part of the day and
-          the treasured prayers of the Church. Take what helps you; there is nothing to complete or keep track of.
-        </p>
-        <p className="mt-3 max-w-2xl text-ink-soft">
-          For today&apos;s readings, saint and prayers, open{" "}
-          <Link href="/today" className="font-medium text-accent underline">Today</Link>.
-        </p>
+        <ArtHeader at={["page", "pray"]}>
+          <h1 className="type-h1 text-ink">Pray</h1>
+          <p className="mt-3 max-w-2xl text-ink-soft sm:text-lg">
+            Prayer is a conversation with God, who always takes the first step. Choose prayers for every part of the day and
+            the treasured prayers of the Church. Take what helps you; there is nothing to complete or keep track of.
+          </p>
+          <p className="mt-3 max-w-2xl text-ink-soft">
+            For today&apos;s readings, saint and prayers, open{" "}
+            <Link href="/today" className="font-medium text-accent underline">Today</Link>.
+          </p>
+        </ArtHeader>
         <nav aria-label="On this page" className="mt-5">
           <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
             {MENU.map(([id, label]) => (
@@ -137,7 +140,7 @@ export default function PrayPage() {
 
       <section id="understand" aria-labelledby="g-understand" className="scroll-mt-6">
         <SectionTitle id="g-understand">Learn about prayer</SectionTitle>
-        <Chips slugs={["what-is-prayer", "how-to-pray", "basic-catholic-prayers", "our-father", "hail-mary", "sign-of-the-cross", "the-rosary"]} more={[{ href: "/category/prayer", label: "All about prayer" }]} />
+        <Chips slugs={["what-is-prayer", "how-to-pray", "basic-catholic-prayers", "our-father", "hail-mary", "sign-of-the-cross", "the-rosary"]} more={[{ href: "/category/prayer", label: "All about prayer" }, { href: "/start#daily-life", label: "A simple daily rhythm for beginners" }]} />
       </section>
     </div>
   );

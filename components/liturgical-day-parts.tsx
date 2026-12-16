@@ -74,7 +74,7 @@ export function ReadingsNote() {
   );
 }
 
-export function Readings({ date, celebrationId, masses, provisional, note = true }: { date: string; celebrationId: string; masses: Mass[]; provisional: boolean; note?: boolean }) {
+export function Readings({ date, celebrationId, masses, provisional, note = true, primary = false }: { date: string; celebrationId: string; masses: Mass[]; provisional: boolean; note?: boolean; primary?: boolean }) {
   const ownPages = masses.some((m) => massReadingsUrl(date, celebrationId, m.label) !== readingsUrl(date));
   return (
     <div className="space-y-3">
@@ -105,7 +105,8 @@ export function Readings({ date, celebrationId, masses, provisional, note = true
       </ul>
       {!ownPages && (
         <p>
-          <a href={readingsUrl(date)} {...ext} className="inline-flex min-h-11 items-center font-medium text-accent underline">
+          {/* primary (Today, 2026-12-15): the day's first action, as a button. */}
+          <a href={readingsUrl(date)} {...ext} className={primary ? "inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-5 font-semibold text-on-accent transition-colors hover:bg-accent-strong" : "inline-flex min-h-11 items-center font-medium text-accent underline"}>
             Read the day&apos;s readings on the USCCB site<NewTab />
           </a>
           {provisional && <span className="block text-base text-ink-soft">The USCCB usually publishes a date&apos;s readings page closer to the time; it may not exist yet.</span>}

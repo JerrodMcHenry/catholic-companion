@@ -58,6 +58,12 @@ const support = [
     ),
   },
   {
+    href: "/start#growth",
+    title: "New to the faith",
+    description: "In OCIA or newly received: temptation, doubt, dryness and perseverance, for people becoming Catholic.",
+    icon: <path d="M12 3v18M7 8h10" />,
+  },
+  {
     href: "/spiritual-journeys",
     title: "Spiritual journeys",
     description: "Walk through the Church's seasons with God, a short step each day.",

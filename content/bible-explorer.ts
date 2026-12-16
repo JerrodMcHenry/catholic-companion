@@ -18,6 +18,7 @@ import { covenantNote, covenantThread, eraHref, overview, plainText, publishedEr
 
 export { EXPLORER_HREF, explorerModes, HOW_WE_GOT_QUESTION, type ModeId } from "./bible-explorer-modes";
 import { EXPLORER_HREF } from "./bible-explorer-modes";
+import { artFor } from "./art";
 
 // ---------------------------------------------------------------------------------------------------------------
 // Passages as links. "Psalm 110:4" → the USCCB chapter page, from the book list (names and USCCB ids already checked).
@@ -804,6 +805,7 @@ export const eraViews = () =>
     when: e.when,
     intro: plainText(e.intro[0]),
     href: eraHref(e),
+    art: artFor("era", e.slug),
     mark: eraMarks[e.number],
     people: e.people.slice(0, 8).map((p) => ({ name: p.name, href: `${EXPLORER_HREF}/people#${personIdOf(e.number, p.name)}` })),
     peopleCount: e.people.length,

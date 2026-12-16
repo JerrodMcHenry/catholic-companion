@@ -10,6 +10,7 @@ import { commonArguments, getTopic, getTradition, hasPage, topicsFor } from "@/c
 import { apologeticsSubjects, findSubject, foundationsUnit, studiesLesson } from "@/content/apologetics";
 import { beliefHref, findBelief } from "@/content/beliefs";
 import { journeyHref, journeysOfSubject } from "@/content/faith-journeys";
+import { ArtHeader } from "@/components/artwork";
 
 // What Do You Want to Defend? (2026-12-14): one subject at a time, so nobody scrolls past unrelated objections. The
 // objections people raise, the short answers with their key Scripture and early witnesses, how other traditions see
@@ -49,9 +50,11 @@ export default async function SubjectPage({ params }: PageProps<"/apologetics/su
         <BackLink href="/apologetics#subjects" label="Defend the Faith" />
         <SaveButton kind="page" id={`defend-${s.slug}`} title={`${s.title} (Defend the Faith)`} />
       </div>
-      <p className="mt-4 text-[0.8125rem] font-semibold tracking-wide text-gold-ink uppercase">Defend the Faith</p>
-      <h1 className="type-h1 mt-1 text-ink">{s.title}</h1>
-      <p className="mt-3 text-lg leading-relaxed text-ink-soft">{s.short}</p>
+      <ArtHeader at={["subject", s.slug]} className="mt-4" priority={false}>
+        <p className="text-[0.8125rem] font-semibold tracking-wide text-gold-ink uppercase">Defend the Faith</p>
+        <h1 className="type-h1 mt-1 text-ink">{s.title}</h1>
+        <p className="mt-3 text-lg leading-relaxed text-ink-soft">{s.short}</p>
+      </ArtHeader>
       <nav aria-label="On this page" className="mt-4">
         <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
           {menu.map(([id, label]) => (

@@ -53,7 +53,7 @@ ok(homeOrder.every((n, i) => n > 0 && (i === 0 || n > homeOrder[i - 1])), `homep
 ok(/1 John 4:19/.test(home) && /home-search/.test(home) && /find-a-parish/.test(home), "homepage: verse, search and Find a Parish kept");
 
 // Privacy: nothing stored, no permission requested.
-for (const f of ["components/today.tsx", "components/today-card.tsx", "app/today/page.tsx"]) {
+for (const f of ["components/today.tsx", "components/today-card.tsx", "app/today/page.tsx", "components/today-views.tsx", "lib/today-views.ts"]) {
   const t = readFileSync(`${R}/${f}`, "utf8");
   ok(!/localStorage|sessionStorage|indexedDB|document\.cookie|geolocation|Notification|navigator\.permissions/.test(t), `${f} stores data or asks for a permission`);
 }
@@ -145,7 +145,7 @@ ok(dates === 2556 && leap === 1, `expected 2,556 dates with one 29 February, fou
 const missing = saintOfTheDay(null, "2032-01-01", cfg);
 ok(missing.kind === "reflection" && !missing.calendar, "missing calendar data: a labelled saint for reflection");
 const todayTsx = readFileSync(`${R}/components/today.tsx`, "utf8");
-ok(/Saint for reflection/.test(todayTsx) && /Not today\\u2019s liturgical celebration/.test(todayTsx), "the reflection saint is labelled as not today's celebration");
+ok(/"Saint for Reflection"/.test(todayTsx) && /Not today\\u2019s liturgical celebration/.test(todayTsx), "the reflection saint is labelled as not today's celebration");
 ok(/Optional memorial today/.test(todayTsx) && /Celebrated today/.test(todayTsx), "official and optional celebrations are labelled");
 // F3C order: celebration, Scripture, prayer (morning, through the day, evening), Rosary, saint, season, Sunday, Live the Faith.
 const order = ['<TodayHeader', 'id="readings"', 'id="morning"', 'id="walking"', 'id="evening"', 'id="rosary"', "<TodaySaint", 'id="season"', 'id="study"', 'id="live"'].map((s) => todayPage.indexOf(s));
@@ -161,6 +161,25 @@ ok(!/TodaySaint|saint/i.test(readFileSync(`${R}/components/today-card.tsx`, "utf
 ok(entries.filter((e) => e.href.startsWith("/saint")).length === 0, "no saint-of-the-day route or per-date search entries");
 for (const [q, href] of [["saint of the day", "/today"], ["today's saint", "/today"]]) ok(search(index, q).slice(0, 3).some((r) => r.entry.href === href), `search "${q}" should reach ${href}`);
 console.log(`Saint of the Day across ${dates} dates: ${Object.entries(counts).map(([k, v]) => `${k} ${v}`).join(", ")}`);
+
+// Views (2026-12-15): eight views, one at a time, each at its section anchor from before; the Overview first.
+const V = await import(`${R}/lib/today-views.ts`);
+ok(JSON.stringify(V.TODAY_VIEWS.map((v) => v.label)) === JSON.stringify(["Overview", "Scripture", "Prayer", "Rosary", "Saints", "Season", "Sunday", "Live"]), "views: the eight views in order");
+for (const id of ["readings", "pray", "morning", "walking", "evening", "rosary", "saint", "season", "study", "live", "growing", "overview"]) ok(V.VIEW_OF[id], `views: the anchor #${id} opens a view`);
+const css = readFileSync(`${R}/app/globals.css`, "utf8");
+for (const v of V.TODAY_VIEWS) {
+  ok(todayPage.includes(`data-view="${v.id}"`) || todayPage.includes(`view="${v.id}"`), `views: ${v.id} is on the page`);
+  ok(css.includes(`html[data-tv="${v.id}"] [data-view="${v.id}"]`), `views: ${v.id} can be shown`);
+}
+ok(/html\[data-tv\] \[data-view\]/.test(css) && /html:not\(\[data-tv\]\) \.today-js/.test(css), "views: without script every view shows and the script-only controls hide");
+ok(/TODAY_BOOT/.test(todayPage) && todayPage.indexOf("TODAY_BOOT }}") < todayPage.indexOf('data-view="overview"'), "views: the view is chosen before the page is drawn");
+ok(!/streak|completed|progress|score/i.test(readFileSync(`${R}/components/today-views.tsx`, "utf8")), "views: no streaks, scores or progress");
+const built = `${R}/out/today.html`;
+if (existsSync(built)) {
+  const h = readFileSync(built, "utf8");
+  ok(h.indexOf('d.dataset.tv=') > 0 && h.indexOf('d.dataset.tv=') < h.indexOf('data-view="overview"'), "views: the built page sets the view before the views");
+  for (const id of ["overview", "growing", "readings", "pray", "morning", "walking", "evening", "rosary", "saint", "season", "study", "live"]) ok(h.includes(`id="${id}"`), `views: #${id} is in the built page`);
+}
 
 console.log(problems.length ? problems.join("\n") : "Daily Catholic Companion checks passed");
 console.log(`${checks - problems.length}/${checks} Daily Catholic Companion checks passed`);

@@ -9,6 +9,7 @@ import { beliefPath, beliefs, claimLabel, councils, links, yearOf } from "@/cont
 import { findSubject, subjectHref } from "@/content/apologetics";
 import { traditions } from "@/content/traditions";
 import { journeyStages, journeys, type JourneyStageId } from "@/content/faith-journeys";
+import { artFor } from "@/content/art";
 
 export const metadata: Metadata = {
   title: "Connected Faith Journeys",
@@ -148,6 +149,7 @@ function view(): JourneyView[] {
       }));
     const nextJourney = journeys[(ji + 1) % journeys.length];
     return {
+      art: artFor("journey", j.id),
       id: j.id,
       title: j.title,
       question: topic(j.teaching[0]).question,

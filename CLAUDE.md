@@ -24,6 +24,18 @@ Deviation on record: during DL6B a file deletion was staged with `git rm --cache
 - Verify at each implementation checkpoint the owner names, not only at the end; report honestly if a step was combined.
 - Never describe automated checks as qualified, human or ecclesiastical review.
 
+## Product principle: people discovering the faith (owner, 2026-12-15)
+
+Catholic Companion prioritizes people discovering Catholicism, participating in OCIA and newly entering the Church.
+Design new experiences around their spiritual, intellectual, liturgical and practical needs while preserving the full
+depth and functionality available to practicing Catholics and advanced learners. The application complements parish
+formation, priests, sponsors and the sacramental life of the Church. It does not replace them. Our purpose is not merely
+to teach Catholicism but to help people discover God's love, encounter Jesus Christ and grow in holiness throughout
+their lives.
+
+The OCIA Companion (`/start`, `content/ocia-companion.ts`) is the home of this principle. Its route and every earlier
+anchor stay stable; `npm run check:ocia` guards them.
+
 ## Scripture translation standard (owner, 2026-12-14)
 
 - **Quote Scripture from the Douay-Rheims Bible (Challoner revision, 1749–1752).** It is the default and only source for

@@ -251,3 +251,27 @@ summary::-webkit-details-marker {
 .measure :where(p, li, dd, blockquote) {
   max-width: 70ch;
 }
+
+/* Daily Catholic Companion views (components/today-views.tsx). <html data-tv> names the view and data-tp the time of
+   prayer; both are set by script before the page is drawn. Without script neither exists: everything shows, in order,
+   and the controls that need script (.today-js) are hidden. */
+html[data-tv] [data-view],
+html[data-tp] [data-period] {
+  display: none;
+}
+html[data-tv="overview"] [data-view="overview"],
+html[data-tv="readings"] [data-view="readings"],
+html[data-tv="pray"] [data-view="pray"],
+html[data-tv="rosary"] [data-view="rosary"],
+html[data-tv="saint"] [data-view="saint"],
+html[data-tv="season"] [data-view="season"],
+html[data-tv="study"] [data-view="study"],
+html[data-tv="live"] [data-view="live"],
+html[data-tp="morning"] [data-period="morning"],
+html[data-tp="walking"] [data-period="walking"],
+html[data-tp="evening"] [data-period="evening"] {
+  display: block;
+}
+html:not([data-tv]) .today-js {
+  display: none;
+}

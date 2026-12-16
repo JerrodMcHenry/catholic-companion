@@ -110,7 +110,7 @@ export const sacraments: Topic[] = [
       ],
       documents: ["canon-law-sacraments"],
     },
-    resources: ["video-cc-baptism", "didache", "ca-baptism-symbol-broussard", "video-broussard-baptism-saves", "justin-first-apology", "video-broussard-immersion", "vid-what-does-baptism-do"],
+    resources: ["video-cc-baptism", "didache", "ca-baptism-symbol-broussard", "video-broussard-baptism-saves", "justin-first-apology", "video-broussard-immersion", "vid-what-does-baptism-do", "vid-aquinas101-baptism-confirmation"],
     related: ["infant-baptism", "confirmation", "seven-sacraments", "mass-holy-water", "how-to-become-catholic", "what-is-ocia"],
   },
   {
@@ -258,7 +258,7 @@ export const sacraments: Topic[] = [
       ],
       documents: ["canon-law-eucharist"],
     },
-    resources: ["video-cc-confirmation", "loyola-seven-sacraments", "ca-confirmation-tract", "tertullian-on-baptism", "cyril-mystagogic-3", "video-ascension-confirmation-effects"],
+    resources: ["video-cc-confirmation", "loyola-seven-sacraments", "ca-confirmation-tract", "tertullian-on-baptism", "cyril-mystagogic-3", "video-ascension-confirmation-effects", "vid-barron-confirmation", "vid-aquinas101-baptism-confirmation"],
     related: ["who-is-the-holy-spirit", "baptism", "seven-sacraments", "how-to-become-catholic", "gifts-of-the-holy-spirit"],
   },
   {

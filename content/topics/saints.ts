@@ -1370,7 +1370,7 @@ const everydayLife: Topic[] = [
       ],
       documents: ["angelus-monica-augustine-2006"],
     },
-    resources: ["augustine-confessions-9"],
+    resources: ["augustine-confessions-9", "vid-saltlight-augustine-monica-prayer"],
     related: ["augustine-of-hippo", "unanswered-prayer", "telling-family", "catholic-funerals-and-grief", "praying-to-saints", "louis-and-zelie-martin"],
     profile: {
       status: "Saint",
@@ -1418,7 +1418,7 @@ const everydayLife: Topic[] = [
         { passage: "Matthew 19:13–15", url: bible("matthew/19") },
       ],
     },
-    resources: ["vn-elizabeth-ann-seton"],
+    resources: ["vn-elizabeth-ann-seton", "vid-seton-shrine-seeker-to-saint"],
     related: ["how-to-become-catholic", "telling-family", "coping-with-grief", "real-presence", "john-henry-newman", "teresa-of-calcutta"],
     profile: {
       status: "Saint",
@@ -1464,7 +1464,7 @@ const everydayLife: Topic[] = [
       ],
       documents: ["homily-canonization-martins"],
     },
-    resources: ["ds-louis-and-zelie-martin"],
+    resources: ["ds-louis-and-zelie-martin", "vid-ascension-louis-zelie-martin"],
     related: ["therese-of-lisieux", "marriage-sacrament", "discovering-your-vocation", "coping-with-grief", "joseph-husband-of-mary", "gianna-beretta-molla"],
     profile: {
       status: "Saint",
@@ -1716,7 +1716,7 @@ const everydayLife: Topic[] = [
         { passage: "Galatians 3:28", url: bible("galatians/3") },
       ],
     },
-    resources: ["ds-martin-de-porres"],
+    resources: ["ds-martin-de-porres", "vid-marians-martin-de-porres"],
     related: ["human-life-dignity", "what-is-catholic-social-teaching", "anointing-of-the-sick", "teresa-of-calcutta", "isidore-the-farmer", "francis-of-assisi"],
     profile: {
       status: "Saint",
@@ -1762,7 +1762,7 @@ const everydayLife: Topic[] = [
       ],
       documents: ["spe-salvi", "homily-canonization-bakhita"],
     },
-    resources: ["ds-josephine-bakhita"],
+    resources: ["ds-josephine-bakhita", "vid-rome-reports-bakhita"],
     related: ["human-life-dignity", "forgiving-someone-who-hurt-you", "how-to-become-catholic", "teresa-of-calcutta", "martin-de-porres"],
     profile: {
       status: "Saint",
@@ -1808,7 +1808,7 @@ const everydayLife: Topic[] = [
       ],
       documents: ["homily-canonization-stein", "co-patronesses-of-europe"],
     },
-    resources: ["ds-teresa-benedicta"],
+    resources: ["ds-teresa-benedicta", "vid-thomistic-edith-stein-wisdom"],
     related: ["maximilian-kolbe", "teresa-of-avila", "thomas-aquinas", "how-to-become-catholic", "martyrdom", "john-henry-newman"],
     profile: {
       status: "Saint",

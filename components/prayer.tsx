@@ -1,7 +1,10 @@
 // Prayer Companion presentation (DL3): a prayer with its source, and the blocks a collection page is made of.
 // Server-rendered: prayer texts are part of the prerendered page, readable without JavaScript.
 
+import Link from "next/link";
+import { ArtImage, artHref } from "@/components/art-image";
 import { CardLink, GuidedRecording, MediaList, PdfGuide, ResourceList } from "@/components/cards";
+import { artFor } from "@/content/art";
 import { OpenOnHash } from "@/components/open-on-hash";
 import { PrayerToday, RosaryDecades, RosaryToday, type RosarySet } from "@/components/prayer-today";
 import { getTopic, resourcesFor } from "@/content";
@@ -85,7 +88,7 @@ function rosarySets(): RosarySet[] {
   return mysteries.map((m) => ({
     set: m.set,
     days: m.days,
-    items: m.items.map(([title, ref, path]) => ({ title, ref, url: path ? bible(path) : undefined })),
+    items: m.items.map(([title, ref, path]) => ({ title, ref, url: path ? bible(path) : undefined, art: artFor("mystery", title) })),
     watch: resourcesFor([rosaryRecordings[m.set].watch])[0],
     listen: resourcesFor([rosaryRecordings[m.set].listen])[0],
   }));
@@ -180,13 +183,29 @@ export function PrayerBlock({ block: b }: { block: Block }) {
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="size-5 shrink-0 text-gold-ink transition-transform group-open:rotate-90"><path d="m9 6 6 6-6 6" /></svg>
               </summary>
               <div className="space-y-4 px-4 pb-5 sm:px-5">
-                <ol className="list-decimal space-y-2 pl-6 text-ink marker:font-semibold marker:text-accent">
-                  {m.items.map((i) => (
-                    <li key={i.title} className="pl-1">
-                      {i.title}
-                      <span className="block text-base text-ink-soft">
-                        {i.url ? <a href={i.url} {...ext} className="underline">{i.ref}<NewTab /></a> : i.ref}
-                      </span>
+                <ol className="grid grid-cols-2 gap-3 text-ink sm:grid-cols-3 lg:grid-cols-5">
+                  {m.items.map((i, n) => (
+                    <li key={i.title}>
+                      <figure>
+                        {i.art && (
+                          <div className="overflow-hidden rounded-xl border border-line">
+                            <ArtImage art={i.art} sizes="(min-width: 64rem) 10rem, (min-width: 40rem) 30vw, 45vw" className="aspect-[4/5] object-cover" />
+                          </div>
+                        )}
+                        <figcaption className="mt-1.5 leading-snug">
+                          <span className="font-semibold text-accent">{n + 1}. </span>
+                          {i.title}
+                          <span className="block text-base text-ink-soft">
+                            {i.url ? <a href={i.url} {...ext} className="underline">{i.ref}<NewTab /></a> : i.ref}
+                          </span>
+                          {i.art && (
+                            <Link href={artHref(i.art)} className="mt-0.5 block text-[0.8125rem] text-ink-soft underline decoration-line underline-offset-4 hover:text-accent">
+                              {i.art.artist}
+                              <span className="sr-only">, {i.art.title}: about this work</span>
+                            </Link>
+                          )}
+                        </figcaption>
+                      </figure>
                     </li>
                   ))}
                 </ol>

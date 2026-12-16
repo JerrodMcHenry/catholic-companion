@@ -27,6 +27,7 @@ export const routeDestination: Record<string, Exclude<Destination, "home">> = {
   start: "learn",
   "bible-study": "learn",
   resources: "learn",
+  "sacred-art": "learn",
   apologetics: "defend",
   prayer: "pray",
   "novenas-and-devotions": "pray",

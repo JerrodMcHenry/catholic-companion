@@ -131,6 +131,10 @@ export const traditions: Tradition[] = [
     slug: "latter-day-saints",
     name: "Latter-day Saints",
     group: "christian",
+    classification: {
+      label: "Restorationist · non-Trinitarian",
+      note: "Latter-day Saints describe themselves as Christians and as restored Christianity. They do not accept the Trinitarian creeds that the Catholic, Orthodox and most Protestant churches hold in common, and the Catholic Church does not recognize their baptism as valid (2001).",
+    },
     keywords: ["Latter-day Saint", "LDS", "Mormon", "Mormons", "Mormonism", "Church of Jesus Christ of Latter-day Saints", "Book of Mormon", "Joseph Smith", "Restoration", "Salt Lake City"],
     overview: [
       "The Church of Jesus Christ of Latter-day Saints traces its origins to Joseph Smith in upstate New York. According to the Church, in 1820 the 14-year-old Joseph Smith prayed in a grove near his home and saw God the Father and Jesus Christ, who told him not to join any of the churches of his day (the First Vision). The Church was organized on April 6, 1830, in Fayette Township, New York. Its members are commonly called “Mormons”; Church leaders have stressed using “the correct name of the Church.”",
@@ -156,6 +160,10 @@ export const traditions: Tradition[] = [
     slug: "jehovahs-witnesses",
     name: "Jehovah’s Witnesses",
     group: "christian",
+    classification: {
+      label: "Restorationist · non-Trinitarian",
+      note: "Jehovah’s Witnesses describe themselves as Christians. They reject the doctrine of the Trinity and the divinity of Christ as taught in the creeds that the Catholic, Orthodox and most Protestant churches hold in common.",
+    },
     keywords: ["Jehovah’s Witness", "JW", "Watchtower", "Kingdom Hall", "New World Translation"],
     overview: [
       "Jehovah’s Witnesses grew out of the Bible Student movement led by Charles Taze Russell in the United States in the 1870s. Witnesses are known for their door-to-door ministry, their use of God’s name, Jehovah, and their own translation of the Bible, the New World Translation. They are guided by a Governing Body.",

@@ -6,10 +6,12 @@
 // never obligations. Uses the shared date and the one annual calendar file (components/today-card.tsx); nothing is stored.
 
 import { useState } from "react";
+import { ArtCaption, ArtImage } from "@/components/art-image";
 import { GuidedRecording } from "@/components/cards";
 import { useDay, useToday } from "@/components/today-card";
 import { mysteriesAnchor, rosaryFor, type MysterySet } from "@/lib/rosary";
 import type { Resource } from "@/content/types";
+import type { Artwork } from "@/content/art-types";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
@@ -28,7 +30,7 @@ export function PrayerToday({ show }: { show: "angelus" }) {
   );
 }
 
-export type RosarySet = { set: MysterySet; days: string; items: { title: string; ref: string; url?: string }[]; watch?: Resource; listen?: Resource };
+export type RosarySet = { set: MysterySet; days: string; items: { title: string; ref: string; url?: string; art?: Artwork }[]; watch?: Resource; listen?: Resource };
 
 /** Today's Rosary (F3C): the weekday's set, its five mysteries in order with their Scripture, the way to begin, and
  *  the set's guided recording. Before the date is known (or without JavaScript), the four sets are offered instead. */
@@ -51,12 +53,22 @@ export function RosaryToday({ sets }: { sets: RosarySet[] }) {
       <div className="rounded-2xl border border-line bg-card p-5 sm:p-6">
         <span className="mb-1 block text-[0.8125rem] font-semibold tracking-wide text-gold-ink uppercase" aria-live="polite">Today is {r.weekday}</span>
         <h3 className="type-h3 text-ink">The {s.set} Mysteries</h3>
-        <ol className="mt-3 list-decimal space-y-2 pl-6 text-ink marker:font-semibold marker:text-accent">
-          {s.items.map((m) => (
-            <li key={m.title} className="pl-1">
-              {m.title}
-              <span className="block text-base text-ink-soft">
-                {m.url ? <a href={m.url} {...ext} className="underline">{m.ref}<span className="sr-only"> (opens in a new tab)</span></a> : m.ref}
+        <ol className="mt-3 space-y-2 text-ink">
+          {s.items.map((m, i) => (
+            <li key={m.title} className="flex items-center gap-3">
+              {m.art ? (
+                <span className="size-14 shrink-0 overflow-hidden rounded-lg border border-line">
+                  <ArtImage art={{ ...m.art, alt: "" }} sizes="3.5rem" className="aspect-square object-cover" />
+                </span>
+              ) : (
+                <span className="grid size-14 shrink-0 place-items-center rounded-lg bg-tint font-semibold text-accent">{i + 1}</span>
+              )}
+              <span>
+                <span className="sr-only">{i + 1}. </span>
+                {m.title}
+                <span className="block text-base text-ink-soft">
+                  {m.url ? <a href={m.url} {...ext} className="underline">{m.ref}<span className="sr-only"> (opens in a new tab)</span></a> : m.ref}
+                </span>
               </span>
             </li>
           ))}
@@ -128,6 +140,14 @@ export function RosaryDecades({ sets, words }: { sets: RosarySet[]; words: Words
                       {m.url ? <a href={m.url} {...ext} className="underline">{m.ref}<span className="sr-only"> (opens in a new tab)</span></a> : m.ref}
                     </p>
                   </div>
+                  {m.art && (
+                    <figure>
+                      <div className="flex justify-center overflow-hidden rounded-xl border border-line bg-tint">
+                        <ArtImage art={m.art} sizes="(min-width: 48rem) 40rem, 100vw" maxHeight={22} />
+                      </div>
+                      <ArtCaption art={m.art} caption="short" />
+                    </figure>
+                  )}
                   {[[ourFather, ourFather.title], [hailMary, `${hailMary.title}, ten times`], [gloryBe, gloryBe.title]].map(([w, label]) => {
                     const p = w as Words[number];
                     return (

@@ -10,6 +10,7 @@ import { HOW_WE_GOT_HREF, SCRIPTURE_HREF } from "@/content/scripture";
 import { EXPLORER_HREF, explorerModes } from "@/content/bible-explorer";
 import { CH_EXPLORER_HREF, churchModes } from "@/content/church-explorer-modes";
 import { JOURNEYS_HREF, journeys } from "@/content/faith-journeys";
+import { ArtHeader } from "@/components/artwork";
 
 // The objection count comes from the data, as on Home, so it cannot go stale (NE4A A1; it read "41" while there were 47).
 const objectionCount = commonArguments.reduce((n, g) => n + g.items.length, 0);
@@ -46,6 +47,13 @@ const icons = {
   mass: <path d="M6.5 3h11c0 4.7-2.4 7.5-5.5 7.5S6.5 7.7 6.5 3zM12 10.5V18M8 21h8M9.5 18h5" />,
   story: <path d="M4 20c3-6 5-9 8-9s5 3 8 9M12 11V4M9 6.5h6M4 20h16" />,
   studies: <path d="M4 4h4v16H4zM10 4h4v16h-4zM15.6 4.8l3.8-1 3.4 15.4-3.8 1z" />,
+  art: (
+    <>
+      <rect x="3.5" y="4.5" width="17" height="15" rx="1.5" />
+      <path d="m3.5 16.5 5-5 4 4 3-3 5 5" />
+      <circle cx="15.5" cy="9" r="1.5" />
+    </>
+  ),
 };
 
 function Section({ id, title, intro, children }: { id: string; title: string; intro: string; children: React.ReactNode }) {
@@ -73,11 +81,13 @@ function Group({ id, title, columns = 3, children }: { id: string; title: string
 export default function LearnPage() {
   return (
     <div className="mx-auto max-w-5xl">
-      <h1 className="type-h1 text-ink">Learn the Faith</h1>
-      <p className="mt-3 max-w-2xl text-ink-soft sm:text-lg">
-        What the Catholic Church believes and why: through Scripture, Tradition, history, reason, and the teaching of the
-        Church. Learn step by step, or open any question that interests you.
-      </p>
+      <ArtHeader at={["page", "learn"]}>
+        <h1 className="type-h1 text-ink">Learn the Faith</h1>
+        <p className="mt-3 max-w-2xl text-ink-soft sm:text-lg">
+          What the Catholic Church believes and why: through Scripture, Tradition, history, reason, and the teaching of the
+          Church. Learn step by step, or open any question that interests you.
+        </p>
+      </ArtHeader>
 
       {/* Three starting points, each for a different person and leading to a different place. */}
       <Section id="start" title="Start Here" intro="Wherever you are coming from, begin here.">
@@ -98,11 +108,12 @@ export default function LearnPage() {
             <GuideCard
               compact
               href="/start"
-              title="Journey to Catholicism & OCIA"
-              description="Considering becoming Catholic, or preparing in OCIA (the parish preparation for adults)? Practical steps and a companion for your sessions."
+              title="The OCIA Companion"
+              description="Considering becoming Catholic, or preparing in OCIA (the parish preparation for adults)? The journey and its rites, the faith subject by subject, prayer and your questions."
               icon={icons.start}
               links={[
-                { href: "/start#ocia", label: "OCIA companion" },
+                { href: "/start#ocia", label: "OCIA subjects" },
+                { href: "/start#growth", label: "Spiritual growth" },
                 { href: "/category/becoming-catholic", label: "Becoming Catholic" },
               ]}
             />
@@ -331,6 +342,9 @@ export default function LearnPage() {
             <li>
               <GuideCard compact href="/resources" title="Trusted Catholic Resources" description="Scripture, Church documents, the Church Fathers, books, articles, and videos." icon={icons.studies} />
             </li>
+            <li>
+              <GuideCard compact href="/sacred-art" title="Sacred Art" description="The paintings and icons throughout the app: what each shows, who made it and where it is." icon={icons.art} />
+            </li>
           </ul>
         </div>
       </Section>
@@ -343,7 +357,7 @@ export default function LearnPage() {
           <li>Completing a path is not a degree or an academic qualification. All seventeen Advanced Studies subjects are a first edition, not yet reviewed by qualified scholars.</li>
           <li>
             Thinking about becoming Catholic? The practical steps and the OCIA companion are in{" "}
-            <Link href="/start" className="font-medium text-accent underline underline-offset-2">Journey to Catholicism</Link>.
+            <Link href="/start" className="font-medium text-accent underline underline-offset-2">The OCIA Companion</Link>.
           </li>
         </ul>
       </div>

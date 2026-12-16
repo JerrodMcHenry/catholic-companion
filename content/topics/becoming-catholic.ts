@@ -205,7 +205,7 @@ export const becomingCatholic: Topic[] = [
       ],
       documents: ["usccb-nscia", "canon-law-orders-marriage", "canon-law-marriage-cases"],
     },
-    resources: ["ca-divorce-annulment-primer", "usccb-annulment-faq"],
+    resources: ["ca-divorce-annulment-primer", "usccb-annulment-faq", "vid-ascension-truth-about-annulments", "vid-ca-eligible-for-annulment"],
     related: ["marriage-sacrament", "what-is-ocia", "who-can-receive-communion", "returning-to-the-church"],
   },
   {

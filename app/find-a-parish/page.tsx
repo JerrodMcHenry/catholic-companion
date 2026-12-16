@@ -20,7 +20,7 @@ export default function FindAParishPage() {
       <section aria-labelledby="before-you-go" className="mt-8 max-w-3xl rounded-2xl border border-line bg-card p-5">
         <h2 id="before-you-go" className="font-semibold text-ink">Before you go</h2>
         <ul className="mt-3 flex flex-wrap gap-2">
-          {[["/topic/first-time-at-mass", "Your first Mass"], ["/topic/how-to-go-to-confession", "How to go to Confession"], ["/today", "Today's readings"], ["/topic/who-can-receive-communion", "Can I receive Communion?"], ["/topic/finding-a-parish", "Finding and joining a parish"]].map(([href, label]) => (
+          {[["/topic/first-time-at-mass", "Your first Mass"], ["/topic/how-to-go-to-confession", "How to go to Confession"], ["/today", "Today's readings"], ["/topic/who-can-receive-communion", "Can I receive Communion?"], ["/topic/finding-a-parish", "Finding and joining a parish"], ["/start", "Becoming Catholic: the OCIA Companion"]].map(([href, label]) => (
             <li key={href}><Link href={href} className="inline-flex min-h-11 items-center rounded-full border border-line bg-page px-4 font-medium text-accent hover:border-gold">{label}</Link></li>
           ))}
         </ul>

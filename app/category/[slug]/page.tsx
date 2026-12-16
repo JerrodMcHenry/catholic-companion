@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Link from "next/link";
+import { ArtHeader } from "@/components/artwork";
 import { BackLink, CardLink, PdfGuide, SectionTitle, TopicList } from "@/components/cards";
 import { categories, getCategory, MASS_RESPONSES_GUIDE, massSections, resourcesFor, SAINTS_CATEGORY, saintCollections, topicsFor, topicsIn, type Category } from "@/content";
 import { categoryDestination, destinationPage } from "@/content/navigation";
@@ -60,17 +62,21 @@ function SpiritualWarfarePage() {
   return (
     <div className="mx-auto max-w-3xl">
       <div className="rounded-3xl border border-feature-line bg-feature p-5 sm:p-7">
-        <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
-          <span className="flex size-16 shrink-0 items-center justify-center rounded-2xl border border-feature-line bg-feature-well sm:size-20">{shield}</span>
-          <div>
-            <h1 className="type-h1 text-ink">Spiritual Warfare</h1>
-            <p className="mt-1 text-lg leading-snug font-semibold text-ink sm:text-xl">Understand the battle. Grow stronger in Christ.</p>
+        <ArtHeader at={["page", "warfare"]}>
+          <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
+            <span className="flex size-16 shrink-0 items-center justify-center rounded-2xl border border-feature-line bg-feature-well sm:size-20">{shield}</span>
+            <div>
+              <h1 className="type-h1 text-ink">Spiritual Warfare</h1>
+              <p className="mt-1 text-lg leading-snug font-semibold text-ink sm:text-xl">Understand the battle. Grow stronger in Christ.</p>
+            </div>
           </div>
-        </div>
-        <p className="mt-4 leading-relaxed text-ink-soft">
-          Understand the spiritual world, resist temptation, overcome sinful habits and grow in holiness through God&rsquo;s grace.
-        </p>
+          <p className="mt-4 leading-relaxed text-ink-soft">
+            Understand the spiritual world, resist temptation, overcome sinful habits and grow in holiness through God&rsquo;s grace.
+          </p>
+        </ArtHeader>
       </div>
+
+      <OciaNote href="/start#growth">In OCIA or newly received? Temptation, doubt, dryness, the Scrutinies and the minor exorcisms, explained for people becoming Catholic, in the OCIA Companion.</OciaNote>
 
       {warfareGroups.map((g) => (
         <section key={g.id} id={g.id} aria-labelledby={`${g.id}-title`} className="mt-10 scroll-mt-6">
@@ -151,8 +157,10 @@ export default async function CategoryPage({ params }: PageProps<"/category/[slu
   return (
     <div className="mx-auto max-w-3xl">
       <BackLink {...backFor(category.slug)} />
-      <h1 className="type-h1 mt-4 text-ink">{category.title}</h1>
-      <p className="mt-3 leading-relaxed text-ink-soft">{category.description}</p>
+      <ArtHeader at={["page", category.slug]} className="mt-4">
+        <h1 className="type-h1 text-ink">{category.title}</h1>
+        <p className="mt-3 leading-relaxed text-ink-soft">{category.description}</p>
+      </ArtHeader>
 
       <div className="mt-8">
         {isMass && (
@@ -166,6 +174,12 @@ export default async function CategoryPage({ params }: PageProps<"/category/[slu
             <div className="mt-3">
               <PdfGuide resource={resourcesFor([MASS_RESPONSES_GUIDE])[0]} />
             </div>
+            <OciaNote href="/start#mass-and-sacraments">Preparing to become Catholic? See the Mass and the sacraments, step by step, in the OCIA Companion.</OciaNote>
+          </div>
+        )}
+        {category.slug === "sacraments" && (
+          <div className="mb-6">
+            <OciaNote href="/start#mass-and-sacraments">Preparing for Baptism, Confirmation or your First Communion? See which sacraments you will receive, and how to prepare, in the OCIA Companion.</OciaNote>
           </div>
         )}
         {/* NE4D–NE4E: the chronological history and the history of beliefs, before the single-question topics. */}
@@ -182,10 +196,10 @@ export default async function CategoryPage({ params }: PageProps<"/category/[slu
         {category.slug === "becoming-catholic" && (
           <div className="mb-6">
             <CardLink
-              href="/start#ocia"
-              eyebrow="OCIA companion"
-              title="Journey to Catholicism"
-              description="Teachings, prayers, and preparation to review between OCIA sessions, with questions to bring to your priest or catechist."
+              href="/start"
+              eyebrow="Journey to Catholicism"
+              title="The OCIA Companion"
+              description="The periods and rites of OCIA, the faith subject by subject, spiritual growth, the Mass and the sacraments, daily prayer and your questions."
             />
           </div>
         )}
@@ -197,11 +211,22 @@ export default async function CategoryPage({ params }: PageProps<"/category/[slu
               Topics for this subject are still being written.
             </p>
             <div className="mt-4">
-              <CardLink href="/start" title="New to Catholicism? Begin the Journey to Catholicism" />
+              <CardLink href="/start" title="New to Catholicism? Begin with the OCIA Companion" />
             </div>
           </>
         )}
       </div>
     </div>
+  );
+}
+
+/** A quiet pointer to the OCIA Companion from a page people preparing in OCIA often reach (2026-12-15). */
+function OciaNote({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <p className="mt-3 rounded-xl bg-tint px-4 py-3 leading-relaxed text-ink">
+      <Link href={href} className="font-medium text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">
+        {children}
+      </Link>
+    </p>
   );
 }

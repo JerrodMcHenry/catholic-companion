@@ -588,12 +588,12 @@ export function searchEntries(): SearchEntry[] {
   // ("What is OCIA?") still reaches its own topic first, because topics match it by title.
   entries.push({
     kind: "category",
-    title: "Journey to Catholicism",
+    title: "The OCIA Companion",
     href: "/start",
     label: "Guide",
-    description: "Becoming Catholic, OCIA and life after reception, with a path to learn the faith step by step.",
+    description: "Becoming Catholic: the journey and its rites, the faith, spiritual growth, the Mass and the sacraments, daily prayer and life after OCIA.",
     fields: [
-      ["Journey to Catholicism", WEIGHT.title],
+      ["The OCIA Companion Journey to Catholicism", WEIGHT.title],
       [
         "where to start learning about Catholicism; where do I begin; interested in Catholicism; curious about Catholicism; considering becoming Catholic; thinking about converting; converting to Catholicism; Catholic conversion; convert to Catholicism; Protestant interested in Catholicism; learn about the Catholic faith; Catholicism for beginners; OCIA study guide; RCIA study guide; what to learn before OCIA; OCIA companion",
         WEIGHT.alias,
@@ -602,15 +602,29 @@ export function searchEntries(): SearchEntry[] {
     ],
   });
 
+  // The OCIA Companion's areas (2026-12-15), so a search for one lands on it.
+  for (const [title, href, description, aliases] of [
+    ["The stages and rites of OCIA", "/start#your-journey", "Inquiry, the catechumenate, Lent, the sacraments and mystagogy, for your situation.", "OCIA periods; OCIA rites; rite of acceptance; rite of election; catechumenate; inquiry; precatechumenate; purification and enlightenment; mystagogy; elect; neophyte"],
+    ["Spiritual growth in OCIA", "/start#growth", "Temptation, old habits, doubt, dryness, discouragement and perseverance, for people becoming Catholic.", "spiritual growth; struggling in OCIA; doubts during OCIA; spiritual dryness; feeling unworthy; spiritual warfare OCIA; perseverance"],
+    ["The Scrutinies", "/start#growth-scrutinies", "The three rites for the elect on the Third, Fourth and Fifth Sundays of Lent.", "scrutinies; scrutiny; first scrutiny; third Sunday of Lent; woman at the well; man born blind; Lazarus"],
+    ["Minor exorcisms in Christian initiation", "/start#growth-minor-exorcisms", "Prayers over catechumens, and how they differ from a solemn exorcism.", "minor exorcism; minor exorcisms; exorcism in baptism; exorcisms catechumens; prayer of exorcism OCIA"],
+    ["Mass and sacramental preparation for OCIA", "/start#mass-and-sacraments", "Which sacraments you will receive, your first Masses, Communion and Confession.", "which sacraments will I receive; preparing for the sacraments; OCIA Confession; first Communion adult"],
+    ["A simple daily rhythm of prayer", "/start#daily-life", "Morning, Scripture, evening and Sunday: an optional rhythm for beginners.", "daily rhythm; daily prayer routine; prayer routine for beginners; precepts of the Church; Church obligations"],
+    ["Life after OCIA", "/start#after-ocia", "Mystagogy, and growing as a new Catholic for the rest of your life.", "after OCIA; new Catholic; newly received; neophyte; mystagogy; after the Easter Vigil"],
+    ["Questions people ask in OCIA", "/start#questions", "Communion during OCIA, living together, previous marriage, doubts, missing a session, choosing a sponsor.", "OCIA questions; missed an OCIA meeting; not ready to become Catholic; living with partner OCIA; disagree with Church teaching; choose a sponsor"],
+  ] as const) {
+    entries.push({ kind: "category", title, href, label: "The OCIA Companion", description, fields: [[title, WEIGHT.title], [aliases, WEIGHT.alias]] });
+  }
+
   // NE1: the OCIA companion itself, so "OCIA companion" or "OCIA sessions" opens it rather than the top of /start.
   entries.push({
     kind: "category",
-    title: "OCIA Companion",
+    title: "Understanding the Faith: OCIA subjects",
     href: "/start#ocia",
-    label: "Journey to Catholicism",
+    label: "The OCIA Companion",
     description: "Review and prepare between your OCIA sessions: seven learning areas in the order many parishes follow.",
     fields: [
-      ["OCIA Companion", WEIGHT.title],
+      ["Understanding the Faith: OCIA subjects", WEIGHT.title],
       ["OCIA sessions; OCIA classes; RCIA classes; OCIA learning; OCIA topics; OCIA review; preparing for OCIA", WEIGHT.alias],
     ],
   });
@@ -701,6 +715,19 @@ export function searchEntries(): SearchEntry[] {
     fields: [
       ["Live the Faith", WEIGHT.title],
       ["living the Catholic faith; Catholic living; everyday Catholic life; Catholic daily life; parish life", WEIGHT.alias],
+    ],
+  });
+
+  // Sacred Art (2026-12-15): the record of every painting, icon and photograph in the app.
+  entries.push({
+    kind: "category",
+    title: "Sacred Art",
+    href: "/sacred-art",
+    label: "Section",
+    description: "The paintings, icons and photographs shown throughout the app: what each shows, who made it and where it is.",
+    fields: [
+      ["Sacred Art", WEIGHT.title],
+      ["Catholic art; Christian art; religious paintings; icons; Fra Angelico; Caravaggio; Rembrandt; Giotto; image credits", WEIGHT.alias],
     ],
   });
 

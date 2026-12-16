@@ -381,7 +381,7 @@ export default function DefendPage() {
                 <span className="min-w-0">
                   <span className="block leading-snug font-semibold">{t.name}</span>
                   <span className="block text-[0.875rem] leading-snug">
-                    {groupLabel[t.group]}
+                    {t.classification?.label ?? groupLabel[t.group]}
                     {questions.length ? ` · ${plural(questions.length, "question")}` : ""}
                   </span>
                 </span>
@@ -392,6 +392,7 @@ export default function DefendPage() {
                 <h3 data-panel-title tabIndex={-1} className="type-h3 text-ink focus:outline-none">
                   Catholics and {t.name}
                 </h3>
+                {t.classification && <p className="mt-2 max-w-3xl rounded-lg bg-tint px-3.5 py-2.5 text-base leading-relaxed text-ink">{t.classification.note}</p>}
                 <p className="mt-2 max-w-3xl leading-relaxed text-ink">{t.overview![0]}</p>
                 {t.slug === "protestantism" && (
                   <p className="mt-2 text-base leading-relaxed text-ink-soft">

@@ -32,6 +32,7 @@ import {
   type LineStyle,
 } from "@/components/explorer-ui";
 import { journeyHref, journeyOfTheme } from "@/content/faith-journeys";
+import { ArtCaption, ArtImage } from "@/components/art-image";
 
 /** A quiet card for one part of a panel (people, readings, events…). */
 function Part({ glyph, title, children, className = "" }: { glyph: string; title: string; children: ReactNode; className?: string }) {
@@ -175,10 +176,18 @@ export function StoryExplorer({ eras }: { eras: EraView[] }) {
           <PanelTitle eyebrow={`Era ${era.number} of 12${christ ? " · The center of the story" : ""}`} glyph={era.mark.symbol} christ={christ}>
             {era.title}
           </PanelTitle>
+          {era.art && (
+            <figure className="float-right mt-3 mb-2 ml-4 w-28 @min-[44rem]:w-44">
+              <div className="overflow-hidden rounded-xl border border-line">
+                <ArtImage art={era.art} sizes="11rem" className="aspect-[4/5] object-cover" />
+              </div>
+              <ArtCaption art={era.art} caption="none" className="text-[0.75rem]" />
+            </figure>
+          )}
           <p className="mt-3 text-lg leading-relaxed text-ink">{era.short}</p>
           <p className="mt-2 max-w-[48rem] leading-relaxed text-ink">{era.intro}</p>
 
-          <section className="mt-4 rounded-xl border border-feature-line bg-feature-well px-4 py-3.5">
+          <section className="clear-both mt-4 rounded-xl border border-feature-line bg-feature-well px-4 py-3.5">
             <h3 className="flex items-center gap-2 font-semibold text-ink">
               <Glyph name="cross" className="size-5 text-accent" />
               {era.number === 10 ? "In the New Testament" : era.number > 10 ? "Toward Christ's return" : "Toward Christ, in the New Testament"}

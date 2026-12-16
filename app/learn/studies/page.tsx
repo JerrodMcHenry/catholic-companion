@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BackLink, CardLink, SectionTitle } from "@/components/cards";
 import { studiesOrder, studiesParts, studiesSubjects } from "@/content/studies";
+import { ArtHeader } from "@/components/artwork";
 
 export const metadata: Metadata = {
   title: "Advanced Catholic Studies",
@@ -17,12 +18,14 @@ export default function StudiesPage() {
   return (
     <div className="mx-auto max-w-3xl">
       <BackLink href="/learn" label="Learn the Faith" />
-      <h1 className="type-h1 mt-4 text-ink">Advanced Catholic Studies</h1>
-      <p className="mt-3 leading-relaxed text-ink-soft sm:text-lg">
-        A structured guide to Catholic philosophy and theology, from introductory college level to graduate scholarship. Each
-        lesson points you to the best primary sources, lectures and scholarship, with a complete free path and optional books
-        and courses.
-      </p>
+      <ArtHeader at={["page", "studies"]} className="mt-4">
+        <h1 className="type-h1 text-ink">Advanced Catholic Studies</h1>
+        <p className="mt-3 leading-relaxed text-ink-soft sm:text-lg">
+          A structured guide to Catholic philosophy and theology, from introductory college level to graduate scholarship. Each
+          lesson points you to the best primary sources, lectures and scholarship, with a complete free path and optional books
+          and courses.
+        </p>
+      </ArtHeader>
 
       <div role="note" className="mt-6 rounded-2xl border border-feature-line bg-feature px-5 py-4 leading-relaxed text-ink">
         <p className="font-semibold">A curriculum awaiting review</p>

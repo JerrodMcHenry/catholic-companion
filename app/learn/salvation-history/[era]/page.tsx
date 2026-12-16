@@ -10,6 +10,7 @@ import { eraHref, eraNeighbors, findEra, publishedEras, SH_HREF } from "@/conten
 import { bookHref, books } from "@/content/scripture";
 import { findLesson } from "@/content/studies";
 import { eraContinues } from "@/content/connections";
+import { ArtPlate } from "@/components/artwork";
 
 export const dynamicParams = false; // Only written, published eras have pages; future eras have none.
 
@@ -98,6 +99,7 @@ export default async function EraPage({ params }: PageProps<"/learn/salvation-hi
               <p key={p}>{p}</p>
             ))}
           </div>
+          <ArtPlate at={["era", era.slug]} className="mt-6" />
           {era.contentNote && (
             <p role="note" className={`mt-4 ${box}`}>
               <span className="font-semibold">Content note: </span>

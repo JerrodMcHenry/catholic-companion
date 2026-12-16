@@ -76,7 +76,7 @@ export const mass: Topic[] = [
       ],
       documents: ["sacrosanctum-concilium", "girm", "dei-verbum", "sacramentum-caritatis"],
     },
-    resources: ["video-cc-the-mass", "usccb-order-of-mass", "video-mass-explained-arlington", "wof-what-is-happening-at-mass", "video-mass-pitre", "ec-walk-through-the-mass"],
+    resources: ["video-cc-the-mass", "usccb-order-of-mass", "video-mass-explained-arlington", "wof-what-is-happening-at-mass", "video-mass-pitre", "ec-walk-through-the-mass", "vid-schmitz-mass-101"],
     related: ["first-time-at-mass", "mass-postures", "mass-responses", "mass-in-scripture", "real-presence", "how-to-receive-communion", "mass-as-sacrifice", "why-go-to-mass-on-sunday", "what-is-the-eucharist", "mass-eucharistic-prayer", "mass-consecration", "mass-dismissal", "fathers-on-the-eucharist"],
   },
   {
@@ -173,7 +173,7 @@ export const mass: Topic[] = [
       ],
       documents: ["dies-domini", "canon-law-sunday"],
     },
-    resources: ["wof-come-back-to-mass", "video-schmitz-sunday-obligation", "ignatius-magnesians", "justin-first-apology", "didache"],
+    resources: ["wof-come-back-to-mass", "video-schmitz-sunday-obligation", "vid-barron-on-the-mass", "ignatius-magnesians", "justin-first-apology", "didache"],
     related: ["what-happens-at-mass", "resurrection", "mortal-and-venial-sin", "real-presence", "mass-as-sacrifice", "what-is-the-eucharist", "fathers-on-the-eucharist"],
   },
   {

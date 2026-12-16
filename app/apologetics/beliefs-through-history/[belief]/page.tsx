@@ -9,6 +9,7 @@ import { resourcesFor, topicsFor } from "@/content";
 import { BELIEFS_HREF, beliefHref, beliefs, claimLabel, findBelief } from "@/content/beliefs";
 import { CHURCH_HISTORY_HREF } from "@/content/church-history";
 import { journeyHref, journeysOfBelief } from "@/content/faith-journeys";
+import { ArtPlate } from "@/components/artwork";
 
 export const dynamicParams = false;
 
@@ -57,6 +58,7 @@ export default async function BeliefPage({ params }: PageProps<"/apologetics/bel
       <h1 className="type-h1 mt-1 text-ink">{belief.title}</h1>
       <p className="mt-3 text-lg leading-snug font-medium text-ink-soft">{belief.question}</p>
       <Paragraphs items={belief.intro} className="mt-4 space-y-3 sm:text-lg" />
+      <ArtPlate at={["belief", belief.slug]} className="mt-6" />
 
       <nav aria-label="On this page" className="mt-6 rounded-2xl border border-line bg-card px-5 py-4">
         <p className="font-semibold text-ink">On this page</p>

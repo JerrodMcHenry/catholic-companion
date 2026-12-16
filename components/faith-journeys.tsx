@@ -7,6 +7,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { BackToChooser, ext, Glyph, Hint, linkCls, NextSteps, Panel, reveal, ScrollRow, useFade } from "@/components/explorer-ui";
+import { ArtCaption, ArtImage } from "@/components/art-image";
+import type { Artwork } from "@/content/art-types";
 
 export type JourneyItem = {
   title: string;
@@ -29,7 +31,7 @@ export type StageView = {
   note?: JourneyItem;
   more: { href: string; label: string }[];
 };
-export type JourneyView = { id: string; title: string; question: string; intro: string; missing: string[]; stages: StageView[]; next: { href: string; label: string; note: string; glyph: string }[] };
+export type JourneyView = { art?: Artwork; id: string; title: string; question: string; intro: string; missing: string[]; stages: StageView[]; next: { href: string; label: string; note: string; glyph: string }[] };
 
 const SHOWN = 4; // Items shown before "Show more": enough to see what a stage holds, without a wall of text.
 
@@ -109,11 +111,23 @@ export function FaithJourneys({ journeys }: { journeys: JourneyView[] }) {
       </ScrollRow>
 
       <section aria-labelledby="journey-title" className="mt-4 rounded-2xl border border-line bg-card px-3 py-4 sm:px-5">
-        <h2 id="journey-title" className="font-serif text-2xl text-ink sm:text-3xl">
-          {j.title}
-        </h2>
-        <p className="mt-1 text-lg text-ink">{j.question}</p>
-        <p className="mt-1 text-ink-soft">{j.intro}</p>
+        <div className="flex items-start gap-4">
+          <div className="min-w-0 flex-1">
+            <h2 id="journey-title" className="font-serif text-2xl text-ink sm:text-3xl">
+              {j.title}
+            </h2>
+            <p className="mt-1 text-lg text-ink">{j.question}</p>
+            <p className="mt-1 text-ink-soft">{j.intro}</p>
+          </div>
+          {j.art && (
+            <figure className="hidden w-32 shrink-0 sm:block lg:w-40">
+              <div className="overflow-hidden rounded-xl border border-line">
+                <ArtImage art={j.art} sizes="10rem" className="aspect-[4/5] object-cover" />
+              </div>
+              <ArtCaption art={j.art} caption="none" className="text-[0.75rem]" />
+            </figure>
+          )}
+        </div>
         <Hint className="mt-3">Select a step to see what it shows. The journey runs from Scripture to everyday life; start anywhere.</Hint>
         <ol aria-label={`The journey of ${j.title}, step by step`} onKeyDown={onKeys} className="mt-3 grid gap-y-1 @min-[52rem]:grid-flow-col @min-[52rem]:auto-cols-fr @min-[52rem]:gap-x-1">
           {j.stages.map((x, n) => {

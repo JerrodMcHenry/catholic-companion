@@ -194,7 +194,7 @@ export const churchYear: Topic[] = [
       ],
       documents: ["paschale-solemnitatis", "universal-norms-liturgical-year"],
     },
-    resources: ["usccb-ocia", "video-usccb-easter-vigil", "video-springfield-easter-vigil"],
+    resources: ["usccb-ocia", "video-usccb-easter-vigil", "video-springfield-easter-vigil", "vid-dominicans-easter-vigil-guide"],
     related: ["holy-week", "how-to-become-catholic", "after-becoming-catholic", "resurrection"],
   },
   // DL9: four foundational celebrations identified as gaps in DL8. Concise, from the Universal Norms on the Liturgical

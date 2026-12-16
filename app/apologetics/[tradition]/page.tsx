@@ -65,6 +65,7 @@ export default async function TraditionPage({ params }: PageProps<"/apologetics/
         <SaveButton kind="tradition" id={tradition.slug} title={tradition.name} />
       </div>
       <h1 className="type-h1 mt-4 text-ink">{tradition.name}</h1>
+      {tradition.classification && <p className="mt-3 leading-relaxed text-ink-soft">{tradition.classification.note}</p>}
       <nav aria-label="On this page" className="mt-4">
         <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
           {menu.filter(([, , on]) => on).map(([id, label]) => (

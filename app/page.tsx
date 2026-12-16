@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { ArtCaption, ArtImage } from "@/components/art-image";
 import { SearchHandoffForm } from "@/components/search-handoff-form";
+import { artFor } from "@/content/art";
 import { GuideCard, SectionTitle } from "@/components/cards";
 import { quickLink } from "@/components/quick-link";
 import { QuestionGrid, type Question } from "@/components/question-grid";
@@ -204,6 +206,9 @@ const paths = [
 
 const lineIcon = { "aria-hidden": true, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
+const heroArt = artFor("page", "home");
+const ociaArt = artFor("page", "start");
+
 export default function HomePage() {
   const grid = questions.map((q) => ({
     ...q,
@@ -217,7 +222,9 @@ export default function HomePage() {
   }));
   return (
     <div className="space-y-12">
-      <section className="text-center">
+      {/* The welcome, centred on Christ (2026-12-15): beside the words on wide screens, after the search on phones. */}
+      <section className={`text-center ${heroArt ? "lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center lg:gap-10 xl:grid-cols-[minmax(0,1fr)_26rem]" : ""}`}>
+        <div className="min-w-0">
         <h1 className="type-display text-ink">Discover the Catholic Faith</h1>
         <p className="type-lead mx-auto mt-4 max-w-2xl text-ink">
           You are loved by God, created with purpose, and invited into eternal life with him through Jesus Christ.
@@ -265,7 +272,54 @@ export default function HomePage() {
             <span className="sr-only sm:not-sr-only">Search</span>
           </button>
         </SearchHandoffForm>
+        </div>
+        {heroArt && (
+          <figure className="mx-auto mt-8 max-w-xl text-left lg:mt-0 lg:max-w-none">
+            <div className="overflow-hidden rounded-3xl border border-line shadow-sm">
+              <ArtImage art={heroArt} priority sizes="(min-width: 80rem) 26rem, (min-width: 64rem) 22rem, (min-width: 36rem) 36rem, 100vw" className="max-lg:aspect-[4/3] max-lg:object-cover" />
+            </div>
+            <ArtCaption art={heroArt} caption="full" />
+          </figure>
+        )}
       </section>
+
+      {/* The OCIA Companion (2026-12-15): the app's first purpose, right after the welcome, for anyone exploring
+          Catholicism or preparing to enter the Church, including someone who has never heard the word OCIA. */}
+      {ociaArt && (
+        <section aria-labelledby="ocia-entry" className="overflow-hidden rounded-3xl border border-feature-line bg-feature">
+          <div className="grid gap-0 sm:grid-cols-[11rem_minmax(0,1fr)] lg:grid-cols-[14rem_minmax(0,1fr)]">
+            <figure className="flex gap-3 p-4 pb-0 sm:block sm:p-5 sm:pr-0">
+              <div className="w-24 shrink-0 overflow-hidden rounded-xl border border-feature-line sm:w-full">
+                <ArtImage art={ociaArt} sizes="(min-width: 64rem) 14rem, (min-width: 40rem) 11rem, 6rem" className="aspect-[4/5] object-cover" />
+              </div>
+              <ArtCaption art={ociaArt} caption="short" className="self-end text-[0.8125rem] sm:self-auto" />
+            </figure>
+            <div className="p-4 sm:p-6">
+              <p className="text-[0.8125rem] font-semibold tracking-wide text-feature-ink uppercase">Your Journey to Catholicism</p>
+              <h2 id="ocia-entry" className="type-h2 mt-1 text-ink">
+                The OCIA Companion
+              </h2>
+              <p className="mt-2 max-w-2xl leading-relaxed text-ink sm:text-lg">
+                Exploring Catholicism or preparing to enter the Church? Discover the faith, prepare for the sacraments and grow closer to
+                Christ.
+              </p>
+              <p className="mt-1.5 max-w-2xl text-base leading-relaxed text-ink-soft">
+                OCIA is how a Catholic parish welcomes and prepares adults who want to become Catholic. You are welcome to explore, whatever
+                your questions.
+              </p>
+              <Link
+                href="/start"
+                className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-accent px-5 font-semibold text-on-accent transition-colors hover:bg-accent-strong"
+              >
+                Explore your journey
+                <svg {...lineIcon} strokeWidth={2.2} className="size-5">
+                  <path d="m9 6 6 6-6 6" />
+                </svg>
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* NE1: Life's Greatest Questions, visible as eight compact questions; each answer opens on request. */}
       <section aria-labelledby="questions">
@@ -329,12 +383,14 @@ export default function HomePage() {
         <GuideCard
           compact
           href="/start"
-          title="Journey to Catholicism & OCIA"
-          description="Considering becoming Catholic, or preparing in OCIA? Practical steps, a companion for your parish sessions, and what comes after."
+          title="The OCIA Companion"
+          description="Discovering Catholicism, preparing in OCIA or newly received? The journey and its rites, the faith, prayer, the Mass, your questions, and life after OCIA."
           icon={icons.journey}
           feature
           links={[
-            { href: "/start#ocia", label: "OCIA companion" },
+            { href: "/start#your-journey", label: "Your journey" },
+            { href: "/start#ocia", label: "Understanding the faith" },
+            { href: "/start#questions", label: "Your questions" },
             { href: "/start#considering", label: "Considering becoming Catholic" },
           ]}
         />
