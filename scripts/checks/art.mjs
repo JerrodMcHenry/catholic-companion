@@ -12,7 +12,7 @@ const { mysteries } = await import(`${R}/content/prayers.ts`);
 const { eras } = await import(`${R}/content/salvation-history.ts`);
 const { periods } = await import(`${R}/content/church-history/index.ts`);
 const { beliefs } = await import(`${R}/content/beliefs/index.ts`);
-const { apologeticsSubjects } = await import(`${R}/content/apologetics.ts`);
+const { apologeticsSubjects, evidenceStrands } = await import(`${R}/content/apologetics.ts`);
 const { journeys } = await import(`${R}/content/faith-journeys.ts`);
 const { ociaPeriods } = await import(`${R}/content/ocia-companion.ts`);
 let pass = 0,
@@ -119,6 +119,7 @@ const places = {
     "studies",
     "faith-journeys",
     "start",
+    "apologetics",
   ],
   season: [
     "advent",
@@ -138,6 +139,7 @@ const places = {
   journey: journeys.map((j) => j.id),
   ocia: [...ociaPeriods.map((p) => p.id), "growth", "mass-and-sacraments", "daily-life", "after-ocia"],
   today: ["scripture", "morning", "walking", "evening", "sunday", "live"],
+  evidence: evidenceStrands.map((s) => s.id),
   learn: ["foundations", "bible-explorer", "church-explorer", ...["encounter", "jesus", "scripture", "church", "beliefs", "live", "deepen"].map((s) => `step-${s}`)],
 };
 const used = new Set();

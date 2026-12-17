@@ -1,7 +1,9 @@
 // The common objections section of a topic page. Kept apart from the topic page only
 // so that page stays short; it is rendered there and nowhere else.
 
+import { quoted } from "@/lib/quote";
 import Link from "next/link";
+import { HashLink } from "@/components/hash-link";
 import { firstSentence } from "@/components/apologetics";
 import { Chooser } from "@/components/chooser";
 import { CopyShare } from "@/components/copy-share";
@@ -262,17 +264,17 @@ export function CaseMap({ topic, scriptureHref, subject }: { topic: Topic; scrip
           <ul className="mt-2 space-y-2">
             {scripture.slice(0, 4).map((r) => (
               <li key={r.passage} className="leading-snug">
-                <a href={scriptureHref(r.passage, Boolean(r.note), r.url)} {...(r.note ? {} : { target: "_blank", rel: "noopener noreferrer" })} className={`font-semibold ${externalLink}`}>
+                <HashLink href={scriptureHref(r.passage, Boolean(r.note), r.url)} {...(r.note ? {} : { target: "_blank", rel: "noopener noreferrer" })} className={`font-semibold ${externalLink}`}>
                   {r.passage}
                   {!r.note && <span className="sr-only"> (opens in a new tab)</span>}
-                </a>
+                </HashLink>
                 {r.note && <span className="mt-0.5 block text-base text-ink-soft">{firstSentence(r.note)}</span>}
               </li>
             ))}
           </ul>
-          <a href="#teaching" className={more}>
+          <HashLink href="#teaching" className={more}>
             All {scripture.length} passages, with notes <Glyph name="next" className="size-4" />
-          </a>
+          </HashLink>
         </div>
       ),
     },
@@ -300,9 +302,9 @@ export function CaseMap({ topic, scriptureHref, subject }: { topic: Topic; scrip
               </li>
             ))}
           </ol>
-          <a href="#from-the-fathers" className={more}>
+          <HashLink href="#from-the-fathers" className={more}>
             The witnesses in full <Glyph name="next" className="size-4" />
-          </a>
+          </HashLink>
         </div>
       ),
     },
@@ -326,9 +328,9 @@ export function CaseMap({ topic, scriptureHref, subject }: { topic: Topic; scrip
               </li>
             ))}
           </ul>
-          <a href="#church-teaching" className={more}>
+          <HashLink href="#church-teaching" className={more}>
             Church teaching and documents <Glyph name="next" className="size-4" />
-          </a>
+          </HashLink>
         </div>
       ),
     },
@@ -345,9 +347,9 @@ export function CaseMap({ topic, scriptureHref, subject }: { topic: Topic; scrip
             <ul className="mt-2 space-y-2.5">
               {standing.slice(0, 3).map(({ a, tradition }) => (
                 <li key={a.id} className="leading-snug">
-                  <a href={`#objection-${a.id}`} className="font-semibold text-accent underline decoration-line underline-offset-4 hover:decoration-accent">
-                    &ldquo;{a.claim}&rdquo;
-                  </a>
+                  <HashLink href={`#objection-${a.id}`} className="font-semibold text-accent underline decoration-line underline-offset-4 hover:decoration-accent">
+                    {quoted(a.claim)}
+                  </HashLink>
                   <span className="mt-0.5 block text-base text-ink-soft">
                     {tradition}. <span className="font-medium text-ink">Where it stands: </span>
                     {firstSentence(a.standing!)}
@@ -356,15 +358,15 @@ export function CaseMap({ topic, scriptureHref, subject }: { topic: Topic; scrip
               ))}
             </ul>
           )}
-          <a href="#objections" className={more}>
+          <HashLink href="#objections" className={more}>
             All {args.length} objections and responses <Glyph name="next" className="size-4" />
-          </a>
+          </HashLink>
         </div>
       ),
     },
   ].filter((x) => x !== false);
   return (
-    <nav aria-label="In this answer" className="mt-6 rounded-2xl border border-line bg-card px-4 py-4 sm:px-5">
+    <nav id="case" aria-label="In this answer" className="mt-6 scroll-mt-20 rounded-2xl border border-line bg-card px-4 py-4 sm:px-5">
       <p className="text-[0.8125rem] font-semibold tracking-wide text-gold-ink uppercase">How the case is built</p>
       <p className="mt-1 leading-snug text-ink">
         <span className="font-semibold">The Catholic claim: </span>

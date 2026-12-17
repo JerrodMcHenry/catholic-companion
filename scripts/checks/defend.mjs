@@ -78,7 +78,7 @@ ok(links(page("/apologetics/protestantism"), "/topic/faith-and-works#objection-f
 
 // 2b. Defend's four experiences (2026-12-15): each with its own address, the earlier anchors inside them, counts
 // computed from the content, every objection reachable without search, the curated list labelled as such.
-const { apologeticsSubjects, featuredObjections, evidenceStrands } = await import(`${R}/content/apologetics.ts`);
+const { apologeticsSubjects, featuredObjections, evidenceStrands, pathway } = await import(`${R}/content/apologetics.ts`);
 const text = defend.replaceAll("<!-- -->", "");
 for (const id of ["find", "compare", "evidence", "study"]) ok(defend.includes(`id="${id}" data-experience`) && links(defend, `#${id}`), `/apologetics: the ${id} experience has its own address`);
 for (const id of ["subjects", "verses", "arguments", "questions", "more", "traditions", "christians-title", "case", "history", "scripture", "reason", "pathway", "resources", ...C.commonArguments.map((_, i) => `objections-${i + 1}`)])
@@ -147,6 +147,40 @@ for (const [q, href] of [
   ok(top(q) === href, `search "${q}" opens ${href} first (got ${top(q)})`);
 for (const q of ["I want to die", "I want to kill myself", "my husband hits me", "I was abused by a priest", "suicide"]) ok(!crisisResults(q, search(idx, q)).some((r) => r.entry.kind === "objection"), `crisis search "${q}" lists no objection`);
 ok(searchEntries().filter((e) => e.kind === "objection").length === all.length, "every objection is in search");
+
+// Refinement (2026-12-16): regression checks for the changed presentation.
+{
+  const src = readFileSync(`${R}/app/apologetics/page.tsx`, "utf8");
+  // A compact header with registered art, then search and the four ways in; no global view state of Today's kind.
+  ok(/artFor\("page", "apologetics"\)/.test(src) && defend.indexOf("Defend the Faith</h1>") < defend.indexOf('id="defend-search"') && defend.indexOf('id="defend-search"') < defend.indexOf('aria-label="Ways to use Defend the Faith"'), "/apologetics: header art, then search, then the four destinations");
+  ok(!/today-views|data-tv|TODAY_BOOT/.test(src + defend), "/apologetics: does not use Today's view mechanism");
+  for (const [id, label] of [["subjects", "Answers by subject"], ["common", "Objections people raise most"], ["verses", "Look up a Bible verse"], ["arguments", "Every objection"]]) ok(defend.includes(`href="#${id}"`) && defend.includes(`id="${id}"`), `/apologetics: Find an Answer links its section ${label}`);
+  // No doubled closing quotation marks anywhere an objection is quoted.
+  for (const [route, h] of [["/apologetics", defend], ["/topic/real-presence", page("/topic/real-presence")]]) ok(!/[”"]”|”[”"]/.test(h.replaceAll("<!-- -->", "").replace(/<[^>]+>/g, "")), `${route}: no doubled quotation marks`);
+  // The verse lookup offers all 73 books, marking those with indexed verses.
+  const options = [...text.matchAll(/<option value="(\d+)"[^>]*>([^<]*)/g)];
+  ok(options.length === 73, `/apologetics: the verse lookup offers all 73 books (${options.length})`);
+  ok(options.filter(([, , t]) => /none indexed/.test(t)).length === 73 - new Set(all.flatMap(({ a }) => (a.verses ?? []).map((v) => v.replace(/ \d.*$/, "")))).size, "/apologetics: books without indexed verses are marked as such");
+  // Compare Beliefs shows Protestantism's questions by theme; every question is still there.
+  for (const theme of ["Scripture and authority", "Salvation and grace", "Mary and the saints"]) ok(text.includes(`>${theme}</h5>`), `/apologetics: Compare Beliefs theme "${theme}"`);
+  for (const t of C.debatesFor("protestantism")) ok(text.includes(`>${t.question}</span>`), `/apologetics: Compare Beliefs still lists "${t.question}"`);
+  // Explore the Evidence: each strand with its registered art and credit; Study: all steps in sight, saving inside each card.
+  ok((text.match(/About this work/g) ?? []).length >= 5, "/apologetics: the header and the four strands credit their art");
+  ok(pathwayStepsShown(), "/apologetics: every step of the study path is listed in order");
+  ok(!/<li[^>]*data-media-kind[^>]*class="flex min-w-0 items-stretch/.test(defend), "/apologetics: recordings keep their Save button inside the card");
+  // Search keeps the way back to Defend.
+  ok(/from=\{\{ href: "\/apologetics", label: "Defend the Faith" \}\}/.test(src) && /Back to \{from.label\}/.test(readFileSync(`${R}/components/search.tsx`, "utf8")), "search from Defend offers the way back to it");
+  // Argument pages: the way back to Defend, the parts of the answer in sight, objections before resources.
+  const rp = page("/topic/real-presence");
+  ok(links(rp, "/apologetics/subjects/eucharist-and-mass") && rp.indexOf("Defend: The Eucharist") < rp.indexOf("</h1>"), "/topic/real-presence: the Defend subject is offered at the top");
+  ok(rp.includes('aria-label="Parts of this answer"') && links(rp, "#objections") && links(rp, "#case"), "/topic/real-presence: the parts of the answer are linked");
+  ok(rp.indexOf('id="objections"') < rp.indexOf('id="watch"') && rp.indexOf('id="teaching"') < rp.indexOf('id="objections"'), "/topic/real-presence: objections follow the evidence and come before resources");
+  for (const t of C.topics.filter((x) => !x.debate).slice(0, 20)) ok(!page(`/topic/${t.slug}`).includes('aria-label="Parts of this answer"'), `/topic/${t.slug}: pages without arguments are unchanged (no parts menu)`);
+}
+function pathwayStepsShown() {
+  const steps = [...defend.matchAll(/<li id="step-(\d+)"/g)].map((m) => Number(m[1]));
+  return steps.length === pathway.length && steps.every((n, i) => n === i + 1) && pathway.every((p) => text.includes(p.title));
+}
 
 console.log(fail ? `${pass}/${pass + fail} Defend checks passed` : `${pass}/${pass} Defend checks passed`);
 if (fail) process.exit(1);

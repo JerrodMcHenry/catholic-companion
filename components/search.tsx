@@ -12,7 +12,8 @@ import { CrisisNotice } from "@/components/crisis-notice";
 import { crisisResults, supportLevel } from "@/lib/crisis";
 import { buildIndex, search, type SearchIndex, type SearchKind, type SearchResult } from "@/lib/search";
 import { firstEntries, mergeEntries, type FirstStage, type RestStage } from "@/lib/search-data";
-import { clearHandoff, peekHandoff } from "@/lib/search-handoff";
+import Link from "next/link";
+import { clearHandoff, peekHandoff, peekHandoffFrom } from "@/lib/search-handoff";
 
 // The index is fetched once per page load: the first stage (the app's own pages), then the rest; the results refine
 // when the rest arrives. Failures are not cached, so "Try again" can succeed.
@@ -85,6 +86,8 @@ function group(results: SearchResult[]) {
 export function Search() {
   const fromAddress = useSearchParams().get("q") ?? "";
   const initial = peekHandoff() || fromAddress;
+  // A search begun on Defend the Faith offers the way back to it (2026-12-16); kept in memory like the words.
+  const [from] = useState(() => peekHandoffFrom());
   // On slow connections people can type into the static fallback box before this component mounts. That box is
   // still in the page while this first renders, so carry its text over instead of discarding it.
   const [query, setQuery] = useState(
@@ -113,6 +116,13 @@ export function Search() {
 
   return (
     <>
+      {from && (
+        <p className="mt-2">
+          <Link href={from.href} className="inline-flex min-h-11 items-center gap-1.5 font-medium text-accent underline decoration-line underline-offset-4 hover:decoration-accent">
+            <span aria-hidden="true">←</span> Back to {from.label}
+          </Link>
+        </p>
+      )}
       <form
         role="search"
         action="/search"

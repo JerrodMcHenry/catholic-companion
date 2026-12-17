@@ -9,9 +9,13 @@ import { useEffect, type ComponentProps } from "react";
 import { useRouter } from "next/navigation";
 import { handOff } from "@/lib/search-handoff";
 
-type Props = Omit<ComponentProps<"form">, "action" | "onSubmit" | "method"> & { prefetch?: boolean };
+type Props = Omit<ComponentProps<"form">, "action" | "onSubmit" | "method"> & {
+  prefetch?: boolean;
+  /** Offered on the search page as the way back to where the search began (Defend the Faith). In memory only. */
+  from?: { href: string; label: string };
+};
 
-export function SearchHandoffForm({ prefetch = true, children, ...props }: Props) {
+export function SearchHandoffForm({ prefetch = true, from, children, ...props }: Props) {
   const router = useRouter();
   useEffect(() => {
     if (prefetch) router.prefetch("/search");
@@ -22,7 +26,7 @@ export function SearchHandoffForm({ prefetch = true, children, ...props }: Props
       action="/search"
       onSubmit={(e) => {
         e.preventDefault();
-        handOff(e.currentTarget.querySelector<HTMLInputElement>("input[type=search]")?.value ?? "");
+        handOff(e.currentTarget.querySelector<HTMLInputElement>("input[type=search]")?.value ?? "", from ?? null);
         router.push("/search");
       }}
     >

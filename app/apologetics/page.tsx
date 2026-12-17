@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { quoted } from "@/lib/quote";
 import Link from "next/link";
 import { CardLink, TopicList } from "@/components/cards";
 import { MediaCards, ObjectionList, ObjectionsByTopic, firstSentence } from "@/components/apologetics";
@@ -15,7 +16,12 @@ import { BELIEFS_HREF, beliefHref, beliefs } from "@/content/beliefs";
 import { CHURCH_HISTORY_HREF } from "@/content/church-history";
 import { JOURNEYS_HREF } from "@/content/faith-journeys";
 import { bible } from "@/content/topics/refs";
-import { books } from "@/content/scripture";
+import { bookHref, books } from "@/content/scripture";
+import { artFor } from "@/content/art";
+import { ArtCaption, ArtImage } from "@/components/art-image";
+import { VerseLookup } from "@/components/verse-lookup";
+import { HashLink } from "@/components/hash-link";
+import { BIBLE_BOOKS } from "@/lib/bible-ref";
 
 // Defend the Faith (2026-12-15; redesigned 2026-12-14; NE1 2026-12-11). Four experiences, one shown at a time, each
 // with its own address: Find an Answer (#find, the default: the most-raised objections with their short answers, the
@@ -103,6 +109,29 @@ const textLink = "font-medium text-accent underline decoration-line underline-of
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const objectionCount = (ts: Topic[]) => ts.reduce((n, t) => n + t.debate!.perspectives.reduce((k, p) => k + p.arguments.length, 0), 0);
 
+// Compare Beliefs (2026-12-16): a Christian tradition compared on many questions shows them by theme. Each question's
+// theme follows the Defend subject it is filed under (content/apologetics.ts), so nothing is assigned by hand; a theme
+// with no questions is not shown, and religions and worldviews, compared on fewer and different questions, keep one list.
+const THEMES: [string, string[]][] = [
+  ["Scripture and authority", ["scripture-and-tradition"]],
+  ["God and Jesus Christ", ["gods-existence", "jesus-christ", "trinity"]],
+  ["Salvation and grace", ["salvation-and-grace"]],
+  ["The Church", ["church-and-papacy"]],
+  ["Sacraments and worship", ["eucharist-and-mass", "sacraments"]],
+  ["Mary and the saints", ["mary-and-the-saints"]],
+];
+const OTHER_THEME = "Other theological differences";
+function themeOf(slug: string) {
+  const subject = apologeticsSubjects.find((s) => s.key.includes(slug)) ?? apologeticsSubjects.find((s) => s.more.includes(slug));
+  return THEMES.find(([, subjects]) => subject && subjects.includes(subject.slug))?.[0] ?? OTHER_THEME;
+}
+function themesFor<T extends { q: Topic }>(t: { group: string }, questions: T[]): { theme: string | null; items: T[] }[] {
+  if (t.group !== "christian" || questions.length < 8) return [{ theme: null, items: questions }];
+  return [...THEMES.map(([theme]) => theme), OTHER_THEME]
+    .map((theme) => ({ theme, items: questions.filter(({ q }) => themeOf(q.slug) === theme) }))
+    .filter((g) => g.items.length > 0);
+}
+
 const EXPERIENCES = [
   { id: "find", title: "Find an Answer", purpose: "A Catholic response to a question or objection.", glyph: "search" },
   { id: "compare", title: "Compare Beliefs", purpose: "Other Christians, religions and worldviews, side by side.", glyph: "people" },
@@ -118,13 +147,13 @@ function OtherWays({ current }: { current: string }) {
       <ul className="mt-2 grid gap-2 sm:grid-cols-3">
         {EXPERIENCES.filter((x) => x.id !== current).map((x) => (
           <li key={x.id}>
-            <a href={`#${x.id}`} className="flex h-full min-h-11 items-start gap-2.5 rounded-xl border border-line bg-card px-3 py-2 hover:border-gold hover:bg-tint">
+            <HashLink href={`#${x.id}`} className="flex h-full min-h-11 items-start gap-2.5 rounded-xl border border-line bg-card px-3 py-2 hover:border-gold hover:bg-tint">
               <Glyph name={x.glyph} className="mt-0.5 size-5 text-accent" />
               <span>
                 <span className="block font-semibold text-accent">{x.title}</span>
                 <span className="block text-[0.9375rem] leading-snug text-ink-soft">{x.purpose}</span>
               </span>
-            </a>
+            </HashLink>
           </li>
         ))}
       </ul>
@@ -133,6 +162,7 @@ function OtherWays({ current }: { current: string }) {
 }
 
 export default function DefendPage() {
+  const hero = artFor("page", "apologetics");
   const traditionPages = traditions.filter((t) => !t.parent && hasPage(t));
   const curated = commonArguments.flatMap((g) => g.items);
   const shown = new Set([...curated.map((i) => i.slug), ...commonQuestions, ...comparisonTopics, ...Object.values(foundations).flat(), "who-are-the-church-fathers", "apostolic-succession"]);
@@ -184,28 +214,51 @@ export default function DefendPage() {
 
   const find = (
     <>
+      {/* The parts of Find an Answer (2026-12-16): ordinary links to the sections below. */}
+      <nav aria-label="In Find an Answer" className="mt-6">
+        <ul className="flex flex-wrap gap-x-5 gap-y-1">
+          {[
+            ["#subjects", "Answers by subject"],
+            ["#common", "Objections people raise most"],
+            ["#verses", "Look up a Bible verse"],
+            ["#arguments", `Every objection (${total})`],
+          ].map(([href, label]) => (
+            <li key={href}>
+              <HashLink href={href} className={`inline-flex min-h-11 items-center ${textLink}`}>
+                {label}
+              </HashLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
       {/* Quick reference: one subject at a time, each with its objections, short answers, Scripture and history. */}
-      <section id="subjects" aria-labelledby="subjects-title" className="mt-8 scroll-mt-6">
+      <section id="subjects" aria-labelledby="subjects-title" className="mt-6 scroll-mt-6">
         <h2 id="subjects-title" className={h2}>
           Answers by subject
         </h2>
         <p className={lead}>Choose a subject for its objections, quick answers, key Scripture, the early Church&rsquo;s witness and further study.</p>
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           {bySubject.map(({ s, topics }) => {
             const n = objectionCount(topics);
+            const art = artFor("subject", s.slug);
             return (
               <li key={s.slug}>
-                <Link href={subjectHref(s)} className="flex h-full min-h-11 items-start gap-3 rounded-2xl border border-line bg-card px-4 py-3 transition-colors hover:border-gold hover:bg-tint">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-tint text-accent">
-                    <svg {...lineIcon} className="size-6">
-                      {icons[s.slug]}
-                    </svg>
-                  </span>
+                <Link href={subjectHref(s)} className="group flex h-full min-h-11 items-center gap-3 rounded-2xl border border-line bg-card p-2.5 pr-3.5 transition-colors hover:border-gold hover:bg-tint">
+                  {art ? (
+                    <ArtImage art={art} decorative crop="square" sizes="4rem" className="size-16! shrink-0 rounded-xl" />
+                  ) : (
+                    <span className="flex size-16 shrink-0 items-center justify-center rounded-xl bg-tint text-accent">
+                      <svg {...lineIcon} className="size-7">
+                        {icons[s.slug]}
+                      </svg>
+                    </span>
+                  )}
                   <span className="min-w-0 flex-1">
-                    <span className="block text-lg leading-snug font-semibold text-ink">{s.title}</span>
-                    <span className="mt-0.5 block text-base leading-snug text-ink-soft">{s.short}</span>
+                    <span className="block text-lg leading-snug font-semibold text-ink group-hover:text-accent">{s.title}</span>
+                    <span className="mt-0.5 block text-[0.9375rem] leading-snug text-ink-soft">{s.short}</span>
                     {n > 0 && (
-                      <span className="mt-1 block text-[0.9375rem] font-medium text-gold-ink">
+                      <span className="mt-0.5 block text-[0.9375rem] font-medium text-gold-ink">
                         {plural(n, "objection")} answered on {plural(topics.length, "page")}
                       </span>
                     )}
@@ -217,23 +270,24 @@ export default function DefendPage() {
         </ul>
       </section>
 
-      <section aria-labelledby="common-title" className="mt-12">
+      <section id="common" aria-labelledby="common-title" className="mt-12 scroll-mt-6">
         <h2 id="common-title" className={h2}>
           Objections people raise most
         </h2>
-        <p className={lead}>Each card gives the heart of the Catholic response; open it for the full answer, the Scripture and the replies to further objections.</p>
-        <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+        <p className={lead}>The heart of each Catholic response, with its key Scripture; open one for the full answer and the replies to further objections.</p>
+        {/* Natural heights (2026-12-16): cards flow in columns, so a short answer leaves no empty space. */}
+        <ul className="gap-3 md:columns-2 lg:columns-3">
           {featured.map((f) => (
-            <li key={f.href}>
-              <Link href={f.href} className="group flex h-full flex-col rounded-2xl border border-line bg-card px-4 py-3.5 transition-colors hover:border-gold hover:bg-tint">
-                <span className="text-[0.8125rem] font-semibold tracking-wide text-gold-ink uppercase">Objection</span>
-                <span className="mt-0.5 leading-snug font-semibold text-ink group-hover:text-accent">&ldquo;{f.claim}&rdquo;</span>
-                <span className="mt-2 text-base leading-snug text-ink">
+            <li key={f.href} className="mb-3 break-inside-avoid">
+              <Link href={f.href} className="group block rounded-2xl border border-line bg-card px-4 py-3.5 transition-colors hover:border-gold hover:bg-tint">
+                <span className="block text-[0.8125rem] font-semibold tracking-wide text-gold-ink uppercase">Objection</span>
+                <span className="mt-0.5 block leading-snug font-semibold text-ink group-hover:text-accent">{quoted(f.claim)}</span>
+                <span className="mt-2 block text-base leading-snug text-ink">
                   <span className="font-semibold text-accent">In short: </span>
                   {f.short}
                 </span>
-                {f.scripture && <span className="mt-1.5 text-[0.9375rem] text-ink-soft">Key Scripture: {f.scripture}</span>}
-                <span className="mt-auto inline-flex items-center gap-1 pt-3 font-semibold text-accent">
+                {f.scripture && <span className="mt-1.5 block text-[0.9375rem] text-ink-soft">Key Scripture: {f.scripture}</span>}
+                <span className="mt-2 inline-flex items-center gap-1 font-semibold text-accent">
                   Read the full answer <Glyph name="next" className="size-4" />
                 </span>
               </Link>
@@ -242,46 +296,22 @@ export default function DefendPage() {
         </ul>
       </section>
 
-      {/* By Bible verse (2026-12-15): the verses an objection turns on, chosen by book, each leading to that objection. */}
+      {/* By Bible verse (2026-12-15; 2026-12-16 any of the 73 books, by chapter and verse): the verses an objection
+          turns on, each leading to that objection. A reference typed into the search above finds them too. */}
       <section id="verses" aria-labelledby="verses-title" className="mt-12 scroll-mt-6">
         <h2 id="verses-title" className={h2}>
           Look up a Bible verse
         </h2>
         <p className={lead}>
-          {plural(verseRows.length, "verse")} that people often quote in these conversations, from {plural(verseBooks.length, "book")}. Choose a book to see its verses and the objection each one is
-          used for.
+          {plural(verseRows.length, "verse")} that people often quote in these conversations, from {plural(verseBooks.length, "book")}, each with the objection it is used for. Choose any book of the
+          Bible, and a chapter or verse if you like. This is an index of objections, not a commentary on every verse.
         </p>
-        <Chooser
-          label="Books of the Bible"
-          initial={firstBook.book.slug}
-          items={verseBooks.map(({ book, rows }) => ({
-            id: book.slug,
-            tab: (
-              <>
-                {book.name} <span className="opacity-80">{rows.length}</span>
-              </>
-            ),
-            panel: (
-              <ul className="mt-2 divide-y divide-line rounded-2xl border border-line bg-card px-4 sm:px-5">
-                {rows.map(([verse, items]) => (
-                  <li key={verse} className="grid gap-x-6 py-3 sm:grid-cols-[10rem_1fr]">
-                    <p className="font-semibold text-ink">{verse}</p>
-                    <ul>
-                      {items.map((i) => (
-                        <li key={i.href}>
-                          <Link href={i.href} className="inline-flex min-h-11 items-center py-1 leading-snug font-medium text-accent underline decoration-line underline-offset-4 hover:decoration-accent">
-                            &ldquo;{i.claim}&rdquo;
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </li>
-                ))}
-              </ul>
-            ),
-          }))}
+        <VerseLookup
+          rows={verseRows.map(([verse, items]) => ({ verse, items }))}
+          bookHrefs={BIBLE_BOOKS.map((b) => bookHref(books.find((x) => x.name === b.name)!))}
+          initialBook={BIBLE_BOOKS.findIndex((b) => b.name === firstBook.book.name)}
         />
-        <p className="mt-2 text-base text-ink-soft">Or search a reference above, such as Matthew 16:18 or John 6:63.</p>
+        <p className="mt-3 text-base text-ink-soft">Or search a reference above, such as Matthew 16:18, John 6 or 1 Corinthians 11.</p>
       </section>
 
       {/* Browse all objections: every individual objection by subject, and the common objections in everyday words. */}
@@ -290,8 +320,8 @@ export default function DefendPage() {
           Browse every objection
         </h2>
         <p className={lead}>
-          {plural(total, "objection")} are answered on {plural(debateTopics.length, "topic page")}, each with the Catholic response; {deeper} of them go a round further, with a reply to the response and
-          a note on where the disagreement stands. Open a subject to see them all.
+          The complete list: {plural(total, "objection")} are answered on {plural(debateTopics.length, "topic page")}, each with the Catholic response; {deeper} of them go a round further, with a reply
+          to the response and a note on where the disagreement stands. Open a subject to see them all.
         </p>
         <div className="grid items-start gap-3 lg:grid-cols-2">
           {[...bySubject.filter((x) => x.topics.length), ...(unassigned.length ? [{ s: { slug: "other", title: "Other questions" }, topics: unassigned }] : [])].map(({ s, topics }) => (
@@ -312,7 +342,8 @@ export default function DefendPage() {
 
         <h3 className="type-h3 mt-10 text-ink">Common objections, in everyday words</h3>
         <p className="mt-1 mb-4 max-w-3xl leading-relaxed text-ink-soft">
-          {plural(curated.length, "objection")} as people usually put them, gathered by theme, each leading to its answer. Most are the same objections as above, in the words you are likely to hear.
+          A shorter, curated list: {plural(curated.length, "objection")} as people usually put them, gathered by theme, each leading to its answer. Most are objections from the complete list above,
+          in the words you are likely to hear.
         </p>
         <div className="grid items-start gap-3 lg:grid-cols-2">
           {commonArguments.map((g, gi) => (
@@ -426,40 +457,51 @@ export default function DefendPage() {
                 {questions.length > 0 && (
                   <>
                     <h4 className="mt-5 font-semibold text-gold-ink">Side by side, question by question</h4>
-                    <p className="mt-1 text-base text-ink-soft">Open a question to see both views in their own words, then the objections and the Catholic responses.</p>
-                    <div className="mt-2 grid gap-2 lg:grid-cols-2">
-                      {questions.map(({ q, views }) => (
-                        <details key={q.slug} className="group rounded-xl border border-line bg-page open:lg:col-span-2">
-                          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 hover:bg-tint">
-                            <span className="leading-snug font-medium text-ink">{q.question}</span>
-                            {openChevron}
-                          </summary>
-                          <div className="grid gap-3 border-t border-line px-3.5 py-3 md:grid-cols-2">
-                            <div className="rounded-lg bg-tint px-3.5 py-3">
-                              <p className="text-[0.8125rem] font-semibold tracking-wide text-accent uppercase">What Catholics believe</p>
-                              <p className="mt-1 leading-relaxed text-ink">{q.debate!.catholicPosition.summary}</p>
-                            </div>
-                            <div className="space-y-3 rounded-lg border border-line px-3.5 py-3">
-                              {views.map((p) => (
-                                <div key={p.tradition}>
-                                  <p className="text-[0.8125rem] font-semibold tracking-wide text-gold-ink uppercase">{getTradition(p.tradition)!.name}: their view</p>
-                                  <p className="mt-1 leading-relaxed text-ink">{p.position}</p>
+                    <p className="mt-1 text-base text-ink-soft">Open a question to see Catholic teaching and their position in their own words, then the objections and the Catholic responses.</p>
+                    {themesFor(t, questions).map(({ theme, items }) => (
+                      <div key={theme ?? "all"} className="mt-3">
+                        {theme && <h5 className="mb-1.5 text-[0.8125rem] font-semibold tracking-wide text-ink-soft uppercase">{theme}</h5>}
+                        <div className="grid gap-2 lg:grid-cols-2">
+                          {items.map(({ q, views }) => (
+                            <details key={q.slug} className="group rounded-xl border border-line bg-page open:lg:col-span-2">
+                              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 hover:bg-tint">
+                                <span className="leading-snug font-medium text-ink">{q.question}</span>
+                                {openChevron}
+                              </summary>
+                              <div className="grid gap-3 border-t border-line px-3.5 py-3 md:grid-cols-2">
+                                <div className="rounded-lg bg-tint px-3.5 py-3">
+                                  <p className="text-[0.8125rem] font-semibold tracking-wide text-accent uppercase">Catholic teaching</p>
+                                  <p className="mt-1 leading-relaxed text-ink">{q.debate!.catholicPosition.summary}</p>
                                 </div>
-                              ))}
-                            </div>
-                            <p className="md:col-span-2">
-                              <Link href={`/topic/${q.slug}#objections`} className={`inline-flex min-h-11 items-center ${textLink}`}>
-                                {plural(
-                                  views.reduce((n, p) => n + p.arguments.length, 0),
-                                  "objection",
-                                )}{" "}
-                                and the Catholic responses
-                              </Link>
-                            </p>
-                          </div>
-                        </details>
-                      ))}
-                    </div>
+                                <div className="space-y-3 rounded-lg border border-line px-3.5 py-3">
+                                  {views.map((p) => (
+                                    <div key={p.tradition}>
+                                      <p className="text-[0.8125rem] font-semibold tracking-wide text-gold-ink uppercase">{getTradition(p.tradition)!.name}: their position</p>
+                                      <p className="mt-1 leading-relaxed text-ink">{p.position}</p>
+                                      {p.variations && (
+                                        <p className="mt-2 text-base leading-relaxed text-ink-soft">
+                                          <span className="font-semibold text-ink">Views within {getTradition(p.tradition)!.name}: </span>
+                                          {p.variations}
+                                        </p>
+                                      )}
+                                    </div>
+                                  ))}
+                                </div>
+                                <p className="md:col-span-2">
+                                  <Link href={`/topic/${q.slug}#objections`} className={`inline-flex min-h-11 items-center ${textLink}`}>
+                                    {plural(
+                                      views.reduce((n, p) => n + p.arguments.length, 0),
+                                      "objection",
+                                    )}{" "}
+                                    and the Catholic responses
+                                  </Link>
+                                </p>
+                              </div>
+                            </details>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
                   </>
                 )}
                 <p className="mt-4">
@@ -528,6 +570,26 @@ export default function DefendPage() {
           Catholic answers draw on four kinds of evidence. Each asks a different question and each has limits. Together they make a cumulative case, which faith receives; none of them alone proves
           every Catholic conclusion.
         </p>
+        {/* The four strands at a glance (2026-12-16), each leading to its panel below, adding up to one cumulative case. */}
+        <ol aria-label="The four strands of evidence" className="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {evidenceStrands.map((st, i) => {
+            const art = artFor("evidence", st.id);
+            return (
+              <li key={st.id} className="relative">
+                <HashLink href={`#${st.id === "scripture" || st.id === "reason" ? st.id : `strand-${st.id}`}`} className="group flex h-full items-center gap-2.5 rounded-xl border border-line bg-card p-2 pr-3 hover:border-gold hover:bg-tint">
+                  {art && <ArtImage art={art} decorative crop="square" sizes="3.5rem" className="size-14! shrink-0 rounded-lg" />}
+                  <span className="min-w-0">
+                    <span className="block text-[0.75rem] font-semibold tracking-wide text-gold-ink uppercase">Strand {i + 1}</span>
+                    <span className="block leading-tight font-semibold text-ink group-hover:text-accent">{st.title}</span>
+                  </span>
+                </HashLink>
+              </li>
+            );
+          })}
+        </ol>
+        <p className="-mt-2 mb-6 flex items-center gap-2 text-base font-medium text-accent">
+          <Glyph name="link" className="size-5" /> Together: a cumulative case, which faith receives.
+        </p>
         {/* Catholic Beliefs Through History reads all four strands for one belief at a time, so it leads (#history). */}
         <div id="history" className="scroll-mt-6 rounded-2xl border border-line bg-card">
           <Link href={BELIEFS_HREF} className="flex items-start gap-3 rounded-t-2xl px-4 py-4 transition-colors hover:bg-tint sm:px-5">
@@ -554,15 +616,20 @@ export default function DefendPage() {
           </ul>
         </div>
 
-        <ol className="mt-6 grid gap-4 md:grid-cols-2">
+        <ol className="mt-6 grid items-start gap-4 md:grid-cols-2">
           {evidenceStrands.map((s, i) => {
             const l = strandLinks[s.id];
+            const art = artFor("evidence", s.id);
             return (
               <li key={s.id} id={s.id === "scripture" || s.id === "reason" ? s.id : `strand-${s.id}`} className="flex scroll-mt-6 flex-col rounded-2xl border border-t-4 border-line border-t-gold bg-card px-4 py-4 sm:px-5">
-                <p className="flex items-center gap-2.5">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-tint text-accent">
-                    <Glyph name={s.glyph} className="size-5" />
-                  </span>
+                <p className="flex items-center gap-3">
+                  {art ? (
+                    <ArtImage art={art} crop="square" sizes="4rem" className="size-16! shrink-0 rounded-xl border border-line" />
+                  ) : (
+                    <span className="grid size-9 shrink-0 place-items-center rounded-full bg-tint text-accent">
+                      <Glyph name={s.glyph} className="size-5" />
+                    </span>
+                  )}
                   <span>
                     <span className="block text-[0.8125rem] font-semibold tracking-wide text-gold-ink uppercase">Strand {i + 1}</span>
                     <span className="block text-lg leading-tight font-semibold text-ink">{s.title}</span>
@@ -587,6 +654,11 @@ export default function DefendPage() {
                   <div className="mt-3">
                     <Chips slugs={l.chips} more={l.more} />
                   </div>
+                )}
+                {art && (
+                  <figure className="mt-3 border-t border-line pt-2">
+                    <ArtCaption art={art} caption="short" className="mt-0!" />
+                  </figure>
                 )}
               </li>
             );
@@ -633,42 +705,34 @@ export default function DefendPage() {
         <p className={lead}>
           {pathway.length} steps, from first principles to advanced study, through what is already here. Go at your own pace and in any order; there are no tests, assignments or requirements.
         </p>
-        <Hint className="mb-3">Choose a step to see where it leads.</Hint>
-        <Chooser
-          label="Steps in studying apologetics"
-          variant="steps"
-          className="lg:grid lg:grid-cols-[20rem_1fr] lg:items-start lg:gap-6"
-          items={pathway.map((step, i) => ({
-            id: `step-${i + 1}`,
-            tab: (
-              <>
-                <span className="relative z-10 grid size-8 shrink-0 place-items-center rounded-full border-2 border-accent bg-card font-semibold text-accent group-data-selected:bg-accent group-data-selected:text-on-accent">
-                  {i + 1}
-                </span>
-                <span className="pt-1 leading-snug font-medium text-ink group-data-selected:font-semibold group-data-selected:text-accent">{step.title}</span>
-              </>
-            ),
-            panel: (
-              <article className="mt-3 rounded-2xl border border-line bg-card px-4 py-4 sm:px-6 sm:py-5 lg:mt-0">
-                <p className="text-[0.8125rem] font-semibold tracking-wide text-gold-ink uppercase">
-                  Step {i + 1} of {pathway.length}
-                </p>
-                <h3 data-panel-title tabIndex={-1} className="type-h3 mt-0.5 text-ink focus:outline-none">
-                  {step.title}
-                </h3>
-                <p className="mt-1.5 leading-relaxed text-ink">{step.description}</p>
-                <ul className="mt-3 divide-y divide-line border-y border-line">
+        {/* The path (2026-12-16): every step in sight, in order, from first principles to advanced theology; each opens
+            to show where it leads (native disclosures, so it works without JavaScript). */}
+        <ol className="relative space-y-2 before:absolute before:top-5 before:bottom-5 before:left-[1.1875rem] before:w-0.5 before:bg-line">
+          {pathway.map((step, i) => (
+            <li key={step.title} id={`step-${i + 1}`} className="relative scroll-mt-6">
+              <details open={i === 0} className="group">
+                <summary className="flex cursor-pointer list-none items-start gap-3 rounded-2xl py-1.5 pr-2 hover:bg-tint">
+                  <span className="relative z-10 grid size-10 shrink-0 place-items-center rounded-full border-2 border-accent bg-card font-semibold text-accent group-open:bg-accent group-open:text-on-accent">
+                    {i + 1}
+                  </span>
+                  <span className="min-w-0 flex-1 pt-1.5">
+                    <span className="block leading-snug font-semibold text-ink">{step.title}</span>
+                    <span className="mt-0.5 block text-base leading-snug text-ink-soft">{step.description}</span>
+                  </span>
+                  {openChevron}
+                </summary>
+                <ul className="mt-1 mb-2 ml-13 divide-y divide-line rounded-2xl border border-line bg-card px-4">
                   {step.links.map(resolve).map((l) => {
                     const inner = (
                       <>
                         <span className="flex-1">
                           <span className="block text-[0.8125rem] font-semibold tracking-wide text-gold-ink uppercase">{l.kind}</span>
-                          <span className="block leading-snug font-medium text-accent group-hover:underline">{l.label}</span>
+                          <span className="block leading-snug font-medium text-accent group-hover/l:underline">{l.label}</span>
                         </span>
                         <Glyph name="next" className="size-5 text-gold-ink" />
                       </>
                     );
-                    const cls = "group flex min-h-12 items-center gap-3 py-2";
+                    const cls = "group/l flex min-h-12 items-center gap-3 py-2";
                     return (
                       <li key={l.href}>
                         {l.href.startsWith("/apologetics#") ? (
@@ -684,10 +748,31 @@ export default function DefendPage() {
                     );
                   })}
                 </ul>
-              </article>
-            ),
-          }))}
-        />
+              </details>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-3 max-w-3xl text-base text-ink-soft">Step 1 begins with first principles; step {pathway.length} reaches advanced philosophy and theology.</p>
+      </section>
+
+      {/* Advanced Catholic Studies (2026-12-16): the structured, university-level study behind the path, in sight here. */}
+      <section aria-labelledby="advanced-title" className="mt-10 rounded-2xl border border-line bg-tint px-4 py-4 sm:px-6">
+        <h2 id="advanced-title" className="type-h3 text-ink">
+          Advanced Catholic Studies
+        </h2>
+        <p className="mt-1 mb-3 max-w-3xl leading-relaxed text-ink-soft">Free, self-paced subjects in philosophy and theology, built on primary sources. These take apologetics furthest.</p>
+        <ul className="grid gap-2 md:grid-cols-3">
+          {studies.map((x) => (
+            <li key={x.slug}>
+              <CardLink href={`/learn/studies/${x.slug}`} eyebrow="Advanced Catholic Studies" title={x.title} description={x.description} />
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3">
+          <Link href="/learn/studies" className={`inline-flex min-h-11 items-center ${textLink}`}>
+            All Advanced Catholic Studies subjects
+          </Link>
+        </p>
       </section>
 
       {/* Trusted apologetics resources, by what each does best. Registry recordings only, with their review labels. */}
@@ -705,13 +790,8 @@ export default function DefendPage() {
             </div>
           ))}
         </div>
-        <h3 className="type-h3 mt-10 mb-3 text-ink">Structured study</h3>
+        <h3 className="type-h3 mt-10 mb-3 text-ink">More trusted resources</h3>
         <ul className="grid gap-3 md:grid-cols-2">
-          {studies.map((s) => (
-            <li key={s.slug}>
-              <CardLink href={`/learn/studies/${s.slug}`} eyebrow="Advanced Catholic Studies" title={s.title} description={s.description} />
-            </li>
-          ))}
           <li>
             <CardLink href="/resources" title="Trusted Catholic Resources" description="Scripture, Church documents, the Church Fathers, books, articles, and videos, each linked to the original." />
           </li>
@@ -725,24 +805,40 @@ export default function DefendPage() {
   return (
     <div className="mx-auto max-w-5xl">
       <OpenOnHash />
+      {/* A compact header (2026-12-16): the promise and its foundation in Scripture, beside Christ among the teachers in
+          the Temple, so that search and the four ways in are reached without scrolling. */}
+      {/* Compact header (2026-12-16): the art floats beside the title, so on a phone the words use the full width below it
+          and the search stays near the top. */}
+      <header className="flow-root">
+        {hero && (
+          <figure className="float-right mb-2 ml-4">
+            <div className="sm:flex sm:items-end sm:gap-3">
+              <ArtCaption art={hero} caption="short" className="hidden w-36 text-right lg:block" />
+              <ArtImage art={hero} priority sizes="(min-width: 40rem) 8rem, 4.5rem" crop="square" className="w-18! rounded-xl border border-line sm:h-36! sm:w-auto! sm:aspect-auto!" />
+            </div>
+            <ArtCaption art={hero} caption="none" className="text-right text-[0.75rem] lg:hidden" />
+          </figure>
+        )}
+        <div className="max-w-3xl">
+          <h1 className="type-h1 text-ink">Defend the Faith</h1>
+          <p className="mt-2 text-ink sm:text-lg">
+            Know what you believe. Understand why you believe it. Be prepared to explain and defend the Catholic faith with truth, charity and confidence.
+          </p>
+          <p className="mt-2 text-base leading-relaxed text-ink-soft">
+            Saint Peter asks Christians to be ready to give the reason for their hope, with gentleness and respect (
+            <a href={bible("1peter/3")} target="_blank" rel="noopener noreferrer" className={textLink}>
+              1 Peter 3:15–16
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            ). Each answer here explains what the Church teaches and shows the Scripture, early Christian writings and history behind it, so you can weigh the evidence yourself.
+          </p>
+        </div>
+      </header>
       <div className="max-w-3xl">
-        <h1 className="type-h1 text-ink">Defend the Faith</h1>
-        <p className="type-lead mt-4 text-ink">
-          Know what you believe. Understand why you believe it. Be prepared to explain and defend the Catholic faith with truth, charity and confidence.
-        </p>
-        <p className="mt-3 leading-relaxed text-ink-soft">
-          Saint Peter asks Christians to be ready to give the reason for their hope, with gentleness and respect (
-          <a href={bible("1peter/3")} target="_blank" rel="noopener noreferrer" className={textLink}>
-            1 Peter 3:15–16
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
-          ). Each answer here explains what the Church teaches and shows the Scripture, early Christian writings and history behind it, so you can weigh the evidence yourself.
-        </p>
-
         {/* The site's own search: objections as people put them, subjects, traditions and Scripture references all reach
             their answers (lib/search.ts). The words are handed over in memory, never put in the address. */}
-        <SearchHandoffForm prefetch={false} role="search" aria-label="Search answers to objections" className="relative mt-5">
-          <label htmlFor="defend-search" className="mb-2 block font-semibold text-ink">
+        <SearchHandoffForm prefetch={false} from={{ href: "/apologetics", label: "Defend the Faith" }} role="search" aria-label="Search answers to objections" className="relative mt-4">
+          <label htmlFor="defend-search" className="mb-1.5 block font-semibold text-ink">
             Search an objection, subject, tradition or verse
           </label>
           <div className="relative">
@@ -770,7 +866,7 @@ export default function DefendPage() {
               <span className="sr-only sm:not-sr-only">Search</span>
             </button>
           </div>
-          <p id="defend-search-hint" className="mt-2 text-base text-ink-soft">
+          <p id="defend-search-hint" className="mt-1.5 text-base text-ink-soft">
             For example: faith alone, John 6, Matthew 16:18, the papacy, Islam, the Resurrection.
           </p>
         </SearchHandoffForm>

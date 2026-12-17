@@ -1,6 +1,8 @@
 // Local search: text normalization, a small in-memory index, and ranking.
 // Pure functions with no dependencies, so they run anywhere and are easy to test.
 
+import { matchLevel, parsePassage, parseReference, type Span } from "./bible-ref";
+
 export type SearchKind = "topic" | "objection" | "tradition" | "category" | "lesson" | "resource";
 
 export type SearchEntry = {
@@ -21,6 +23,10 @@ export type SearchEntry = {
   // entry's phrasings, it counts for less (PART_SHARE) and never ranks above that page, so questions and topic words keep
   // opening the full answer and the pages they opened before.
   parent?: string;
+  // The Bible passages this entry is about (2026-12-16): a topic's Scripture, the verses an objection turns on, a book
+  // of the Bible. A query that is a reference ("John 6", "1 Cor 11:24") lists the entries whose passages it falls in
+  // first, closest match first, so a passage outranks every page that only shares a word ("John") with it.
+  refs?: string[];
 };
 
 export type SearchResult = { entry: SearchEntry; score: number };
@@ -97,19 +103,54 @@ function matchQuality(term: string, word: string, fuzzy: boolean): number {
   return 0;
 }
 
-type IndexedEntry = { entry: SearchEntry; fields: { text: string; words: string[]; weight: number }[] };
+type IndexedEntry = { entry: SearchEntry; fields: { text: string; words: string[]; weight: number }[]; spans: Span[] };
 export type SearchIndex = { items: IndexedEntry[]; vocabulary: string[] };
 
 export function buildIndex(entries: SearchEntry[]): SearchIndex {
   const items = entries.map((entry) => ({
     entry,
     fields: entry.fields.map(([text, weight]) => ({ text: normalize(text), words: tokenize(text), weight })),
+    spans: (entry.refs ?? []).flatMap(parsePassage),
   }));
   const vocabulary = [...new Set(items.flatMap((i) => i.fields.flatMap((f) => f.words)))];
   return { items, vocabulary };
 }
 
-export function search({ items, vocabulary }: SearchIndex, query: string): SearchResult[] {
+export function search(index: SearchIndex, query: string): SearchResult[] {
+  const ref = parseReference(query);
+  if (!ref || ref.chapter === undefined) return searchWords(index, query);
+  // A Bible reference: the entries about that passage, closest first (exact verses, then passages around them, then
+  // the chapter, then other verses of the chapter, then the book itself). Pages and parts of pages (objections) rank
+  // together here, since the reference names the verse an objection turns on. Then any other entry that names the
+  // reference itself ("John 6" in a title or keyword); entries that share only the book's name
+  // ("John Henry Newman"), or the book and the number apart ("James 5:16 … 2 Corinthians"), are left out.
+  const level = new Map<IndexedEntry, number>();
+  for (const item of index.items) {
+    const l = item.spans.length ? matchLevel(ref, item.spans) : 0;
+    if (l > 0) level.set(item, l);
+  }
+  // Within one closeness: an objection naming exactly these verses first; then pages whose own objections turn on the
+  // passage (the answers to it), then pages that cover more of it, then the narrower passage.
+  const width = (item: IndexedEntry) => Math.min(...item.spans.map((s) => s.end - s.start));
+  const [qs, qe] = ref.from === undefined ? [ref.chapter * 1000, ref.chapter * 1000 + 999] : [ref.chapter * 1000 + ref.from, ref.chapter * 1000 + ref.to!];
+  const cover = (item: IndexedEntry) => Math.max(0, ...item.spans.filter((s) => s.book === ref.book).map((s) => Math.min(s.end, qe) - Math.max(s.start, qs) + 1));
+  const answers = new Map<string, number>();
+  for (const [item] of level) if (item.entry.parent) answers.set(item.entry.parent, (answers.get(item.entry.parent) ?? 0) + 1);
+  const band = (item: IndexedEntry, l: number) => (l === 5 && item.entry.kind === "objection" ? 5 : Math.min(l, 4));
+  const rank = [...level].map(([item, l]) => ({ item, key: [band(item, l), answers.get(item.entry.href) ?? 0, ref.from === undefined ? cover(item) : 0, -width(item)] }));
+  rank.sort((a, b) => b.key[0] - a.key[0] || b.key[1] - a.key[1] || b.key[2] - a.key[2] || b.key[3] - a.key[3]);
+  const byPassage = rank.map(({ item }, i): SearchResult => ({ entry: item.entry, score: 10_000 - i }));
+  const seen = new Set(byPassage.map((r) => r.entry.href));
+  const phrase = ` ${normalize(query)} `;
+  const other = searchWords(index, query).filter((r) => {
+    if (seen.has(r.entry.href)) return false;
+    const item = index.items.find((i) => i.entry === r.entry)!;
+    return item.fields.some((f) => f.weight >= WEIGHT.context && ` ${f.text} `.includes(phrase));
+  });
+  return [...byPassage, ...other];
+}
+
+function searchWords({ items, vocabulary }: SearchIndex, query: string): SearchResult[] {
   const phrase = normalize(query);
   const allTerms = [...new Set(phrase.split(" ").filter(Boolean))];
   const meaningful = allTerms.filter((t) => !STOP_WORDS.has(t));

@@ -107,7 +107,7 @@ export function DefendExperiences({
       <nav
         ref={nav}
         aria-label="Ways to use Defend the Faith"
-        className="mt-8 scroll-mt-4"
+        className="mt-5 scroll-mt-4"
       >
         <ul className="grid grid-cols-2 gap-2 lg:grid-cols-4">
           {experiences.map((x) => {
@@ -118,7 +118,7 @@ export function DefendExperiences({
                   href={`#${x.id}`}
                   onClick={choose(x.id)}
                   aria-current={on ? "true" : undefined}
-                  className={`flex h-full min-h-20 flex-col gap-1 rounded-2xl border px-3.5 py-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-ink sm:px-4 ${on ? "border-accent bg-accent text-on-accent shadow-sm" : "border-line bg-card text-ink hover:border-gold hover:bg-tint"}`}
+                  className={`flex h-full min-h-16 flex-col gap-1 rounded-2xl border px-3 py-2.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-ink sm:px-4 ${on ? "border-accent bg-accent text-on-accent shadow-sm" : "border-line bg-card text-ink hover:border-gold hover:bg-tint"}`}
                 >
                   <span className="flex items-center gap-2">
                     <span

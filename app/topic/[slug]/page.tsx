@@ -9,6 +9,8 @@ import { SaveButton } from "@/components/save-button";
 import { ProfileFacts, ProfileLessons, ProfilePeople, YoungMartyrNote } from "@/components/profile";
 import { Segments } from "@/components/segments";
 import { OpenOnHash } from "@/components/open-on-hash";
+import { HashLink } from "@/components/hash-link";
+import { ScrollRow } from "@/components/explorer-ui";
 import { lessonsForTopic } from "@/content/studies";
 import { apologeticsSubjects, subjectHref } from "@/content/apologetics";
 import { levelLabel } from "@/content/types";
@@ -63,6 +65,9 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
     : category.pillar === "life"
       ? { href: "/life", label: "Every Season of Life" } // Faith & Life topics return to the experience they came from (within Live, NE1).
       : { href: `/category/${category.slug}`, label: category.title };
+  // The Defend subject an argument page is filed under (2026-12-16): offered at the top as the way back to apologetics,
+  // whichever way the page was reached, since the page itself keeps one address and its home category.
+  const defendSubject = topic.debate ? apologeticsSubjects.find((s) => s.key.includes(topic.slug) || s.more.includes(topic.slug)) : undefined;
   const { catechism = [], scripture = [], documents = [] } = topic.teaching;
   const notedScripture = scripture.filter((ref) => ref.note);
   const plainScripture = scripture.filter((ref) => !ref.note);
@@ -95,7 +100,12 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
   return (
     <article className="mx-auto max-w-[44rem]">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <BackLink {...back} />
+        <div className="flex flex-wrap items-center gap-x-4">
+          <BackLink {...back} />
+          {defendSubject && back.href !== "/apologetics" && (
+            <BackLink href={subjectHref(defendSubject)} label={`Defend: ${defendSubject.title}`} />
+          )}
+        </div>
         <SaveButton kind="topic" id={topic.slug} title={topic.question} />
       </div>
       <ArtHeader at={["topic", topic.slug]} className="mt-4">
@@ -113,13 +123,13 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
           <Segments segments={cite(topic.summary)} />
         </p>
         {media.length > 0 && (
-          <a href="#watch" className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-card px-4 font-medium text-accent transition-colors hover:border-gold">
+          <HashLink href="#watch" className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-card px-4 font-medium text-accent transition-colors hover:border-gold">
             <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="12" cy="12" r="9" />
               <path d="m10 8.5 5.5 3.5-5.5 3.5z" />
             </svg>
             Watch &amp; Learn ({media.length})
-          </a>
+          </HashLink>
         )}
       </section>
       </ArtHeader>
@@ -137,7 +147,7 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
                 <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
                   <span className="font-medium text-ink">Key Scripture:</span>
                   {key.map((r) => (
-                    <a
+                    <HashLink
                       key={r.passage}
                       href={r.note ? `#scripture-${slugify(r.passage)}` : r.url}
                       {...(r.note ? {} : { target: "_blank", rel: "noopener noreferrer" })}
@@ -145,7 +155,7 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
                     >
                       {r.passage}
                       {!r.note && <span className="sr-only"> (opens in a new tab)</span>}
-                    </a>
+                    </HashLink>
                   ))}
                 </p>
               )}
@@ -153,17 +163,41 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
             </div>
           );
         })()}
-      {topic.debate &&
-        (() => {
-          const subject = apologeticsSubjects.find((s) => s.key.includes(topic.slug) || s.more.includes(topic.slug));
-          return (
-            <CaseMap
-              topic={topic}
-              scriptureHref={(passage, hasNote, url) => (hasNote ? `#scripture-${slugify(passage)}` : url)}
-              subject={subject && { href: subjectHref(subject), title: subject.title }}
-            />
-          );
-        })()}
+      {topic.debate && (
+        <CaseMap
+          topic={topic}
+          scriptureHref={(passage, hasNote, url) => (hasNote ? `#scripture-${slugify(passage)}` : url)}
+          subject={defendSubject && { href: subjectHref(defendSubject), title: defendSubject.title }}
+        />
+      )}
+      {/* The parts of an argument page (2026-12-16), in order, kept in sight while reading so that any part, the
+          objections above all, is one tap away. Only the parts this page has. */}
+      {topic.debate && (
+        <nav aria-label="Parts of this answer" className="z-[5] -mx-4 mt-4 border-b border-line bg-page px-4 sm:-mx-6 sm:px-6 [@media(min-height:36rem)]:sticky [@media(min-height:36rem)]:top-0">
+          <ScrollRow className="-mx-1 overflow-x-auto px-1 py-2 [scrollbar-width:none]">
+            <ul className="flex gap-1">
+              {[
+                ["#case", "The case"],
+                explanation.open.length > 0 ? ["#explanation", "Explanation"] : paragraphs.length > 0 ? ["#learn-more", "Explanation"] : null,
+                scripture.length > 0 || catechism.length > 0 || documents.length > 0 || fathers ? ["#teaching", "Scripture & Church"] : null,
+                fathers ? ["#from-the-fathers", "Early Church"] : null,
+                ["#objections", `Objections (${topic.debate.perspectives.reduce((n, p) => n + p.arguments.length, 0)})`],
+                media.length > 0 ? ["#watch", "Watch"] : null,
+                reading.length > 0 ? ["#deeper", "Resources"] : null,
+                deeperLessons.length > 0 ? ["#go-deeper", "Go deeper"] : null,
+              ]
+                .filter((x): x is string[] => x !== null)
+                .map(([href, label]) => (
+                  <li key={href} className="shrink-0">
+                    <HashLink href={href} className="inline-flex min-h-11 items-center rounded-full px-3 font-medium whitespace-nowrap text-accent hover:bg-well">
+                      {label}
+                    </HashLink>
+                  </li>
+                ))}
+            </ul>
+          </ScrollRow>
+        </nav>
+      )}
 
       {topic.profile?.martyr && topic.profile.young && <YoungMartyrNote />}
       {topic.profile && <ProfileFacts profile={topic.profile} />}
@@ -423,6 +457,9 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
         </section>
       )}
 
+      {/* Objections and the Catholic responses come straight after the evidence they turn on (2026-12-16). */}
+      {topic.debate && <DebateSections debate={topic.debate} question={topic.question} />}
+
       {media.length > 0 && (
         <section id="watch" aria-labelledby="watch-title" className="mt-12 scroll-mt-6">
           <SectionTitle id="watch-title">Watch &amp; Learn</SectionTitle>
@@ -450,8 +487,6 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
           </ul>
         </section>
       )}
-
-      {topic.debate && <DebateSections debate={topic.debate} question={topic.question} />}
 
       {massStep && (
         <nav aria-labelledby="follow" className="mt-12">

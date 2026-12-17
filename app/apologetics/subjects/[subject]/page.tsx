@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { HashLink } from "@/components/hash-link";
 import { notFound } from "next/navigation";
 import { BackLink, CardLink, SectionTitle } from "@/components/cards";
 import { ObjectionList, ObjectionsByTopic, QuickAnswer } from "@/components/apologetics";
@@ -59,9 +60,9 @@ export default async function SubjectPage({ params }: PageProps<"/apologetics/su
         <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
           {menu.map(([id, label]) => (
             <li key={id} className="shrink-0">
-              <a href={`#${id}`} className="inline-flex min-h-11 items-center rounded-full border border-line bg-card px-4 font-medium whitespace-nowrap text-accent hover:border-gold">
+              <HashLink href={`#${id}`} className="inline-flex min-h-11 items-center rounded-full border border-line bg-card px-4 font-medium whitespace-nowrap text-accent hover:border-gold">
                 {label}
-              </a>
+              </HashLink>
             </li>
           ))}
         </ul>

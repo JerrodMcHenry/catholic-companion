@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BackLink, CardLink, MediaList, ResourceList, SectionTitle, TopicList } from "@/components/cards";
+import { HashLink } from "@/components/hash-link";
 import { SaveButton } from "@/components/save-button";
 import { TraditionObjections } from "@/components/debate";
 import { apologeticsSubjects } from "@/content/apologetics";
@@ -70,9 +71,9 @@ export default async function TraditionPage({ params }: PageProps<"/apologetics/
         <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
           {menu.filter(([, , on]) => on).map(([id, label]) => (
             <li key={id} className="shrink-0">
-              <a href={`#${id}`} className="inline-flex min-h-11 items-center rounded-full border border-line bg-card px-4 font-medium whitespace-nowrap text-accent hover:border-gold">
+              <HashLink href={`#${id}`} className="inline-flex min-h-11 items-center rounded-full border border-line bg-card px-4 font-medium whitespace-nowrap text-accent hover:border-gold">
                 {label}
-              </a>
+              </HashLink>
             </li>
           ))}
         </ul>

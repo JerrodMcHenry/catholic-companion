@@ -34,7 +34,16 @@ import { apologeticsSubjects, subjectHref } from "./apologetics";
 import { CHURCH_HISTORY_HREF, periodHref, periodSearchTerms, periods } from "./church-history";
 import type { Topic } from "./types";
 
-const firstSentence = (text = "") => text.match(/^.*?[.?!](\s|$)/)?.[0].trim() ?? text;
+// The first sentence, for a result's description. A full stop after an abbreviation or an initial ("St.", "Sts.",
+// "Fr.", "cf.", "C. S. Lewis") does not end it (2026-12-16: "…became a student of St." was cut there).
+const firstSentence = (text = "") => {
+  const end = /[.?!](?=\s|$)/g;
+  for (let m = end.exec(text); m; m = end.exec(text)) {
+    if (m[0] === "." && /(?:\b(?:Sts?|Bl|Ven|Fr|Dr|Mt|Mk|Lk|Jn|ch|cf|vol|nos?|art|e\.g|i\.e|vs|ca|c)|\b[A-Z])$/.test(text.slice(Math.max(0, m.index - 4), m.index))) continue;
+    return text.slice(0, m.index + 1).trim();
+  }
+  return text.trim();
+};
 
 // "309–314, 324" → "309 310 311 312 313 314 324", so a search for "311" finds it.
 function expandParagraphs(paragraphs: string) {
@@ -126,6 +135,7 @@ export function searchEntries(): SearchEntry[] {
       href: `/topic/${t.slug}`,
       label: getCategory(t.category)!.title,
       description: firstSentence(t.summary),
+      refs: (t.teaching.scripture ?? []).map((s) => s.passage),
       fields: [
         [t.question, WEIGHT.title],
         [t.title, WEIGHT.title],
@@ -169,6 +179,7 @@ export function searchEntries(): SearchEntry[] {
           description: `Catholic response: ${firstSentence(a.response)}`,
           safety: "avoid-in-crisis",
           parent: `/topic/${t.slug}`,
+          refs: a.verses,
           fields: [
             [a.claim, WEIGHT.phrasing],
             ...(a.ask ?? []).map((q): [string, number] => [q, WEIGHT.phrasing]),
@@ -480,6 +491,7 @@ export function searchEntries(): SearchEntry[] {
       href: bookHref(b),
       label: `Book of the Bible · ${groupOf(b).title}`,
       description: b.short,
+      refs: [b.name], // The whole book: listed after the passages for a reference such as "John 6" (lib/search.ts).
       fields: [
         [b.name, WEIGHT.keyword],
         // Other names ("Second Chronicles", "Qoheleth", "Apocalypse") at context weight, so "second" or a shared word

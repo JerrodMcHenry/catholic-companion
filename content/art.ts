@@ -27,6 +27,8 @@ export const artPlacement = {
     studies: "subj-reason",
     "faith-journeys": "era-fulfillment",
     start: "baptism",
+    // Defend the Faith (2026-12-16): the boy Jesus answering and questioning the teachers in the Temple (Luke 2:46–47).
+    apologetics: "finding",
   },
   // Today: the season the day falls in (the key Today uses).
   season: {
@@ -173,6 +175,15 @@ export const artPlacement = {
     "step-beliefs": "subj-trinity",
     "step-live": "live-hero",
     "step-deepen": "learn-hero",
+  },
+  // Defend the Faith, Explore the Evidence (2026-12-16): one work for each strand of evidence. St Jerome translating
+  // Scripture; the earliest Christian art (the praying woman of the catacomb); the first council at Nicaea; and the
+  // triumph of St Thomas Aquinas, for reason.
+  evidence: {
+    scripture: "subj-scripture",
+    "early-church": "period-martyrs",
+    history: "period-councils",
+    reason: "subj-reason",
   },
   journey: {
     eucharist: "institution",
