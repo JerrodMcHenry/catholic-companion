@@ -389,7 +389,8 @@ for (const q of ["I want to kill myself", "I want to die", "my husband hits me",
 
 // 8. Housekeeping (D12): the objection count on Learn is derived from the data.
 const learnSrc = read("app/learn/page.tsx");
-ok(!/All 41 objections/.test(learnSrc) && /All \$\{objectionCount\} objections/.test(learnSrc), "Learn derives the objection count from the data");
+// 2026-12-16: "All 47 objections" linked to a page answering 185. Both numbers are now derived, and labelled apart.
+ok(!/All 41 objections/.test(learnSrc) && /All \$\{objectionTotal\} objections answered/.test(learnSrc) && /\$\{objectionCount\} common objections in everyday words/.test(learnSrc), "Learn derives the objection counts from the data");
 
 // 9. The built pages (npm run build).
 const APP = `${R}/.next/server/app`;
@@ -465,8 +466,12 @@ else {
   ok(unit3.includes(`href="${SH.SH_HREF}"`), "Foundations unit 3 links the overview");
   const ocia = (pages.get("/start") ?? "").split('id="ocia-scripture"')[1]?.split("</article>")[0] ?? "";
   ok(ocia.includes(`href="${SH.SH_HREF}"`), "the OCIA subject Sacred Scripture links the overview");
+  // "All N objections" is the total answered on topic pages (as Defend the Faith counts them); the curated list is
+  // labelled as common objections in everyday words, so the two numbers are not confused (2026-12-16).
   const n = C.commonArguments.reduce((a, g) => a + g.items.length, 0);
-  ok((pages.get("/learn") ?? "").includes(`All ${n} objections`) || (pages.get("/learn") ?? "").includes(`All <!-- -->${n}<!-- --> objections`), `Learn shows the real objection count (${n})`);
+  const total = C.debateTopics.reduce((a, t) => a + t.debate.perspectives.reduce((k, p) => k + p.arguments.length, 0), 0);
+  const learnHtml = (pages.get("/learn") ?? "").replace(/<!-- -->/g, "");
+  ok(learnHtml.includes(`All ${total} objections answered`) && learnHtml.includes(`${n} common objections in everyday words`), `Learn shows the real objection counts (${total} in all, ${n} common)`);
 }
 
 console.log(`Salvation History: ${SH.publishedEras.length} of ${SH.eras.length} eras published; ${SH.publishedEras.reduce((a, e) => a + e.sections.length, 0)} sections`);

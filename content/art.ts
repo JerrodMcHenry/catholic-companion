@@ -160,6 +160,20 @@ export const artPlacement = {
     sunday: "mass-hero",
     live: "live-hero",
   },
+  // Learn the Faith (2026-12-16): Catholic Foundations (Christ teaching), the two explorers on the Overview (St Jerome
+  // with Scripture; the keys given to Peter), and the steps of Start Here's suggested path.
+  learn: {
+    foundations: "proclamation",
+    "bible-explorer": "subj-scripture",
+    "church-explorer": "subj-church",
+    "step-encounter": "era-beginning",
+    "step-jesus": "era-christ",
+    "step-scripture": "subj-scripture",
+    "step-church": "pentecost",
+    "step-beliefs": "subj-trinity",
+    "step-live": "live-hero",
+    "step-deepen": "learn-hero",
+  },
   journey: {
     eucharist: "institution",
     mary: "annunciation",

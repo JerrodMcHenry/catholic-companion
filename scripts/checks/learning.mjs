@@ -4,6 +4,8 @@
 // npm run check:learning
 import { existsSync, readFileSync } from "node:fs";
 const R = new URL("../../", import.meta.url).pathname.replace(/\/$/, "");
+// Every link on Learn the Faith at commit f0c8a36, before the 2026-12-16 redesign (a regression list: none may be lost).
+const LEARN_BEFORE = ["/apologetics", "/apologetics#arguments", "/apologetics#traditions", "/apologetics/beliefs-through-history", "/apologetics/beliefs-through-history/eucharist-and-mass", "/apologetics/beliefs-through-history/mary", "/apologetics/beliefs-through-history/papacy-and-succession", "/bible-study", "/category/becoming-catholic", "/category/beliefs", "/category/bible", "/category/church", "/category/faith-and-reason", "/category/history", "/category/mary-and-the-saints", "/category/mary-and-the-saints#doctors", "/category/mary-and-the-saints#martyrs", "/category/mary-and-the-saints#mary", "/category/mary-and-the-saints#modern", "/category/mary-and-the-saints#understanding", "/category/mary-and-the-saints#young-saints", "/category/mass", "/category/sacraments", "/learn/bible", "/learn/bible/books", "/learn/bible/connections", "/learn/bible/covenants", "/learn/bible/people", "/learn/church-explorer", "/learn/church-explorer/apostles", "/learn/church-explorer/beliefs", "/learn/church-explorer/councils", "/learn/church-explorer/people", "/learn/church-explorer/popes", "/learn/church-history", "/learn/church-history#continuity", "/learn/church-history#difficult-chapters", "/learn/church-history#periods", "/learn/faith-journeys", "/learn/faith-journeys#baptism", "/learn/faith-journeys#church", "/learn/faith-journeys#confession", "/learn/faith-journeys#eucharist", "/learn/faith-journeys#jesus", "/learn/faith-journeys#mary", "/learn/faith-journeys#papacy", "/learn/faith-journeys#salvation", "/learn/faith-journeys#scripture-and-tradition", "/learn/faith-journeys#trinity", "/learn/foundations", "/learn/salvation-history", "/learn/salvation-history#eras", "/learn/scripture", "/learn/scripture#new-testament", "/learn/scripture#old-testament", "/learn/scripture/how-we-got-the-bible", "/learn/studies", "/learn/studies/church-history-councils", "/learn/studies/introduction", "/learn/studies/sacred-scripture", "/resources", "/sacred-art", "/start", "/start#growth", "/start#ocia", "/topic/catholic-bible-books", "/topic/council-of-nicaea", "/topic/early-church", "/topic/how-are-we-saved", "/topic/seven-sacraments", "/topic/what-do-catholics-believe", "/topic/what-happens-at-mass", "/topic/what-is-sacred-tradition", "/topic/what-is-the-eucharist", "/topic/what-is-the-trinity", "/topic/where-to-start-reading-the-bible", "/topic/who-are-the-church-fathers", "/topic/who-is-jesus"];
 const C = await import(`${R}/content/index.ts`);
 const { foundationsUnits, legacyStages } = await import(`${R}/content/learning.ts`);
 const { studiesSubjects } = await import(`${R}/content/studies.ts`);
@@ -59,13 +61,33 @@ if (built) {
   // Foundations course), then the beliefs. /explore is a compatibility alias that renders the same page, so its old
   // anchors (#start, #understand, #questions, #deeper) still land on their sections.
   const d = page("/learn");
-  const order = ["Start Here", "New here? Start here", "The OCIA Companion", "Catholic Foundations", "Understand the Catholic Faith", "What Catholics Believe", "Questions &amp; Objections", "Go Deeper"].map((t) => d.indexOf(`>${t}<`));
+  // 2026-12-16: the Overview (the three ways to learn) now comes first and names some of these programs too, so the
+  // order of the sections from before is read from the Start Here section on.
+  const order = ["Start Here", "New here? Start here", "The OCIA Companion", "Catholic Foundations", "Understand the Catholic Faith", "What Catholics Believe", "Questions &amp; Objections", "Go Deeper"].map((t) => d.indexOf(`>${t}<`, d.indexOf('id="start"')));
   ok(order.every((i) => i > 0) && order.every((x, i) => i === 0 || order[i - 1] < x), `Learn: the sections and starting points in order (${order})`);
   const cardHref = (title) => d.match(new RegExp(`href="([^"]+)"[^>]*>(?:(?!</a>)[\\s\\S])*?>${title.replace(/[?]/g, "\\$&")}<`))?.[1];
   const starts = ["New here? Start here", "The OCIA Companion", "Catholic Foundations"].map(cardHref);
   ok(JSON.stringify(starts) === JSON.stringify(["/topic/what-do-catholics-believe", "/start", "/learn/foundations"]), `Learn: the three starting points lead to different places: ${starts}`);
   ok(!/>Educational Paths</.test(d) && !/>Discover the Faith</.test(d), "Learn: the old names are gone");
   for (const h of ["/start#ocia", "/learn/foundations", "/learn/studies", "/bible-study", "/resources", "/apologetics", "/category/becoming-catholic", "/category/sacraments", "/category/mass"]) ok(d.includes(`href="${h}"`) && resolves(h), `Learn links ${h}`);
+  // Regression (2026-12-16). A redesign that hid Learn's content behind script-chosen views, sharing Today's view
+  // state, could show Today's menu with no content after moving between the two pages, and left Catholic Foundations
+  // and Advanced Catholic Studies a tab away. Learn is one page whose content always shows:
+  ok(!/data-view=|data-tv|dataset\.tv/.test(d), "Learn: no script-chosen views (nothing on the page is hidden until a script runs)");
+  ok(!readFileSync(`${R}/app/learn/page.tsx`, "utf8").includes("today-views"), "Learn: does not share Today's view components or state");
+  // The Overview names the three ways to learn and each program by name, with a direct link, before anything else.
+  {
+    const ov = d.slice(d.indexOf('id="overview"'), d.indexOf('id="start"'));
+    for (const t of ["Structured Learning", "Interactive Exploration", "Explore by Subject"]) ok(ov.includes(`>${t}<`), `Learn Overview: "${t}"`);
+    for (const [t, h] of [["Catholic Foundations", "/learn/foundations"], ["The OCIA Companion", "/start"], ["Advanced Catholic Studies", "/learn/studies"], ["Bible Explorer", "/learn/bible"], ["Church History Explorer", "/learn/church-explorer"], ["Connected Faith Journeys", "/learn/faith-journeys"]])
+      ok(new RegExp(`href="${h}"[^>]*>(?:(?!</a>)[\\s\\S])*?>${t}<`).test(ov), `Learn Overview: "${t}" is named and links to ${h}`);
+    for (const h of ["/category/beliefs", "/category/sacraments", "/category/bible", "/learn/church-history", "/category/mary-and-the-saints", "/apologetics", "/resources"]) ok(ov.includes(`href="${h}"`), `Learn Overview: explore by subject links ${h}`);
+    const { foundationsUnits } = await import(`${R}/content/learning.ts`);
+    for (const u of foundationsUnits) ok(ov.includes(`href="/learn/foundations#${u.id}"`), `Learn Overview: Foundations ${u.id} is listed`);
+    for (const x of studiesSubjects) ok(ov.includes(`href="/learn/studies/${x.slug}"`), `Learn Overview: Advanced Studies subject ${x.slug} is listed`);
+  }
+  // Every destination the Learn page linked before the 2026-12-16 redesign (commit f0c8a36) is still linked.
+  for (const h of LEARN_BEFORE) ok(d.replace(/&amp;/g, "&").includes(`href="${h}"`), `Learn still links ${h}`);
   const alias = page("/explore");
   ok(Boolean(alias) && ["start", "understand", "questions", "deeper"].every((id) => alias.includes(`id="${id}"`)) && alias.includes(">Learn the Faith<"), "/explore still renders, as Learn the Faith, with its old anchors");
   // F1-06 (F3B): the Sunday obligation and Holy Communion topics are part of Foundations, Unit 7.

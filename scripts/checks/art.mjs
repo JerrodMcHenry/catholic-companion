@@ -138,6 +138,7 @@ const places = {
   journey: journeys.map((j) => j.id),
   ocia: [...ociaPeriods.map((p) => p.id), "growth", "mass-and-sacraments", "daily-life", "after-ocia"],
   today: ["scripture", "morning", "walking", "evening", "sunday", "live"],
+  learn: ["foundations", "bible-explorer", "church-explorer", ...["encounter", "jesus", "scripture", "church", "beliefs", "live", "deepen"].map((s) => `step-${s}`)],
 };
 const used = new Set();
 for (const [kind, map] of Object.entries(artPlacement)) {

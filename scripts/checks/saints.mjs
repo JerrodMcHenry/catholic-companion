@@ -226,7 +226,9 @@ if (existsSync(built)) {
 // and every link on it reaches the category or one of its collection sections.
 if (existsSync(`${R}/.next/server/app/explore.html`)) {
   const explore = readFileSync(`${R}/.next/server/app/explore.html`, "utf8");
-  const order = ["What Catholics Believe", "Mary, Saints &amp; Martyrs", "Common Questions &amp; Objections"].map((t) => explore.indexOf(`>${t}<`));
+  // Read from the #understand section on (2026-12-16): the Overview above it lists Catholic Foundations' units, and
+  // unit 6 has the same name as the card.
+  const order = ["What Catholics Believe", "Mary, Saints &amp; Martyrs", "Common Questions &amp; Objections"].map((t) => explore.indexOf(`>${t}<`, explore.indexOf('id="understand"')));
   ok(order.every((i) => i > 0) && order[0] < order[1] && order[1] < order[2], "Discover: the saints card sits between What Catholics Believe and Common Questions");
   const links = [...explore.matchAll(/href="(\/category\/mary-and-the-saints(?:#[a-z-]+)?)"/g)].map((m) => m[1]);
   const ids = new Set(C.saintCollections.map((c) => c.id));
