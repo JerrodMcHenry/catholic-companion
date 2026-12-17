@@ -1599,3 +1599,16 @@ occult practices, exorcism, martyrdom and the young martyrs, Islam) where record
 review, or subjects where a recording adds little (finding a parish). The 45 Mass-part pages keep Dr. Brant Pitre
 and the Diocese of Arlington, whose series follow the Mass step by step. Saint profiles and sacramental practice
 remain tier B: watch in full before public release.
+
+## Apologetics Excellence, Phase 1 (2026-12-16)
+
+Level 1 (supplementary; title, presenter, date and description checked on the publisher's page):
+
+| Id | Title | Presenter · Channel | Topic | Note |
+|---|---|---|---|---|
+| horn-best-moral-argument | What is the Best Moral Argument for God's Existence? | Trent Horn (with Matt Fradd) · The Counsel of Trent (Catholic Answers) | does-god-exist | Page transcript read in part (about the first 40,000 characters), not in full. Two points used in answer text come from that part: he presents the argument both deductively and as an inference to the best explanation, and answers the view that moral truths are brute facts by saying they still need explaining. |
+| horn-craig-mistake | Fixing William Lane Craig's Biggest Mistake | Trent Horn · The Counsel of Trent (Catholic Answers) | does-god-exist | Page transcript read for the two points used in answer text: the scientific (Borde–Guth–Vilenkin) defense of a finite past is speculative, and the problem with an infinite past lies in the contradictions it would make possible. Not reviewed in full; Level 1. |
+
+Considered and not added: "REBUTTING Atheist Objections to the Fine-Tuning Argument" (no transcript on the page) and
+"DEBATE: God's Existence - Trent Horn Vs. Alex O'Connor" (transcript read only in part). Both have debate or rebuttal
+titles, which the review rule holds at Level 1; both wait for a full content review.

@@ -68,6 +68,16 @@ test("a Scripture reference finds the passage's answers before anything that onl
   for (const r of search(index, "1 Corinthians 11").filter((r) => r.score >= 1000)) assert.ok((r.entry.refs ?? []).some((p) => matchLevel(ref, p) > 0), r.entry.href);
 });
 
+test("an objection about a verse alone leads; objections citing it among other passages rank with the pages", () => {
+  const top = hrefs("Matthew 16:18", 3);
+  assert.equal(top[0], "/topic/peter-the-rock#objection-petros-and-petra");
+  assert.ok(top.includes("/topic/did-jesus-found-a-church"));
+  // The objection cites Matthew 16:18 with John 16:13 and 1 Timothy 3:15: still found for the verse, after the pages.
+  assert.ok(hrefs("Matthew 16:18", 10).includes("/topic/did-jesus-found-a-church#objection-authority-not-infallibility"));
+  // With no objection about the verse alone, an objection naming it exactly still leads.
+  assert.equal(hrefs("James 2:24")[0], "/topic/faith-and-works#objection-faith-alone");
+});
+
 test("ordinary searches are unchanged by reference handling", () => {
   assert.equal(hrefs("Catholics worship Mary")[0], "/topic/why-honor-mary#objection-worship-mary");
   assert.ok(hrefs("faith alone", 3).includes("/topic/faith-and-works"));

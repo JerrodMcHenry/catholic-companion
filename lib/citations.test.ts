@@ -40,6 +40,19 @@ test("Scripture links any chapter of a book the app already references", () => {
   assert.deepEqual(links("(Romans 5:8; Confessions 10; John 3 is often quoted)"), []);
 });
 
+test("books of one chapter are cited by verse and link to chapter 1", () => {
+  const one = citationData(
+    { catechism: [], scripture: [{ passage: "Philemon 8–21", url: "https://bible.usccb.org/bible/philemon/1" }, { passage: "Jude 14–15", url: "https://bible.usccb.org/bible/jude/1" }] },
+    () => undefined,
+  );
+  const l = (t: string) => citeSegments(t, one).filter((s) => s.href).map((s) => `${s.text}→${s.href}`);
+  assert.deepEqual(l("(Philemon 16; Jude 14–15; Philemon 1:24)"), [
+    "Philemon 16→https://bible.usccb.org/bible/philemon/1",
+    "Jude 14–15→https://bible.usccb.org/bible/jude/1",
+    "Philemon 1:24→https://bible.usccb.org/bible/philemon/1",
+  ]);
+});
+
 test("text is never changed, only linked", () => {
   const text = "He said so (John 14:6; CCC 1, 27), and more (Augustine, Confessions X.23).";
   assert.equal(plain(text), text);

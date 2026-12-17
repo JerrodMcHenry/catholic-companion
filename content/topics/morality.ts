@@ -20,6 +20,7 @@ export const morality: Topic[] = [
       "The end does not justify the means: a good intention “does not make behavior that is intrinsically disordered, such as lying and calumny, good or just” (CCC 1753). Some acts, such as murder, are “always gravely illicit by reason of their object,” whatever the intention or circumstances (CCC 1756). The Church calls such acts intrinsically evil.",
       "The act and the person: an act can be objectively wrong while a person's responsibility for it is lessened. Responsibility “can be diminished or even nullified by ignorance, inadvertence, duress, fear, habit, inordinate attachments, and other psychological or social factors” (CCC 1735).",
       "Out of step with modern society? Many people, including some Catholics, find parts of Catholic moral teaching hard to accept, especially on sexuality, marriage, contraception, abortion, and euthanasia. Some argue that moral understanding grows with history and experience, that appeals to “nature” are contested, and that rules formed in earlier centuries cannot simply bind people in circumstances their authors never foresaw. The Church's answer is that its moral teaching rests on what human beings are, not on the customs of one period: the natural law “is immutable and permanent throughout the variations of history” (CCC 1958). St. John Paul II granted that every person lives within a particular culture, but wrote that no one is completely defined by that culture; he added that such norms, while valid in their substance, must be applied in the light of historical circumstances and expressed in ways suited to different cultures (Veritatis Splendor 53). Catholic teaching on human dignity also leads the Church to defend the poor, workers, migrants, the sick, and the dying (see “What is Catholic social teaching?”). Disagreement is best met with honest conversation, not contempt on either side.",
+      "Secular views of morality, and the Catholic answer: philosophers who do not ground morality in God fall into three broad groups. Secular moral realists, such as Erik Wielenberg, hold that there are objective moral truths that need no foundation beyond themselves, much as many people regard truths of mathematics. Constructivists hold that moral truths are made, not found: in Kantian versions (John Rawls, Christine Korsgaard), by what rational agents as such are committed to; in Humean versions (Sharon Street), by each agent's own evaluative starting points, so that an “ideally coherent Caligula” who values suffering would, on that view, have reasons to cause it [cite:sep-constructivism-metaethics]. Anti-realists deny objective moral truth: error theorists such as J. L. Mackie hold that moral claims aim at truth but are all false, while expressivists hold that they express attitudes rather than describe facts [cite:sep-moral-anti-realism]. The Catholic natural-law tradition shares the realist's conviction that some acts are really wrong and the constructivist's emphasis on practical reason: for Aquinas, “the natural law is nothing else than the rational creature's participation of the eternal law” (Summa Theologiae I-II, q. 91, a. 2). Against all three it argues that moral truth is grounded in what human beings are and in God, the source of both their nature and its good. Each of these positions is defended by serious philosophers; the objections below set out the main points of disagreement.",
       "Conscience applies all this to real choices; see “What is conscience?” This page explains the Church's general teaching; it is not personal pastoral, medical, or legal advice. For a particular situation, speak with a priest.",
     ],
     teaching: {
@@ -37,7 +38,7 @@ export const morality: Topic[] = [
       ],
       documents: ["veritatis-splendor", "gaudium-et-spes"],
     },
-    resources: ["ca-conscience-heschmeyer", "video-ti-natural-law", "video-barron-modernity-morality"],
+    resources: ["ca-conscience-heschmeyer", "video-ti-natural-law", "video-barron-modernity-morality", "st-sep-moral-arguments", "horn-best-moral-argument", "st-summa-i-ii-q91"],
     related: ["conscience", "ten-commandments", "what-is-sin", "mortal-and-venial-sin", "thomas-more-and-john-fisher"],
     debate: {
       catholicPosition: {
@@ -84,6 +85,34 @@ export const morality: Topic[] = [
               ask: ["Natural law is a fallacy", "You can't get an ought from an is"],
             },
             {
+              id: "godless-moral-realism",
+              claim: "Objective moral truths can exist without God. They are necessary truths, like the truths of mathematics, and need no further foundation.",
+              response:
+                "Catholics welcome the agreement that some things are objectively right and wrong. The disagreement is about explanation. Moral truths are not abstract like arithmetic: they concern what is good for beings like us and they bind us to act, and the Catholic tradition explains both by grounding them in human nature and in God, the source of that nature and its good (CCC 1954–1955). On the secular realist view, it remains unexplained why such truths exist, why they concern human beings, and how creatures produced by blind processes came to know them.",
+              authority: "apologetic-argument",
+              reply: { objection: "Every view has to stop somewhere. The theist stops at God; the secular realist stops at basic moral truths. Neither has an advantage.", response: "That is a fair challenge, and it is the heart of the debate. Catholics reply that God is not one more unexplained fact but the necessary source of all being, goodness and knowledge, so that grounding morality in God also explains why there are rational creatures able to know moral truth and be bound by it. Whether that is a real advantage, or only a relocation of the stopping point, is what philosophers on both sides continue to argue." },
+              standing: "Secular moral realism is a serious and widely defended position, and its defenders have answered many of these objections. Theists argue that it leaves the existence and authority of moral truths unexplained; its defenders reply that basic truths need no explanation. Neither side regards the matter as settled.",
+              ask: ["Morality doesn't need God", "Moral facts are like math"],
+            },
+            {
+              id: "morality-is-constructed",
+              claim: "Morality is constructed by rational agents. What is right is what reasonable people would agree to, not a fact about God or nature.",
+              response:
+                "Catholics agree that reason is central to morality: the natural law is known by reason (CCC 1954–1956). Constructivism takes different forms. On Humean versions, what a person has reason to do depends on their own starting values, and some defenders accept that an ideally consistent person who valued cruelty would have reason to be cruel, a conclusion many will find hard to accept. Kantian versions avoid it by grounding morality in rational agency itself, which brings them close to the Catholic view that practical reason grasps real goods. The remaining question is why rational agency has the authority it does, and Catholics answer that it does because human beings are made by God to know and love the good.",
+              authority: "apologetic-argument",
+              standing: "Constructivism is a major position in current ethics, with Kantian and Humean versions that disagree with each other. Whether it can secure the conclusion that some acts are wrong for everyone, whatever their starting values, is one of its central debates.",
+              ask: ["Morality is a human construction", "Morality is what society agrees on"],
+            },
+            {
+              id: "evolutionary-debunking",
+              claim: "Evolution explains why we have the moral beliefs we do, so we have no reason to think they track objective moral truth.",
+              response:
+                "The philosopher Sharon Street pressed this argument against moral realism in general, and it is a serious challenge for any realist. A theist has an answer that a secular realist lacks: if God creates through natural processes, including evolution (CCC 308), then the faculties that result can be ordered toward truth, including moral truth, so their origin in evolution does not make them unreliable. Critics add that a similar debunking argument would also seem to threaten our trust in logic and mathematics, though defenders of the argument dispute that parallel.",
+              authority: "apologetic-argument",
+              standing: "Evolutionary debunking arguments are among the most discussed challenges in metaethics. Realists of every kind have offered replies, and philosophers disagree about whether the argument succeeds. Theism offers one explanation of why evolved minds could know moral truth; whether that explanation is the best one is part of the wider debate about God.",
+              ask: ["Evolution explains morality", "Morality is just evolution"],
+            },
+            {
               id: "arbitrary-rules",
               claim: "Catholic moral teaching is a list of arbitrary restrictions, especially about sex, that limit people's freedom.",
               response:
@@ -124,7 +153,7 @@ export const morality: Topic[] = [
               ask: ["Humans are just animals", "Human dignity is a religious idea"],
             },
           ],
-          sources: ["sep-moral-realism", "sep-moral-anti-realism"],
+          sources: ["sep-moral-realism", "sep-moral-anti-realism", "sep-constructivism-metaethics"],
         },
       ],
     },

@@ -28,6 +28,7 @@ export function paragraphRanges(paragraphs: string) {
 
 // "John 14:1–7" -> { book: "John", chapter: 14 }. Book names: "John", "1 John", "Song of Songs".
 const SCRIPTURE = /^((?:[1-3] )?[A-Z][a-z]+(?: of [A-Z][a-z]+)?) (\d+)\b/;
+const SINGLE_CHAPTER = new Set(["Obadiah", "Philemon", "2 John", "3 John", "Jude"]);
 export function parsePassage(passage: string) {
   const m = passage.match(SCRIPTURE);
   return m ? { book: m[1], chapter: Number(m[2]) } : undefined;
@@ -70,7 +71,10 @@ function referenceSegments(inner: string, data: CitationData): Segment[] {
     const p = parsePassage(part);
     const base = p && data.books.get(p.book);
     // Link only a complete reference ("John 14:6", "Romans 5:8–11", "Genesis 1"), not prose that starts like one.
-    if (base && /^[^,]*? \d+(?::[\d–,\s-]+[a-z]?)?$/.test(part)) return [{ text: part, href: `${base}${p.chapter}` }];
+    // Books of one chapter are cited by verse ("Philemon 16", "Jude 14–15"): they always open chapter 1.
+    const verses = p && SINGLE_CHAPTER.has(p.book) && !part.includes(":");
+    const complete = verses ? /^[^,]*? \d+(?:[–-]\d+)?$/ : /^[^,]*? \d+(?::[\d–,\s-]+[a-z]?)?$/;
+    if (base && complete.test(part)) return [{ text: part, href: `${base}${verses ? 1 : p.chapter}` }];
     return [{ text: part }];
   });
 }

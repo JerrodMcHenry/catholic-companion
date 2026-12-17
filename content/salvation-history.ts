@@ -3524,15 +3524,15 @@ export const salvationHistoryTopics = ["salvation-history"];
  * that doctrinal questions still open their topics first. Kept apart from the approved era data. Era 12's terms let an
  * anxious searcher find its careful treatment of the antichrist, the thousand years and 666; "rapture" is left out. */
 export const eraSearchTerms: Record<number, string> = {
-  1: "Genesis; Garden of Eden; the Flood; Cain and Abel",
+  1: "Genesis; Garden of Eden; the Flood; Noah; Noah's ark; Cain and Abel",
   2: "Genesis; Abrahamic covenant; covenant with Abraham",
   3: "Exodus; Moses; Pharaoh; ten plagues",
   4: "Exodus; Leviticus; Numbers; Deuteronomy; Shema; Law of Moses; Torah; Aaron",
-  5: "Joshua; Judges; Ruth; conquest of Canaan",
-  6: "1 Samuel; 2 Samuel; Psalms; Psalter; monarchy; Proverbs; Ecclesiastes; Song of Songs",
+  5: "Joshua; Judges; Ruth; conquest of Canaan; Jericho",
+  6: "1 Samuel; 2 Samuel; Psalms; Psalter; monarchy; Proverbs; Ecclesiastes; Song of Songs; Davidic covenant; covenant with David",
   7: "1 Kings; 2 Kings; Isaiah; northern kingdom; Assyria",
   8: "Jeremiah; Ezekiel; Daniel; Babylon; Babylonian captivity; Persian period; new covenant promised",
-  9: "Hellenistic period; intertestamental period; between the Testaments; Septuagint; Roman rule; Judaism in the time of Jesus",
+  9: "Hellenistic period; intertestamental period; between the Testaments; Septuagint; Roman rule; Judaism in the time of Jesus; Maccabees; Maccabean revolt; Dead Sea Scrolls; Qumran",
   10: "life of Jesus; Gospels; Passion; Holy Week; ministry of Jesus",
   11: "Acts; Book of Acts; Acts of the Apostles; Paul; Saint Paul; apostle Paul; conversion of Paul; missionary journeys; Antioch; Gentiles; circumcision; letters of Paul; epistles",
   12: "Revelation; Apocalypse; end of the world; last things; seven churches; new Jerusalem; new creation; resurrection of the dead; heaven; purgatory; antichrist; millennium; thousand years; 666",

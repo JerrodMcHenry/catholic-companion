@@ -130,15 +130,20 @@ export function search(index: SearchIndex, query: string): SearchResult[] {
     if (l > 0) level.set(item, l);
   }
   // Within one closeness: an objection naming exactly these verses first; then pages whose own objections turn on the
-  // passage (the answers to it), then pages that cover more of it, then the narrower passage.
+  // passage (the answers to it), then pages that cover more of it, then the narrower passage, then the entry that turns
+  // on fewer passages (an objection about this verse alone before one that cites it among several).
   const width = (item: IndexedEntry) => Math.min(...item.spans.map((s) => s.end - s.start));
   const [qs, qe] = ref.from === undefined ? [ref.chapter * 1000, ref.chapter * 1000 + 999] : [ref.chapter * 1000 + ref.from, ref.chapter * 1000 + ref.to!];
   const cover = (item: IndexedEntry) => Math.max(0, ...item.spans.filter((s) => s.book === ref.book).map((s) => Math.min(s.end, qe) - Math.max(s.start, qs) + 1));
   const answers = new Map<string, number>();
   for (const [item] of level) if (item.entry.parent) answers.set(item.entry.parent, (answers.get(item.entry.parent) ?? 0) + 1);
-  const band = (item: IndexedEntry, l: number) => (l === 5 && item.entry.kind === "objection" ? 5 : Math.min(l, 4));
-  const rank = [...level].map(([item, l]) => ({ item, key: [band(item, l), answers.get(item.entry.href) ?? 0, ref.from === undefined ? cover(item) : 0, -width(item)] }));
-  rank.sort((a, b) => b.key[0] - a.key[0] || b.key[1] - a.key[1] || b.key[2] - a.key[2] || b.key[3] - a.key[3]);
+  // When an objection turns on exactly these verses alone, it leads; objections that cite them among other passages
+  // then rank with the pages. Otherwise every objection naming exactly these verses leads.
+  const exact = (item: IndexedEntry, l: number) => l === 5 && item.entry.kind === "objection";
+  const sole = [...level].some(([item, l]) => exact(item, l) && item.spans.length === 1);
+  const band = (item: IndexedEntry, l: number) => (exact(item, l) && (!sole || item.spans.length === 1) ? 5 : Math.min(l, 4));
+  const rank = [...level].map(([item, l]) => ({ item, key: [band(item, l), answers.get(item.entry.href) ?? 0, ref.from === undefined ? cover(item) : 0, -width(item), -item.spans.length] }));
+  rank.sort((a, b) => b.key[0] - a.key[0] || b.key[1] - a.key[1] || b.key[2] - a.key[2] || b.key[3] - a.key[3] || b.key[4] - a.key[4]);
   const byPassage = rank.map(({ item }, i): SearchResult => ({ entry: item.entry, score: 10_000 - i }));
   const seen = new Set(byPassage.map((r) => r.entry.href));
   const phrase = ` ${normalize(query)} `;

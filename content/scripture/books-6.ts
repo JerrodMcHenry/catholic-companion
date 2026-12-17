@@ -571,7 +571,7 @@ export const books: BookText[] = [
     ],
     genre: [
       "More a sermon than a letter, 1 John circles its themes like a spiral. God is light; we must walk in the light and confess our sins, for Christ is our advocate (1 John 1:5–2:2). God is love: “God is charity: and he that abideth in charity abideth in God, and God in him” (1 John 4:16, Douay-Rheims). Love of God and love of one's brother or sister cannot be separated.",
-      "In the whole Bible the word antichrist appears only in 1 and 2 John, here of the “many antichrists” who deny the Father and the Son (1 John 2:18–22). A sentence about three witnesses in heaven (1 John 5:7–8), found in the King James Version and in older Latin Bibles, is absent from the early Greek manuscripts and is left out of modern Catholic translations.",
+      "In the whole Bible the word antichrist appears only in 1 and 2 John, here of the “many antichrists” who deny the Father and the Son (1 John 2:18–22). A sentence about three witnesses in heaven (1 John 5:7–8), found in the King James Version and in older Latin Bibles, is absent from the early Greek manuscripts and is left out of modern Catholic translations and of the Church's revised Latin Bible, the Nova Vulgata.",
     ],
     story: [
       "1 John shows a late first-century community defending the full reality of the Incarnation and learning that love is the test of true faith. Its line “God is love” stands near the summit of biblical revelation about who God is.",

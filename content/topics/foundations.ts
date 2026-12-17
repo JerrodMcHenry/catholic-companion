@@ -350,7 +350,7 @@ export const foundations: Topic[] = [
     question: "What is a dogma, and how is it different from opinion?",
     alsoKnownAs: ["Dogma", "Doctrine", "Infallible teaching", "Hierarchy of truths", "Ordinary and universal Magisterium"],
     category: "beliefs",
-    keywords: ["dogma", "doctrine", "infallible", "infallibility", "levels of teaching", "theological opinion", "what must Catholics believe", "binding teaching", "ex cathedra", "Church changed doctrine", "development of doctrine", "doctrine changes"],
+    keywords: ["dogma", "doctrine", "infallible", "infallibility", "levels of teaching", "theological opinion", "what must Catholics believe", "binding teaching", "ex cathedra", "Church changed doctrine", "development of doctrine", "doctrine changes", "development or corruption", "doctrinal corruption", "Newman's notes", "seven notes of development", "Vincent of Lérins", "public revelation", "can the Church contradict itself", "Immaculate Conception 1854", "Assumption 1950", "late doctrines", "Mysterium Ecclesiae"],
     summary:
       "A dogma is a truth that the Church teaches infallibly as revealed by God, which Catholics believe with faith. The Church teaches some truths infallibly by a solemn definition, such as a council's decree, and others through the ordinary and universal teaching of the bishops in communion with the pope. Other teachings are authoritative without being infallible, and many questions remain open to legitimate theological opinion.",
     explanation: [
@@ -359,6 +359,10 @@ export const foundations: Topic[] = [
       "Solemn definitions include the Immaculate Conception, proclaimed by Pope Pius IX in 1854, and the Assumption of Mary, defined by Pope Pius XII in 1950.",
       "Not every question is settled, and faithful theologians may disagree where the Church has not decided. The Church also speaks of a “hierarchy of truths,” because some truths are closer than others to the heart of the faith. In its apologetics sections, Catholic Companion labels each claim so readers can tell Church teaching from opinion and argument.",
       "Hasn't the Church changed its doctrines? The Church teaches that revelation is complete but “has not been made completely explicit,” so that understanding of it grows over the centuries (CCC 66, 94). In the fifth century St. Vincent of Lérins described true progress as growth “in the same doctrine, in the same sense, and in the same meaning,” like a child growing into an adult (Commonitorium 23), and the First Vatican Council taught that the meaning of a dogma once declared must never be abandoned on the pretext of understanding it more deeply (Dei Filius, ch. 4). St. John Henry Newman, writing as he was becoming Catholic, argued that as circumstances change, a living idea “changes with them in order to remain the same,” and proposed tests for telling genuine development from corruption: among them, that it keeps the same type and principles, that its beginnings anticipate its later forms, and that its later forms protect rather than overturn what came before (Essay on the Development of Christian Doctrine, chapters 1 and 5). Disciplines, such as the rules for fasting, can change. Critics point to particular teachings they regard as reversals; those claims are best examined case by case.",
+      "Public revelation and later definitions: the Church teaches that “no new public revelation is to be expected before the glorious manifestation of our Lord Jesus Christ” (CCC 66). A later definition, such as Nicaea's in 325 or the Assumption in 1950, claims to state more precisely what was already received, not to add to it. Vincent of Lérins put the rule this way: the ancient doctrines may receive “proof, illustration, definiteness,” but must keep “their completeness, their integrity, their characteristic properties” (Commonitorium 23) [cite:vincent-commonitorium].",
+      "Newman's seven notes: in chapter 5 of his Essay, Newman proposed seven marks that distinguish a genuine development from a corruption: preservation of type, continuity of principles, power of assimilation, logical sequence, anticipation of its future, conservative action upon its past, and chronic vigour. “There is no corruption,” he wrote, “if it retains one and the same type, the same principles, the same organization” [cite:newman-essay-development]. The notes are tests to be weighed together, not a formula, and Newman offered them as a historian's argument, not as a definition of the Church.",
+      "Three examples: on the Trinity, the New Testament speaks of Father, Son and Spirit and worships Jesus as Lord; the Council of Nicaea (325) answered Arius by confessing the Son consubstantial with the Father, a word not found in Scripture, and the Council of Constantinople (381) confessed the Holy Spirit, with the Father and the Son, worshipped and glorified. On Christ, the Councils of Ephesus (431) and Chalcedon (451) defined that he is one person in two natures, against views that divided him or merged his natures. On the canon, centuries of broad agreement, with some books disputed, led to lists at local councils around 400 and to the Council of Trent's definition in 1546 (see “What is the Bible?”). Catholics, Orthodox and most Protestants accept the first two sets of definitions as faithful to Scripture, which shows that all three traditions accept some later definitions. They differ over which later definitions are faithful.",
+      "Can the Church contradict itself? The Catholic claim is that definitive teaching cannot be reversed, not that nothing ever changes: teaching never proposed definitively can be refined or corrected, and disciplines and prudential judgments can change (Donum Veritatis 24). Weighing an apparent contradiction means keeping four things apart: the doctrinal principle, the historical circumstances, the prudential judgments that applied the principle, and the interpretations that remain disputed. Three cases critics often raise show why, and this summary settles none of them. Lending at interest: Benedict XIV's Vix Pervenit (1745) located the sin of usury in demanding gain by reason of the loan itself, beyond what was lent, while allowing that other titles not intrinsic to the loan could justify asking more, and that money could be invested through contracts of other kinds (I, III) [cite:vix-pervenit]. Catholic writers commonly argue that the principle stands while economic circumstances changed what lending usually involves; critics answer that Church practice changed more than that account admits. Religious freedom: the Second Vatican Council taught a right to immunity from coercion in civil society and said that this “leaves untouched traditional Catholic doctrine on the moral duty of men and societies toward the true religion” (Dignitatis Humanae 1). How its teaching relates to nineteenth-century papal condemnations of certain claims to religious liberty, whether as development, as a change in prudential judgment about changed societies, or as reversal, is still debated. The death penalty: in 2018 the Catechism was revised to call the death penalty inadmissible (2267), and the Congregation for the Doctrine of the Faith presented the revision as “an authentic development of doctrine that is not in contradiction with the prior teachings of the Magisterium,” explaining earlier teaching by a different social context (Letter to the Bishops, 2018, 8). Whether that explanation succeeds is disputed. In each case the same questions apply: was the earlier teaching definitive; does the later teaching answer the same question in the same sense; have the circumstances changed; is the matter doctrine or prudential judgment; and was the earlier formula incomplete rather than false (Mysterium Ecclesiae 5)? Some cases look clearer on these questions than others, and none is closed merely because such a framework exists. Nor does the fact that doctrine develops show that any particular doctrine is a true development: each has to be examined on its own evidence.",
     ],
     teaching: {
       catechism: [
@@ -366,9 +370,75 @@ export const foundations: Topic[] = [
         { paragraphs: "88–90, 94", url: ccc("__PM") },
         { paragraphs: "888–892", url: ccc("__P2A") },
       ],
-      documents: ["lumen-gentium", "professio-fidei", "vatican-i-dei-filius"],
+      documents: ["lumen-gentium", "professio-fidei", "vatican-i-dei-filius", "st-mysterium-ecclesiae", "st-donum-veritatis", "st-dignitatis-humanae", "st-cdf-2267-letter-2018"],
     },
-    resources: ["ca-dogma", "ca-infallible-teachings", "vincent-commonitorium", "newman-essay-development", "video-ciy-12-receiving-dogmas", "video-barron-development-of-doctrine"],
-    related: ["what-is-the-magisterium", "what-is-the-catechism", "papal-infallibility", "what-is-sacred-tradition"],
+    resources: ["ca-dogma", "ca-infallible-teachings", "vincent-commonitorium", "newman-essay-development", "video-ciy-12-receiving-dogmas", "video-barron-development-of-doctrine", "westminster-confession", "anglican-articles-of-religion", "encyclical-eastern-patriarchs", "oca-holy-tradition", "vix-pervenit", "aquinas-summa-iii-27", "oca-dormition-faith", "maximovitch-immaculate-conception"],
+    related: ["what-is-the-magisterium", "what-is-the-catechism", "papal-infallibility", "what-is-sacred-tradition", "what-is-the-trinity", "what-is-the-bible"],
+    debate: {
+      catholicPosition: {
+        summary:
+          "Revelation is complete in Christ, but the Church's understanding of it grows. A dogma states with authority what was already contained in revelation; its meaning, once declared, is never to be abandoned, though it may be expressed more fully. Not all teaching is dogma: the Church asks divine and catholic faith for what it proposes as revealed, firm acceptance for what it teaches definitively, and religious submission of will and intellect for its other authentic teaching, and it distinguishes all of these from theological opinion and changeable discipline.",
+        authority: "doctrine",
+      },
+      perspectives: [
+        {
+          tradition: "protestantism",
+          position:
+            "The Church can and should state the faith in creeds and confessions, but every such statement is subordinate to Scripture and may be corrected by it. Many Protestants accept the early councils' definitions on the Trinity and on Christ because they agree with Scripture, but reject later definitions, such as the Marian dogmas and papal infallibility, as additions to the faith.",
+          variations:
+            "Protestant theologians differ on whether development is the right category at all; some speak instead of the Church's growing understanding of Scripture, always open to correction.",
+          arguments: [
+            {
+              id: "development-justifies-anything",
+              claim: "Development of doctrine is a blank cheque: any later innovation can be called a development.",
+              response:
+                "If development meant any change at all, the objection would be decisive. But Catholic teaching limits it. The meaning of a dogma once declared must never be abandoned (Dei Filius 4); growth must be “in the same doctrine, in the same sense, and in the same meaning” (Vincent of Lérins, Commonitorium 23); and Newman's notes give tests that a proposed development can fail. A development that contradicted an earlier definition, or had no root in Scripture or the early Church, would count against the Church's claim, not for it.",
+              authority: "apologetic-argument",
+              reply: { objection: "The tests are applied by the same Church whose doctrines are in question, so in practice every Catholic definition passes.", response: "There is truth in this: the final judgment belongs to the Magisterium, and those outside the Church will not share its confidence. But the tests are public, and anyone can examine whether a doctrine meets them. Newman worked out his notes as a historian while still an Anglican, and Catholic theologians have argued openly about whether particular teachings were true developments." },
+              standing: "Development is a real constraint in principle, but its tests require judgment, and Catholics, Orthodox and Protestants apply them to different conclusions. The idea explains how doctrine can grow without changing; it does not by itself prove that any given doctrine grew rightly.",
+              ask: ["Development of doctrine is an excuse", "Development justifies anything", "Catholic doctrines were invented later"],
+            },
+            {
+              id: "why-so-late",
+              claim: "If a doctrine was revealed through the apostles, why was it defined only centuries later, like the Immaculate Conception in 1854 or the Assumption in 1950?",
+              response:
+                "Definitions usually come when a question is disputed or when the Church judges it time to settle what has long been believed and prayed; they mark the end of a process, not its beginning. The divinity of the Holy Spirit was believed before 381 but confessed in the creed then, and the canon was used for centuries before Trent defined it. The date of a definition is not the date of a belief.",
+              authority: "apologetic-argument",
+              reply: { objection: "For these Marian doctrines the explicit evidence comes centuries after the apostles, and great theologians, Thomas Aquinas among them, did not hold the Immaculate Conception.", response: "Catholics grant that the explicit evidence is later and that the Immaculate Conception was debated in the Middle Ages. In the Summa Theologiae, Thomas Aquinas taught that Mary was sanctified in her mother's womb after her conception, having contracted original sin, and so did not hold what was defined in 1854 (III, q. 27, a. 2). They argue that these doctrines unfold what the Church believed about Mary's holiness and her union with Christ, and that a definition can settle a question that was genuinely open. Here Catholics rely more on the Church's judgment than on early explicit testimony, and they should say so plainly." },
+              standing: "The lateness of a definition is not itself evidence against a doctrine, since the creeds' definitions were also later than the apostles. But for some doctrines the early explicit evidence is thin, and the Catholic case depends on development and on the Church's authority to define. The Orthodox Church celebrates Mary's Dormition, which the Orthodox Church in America describes as her being taken into the heavenly kingdom after a true death, but it does not receive the 1950 definition as a papal dogma; and Orthodox Christians generally do not hold the Immaculate Conception, as St. John Maximovitch wrote in The Orthodox Veneration of the Mother of God.",
+              ask: ["Why were doctrines defined so late", "Immaculate Conception 1854", "Late doctrines"],
+            },
+            {
+              id: "church-contradicted-itself",
+              claim: "The Catholic Church has reversed its own teaching, which shows that it is not protected from error.",
+              response:
+                "Catholics claim that no definitive teaching has been reversed. Non-definitive teaching can change, and so can discipline and prudential judgment; Donum Veritatis grants that some Magisterial documents “might not be free from all deficiencies” (24). The fair way to examine an alleged contradiction is case by case, asking whether the earlier teaching was definitive, whether the two teachings answer the same question in the same sense, and whether circumstances have changed.",
+              authority: "apologetic-argument",
+              reply: { objection: "Calling a reversed teaching non-definitive after the fact makes the claim unfalsifiable.", response: "The concern is legitimate. The answer is that the criteria for definitive teaching are stated in advance, a solemn definition or the bishops' universal agreement that a matter is to be held definitively (Lumen Gentium 25), and they can be applied to the historical record. Where it is unclear whether a teaching met them, honest Catholic scholars say so." },
+              standing: "Critics and Catholic theologians disagree about whether any change has touched definitive teaching. The cases most often raised involve ordinary teaching, discipline or changed circumstances, and each needs its own examination; a general answer cannot settle them all.",
+              ask: ["The Church changed its teaching", "The Catholic Church contradicts itself", "Has the Church reversed doctrine"],
+            },
+          ],
+          sources: ["westminster-confession", "anglican-articles-of-religion"],
+        },
+        {
+          tradition: "eastern-orthodoxy",
+          position:
+            "The Orthodox Church holds that the faith of the apostles is kept unchanged, and that the councils expressed it in new words only to guard it against heresy. Orthodox Christians accept the dogmatic definitions of the seven ecumenical councils, but generally regard later Catholic definitions, such as the Immaculate Conception and papal infallibility, as innovations.",
+          variations:
+            "Some Orthodox theologians accept a language of development for the councils' growing precision; others avoid the term, preferring to speak of the one unchanging faith newly expressed.",
+          arguments: [
+            {
+              id: "unchanged-faith",
+              claim: "True faith does not develop: the Church guards the deposit unchanged, and the language of development opens the door to novelty.",
+              response:
+                "Catholics agree that the deposit of faith does not change and that a dogma's meaning, once declared, is never abandoned (Dei Filius 4). But the councils both traditions accept already show the faith expressed in new words, such as consubstantial and Mother of God, to answer new questions. Catholics call that development; Orthodox Christians often call it the same faith newly expressed. The real disagreement is whether the later Western definitions belong to that same process.",
+              authority: "apologetic-argument",
+            },
+          ],
+          sources: ["encyclical-eastern-patriarchs", "oca-holy-tradition"],
+        },
+      ],
+    },
   },
 ];
