@@ -357,7 +357,7 @@ export const churchMarySaints: Pick<StudiesSubject, "overview" | "prerequisites"
           title: "Holiness and Canonization",
           level: "intermediate",
           intro:
-            "Vatican II taught that all the baptized are called to holiness; Pope Francis wrote of “the saints next door.” Canonization is the Church's recognition that a person is in heaven and may be publicly venerated. The present procedure, set out in 1983, investigates the person's life, writings and reputation, and normally requires miracles. Whether canonizations are infallible has been debated: many theologians hold that they are, but the Church has not defined it.",
+            "Vatican II taught that all the baptized are called to holiness; Pope Francis wrote of “the saints next door.” Canonization is the Church's recognition that a person is in heaven and may be publicly venerated. The present procedure, set out in 1983, investigates the person's life, writings and reputation, and normally requires miracles. Whether canonizations are infallible has long been discussed: most theologians hold that they are, and the Congregation for the Doctrine of the Faith counts them among truths to be held definitively (1998), though the Church has not solemnly defined it.",
           why: "Saints are among the most visible features of Catholic life; this lesson explains what the Church claims, and does not claim, in recognizing them.",
           outcomes: [
             "The universal call to holiness (Lumen Gentium 39–42)",
@@ -365,7 +365,7 @@ export const churchMarySaints: Pick<StudiesSubject, "overview" | "prerequisites"
             "The theological debate about the infallibility of canonizations",
           ],
           teaching:
-            "Church teaching: the universal call to holiness (Lumen Gentium chapter 5). Canonization procedure is Church law (Divinus Perfectionis Magister, 1983). That canonizations are infallible is a common theological opinion, not a defined dogma.",
+            "Church teaching: the universal call to holiness (Lumen Gentium chapter 5). Canonization procedure is Church law (Divinus Perfectionis Magister, 1983). The Congregation for the Doctrine of the Faith's 1998 commentary on the Profession of Faith counts canonizations among truths to be held definitively, as dogmatic facts, not as divinely revealed dogmas; their infallibility is the common view of theologians but has not been solemnly defined.",
           resources: [
             { id: "gaudete-et-exsultate", role: "start", section: "Paragraphs 6–9", reviewed: "sections" },
             { id: "lumen-gentium", role: "core", section: "Chapter 5 (paragraphs 39–42)", reviewed: "sections" },
