@@ -55,11 +55,15 @@ export function ArtHeader({
   children,
   className = "",
   priority = true,
+  compactPhone = false,
 }: {
   at: ArtPlace;
   children: React.ReactNode;
   className?: string;
   priority?: boolean;
+  /** Pray (2026-12-18): on phones, a small square of the work beside its caption instead of a wide strip, so the
+   *  work and its credit stay but the praying is not pushed down. Wider screens are unchanged. */
+  compactPhone?: boolean;
 }) {
   const a = artFor(at[0], at[1]);
   if (!a) return <div className={className}>{children}</div>;
@@ -68,16 +72,16 @@ export function ArtHeader({
       className={`grid gap-4 sm:grid-cols-[minmax(0,1fr)_13rem] sm:items-start sm:gap-6 lg:grid-cols-[minmax(0,1fr)_16rem] ${className}`}
     >
       <div className="min-w-0">{children}</div>
-      <figure className="min-w-0">
-        <div className="overflow-hidden rounded-2xl border border-line">
+      <figure className={`min-w-0 ${compactPhone ? "max-sm:flex max-sm:items-center max-sm:gap-3" : ""}`}>
+        <div className={`overflow-hidden rounded-2xl border border-line ${compactPhone ? "max-sm:w-16 max-sm:shrink-0 max-sm:rounded-xl" : ""}`}>
           <ArtImage
             art={a}
             priority={priority}
-            sizes="(min-width: 64rem) 16rem, (min-width: 40rem) 13rem, 100vw"
-            className="object-cover max-sm:aspect-video sm:max-h-[22rem]"
+            sizes={compactPhone ? "(min-width: 64rem) 16rem, (min-width: 40rem) 13rem, 4rem" : "(min-width: 64rem) 16rem, (min-width: 40rem) 13rem, 100vw"}
+            className={`object-cover sm:max-h-[22rem] ${compactPhone ? "max-sm:aspect-square" : "max-sm:aspect-video"}`}
           />
         </div>
-        <ArtCaption art={a} caption="short" />
+        <ArtCaption art={a} caption="short" className={compactPhone ? "max-sm:mt-0" : ""} />
       </figure>
     </div>
   );

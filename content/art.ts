@@ -185,6 +185,15 @@ export const artPlacement = {
     history: "period-councils",
     reason: "subj-reason",
   },
+  // Prayer collections (Pray, 2026-12-18): a work only where it serves the prayer: the Rosary (the Annunciation, its
+  // first mystery), the Stations (Christ carrying the Cross), the Divine Mercy Chaplet (the Passion it prays through;
+  // this is not the Divine Mercy image) and Eucharistic prayer (Christ giving Communion to the apostles).
+  prayer: {
+    rosary: "annunciation",
+    "stations-of-the-cross": "carrying",
+    "divine-mercy": "crucifixion",
+    eucharist: "institution",
+  },
   journey: {
     eucharist: "institution",
     mary: "annunciation",

@@ -8,8 +8,9 @@
 import { useState } from "react";
 import { ArtCaption, ArtImage } from "@/components/art-image";
 import { GuidedRecording } from "@/components/cards";
+import { useRosaryChoice } from "@/components/rosary-guide";
 import { useDay, useToday } from "@/components/today-card";
-import { mysteriesAnchor, rosaryFor, type MysterySet } from "@/lib/rosary";
+import { rosaryFor, type MysterySet } from "@/lib/rosary";
 import type { Resource } from "@/content/types";
 import type { Artwork } from "@/content/art-types";
 
@@ -32,76 +33,23 @@ export function PrayerToday({ show }: { show: "angelus" }) {
 
 export type RosarySet = { set: MysterySet; days: string; items: { title: string; ref: string; url?: string; art?: Artwork }[]; watch?: Resource; listen?: Resource };
 
-/** Today's Rosary (F3C): the weekday's set, its five mysteries in order with their Scripture, the way to begin, and
- *  the set's guided recording. Before the date is known (or without JavaScript), the four sets are offered instead. */
-export function RosaryToday({ sets }: { sets: RosarySet[] }) {
-  const today = useToday();
-  const r = today ? rosaryFor(today) : null;
-  const s = r && sets.find((x) => x.set === r.set);
-  if (!s || !r) {
-    return (
-      <div className="rounded-2xl border border-line bg-card p-5 sm:p-6">
-        <p className="text-ink">Choose a set of mysteries:</p>
-        <ul className="mt-2 flex flex-wrap gap-2">
-          {sets.map((x) => <li key={x.set}><a href={`#${mysteriesAnchor(x.set)}`} className="inline-flex min-h-11 items-center rounded-full border border-line bg-page px-4 font-medium text-accent hover:border-gold">The {x.set} Mysteries</a></li>)}
-        </ul>
-      </div>
-    );
-  }
-  return (
-    <div className="space-y-4">
-      <div className="rounded-2xl border border-line bg-card p-5 sm:p-6">
-        <span className="mb-1 block text-[0.8125rem] font-semibold tracking-wide text-gold-ink uppercase" aria-live="polite">Today is {r.weekday}</span>
-        <h3 className="type-h3 text-ink">The {s.set} Mysteries</h3>
-        <ol className="mt-3 space-y-2 text-ink">
-          {s.items.map((m, i) => (
-            <li key={m.title} className="flex items-center gap-3">
-              {m.art ? (
-                <span className="size-14 shrink-0 overflow-hidden rounded-lg border border-line">
-                  <ArtImage art={{ ...m.art, alt: "" }} sizes="3.5rem" className="aspect-square object-cover" />
-                </span>
-              ) : (
-                <span className="grid size-14 shrink-0 place-items-center rounded-lg bg-tint font-semibold text-accent">{i + 1}</span>
-              )}
-              <span>
-                <span className="sr-only">{i + 1}. </span>
-                {m.title}
-                <span className="block text-base text-ink-soft">
-                  {m.url ? <a href={m.url} {...ext} className="underline">{m.ref}<span className="sr-only"> (opens in a new tab)</span></a> : m.ref}
-                </span>
-              </span>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-4 text-base text-ink-soft">
-          Traditionally prayed on {s.days} (Rosarium Virginis Mariae 38). This is a recommendation, not an obligation: any set may be prayed on any day.
-        </p>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <a href="#how" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 font-semibold text-on-accent transition-colors hover:bg-accent-strong">
-            Begin praying
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="size-5"><path d="m9 6 6 6-6 6" /></svg>
-          </a>
-          <a href="#decades" className="inline-flex min-h-11 items-center rounded-full border border-line bg-page px-4 font-medium text-accent hover:border-gold">Choose another set</a>
-        </div>
-      </div>
-      {s.watch && <GuidedRecording watch={s.watch} listen={s.listen} label={`Pray the ${s.set} Mysteries with Bishop Barron`} />}
-    </div>
-  );
-}
-
 const ORDINAL = ["First", "Second", "Third", "Fourth", "Fifth"];
 type Words = { id: string; title: string; text: string[] }[];
 
 /** The guided Rosary's five decades (NE2, owner-approved): the chosen set's mysteries in order, each with its Scripture
  *  and the decade's prayers written out, so someone praying on a phone reads straight down: no panels to open, no
  *  scrolling back. Today's set is chosen at first (the shared weekday rule); any set may be chosen. Bishop Barron's
- *  guided recording for the chosen set sits above the decades; the other pray-along recording opens the steps. Nothing is counted, tracked or stored: the choice lasts only while the page is open. */
+ *  guided recording for the chosen set sits above the decades (the overview at the top of the page offers the same
+ *  recording as Watch and Listen); the other pray-along recording opens the steps. Nothing is counted, tracked or stored: the choice lasts only while the page is open. */
 export function RosaryDecades({ sets, words }: { sets: RosarySet[]; words: Words }) {
   const today = useToday();
   const todays = today ? rosaryFor(today).set : null;
-  // The set chosen on this visit, otherwise today's (known once the date is).
-  const [picked, setChosen] = useState<MysterySet | null>(null);
-  const chosen = picked ?? todays;
+  // The set chosen on this visit, otherwise today's (known once the date is). On the Rosary page the choice is the
+  // page's own (components/rosary-guide.tsx), so the overview, the guided prayer and these decades always agree.
+  const shared = useRosaryChoice();
+  const [picked, setPicked] = useState<MysterySet | null>(null);
+  const chosen = shared ? shared.set : picked ?? todays;
+  const setChosen = shared ? shared.choose : setPicked;
   const s = sets.find((x) => x.set === chosen);
   const [ourFather, hailMary, gloryBe] = words;
   const chip = "inline-flex min-h-11 items-center rounded-full border px-4 font-medium transition-colors";
@@ -127,7 +75,7 @@ export function RosaryDecades({ sets, words }: { sets: RosarySet[]; words: Words
       </div>
       {s && (
         <>
-          {s.watch && <GuidedRecording watch={s.watch} listen={s.listen} label={`Pray the ${s.set} Mysteries with Bishop Barron`} />}
+          {s.watch && <GuidedRecording watch={s.watch} listen={s.listen} label={`Pray the ${s.set} Mysteries with Bishop Robert Barron`} />}
           <h3 className="type-h3 text-ink" aria-live="polite">The {s.set} Mysteries</h3>
           <ol className="space-y-4">
             {s.items.map((m, i) => (

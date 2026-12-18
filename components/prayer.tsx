@@ -6,9 +6,10 @@ import { ArtImage, artHref } from "@/components/art-image";
 import { CardLink, GuidedRecording, MediaList, PdfGuide, ResourceList } from "@/components/cards";
 import { artFor } from "@/content/art";
 import { OpenOnHash } from "@/components/open-on-hash";
-import { PrayerToday, RosaryDecades, RosaryToday, type RosarySet } from "@/components/prayer-today";
+import { PrayerToday, RosaryDecades, type RosarySet } from "@/components/prayer-today";
+import { RosaryOverview } from "@/components/rosary-guide";
 import { getTopic, resourcesFor } from "@/content";
-import { collectionLabel, mysteries, prayerSources, prayers, rosaryPrayAlong, rosaryRecordings, stations, type Block, type Prayer } from "@/content/prayers";
+import { mysteries, prayerSources, prayers, rosaryPrayAlong, rosaryRecordings, stations, type Block, type Prayer } from "@/content/prayers";
 import { bible } from "@/content/topics/refs";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -57,15 +58,23 @@ export function PrayerCard({ prayer: p, flat = false }: { prayer: Prayer; flat?:
   );
 }
 
+/** Teaching beside the prayers (Pray, 2026-12-18): a short "Learn more" list of questions, set apart by a rule, so
+ *  it stays with the prayers it explains without interrupting them as full cards did. NE2: still labelled "Learn",
+ *  so teaching is told apart from prayers to pray. Every link is kept. */
 function TopicCards({ slugs }: { slugs: string[] }) {
   return (
-    <ul className="grid gap-3 md:grid-cols-2">
-      {slugs.map((s) => {
-        const t = getTopic(s)!;
-        // NE2: teaching is labelled "Learn", so it is told apart from prayers to pray.
-        return <li key={s}><CardLink href={`/topic/${s}`} eyebrow="Learn" title={t.question} description={t.summary.match(/^.*?[.?!](\s|$)/)?.[0].trim()} /></li>;
-      })}
-    </ul>
+    <div className="border-l-2 border-line pl-4">
+      <p className="text-[0.8125rem] font-semibold tracking-wide text-gold-ink uppercase">Learn more</p>
+      <ul>
+        {slugs.map((s) => (
+          <li key={s}>
+            <Link href={`/topic/${s}`} className="inline-flex min-h-11 items-center py-1 font-medium text-accent underline decoration-line underline-offset-4 hover:decoration-accent">
+              {getTopic(s)!.question}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -77,7 +86,7 @@ function Resources({ ids }: { ids: string[] }) {
   return (
     <div className="space-y-3">
       {guides.map((g) => <PdfGuide key={g.id} resource={g} />)}
-      {media.length > 0 && <MediaList resources={media} />}
+      {media.length > 0 && <MediaList resources={media} inlineSave />}
       {other.length > 0 && <ResourceList resources={other} />}
     </div>
   );
@@ -209,22 +218,25 @@ export function PrayerBlock({ block: b }: { block: Block }) {
                     </li>
                   ))}
                 </ol>
-                {m.watch && <GuidedRecording watch={m.watch} listen={m.listen} label={`Pray the ${m.set} Mysteries with Bishop Barron`} />}
+                {m.watch && <GuidedRecording watch={m.watch} listen={m.listen} label={`Pray the ${m.set} Mysteries with Bishop Robert Barron`} />}
                 <p><a href="#how" className="inline-flex min-h-11 items-center font-medium text-accent underline">How to pray the Rosary, step by step</a></p>
               </div>
             </details>
           ))}
         </div>
       );
-    case "rosary-today":
-      return <RosaryToday sets={rosarySets()} />;
+    case "rosary-today": {
+      const w = (id: string) => ({ title: prayers[id].title, text: prayers[id].text });
+      const words = { sign: w("sign-of-the-cross"), creed: w("apostles-creed"), ourFather: w("our-father"), hailMary: w("hail-mary"), gloryBe: w("glory-be"), holyQueen: w("hail-holy-queen") };
+      return <RosaryOverview sets={rosarySets()} words={words} guideUrl={resourcesFor(["usccb-rosary"])[0]?.url} />;
+    }
     case "rosary-pray-along":
       // NE2: the pray-along recordings where praying begins; a stable anchor (#pray-along) in the prerendered page.
       return (
         <div id="pray-along" className="scroll-mt-6 space-y-3 rounded-2xl border border-line bg-tint p-4 sm:p-5">
           <p className="font-semibold text-ink">Pray along with a recording</p>
-          <MediaList resources={resourcesFor(rosaryPrayAlong)} />
-          <p className="text-base text-ink-soft">Bishop Barron&apos;s guided Rosary for the mysteries you choose is with the decades below, and today&apos;s is at the top of the page.</p>
+          <MediaList resources={resourcesFor(rosaryPrayAlong)} inlineSave />
+          <p className="text-base text-ink-soft">Bishop Robert Barron&apos;s recording of the mysteries you choose is at the top of the page (Watch or Listen) and with the decades below.</p>
         </div>
       );
     case "rosary-steps":
@@ -253,7 +265,7 @@ export function PrayerBlock({ block: b }: { block: Block }) {
 export function RelatedCollections({ items }: { items: { slug: string; title: string; short: string }[] }) {
   return (
     <ul className="grid gap-3 md:grid-cols-2">
-      {items.map((c) => <li key={c.slug}><CardLink href={`/prayer/${c.slug}`} eyebrow={collectionLabel[c.slug]} title={c.title} description={c.short} /></li>)}
+      {items.map((c) => <li key={c.slug}><CardLink href={`/prayer/${c.slug}`} title={c.title} description={c.short} /></li>)}
     </ul>
   );
 }

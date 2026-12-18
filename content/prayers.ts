@@ -182,12 +182,46 @@ export const prayerCollections: PrayerCollection[] = [
       ] },
       // NE2 (owner-approved): three prayers to pray now, the existing texts with their sources.
       { id: "first-prayers", title: "Pray now: three prayers to begin with", blocks: [{ kind: "prayers", ids: ["our-father", "hail-mary", "glory-be"] }] },
+      // Pray (2026-12-18): practical guidance for beginners, from CCC 2560, 2565, 2630 and 2700–2704 (verified against
+      // the Vatican's English text, 2026-12-18).
+      { id: "words", title: "Your own words and the Church's prayers", blocks: [
+        T(
+          "Prayer is a relationship, not a performance. The Catechism calls it “the living relationship of the children of God with their Father” (CCC 2565), and teaches that God is the one who first seeks us: “God thirsts that we may thirst for him” (CCC 2560). There is no level of feeling or fluency to reach first; God asks for your heart.",
+          "Pray in your own words as you would speak to someone who loves you: simply and honestly. Tell God what happened today, what you are grateful for, what you fear, what you need and what you are sorry for. Short, plain sentences are enough.",
+          "The Church's traditional prayers, such as the Our Father, the Hail Mary and the Glory Be, are a gift for every day, and especially for days when your own words run out. Jesus himself gave us the Our Father. Praying them slowly, attending to what the words mean, is real prayer (CCC 2700–2704), and most Catholics pray in both ways.",
+          "When you do not know what to say, you can still pray. Sit quietly in God's presence, say the name of Jesus, pray the Our Father slowly, or simply tell him that you do not know what to say. St Paul teaches that the Holy Spirit helps us in our weakness when we do not know how to pray as we ought (Romans 8:26; CCC 2630).",
+        ),
+      ] },
       { id: "forms", title: "Three ways of praying", blocks: [
         T(
           "Vocal prayer uses words, our own or the Church's, said aloud or silently. Jesus himself taught a vocal prayer, the Our Father (CCC 2700–2704).",
           "Meditation is a quest: we think and imagine our way into a passage of Scripture, an image or a mystery of Christ's life, so that it shapes our hearts and choices. The Rosary and lectio divina are forms of it (CCC 2705–2708).",
           "Contemplative prayer is a simple, loving attention to God: “I look at him and he looks at me,” as a peasant once told St John Vianney (quoted in CCC 2715). It is a gift we receive in quiet and humility (CCC 2709–2719).",
         ),
+      ] },
+      // Pray (2026-12-18): the forms of prayer, CCC 2626–2643 (verified against the Vatican's English text, 2026-12-18).
+      { id: "five-forms", title: "Five forms of prayer", blocks: [
+        T(
+          "Vocal prayer, meditation and contemplation are ways of praying. The Catechism also describes what prayer says to God, in five forms found throughout Scripture (CCC 2626–2643). They are not a checklist; they are the ways a heart speaks to God.",
+          "Blessing and adoration. We bless God because he has first blessed us: blessing is the heart's response to his gifts (CCC 2626–2627). Adoration is the first attitude of a creature before the Creator, “respectful silence in the presence of the ‘ever greater’ God” (CCC 2628, citing St Augustine).",
+          "Petition. Asking God for what we need is the most spontaneous prayer, and it expresses that we depend on him (CCC 2629). It begins by asking forgiveness, like the tax collector in the parable (CCC 2631), it seeks first the Kingdom (CCC 2632), and “every need can become the object of petition” (CCC 2633).",
+          "Intercession. Praying for others is a petition that leads us to pray as Jesus did, who intercedes for us with the Father. Christian intercession knows no boundaries and reaches even those who do us harm (CCC 2634–2636).",
+          "Thanksgiving. Every event and need can become an offering of thanks (CCC 2638), and thanksgiving marks the Church's prayer above all in the Eucharist (CCC 2637).",
+          "Praise. Praise is the form of prayer that “recognizes most immediately that God is God”: it gives him glory simply because he is, beyond all that he does (CCC 2639).",
+          "Many people remember these with a simple pattern: adoration, contrition (asking forgiveness, the first step of petition), thanksgiving and supplication. “The Eucharist contains and expresses all forms of prayer” (CCC 2643).",
+        ),
+      ] },
+      // Pray (2026-12-18): a sustainable routine and beginning again, from CCC 2697–2698, 2710 and 2728.
+      { id: "rhythm", title: "A daily rhythm you can keep", blocks: [
+        T(
+          "The Church does not ask beginners for long hours. It offers rhythms that nourish continual prayer: morning and evening prayer, grace at meals, Sunday Mass and the seasons of the Church's year (CCC 2698). As the Catechism puts it, “we cannot pray ‘at all times’ if we do not pray at specific times” (CCC 2697).",
+          "Start small and keep it: a moment on waking to offer the day to God, grace before meals, and a few minutes at night to thank him and ask his forgiveness. Link prayer to something you already do each day, and choose a time and place you can keep. We make time for the Lord rather than waiting until we have it (CCC 2710).",
+          "If you have stopped praying, for a week or for years, begin again today with one short prayer. God has not stopped calling you, and wanting to return is already his grace at work. Discouragement in prayer is common; the remedy the Catechism names is humility, trust and perseverance (CCC 2728).",
+        ),
+        { kind: "external", links: [
+          { href: "/prayer/morning", label: "Morning with God", note: "A morning offering and prayers to begin the day." },
+          { href: "/prayer/evening", label: "Evening with God", note: "Thanksgiving, a short look back with God, and prayer before sleep." },
+        ] },
       ] },
       { id: "difficulties", title: "Distraction, dryness and perseverance", blocks: [
         T(
@@ -207,9 +241,12 @@ export const prayerCollections: PrayerCollection[] = [
     ],
     catechism: [
       { paragraphs: "2559–2565", url: ccc("__P8Z") },
+      { paragraphs: "2626–2643", url: ccc("__P96") },
+      { paragraphs: "2697–2699", url: ccc("__P9J") },
       { paragraphs: "2700–2704", url: ccc("__P9K") },
       { paragraphs: "2705–2708", url: ccc("__P9L") },
       { paragraphs: "2709–2719", url: ccc("__P9M") },
+      { paragraphs: "2725–2728", url: ccc("__P9P") },
       { paragraphs: "2729–2733", url: ccc("__P9Q") },
       { paragraphs: "2742–2745", url: ccc("__P9S") },
     ],
@@ -341,7 +378,7 @@ export const prayerCollections: PrayerCollection[] = [
     ],
     sections: [
       // F3C: praying first (today's mysteries, then the steps), all four sets next, learning last.
-      { id: "today", title: "Today's Rosary", blocks: [{ kind: "rosary-today" }] },
+      { id: "today", title: "The Holy Rosary", blocks: [{ kind: "rosary-today" }] },
       { id: "how", title: "How to pray the Rosary", blocks: [
         { kind: "rosary-pray-along" },
         T("A rosary has a crucifix, then one large bead, three small beads and a centerpiece; from there a loop of five decades, each a large bead followed by ten small beads. The beads only keep count, so your mind can rest on the mystery. Without beads, count on your fingers."),

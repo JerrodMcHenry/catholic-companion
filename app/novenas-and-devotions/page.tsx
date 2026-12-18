@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CardLink, PdfGuide, ResourceList, SectionTitle } from "@/components/cards";
+import { CardLink, PdfGuide, ResourceList, SectionTitle, ToSections } from "@/components/cards";
 import { CrisisNotice } from "@/components/crisis-notice";
 import { DevotionsNow } from "@/components/devotions-now";
 import { SaveButton } from "@/components/save-button";
@@ -33,6 +33,8 @@ function Part({ id, title, children }: { id: string; title: string; children: Re
     <section aria-labelledby={id} className="scroll-mt-6">
       <SectionTitle id={id}>{title}</SectionTitle>
       {children}
+      {/* Pray (2026-12-18): a long page; the way back to its sections. */}
+      <ToSections />
     </section>
   );
 }
@@ -95,7 +97,7 @@ export default function NovenasAndDevotionsPage() {
           The Church&apos;s treasury of prayer, explained simply: established novenas and devotions that help us draw
           closer to Jesus Christ, with links to complete prayers from trusted Catholic sources.
         </p>
-        <nav aria-label="On this page" className="mt-5">
+        <nav id="sections" aria-label="On this page" className="mt-5 scroll-mt-6">
           <ul className="flex flex-wrap gap-2">
             {[["now", "Now"], ["all", "All novenas and devotions"], ["what", "What they are"], ["life", "For life's circumstances"], ["year", "Through the year"], ["novenas", "Novenas"], ["devotions", "Devotions"]].map(([id, l]) => (
               <li key={id}><a href={`#${id}`} className="inline-flex min-h-11 items-center rounded-full border border-line bg-card px-4 font-medium text-accent hover:border-gold">{l}</a></li>

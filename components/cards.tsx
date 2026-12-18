@@ -104,12 +104,12 @@ export function ResourceList({ resources }: { resources: Resource[] }) {
  *  deep it goes and how much of it has been reviewed. Publisher thumbnails are not copied or loaded from other sites
  *  (their reuse is not documented, and loading them would send readers' requests elsewhere), so the tile is drawn here
  *  and never stands for a particular recording. The link opens the publisher's own page; nothing is embedded. */
-export function MediaCard({ resource: r, note = true, compact = false }: { resource: Resource; note?: boolean; compact?: boolean }) {
+export function MediaCard({ resource: r, note = true, compact = false, reserveCorner = false }: { resource: Resource; note?: boolean; compact?: boolean; reserveCorner?: boolean }) {
   const audio = r.type === "podcast";
   const kind = audio ? "Audio" : "Video";
   const byline = [r.presenter, r.source !== r.presenter && r.source].filter(Boolean).join(" · ");
   return (
-    <a href={r.url} target="_blank" rel="noopener noreferrer" className="group flex h-full items-start gap-3 rounded-xl border border-line bg-card p-3 transition-colors hover:border-gold hover:bg-tint sm:gap-4">
+    <a href={r.url} target="_blank" rel="noopener noreferrer" className={`group flex h-full items-start gap-3 rounded-xl border border-line bg-card p-3 transition-colors hover:border-gold hover:bg-tint sm:gap-4 ${reserveCorner ? "pr-16" : ""}`}>
       <span
         aria-hidden="true"
         className={`relative grid aspect-video shrink-0 place-items-center overflow-hidden rounded-lg border border-line bg-gradient-to-br from-well to-tint text-accent ${compact ? "w-24" : "w-28 sm:w-40"}`}
@@ -134,15 +134,21 @@ export function MediaCard({ resource: r, note = true, compact = false }: { resou
   );
 }
 
-export function MediaList({ resources, compact = false, grid = false }: { resources: Resource[]; compact?: boolean; grid?: boolean }) {
+/** inlineSave (Pray, 2026-12-18): the bookmark sits inside the card's corner instead of in a full-height column beside
+ *  it. The button is a sibling of the card's link (never inside it), placed over the card's reserved corner. */
+export function MediaList({ resources, compact = false, grid = false, inlineSave = false }: { resources: Resource[]; compact?: boolean; grid?: boolean; inlineSave?: boolean }) {
   return (
     <ul className={grid ? "grid gap-3 md:grid-cols-2" : "space-y-3"}>
       {resources.map((r) => (
-        <li key={r.id} data-media-kind={r.type === "podcast" ? "Audio" : "Video"} className="flex min-w-0 items-stretch gap-2">
+        <li key={r.id} data-media-kind={r.type === "podcast" ? "Audio" : "Video"} className={inlineSave ? "relative min-w-0" : "flex min-w-0 items-stretch gap-2"}>
           <div className="min-w-0 flex-1">
-            <MediaCard resource={r} compact={compact} note={!grid} />
+            <MediaCard resource={r} compact={compact} note={!grid} reserveCorner={inlineSave} />
           </div>
-          <SaveButton kind="resource" id={r.id} title={r.title} compact />
+          {inlineSave ? (
+            <div className="absolute top-2 right-2"><SaveButton kind="resource" id={r.id} title={r.title} compact /></div>
+          ) : (
+            <SaveButton kind="resource" id={r.id} title={r.title} compact />
+          )}
         </li>
       ))}
     </ul>
@@ -155,33 +161,34 @@ export function MediaList({ resources, compact = false, grid = false }: { resour
 export function GuidedRecording({ watch, listen, label }: { watch: Resource; listen?: Resource; label: string }) {
   const pill = "inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-page px-4 font-medium text-accent transition-colors hover:border-gold";
   return (
-    <div className={saveRow}>
-      <div className={`${saveRowMain} rounded-xl border border-line bg-card px-4 py-3`}>
+    // Pray (2026-12-18): the bookmark in the card's corner, not a full-height column beside it.
+    <div className="relative rounded-xl border border-line bg-card px-4 py-3">
+      <div className="absolute top-2 right-2"><SaveButton kind="resource" id={watch.id} title={watch.title} compact /></div>
+      <div className="pr-14">
         <span className="mb-1 block text-[0.8125rem] font-semibold tracking-wide text-gold-ink uppercase">
           {[watch.presenter, watch.source, watch.duration].filter(Boolean).join(" · ")}
         </span>
         <span className="block font-medium text-ink">{label}</span>
-        <ul className="mt-2 flex flex-wrap gap-2">
+      </div>
+      <ul className="mt-2 flex flex-wrap gap-2">
+        <li>
+          <a href={watch.url} target="_blank" rel="noopener noreferrer" className={pill}>
+            <svg {...icon} strokeWidth={1.8} className="size-5"><circle cx="12" cy="12" r="9" /><path d="m10 8.5 5.5 3.5-5.5 3.5z" /></svg>
+            Watch<span className="sr-only">: {watch.title}, video (opens in a new tab)</span>
+          </a>
+        </li>
+        {listen && (
           <li>
-            <a href={watch.url} target="_blank" rel="noopener noreferrer" className={pill}>
-              <svg {...icon} strokeWidth={1.8} className="size-5"><circle cx="12" cy="12" r="9" /><path d="m10 8.5 5.5 3.5-5.5 3.5z" /></svg>
-              Watch<span className="sr-only">: {watch.title}, video (opens in a new tab)</span>
+            <a href={listen.url} target="_blank" rel="noopener noreferrer" className={pill}>
+              <svg {...icon} strokeWidth={1.8} className="size-5"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1zm16 0h-3v6h2a1 1 0 0 0 1-1z" /></svg>
+              Listen<span className="sr-only">: {listen.title}, audio (opens in a new tab)</span>
             </a>
           </li>
-          {listen && (
-            <li>
-              <a href={listen.url} target="_blank" rel="noopener noreferrer" className={pill}>
-                <svg {...icon} strokeWidth={1.8} className="size-5"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1zm16 0h-3v6h2a1 1 0 0 0 1-1z" /></svg>
-                Listen<span className="sr-only">: {listen.title}, audio (opens in a new tab)</span>
-              </a>
-            </li>
-          )}
-        </ul>
-        <span className="mt-2 block text-base text-ink-soft">
-          Source verified: published by {watch.source}. {watch.review ? mediaReviewLabel[watch.review] : ""}
-        </span>
-      </div>
-      <SaveButton kind="resource" id={watch.id} title={watch.title} compact />
+        )}
+      </ul>
+      <span className="mt-2 block text-base text-ink-soft">
+        Source verified: published by {watch.source}. {watch.review ? mediaReviewLabel[watch.review] : ""}
+      </span>
     </div>
   );
 }
@@ -235,6 +242,19 @@ export function BackLink({ href, label }: { href: string; label: string }) {
 }
 
 // Section heading used inside pages.
+/** Pray (2026-12-18): a quiet link back to a long page's list of sections (a nav with id="sections"), at the end of
+ *  each section, so no one has to scroll back up through prayers to move on. */
+export function ToSections() {
+  return (
+    <p className="mt-4">
+      <a href="#sections" className="inline-flex min-h-11 items-center gap-1 text-base text-ink-soft underline decoration-line underline-offset-4 hover:text-accent">
+        <svg {...icon} className="size-4"><path d="m6 15 6-6 6 6" /></svg>
+        Back to sections
+      </a>
+    </p>
+  );
+}
+
 export function SectionTitle({ id, children }: { id?: string; children: React.ReactNode }) {
   return (
     <h2 id={id} className="type-h2 mb-4 scroll-mt-6 text-ink">
@@ -254,11 +274,12 @@ type GuideCardProps = {
   // Learn (2026-12-14): content sits at the top and the card is only as tall as its content, with tighter padding.
   // Touch targets stay at least 44px. Other pages keep the original card.
   compact?: boolean;
+  headingId?: string; // Pray (2026-12-18): keeps an older section anchor on the card's own heading.
 };
 
 // A destination card for the landing pages: an icon, a title and short description that link to the area,
 // and optional quick links below it so the most-needed topics are one step away.
-export function GuideCard({ href, title, description, icon: glyph, links, feature, level = 3, compact = false }: GuideCardProps) {
+export function GuideCard({ href, title, description, icon: glyph, links, feature, level = 3, compact = false, headingId }: GuideCardProps) {
   const Heading = `h${level}` as const;
   return (
     <div className={`flex flex-col rounded-2xl border ${compact ? "" : "h-full"} ${feature ? "border-feature-line bg-feature" : "border-line bg-card"}`}>
@@ -276,7 +297,7 @@ export function GuideCard({ href, title, description, icon: glyph, links, featur
           </svg>
         </span>
         <div className="min-w-0 flex-1 wrap-anywhere">
-          <Heading className="text-lg leading-snug font-semibold text-ink">{title}</Heading>
+          <Heading id={headingId} className="scroll-mt-6 text-lg leading-snug font-semibold text-ink">{title}</Heading>
           {description && <p className="mt-0.5 text-base leading-snug text-ink-soft">{description}</p>}
         </div>
         <svg {...icon} className={`size-5 shrink-0 ${compact ? "mt-0.5" : ""} ${feature ? "text-feature-ink" : "text-gold-ink"}`}>

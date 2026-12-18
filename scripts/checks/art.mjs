@@ -8,7 +8,7 @@ import { execFileSync } from "node:child_process";
 const R = new URL("../../", import.meta.url).pathname.replace(/\/$/, "");
 const { artworks, artPlacement } = await import(`${R}/content/art.ts`);
 const C = await import(`${R}/content/index.ts`);
-const { mysteries } = await import(`${R}/content/prayers.ts`);
+const { mysteries, prayerCollections } = await import(`${R}/content/prayers.ts`);
 const { eras } = await import(`${R}/content/salvation-history.ts`);
 const { periods } = await import(`${R}/content/church-history/index.ts`);
 const { beliefs } = await import(`${R}/content/beliefs/index.ts`);
@@ -141,6 +141,8 @@ const places = {
   today: ["scripture", "morning", "walking", "evening", "sunday", "live"],
   evidence: evidenceStrands.map((s) => s.id),
   learn: ["foundations", "bible-explorer", "church-explorer", ...["encounter", "jesus", "scripture", "church", "beliefs", "live", "deepen"].map((s) => `step-${s}`)],
+  // Pray (2026-12-18): prayer collections, never the crisis-adjacent Seasons of Life.
+  prayer: prayerCollections.map((c) => c.slug).filter((s) => s !== "seasons-of-life"),
 };
 const used = new Set();
 for (const [kind, map] of Object.entries(artPlacement)) {

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BackLink, CardLink, SectionTitle } from "@/components/cards";
+import { BackLink, CardLink, SectionTitle, ToSections } from "@/components/cards";
 import { CrisisNotice } from "@/components/crisis-notice";
 import { PrayerBlock, RelatedCollections, SourceNotes } from "@/components/prayer";
 import { SaveButton } from "@/components/save-button";
+import { ArtHeader } from "@/components/artwork";
+import { RosaryChoice } from "@/components/rosary-guide";
 import { getPrayerCollection, prayerCollections, prayerLabel } from "@/content/prayers";
 import { journeyHref, journeyStageOf } from "@/content/faith-journeys";
 
@@ -38,16 +40,21 @@ const related: Record<string, string[]> = {
 export default async function PrayerCollectionPage({ params }: PageProps<"/prayer/[slug]">) {
   const c = getPrayerCollection((await params).slug);
   if (!c) notFound();
-  return (
+  // Pray (2026-12-18): long pages get a way back to their sections at the end of each one.
+  const long = c.sections.length > 2;
+  const page = (
     <div className="measure mx-auto max-w-4xl">
       <BackLink href="/prayer" label="Pray" />
-      <div className="mt-3 flex items-start justify-between gap-3 sm:mt-4">
-        <h1 className="type-h1 text-ink">{c.title}</h1>
-        <SaveButton kind="prayer" id={c.slug} title={c.title} />
-      </div>
-      <div className="mt-3 max-w-3xl space-y-3 text-ink sm:text-lg">
-        {c.intro.map((p, i) => <p key={i}>{p}</p>)}
-      </div>
+      {/* The collection's work of art, where one serves the prayer (content/art.ts, prayer); small on phones. */}
+      <ArtHeader at={["prayer", c.slug]} compactPhone className="mt-3 sm:mt-4">
+        <div className="flex items-start justify-between gap-3">
+          <h1 className="type-h1 min-w-0 text-ink">{c.title}</h1>
+          <SaveButton kind="prayer" id={c.slug} title={c.title} />
+        </div>
+        <div className="mt-3 max-w-3xl space-y-3 text-ink sm:text-lg">
+          {c.intro.map((p, i) => <p key={i}>{p}</p>)}
+        </div>
+      </ArtHeader>
       {c.notice === "seasons" && <CrisisNotice variant="brief" />}
       {/* NE2: every prayer on the page, as links to its text (Essential Catholic Prayers). */}
       {c.directory && (
@@ -60,8 +67,8 @@ export default async function PrayerCollectionPage({ params }: PageProps<"/praye
           </ul>
         </nav>
       )}
-      {c.sections.length > 2 && (
-        <nav aria-label="On this page" className="mt-6">
+      {long && (
+        <nav id="sections" aria-label="On this page" className="mt-6 scroll-mt-6">
           <ul className="flex flex-wrap gap-2">
             {c.sections.map((s) => (
               <li key={s.id}><a href={`#${s.id}`} className="inline-flex min-h-11 items-center rounded-full border border-line bg-page px-4 font-medium text-accent hover:border-gold">{s.title}</a></li>
@@ -74,6 +81,7 @@ export default async function PrayerCollectionPage({ params }: PageProps<"/praye
           <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`} className="scroll-mt-6">
             <SectionTitle id={`${s.id}-title`}>{s.title}</SectionTitle>
             <div className="space-y-5">{s.blocks.map((b, i) => <PrayerBlock key={i} block={b} />)}</div>
+            {long && <ToSections />}
           </section>
         ))}
         {(c.catechism?.length || c.scripture?.length) && (
@@ -105,4 +113,6 @@ export default async function PrayerCollectionPage({ params }: PageProps<"/praye
       </div>
     </div>
   );
+  // The Rosary: one choice of mysteries for its overview, guided prayer and decades (components/rosary-guide.tsx).
+  return c.slug === "rosary" ? <RosaryChoice>{page}</RosaryChoice> : page;
 }

@@ -59,7 +59,8 @@ export function SaveButton({ kind, id, title, compact, onToggle }: Props) {
       type="button"
       aria-pressed={saved}
       onClick={toggle}
-      className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 font-medium transition-colors ${state}`}
+      // shrink-0 and nowrap: beside a long title on a phone, the button keeps its label on one line.
+      className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-4 font-medium whitespace-nowrap transition-colors ${state}`}
     >
       <BookmarkIcon filled={saved} />
       {saved ? "Saved" : "Save"}

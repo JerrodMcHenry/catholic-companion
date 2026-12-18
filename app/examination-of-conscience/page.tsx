@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CardLink, MediaList, PdfGuide, SectionTitle } from "@/components/cards";
+import { CardLink, MediaList, PdfGuide, SectionTitle, ToSections } from "@/components/cards";
 import { PrayerCard } from "@/components/prayer";
 import { SaveButton } from "@/components/save-button";
 import { saveRow, saveRowMain } from "@/components/save-row";
@@ -52,6 +52,8 @@ function Part({ id, title, children }: { id: string; title: string; children: Re
     <section aria-labelledby={id} className="scroll-mt-6">
       <SectionTitle id={id}>{title}</SectionTitle>
       <div className="max-w-3xl space-y-4 text-ink">{children}</div>
+      {/* Pray (2026-12-18): a long page; the way back to its sections. */}
+      <ToSections />
     </section>
   );
 }
@@ -69,7 +71,7 @@ export default function ExaminationPage() {
           for Confession. Begin with his love, not with fear:
           “If we confess our sins, he is faithful and just, to forgive us our sins” (1 John 1:9, Douay-Rheims).
         </p>
-        <nav aria-label="On this page" className="mt-5">
+        <nav id="sections" aria-label="On this page" className="mt-5 scroll-mt-6">
           <ul className="flex flex-wrap gap-2">
             {[["what", "What it is"], ["daily", "A daily Examen"], ["confession", "Preparing for Confession"], ["choose", "Choose an examination"], ["first", "First Confession or coming back"], ["peace", "If it makes you anxious"]].map(([id, label]) => (
               <li key={id}><a href={`#${id}`} className="inline-flex min-h-11 items-center rounded-full border border-line bg-card px-4 font-medium text-accent hover:border-gold">{label}</a></li>
