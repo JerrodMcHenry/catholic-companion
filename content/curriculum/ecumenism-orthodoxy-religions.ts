@@ -182,7 +182,7 @@ export const ecumenismOrthodoxyReligions: Pick<StudiesSubject, "overview" | "pre
             { id: "oca-qa-pope-unity", role: "further", why: "An Orthodox priest answers a question about the Pope and Christian unity." },
             { id: "ut-unum-sint", role: "further", section: "Paragraph 95", reviewed: "sections" },
           ],
-          related: ["what-is-the-pope", "papal-infallibility"],
+          related: ["what-is-the-pope", "papal-infallibility", "peter-the-rock"],
         },
       ],
     },

@@ -565,11 +565,15 @@ export function milestonesInPeriod(n: number) {
   );
 }
 
+/** Topic pages that link to The Popes, the line of bishops of Rome from St. Peter (Phase 5). */
+export const popesTopics = ["what-is-the-pope"];
+
 export const links = {
   period: periodLink,
   periodPage: (n: number) => periodHref(periods[n - 1]),
   council: (id: string) => `${H}/councils#${id}`,
   pope: (n: number) => `${H}/popes#pope-${n}`,
+  popes: `${H}/popes`,
   person: (id: string) => `${H}/people#${id}`,
   apostle: (id: string) => `${H}/apostles#${id}`,
   belief: (slug: string) => `${H}/beliefs#${slug}`,

@@ -52,12 +52,12 @@ export const overview = {
 
 /** Topic pages that link to the belief whose history they summarize (a single question answered there; the history here). */
 export const beliefTopics: Record<string, string> = {
-  "real-presence": "eucharist-and-mass", "mass-in-scripture": "eucharist-and-mass", "fathers-on-the-eucharist": "eucharist-and-mass",
+  "real-presence": "eucharist-and-mass", "mass-in-scripture": "eucharist-and-mass", "fathers-on-the-eucharist": "eucharist-and-mass", "mass-as-sacrifice": "eucharist-and-mass", "what-is-the-eucharist": "eucharist-and-mass",
   "peter-the-rock": "papacy-and-succession", "apostolic-succession": "papacy-and-succession", "papal-infallibility": "papacy-and-succession", "what-is-the-pope": "papacy-and-succession",
   "who-is-mary": "mary", "why-honor-mary": "mary", "mother-of-god": "mary", "immaculate-conception": "mary", "perpetual-virginity": "mary", assumption: "mary",
   "what-is-sacred-tradition": "scripture-and-tradition", "sola-scriptura": "scripture-and-tradition", "what-is-the-magisterium": "scripture-and-tradition",
   "faith-and-works": "salvation-and-grace", "how-are-we-saved": "salvation-and-grace",
-  baptism: "sacraments", "infant-baptism": "sacraments", confession: "sacraments", "why-confess-to-a-priest": "sacraments", "bishops-priests-deacons": "sacraments",
+  "what-is-a-sacrament": "sacraments", baptism: "sacraments", "infant-baptism": "sacraments", confession: "sacraments", "why-confess-to-a-priest": "sacraments", "bishops-priests-deacons": "sacraments",
   "trinity-in-scripture": "trinity-and-christ", "divinity-of-jesus": "trinity-and-christ",
   purgatory: "saints-and-purgatory", "praying-to-saints": "saints-and-purgatory", canonization: "saints-and-purgatory",
   "the-rosary": "devotions-and-practices", "eucharistic-adoration": "devotions-and-practices", "statues-and-images": "devotions-and-practices",

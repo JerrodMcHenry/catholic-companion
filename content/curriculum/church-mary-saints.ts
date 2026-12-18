@@ -150,7 +150,7 @@ export const churchMarySaints: Pick<StudiesSubject, "overview" | "prerequisites"
             { id: "first-without-equals", role: "further" },
             { id: "bk-ratzinger-called-communion", role: "book" },
           ],
-          related: ["what-is-the-pope", "papal-infallibility", "catholic-and-orthodox-differences"],
+          related: ["what-is-the-pope", "papal-infallibility", "catholic-and-orthodox-differences", "peter-the-rock"],
         },
         {
           slug: "collegiality-and-synodality",

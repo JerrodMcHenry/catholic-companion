@@ -19,7 +19,7 @@ import { EXAMINATION_HREF, examinationTopics } from "@/content/examination";
 import { SH_HREF, eraHref, publishedEras, salvationHistoryTopics, storyTopics } from "@/content/salvation-history";
 import { scriptureTopics } from "@/content/scripture";
 import { EXPLORER_HREF, themeForTopic } from "@/content/bible-explorer";
-import { councils as chCouncils, directory as chPeople, links as chLinks } from "@/content/church-explorer";
+import { councils as chCouncils, directory as chPeople, links as chLinks, popesTopics } from "@/content/church-explorer";
 import { journeyHref, journeyStageOf, journeyStages } from "@/content/faith-journeys";
 import { beliefHref, beliefTopics, findBelief } from "@/content/beliefs";
 import { CHURCH_HISTORY_HREF, findPeriod, historyOverviewTopics, historyTopics, overview as chOverview, periodHref } from "@/content/church-history";
@@ -269,6 +269,12 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
           return (
             <div className="mt-6">
               <CardLink href={chLinks.person(person.id)} eyebrow="Church History Explorer" title={`${person.name.replace(/ \(.*\)$/, "")} in the Church's story`} description="Their period, the councils and beliefs they are part of, and the people around them." />
+            </div>
+          );
+        if (popesTopics.includes(topic.slug))
+          return (
+            <div className="mt-6">
+              <CardLink href={chLinks.popes} eyebrow="Church History Explorer" title="The Popes: the line of bishops of Rome from St. Peter" description="Every pope in the Holy See's order, by name or by period, with each one's place in the Church's history." />
             </div>
           );
         return null;

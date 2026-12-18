@@ -191,7 +191,7 @@ export const church: Topic[] = [
     question: "What is the pope?",
     alsoKnownAs: ["Papacy", "Bishop of Rome", "Successor of Peter", "Vicar of Christ"],
     category: "church",
-    keywords: ["pope", "papacy", "Bishop of Rome", "Vatican", "Holy Father", "Peter", "Vicar of Christ", "papal authority"],
+    keywords: ["pope", "papacy", "Bishop of Rome", "Vatican", "Holy Father", "Peter", "Vicar of Christ", "papal authority", "pope and bishops", "universal jurisdiction", "primacy of the pope"],
     summary:
       "The pope is the Bishop of Rome and the successor of St. Peter, whom Jesus made the “rock” of his Church. He is the visible source and foundation of unity for the bishops and for all the faithful. The Church teaches that he has full, supreme, and universal authority to shepherd the whole Church, which he exercises together with the bishops in communion with him.",
     explanation: [
@@ -199,6 +199,8 @@ export const church: Topic[] = [
       "Catholics believe Peter's role continues in his successors as Bishop of Rome. Just as Peter and the other apostles formed one college, the pope and the bishops form one college today (CCC 880). The pope is “the perpetual and visible source and foundation of the unity” of the bishops and of all the faithful (CCC 882).",
       "When the pope, as supreme pastor and teacher of all the faithful, proclaims by a definitive act a doctrine of faith or morals, the Church teaches that he does so infallibly (CCC 891). Infallibility concerns this kind of definitive teaching; it does not mean the pope is sinless or that everything he says is infallible.",
       "How Scripture and the early Church support the papacy, and how Orthodox and Protestant Christians see it, are covered in “Did Jesus make Peter the leader of the apostles?” and “What is papal infallibility?”",
+      "The pope and the bishops: the First Vatican Council defined that the pope has full, supreme, ordinary and immediate jurisdiction over the whole Church, and in the same text said that this power “by no means detracts from that ordinary and immediate power of episcopal jurisdiction” by which each bishop governs his own flock (Pastor Aeternus, ch. 3). The Second Vatican Council adds that bishops “are not to be regarded as vicars of the Roman Pontiffs” (Lumen Gentium 27), and that the college of bishops, together with the pope as its head and never without him, also holds supreme and full power over the Church (Lumen Gentium 22).",
+      "What changes and what does not: the Church distinguishes the Petrine office, which it holds Christ instituted, from the many ways it has been exercised. Laws for the whole Church, pastoral structures and the size of the Roman Curia are, in the words of the Congregation for the Doctrine of the Faith, “more or less contingent” ways of serving unity (The Primacy of the Successor of Peter 10). St. John Paul II asked other Christians to help him find a way of exercising the primacy that gives up nothing essential to its mission yet is open to a new situation (Ut Unum Sint 95).",
     ],
     teaching: {
       catechism: [{ paragraphs: "880–882, 891", url: ccc("__P2A") }],
@@ -207,7 +209,7 @@ export const church: Topic[] = [
         { passage: "Luke 22:31–32", url: bible("luke/22") },
         { passage: "John 21:15–17", url: bible("john/21") },
       ],
-      documents: ["lumen-gentium"],
+      documents: ["lumen-gentium", "vatican-i-pastor-aeternus", "st-cdf-primacy-1998", "ut-unum-sint"],
     },
     resources: ["ca-what-catholics-believe-about-the-pope", "video-hahn-pope-in-bible", "video-barron-church-built-on-rock", "vid-why-do-catholics-have-a-pope-origins", "vid-day-123-the-pope"],
     related: ["peter-the-rock", "papal-infallibility", "what-is-the-church", "bishops-priests-deacons"],
