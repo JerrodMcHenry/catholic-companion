@@ -702,6 +702,7 @@ export const sacraments: Topic[] = [
               response:
                 "Modern common declarations, beginning with Pope Paul VI and Pope Shenouda III in 1973, confess together that Christ is “perfect God with respect to His divinity, perfect man with respect to His humanity.” The Catholic Church does not regard these Churches as denying Christ's humanity, and it shares with them faith in his true presence in the Eucharist; the differences that remain concern communion and authority (see the Oriental Orthodoxy page).",
               authority: "doctrine",
+              standing: "Since 1973 the Catholic Church and several Oriental Orthodox Churches have signed common Christological declarations. The Catholic Church holds that the remaining differences over Chalcedon's terminology do not amount to a different faith in Christ, while full communion is not yet restored.",
             },
           ],
           sources: ["coptic-eucharist-mettaous", "suscopts-coptic-church"],
@@ -1046,6 +1047,7 @@ export const sacraments: Topic[] = [
               response:
                 "Catholics do not adore bread. They adore Christ, whom they believe to be truly present under the appearances of bread (CCC 1374, 1378), giving him “the worship of latria, which is due to the true God” (Council of Trent, Session 13, ch. 5). The question is therefore whether Christ is truly present; if he is, worship is due to him. St. Augustine already wrote that “no one eats that flesh, unless he has first worshipped” (Exposition on Psalm 99).",
               authority: "dogma",
+              standing: "If Christ is truly and substantially present, adoring him in the sacrament is worship of God, not of a creature; if he is not, it would be misplaced. Lutherans, who affirm Christ's real presence, have generally not practiced adoration outside the celebration. The disagreement depends on the doctrine of the real presence and its duration.",
               ask: ["Worshipping bread","Eucharistic adoration is idolatry"],
             },
             {
@@ -1054,6 +1056,7 @@ export const sacraments: Topic[] = [
               response:
                 "The Church agrees that the Eucharist is given to be received, and teaches that adoration outside Mass comes from the celebration and leads back to Communion (Eucharisticum Mysterium 3, 50; Ecclesia de Eucharistia 25). Pope Benedict XVI answered the objection that the bread was given to be eaten and not looked at by calling it “a false dichotomy”: receiving Christ and adoring him belong together (Sacramentum Caritatis 66).",
               authority: "doctrine",
+              standing: "Catholics agree that the Eucharist is given above all to be received; adoration flows from the Mass and leads back to it (CCC 1378–1379). The disagreement is whether Christ's presence continues after the celebration, so that adoring him then is fitting.",
             },
             {
               id: "medieval-inventions",
@@ -1061,6 +1064,7 @@ export const sacraments: Topic[] = [
               response:
                 "The forms are indeed later: monstrances, exposition and Benediction developed from the thirteenth century onward, and the Church does not claim otherwise. What is early is the belief that the consecrated bread is Christ's body and the care for it outside the celebration: Justin Martyr describes the Eucharist being carried to the absent (First Apology 67). The later forms express that faith; they are recommended, not required.",
               authority: "apologetic-argument",
+              standing: "Public exposition and Benediction are indeed medieval and later developments. Reservation of the sacrament for the sick and reverence toward it are much older. Catholics regard adoration as a legitimate development of faith in the real presence, not as an early practice.",
             },
           ],
           sources: ["calvin-institutes-4-17", "heidelberg-catechism", "st-thirty-nine-articles"],
@@ -1134,6 +1138,7 @@ export const sacraments: Topic[] = [
               response:
                 "Catholics feel the pain of division too: “The more painful the experience of the divisions in the Church which break the common participation in the table of the Lord, the more urgent are our prayers” for unity (CCC 1398). They believe Communion is a sign of unity already complete in faith, sacraments, and ministry, so sharing it before that unity exists would signify something not yet true (CCC 1400). It is not a judgment on anyone's faith or sincerity.",
               authority: "doctrine",
+              standing: "Catholics agree that the Eucharist is Christ's gift. They hold that receiving it expresses full communion in faith and in the Church, so that shared Communion should follow unity rather than precede it, with defined exceptions (CCC 1398–1401). Many Protestant churches practice open Communion for all baptized believers; some Lutheran and Baptist churches also restrict it.",
             },
             {
               id: "if-protestants-are-christians",
@@ -1141,6 +1146,7 @@ export const sacraments: Topic[] = [
               response:
                 "The Church teaches that baptized believers in Christ are in “a certain, although imperfect, communion” with the Catholic Church (CCC 838). Eucharistic communion expresses full communion. Because communities that came from the Reformation lack the sacrament of Holy Orders, the Church judges that they “have not preserved the proper reality of the Eucharistic mystery in its fullness,” so intercommunion is not possible (CCC 1400), apart from the cases of grave necessity in canon 844 §4.",
               authority: "doctrine",
+              standing: "The Catholic Church recognizes baptized Protestants as brothers and sisters in Christ (Unitatis Redintegratio 3) and also holds that Eucharistic communion signifies full ecclesial communion. The two positions are consistent within the Catholic understanding of the Eucharist, though many Protestants find them painful.",
             },
           ],
           sources: ["augsburg-confession", "westminster-confession", "baptist-faith-message"],

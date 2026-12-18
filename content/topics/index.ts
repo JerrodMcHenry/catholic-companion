@@ -212,6 +212,19 @@ export const commonArguments: { group: string; items: CommonArgument[] }[] = [
       { claim: "A loving God would not allow suffering.", slug: "problem-of-evil", objection: "logical-problem" },
       { claim: "All religions lead to God.", slug: "do-all-religions-lead-to-god" },
       { claim: "Catholic moral teaching is out of step with modern society.", slug: "how-catholics-decide-right-and-wrong", objection: "arbitrary-rules" },
+      { claim: "The Qur'an says Jesus was not crucified.", slug: "was-jesus-crucified", objection: "only-made-to-appear" },
+      { claim: "God has no son; the Trinity compromises God's oneness.", slug: "divinity-of-jesus", objection: "god-has-no-son" },
+      { claim: "Isaiah 53 is about Israel, not Jesus.", slug: "why-did-jesus-die", objection: "isaiah-53-is-israel" },
+      { claim: "John 1:1 should say the Word was a god.", slug: "trinity-in-scripture", objection: "john-1-1-a-god" },
+      { claim: "The Father, Son and Holy Ghost are three separate beings.", slug: "trinity-in-scripture", objection: "three-separate-beings" },
+    ],
+  },
+  {
+    group: "Life, sexuality and moral questions",
+    items: [
+      { claim: "An embryo is not yet a person, and abortion is a woman's choice.", slug: "abortion" },
+      { claim: "Euthanasia is a compassionate choice that respects autonomy.", slug: "human-life-dignity" },
+      { claim: "Contraception is no different from natural family planning.", slug: "sexuality", objection: "totality-of-marriage" },
     ],
   },
 ];

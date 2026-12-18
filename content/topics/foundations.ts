@@ -114,6 +114,7 @@ export const foundations: Topic[] = [
               response:
                 "Catholics believe salvation is God's free gift in Christ: “no one can merit the initial grace of forgiveness and justification” (CCC 2010). Catholics and Lutherans confessed together that God accepts us by grace alone, through faith in Christ's saving work, and not because of any merit of ours (Joint Declaration 15). The sacraments are Christ's own actions, not human achievements. See “How are we saved?” and “Are we saved by faith or by works?”",
               authority: "doctrine",
+              standing: "Catholics hold that salvation is entirely God's gift in Christ and that sacraments and good works are means and fruits of that grace, not additions to it (CCC 1987–2011). The Joint Declaration on the Doctrine of Justification (1999) recorded substantial agreement between Catholics and Lutherans on this point, while differences remain.",
             },
             {
               id: "honor-belongs-to-god",
@@ -121,6 +122,7 @@ export const foundations: Topic[] = [
               response:
                 "The Church teaches that devotion to Mary “differs essentially from the adoration” given to God (CCC 971), and that veneration of images is “not the adoration due to God alone” (CCC 2132). Catholics worship God alone. See “Do Catholics worship Mary?”",
               authority: "doctrine",
+              standing: "Catholic teaching distinguishes the worship due to God alone from the honor shown to Mary and the saints (CCC 971, 2132). Whether that distinction holds in practice is a fair question; the doctrine itself forbids giving divine honor to any creature.",
             },
             {
               id: "rituals-not-relationship",
@@ -128,6 +130,7 @@ export const foundations: Topic[] = [
               response:
                 "Catholics agree that faith must be personal. The Catechism defines faith as “a personal adherence of the whole man to God who reveals himself” (CCC 176) and says the faithful are to live “in a vital and personal relationship with the living and true God” (CCC 2558). Catholics would add that a sacramental, liturgical life is one of the ways that relationship is lived.",
               authority: "doctrine",
+              standing: "Catholics agree that a merely external religion is not enough: the Catechism calls prayer “a vital and personal relationship with the living and true God” (CCC 2558). They see the sacraments and the Church as ways that relationship is lived, not substitutes for it.",
             },
           ],
           sources: ["augsburg-confession", "westminster-confession", "nae-statement-of-faith"],
@@ -434,6 +437,7 @@ export const foundations: Topic[] = [
               response:
                 "Catholics agree that the deposit of faith does not change and that a dogma's meaning, once declared, is never abandoned (Dei Filius 4). But the councils both traditions accept already show the faith expressed in new words, such as consubstantial and Mother of God, to answer new questions. Catholics call that development; Orthodox Christians often call it the same faith newly expressed. The real disagreement is whether the later Western definitions belong to that same process.",
               authority: "apologetic-argument",
+              standing: "Catholics and Orthodox both hold that the faith delivered once for all does not change. They differ on whether later Western definitions, such as the Immaculate Conception or papal infallibility, unfold that faith or add to it. The Orthodox also recognize growth in the Church's expression of faith through the councils; the question is which developments are authentic and who can judge them.",
             },
           ],
           sources: ["encyclical-eastern-patriarchs", "oca-holy-tradition"],

@@ -168,6 +168,7 @@ export const salvation: Topic[] = [
               response:
                 "Catholics agree that election is not earned: grace goes before every good movement of the will, and no one can merit the first grace (CCC 2010; Aquinas, Summa Theologiae I-II, q. 114, a. 5). They do not accept a decree to everlasting death prior to a person's own sin: “God predestines no one to go to hell” (CCC 1037), and Christ died for all without exception (CCC 605). The NABRE note on Romans 9:14–18 reads the passage as showing that faith is a gift of God's mercy, not as an invitation to theorize about those not chosen.",
               authority: "doctrine",
+              standing: "Catholics agree with this principle: God's choice is not caused by human merit, and no one merits the first grace (CCC 2010). The disagreement with Reformed theology concerns whether God's grace can be resisted and whether reprobation is decreed, questions on which Catholic schools themselves have differed within defined limits.",
             },
             {
               id: "drawn-by-the-father",
@@ -185,6 +186,7 @@ export const salvation: Topic[] = [
               response:
                 "Catholics agree that election is God's gracious work and that God predestines no one to hell (CCC 1037). They also warn against trying to read God's hidden counsel: the Council of Trent taught that no one can know for certain that they are among the predestined without a special revelation (Session 6, ch. 12). Catholics and Lutherans differ more on how grace and the human will cooperate in justification.",
               authority: "doctrine",
+              standing: "The Catholic Church teaches that predestination is wholly God's work and that God predestines no one to hell (CCC 600, 1037). Within these limits, Thomist and Molinist theologians differ, and the Church has allowed both views. The difference with Reformed theology concerns double predestination and irresistible grace.",
             },
             {
               id: "grace-goes-before-everything",
@@ -192,6 +194,7 @@ export const salvation: Topic[] = [
               response:
                 "Catholics agree. The Council of Trent taught that justification begins from God's prevenient grace, which calls people “without any merits existing on their parts,” and that a person can also reject that grace (Session 6, ch. 5).",
               authority: "doctrine",
+              standing: "On prevenient and resistible grace, the Methodist position is close to the Catholic one (CCC 2001–2002). The remaining differences concern justification and sacraments rather than grace itself.",
             },
             {
               id: "semi-pelagian",
@@ -511,6 +514,7 @@ export const salvation: Topic[] = [
               response:
                 "Catholics agree that Sheol and Hades usually mean the abode of the dead, which the Creed calls “hell” when it says Christ descended there (CCC 633); that is different from the hell of the damned. Catholic teaching on eternal punishment rests on Jesus' warnings about Gehenna and its fire that is never put out (Mark 9:43) and on the final judgment, at which the wicked go away to eternal punishment and the righteous to eternal life (Matthew 25:46).",
               authority: "doctrine",
+              standing: "Sheol in the Old Testament is the realm of the dead, not yet clearly a place of punishment, and Catholics agree that it should not simply be equated with hell. The Catholic doctrine of hell rests mainly on Jesus' teaching in the New Testament, such as his warnings about Gehenna and the eternal fire (Matthew 10:28; 25:41, 46).",
             },
             {
               id: "loving-god-would-not-punish",
@@ -518,6 +522,7 @@ export const salvation: Topic[] = [
               response:
                 "The Church teaches that God “predestines no one to go to hell” (CCC 1037) and that hell is the self-chosen state of those who refuse his love to the end (CCC 1033); its chief pain is separation from the God for whom we were made (CCC 1035). Mortal sin requires grave matter, “full knowledge and deliberate consent” (CCC 1857), and the Church never declares that any particular person is lost (CCC 1861). How eternal loss is reconciled with God's mercy remains a question theologians continue to reflect on.",
               authority: "doctrine",
+              standing: "Christians of many traditions find eternal punishment hard to understand. The Catholic answer is that hell is the state of definitive self-exclusion from God, chosen freely (CCC 1033), and that God predestines no one to it (CCC 1037). The disagreement concerns how Jesus' warnings are to be read and whether human freedom can finally refuse God.",
             },
             {
               id: "annihilation",
@@ -525,6 +530,7 @@ export const salvation: Topic[] = [
               response:
                 "Catholics read Jesus' parallel between eternal punishment and eternal life (Matthew 25:46) as describing two lasting destinies, and Paul's description of everlasting ruin as separation from the presence of the Lord (2 Thessalonians 1:9), not annihilation.",
               authority: "apologetic-argument",
+              standing: "Annihilationism is held not only by Jehovah's Witnesses but also by some Protestant theologians. Catholics read eternal punishment and eternal life in Matthew 25:46 as parallel, both lasting, and the Church teaches that hell is eternal (CCC 1035).",
             },
           ],
           sources: ["jw-hell"],
@@ -791,6 +797,7 @@ export const salvation: Topic[] = [
               response:
                 "Catholics agree that nature alone does not save and that there is salvation only through Christ (Acts 4:12; CCC 846). The Catholic teaching is not that people are saved by natural knowledge or by their own religion, but that Christ's grace can reach those who, through no fault of their own, have not received the Gospel, “in ways known to himself” (CCC 848; Lumen Gentium 16).",
               authority: "doctrine",
+              standing: "Catholics agree that nature alone does not save; salvation is always by Christ's grace. The Church teaches that God can give that grace to those who, through no fault of their own, do not know the Gospel (Lumen Gentium 16), while not claiming to know how or how often.",
             },
             {
               id: "why-evangelize",
@@ -798,6 +805,7 @@ export const salvation: Topic[] = [
               response:
                 "The Church teaches that, although God can lead people to faith in ways known to himself, she “still has the obligation and also the sacred right to evangelize all men” (CCC 848). Those outside the Church who receive grace are still, “objectively speaking,” in “a gravely deficient situation” compared with those who have the fullness of the means of salvation (Dominus Iesus 22).",
               authority: "doctrine",
+              standing: "The Church teaches that the possibility of salvation for those who do not know Christ does not diminish the duty of mission, since the Gospel gives the fullness of truth and the means of salvation (CCC 848; Redemptoris Missio 11). Evangelicals and Catholics both hold that Christians must proclaim Christ.",
             },
           ],
           sources: ["lausanne-covenant"],
@@ -813,6 +821,8 @@ export const salvation: Topic[] = [
               response:
                 "The Church teaches that God's covenant with Israel “has never been revoked” (CCC 121) and that the Jewish faith is “a response to God's revelation in the Old Covenant” (CCC 839). She also confesses Christ as the Savior of all. A 2015 reflection of the Vatican's Commission for Religious Relations with the Jews, which states that it is not a magisterial document, says that Jews' share in God's salvation is beyond theological doubt, but that how this is possible without explicitly confessing Christ remains a divine mystery we cannot fathom.",
               authority: "theological-opinion",
+              reply: { objection: "If the covenant is never revoked, the Church should not seek to convert Jews.", response: "The Commission for Religious Relations with the Jews wrote in 2015 that the Church does not conduct institutional mission work directed at Jews, while Christians are still called to bear witness to their faith in Christ, with humility and sensitivity (The Gifts and the Calling of God Are Irrevocable, 2015) [cite:gifts-and-calling]. The Church holds both that God's gifts and call to Israel are irrevocable (Romans 11:29) and that Christ is the one Savior of all; how these fit together it calls a mystery." },
+              standing: "The Church affirms both the irrevocable covenant with Israel and the universal saving role of Christ, and does not claim to know how God brings them together for the Jewish people. This is an area of ongoing theological reflection, not a defined teaching on the details.",
             },
           ],
           sources: ["sefaria-mt-kings-8-11"],

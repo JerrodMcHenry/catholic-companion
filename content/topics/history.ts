@@ -96,6 +96,8 @@ export const historyTopics: Topic[] = [
               response:
                 "Writers who knew the apostolic generation describe the opposite: Clement of Rome (about 96) says the apostles provided that “other approved men should succeed them in their ministry” (1 Clement 44), and Irenaeus (about 180) lists the bishops of Rome in succession from the apostles (Against Heresies 3.3). Catholics also point to Christ's promise that the gates of the netherworld would not prevail against his Church (Matthew 16:18).",
               authority: "apologetic-argument",
+              reply: { objection: "The early Christians may have kept a line of bishops, but they lost the true priesthood and ordinances, which needed to be restored by new revelation.", response: "That claim cannot be tested from early Christian sources, which show no awareness of a lost authority: they describe the apostles appointing successors, and the churches handing on Baptism and the Eucharist. Catholics hold that Christ's promises that the Church would endure and that he would be with it always (Matthew 16:18; 28:20) exclude a total apostasy. The claim of restoration rests on the revelation given to Joseph Smith, which Catholics do not accept." },
+              standing: "The Latter-day Saint teaching of a Great Apostasy, in which “the Lord withdrew the authority of the priesthood from the earth” [cite:lds-apostasy], is a theological claim based on modern revelation. The historical sources of the first centuries show development and controversy but also continuity of ministry, sacraments and Scripture; they do not record a loss of authority.",
             },
             {
               id: "teaching-corrupted",
@@ -103,6 +105,7 @@ export const historyTopics: Topic[] = [
               response:
                 "The Church grants that it “had to develop her own terminology with the help of certain notions of philosophical origin” (CCC 251), but holds that these terms safeguarded what Scripture already taught. Belief in Christ's divinity is attested before the great councils: around 110, Ignatius of Antioch called Christ “Jesus Christ, our God” (Ephesians, greeting).",
               authority: "apologetic-argument",
+              standing: "Historians agree that early Christians used philosophical vocabulary to express their faith; they disagree about how much it shaped the content. Catholics hold that the creeds clarified what the New Testament already teaches, and point to Christ's divinity being confessed before the councils. The Latter-day Saint view that the creeds corrupted the original teaching depends on modern revelation for its alternative account.",
             },
           ],
           sources: ["lds-apostasy", "lds-mormons-christian"],
@@ -118,6 +121,7 @@ export const historyTopics: Topic[] = [
               response:
                 "In the parable the master lets the wheat and the weeds grow side by side until the harvest (Matthew 13:30): the good seed is not destroyed but remains in the field throughout. Catholics read it as describing a Church that always contains sinners, not one that disappears for centuries.",
               authority: "apologetic-argument",
+              standing: "Jesus' parable of the wheat and the weeds speaks of evil growing alongside good within the world until the harvest; it does not say that the Church as a whole would fall away. Catholics read it together with his promise that he would be with his disciples always (Matthew 28:20).",
             },
             {
               id: "clergy-took-control",
@@ -125,6 +129,7 @@ export const historyTopics: Topic[] = [
               response:
                 "Bishops, presbyters, and deacons appear in the New Testament (1 Timothy 3; Titus 1:5) and in writings from within a few decades of the apostles (1 Clement 42, 44; Ignatius, Smyrnaeans 8). Catholics see this ministry as continuous with the apostles rather than a later takeover.",
               authority: "apologetic-argument",
+              standing: "The New Testament already shows appointed leaders, overseers, elders and deacons (Acts 14:23; Philippians 1:1; 1 Timothy 3; Titus 1:5), and by about 110 Ignatius of Antioch describes a bishop, presbyters and deacons in each church. Historians debate how quickly a single bishop led each city, but an ordained ministry is present from the first generation.",
             },
           ],
           sources: ["jw-one-true-faith", "jw-true-christianity-prevails"],
@@ -239,6 +244,8 @@ export const historyTopics: Topic[] = [
               response:
                 "Catholics hold that the pope's primacy is part of Peter's ministry and includes universal jurisdiction (CCC 882). At the same time, St. John Paul II acknowledged the request to find a way of exercising the primacy that gives up nothing essential to its mission yet is open to a new situation (Ut Unum Sint 95), so how the primacy is exercised remains a subject of dialogue.",
               authority: "doctrine",
+              reply: { objection: "The canons of Nicaea and Chalcedon describe Rome's position in terms of custom and of its status as the old imperial capital, not divine institution.", response: "Catholics agree that the canons speak in those terms, and that the Roman primacy was exercised differently in the first millennium. They point also to early evidence that Rome's authority was linked to Peter and Paul, such as Irenaeus (Against Heresies 3.3) and the acclamations at Chalcedon, and to appeals to Rome from the East. The Catholic–Orthodox Joint International Commission's Chieti document (2016) studied primacy and synodality in the first millennium together, without settling how far Rome's prerogatives extended." },
+              standing: "Catholics and Orthodox agree that Rome held the first place among the Churches in the first millennium. They disagree about whether that primacy included jurisdiction over the whole Church by divine right. Joint commissions continue to study the question.",
             },
             {
               id: "filioque",
@@ -246,6 +253,8 @@ export const historyTopics: Topic[] = [
               response:
                 "The Catechism acknowledges that the filioque “does not appear in the Creed confessed in 381” and was gradually admitted into the Latin liturgy (CCC 247). It teaches that the Western formula is legitimate and that, rightly understood, it complements the Eastern confession that the Spirit comes from the Father through the Son (CCC 248).",
               authority: "doctrine",
+              reply: { objection: "Even if the theology can be reconciled, the addition to a creed of an ecumenical council by one part of the Church was uncanonical.", response: "Catholics acknowledge that the addition was made in the West without the consent of the East, and that the creed was later sung with it in Rome without an ecumenical council. The Pontifical Council for Promoting Christian Unity has explained that the Latin phrase does not deny that the Father is the sole source of the Trinity, and Catholic Eastern Churches recite the Creed without the addition. The question of how the addition was made is distinct from whether its meaning is true." },
+              standing: "The dispute has two parts: whether the doctrine of the Spirit's procession through or from the Son is compatible with Orthodox faith, on which theologians have found substantial convergence, and whether the West had the right to add the phrase, on which disagreement remains.",
             },
           ],
           sources: ["oca-great-schism", "oca-qa-pope-unity", "encyclical-eastern-patriarchs"],

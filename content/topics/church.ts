@@ -177,6 +177,7 @@ export const church: Topic[] = [
               response:
                 "Catholics agree that the whole people of God holds and hands on the faith: through the supernatural sense of the faith, the people “unfailingly adheres to this faith” (CCC 93). But in the great crises the faithful were divided, and they looked to their bishops gathered in council to settle what the faith was, as the Orthodox Church also does. Catholics hold that the bishops' teaching office serves the faith the whole Church holds; the disagreement with the Orthodox concerns above all the role of the bishop of Rome within that office.",
               authority: "apologetic-argument",
+              standing: "Catholic teaching also holds that the whole people of God, by its supernatural sense of the faith, cannot err in matters of belief (Lumen Gentium 12). The disagreement is whether this sense of the faith needs a teaching office that can, in some cases, judge definitively, and whether the bishop of Rome has a particular role in it.",
             },
           ],
           sources: ["oca-holy-tradition", "encyclical-eastern-patriarchs"],
@@ -488,6 +489,7 @@ export const church: Topic[] = [
               response:
                 "Catholics agree that the Church has a spiritual, invisible dimension and that only God sees hearts: someone can belong to the Church “in body” but not “in heart” (CCC 837). But the Church is not two realities; it is one complex reality, at once a visible society and a spiritual communion (Lumen Gentium 8; CCC 771, 779). In the New Testament the Church is something a dispute can be brought to (Matthew 18:17), that has appointed leaders (Acts 14:23; 20:28) and that gathers for the Lord's Supper (1 Corinthians 11:18–20).",
               authority: "doctrine",
+              standing: "Many Reformation confessions distinguish an invisible Church of the elect from the visible Church, while also teaching that the visible Church has marks, such as the true preaching of the Word and right administration of the sacraments. Catholics hold that the one Church is both visible and spiritual, a single reality (Lumen Gentium 8). The disagreement concerns whether Christ's Church is identifiable as a visible communion.",
             },
             {
               id: "unity-in-the-gospel",
@@ -495,6 +497,7 @@ export const church: Topic[] = [
               response:
                 "Catholics agree that unity requires one faith and the sacraments; the Catechism names them first among the visible bonds of unity. It adds a third bond, apostolic succession through Holy Orders (CCC 815), and holds that Christ gave the Church a visible principle of unity in Peter and his successors (CCC 882). Catholic teaching also recognizes a real, though imperfect, communion with all the baptized (CCC 838).",
               authority: "apologetic-argument",
+              standing: "Catholics agree that unity in the Gospel is essential. The disagreement is whether visible unity in faith, sacraments and governance, including communion with Peter's successor, belongs to the unity Christ willed (John 17:21; CCC 815).",
             },
             {
               id: "sinners-and-scandals",
@@ -502,6 +505,7 @@ export const church: Topic[] = [
               response:
                 "Catholics agree that the sins of members and ministers, including the grave crimes of abuse and their cover-up, are real and must be named and repaired, not explained away. The Church's holiness is Christ's gift and the life of the Spirit, not a claim about its members' conduct; the Church is “at once holy and always in need of purification” (CCC 827). The same holds for every Christian community: holiness is received from God, not achieved.",
               authority: "doctrine",
+              standing: "Protestants and Catholics agree that the Church on earth contains sinners. Catholics hold that the Church is holy because of Christ and the Spirit, not because of its members' conduct, while acknowledging that its members, including its leaders, have sinned gravely (CCC 827).",
             },
           ],
           sources: ["westminster-confession", "st-augsburg-7", "st-thirty-nine-articles", "baptist-faith-message"],
@@ -517,6 +521,7 @@ export const church: Topic[] = [
               response:
                 "Catholics share much of this. The Catechism's first meaning of “catholic” is fullness, and it teaches that the Church of Christ is truly present in each particular Church gathered around its bishop (CCC 830, 832–833). The Catholic Church recognizes the Orthodox Churches as true particular Churches with apostolic succession, the priesthood and the Eucharist. The difference is that Catholics hold communion with the bishop of Rome to be one of the internal principles of each particular Church, so that a Church without it lacks something (CDF, Responses 2007, question 4).",
               authority: "doctrine",
+              standing: "Catholic teaching agrees that the Church is fully present in each local Church gathered around its bishop and the Eucharist (Lumen Gentium 26), a point of real convergence with Orthodox eucharistic ecclesiology. The difference concerns whether communion with the bishop of Rome belongs to the fullness of each local Church.",
             },
           ],
           sources: ["st-oca-church"],
@@ -687,6 +692,7 @@ export const church: Topic[] = [
               response:
                 "Catholics agree that God's grace can reach those who, through no fault of their own, do not know the Gospel but seek God sincerely and try to do his will (Lumen Gentium 16; CCC 847). But they are saved by Christ's grace, not because their religion is an equal path: all salvation “comes from Christ the Head through the Church which is his Body” (CCC 846).",
               authority: "doctrine",
+              standing: "Muslim interpreters themselves read Qur'an 2:62 in different ways, some as applying only before the coming of Islam. Catholics hold that salvation is possible for those who, without fault, do not know Christ, but always through Christ's grace; they do not hold that all religions are equal paths (Dominus Iesus 21–22).",
             },
             {
               id: "same-god",
@@ -694,6 +700,7 @@ export const church: Topic[] = [
               response:
                 "Catholics affirm that Muslims “adore the one, merciful God” together with Christians (CCC 841). But the two faiths differ about who God has revealed himself to be: Christians believe in one God in three persons and in Jesus as the Son of God made man, which Islam denies. Respect for Muslims does not require treating those differences as unimportant (Dominus Iesus 22).",
               authority: "doctrine",
+              standing: "Catholic teaching affirms that Muslims and Christians worship the one God, the Creator, while differing deeply about how God has revealed himself. Both statements are needed: shared worship of the one God, and real disagreement about Jesus Christ.",
             },
           ],
           sources: ["quran-3-85", "quran-2-62", "seekers-quran-2-62", "almizan-2-62"],

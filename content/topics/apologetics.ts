@@ -183,6 +183,7 @@ export const apologeticsTopics: Topic[] = [
               response:
                 "Catholics agree that Tradition is the Church's living memory in the Spirit (CCC 113) and value the Orthodox witness to the councils, the Fathers and the liturgy, much of which they share. They hold that Christ also gave Peter and his successors a role in the whole Church's unity of faith, and that the later definitions develop what was received. This is where the two traditions differ; see “What is papal infallibility?”.",
               authority: "apologetic-argument",
+              standing: "Catholics and Orthodox share the conviction that Scripture is read within the living Tradition of the Church, guarded by bishops in apostolic succession. The difference is the role of the bishop of Rome in that Tradition, not the role of Tradition itself.",
             },
           ],
           sources: ["oca-holy-tradition", "oca-bible"],
@@ -391,6 +392,8 @@ export const apologeticsTopics: Topic[] = [
               response:
                 "Catholics also confess that there is only one God. The Trinity is not three gods, but one God in three persons, each of whom is God whole and entire. The Church professes that the Son is eternally begotten of the Father, not made: “Son” names an eternal relationship within the one God, not a physical birth or a partner beside God. The Qur’an asks, “How could He have a son when He does not have a companion?” (Qur’an 6:101, Sahih International); Christians also reject the idea of a son born of a divine consort.",
               authority: "doctrine",
+              reply: { objection: "Even an eternal Son is a second being beside God, which is what the Qur'an forbids (Qur'an 4:171; 112).", response: "Christians agree that there is no second being beside God. The Son is not another god but the same one God, distinct from the Father only by relation; Christian faith confesses one divine nature, not two or three (CCC 253–255). Whether the Qur'an's criticisms address this doctrine or a misunderstanding of it is itself discussed by Muslim and Christian scholars." },
+              standing: "The disagreement is not about whether God is one, which both affirm, but about whether the one God has revealed himself as Father, Son and Spirit, and whether Jesus is that Son made man. Christians base this on the New Testament and the life of Jesus; Muslims on the Qur'an's teaching that Jesus is a messenger and servant of God.",
               ask: ["God has no son","Trinity is three gods"],
             },
             {
@@ -433,6 +436,7 @@ export const apologeticsTopics: Topic[] = [
               response:
                 "In the Bible, “firstborn” can mean first in rank and heir, not only first in time. God says he will make King David his firstborn, the highest of the kings of the earth (Psalm 89:28). The very next verse in Colossians says that all things in heaven and on earth were created in Christ (Colossians 1:16), which Catholics read as placing him outside creation, not within it.",
               authority: "apologetic-argument",
+              standing: "See the same point under the Trinity: the word firstborn can denote rank, and the passage goes on to say that all things were created in and through the Son, which Catholics take to place him on the Creator's side of the line between God and creation.",
               verses: ["Colossians 1:15"],
             },
             {
@@ -730,6 +734,7 @@ export const apologeticsTopics: Topic[] = [
               response:
                 "Catholics agree that the Gospel and the sacraments are essential. They add that Christ also gave the apostles a lasting office, which they handed on (2 Timothy 2:2; CCC 861–862), and that early Christians pointed to succession from the apostles as a sign of the true Church (Irenaeus, Against Heresies 3.3).",
               authority: "apologetic-argument",
+              standing: "The Augsburg Confession's definition of the Church by the pure Gospel and right sacraments is shared, in various forms, by Lutheran and Reformed Christians. Catholics agree that these are necessary signs of the Church and ask who decides what the pure Gospel and right administration are; that question of authority is the real point of difference.",
             },
             {
               id: "authority-ended-with-apostles",
@@ -791,6 +796,7 @@ export const apologeticsTopics: Topic[] = [
               response:
                 "Catholics and Orthodox agree that Christ founded a visible Church with apostolic succession and sacraments, and the Catholic Church recognizes the Orthodox Churches as true particular Churches (CCC 838). The disagreement concerns the role of Peter and his successors in that communion, which is taken up in “Did Jesus make Peter the leader of the apostles?” and “What is papal infallibility?”.",
               authority: "apologetic-argument",
+              standing: "Catholics recognize the Orthodox Churches as true particular Churches with apostolic succession and valid sacraments (Unitatis Redintegratio 15). The disagreement is whether the communion of local Churches requires a universal ministry of unity given to Peter's successor.",
             },
           ],
           sources: ["encyclical-eastern-patriarchs", "oca-holy-tradition"],
@@ -1415,6 +1421,7 @@ export const apologeticsTopics: Topic[] = [
               response:
                 "Catholics agree that individual bishops can err and sin. Succession does not replace fidelity to the apostolic faith but serves it; the Church's teaching office is the servant of the word of God (CCC 86). Early writers like Irenaeus used succession precisely as a safeguard of apostolic teaching.",
               authority: "apologetic-argument",
+              standing: "Catholics agree that bishops in succession have taught error, and do not claim that succession guarantees the orthodoxy of every bishop. They claim that the college of bishops in communion with the pope is protected in defining the faith. Protestants hold that faithfulness to apostolic teaching, not succession, is the mark of a true ministry.",
             },
             {
               id: "bishop-and-presbyter",
@@ -1576,6 +1583,8 @@ export const apologeticsTopics: Topic[] = [
               response:
                 "Catholics respect the Qur'an's religious and literary significance for Muslims. But Christians believe God's definitive self-revelation is a person, not a book: Christianity is “not a ‘religion of the book’” but “the religion of the ‘Word’ of God, ‘not a written and mute word, but incarnate and living’” (CCC 108).",
               authority: "apologetic-argument",
+              reply: { objection: "If the Qur'an's language could not be produced by a human being, how else is it to be explained?", response: "Christians can admire the Qur'an's beauty and its power in Muslim life. But literary excellence, however great, is not by itself proof of divine origin: other great texts have also been judged unequaled in their languages, and judgments of literary uniqueness depend partly on the tradition that values them. Christians look instead at the content of the claim, above all what it says about Jesus Christ, and compare it with the earlier, historically attested witness of the New Testament." },
+              standing: "The inimitability of the Qur'an is a central Islamic argument and is taken seriously by Muslim scholars. Christians and non-Muslim scholars generally do not regard literary excellence as proof of revelation. The deeper disagreement concerns whether a revelation after Christ can correct the apostolic witness to him.",
             },
             {
               id: "seal-of-the-prophets",
@@ -1583,6 +1592,7 @@ export const apologeticsTopics: Topic[] = [
               response:
                 "Catholics believe that in these last days God has spoken to us through his Son (Hebrews 1:2) and that in Christ he “has said everything; there will be no other word than this one” (CCC 65). Christian faith therefore “cannot accept ‘revelations’ that claim to surpass or correct the Revelation of which Christ is the fulfilment” (CCC 67).",
               authority: "doctrine",
+              standing: "The two faiths make incompatible claims about the final revelation: Islam that it came through Muhammad, Christianity that God's definitive Word is Jesus Christ. Each judges the other's claim by its own criteria, and the question cannot be settled by one argument.",
             },
             {
               id: "honor-jesus-as-prophet",
@@ -1590,6 +1600,7 @@ export const apologeticsTopics: Topic[] = [
               response:
                 "The difference is not whether Jesus is honored but who he is. The Qur'an teaches that Jesus is a messenger and not God's Son (Qur'an 4:171), while Christians confess him as the eternal Son made man, crucified and risen. Catholics can respect Muslims' devotion while disagreeing on this central point.",
               authority: "doctrine",
+              standing: "Christians can sincerely acknowledge the Muslim reverence for Jesus and Mary (Nostra Aetate 3) without accepting the Qur'an's account of Jesus. Respect does not require treating the central difference, whether Jesus is the Son of God, as unimportant.",
             },
           ],
           sources: ["quran-33-40", "quran-4-171", "yaqeen-inimitable-quran", "wikishia-imamate"],

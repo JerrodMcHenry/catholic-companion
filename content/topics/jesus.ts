@@ -378,6 +378,7 @@ export const jesus: Topic[] = [
               response:
                 "Catholics accept these texts and also speak of substitution and satisfaction: by his obedience unto death Jesus “accomplished the substitution of the suffering Servant” and “made satisfaction for our sins to the Father” (CCC 615). The difference lies in the explanation. The Church stresses that the Son offers the Father a gift of love and obedience greater than all sin, rather than receiving the Father's wrath as though he were guilty: he “did not experience reprobation as if he himself had sinned” (CCC 603), and it is love that gives his sacrifice its value (CCC 616).",
               authority: "doctrine",
+              standing: "Catholics and Protestants both read Isaiah 53 of Christ's suffering for sinners. They differ on whether it means that God punished Christ in our place (penal substitution) or that Christ offered satisfaction out of love; Catholic teaching emphasizes the latter without denying that he bore the consequences of our sin (CCC 615–616).",
             },
             {
               id: "justice-requires-penalty",
@@ -385,6 +386,7 @@ export const jesus: Topic[] = [
               response:
                 "St. Thomas Aquinas held that the Passion was not necessary on God's part, as if God could not otherwise forgive, but was the most fitting way, because it shows how much God loves us and moves us to love him in return (Summa Theologiae III, q. 46, a. 1, 3). The Father handed his Son over not in anger but “by the infusion of charity, He inspired Him with the will to suffer for us” (III, q. 47, a. 3).",
               authority: "theological-opinion",
+              standing: "Catholic theology, following Aquinas, holds that God could have forgiven without satisfaction, and that the Cross was the most fitting way, revealing both justice and mercy (Summa Theologiae III, q. 46). Many Protestant theologians hold that justice required a penalty. The difference is real but within a shared faith in Christ's atoning death.",
             },
           ],
           sources: ["westminster-confession"],
@@ -400,6 +402,9 @@ export const jesus: Topic[] = [
               response:
                 "Isaiah does call the servant Israel (Isaiah 49:3), yet distinguishes him from the people, who confess that he suffered for their sins; the New American Bible's notes describe the servant as both identified with Israel and distinguished from it. Christians see in Jesus the faithful Israelite who fulfils Israel's calling. Catholics respect the Jewish reading, which is ancient and grounded in the text, and do not claim that the passage compels the Christian one.",
               authority: "apologetic-argument",
+              standing: "In its original setting the servant is closely tied to Israel, and Jewish interpretation, especially since the Middle Ages, has commonly read him as the people of Israel or a righteous remnant. The New Testament reads the passage of Jesus (Acts 8:32–35). The Pontifical Biblical Commission has said that the Jewish reading of the Bible is “a possible one” (The Jewish People and Their Sacred Scriptures 22); Christians hold that Christ fulfils the text without claiming it compels that reading.",
+              verses: ["Isaiah 53:4–5"],
+              ask: ["Isaiah 53 is about Israel", "The suffering servant is Israel"],
             },
           ],
           sources: ["rashi-isaiah-53"],
@@ -474,6 +479,8 @@ export const jesus: Topic[] = [
               response:
                 "Catholics respect the Qur'an's concern to honor Jesus, but the crucifixion is attested by the earliest Christian writings, including Paul's letters, written within about twenty-five years (1 Corinthians 15:3), and by the Roman historian Tacitus, who records that “Christus … had undergone the death penalty in the reign of Tiberius, by sentence of the procurator Pontius Pilatus” (Annals 15.44).",
               authority: "apologetic-argument",
+              reply: { objection: "The Qur'an is God's word, so its statement settles the question whatever historians say (Qur'an 4:157).", response: "For a Muslim that is a matter of faith, and Christians respect it as such. But it is a theological claim about an event of which the historical evidence points the other way: the crucifixion is attested by Christian, Jewish and Roman sources within about a century, and it was an embarrassing fact that early Christians had no reason to invent. Historians of every background regard Jesus' death by crucifixion as one of the most secure facts about him." },
+              standing: "Mainstream Islamic interpretation holds that Jesus was not crucified but raised to God, though Muslim interpreters differ on how it was made to appear that he died; the Ahmadiyya movement holds that he survived the cross. Historical scholarship, including non-Christian scholarship, treats the crucifixion under Pontius Pilate as historically certain. The disagreement is between historical evidence and a revelation claim.",
             },
             {
               id: "god-would-not-abandon-a-prophet",
@@ -481,6 +488,7 @@ export const jesus: Topic[] = [
               response:
                 "Christians believe that Jesus was not overcome by death but went to it freely; he said that no one takes his life from him, but that he lays it down of his own accord (John 10:18). They see God's vindication of Jesus in the Resurrection, not in his escape from the cross (see “Did Jesus really rise from the dead?”).",
               authority: "doctrine",
+              standing: "Muslims and Christians agree that God does not abandon the righteous. They differ on what vindication means: rescue from death, or the Resurrection after it. Christians see the cross as the place where God's love and power are revealed (1 Corinthians 1:23–25).",
             },
           ],
           sources: ["quran-4-157", "seekers-4-157", "ibn-kathir-4-157", "alislam-death-of-jesus"],
@@ -702,6 +710,7 @@ export const jesus: Topic[] = [
               response:
                 "Christians believe God's power was shown not in sparing Jesus from death but in raising him from it. Jesus foretold that he must suffer, be killed, and rise after three days (Mark 8:31), and he “freely accepted his Passion and death” out of love (CCC 609).",
               authority: "doctrine",
+              standing: "The objection is theological rather than historical. Christians answer from the Old Testament pattern of the righteous sufferer vindicated by God (Psalm 22; Isaiah 53) and from the evidence for the Resurrection itself.",
             },
           ],
           sources: ["quran-4-157", "seekers-4-157"],

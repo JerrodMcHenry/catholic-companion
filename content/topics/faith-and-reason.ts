@@ -213,6 +213,7 @@ export const faithAndReason: Topic[] = [
               response:
                 "The Church takes this question with full seriousness: “no quick answer will suffice,” and “only Christian faith as a whole constitutes the answer” (CCC 309). It is treated at length in “Why does God allow suffering?”",
               authority: "doctrine",
+              standing: "The evidential problem of evil is regarded by many philosophers as the strongest argument against God. Catholics hold that it does not refute God's existence but must be weighed with the arguments for it, and that Christian faith answers it finally not with a theory but with the Cross and Resurrection. The fuller discussion is in “Why does God allow suffering?”",
             },
           ],
           sources: ["sep-atheism-agnosticism"],
@@ -230,6 +231,7 @@ export const faithAndReason: Topic[] = [
               response:
                 "The Church holds that reason can reach certainty about God's existence from the world (CCC 36), while acknowledging the real obstacles people meet (CCC 37). Faith goes further, resting on God who reveals himself, yet it is “in accordance with reason,” supported by signs such as Christ's miracles and the Church's life (CCC 156).",
               authority: "doctrine",
+              standing: "Reasonable people weigh the evidence differently, and the Church does not claim that the arguments compel assent. It teaches that God can be known with certainty by reason, while acknowledging that many obstacles make this hard in practice (CCC 36–38). Agnosticism is a position the Church respects as sincere while inviting continued search.",
             },
             {
               id: "reason-cannot-know",
@@ -237,6 +239,7 @@ export const faithAndReason: Topic[] = [
               response:
                 "Catholics hold that reason, starting from experience, can reach truths beyond it, as every philosophy of causes attempts to do. St. John Paul II compared faith and reason to two wings that together lift the human spirit to contemplate the truth (Fides et Ratio, opening).",
               authority: "apologetic-argument",
+              standing: "The claim that reason cannot know beyond experience is itself a philosophical thesis, defended by Hume and Kant and disputed by many philosophers. Catholics hold, with the First Vatican Council, that reason can know God from created things; they also distinguish knowing that God exists from knowing who God is, which requires revelation.",
             },
             {
               id: "burden-of-proof",
@@ -323,6 +326,8 @@ export const faithAndReason: Topic[] = [
               response:
                 "The Galileo affair is a real episode of conflict, but historians caution against treating it as typical. The Church teaches today that honest research “can never conflict with the faith” (CCC 159) and that scientific discoveries “invite us to even greater admiration for the greatness of the Creator” (CCC 283).",
               authority: "apologetic-argument",
+              reply: { objection: "The Church condemned Galileo, banned his books and made him recant; that is not an isolated episode but a sign of the institution's attitude.", response: "Catholics do not excuse it. In 1616 the Congregation of the Index prohibited Copernican books, and in 1633 Galileo was condemned and forced to abjure. In 1992 John Paul II acknowledged that Galileo's theological judges had failed to distinguish Scripture from its interpretation. But historians also point to the Church's long support for astronomy, from the Gregorian calendar to the Vatican Observatory, and to Catholic scientists such as Lemaître. The affair is a real failure, not the whole story." },
+              standing: "The Galileo affair was a real wrong done by Church authorities, which the Church has acknowledged. Historians of science generally reject the claim that it shows a permanent conflict between science and Christianity, while recognizing that it damaged the Church's credibility and that its causes were theological and political as well as scientific.",
             },
           ],
           sources: ["sep-religion-science", "sep-naturalism"],
@@ -381,6 +386,7 @@ export const faithAndReason: Topic[] = [
               response:
                 "Catholics distinguish the scientific question of how living things developed from the question of why anything exists and acts at all. God is “the first cause who operates in and through secondary causes” (CCC 308), so a natural explanation of a process does not exclude the Creator. St. John Paul II noted that there are several theories of evolution, interpreted in materialist, reductionist, and spiritualist ways; materialism is a philosophy, not a finding of biology.",
               authority: "doctrine",
+              standing: "Catholics accept that evolution can explain the development of living things, and do not rely on gaps in biology as evidence for God. The argument for God from the order of nature concerns why there is an orderly world capable of evolution at all, which evolutionary biology presupposes rather than explains.",
             },
             {
               id: "soul-and-evolution",
@@ -388,6 +394,7 @@ export const faithAndReason: Topic[] = [
               response:
                 "The Church teaches that each human soul is created directly by God (CCC 366) and that the human person “is not just something, but someone” (CCC 357). St. John Paul II spoke of a difference, a leap, in the very order of being in the human person that biological description alone does not capture.",
               authority: "doctrine",
+              standing: "The Church accepts that the human body may have come from earlier forms of life, while teaching that each human soul is created directly by God (CCC 366; Humani Generis 36). Whether the mind can be fully explained by physical processes is a philosophical question on which serious thinkers disagree.",
             },
             {
               id: "first-couple",

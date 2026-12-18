@@ -391,6 +391,7 @@ export const maryAndSaints: Topic[] = [
               response:
                 "Part of this difference is terminology. The Catechism teaches that original sin “does not have the character of a personal fault in any of Adam's descendants”; it is “a deprivation of original holiness and justice” (CCC 405). The dogma affirms that Mary possessed grace and holiness from her first moment, not that others bear personal guilt for Adam's act. Substantive differences remain in theological anthropology, how East and West understand original sin and its effects, and in doctrinal authority, whether a dogma could be defined in the West without an ecumenical council of East and West.",
               authority: "doctrine",
+              standing: "Orthodox and Catholics both hold Mary to be all-holy and without personal sin. Much of the Orthodox objection concerns the Western understanding of original sin, which the Catholic Church describes as a state deprived of original holiness and justice, “contracted” and not committed (CCC 404–405), rather than personal guilt in the ordinary sense. Some of the disagreement is about terms; some, about the authority of a definition made in the West alone.",
             },
             {
               id: "freedom-of-marys-yes",
@@ -398,6 +399,7 @@ export const maryAndSaints: Topic[] = [
               response:
                 "The Church teaches that grace makes freedom possible rather than removing it: Mary gave “the free assent of her faith” at the Annunciation because she was “wholly borne by God's grace” (CCC 490), and she gave herself to her Son's work “without a single sin to restrain her” (CCC 494).",
               authority: "doctrine",
+              standing: "Catholics hold that grace does not take away freedom but makes it possible, and that Mary's preservation from sin made her consent at the Annunciation entirely free. The Orthodox emphasis on Mary's free cooperation is shared by Catholics; the disagreement is about when and how God prepared her.",
             },
             {
               id: "defined-without-a-council",
@@ -405,6 +407,7 @@ export const maryAndSaints: Topic[] = [
               response:
                 "Catholics hold that the pope's solemn definitions express the infallibility of the whole Church (CCC 891) and that the definition expressed a faith already present, including in the Eastern liturgy's praise of the Mother of God as “All-Holy” and free from every stain (CCC 493). How doctrines defined in the West after the separation relate to Eastern theology remains a question for Catholic–Orthodox dialogue.",
               authority: "apologetic-argument",
+              standing: "Pius IX consulted the bishops of the Catholic Church before the definition of 1854, but no Orthodox bishops took part. For the Orthodox, a dogma defined without an ecumenical council cannot bind the whole Church; for Catholics, the pope can define with the authority later described at the First Vatican Council. The disagreement over this doctrine is bound up with the disagreement over papal authority.",
             },
           ],
           sources: ["oca-qa-sinlessness-of-mary"],
@@ -980,6 +983,7 @@ export const maryAndSaints: Topic[] = [
               response:
                 "Catholics agree that giving worship to any creature would be idolatry. The honor shown to images is “not the adoration due to God alone” (CCC 2132), and the Church teaches that no divinity or power is believed to be in images (Council of Trent, Session 25). The deeper difference is the Incarnation: Catholics believe God became man in Jesus and so can be depicted, which Muslims do not accept (see “Is Jesus truly God?”).",
               authority: "doctrine",
+              standing: "Muslims and Catholics agree that worship belongs to God alone. They differ on whether honoring an image of Christ or the saints is worship, a question bound up with faith in the Incarnation.",
             },
           ],
           sources: ["quran-21-52", "bukhari-3225"],
@@ -997,6 +1001,7 @@ export const maryAndSaints: Topic[] = [
               response:
                 "Catholics affirm that God, who revealed himself to Israel without any visible form, forbade every representation of himself (CCC 2129), a commandment the Church received from Israel. They also note that God commanded images for the sanctuary, such as the cherubim of the ark (Exodus 25:18–22; CCC 2130). Catholics believe that by becoming incarnate the Son of God introduced a new “economy” of images (CCC 2131), a conviction rooted in faith in Jesus that Jews do not share.",
               authority: "doctrine",
+              standing: "Jews and Catholics agree that God may not be worshiped through any image. They differ on whether the Incarnation makes it fitting to depict Christ, a difference that follows from faith in Jesus rather than from the commandment alone.",
               verses: ["Exodus 20:4–5"],
             },
           ],

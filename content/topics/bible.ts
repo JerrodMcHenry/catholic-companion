@@ -182,6 +182,7 @@ export const bibleTopics: Topic[] = [
               response:
                 "The Church received these books long before the controversies of the Reformation, and her teaching on prayer for the dead rests on Tradition and the Church's practice as well as on 2 Maccabees (CCC 1032). Scholars on both sides continue to discuss the history of the canon, including the role of the Septuagint and how the Jewish canon took shape.",
               authority: "apologetic-argument",
+              standing: "Most of these books were in the Greek Old Testament used by the early Church and were accepted in Christian lists long before the Reformation; the Reformers' doubts drew on Jerome and on the Hebrew canon. Whether a book supports a disputed doctrine was not the criterion by which the Church received it, though controversy later shaped how each side discussed them.",
               verses: ["2 Maccabees 12:46"],
             },
           ],

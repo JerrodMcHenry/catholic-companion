@@ -332,6 +332,7 @@ export const mass: Topic[] = [
               response:
                 "Catholics point to Paul, who compares the Lord's table with Israel's sacrifices and pagan altars, warning that one cannot share both the table of the Lord and the table of demons (1 Corinthians 10:21). Some Catholic interpreters also see the Eucharist in Hebrews' words that Christians have an altar from which those who serve the old tabernacle have no right to eat (Hebrews 13:10), though others, including the New American Bible's notes, read that verse as referring to Christ's sacrifice. Malachi foretold a pure offering among the nations (Malachi 1:11), a verse the Didache applies to the Sunday Eucharist. See “Is the Mass a sacrifice?”",
               authority: "apologetic-argument",
+              standing: "The New Testament does not use the word sacrifice of the Lord's Supper explicitly. Catholics rest their case on Jesus' sacrificial words over the cup, Paul's comparison with the altars of Israel and the pagans (1 Corinthians 10:16–21) and the early Christian language of sacrifice (Didache 14). Protestants generally hold that this reading goes beyond the texts.",
             },
             {
               id: "revelation-describes-heaven",
@@ -339,6 +340,7 @@ export const mass: Topic[] = [
               response:
                 "Catholics agree that Revelation shows the worship of heaven. The Church teaches that “in the earthly liturgy we share in a foretaste of that heavenly liturgy” (CCC 1090), so the Mass joins the worship Revelation describes rather than copying it.",
               authority: "doctrine",
+              standing: "Revelation's visions are primarily of heavenly worship. Catholics hold that earthly liturgy shares in that worship (Sacrosanctum Concilium 8), and read the resemblances as intentional; others regard them as describing heaven only. The book can illustrate but cannot by itself prove the Catholic understanding of the Mass.",
             },
             {
               id: "later-development",
@@ -346,6 +348,7 @@ export const mass: Topic[] = [
               response:
                 "The earliest descriptions outside the New Testament already show the shape of the Mass. Around 155, Justin Martyr describes Christians gathering on Sunday to hear the writings of the apostles and prophets, followed by instruction, prayers, and the offering and thanksgiving over bread and wine (First Apology 67). The Didache speaks of the Sunday breaking of bread as a “sacrifice” (Didache 14).",
               authority: "apologetic-argument",
+              standing: "The earliest Christian worship combined a meal with the Lord's Supper (1 Corinthians 11), and its forms developed. Catholics point to Paul's own warnings about discerning the body (1 Corinthians 11:27–29) and to Justin Martyr's description of Sunday worship around 155 as showing that the Eucharist was understood as more than a shared meal from early on.",
             },
           ],
           sources: ["westminster-confession", "augsburg-confession", "baptist-faith-message", "heidelberg-catechism"],

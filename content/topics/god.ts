@@ -271,6 +271,7 @@ export const god: Topic[] = [
               response:
                 "The next verse says that all things in heaven and on earth were created in him (Colossians 1:16), placing the Son on the Creator's side. Catholics read “firstborn” as a title of preeminence, as when God calls Israel his firstborn son (Exodus 4:22).",
               authority: "apologetic-argument",
+              standing: "Firstborn can mean the one born first or the one who holds the rank and inheritance of the first (Psalm 89:27; compare Exodus 4:22). Jehovah's Witnesses read Colossians 1:15 in the first sense; Catholics and other Christians read it in the second, noting that the next verse says that in him all things were created. The surrounding text, not the word alone, decides the meaning.",
               verses: ["Colossians 1:15"],
             },
             {
@@ -279,6 +280,10 @@ export const god: Topic[] = [
               response:
                 "Most translations render the final clause of John 1:1 as saying that the Word was God, and the Gospel ends with Thomas confessing Jesus as his Lord and his God (John 20:28). A second, lesser god would also conflict with Scripture's insistence that there is only one God (Deuteronomy 6:4).",
               authority: "apologetic-argument",
+              reply: { objection: "In Greek, the word for God in the last clause of John 1:1 has no article, so it should be translated as “a god,” as Jehovah's Witnesses' New World Translation does.", response: "In Greek a predicate noun placed before the verb often lacks the article without becoming indefinite, and John uses the word for God without the article elsewhere of the one God (for example John 1:6, 18). Most Greek scholars, of many traditions, read the clause as saying what the Word is: he has the nature of God, while remaining distinct from the Father. A Jewish monotheist like John would hardly speak of a second, lesser god." },
+              standing: "The grammatical question is real, and scholars discuss how best to render the clause in English. Nearly all translations, Catholic, Orthodox and Protestant, render it “the Word was God.” The decisive question is how the whole Gospel presents Jesus, including Thomas's confession “My Lord and my God” (John 20:28).",
+              verses: ["John 1:1"],
+              ask: ["John 1:1 a god", "The Word was a god", "New World Translation John 1:1"],
             },
           ],
           sources: ["jw-trinity", "jw-who-is-jesus", "jw-holy-spirit", "jw-john-1-1"],
@@ -294,6 +299,7 @@ export const god: Topic[] = [
               response:
                 "Christians agree that God is one and do not confess three gods (CCC 253). “Son” does not mean that God had offspring in a physical sense; it names an eternal relation within the one God (CCC 254–255).",
               authority: "apologetic-argument",
+              standing: "Islam and Christianity both affirm that God is one and reject belief in a god who has a consort or physical offspring (Qur'an 112). They differ on whether the one God has revealed himself as Father, Son and Holy Spirit; Christians believe this from the life and teaching of Jesus, and Muslims believe the Qur'an rejects it.",
             },
           ],
           sources: ["quran-112", "quran-4-171", "quran-5-116"],
@@ -309,6 +315,8 @@ export const god: Topic[] = [
               response:
                 "Christians pray the same Shema; Jesus himself called it the first commandment (Mark 12:29). Catholic teaching holds that God's oneness is not numerical sameness of persons but the unity of one divine nature, which the Trinity does not divide (CCC 253–254). Catholics also acknowledge that this understanding of God was revealed fully only in Christ and was “inaccessible to … Israel's faith” before the Incarnation (CCC 237).",
               authority: "apologetic-argument",
+              reply: { objection: "Saying that three persons are one God is still a plurality the Shema does not allow; the Hebrew Bible never speaks of God in this way.", response: "Catholics agree that the Hebrew Bible does not teach the Trinity explicitly and that the doctrine was revealed in Christ (CCC 237). They see preparations for it, such as God's Word, Wisdom and Spirit acting with divine power (Psalm 33:6; Proverbs 8:22–31), while acknowledging that Jewish readers interpret these as attributes of the one God rather than distinct persons. The Christian claim rests finally on faith in Jesus, not on the Hebrew Bible alone." },
+              standing: "Jews and Christians both confess the Shema. Whether the one God can be three persons is decided not by the Shema itself but by whether God has revealed himself in Jesus and the Spirit, which Christians believe and Jews do not.",
               verses: ["Deuteronomy 6:4"],
             },
           ],
@@ -327,6 +335,9 @@ export const god: Topic[] = [
               response:
                 "Catholic teaching agrees that the three are really distinct, but holds that they are one God, not three: each is “that supreme reality, viz., the divine substance, essence or nature” (CCC 253). Scripture insists there is only one God (Deuteronomy 6:4; Isaiah 45:5). In 2001 the Congregation for the Doctrine of the Faith judged the difference so great that it does not recognize Latter-day Saint baptism as valid.",
               authority: "doctrine",
+              reply: { objection: "The First Vision showed the Father and the Son as two personages, and Jesus prayed to the Father; they cannot be one being.", response: "Catholics agree that the Father and the Son are really distinct; Jesus prays to the Father, and the Father is not the Son. The question is whether they are two gods or one God in distinct persons. The New Testament, written by Jews who held that there is only one God, applies to Jesus the titles and worship of the one God of Israel (John 1:1; John 20:28; Philippians 2:6–11), which Catholics take to show that he is the one God, not a second being." },
+              standing: "The Church of Jesus Christ of Latter-day Saints teaches that the members of the Godhead are “three separate beings,” “one in purpose and doctrine,” and that the Father and the Son have bodies of flesh and bones [cite:lds-godhead]. This differs from the creeds at the level of what God is, which is why the Catholic Church does not regard Latter-day Saint baptism as valid. The disagreement rests on competing sources of revelation, not only on the interpretation of the Bible.",
+              ask: ["Three separate beings", "Godhead three separate beings"],
             },
             {
               id: "father-has-a-body",
@@ -334,6 +345,7 @@ export const god: Topic[] = [
               response:
                 "Catholics believe that God is spirit (John 4:24), indeed “pure spirit” (CCC 370), and that only the Son took a human body, at the Incarnation (CCC 461–463).",
               authority: "doctrine",
+              standing: "The difference here comes from distinct sources of revelation: Latter-day Saints rely on Doctrine and Covenants 130:22, while Catholics hold that God is pure spirit, as the Bible and the whole Christian tradition teach. Bible passages about God's hand or face are read by Catholics, Orthodox and Protestants alike as figures of speech.",
               verses: ["John 4:24"],
             },
           ],
@@ -454,6 +466,7 @@ export const god: Topic[] = [
               response:
                 "Scripture also describes the Spirit acting as only a person can: the Spirit teaches and reminds the disciples (John 14:26), speaks (Acts 13:2), can be lied to (Acts 5:3), and can be grieved (Ephesians 4:30). Figurative images do not make the Spirit impersonal, any more than calling God a rock makes him a stone.",
               authority: "apologetic-argument",
+              standing: "Scripture uses images of breath, wind and power for the Spirit, as Jehovah's Witnesses note. Catholics point to texts in which the Spirit speaks, teaches, can be grieved and is named alongside the Father and the Son (John 14:26; Acts 13:2; Ephesians 4:30; Matthew 28:19), and hold that these describe a person, not an impersonal force.",
             },
             {
               id: "1-john-5-7-added",
@@ -461,6 +474,7 @@ export const god: Topic[] = [
               response:
                 "Catholics agree that those words are a later addition; the NABRE does not include them, and the Church does not rely on them. It points instead to passages such as Matthew 28:19, which joins Father, Son, and Spirit in one name, and Acts 5:3–4, where lying to the Holy Spirit is described as lying not to people but to God.",
               authority: "apologetic-argument",
+              standing: "Catholics agree that the words known as the Johannine Comma are not part of the original Greek text of 1 John 5:7, and modern Catholic translations omit them. The doctrine of the Trinity does not depend on them.",
             },
           ],
           sources: ["jw-holy-spirit"],
