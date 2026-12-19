@@ -495,6 +495,10 @@ export default function OciaCompanionPage() {
           The Mass is the heart of Catholic life: Christ himself, present and offered for us. Everyone is welcome to attend; you will normally receive Communion when you are initiated or
           received. Start with what to expect, then go as deep as you like.
         </p>
+        {/* The Holy Mass, Phase 3 (2026-12-19): the destination for the Mass itself, with every part in order. */}
+        <p className="mt-2">
+          <Link href="/mass" className={linkClass}>The Holy Mass: your first Mass, every part in order, and how to prepare</Link>
+        </p>
         <h3 className="type-h3 clear-both mt-7 mb-3 text-ink">Which sacraments will I receive?</h3>
         <ul className="grid items-start gap-3 md:grid-cols-3">
           {ociaPaths.map((p) => (

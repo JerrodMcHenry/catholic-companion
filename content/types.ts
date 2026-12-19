@@ -101,6 +101,7 @@ export type Resource = {
   segment?: string; // When only part is recommended: "From 12:30 to 20:05" (the URL carries the start time).
   // Printable guides only: the file format and page count, from the publisher's file itself.
   format?: "PDF";
+  lang?: string; // The language of the title and file when not English (BCP 47), so the title is marked up and read correctly: "es".
   pages?: number;
   // Advanced Catholic Studies resources (content/resources-studies.ts). See docs/evidence/studies.md.
   level?: Level;
@@ -201,6 +202,28 @@ export type AtMass = {
   responseNote?: string;
   why: string; // Why the moment matters, in a sentence or two.
   sources: string[]; // What the wording rests on: GIRM paragraphs (USCCB edition) and the Catechism.
+};
+
+// How each AtMass value is shown in the guided Order on /mass and on the topic pages (moved here in Phase 3).
+export const momentKind: Record<AtMass["kind"], string | undefined> = {
+  practice: "Not part of the Order of Mass",
+  rite: undefined,
+  prayer: "The whole Eucharistic Prayer",
+  element: "Within the Eucharistic Prayer",
+};
+export const momentOccurs: Record<AtMass["occurs"], string> = {
+  every: "Every Mass",
+  conditional: "Some Masses",
+  optional: "When used",
+  custom: "Custom",
+};
+export const momentResponse: Record<AtMass["response"], string> = {
+  spoken: "Spoken response",
+  "sung-or-recited": "Sung or recited together",
+  listen: "Listen attentively",
+  silent: "Silent prayer",
+  none: "No congregational response",
+  varies: "Response varies",
 };
 
 // The Church's titles on the way to canonization, in order. Only a verified title is ever shown.

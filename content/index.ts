@@ -61,6 +61,16 @@ export const massGuide = massGuideGroups.map((g) => ({
   })),
 }));
 
+/** Where a part of the Mass falls (Phase 3, 2026-12-19), for the "At this moment" strip on its page: its group in the
+ *  guided Order (and, in the Liturgy of the Eucharist, the part within it) and its number among the 41. */
+export function massPlace(slug: string) {
+  const number = massSteps.findIndex((t) => t.slug === slug) + 1;
+  if (!number) return undefined;
+  const group = massGuide.find((g) => g.parts.some((p) => p.topics.some((t) => t.slug === slug)))!;
+  const part = group.parts.find((p) => p.topics.some((t) => t.slug === slug))!;
+  return { group: group.title, part: part.title, outside: Boolean(group.outside), number, total: massSteps.length };
+}
+
 // A tradition has its own page once it has an overview.
 export const hasPage = (t: Tradition) => Boolean(t.overview);
 export const subTraditions = (slug: string) => traditions.filter((t) => t.parent === slug);

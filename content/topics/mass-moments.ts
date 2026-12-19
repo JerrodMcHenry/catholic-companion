@@ -126,22 +126,22 @@ export const massMoments: Record<string, AtMass> = {
   "mass-penitential-act": {
     kind: "rite",
     occurs: "every",
-    occursNote: "Three forms, one chosen by the priest. On Sundays, especially in Easter Time, the blessing and sprinkling of water may take its place (GIRM 51). It is omitted or done differently when another rite is joined to Mass (GIRM 46).",
+    occursNote: "Three forms, one chosen by the priest. On Sundays, especially in Easter Time, the blessing and sprinkling of water may take its place, as a reminder of Baptism (GIRM 51; Missal, Appendix II); everyone stands while the priest sprinkles the people. It is omitted or done differently when another rite is joined to Mass (GIRM 46).",
     posture: "Stand",
     postureBasis: "prescribed",
-    postureNote: "In one form, the people strike their breast at the words admitting fault.",
+    postureNote: "Stand throughout, whichever form is used. In one form, the people strike their breast at the words admitting fault.",
     happening: "After a moment of silence, everyone acknowledges their sins and asks for God's mercy.",
     minister: "The priest invites the people and concludes with a prayer for God's mercy.",
     people: "Pause in silence, confess together in the form used, and answer the concluding prayer.",
     response: "spoken",
     responseNote: "Prayed together; the words depend on the form chosen.",
     why: "It prepares everyone to celebrate the sacred mysteries well. It does not have the effect of the Sacrament of Penance.",
-    sources: ["GIRM 43", "GIRM 46", "GIRM 51", "CCC 1393–1395"],
+    sources: ["GIRM 43", "GIRM 46", "GIRM 51", "Roman Missal, Appendix II", "CCC 1393–1395"],
   },
   "mass-kyrie": {
     kind: "rite",
     occurs: "conditional",
-    occursNote: "Begun after the Penitential Act unless its invocations were already part of it (GIRM 52). This guide does not settle what happens when the sprinkling rite replaces the Penitential Act; follow what your parish does.",
+    occursNote: "Begun after the Penitential Act unless its invocations were already part of it (GIRM 52). When the sprinkling of water replaces the Penitential Act, the Missal's rite goes on to the Gloria, when it is prescribed, and does not mention the Kyrie (Appendix II, no. 6).",
     posture: "Stand",
     postureBasis: "prescribed",
     happening: "The assembly acclaims Christ and asks for his mercy, in English or in Greek.",
@@ -150,7 +150,7 @@ export const massMoments: Record<string, AtMass> = {
     response: "sung-or-recited",
     responseNote: "Sung or said, repeating each invocation.",
     why: "It is both praise of Christ and a plea for mercy.",
-    sources: ["GIRM 43", "GIRM 52"],
+    sources: ["GIRM 43", "GIRM 52", "Roman Missal, Appendix II"],
   },
   "mass-gloria": {
     kind: "rite",
@@ -334,8 +334,8 @@ export const massMoments: Record<string, AtMass> = {
     occursNote: "The priest uses one of the approved Eucharistic Prayers: Eucharistic Prayers I (the Roman Canon) to IV, and others in the Missal's appendix (GIRM 365). Their elements are the same, but not always in the same order.",
     posture: "Stand, then kneel (U.S.)",
     postureBasis: "prescribed",
-    postureNote: "Stand for the dialogue, the Preface and the Holy, Holy, Holy; in the United States, kneel from after the Holy, Holy, Holy until after the Amen. Anyone who cannot kneel makes a profound bow when the priest genuflects after the consecration.",
-    happening: "The center and high point of the Mass: one prayer of thanksgiving and sanctification, from the opening dialogue to the people's Amen.",
+    postureNote: "Stand for the dialogue, the Preface and the Holy, Holy, Holy; in the United States, kneel from after the Holy, Holy, Holy until after the Amen, unless prevented by ill health, lack of space or another good reason. At the consecration, those who are not kneeling make a profound bow when the priest genuflects.",
+    happening: "The center and high point of the Mass: one prayer of thanksgiving and sanctification. It has already begun with the Preface dialogue, includes the Holy, Holy, Holy, and continues to the people's Amen.",
     minister: "The priest alone says the prayer, in the name of the whole community, to the Father through Christ in the Holy Spirit.",
     people: "Unite yourself with the prayer in faith and silence, and join in its acclamations.",
     response: "varies",
@@ -348,7 +348,7 @@ export const massMoments: Record<string, AtMass> = {
     occurs: "every",
     posture: "Stand",
     postureBasis: "prescribed",
-    happening: "The Eucharistic Prayer opens with an ancient dialogue between priest and people.",
+    happening: "The Eucharistic Prayer begins here, with an ancient dialogue between priest and people.",
     minister: "The priest invites the people to lift up their hearts and give thanks.",
     people: "Answer each of the three invitations.",
     response: "spoken",
@@ -375,7 +375,7 @@ export const massMoments: Record<string, AtMass> = {
     posture: "Stand, then kneel (U.S.)",
     postureBasis: "prescribed",
     postureNote: "Stand to sing it; in the United States, kneel afterward, unless prevented by ill health, lack of space or another reasonable cause.",
-    happening: "The whole assembly joins the angels' hymn of praise.",
+    happening: "Within the Eucharistic Prayer, the whole assembly joins the angels' hymn of praise at the end of the Preface.",
     minister: "The priest sings or says it with the people.",
     people: "Sing or say the hymn with everyone.",
     response: "sung-or-recited",
@@ -402,7 +402,7 @@ export const massMoments: Record<string, AtMass> = {
     occursNote: "A bell and incense may be used, by local custom.",
     posture: "Kneel (U.S.)",
     postureBasis: "prescribed",
-    postureNote: "Those who do not kneel make a profound bow when the priest genuflects after the consecration.",
+    postureNote: "Those who are not kneeling make a profound bow when the priest genuflects after the consecration (GIRM 43). This bow belongs to the consecration; at other kneeling moments, simply sit or stand if you cannot kneel.",
     happening: "The priest speaks Christ's words and repeats his actions at the Last Supper over the bread and the wine.",
     minister: "The priest shows the Host and the chalice to the people and genuflects after each.",
     people: "Kneel, look at the Host and the chalice as they are shown, and adore Christ in silence.",
@@ -440,7 +440,7 @@ export const massMoments: Record<string, AtMass> = {
   "mass-great-amen": {
     kind: "element",
     occurs: "every",
-    occursNote: "Two parts: the concluding doxology, which belongs to the priest alone, and the people's acclamation, the Amen.",
+    occursNote: "Two distinct parts: the concluding doxology, which belongs to the priest alone, and the people's acclamation, the Amen, which ends the Eucharistic Prayer.",
     posture: "Kneel (U.S.), then stand",
     postureBasis: "prescribed",
     postureNote: "Kneel until after the Amen, then stand for the Lord's Prayer.",
@@ -517,14 +517,14 @@ export const massMoments: Record<string, AtMass> = {
     occursNote: "The chalice is offered to the faithful in some celebrations.",
     posture: "Procession; receive standing (U.S. norm)",
     postureBasis: "prescribed",
-    postureNote: "The U.S. norm is to receive standing, bowing the head before the Sacrament; anyone who wishes may receive kneeling.",
+    postureNote: "In the United States the norm is to receive standing, with a bow of the head before receiving. A communicant may instead receive kneeling, and no one is to be refused Communion for kneeling or for standing (Redemptionis Sacramentum 91). If you cannot walk forward or stand, receive in the way you can, and ask an usher or the parish beforehand how they help.",
     happening: "The priest receives, and those who are prepared come forward in procession to receive Communion while the Communion Chant is sung.",
     minister: "The priest, and other ministers when needed, give Communion.",
     people: "Catholics who are prepared come forward; others stay in their place and pray.",
     response: "spoken",
     responseNote: "Each person who receives answers the minister with the Amen.",
     why: "Communion unites those who receive intimately with Christ and with one another.",
-    sources: ["GIRM 86", "GIRM 160", "CCC 1391", "CCC 1396"],
+    sources: ["GIRM 86", "GIRM 160", "Redemptionis Sacramentum 90–91", "CCC 1391", "CCC 1396"],
   },
   "mass-thanksgiving-after-communion": {
     kind: "rite",
@@ -573,7 +573,7 @@ export const massMoments: Record<string, AtMass> = {
   "mass-dismissal": {
     kind: "rite",
     occurs: "every",
-    occursNote: "Several forms; omitted when another liturgical action follows (GIRM 170).",
+    occursNote: "Several forms. The dismissal is omitted when another liturgical action follows immediately (GIRM 170).",
     posture: "Stand",
     postureBasis: "prescribed",
     happening: "The deacon or priest sends the people out.",
@@ -586,8 +586,8 @@ export const massMoments: Record<string, AtMass> = {
   },
   "mass-recessional": {
     kind: "rite",
-    occurs: "every",
-    occursNote: "The kiss and bow at the altar are part of the Concluding Rites. A closing song, and staying in place until the ministers have left, are customs, not rubrics.",
+    occurs: "custom",
+    occursNote: "The kiss and profound bow at the altar belong to the Concluding Rites (GIRM 90). The procession out with a closing song, and staying in place until the ministers have left, are customs, not rubrics, and are not found everywhere.",
     posture: "Stand (custom)",
     postureBasis: "custom",
     postureNote: "People customarily remain standing until the ministers have passed. On leaving, genuflect toward the tabernacle, or bow if you cannot.",
@@ -600,27 +600,9 @@ export const massMoments: Record<string, AtMass> = {
   },
 };
 
-// How each value is shown in the guided Order and on the topic pages.
-export const momentKind: Record<AtMass["kind"], string | undefined> = {
-  practice: "Not part of the Order of Mass",
-  rite: undefined,
-  prayer: "The whole Eucharistic Prayer",
-  element: "Within the Eucharistic Prayer",
-};
-export const momentOccurs: Record<AtMass["occurs"], string> = {
-  every: "Every Mass",
-  conditional: "Some Masses",
-  optional: "When used",
-  custom: "Custom",
-};
-export const momentResponse: Record<AtMass["response"], string> = {
-  spoken: "Spoken response",
-  "sung-or-recited": "Sung or recited together",
-  listen: "Listen attentively",
-  silent: "Silent prayer",
-  none: "No congregational response",
-  varies: "Response varies",
-};
+// How each value is shown: the labels live with the AtMass type (content/types.ts), so the shared MomentFacts can use
+// them without loading this file; re-exported here for the pages and checks that import them from this file.
+export { momentKind, momentOccurs, momentResponse } from "../types";
 
 /**
  * The groups of the guided Order on /mass. Each part names a section of `massOrder` (and, inside the Liturgy of the

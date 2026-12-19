@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArtHeader, SectionArtHeader } from "@/components/artwork";
-import { CardLink, PdfGuide, ToSections, TopicList } from "@/components/cards";
+import { LinkRows, MomentFacts, PdfGuide, ToSections } from "@/components/cards";
 import { Chooser } from "@/components/chooser";
 import { artFor } from "@/content/art";
 import { MASS_RESPONSES_GUIDE, massGuide, massSections, resourcesFor, topicsFor, type Topic } from "@/content";
-import { momentKind, momentOccurs, momentResponse } from "@/content/topics/mass-moments";
+import { momentKind, momentOccurs } from "@/content/topics/mass-moments";
 
 // The Holy Mass (Phase 2, 2026-12-19): a primary destination after Today. It gathers what was on /category/mass (which
 // now renders this page, as a compatibility alias) into six sections, and adds the guided Order of Mass: the 41 parts
 // in order, grouped, each with its moment at a glance (content/topics/mass-moments.ts) and a link to its own page.
 // The guided Order describes; it does not reproduce the Church's texts (review item 10.1). The opening lines, the
 // moments and the section introductions are new wording awaiting qualified review (docs/review-packages.md, 4.20–4.23).
+// Phase 3 (2026-12-19): the same six sections, made shorter on phones: First time and Follow lead the ways in, lists of
+// pages are compact rows instead of cards, the printable guides are single rows, and the moments share MomentFacts
+// with the "At this moment" strip on each part's page. Measurements: docs/evidence/mass-phase-2.md (Phase 3).
 
 export const metadata: Metadata = {
   title: "The Holy Mass",
@@ -20,6 +23,8 @@ export const metadata: Metadata = {
 
 const textLink = "font-medium text-accent underline decoration-line underline-offset-4 hover:decoration-gold";
 
+// The first two ways in are the ones a newcomer needs at once, so they lead, with a line each; the other four follow
+// as compact links to the sections further down.
 const WAYS_IN = [
   { id: "first-time", title: "First time at Mass", text: "What to expect, and what to say and do" },
   { id: "follow", title: "Follow the Mass", text: "Every part, in order" },
@@ -28,6 +33,7 @@ const WAYS_IN = [
   { id: "prepare", title: "Prepare for Mass", text: "Prayer, the readings and Confession" },
   { id: "find", title: "Find a Mass", text: "Catholic churches near you" },
 ];
+const topicRows = (slugs: string[]) => topicsFor(slugs).map((t: Topic) => ({ href: `/topic/${t.slug}`, label: t.question }));
 
 // Each part's place in the whole Order, for the numbers in the guided Order (1 to 41), the same as on its own page.
 const order = new Map(massSections.flatMap((s) => s.topics).map((t, i) => [t.slug, i + 1]));
@@ -50,15 +56,11 @@ export default function MassPage() {
           altar. Christ speaks in the Scriptures and gives himself in the Eucharist, truly present, Body and Blood, soul
           and divinity, to be adored and received.
         </p>
-        <p className="mt-3 text-base leading-relaxed text-ink-soft">
-          Use these pages to learn and prepare before you go. At Mass itself, set your phone aside if you can, and pray
-          with the Church.
-        </p>
       </ArtHeader>
 
       <nav id="sections" aria-label="Ways into the Holy Mass" className="mt-6 scroll-mt-6">
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {WAYS_IN.map((w) => (
+        <ul className="grid grid-cols-2 gap-3">
+          {WAYS_IN.slice(0, 2).map((w) => (
             <li key={w.id}>
               <a href={`#${w.id}`} className="group flex h-full min-h-11 flex-col rounded-xl border border-line bg-card p-3 transition-colors hover:border-gold hover:bg-tint sm:p-4">
                 <span className="leading-snug font-semibold text-ink group-hover:text-accent">{w.title}</span>
@@ -67,19 +69,33 @@ export default function MassPage() {
             </li>
           ))}
         </ul>
+        <ul className="mt-2 flex flex-wrap gap-1.5">
+          {WAYS_IN.slice(2).map((w) => (
+            <li key={w.id}>
+              <a href={`#${w.id}`} title={w.text} className="inline-flex min-h-11 items-center rounded-full border border-line bg-page px-3.5 text-[0.95rem] font-medium text-accent transition-colors hover:border-gold">
+                {w.title}
+              </a>
+            </li>
+          ))}
+        </ul>
       </nav>
 
       <section id="first-time" aria-labelledby="first-time-title" className="mt-12 scroll-mt-6">
         <h2 id="first-time-title" className="type-h2 text-ink">First Time at Mass</h2>
-        <p className="mt-1 mb-5 text-ink-soft">
+        <p className="mt-1 mb-3 text-ink-soft">
           Everyone is welcome at Mass. These pages explain what you will see, and what Catholics say and do.
         </p>
-        <TopicList topics={topicsFor(["first-time-at-mass", "mass-responses", "mass-postures", "mass-gestures", "mass-etiquette", "non-catholics-at-mass", "inside-a-catholic-church"])} />
-        <div className="mt-4 space-y-3">
-          <PdfGuide resource={responses} />
-          <PdfGuide resource={spanish} />
+        <LinkRows links={topicRows(["first-time-at-mass", "mass-responses", "mass-postures", "mass-gestures", "mass-etiquette", "non-catholics-at-mass", "inside-a-catholic-church"])} />
+        <h3 className="mt-5 mb-2 font-semibold text-ink">Printable responses to bring to Mass</h3>
+        <div className="space-y-2">
+          <PdfGuide resource={responses} compact />
+          <PdfGuide resource={spanish} compact />
         </div>
-        <p className="mt-4 rounded-xl bg-tint px-4 py-3 leading-relaxed text-ink">
+        <p className="mt-2 text-base leading-relaxed text-ink-soft">
+          The second guide is in Spanish (<span lang="es">en español</span>), for taking part in a Mass celebrated in
+          Spanish. To find one, ask parishes near you: see <a href="#find" className={textLink}>Find a Mass</a>.
+        </p>
+        <p className="mt-3 leading-relaxed text-ink">
           <Link href="/start#mass-and-sacraments" className={textLink}>
             Preparing to become Catholic? See the Mass and the sacraments, step by step, in the OCIA Companion.
           </Link>
@@ -93,19 +109,15 @@ export default function MassPage() {
           Every part of the Mass in order: what is happening, what the people do, and why it matters. Choose a part of
           the Mass, then open a moment to learn more.
         </p>
-        <p className="mt-3 text-base leading-relaxed text-ink-soft">
-          This guide describes the Mass; it does not reproduce the prayers. For the words, use the missal in the pew or the
-          printable guide above. Not every Mass has every part, and some change with the day or the season: each moment
-          says when. Your parish may differ in its customs; follow the priest&rsquo;s or deacon&rsquo;s instructions.
+        <p className="mt-2 text-base leading-relaxed text-ink-soft">
+          This guide describes the Mass and does not reproduce its prayers: for the words, use the missal in the pew or a
+          printable guide, <a href={responses.url} target="_blank" rel="noopener noreferrer" className={textLink}>in English<span className="sr-only"> (opens the PDF in a new tab)</span></a> or{" "}
+          <a href={spanish.url} target="_blank" rel="noopener noreferrer" lang="es" className={textLink}>en español<span lang="en" className="sr-only"> (Spanish; opens the PDF in a new tab)</span></a>.
+          Not every Mass has every part, and each moment says when; follow your parish&rsquo;s customs and the priest&rsquo;s
+          or deacon&rsquo;s instructions. Learn before you go; at Mass itself, set your phone aside if you can, and pray
+          with the Church. Prefer a page for each part?{" "}
+          <Link href="/topic/what-happens-at-mass" className={textLink}>The Mass, step by step</Link>.
         </p>
-        <div className="mt-4">
-          <CardLink
-            href="/topic/what-happens-at-mass"
-            eyebrow="Step by step"
-            title="Follow the Mass from beginning to end"
-            description="Every part of the Mass in order: what happens, what to say and do, and what it means."
-          />
-        </div>
         <Chooser
           label="Parts of the Mass"
           followHash
@@ -136,11 +148,15 @@ export default function MassPage() {
                   </p>
                 )}
                 {g.id === "after-mass" && (
-                  <ul className="mt-4 space-y-3">
-                    <li><CardLink href="/prayer/eucharist#after" title="Thanksgiving after Communion" description="Prayers for the minutes after Mass, among them the Soul of Christ." /></li>
-                    <li><CardLink href="/topic/mass-recessional" title="The Recessional" description="How Mass ends, and what people customarily do as the ministers leave." /></li>
-                    <li><CardLink href="/live" title="Live the Faith" description="Carry what you have celebrated into every season of your life." /></li>
-                  </ul>
+                  <div className="mt-4">
+                    <LinkRows
+                      links={[
+                        { href: "/prayer/eucharist#after", label: "Thanksgiving after Communion", note: "Prayers for the minutes after Mass, among them the Soul of Christ." },
+                        { href: "/topic/mass-recessional", label: "The Recessional", note: "How Mass ends, and what people customarily do as the ministers leave." },
+                        { href: "/live", label: "Live the Faith", note: "Carry what you have celebrated into every season of your life." },
+                      ]}
+                    />
+                  </div>
                 )}
               </div>
             ),
@@ -156,7 +172,7 @@ export default function MassPage() {
           description="Why the Mass is the center of Catholic life: thanksgiving, Christ's sacrifice, the word of God and the Eucharist."
           art={artFor("page", "faith-journeys")}
         />
-        <TopicList topics={topicsFor(["what-happens-at-mass", "mass-as-sacrifice", "real-presence", "what-is-the-eucharist", "mass-in-scripture", "why-go-to-mass-on-sunday", "how-the-mass-changes-through-the-year", "fathers-on-the-eucharist"])} />
+        <LinkRows links={topicRows(["what-happens-at-mass", "mass-as-sacrifice", "real-presence", "what-is-the-eucharist", "mass-in-scripture", "why-go-to-mass-on-sunday", "how-the-mass-changes-through-the-year", "fathers-on-the-eucharist"])} />
         <ToSections />
       </section>
 
@@ -167,44 +183,53 @@ export default function MassPage() {
           description="How Catholics receive Communion, how to prepare, and how to pray when you do not receive."
           art={artFor("subject", "eucharist-and-mass")}
         />
-        <TopicList topics={topicsFor(["how-to-receive-communion", "who-can-receive-communion", "mass-communion"])} />
-        <ul className="mt-3 space-y-3">
-          <li><CardLink href="/prayer/eucharist#spiritual" title="Spiritual communion" description="A prayer for when you cannot receive Holy Communion." /></li>
-          <li><CardLink href="/prayer/eucharist#after" title="Thanksgiving after Communion" description="Prayers for the moments after you receive." /></li>
-        </ul>
+        <LinkRows
+          links={[
+            ...topicRows(["how-to-receive-communion", "who-can-receive-communion", "mass-communion"]),
+            { href: "/prayer/eucharist#spiritual", label: "Spiritual communion", note: "A prayer for when you cannot receive Holy Communion." },
+            { href: "/prayer/eucharist#after", label: "Thanksgiving after Communion", note: "Prayers for the moments after you receive." },
+          ]}
+        />
         <ToSections />
       </section>
 
       <section id="prepare" aria-labelledby="prepare-title" className="mt-12 scroll-mt-6">
         <h2 id="prepare-title" className="type-h2 text-ink">Prepare for Mass</h2>
-        <p className="mt-1 mb-5 text-ink-soft">Pray before you go, read the Scriptures you will hear, and seek God&rsquo;s mercy in Confession.</p>
-        <ul className="space-y-3">
-          <li><CardLink href="/prayer/eucharist#before" title="A prayer before Mass" description="Quiet your heart and unite your life with Christ's offering." /></li>
-          <li><CardLink href="/bible-study#this-sunday" title="This Sunday's readings" description="Read and reflect on the Sunday readings before you hear them." /></li>
-          <li><CardLink href="/today" title="Today's celebration and readings" description="The day in the Church's calendar, with links to its readings." /></li>
-          <li><CardLink href="/topic/how-to-go-to-confession" title="How to go to Confession" description="The Sacrament of Penance, step by step." /></li>
-          <li><CardLink href="/examination-of-conscience" title="Examination of Conscience" description="Prepare for Confession with a guided examination." /></li>
-          <li><CardLink href="/topic/holy-days-of-obligation" title="Holy days of obligation" description="The days, besides Sundays, when Catholics go to Mass." /></li>
-        </ul>
+        <p className="mt-1 mb-3 text-ink-soft">Pray before you go, read the Scriptures you will hear, and seek God&rsquo;s mercy in Confession.</p>
+        <LinkRows
+          links={[
+            { href: "/prayer/eucharist#before", label: "A prayer before Mass", note: "Quiet your heart and unite your life with Christ's offering." },
+            { href: "/bible-study#this-sunday", label: "This Sunday's readings", note: "Read and reflect on the Sunday readings before you hear them." },
+            { href: "/today", label: "Today's celebration and readings", note: "The day in the Church's calendar, with links to its readings." },
+            { href: "/topic/how-to-go-to-confession", label: "How to go to Confession", note: "The Sacrament of Penance, step by step." },
+            { href: "/examination-of-conscience", label: "Examination of Conscience", note: "Prepare for Confession with a guided examination." },
+            { href: "/topic/holy-days-of-obligation", label: "Holy days of obligation", note: "The days, besides Sundays, when Catholics go to Mass." },
+          ]}
+        />
         <ToSections />
       </section>
 
       <section id="find" aria-labelledby="find-title" className="mt-12 scroll-mt-6">
         <h2 id="find-title" className="type-h2 text-ink">Find a Mass</h2>
-        <p className="mt-1 mb-5 text-ink-soft">
-          Find Catholic churches near you. Catholic Companion does not list Mass times: always confirm them with the parish.
+        <p className="mt-1 mb-3 text-ink-soft">
+          Find Catholic churches near you. Catholic Companion does not list Mass times, or the languages Masses are
+          celebrated in: always confirm them with the parish, which can also tell you about Masses in Spanish or another
+          language.
         </p>
-        <ul className="space-y-3">
-          <li><CardLink href="/find-a-parish" title="Find a Parish" description="Catholic churches on a map, from OpenStreetMap." /></li>
-          <li><CardLink href="https://masstimes.org/" external eyebrow="Mass Times Trust" title="MassTimes" description="A searchable directory of Catholic churches and worship times. Confirm times with the parish." /></li>
-        </ul>
+        <LinkRows
+          links={[
+            { href: "/find-a-parish", label: "Find a Parish", note: "Catholic churches on a map, from OpenStreetMap." },
+            { href: "https://masstimes.org/", external: true, label: "MassTimes", note: "Mass Times Trust: a searchable directory of Catholic churches and worship times. Confirm times with the parish." },
+          ]}
+        />
         <ToSections />
       </section>
     </div>
   );
 }
 
-/** One moment of the Mass at a glance; its anchor is the topic's slug, so /mass#mass-gloria opens it. */
+/** One moment of the Mass at a glance; its anchor is the topic's slug, so /mass#mass-gloria opens it. The facts are the
+ *  shared MomentFacts, the same as the "At this moment" strip on the part's own page. */
 function Moment({ topic: t, heading: H }: { topic: Topic; heading: "h4" | "h5" }) {
   const m = t.atMass!;
   const kind = momentKind[m.kind];
@@ -215,46 +240,24 @@ function Moment({ topic: t, heading: H }: { topic: Topic; heading: "h4" | "h5" }
       </H>
       <p className="mt-0.5 text-[0.875rem] text-ink-soft">{[kind, momentOccurs[m.occurs]].filter(Boolean).join(" · ")}</p>
       <p className="mt-2 leading-relaxed text-ink">{m.happening}</p>
-      <dl className="mt-3 space-y-2 text-base leading-snug">
-        <div>
-          <dt className="inline font-semibold text-ink">{m.postureBasis === "gesture" ? "Gesture: " : "Posture: "}</dt>
-          <dd className="inline text-ink">
-            {m.postureBasis === "gesture" ? m.posture.replace(/^Gesture: /, "") : m.posture}
-            {m.postureNote && <span className="text-ink-soft">. {m.postureNote}</span>}
-          </dd>
-        </div>
-        <div>
-          <dt className="inline font-semibold text-ink">You: </dt>
-          <dd className="inline text-ink">{m.people}</dd>
-        </div>
-        {m.occurs !== "every" && (
-          <div>
-            <dt className="inline font-semibold text-ink">When: </dt>
-            <dd className="inline text-ink">{m.occursNote ?? momentOccurs[m.occurs]}</dd>
+      <div className="mt-3"><MomentFacts moment={m} /></div>
+      {/* Phase 3: "Why it matters" and the link to the part's page share one row while the details are closed. */}
+      <div className="mt-1 flex flex-wrap items-start gap-x-5">
+        <details className="group open:basis-full">
+          <summary className="inline-flex min-h-11 cursor-pointer items-center font-medium text-accent">Why it matters</summary>
+          <div className="space-y-2 pb-1 text-base leading-relaxed text-ink">
+            <p>{m.why}</p>
+            {m.minister && <p><span className="font-semibold">The priest or minister: </span>{m.minister}</p>}
+            {m.occurs === "every" && m.occursNote && <p><span className="font-semibold">Variations: </span>{m.occursNote}</p>}
+            <p className="text-[0.875rem] text-ink-soft">Based on {m.sources.join("; ")}.</p>
           </div>
-        )}
-        <div>
-          <dt className="inline font-semibold text-ink">Response: </dt>
-          <dd className="inline text-ink">
-            {momentResponse[m.response]}
-            {m.responseNote && <span className="text-ink-soft"> ({m.responseNote.replace(/\.$/, "")})</span>}
-          </dd>
-        </div>
-      </dl>
-      <details className="group mt-2">
-        <summary className="inline-flex min-h-11 cursor-pointer items-center font-medium text-accent">Why it matters</summary>
-        <div className="space-y-2 pb-1 text-base leading-relaxed text-ink">
-          <p>{m.why}</p>
-          {m.minister && <p><span className="font-semibold">The priest or minister: </span>{m.minister}</p>}
-          {m.occurs === "every" && m.occursNote && <p><span className="font-semibold">Variations: </span>{m.occursNote}</p>}
-          <p className="text-[0.875rem] text-ink-soft">Based on {m.sources.join("; ")}.</p>
-        </div>
-      </details>
-      <p>
-        <Link href={`/topic/${t.slug}`} className={`inline-flex min-h-11 items-center ${textLink}`}>
-          More about {t.title}
-        </Link>
-      </p>
+        </details>
+        <p>
+          <Link href={`/topic/${t.slug}`} className={`inline-flex min-h-11 items-center ${textLink}`}>
+            More about {t.title}
+          </Link>
+        </p>
+      </div>
     </li>
   );
 }

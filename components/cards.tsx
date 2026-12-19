@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { SaveButton } from "@/components/save-button";
 import { saveRow, saveRowMain } from "@/components/save-row";
-import { mediaLine, mediaReviewLabel, profileLine, resourceLabel, type Resource, type Topic } from "@/content/types";
+import { mediaLine, mediaReviewLabel, momentOccurs, momentResponse, profileLine, resourceLabel, type AtMass, type Resource, type Topic } from "@/content/types";
 
 const card =
   "flex min-h-14 items-center gap-3 rounded-xl border border-line bg-card px-4 py-3 transition-colors hover:border-gold hover:bg-tint sm:gap-4 sm:px-5";
@@ -18,10 +18,11 @@ type CardLinkProps = {
   external?: boolean; // External links open in a new tab so the reader keeps their place.
   icon?: React.ReactNode; // Optional line-icon paths (24×24), drawn in the accent color before the title.
   meta?: string; // Small print under the description: level, perspective, review status (Advanced Catholic Studies).
+  lang?: string; // The title's language when not English (Phase 3: the Spanish Mass guide).
 };
 
 // A link drawn as a card. Used for topics, categories, resources, and search results.
-export function CardLink({ href, title, description, eyebrow, external, icon: glyph, meta }: CardLinkProps) {
+export function CardLink({ href, title, description, eyebrow, external, icon: glyph, meta, lang }: CardLinkProps) {
   const body = (
     <>
       {glyph && (
@@ -35,7 +36,7 @@ export function CardLink({ href, title, description, eyebrow, external, icon: gl
         {eyebrow && (
           <span className="mb-1 block text-[0.8125rem] font-semibold tracking-wide text-gold-ink uppercase">{eyebrow}</span>
         )}
-        <span className="block font-medium text-ink">{title}</span>
+        <span lang={lang} className="block font-medium text-ink">{title}</span>
         {description && <span className="mt-0.5 block text-base leading-snug text-ink-soft">{description}</span>}
         {meta && <span className="mt-1.5 block text-[0.9375rem] leading-snug text-ink-soft">{meta}</span>}
         {external && <span className="sr-only">(opens in a new tab)</span>}
@@ -195,7 +196,31 @@ export function GuidedRecording({ watch, listen, label }: { watch: Resource; lis
 
 // A printable guide (such as the Mass responses): a prominent card with a document icon, the format and page count,
 // the publisher, a short purpose, and a clear "Open PDF guide" action. It links to the publisher's own file.
-export function PdfGuide({ resource: r }: { resource: Resource }) {
+export function PdfGuide({ resource: r, compact = false }: { resource: Resource; compact?: boolean }) {
+  const meta = [r.format, r.pages && `${r.pages} ${r.pages === 1 ? "page" : "pages"}`, r.source].filter(Boolean).join(" · ");
+  // compact (The Holy Mass, Phase 3, 2026-12-19): one row in the same feature colours, for a page that offers several
+  // guides among other links; the title, format, pages, publisher and bookmark stay, the purpose note is left to the
+  // page around it.
+  if (compact)
+    return (
+      <div className={saveRow}>
+        <a href={r.url} target="_blank" rel="noopener noreferrer" className={`${saveRowMain} flex min-h-14 items-center gap-3 rounded-xl border border-feature-line bg-feature px-4 py-2.5 transition-colors hover:bg-feature-well`}>
+          <svg {...icon} strokeWidth={1.7} className="size-6 shrink-0 text-feature-ink">
+            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+            <path d="M14 3v5h5M9 13h6M9 17h6" />
+          </svg>
+          <span className="min-w-0 flex-1">
+            <span lang={r.lang} className="block leading-snug font-semibold text-ink">{r.title}</span>
+            <span className="block text-[0.875rem] leading-snug text-ink-soft">{meta}</span>
+            <span className="sr-only">(opens the PDF in a new tab)</span>
+          </span>
+          <svg {...icon} className="size-5 shrink-0 text-feature-ink">
+            <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+          </svg>
+        </a>
+        <SaveButton kind="resource" id={r.id} title={r.title} compact />
+      </div>
+    );
   return (
     // Reflow (2026-12-12): one row from 640px only while it has room at the current text size (28rem, which follows
     // enlarged text); otherwise stacked, as on phones.
@@ -211,7 +236,7 @@ export function PdfGuide({ resource: r }: { resource: Resource }) {
           <span className="mb-1 block text-[0.8125rem] font-semibold tracking-wide text-feature-ink uppercase">
             {[r.format, r.pages && `${r.pages} ${r.pages === 1 ? "page" : "pages"}`, r.source].filter(Boolean).join(" · ")}
           </span>
-          <span className="block text-lg leading-snug font-semibold text-ink">{r.title}</span>
+          <span lang={r.lang} className="block text-lg leading-snug font-semibold text-ink">{r.title}</span>
           {r.note && <span className="mt-1 block text-base leading-snug text-ink-soft">{r.note}</span>}
         </span>
         <span className="inline-flex min-h-11 max-w-full shrink-0 items-center gap-2 self-start rounded-full bg-accent px-4 font-medium text-on-accent sm:@min-[28rem]:self-center">
@@ -326,5 +351,78 @@ export function GuideCard({ href, title, description, icon: glyph, links, featur
         </ul>
       )}
     </div>
+  );
+}
+
+/** A short list of links as rows: a compact alternative to a stack of cards. Shared since The Holy Mass Phase 3
+ *  (2026-12-19), first written for Live's "Pray about this" and "Continue growing" (2026-12-18). An optional note
+ *  sits under the label; external links open in a new tab; lang marks a title in another language. */
+export function LinkRows({ links }: { links: { href: string; label: string; note?: string; external?: boolean; lang?: string }[] }) {
+  return (
+    <ul className="divide-y divide-line border-y border-line">
+      {links.map((l) => {
+        const body = (
+          <>
+            <span className="flex-1">
+              <span lang={l.lang} className="block">{l.label}</span>
+              {l.note && <span className="block text-base leading-snug text-ink-soft">{l.note}</span>}
+              {l.external && <span className="sr-only"> (opens in a new tab)</span>}
+            </span>
+            <svg {...icon} className="size-5 shrink-0 text-gold-ink">
+              {l.external ? <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /> : <path d="m9 6 6 6-6 6" />}
+            </svg>
+          </>
+        );
+        const row = "flex min-h-12 items-center gap-3 py-2 text-ink transition-colors hover:text-accent";
+        return (
+          <li key={l.href}>
+            {l.external ? (
+              <a href={l.href} target="_blank" rel="noopener noreferrer" className={row}>{body}</a>
+            ) : (
+              <Link href={l.href} className={row}>{body}</Link>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** A part of the Mass at a glance, from its `atMass` data (The Holy Mass, Phase 3, 2026-12-19): what to do (posture
+ *  or gesture, with its qualifications), what the people do, when it happens and the response. One function for the
+ *  guided Order on /mass and the "At this moment" strip on each part's page, so the two can never disagree. Words,
+ *  never colour or icons alone. `when`: "always" shows when the moment happens even at every Mass, with its
+ *  variations (the strip); "varies" only for moments not at every Mass (the guided Order, which keeps the variations
+ *  under "Why it matters"). */
+export function MomentFacts({ moment: m, when = "varies" }: { moment: AtMass; when?: "always" | "varies" }) {
+  const showWhen = when === "always" || m.occurs !== "every";
+  const whenText = when === "always" ? [momentOccurs[m.occurs], m.occursNote].filter(Boolean).join(". ") : (m.occursNote ?? momentOccurs[m.occurs]);
+  return (
+    <dl className="space-y-2 text-base leading-snug">
+      <div>
+        <dt className="inline font-semibold text-ink">{m.postureBasis === "gesture" ? "Gesture: " : "Posture: "}</dt>
+        <dd className="inline text-ink">
+          {m.postureBasis === "gesture" ? m.posture.replace(/^Gesture: /, "") : m.posture}
+          {m.postureNote && <span className="text-ink-soft">. {m.postureNote}</span>}
+        </dd>
+      </div>
+      <div>
+        <dt className="inline font-semibold text-ink">You: </dt>
+        <dd className="inline text-ink">{m.people}</dd>
+      </div>
+      {showWhen && (
+        <div>
+          <dt className="inline font-semibold text-ink">When: </dt>
+          <dd className="inline text-ink">{whenText}</dd>
+        </div>
+      )}
+      <div>
+        <dt className="inline font-semibold text-ink">Response: </dt>
+        <dd className="inline text-ink">
+          {momentResponse[m.response]}
+          {m.responseNote && <span className="text-ink-soft"> ({m.responseNote.replace(/\.$/, "")})</span>}
+        </dd>
+      </div>
+    </dl>
   );
 }

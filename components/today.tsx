@@ -398,6 +398,11 @@ export function TodayStudy({ art }: { art?: Artwork } = {}) {
           title="Study this Sunday's readings"
           description="Prepare for Sunday during the week: read, understand, reflect, pray and live the Scripture of the coming Mass."
         />
+        {/* The Holy Mass, Phase 3 (2026-12-19): preparing for Sunday Mass itself, and following it on the day. */}
+        <p className="flex flex-wrap gap-x-4 text-base">
+          <Link href="/mass#prepare" className="inline-flex min-h-11 items-center font-medium text-accent underline decoration-line underline-offset-4 hover:decoration-gold">Prepare for Sunday Mass</Link>
+          <Link href="/mass#follow" className="inline-flex min-h-11 items-center font-medium text-accent underline decoration-line underline-offset-4 hover:decoration-gold">Follow the Mass, part by part</Link>
+        </p>
       </div>
     </div>
   );

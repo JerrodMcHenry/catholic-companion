@@ -12,6 +12,7 @@ export type SearchEntry = {
   label: string; // What the result is: "The Mass", "Common Questions", "Video · Catholic Answers".
   description?: string;
   external?: boolean;
+  lang?: string; // The title's language when not English (a Spanish guide), for its markup.
   fields: [text: string, weight: number][]; // Searchable text; higher weight is a stronger signal.
   // How the entry behaves when a search triggers crisis guidance (see crisisResults in lib/crisis.ts).
   safety?: "avoid-in-crisis" | "grief" | "abuse-help" | "partner-abuse";

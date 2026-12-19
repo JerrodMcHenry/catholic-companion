@@ -112,6 +112,9 @@ export const searchCorrections: [href: string, phrases: string[], weight: number
   ["/topic/why-honor-mary", ["why do Catholics pray to Mary; praying to Mary; pray to Mary"], WEIGHT.alias],
   // Defend (2026-12-15): questions people ask in conversation reach the answer page; statements reach the objection.
   ["/topic/peter-the-rock", ["where does Jesus establish the papacy; where did Jesus make Peter pope; where is the pope in the Bible"], WEIGHT.alias],
+  // The Holy Mass, Phase 3 (2026-12-19): the Spanish participation guide (Ordinario de la Misa) for the ways people ask
+  // for it in English. Finding a Mass celebrated in Spanish stays with the parish pages, which rank first for that.
+  ["https://diocesefwsb.org/wp-content/uploads/2021/11/Ordinario-de-la-Misa-8.5x11.pdf", ["Mass in Spanish; Spanish Mass; Misa en español"], WEIGHT.keyword],
 ];
 
 export function searchEntries(): SearchEntry[] {
@@ -778,6 +781,9 @@ export function searchEntries(): SearchEntry[] {
       href: mass ? "/mass" : `/category/${c.slug}`,
       label: mass ? "Section" : "Category",
       description: mass ? "Understand the Mass, prepare your heart, and participate more fully in the sacred liturgy." : c.description,
+      // Phase 3 (2026-12-19): "Mass" and "The Mass" name the destination itself; the page titled "The Mass" (what
+      // happens at Mass) follows it. A small exact-name preference, not a pinned result.
+      ...(mass ? { exact: 5 } : {}),
       fields: [
         [mass ? "The Holy Mass" : c.title, WEIGHT.title],
         ...(mass
@@ -834,6 +840,7 @@ export function searchEntries(): SearchEntry[] {
       title: r.title,
       href: r.url,
       external: true,
+      ...(r.lang ? { lang: r.lang } : {}),
       label: resourceLabel(r),
       description: study ? undefined : r.note,
       fields: study

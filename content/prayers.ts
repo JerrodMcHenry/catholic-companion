@@ -491,7 +491,7 @@ export const prayerCollections: PrayerCollection[] = [
       "The Eucharist is “the source and summit of the Christian life” (CCC 1324). Personal prayer prepares us for Mass, helps us give thanks after Communion, and draws us to Christ present in the Blessed Sacrament. No devotion replaces the Mass, Confession or the sacraments.",
     ],
     sections: [
-      { id: "before", title: "Preparing for Mass", blocks: [{ kind: "prayers", ids: ["orig-before-mass"] }, { kind: "resources", ids: ["video-ascension-before-mass"] }, { kind: "topics", slugs: ["what-happens-at-mass"] }] },
+      { id: "before", title: "Preparing for Mass", blocks: [{ kind: "prayers", ids: ["orig-before-mass"] }, { kind: "resources", ids: ["video-ascension-before-mass"] }, { kind: "topics", slugs: ["what-happens-at-mass"] }, { kind: "external", links: [{ href: "/mass#prepare", label: "Prepare for Mass", note: "On The Holy Mass: a prayer before Mass, this Sunday's readings, and Confession." }] }] },
       { id: "after", title: "Thanksgiving after Communion", blocks: [{ kind: "prayers", ids: ["anima-christi"] }, { kind: "topics", slugs: ["mass-thanksgiving-after-communion"] }, { kind: "resources", ids: ["ec-personal-thanksgiving"] }] },
       { id: "spiritual", title: "Spiritual communion", blocks: [
         T("When you cannot receive Holy Communion, for example when you are not yet Catholic, are not prepared to receive, or are unable to be at Mass, you can unite yourself to Christ by desire. St John Paul II recommended this practice (Ecclesia de Eucharistia 34). A spiritual communion is not sacramental reception, and it does not replace the Sunday obligation for those able to attend Mass or the sacrament of Penance."),

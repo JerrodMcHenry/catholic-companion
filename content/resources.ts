@@ -7623,6 +7623,7 @@ const general: Resource[] = [
     url: "https://diocesefwsb.org/wp-content/uploads/2021/11/Ordinario-de-la-Misa-8.5x11.pdf",
     format: "PDF",
     pages: 2,
+    lang: "es",
     note: "In Spanish: the people's responses and texts for the whole Mass, from the opening Sign of the Cross to the dismissal.",
   },
   {

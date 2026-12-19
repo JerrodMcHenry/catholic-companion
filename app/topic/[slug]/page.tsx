@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CrisisNotice } from "@/components/crisis-notice";
-import { BackLink, CardLink, PdfGuide, MediaList, ResourceList, SectionTitle, TopicList } from "@/components/cards";
+import { BackLink, CardLink, LinkRows, MomentFacts, PdfGuide, MediaList, ResourceList, SectionTitle, TopicList } from "@/components/cards";
 import { ArtHeader } from "@/components/artwork";
 import { CaseMap, DebateSections, Fathers } from "@/components/debate";
 import { CopyShare } from "@/components/copy-share";
@@ -25,7 +25,7 @@ import { councils as chCouncils, directory as chPeople, links as chLinks, popesT
 import { journeyHref, journeyStageOf, journeyStages } from "@/content/faith-journeys";
 import { beliefHref, beliefTopics, findBelief } from "@/content/beliefs";
 import { CHURCH_HISTORY_HREF, findPeriod, historyOverviewTopics, historyTopics, overview as chOverview, periodHref } from "@/content/church-history";
-import { cite, commonArguments, getCategory, getTopic, lifeGuidance, massNeighbors, massSections, resourcesFor, topics, topicsFor } from "@/content";
+import { cite, commonArguments, getCategory, getTopic, lifeGuidance, massNeighbors, massPlace, massSections, resourcesFor, topics, topicsFor } from "@/content";
 import Link from "next/link";
 
 export const dynamicParams = false; // Unknown topics are a 404.
@@ -81,6 +81,7 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
   const alsoKnownAs = (topic.alsoKnownAs ?? []).filter((a) => !topic.profile || a !== plainName);
   const fathers = topic.debate?.fathers;
   const massStep = massNeighbors(topic.slug);
+  const place = topic.atMass && massPlace(topic.slug);
   // Skip related questions already offered as the previous or next part of the Mass.
   const relatedAll = topicsFor(topic.related).filter((t) => t !== massStep?.previous && t !== massStep?.next);
   // Doctrine pages show related objections under their own label: related pages written to answer an objection (an
@@ -164,6 +165,44 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
         )}
       </section>
       </ArtHeader>
+
+      {/* The Holy Mass, Phase 3 (2026-12-19): on each of the 41 parts, the moment at a glance, right after the short
+          answer: the same atMass data and the same MomentFacts as the guided Order on /mass, where we are in the Mass,
+          and a link to the moment there. Words, not colour or icons. */}
+      {topic.atMass && place && (
+        <section id="at-this-moment" aria-labelledby="at-this-moment-title" className="mt-6 scroll-mt-6 rounded-xl border border-line bg-card p-4 sm:p-5">
+          <h2 id="at-this-moment-title" className="text-lg leading-snug font-semibold text-ink">At this moment</h2>
+          <p className="mt-0.5 mb-3 text-[0.9375rem] leading-snug text-ink-soft">
+            <span className="font-medium text-ink">Where we are: </span>
+            {place.outside ? `${place.group}, not part of the Order of Mass` : [place.group, place.part].filter(Boolean).join(", ")}
+            {topic.atMass.kind === "prayer" && "; the whole prayer, from the Preface dialogue to the Amen"}
+            {topic.atMass.kind === "element" && "; one element of the one prayer"}
+            {` · part ${place.number} of ${place.total} in the guided Order`}
+          </p>
+          <MomentFacts moment={topic.atMass} when="always" />
+          <p className="mt-1">
+            <Link href={`/mass#${topic.slug}`} className="inline-flex min-h-11 items-center font-medium text-accent underline decoration-line underline-offset-4 hover:decoration-gold">
+              See this moment in the guided Order of Mass
+            </Link>
+          </p>
+        </section>
+      )}
+
+      {/* First Time at Mass (Phase 3): where a newcomer goes next, as compact rows. */}
+      {topic.slug === "first-time-at-mass" && (
+        <section id="first-mass-next" aria-labelledby="first-mass-next-title" className="mt-6 scroll-mt-6">
+          <h2 id="first-mass-next-title" className="mb-2 text-lg font-semibold text-ink">Where to go next</h2>
+          <LinkRows
+            links={[
+              { href: "/mass#follow", label: "Follow the Mass, part by part", note: "What happens, what the people do, and why it matters" },
+              { href: "/topic/mass-responses", label: "What the congregation says" },
+              { href: "/find-a-parish", label: "Find a parish near you", note: "Confirm Mass times with the parish" },
+              { href: "/start", label: "Exploring the faith? The OCIA Companion" },
+              { href: "/topic/returning-to-the-church", label: "Coming back after time away" },
+            ]}
+          />
+        </section>
+      )}
 
       {/* Defend the Faith (2026-12-15): on a topic that answers objections, the key Scripture with the short answer, a way
           to copy or share it, and a map of how the case is built: each part of the evidence, with its size, one tap
@@ -609,21 +648,7 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
 
 const onPage = "inline-flex min-h-11 items-center rounded-full border border-line bg-card px-4 font-medium text-accent transition-colors hover:border-gold";
 
-/** Live (2026-12-18): a short list of links as rows, for "Pray about this" and "Continue growing". */
-function LinkRows({ links }: { links: { href: string; label: string }[] }) {
-  return (
-    <ul className="divide-y divide-line border-y border-line">
-      {links.map((l) => (
-        <li key={l.href}>
-          <Link href={l.href} className="flex min-h-12 items-center gap-3 py-2 text-ink transition-colors hover:text-accent">
-            <span className="flex-1">{l.label}</span>
-            <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 shrink-0 text-gold-ink" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 6 6 6-6 6" /></svg>
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
-}
+// LinkRows (Live, 2026-12-18) moved to components/cards.tsx in The Holy Mass Phase 3 (2026-12-19), to be shared with /mass.
 
 // Spiritual Warfare Phase 1 (2026-12-18): the paragraphs that hold a page's main pastoral safeguard, by their existing
 // labels. "On this page" links to the first one on the page.

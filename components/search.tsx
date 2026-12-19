@@ -200,6 +200,7 @@ export function Search() {
                     eyebrow={entry.label}
                     description={entry.description}
                     external={entry.external}
+                    lang={entry.lang}
                   />
                 </li>
               ))}

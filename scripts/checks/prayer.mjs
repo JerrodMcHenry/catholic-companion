@@ -52,7 +52,7 @@ for (const c of P.prayerCollections) {
     if (b.kind === "rosary-steps") for (const st of b.steps) for (const id of st.prayers ?? []) ok(P.prayers[id], `${c.slug}: unknown prayer ${id} in a step`);
     if (b.kind === "topics") for (const t of b.slugs) ok(slugs.has(t), `${c.slug}: unknown topic ${t}`);
     if (b.kind === "resources") for (const id of b.ids) { ok(resourceIds.has(id), `${c.slug}: unknown resource ${id}`); ok(!held.has(id), `${c.slug}: ${id} is held`); }
-    if (b.kind === "external") for (const l of b.links) ok(/^https:\/\//.test(l.href) || collectionSlugs.has(l.href.replace("/prayer/", "")) || ["/today", "/examination-of-conscience", "/bible-study"].includes(l.href) || (/^\/topic\/[a-z0-9-]+(#[a-z0-9-]+)?$/.test(l.href) && slugs.has(l.href.slice(7).split("#")[0])), `${c.slug}: unexpected link ${l.href}`);
+    if (b.kind === "external") for (const l of b.links) ok(/^https:\/\//.test(l.href) || collectionSlugs.has(l.href.replace("/prayer/", "")) || ["/today", "/examination-of-conscience", "/bible-study", "/mass#prepare"].includes(l.href) || (/^\/topic\/[a-z0-9-]+(#[a-z0-9-]+)?$/.test(l.href) && slugs.has(l.href.slice(7).split("#")[0])), `${c.slug}: unexpected link ${l.href}`);
   }
 }
 const used = new Set(P.prayerCollections.flatMap((c) => c.sections.flatMap((s) => s.blocks.flatMap((b) => (b.kind === "prayers" ? b.ids : b.kind === "rosary-steps" ? b.steps.flatMap((x) => x.prayers ?? []) : [])))));
