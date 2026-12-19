@@ -1711,3 +1711,8 @@ URLs are unchanged, and the United States fasting wording is unchanged.
     spiritual-warfare and temptation and the Miraculous Medal note; the owner or any reviewer to check the six USCCB
     links in a browser; Level 2 review (watched in full) of the five newly held recordings before any is attached;
     the Paul VI audience, *Life of Antony* and de Caussade only with qualified framing.
+27. **"From vice to virtue" (Spiritual Warfare Phase 7, 2026-12-19):** a theologian or priest to review the seven
+    panels on capital-sins, especially the pairings and the "What it is not" lines; a pastoral or clinical reviewer
+    for the gluttony, anger and sloth safeguards. The deliverance and spiritual warfare review package
+    (`docs/review/packages/02-deliverance-and-spiritual-warfare.md`, item 9.4 and gating-matrix row 10) needs updating:
+    its Ripperger attributions are out of date. Sources are in `docs/evidence/phase-7-faith-life-warfare.md` §12.

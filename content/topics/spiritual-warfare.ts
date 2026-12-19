@@ -215,7 +215,11 @@ export const spiritualWarfare: Topic[] = [
         { paragraphs: "1812–1829", url: ccc("__P66") },
         { paragraphs: "1857–1860", url: ccc("__P6C") },
         { paragraphs: "1865–1869", url: ccc("__P6D") },
+        { paragraphs: "2094", url: ccc("__P7C") },
         { paragraphs: "2337, 2348, 2351", url: ccc("__P85") },
+        { paragraphs: "2536–2540", url: ccc("__P8U") },
+        { paragraphs: "2554", url: ccc("__P8Y") },
+        { paragraphs: "2733", url: ccc("__P9Q") },
       ],
       scripture: [
         { passage: "Galatians 5:16–26", url: bible("galatians/5") },
@@ -409,3 +413,114 @@ export const spiritualWarfare: Topic[] = [
     related: ["satan-and-demons", "spiritual-warfare", "occult-practices", "sacramentals", "our-father"],
   },
 ];
+
+// Spiritual Warfare Phase 7 (2026-12-19): "From vice to virtue", the seven capital sins on "What are the seven deadly
+// sins?", one at a time with virtues that heal them. Rendered by the topic page with the shared Chooser. Every Catechism
+// paragraph was read on vatican.va, every Summa article on New Advent, and every passage in context; Scripture is
+// paraphrased, not quoted. The examples are editorial suggestions. Pending qualified review.
+export type ViceAndVirtue = {
+  id: string;
+  vice: string;
+  virtues: string;
+  vicePart: string;
+  virtuePart: string;
+  notThis: string;
+  example: string;
+  scripture: { passage: string; url: string; paraphrase: string };
+  links: { href: string; label: string }[];
+};
+
+export const viceToVirtue = {
+  title: "From vice to virtue",
+  intro: "Explore the capital sins and the virtues that help us grow in holiness.",
+  hint: "Choose a capital sin to see a virtue that heals it.",
+  note: "Pairing each capital sin with opposing virtues is a traditional way of teaching, not a list the Church defines: many virtues work together against each vice, and charity gives life to them all (CCC 1827). A capital sin names a tendency. Whether a particular act is a mortal sin depends on grave matter, full knowledge and deliberate consent (CCC 1857).",
+  items: [
+    {
+      id: "pride",
+      vice: "Pride",
+      virtues: "Humility",
+      vicePart: "Pride is a disordered love of our own excellence: putting ourselves at the center, in the place that belongs to God. The tradition sees it at the root of many other sins; envy, for one, often comes from pride (CCC 2540).",
+      virtuePart: "Humility is living in the truth before God: every good we have is his gift, and we need his mercy. The Catechism calls humility the foundation of prayer (CCC 2559).",
+      notThis: "Humility is not humiliation, self-hatred or denying the gifts you really have. Thanking God for your abilities and using them well for others is part of it.",
+      example: "Ask someone you trust for honest feedback on something you did, and thank them for it.",
+      scripture: { passage: "1 Peter 5:5–7", url: bible("1peter/5"), paraphrase: "Peter asks all believers to clothe themselves with humility toward one another, because God sets himself against the proud and favors the humble, and to hand all their worries to God, who cares for them." },
+      links: [{ href: "#pride-the-root-and-humility", label: "More on pride and humility" }, { href: "/topic/how-to-pray", label: "How do I pray?" }],
+    },
+    {
+      id: "greed",
+      vice: "Greed (avarice)",
+      virtues: "Generosity and detachment",
+      vicePart: "Greed is a disordered love of money and possessions: wanting to gather earthly goods without limit, or holding on to them as if they were our security (CCC 2536).",
+      virtuePart: "Generosity (the virtue St. Thomas calls liberality) uses money well and gives freely, and detachment frees the heart to put God first (CCC 2544). What we own makes us stewards, caring first for our family and sharing with others (CCC 2404).",
+      notThis: "Owning property, saving, planning responsibly and providing for your family are not greed. The Church affirms that ownership is legitimate (CCC 2402).",
+      example: "Set aside a regular gift for the poor or your parish, in proportion to what you can afford, and give it gladly.",
+      scripture: { passage: "2 Corinthians 9:6–8", url: bible("2corinthians/9"), paraphrase: "Paul encourages each believer to give what they have decided in their heart, not reluctantly or under pressure, because God loves those who give gladly and can give them every grace in abundance." },
+      links: [{ href: "#greed-and-generosity", label: "More on greed and generosity" }, { href: "/topic/works-of-mercy", label: "How can I help others?" }],
+    },
+    {
+      id: "lust",
+      vice: "Lust",
+      virtues: "Chastity",
+      vicePart: "Lust is a disordered desire for sexual pleasure, sought for its own sake and cut off from the self-giving love it is meant to express (CCC 2351).",
+      virtuePart: "Chastity is not a refusal of love but love rightly ordered. It gathers our sexuality into the whole person, so that we see others as persons to be loved, never used (CCC 2337). Every baptized person is called to it, in the way that fits their state of life, married or single (CCC 2348).",
+      notThis: "Sexuality is a good gift, and attraction or temptation is not in itself a sin. Chastity grows over time, with grace, patience and, when needed, Confession and practical help.",
+      example: "Choose what you watch and scroll with the dignity of every person in mind, and keep your friendships honest and respectful.",
+      scripture: { passage: "1 Thessalonians 4:3–5", url: bible("1thessalonians/4"), paraphrase: "Paul writes that God's will is our holiness, and asks believers to live their bodily lives with holiness and respect, not ruled by passion like those who do not know God." },
+      links: [{ href: "#lust-and-chastity", label: "More on lust and chastity" }, { href: "/topic/sexuality#chastity-for-everyone", label: "Chastity for everyone" }],
+    },
+    {
+      id: "envy",
+      vice: "Envy",
+      virtues: "Charity that rejoices in another's good",
+      vicePart: "Envy is sadness at someone else's good, often with a wish to have it ourselves, even unjustly (CCC 2539). It is a refusal of charity (CCC 2540).",
+      virtuePart: "Charity is glad of another's good. The Catechism says we struggle against envy through good will, humility and trust in God's providence (CCC 2554).",
+      notThis: "Admiring someone, wanting to grow, and working hard to excel are not envy. Wanting what others have is not wrong when we seek it by just means (CCC 2537).",
+      example: "When someone you know succeeds, tell them you are glad, and thank God for the gift they received.",
+      scripture: { passage: "Romans 12:9–16", url: bible("romans/12"), paraphrase: "Paul asks believers to love without pretense, to compete in showing one another honor, and to share the joy of those who are glad and the sorrow of those who grieve." },
+      links: [{ href: "#envy-and-kindness", label: "More on envy" }, { href: "/topic/are-my-feelings-sinful#envy-jealousy-and-resentment", label: "Envy, jealousy and resentment" }],
+    },
+    {
+      id: "gluttony",
+      vice: "Gluttony",
+      virtues: "Temperance",
+      vicePart: "Gluttony is not the ordinary desire to eat and drink but a disordered one, in which food or drink rules us instead of serving us (Summa Theologiae II-II, q. 148, a. 1).",
+      virtuePart: "Temperance moderates the attraction of pleasures and brings balance to our use of created goods (CCC 1809), so that we can enjoy God's gifts with gratitude and freedom. It avoids the abuse of food, alcohol and medicine (CCC 2290).",
+      notThis: "This is not about body weight or appearance. Eating what your health needs, and following medical advice, is part of the reasonable care for health the Church asks of us (CCC 2288). If food or drink feels out of your control, talk with a doctor as well as a priest.",
+      example: "Say grace before a meal, eat it without hurry, and share it with others when you can.",
+      scripture: { passage: "1 Corinthians 10:31", url: bible("1corinthians/10"), paraphrase: "Paul writes that whether we eat or drink, or do anything else at all, we can do it for the glory of God." },
+      links: [{ href: "#gluttony-and-temperance", label: "More on gluttony and temperance" }, { href: "/topic/fasting-and-abstinence#health-first", label: "Fasting and your health" }],
+    },
+    {
+      id: "anger",
+      vice: "Anger (wrath)",
+      virtues: "Meekness and patience",
+      vicePart: "As a capital sin, anger is a desire for revenge (CCC 2302), or anger out of proportion to what right reason asks (Summa Theologiae II-II, q. 158, a. 1).",
+      virtuePart: "Meekness calms the passion of anger and the desire for revenge (Summa Theologiae II-II, q. 157, a. 1), so that we can answer wrong with justice and love. Patience bears what cannot yet be changed, trusting God.",
+      notThis: "Anger at injustice can be right: St. Thomas teaches that anger in keeping with right reason deserves praise (Summa Theologiae II-II, q. 158, a. 1). Meekness never means accepting abuse or staying somewhere unsafe; your safety comes first.",
+      example: "When something makes you angry, wait and pray before you answer, then name the wrong calmly and directly.",
+      scripture: { passage: "James 1:19–20", url: bible("james/1"), paraphrase: "James asks us to be quick to listen and slow both to speak and to anger, because human anger does not bring about the justice God wants." },
+      links: [{ href: "#anger-and-patience", label: "More on anger and patience" }, { href: "/topic/forgiving-someone-who-hurt-you#if-you-were-abused", label: "If you were abused" }],
+    },
+    {
+      id: "sloth",
+      vice: "Sloth (acedia)",
+      virtues: "Diligence and zeal for God",
+      vicePart: "Acedia is above all spiritual: a sadness or apathy toward God and the good, which can go so far as to refuse the joy that comes from God (CCC 2094). Spiritual writers connect it with lax spiritual practice, falling vigilance and carelessness of heart (CCC 2733).",
+      virtuePart: "Diligence and zeal keep us faithful to prayer and to doing good when it feels dry, and the joy of loving God grows again. The humble are not surprised by their struggles; they trust God more and hold fast (CCC 2733).",
+      notThis: "Depression, illness, disability, exhaustion and grief are not sloth, and rest is good and necessary. Low mood that lasts deserves care from a doctor or counselor as well as prayer.",
+      example: "Keep a small, fixed time of prayer each day, even a few minutes, and offer it to God as it is when it feels dry.",
+      scripture: { passage: "Galatians 6:9", url: bible("galatians/6"), paraphrase: "Paul encourages believers not to tire of doing good, because the harvest will come in its time if we do not give up." },
+      links: [{ href: "#sloth-and-diligence", label: "More on sloth and diligence" }, { href: "/topic/unwanted-thoughts-and-low-mood#low-mood-and-its-causes", label: "Low mood and its causes" }],
+    },
+  ] satisfies ViceAndVirtue[],
+  grace: "Growth in virtue is not a self-improvement technique. Grace is God's free help, and even our first turning toward him is his work; it stirs and sustains our cooperation (CCC 1996, 2001). No virtue guarantees freedom from struggle: we keep returning to God in prayer and the sacraments. This is for learning, not an examination of conscience or a substitute for a priest's guidance.",
+  growth: [
+    { href: "/topic/what-is-grace", label: "What is grace?" },
+    { href: "/topic/repentance-and-conversion", label: "Repentance and conversion" },
+    { href: "/topic/confession", label: "Confession" },
+    { href: "/topic/virtues#the-cardinal-virtues", label: "The cardinal virtues" },
+    { href: "/topic/virtues#faith-hope-and-charity", label: "Faith, hope and charity" },
+    { href: "/examination-of-conscience", label: "Examination of Conscience" },
+  ],
+};

@@ -172,3 +172,61 @@ No new biographies. No link from an abuse, danger or grief context to a martyr p
 | Clinical and pastoral | Held anxiety and loneliness candidates |
 | Priest experienced in deliverance ministry | Held devil, occult and exorcism candidates |
 | Catechist (optional) | Promote any Phase 7 Level 1 recording to Level 2 |
+
+## 12. Spiritual Warfare Phase 7: "From vice to virtue" (2026-12-19)
+
+This is a separate, later phase of the Spiritual Warfare work; it only shares the number with this file. A section on
+"What are the seven deadly sins?" (`/topic/capital-sins#from-vice-to-virtue`) shows one capital sin at a time with
+virtues that heal it. The content is `viceToVirtue` in `content/topics/spiritual-warfare.ts`, and it renders with the
+shared Chooser. The Virtues topic links to it.
+
+**What was checked.** Every Catechism paragraph was read on vatican.va, every Summa article on New Advent (the 1920
+English Dominican translation), and every Scripture passage in context. Scripture is paraphrased and never quoted, so it
+adds no Douay-Rheims labels. The examples are editorial suggestions and are marked on the page "One suggestion, not a
+rule." This is AI-assisted reading, not qualified theological or pastoral review.
+
+**The pairings.** The Church lists the seven capital sins (CCC 1866) but defines no one-to-one set of opposing
+virtues. The page says so, and it names charity as the form of all the virtues (CCC 1827). The pairings follow the
+Catechism where it names a remedy:
+
+- envy: good will, humility and abandonment to providence (CCC 2540, 2554);
+- greed: detachment (CCC 2544);
+- lust: chastity (CCC 2337, 2348);
+- gluttony: temperance (CCC 1809, 2290).
+
+Elsewhere they follow St. Thomas: liberality against covetousness (II-II q.117–118), and meekness against anger
+(II-II q.157 a.1).
+
+| Capital sin | Virtues shown | Sources for the teaching | Scripture (paraphrased) |
+|---|---|---|---|
+| Pride | Humility | CCC 2540 (envy often comes from pride), 2559 (humility, the foundation of prayer) | 1 Peter 5:5–7 |
+| Greed (avarice) | Generosity and detachment | CCC 2536 (avarice), 2544 (detachment), 2402–2404 (legitimate ownership; stewardship, first for the family); Summa II-II q.117 (liberality) | 2 Corinthians 9:6–8 |
+| Lust | Chastity | CCC 2351 (lust), 2337 (integration), 2348 (all the baptized, by state of life) | 1 Thessalonians 4:3–5 |
+| Envy | Charity that rejoices in another's good | CCC 2539–2540, 2554; 2537 (desiring by just means is not forbidden) | Romans 12:9–16 |
+| Gluttony | Temperance | Summa II-II q.148 a.1 (inordinate desire); CCC 1809, 2290 (temperance), 2288 (reasonable care of health) | 1 Corinthians 10:31 |
+| Anger (wrath) | Meekness and patience | CCC 2302 (desire for revenge); Summa II-II q.158 a.1 (anger in keeping with reason is praiseworthy), q.157 a.1 (meekness mitigates anger) | James 1:19–20 |
+| Sloth (acedia) | Diligence and zeal for God | CCC 2094 (refusal of the joy that comes from God), 2733 (acedia; the humble trust more and hold fast) | Galatians 6:9 |
+
+The framing note cites CCC 1827 (charity, the form of the virtues) and CCC 1857 (the three conditions for mortal sin).
+The grace paragraph cites CCC 1996 and 2001. CCC 2094, 2536–2540, 2554 and 2733 were added to the topic's Catechism
+list, so that these references link.
+
+**Safeguards on each panel ("What it is not").**
+
+- **Pride:** humility is not humiliation, self-hatred or denying real gifts.
+- **Greed:** saving, planning and providing for a family are not greed.
+- **Lust:** chastity is described positively, and temptation is not in itself a sin.
+- **Envy:** admiration and ambition are not envy.
+- **Gluttony:** the panel is not about weight or appearance; it points to medical advice and a doctor.
+- **Anger:** anger can be right, and meekness never means accepting abuse; the panel links to "If you were abused".
+- **Sloth:** depression, illness, disability, exhaustion, grief and rest are not sloth; the panel links to "Low mood and its causes".
+
+The page has no scoring, quiz, tracker, stored selection or personal disclosure, and it says it is not an examination
+of conscience.
+
+**Outstanding.**
+
+- This section needs qualified theological and pastoral review (queue item 27 in `docs/evidence/multimedia.md`).
+- `docs/review/packages/02-deliverance-and-spiritual-warfare.md` (item 9.4, and gating-matrix row 10) still
+  attributes passages to Fr. Chad Ripperger. Since Phase 6B the only Ripperger item in the app is the linked List of
+  Virtues PDF, so the package needs updating. It was not rewritten in this phase.

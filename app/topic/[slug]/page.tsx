@@ -10,7 +10,9 @@ import { ProfileFacts, ProfileLessons, ProfilePeople, YoungMartyrNote } from "@/
 import { Segments } from "@/components/segments";
 import { OpenOnHash } from "@/components/open-on-hash";
 import { HashLink } from "@/components/hash-link";
-import { ScrollRow } from "@/components/explorer-ui";
+import { Hint, Passage, ScrollRow } from "@/components/explorer-ui";
+import { Chooser } from "@/components/chooser";
+import { viceToVirtue } from "@/content/topics/spiritual-warfare";
 import { lessonsForTopic } from "@/content/studies";
 import { apologeticsSubjects, subjectHref } from "@/content/apologetics";
 import { levelLabel } from "@/content/types";
@@ -366,6 +368,12 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
         </div>
       )}
 
+      {topic.slug === "virtues" && (
+        <div className="mt-6">
+          <CardLink href="/topic/capital-sins#from-vice-to-virtue" eyebrow="Explore" title="From vice to virtue" description="The seven capital sins one at a time, with virtues that heal them through God's grace." />
+        </div>
+      )}
+
       {topic.slug === "finding-a-parish" && (
         <div className="mt-6">
           <CardLink href="/find-a-parish" eyebrow="Find a Parish" title="Find a Catholic church near you" description="Search by your current location, city, or postal code, with a map and directions." />
@@ -385,6 +393,9 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
           ))}
         </section>
       )}
+
+      {/* Spiritual Warfare Phase 7: the capital sins one at a time, after the paragraphs that say what they are. */}
+      {topic.slug === "capital-sins" && <ViceToVirtue />}
 
       {explanation.more.length > 0 && (
         <details id="learn-more" className={`group ${explanation.open.length > 0 ? "mt-6" : "mt-8"} rounded-2xl border border-line bg-card`}>
@@ -656,5 +667,70 @@ function Headed({ text, id }: { text: string; id?: string }) {
         <p className="mt-1.5"><Segments segments={cite(body)} /></p>
       )}
     </div>
+  );
+}
+
+/** "From vice to virtue" on the capital sins (Spiritual Warfare Phase 7): one capital sin at a time in the shared
+ *  Chooser (a WAI-ARIA tab list; every panel is in the HTML), its content from content/topics/spiritual-warfare.ts. */
+function ViceToVirtue() {
+  const v = viceToVirtue;
+  // explorer-ui's linkCls, written out: a string exported from a client module cannot be read on the server.
+  const linkCls = "text-accent underline underline-offset-2 hover:decoration-2";
+  const row = (term: string, body: React.ReactNode) => (
+    <div>
+      <dt className="font-semibold text-ink">{term}</dt>
+      <dd className="mt-0.5 leading-relaxed text-ink">{body}</dd>
+    </div>
+  );
+  return (
+    <section id="from-vice-to-virtue" aria-labelledby="from-vice-to-virtue-title" className="mt-10 scroll-mt-6">
+      <SectionTitle id="from-vice-to-virtue-title">{v.title}</SectionTitle>
+      <p className="-mt-2 mb-3 text-lg leading-relaxed text-ink">{v.intro}</p>
+      <Hint className="mb-2">{v.hint}</Hint>
+      <Chooser
+        label="The seven capital sins"
+        listClassName="flex flex-wrap gap-1.5"
+        items={v.items.map((it) => ({
+          id: it.id,
+          tab: it.vice,
+          panel: (
+            <article className="mt-2 rounded-2xl border border-line bg-card px-4 py-4 sm:px-6 sm:py-5">
+              <h3 className="type-h3 text-ink">
+                {it.vice} <span aria-hidden="true" className="text-gold-ink">→</span>
+                <span className="sr-only"> and the virtue that heals it:</span> {it.virtues}
+              </h3>
+              <dl className="mt-3 space-y-3 text-base">
+                {row("The vice", <Segments segments={cite(it.vicePart)} />)}
+                {row("The virtue", <Segments segments={cite(it.virtuePart)} />)}
+                {row("What it is not", <Segments segments={cite(it.notThis)} />)}
+                {row("For example", <>{it.example} <span className="text-ink-soft">(One suggestion, not a rule.)</span></>)}
+                {row("In Scripture", <><Passage passage={it.scripture.passage} url={it.scripture.url} />: {it.scripture.paraphrase}</>)}
+              </dl>
+              <ul className="mt-2 flex flex-wrap gap-x-4">
+                {it.links.map((l) => (
+                  <li key={l.href}>
+                    {l.href.startsWith("#") ? (
+                      <HashLink href={l.href} className={`inline-flex min-h-11 items-center ${linkCls}`}>{l.label}</HashLink>
+                    ) : (
+                      <Link href={l.href} className={`inline-flex min-h-11 items-center ${linkCls}`}>{l.label}</Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ),
+        }))}
+      />
+      <p className="mt-3 text-base leading-relaxed text-ink-soft"><Segments segments={cite(v.note)} /></p>
+      <h3 className="mt-6 font-semibold text-ink">Growing with God&apos;s grace</h3>
+      <p className="mt-1 text-base leading-relaxed text-ink"><Segments segments={cite(v.grace)} /></p>
+      <ul className="mt-1 flex flex-wrap gap-x-4">
+        {v.growth.map((l) => (
+          <li key={l.href}>
+            <Link href={l.href} className={`inline-flex min-h-11 items-center ${linkCls}`}>{l.label}</Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
