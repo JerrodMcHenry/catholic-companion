@@ -180,7 +180,9 @@ export const lifeSeasons: LifeSeason[] = [
 // or elsewhere where one genuinely continues the topic; every circumstance page also offers Today and Find a Parish.
 // Every link is checked by check:navigation against the built pages.
 export type LifeLink = { href: string; label: string };
-export type LifeGuidance = { pray: LifeLink[]; next?: LifeLink[] };
+// `note` (Spiritual Warfare Phase 2, 2026-12-18): one short line under "Pray about this" where the way of praying
+// matters, drawn from what the topic page already teaches; never a prayer, a formula or a promise.
+export type LifeGuidance = { pray: LifeLink[]; next?: LifeLink[]; note?: string };
 
 const P = {
   gratitude: { href: "/prayer/seasons-of-life#gratitude", label: "Prayers of gratitude" },
@@ -217,6 +219,8 @@ const P = {
   creed: { href: "/prayer/essential-prayers#prayer-apostles-creed", label: "The Apostles' Creed" },
   eternalRest: { href: "/prayer/essential-prayers#prayer-eternal-rest", label: "Eternal Rest" },
   michael: { href: "/prayer/essential-prayers#prayer-st-michael", label: "Prayer to St Michael" },
+  ourFather: { href: "/prayer/essential-prayers#prayer-our-father", label: "The Our Father: “deliver us from evil”" },
+  signOfCross: { href: "/prayer/essential-prayers#prayer-sign-of-the-cross", label: "The Sign of the Cross" },
   protection: { href: "/prayer/spiritual-protection", label: "Prayers for spiritual protection" },
   learning: { href: "/prayer/learning-to-pray", label: "Learning to pray" },
   lectio: { href: "/prayer/scripture#lectio", label: "Pray with Scripture (lectio divina)" },
@@ -249,6 +253,9 @@ const L = {
   journeys: { href: "/spiritual-journeys", label: "Spiritual journeys through the Church's year" },
   warfare: { href: "/category/spiritual-warfare", label: "Spiritual Warfare" },
   parish: { href: "/topic/serving-in-your-parish", label: "Serving in your parish" },
+  grace: { href: "/topic/what-is-grace", label: "What is grace? God's own life in us" },
+  trust: { href: "/topic/trusting-god-when-anxious", label: "Trusting God when you are anxious" },
+  daily: { href: "/topic/daily-spiritual-life", label: "Build a simple daily spiritual life" },
 } satisfies Record<string, LifeLink>;
 
 export const lifeGuidance: Record<string, LifeGuidance> = {
@@ -300,5 +307,29 @@ export const lifeGuidance: Record<string, LifeGuidance> = {
   "spiritual-warfare": { pray: [P.michael, P.protection], next: [L.warfare] },
   "feeling-far-from-god": { pray: [P.learning, P.returning, P.acts, P.lectio], next: [L.journeys] },
   temptation: { pray: [P.temptation, P.michael, P.examination], next: [L.warfare] },
+  // Spiritual Warfare (Phase 2, 2026-12-18): the five pages that had no prayer. Existing prayers and pages only; the
+  // notes repeat what each page already teaches. Continue growing also adds Today and Find a Parish (a priest to talk
+  // with) on every page.
+  angels: {
+    pray: [P.angel, P.michael, P.gratitude],
+    note: "Angels are spirits who serve God, sent to help those who will inherit salvation (Hebrews 1:14). We ask their help, and we thank God for his care.",
+    next: [{ href: "/topic/mass-in-scripture#heavens-worship", label: "At Mass we join the angels' worship" }, L.daily],
+  },
+  "satan-and-demons": {
+    pray: [P.ourFather, P.mercy, P.protection],
+    note: "The Christian focus is not the devil but Christ, who has already won the victory. These prayers turn to him in trust.",
+    next: [L.grace, L.confession],
+  },
+  sacramentals: {
+    pray: [P.signOfCross, P.rosary, P.faith],
+    note: "Sacramentals do not give grace as the sacraments do; by the Church's prayer they prepare us to receive it (CCC 1670). Pray with faith, not as a formula (CCC 2111).",
+    next: [L.mass, L.grace],
+  },
+  "occult-practices": { pray: [P.contrition, P.ourFather, P.hope], next: [L.confession, L.trust] },
+  "exorcism-and-deliverance": {
+    pray: [P.ourFather, P.mercy, P.protection],
+    note: "Ordinary prayer for protection, such as the Our Father, is for everyone. It is not an exorcism: it does not involve speaking to, commanding or identifying spirits, and it is prayed with trust, not as a formula (CCC 2111).",
+    next: [{ href: "/topic/unwanted-thoughts-and-low-mood", label: "Unwanted thoughts, scrupulosity and low mood: medical and pastoral help" }, L.trust],
+  },
   "how-to-pray": { pray: [P.learning, P.morning, P.lectio] },
 };

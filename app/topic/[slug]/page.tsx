@@ -410,6 +410,7 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
       {guidance && (
         <section id="pray-about-this" aria-labelledby="pray-about-this-title" className="mt-12 scroll-mt-6">
           <SectionTitle id="pray-about-this-title">Pray about this</SectionTitle>
+          {guidance.note && <p className="-mt-2 mb-4 leading-relaxed text-ink-soft"><Segments segments={cite(guidance.note)} /></p>}
           <LinkRows links={guidance.pray} />
         </section>
       )}
@@ -605,6 +606,8 @@ function LinkRows({ links }: { links: { href: string; label: string }[] }) {
 // labels. "On this page" links to the first one on the page.
 const SAFEGUARDS = [
   "Vigilance, not fear", // spiritual-warfare
+  "Saint Michael and true devotion", // angels (Phase 2)
+  "What is recommended, not required", // daily-spiritual-life (Phase 2)
   "A healthy perspective", // satan-and-demons
   "Unwanted and intrusive thoughts", // temptation
   "Vice is not the same as mortal sin", // capital-sins
