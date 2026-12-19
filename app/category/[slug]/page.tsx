@@ -3,9 +3,10 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArtHeader, SectionArtHeader } from "@/components/artwork";
 import { SearchHandoffForm } from "@/components/search-handoff-form";
+import { Segments } from "@/components/segments";
 import { artFor } from "@/content/art";
 import { BackLink, CardLink, PdfGuide, SectionTitle, TopicList } from "@/components/cards";
-import { categories, getCategory, getTopic, MASS_RESPONSES_GUIDE, massSections, resourcesFor, SAINTS_CATEGORY, saintCollections, topicsFor, topicsIn, type Category } from "@/content";
+import { categories, cite, getCategory, getTopic, MASS_RESPONSES_GUIDE, massSections, resourcesFor, SAINTS_CATEGORY, saintCollections, topicsFor, topicsIn, type Category } from "@/content";
 import { categoryDestination, destinationPage } from "@/content/navigation";
 
 export const dynamicParams = false; // Unknown categories are a 404.
@@ -85,6 +86,54 @@ const warfareGroups = [
     ],
   },
 ] as const;
+// The Ordinary Path to Holiness (Phase 4, 2026-12-18): how the struggle is ordinarily lived, linking pages that already
+// teach it (no new teaching). Four dimensions of one life, deliberately unnumbered: not steps, a routine or a checklist.
+// The order keeps the hierarchy: God's grace first, given above all in the sacraments; then prayer and Scripture; then
+// conversion, penance and virtue as our response; then charity and trust. Pages already on the hub as topic cards (the
+// Eucharist, how to pray, how to go to Confession, the virtues, daily spiritual life) are not repeated. The Catechism
+// references are the ones the linked pages themselves cite. Optional devotions, the prayers for spiritual protection
+// among them, come after, as a help and never a requirement or a formula.
+const ordinaryPath: { title: string; text: string; links: { href: string; label: string }[] }[] = [
+  {
+    title: "Receive God\u2019s grace",
+    text: "Grace is God\u2019s free gift, never a reward we earn (CCC 1996\u20132003). Christ gives it above all in the sacraments: the Eucharist at Mass, and forgiveness in Confession (CCC 1127\u20131129).",
+    links: [
+      { href: "/topic/what-is-grace", label: "What is grace?" },
+      { href: "/topic/what-is-a-sacrament", label: "Sacraments" },
+      { href: "/topic/what-happens-at-mass", label: "The Mass" },
+      { href: "/topic/confession", label: "Confession" },
+    ],
+  },
+  {
+    title: "Remain close to God",
+    text: "Prayer and Sacred Scripture keep us close to God day by day. A few minutes are enough; no single method is required.",
+    links: [
+      { href: "/prayer/morning", label: "Morning prayer" },
+      { href: "/today#readings", label: "Today\u2019s readings" },
+      { href: "/prayer/scripture", label: "Praying with Scripture" },
+      { href: "/topic/how-to-read-the-bible", label: "Reading the Bible" },
+    ],
+  },
+  {
+    title: "Grow in holiness",
+    text: "By grace we turn from sin and grow in virtue. Penance and fasting respond to God\u2019s love; they do not earn it (CCC 1434\u20131438).",
+    links: [
+      { href: "/examination-of-conscience", label: "Examination of conscience" },
+      { href: "/topic/mortal-and-venial-sin", label: "Mortal and venial sin" },
+      { href: "/topic/fasting-and-abstinence", label: "Fasting" },
+    ],
+  },
+  {
+    title: "Live with love and trust",
+    text: "Love of neighbor (CCC 2447) and trust in the Father\u2019s care (CCC 302\u2013307) belong to the same life.",
+    links: [
+      { href: "/topic/works-of-mercy", label: "Works of mercy" },
+      { href: "/topic/trusting-god-when-anxious", label: "Trusting God" },
+      { href: "/topic/serving-in-your-parish", label: "Serving your parish" },
+      { href: "/find-a-parish", label: "Find a parish" },
+    ],
+  },
+];
 const waySvg = { "aria-hidden": true, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 const textLink = "font-medium text-accent underline decoration-line underline-offset-4 hover:decoration-gold";
 
@@ -135,7 +184,8 @@ function SpiritualWarfarePage() {
             </ul>
             <p className="mt-3 text-base text-ink-soft">
               New here? Begin with <Link href="/topic/spiritual-warfare" className={textLink}>What is spiritual warfare?</Link>{" "}
-              Ready to pray? <Link href="/prayer" className={textLink}>Pray</Link>
+              or <a href="#ordinary-path" className={textLink}>the ordinary path to holiness</a>. Ready to pray?{" "}
+              <Link href="/prayer" className={textLink}>Pray</Link>
             </p>
           </nav>
         </ArtHeader>
@@ -155,6 +205,34 @@ function SpiritualWarfarePage() {
           </ul>
         </section>
       ))}
+
+      <section id="ordinary-path" aria-labelledby="ordinary-path-title" className="mt-12 scroll-mt-6">
+        <SectionArtHeader
+          id="ordinary-path"
+          title="The Ordinary Path to Holiness"
+          description="Spiritual growth begins with God's grace and our response to his love, lived through the sacraments, prayer, conversion, charity and trust in God. These belong together; they are not steps to complete."
+        />
+        <ul className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-2">
+          {ordinaryPath.map((p) => (
+            <li key={p.title} className="bg-card p-4 sm:p-5">
+              <h3 className="font-semibold text-ink sm:text-lg">{p.title}</h3>
+              <p className="mt-1 text-base leading-snug text-ink-soft"><Segments segments={cite(p.text)} /></p>
+              <ul className="mt-2 flex flex-wrap gap-1.5">
+                {p.links.map((l) => (
+                  <li key={l.href}><Link href={l.href} className="inline-flex min-h-11 items-center rounded-full border border-line bg-page px-3 text-[0.9375rem] text-accent transition-colors hover:border-gold">{l.label}</Link></li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 text-base leading-relaxed text-ink-soft">
+          Devotions such as the{" "}
+          <Link href="/prayer/spiritual-protection" className={textLink}>prayers for spiritual protection</Link> are a
+          help, never a requirement or a formula, and leaving one out does not put you in danger. Spiritual help does not
+          replace medical care: if you are struggling, talk with a priest and, where appropriate, a doctor (
+          <Link href="/topic/unwanted-thoughts-and-low-mood" className={textLink}>unwanted thoughts and low mood</Link>).
+        </p>
+      </section>
     </div>
   );
 }

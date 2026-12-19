@@ -104,7 +104,7 @@ const anchors = {
   "/prayer": ["g-learning-to-pray", "g-morning", "g-essential-prayers", "g-scripture", "g-seasons-of-life", "g-journeys", "g-devotions", "g-examination"],
   "/life": C.lifeGroups.map((g) => `life-${g.id}`),
   "/start": ["curious", "considering", "ocia", "becoming", "new-catholic", ...Array.from({ length: 8 }, (_, i) => `stage-${i + 1}`)],
-  "/category/spiritual-warfare": ["spiritual-world", "temptation", "strengthen", "further"],
+  "/category/spiritual-warfare": ["spiritual-world", "temptation", "strengthen", "further", "ordinary-path"],
   "/today": ["readings", "pray", "morning", "walking", "evening", "rosary", "saint", "season", "study", "live"],
 };
 for (const [route, ids] of Object.entries(anchors)) {
