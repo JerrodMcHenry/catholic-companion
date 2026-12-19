@@ -98,7 +98,9 @@ const anchors = {
   "/explore": ["start", "understand", "questions", "deeper"],
   "/learn": ["start", "understand", "questions", "deeper"],
   "/apologetics": ["questions", "arguments", "traditions", "christians-title"],
-  "/live": ["essentials", "grow", "seasons", "warfare", "everyday"], // the first two from before NE1
+  "/live": ["essentials", "grow", "seasons", "warfare", "everyday", // the first two from before NE1
+    // Live (2026-12-18): the four ways in, serving others, and every circumstance group, as on /life.
+    "sections", "blessings", "growth", "hope", "living", "serve", ...C.lifeGroups.map((g) => `life-${g.id}`)],
   "/prayer": ["g-learning-to-pray", "g-morning", "g-essential-prayers", "g-scripture", "g-seasons-of-life", "g-journeys", "g-devotions", "g-examination"],
   "/life": C.lifeGroups.map((g) => `life-${g.id}`),
   "/start": ["curious", "considering", "ocia", "becoming", "new-catholic", ...Array.from({ length: 8 }, (_, i) => `stage-${i + 1}`)],
@@ -115,6 +117,23 @@ for (const route of ["/", "/today", "/explore", "/learn", "/learn/foundations", 
 for (const t of C.topics) ok(pages.has(`/topic/${t.slug}`), `/topic/${t.slug} still exists`);
 const aliasNoIndex = /<meta name="robots" content="noindex, ?follow"/.test(html("/explore") ?? "");
 ok(aliasNoIndex, "/explore asks search engines not to index the alias");
+
+// Live (2026-12-18): every group appears in exactly one season, and every "Pray about this" and "Continue growing" link
+// on a circumstance page leads to a built page and, where it names one, to an element with that id.
+const seasonGroups = C.lifeSeasons.flatMap((s) => s.groups);
+ok(seasonGroups.length === C.lifeGroups.length && C.lifeGroups.every((g) => seasonGroups.filter((id) => id === g.id).length === 1), "every life group is in exactly one Live season");
+for (const [slug, g] of Object.entries(C.lifeGuidance)) {
+  ok(Boolean(C.getTopic(slug)), `lifeGuidance: topic ${slug} exists`);
+  ok(g.pray.length > 0, `lifeGuidance: ${slug} offers prayer`);
+  for (const l of [...g.pray, ...(g.next ?? [])]) {
+    const [path, hash] = l.href.split("#");
+    const h = html(path);
+    ok(Boolean(h) && (!hash || h.includes(`id="${hash}"`)), `lifeGuidance ${slug}: ${l.href} exists`);
+  }
+  const t = html(`/topic/${slug}`) ?? "";
+  ok(t.includes('id="pray-about-this"') && t.includes('id="continue-growing"'), `/topic/${slug} shows Pray about this and Continue growing`);
+}
+for (const slug of new Set(C.lifeGroups.flatMap((g) => g.prompts.map((p) => p.slug)))) ok(slug in C.lifeGuidance, `every Live circumstance offers prayer: ${slug}`);
 
 // The brief crisis line on Live (restored 2026-12-12) and on Faith Through Every Season of Life, where the Life tab led
 // before NE1. Its wording and placement stay subject to clinical and safeguarding review.

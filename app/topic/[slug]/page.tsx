@@ -14,7 +14,7 @@ import { ScrollRow } from "@/components/explorer-ui";
 import { lessonsForTopic } from "@/content/studies";
 import { apologeticsSubjects, subjectHref } from "@/content/apologetics";
 import { levelLabel } from "@/content/types";
-import { explanationAnchors, slugify, splitExplanation, TOPIC_PAGE_IDS } from "@/lib/explanation";
+import { explanationAnchors, paragraphLabel, slugify, splitExplanation, TOPIC_PAGE_IDS } from "@/lib/explanation";
 import { EXAMINATION_HREF, examinationTopics } from "@/content/examination";
 import { SH_HREF, eraHref, publishedEras, salvationHistoryTopics, storyTopics } from "@/content/salvation-history";
 import { scriptureTopics } from "@/content/scripture";
@@ -23,7 +23,8 @@ import { councils as chCouncils, directory as chPeople, links as chLinks, popesT
 import { journeyHref, journeyStageOf, journeyStages } from "@/content/faith-journeys";
 import { beliefHref, beliefTopics, findBelief } from "@/content/beliefs";
 import { CHURCH_HISTORY_HREF, findPeriod, historyOverviewTopics, historyTopics, overview as chOverview, periodHref } from "@/content/church-history";
-import { cite, commonArguments, getCategory, getTopic, massNeighbors, massSections, resourcesFor, topics, topicsFor } from "@/content";
+import { cite, commonArguments, getCategory, getTopic, lifeGuidance, massNeighbors, massSections, resourcesFor, topics, topicsFor } from "@/content";
+import Link from "next/link";
 
 export const dynamicParams = false; // Unknown topics are a 404.
 
@@ -96,6 +97,17 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
   // "Go deeper": Advanced Catholic Studies lessons that already name this topic. Not on crisis-support pages, where
   // the page is meant to comfort and guide rather than to send someone into a course.
   const deeperLessons = topic.support === "crisis" ? [] : lessonsForTopic(topic.slug, 4, [topic.title, ...(topic.alsoKnownAs ?? [])]);
+  // Live (2026-12-18): circumstance pages (content/faith-and-life.ts lifeGuidance) offer prayer chosen for the topic,
+  // a short menu of the page's parts, and ways to continue in Today, a parish and related pages.
+  const guidance = lifeGuidance[topic.slug];
+  // Final refinement (2026-12-18): on these pages each labelled paragraph is shown under its label as a heading, and a
+  // paragraph of practical suggestions as a list; "Practical steps" in the page menu leads to the first one.
+  const practicalId = guidance ? paragraphs.map((p, i) => (isPractical(p) ? anchors[i] : undefined)).find(Boolean) : undefined;
+  const continueLinks = guidance && [
+    ...(guidance.next ?? []),
+    { href: "/today", label: "Today: the day's readings, saint and prayer" },
+    { href: "/find-a-parish", label: "Find a parish near you: Mass, the sacraments and a priest to talk with" },
+  ];
 
   return (
     <article className="mx-auto max-w-[44rem]">
@@ -122,7 +134,17 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
         <p className="text-[1.1875rem] leading-[1.65] text-ink sm:text-xl">
           <Segments segments={cite(topic.summary)} />
         </p>
-        {media.length > 0 && (
+        {guidance ? (
+          <nav aria-label="On this page" className="mt-3">
+            <ul className="flex flex-wrap gap-2">
+              {practicalId && <li><HashLink href={`#${practicalId}`} className={onPage}>Practical steps</HashLink></li>}
+              <li><HashLink href="#pray-about-this" className={onPage}>Pray about this</HashLink></li>
+              {media.length > 0 && <li><HashLink href="#watch" className={onPage}>Watch &amp; Learn ({media.length})</HashLink></li>}
+              {(scripture.length > 0 || catechism.length > 0) && <li><HashLink href="#teaching" className={onPage}>Scripture and teaching</HashLink></li>}
+              <li><HashLink href="#continue-growing" className={onPage}>Continue growing</HashLink></li>
+            </ul>
+          </nav>
+        ) : media.length > 0 && (
           <HashLink href="#watch" className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-card px-4 font-medium text-accent transition-colors hover:border-gold">
             <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="12" cy="12" r="9" />
@@ -345,9 +367,13 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
         </div>
       )}
 
+      {guidance && paragraphs.length > 0 && (
+        <h2 id="understanding" className="type-h2 mt-12 scroll-mt-6 text-ink">In the light of Christ</h2>
+      )}
+
       {explanation.open.length > 0 && (
         <section id="explanation" aria-label="Explanation" className="mt-8 scroll-mt-6 space-y-5 text-lg leading-[1.7] text-ink">
-          {explanation.open.map(({ text, id }, i) => (
+          {explanation.open.map(({ text, id }, i) => guidance ? <Headed key={i} text={text} id={id} /> : (
             <p key={i} id={id} className={id && "scroll-mt-6"}>
               <Segments segments={cite(text)} />
             </p>
@@ -365,7 +391,7 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
             </svg>
           </summary>
           <div className="space-y-5 border-t border-line px-5 pt-5 pb-6 text-lg leading-[1.7] text-ink sm:px-6">
-            {explanation.more.map(({ text, id }, i) => (
+            {explanation.more.map(({ text, id }, i) => guidance ? <Headed key={i} text={text} id={id} /> : (
               <p key={i} id={id} className={id && "scroll-mt-6"}>
                 <Segments segments={cite(text)} />
               </p>
@@ -375,6 +401,13 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
       )}
       {/* A link to a paragraph under "Learn more" opens it. */}
       {(explanation.more.some((p) => p.id) || topic.debate) && <OpenOnHash />}
+
+      {guidance && (
+        <section id="pray-about-this" aria-labelledby="pray-about-this-title" className="mt-12 scroll-mt-6">
+          <SectionTitle id="pray-about-this-title">Pray about this</SectionTitle>
+          <LinkRows links={guidance.pray} />
+        </section>
+      )}
 
       {topic.profile && <ProfilePeople profile={topic.profile} />}
       {topic.profile && <ProfileLessons profile={topic.profile} />}
@@ -528,6 +561,13 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
         </section>
       )}
 
+      {continueLinks && (
+        <section id="continue-growing" aria-labelledby="continue-growing-title" className="mt-12 scroll-mt-6">
+          <SectionTitle id="continue-growing-title">Continue growing</SectionTitle>
+          <LinkRows links={continueLinks} />
+        </section>
+      )}
+
       {related.length > 0 && (
         <section aria-labelledby="related" className="mt-12">
           <SectionTitle id="related">Related questions</SectionTitle>
@@ -535,5 +575,65 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
         </section>
       )}
     </article>
+  );
+}
+
+const onPage = "inline-flex min-h-11 items-center rounded-full border border-line bg-card px-4 font-medium text-accent transition-colors hover:border-gold";
+
+/** Live (2026-12-18): a short list of links as rows, for "Pray about this" and "Continue growing". */
+function LinkRows({ links }: { links: { href: string; label: string }[] }) {
+  return (
+    <ul className="divide-y divide-line border-y border-line">
+      {links.map((l) => (
+        <li key={l.href}>
+          <Link href={l.href} className="flex min-h-12 items-center gap-3 py-2 text-ink transition-colors hover:text-accent">
+            <span className="flex-1">{l.label}</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 shrink-0 text-gold-ink" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 6 6 6-6 6" /></svg>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// Final refinement (2026-12-18), circumstance pages only. A paragraph of practical suggestions: its label says so, and
+// its suggestions are separated by semicolons (never counting one inside a quotation).
+const PRACTICAL = /practical|suggestions|what helps|small steps|next steps/i;
+function suggestions(body: string): string[] {
+  const items: string[] = [];
+  let depth = 0, start = 0;
+  for (let i = 0; i < body.length; i++) {
+    const c = body[i];
+    if (c === "“") depth++;
+    else if (c === "”") depth = Math.max(0, depth - 1);
+    else if (c === ";" && depth === 0) { items.push(body.slice(start, i)); start = i + 1; }
+  }
+  items.push(body.slice(start));
+  return items.map((x) => x.trim().replace(/^and /, "")).map((x) => x.charAt(0).toUpperCase() + x.slice(1));
+}
+function isPractical(paragraph: string) {
+  const label = paragraphLabel(paragraph);
+  return Boolean(label && PRACTICAL.test(label) && suggestions(paragraph.slice(label.length + 2)).length >= 3);
+}
+
+/** A labelled paragraph under its label as a heading (the anchor moves to the heading); practical suggestions as a
+ *  list. The words are unchanged. An unlabelled paragraph stays a paragraph. */
+function Headed({ text, id }: { text: string; id?: string }) {
+  const label = paragraphLabel(text);
+  if (!label) return <p id={id} className={id && "scroll-mt-6"}><Segments segments={cite(text)} /></p>;
+  // The paragraph once ran on after "Label: "; under a heading its first letter is capitalised (the words are unchanged).
+  const rest = text.slice(label.length + 2);
+  const body = rest.charAt(0).toUpperCase() + rest.slice(1);
+  return (
+    <div>
+      <h3 id={id} className="scroll-mt-6 text-xl leading-snug font-semibold text-ink">{label}</h3>
+      {isPractical(text) ? (
+        <ul className="mt-2 list-disc space-y-2 pl-6 marker:text-gold-ink">
+          {suggestions(body).map((item, i) => <li key={i}><Segments segments={cite(item)} /></li>)}
+        </ul>
+      ) : (
+        <p className="mt-1.5"><Segments segments={cite(body)} /></p>
+      )}
+    </div>
   );
 }

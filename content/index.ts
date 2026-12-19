@@ -6,8 +6,9 @@ import { resources } from "./resources";
 import { commonArguments, commonQuestions, comparisonTopics, massOrder, objectionHref, topics } from "./topics";
 export { objectionHref };
 export type { CommonArgument } from "./topics";
+export type { LifeGroup, LifeGuidance, LifeLink, LifeSeason } from "./faith-and-life";
 import { traditions } from "./traditions";
-import { lifeGroups } from "./faith-and-life";
+import { lifeGroups, lifeGuidance, lifeSeasons } from "./faith-and-life";
 import { journeySlugs } from "./journey";
 import { foundationsSlugs, foundationsUnits, legacyStages } from "./learning";
 import { lessonSequence, studiesOrder, studiesParts, studiesSubjects } from "./studies";
@@ -17,7 +18,7 @@ import { resourceLabel, statusAbbreviation, type Tradition } from "./types";
 import { apologeticsSubjects, subjectHref } from "./apologetics";
 import { categoryDestination } from "./navigation";
 
-export { categories, collectionSlugs, commonArguments, commonQuestions, comparisonTopics, lifeGroups, pillars, resources, SAINTS_CATEGORY, saintCollections, topics, traditions };
+export { categories, collectionSlugs, commonArguments, commonQuestions, comparisonTopics, lifeGroups, lifeGuidance, lifeSeasons, pillars, resources, SAINTS_CATEGORY, saintCollections, topics, traditions };
 export type * from "./types";
 import { prayerCollections } from "./prayers";
 import { eraHref, overview as shOverview, publishedEras, SH_HREF } from "./salvation-history";
@@ -36,6 +37,7 @@ const traditionBySlug = new Map(traditions.map((t) => [t.slug, t]));
 
 export const getTopic = (slug: string) => topicBySlug.get(slug);
 export const getCategory = (slug: string) => categoryBySlug.get(slug);
+export const getLifeGroup = (id: string) => lifeGroups.find((g) => g.id === id);
 export const getTradition = (slug: string) => traditionBySlug.get(slug);
 
 export const topicsIn = (category: string) => topics.filter((t) => t.category === category);

@@ -6129,6 +6129,27 @@ const general: Resource[] = [
     url: "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_14091981_laborem-exercens.html",
     note: "The dignity of work and of the worker; work is “for man.”",
   },
+  // Live (2026-12-18): two letters of St. John Paul II, verified on vatican.va (title, date and address checked).
+  {
+    id: "jp2-letter-elderly",
+    type: "document",
+    title: "Letter to the Elderly",
+    source: "Pope John Paul II",
+    year: 1999,
+    url: "https://www.vatican.va/content/john-paul-ii/en/letters/1999/documents/hf_jp-ii_let_01101999_elderly.html",
+    verified: "2026-12-18",
+    note: "Written as an older man himself, on the gifts, trials and hope of later life.",
+  },
+  {
+    id: "jp2-letter-families",
+    type: "document",
+    title: "Letter to Families (Gratissimam Sane)",
+    source: "Pope John Paul II",
+    year: 1994,
+    url: "https://www.vatican.va/content/john-paul-ii/en/letters/1994/documents/hf_jp-ii_let_02021994_families.html",
+    verified: "2026-12-18",
+    note: "On marriage, the gift of children and the family as a communion of persons.",
+  },
   {
     id: "centesimus-annus",
     type: "document",

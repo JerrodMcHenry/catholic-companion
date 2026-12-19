@@ -194,6 +194,16 @@ export const artPlacement = {
     "divine-mercy": "crucifixion",
     eucharist: "institution",
   },
+  // Live (2026-12-18): one work for each way into Live. The wedding at Cana for life's blessings; St Joseph, the working
+  // father of the Holy Family, for growth through everyday life; Christ the Consoler for hope in hard seasons; the
+  // Sermon on the Mount, Christ teaching the way of life, for living the faith. Shown beside the section, never on a
+  // crisis-support page.
+  live: {
+    blessings: "cana",
+    growth: "saint-joseph",
+    hope: "home-christ",
+    living: "proclamation",
+  },
   journey: {
     eucharist: "institution",
     mary: "annunciation",

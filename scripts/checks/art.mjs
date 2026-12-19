@@ -143,6 +143,8 @@ const places = {
   learn: ["foundations", "bible-explorer", "church-explorer", ...["encounter", "jesus", "scripture", "church", "beliefs", "live", "deepen"].map((s) => `step-${s}`)],
   // Pray (2026-12-18): prayer collections, never the crisis-adjacent Seasons of Life.
   prayer: prayerCollections.map((c) => c.slug).filter((s) => s !== "seasons-of-life"),
+  // Live (2026-12-18): the four ways into Live.
+  live: ["blessings", "growth", "hope", "living"],
 };
 const used = new Set();
 for (const [kind, map] of Object.entries(artPlacement)) {
