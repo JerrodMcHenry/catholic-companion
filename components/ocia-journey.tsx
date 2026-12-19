@@ -138,10 +138,11 @@ export function OciaJourney({
         <Hint className="px-2">
           Select a milestone to see what happens in it.
         </Hint>
+        {/* Without JavaScript every milestone shows: the [hidden] rule sits in Tailwind's base layer, because an !important rule there outranks an unlayered one and the preflight's `[hidden]{display:none!important}` would otherwise win (see components/chooser.tsx). */}
         <noscript>
           <style>
             {
-              "[data-ocia-periods]{display:block!important}[data-ocia-periods] [hidden]{display:block!important}"
+              "[data-ocia-periods]{display:block!important}@layer base{[data-ocia-periods] [hidden]{display:block!important}}"
             }
           </style>
         </noscript>

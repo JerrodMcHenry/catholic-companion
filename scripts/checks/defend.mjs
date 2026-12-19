@@ -100,7 +100,8 @@ for (const s of evidenceStrands) ok(defend.includes(s.title) && s.limit.length >
 for (const href of ["/learn/bible/connections", "/learn/church-explorer", "/apologetics/beliefs-through-history", "/topic/who-are-the-church-fathers", "/topic/apostolic-succession", "/learn/scripture/how-we-got-the-bible", "/learn/faith-journeys"])
   ok(defend.includes(`href="${href}`), `/apologetics: Explore the Evidence links ${href}`);
 ok((defend.match(/role="tab"/g) ?? []).length >= 9, "/apologetics: the pathway, traditions and verses are selectable");
-ok((defend.match(/<noscript>/g) ?? []).length >= 1, "/apologetics: everything shows without JavaScript");
+// Static checks only: the fallback rule is present and layered so it can win (rendered visibility needs a browser).
+ok(defend.includes("@layer base{[data-experience][hidden]{display:block!important}}"), "/apologetics: the no-JavaScript rule for the experiences is in the base layer");
 for (const t of C.debateTopics) ok(/aria-label="Parts of the case"/.test(page(`/topic/${t.slug}`)) && page(`/topic/${t.slug}`).includes("The Catholic claim:"), `/topic/${t.slug}: the case map states the claim and its parts`);
 
 // 3. Every link to an objection anywhere in the build names an objection that exists on that page.

@@ -101,8 +101,9 @@ export function DefendExperiences({
 
   return (
     <>
+      {/* Without JavaScript every experience shows: the [hidden] rule sits in Tailwind's base layer, because an !important rule there outranks an unlayered one and the preflight's `[hidden]{display:none!important}` would otherwise win (see components/chooser.tsx). */}
       <noscript>
-        <style>{"[data-experience][hidden]{display:block!important}"}</style>
+        <style>{"@layer base{[data-experience][hidden]{display:block!important}}"}</style>
       </noscript>
       <nav
         ref={nav}

@@ -276,6 +276,10 @@ ok(
 
 // 5. The built page.
 if (built) {
+  // Static checks only: the five milestone panels are in the HTML and the no-JavaScript rule is layered so it can win
+  // over the preflight's [hidden] rule (rendered visibility needs a browser).
+  ok((st.match(/id="period-[a-z-]+-panel"/g) ?? []).length === 5, "/start: all five milestone panels are in the static HTML");
+  ok(st.includes("@layer base{[data-ocia-periods] [hidden]{display:block!important}}"), "/start: the no-JavaScript rule for the milestones is in the base layer");
   for (const id of [
     "your-journey",
     "understanding",
