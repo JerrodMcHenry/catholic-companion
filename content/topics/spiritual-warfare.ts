@@ -1,4 +1,6 @@
 // Live the Faith › Spiritual Warfare.
+// Spiritual Warfare Phase 1 (2026-12-18): two paragraphs shown open on each page (core: 2); two paragraphs labelled so
+// they get a heading and an anchor ("Saint Michael and true devotion"; "Demons and our thoughts (a theological opinion)").
 
 import type { Topic } from "../types";
 import { bible, ccc } from "./refs";
@@ -10,6 +12,7 @@ export const spiritualWarfare: Topic[] = [
     question: "What is spiritual warfare?",
     alsoKnownAs: ["Spiritual combat", "The world, the flesh, and the devil", "The armor of God"],
     category: "spiritual-warfare",
+    core: 2,
     keywords: ["spiritual warfare", "spiritual battle", "spiritual combat", "armor of God", "Ephesians 6", "world flesh and devil", "Christ's victory", "should Catholics be afraid of demons", "fear of demons", "spiritual protection", "protect my spiritual life"],
     summary:
       "Spiritual warfare is the Christian name for the struggle every believer faces in following Christ: against sin within us, against the pull of a world that forgets God, and against the devil, who tempts. It begins with good news: Jesus Christ has already conquered sin, death, and the devil. Christians are called to vigilance, not fear, and they fight mainly through faith, prayer, the sacraments, and growing in virtue, so that they grow in holiness and in communion with God.",
@@ -48,6 +51,7 @@ export const spiritualWarfare: Topic[] = [
     question: "What are angels?",
     alsoKnownAs: ["Guardian angels", "Archangels", "St. Michael the Archangel"],
     category: "spiritual-warfare",
+    core: 2,
     keywords: ["angels", "do angels exist", "guardian angel", "do I have a guardian angel", "archangels", "Michael", "Gabriel", "Raphael", "St. Michael", "St. Michael prayer", "choirs of angels", "angelic hierarchy", "seraphim", "cherubim"],
     summary:
       "Angels are real spiritual beings created by God: personal, intelligent, and free, without bodies. They worship God and serve his plan of salvation as his messengers. The Church teaches that each person is surrounded by their care, and it honors especially the archangels Michael, Gabriel, and Raphael, the only angels Scripture names. Devotion to the angels is good when it leads us to God rather than replacing trust in him.",
@@ -56,7 +60,7 @@ export const spiritualWarfare: Topic[] = [
       "In Scripture: angels appear throughout salvation history: they guard Eden, stay Abraham's hand, and announce Christ's birth (CCC 332). The archangel Raphael reveals himself to Tobit as one of the seven angels who stand before the glory of the Lord (Tobit 12:15); Gabriel brings the Annunciation (Luke 1:26); Michael is named in Daniel (Daniel 10:13; 12:1) and fights the dragon in Revelation (Revelation 12:7). The Letter to the Hebrews describes angels as spirits who serve God, sent to help those who will inherit salvation (Hebrews 1:14).",
       "Guardian angels: Jesus warns against despising little ones, because their angels in heaven always see the face of his Father (Matthew 18:10). The Catechism teaches, “From infancy to death human life is surrounded by their watchful care and intercession” (CCC 336). That each person has a guardian angel is the common teaching of the Church's tradition; St. Thomas Aquinas wrote, “Each man has an angel guardian appointed to him” (Summa Theologiae I, q. 113, a. 2). The Church celebrates the Guardian Angels on October 2 and the archangels Michael, Gabriel, and Raphael on September 29 (Directory on Popular Piety, 215).",
       "Hierarchies of angels: Scripture mentions seraphim, cherubim, thrones, dominions, principalities, and powers (Isaiah 6:2; Colossians 1:16). Arranging them in nine “choirs” comes from later theological tradition (Pseudo-Dionysius, followed by St. Thomas Aquinas); it is a traditional explanation, not defined doctrine.",
-      "St. Michael and true devotion: Pope Leo XIII composed a prayer to St. Michael, and in 2018 Pope Francis asked the faithful to pray it, with the Rosary, to ask St. Michael to protect us and help us in the fight against evil (Holy See Press Office, September 29, 2018; the prayer's text is linked below). The Church calls devotion to the angels legitimate and good, but warns against blaming every setback on the Devil and crediting every success to the guardian angels, and discourages giving the angels names other than those found in Scripture: Gabriel, Raphael, and Michael (Directory on Popular Piety, 217).",
+      "Saint Michael and true devotion: Pope Leo XIII composed a prayer to St. Michael, and in 2018 Pope Francis asked the faithful to pray it, with the Rosary, to ask St. Michael to protect us and help us in the fight against evil (Holy See Press Office, September 29, 2018; the prayer's text is linked below). The Church calls devotion to the angels legitimate and good, but warns against blaming every setback on the Devil and crediting every success to the guardian angels, and discourages giving the angels names other than those found in Scripture: Gabriel, Raphael, and Michael (Directory on Popular Piety, 217).",
     ],
     teaching: {
       catechism: [
@@ -80,6 +84,7 @@ export const spiritualWarfare: Topic[] = [
     question: "Is Satan real?",
     alsoKnownAs: ["The devil", "Fallen angels", "Demons", "Lucifer"],
     category: "spiritual-warfare",
+    core: 2,
     keywords: ["Satan", "devil", "is the devil real", "is Satan real", "demons", "fallen angels", "Lucifer", "can demons read my thoughts", "are demons powerful", "Satan God's equal", "evil one", "should I be afraid of the devil"],
     summary:
       "Yes. The Church teaches that Satan and the demons are real: angels created good by God who freely and irrevocably rejected him. They are creatures, not rival gods; their power is real but limited, and permitted by God, who remains sovereign. Christ has already defeated them. Christians take the devil seriously but do not fear him, because they belong to Christ.",
@@ -87,7 +92,7 @@ export const spiritualWarfare: Topic[] = [
       "Created good, fallen by choice: Scripture and Tradition see behind the temptation of our first parents “a fallen angel, called ‘Satan’ or the ‘devil’” (CCC 391). “The devil and the other demons were indeed created naturally good by God, but they became evil by their own doing” (Fourth Lateran Council, quoted in CCC 391). Their fall “consists in the free choice of these created spirits, who radically and irrevocably rejected God and his reign” (CCC 392). Scripture does not give a detailed history of that rebellion, and speculative accounts should not be treated as revealed.",
       "Not God's equal: “The power of Satan is, nonetheless, not infinite. He is only a creature, powerful from the fact that he is pure spirit, but still a creature. He cannot prevent the building up of God's reign” (CCC 395). In Job, Satan can act only within limits God sets (Job 1:12; 2:6). Christianity is not dualism, a contest between two equal powers; there is one God, and everything else, including the devil, is his creature.",
       "What Scripture reveals: Jesus calls the devil a murderer from the beginning, a liar, and the father of lies (John 8:44). He “would even try to divert Jesus from the mission received from his Father” (CCC 394). Peter warns that he prowls about like a roaring lion, and urges believers to resist him, firm in their faith (1 Peter 5:8–9). The devil's main work is temptation and deception, drawing people away from God (CCC 394).",
-      "Can demons read my thoughts? The Church has not defined this. St. Thomas Aquinas taught that spirits can guess our thoughts from outward signs, but that thoughts “as they are in the mind,” and the choices of the will, can be known by “God alone” (Summa Theologiae I, q. 57, a. 4). This is a theological opinion, widely held, not a dogma.",
+      "Demons and our thoughts (a theological opinion): Can demons read my thoughts? The Church has not defined this. St. Thomas Aquinas taught that spirits can guess our thoughts from outward signs, but that thoughts “as they are in the mind,” and the choices of the will, can be known by “God alone” (Summa Theologiae I, q. 57, a. 4). This is a theological opinion, widely held, not a dogma.",
       "Christ's victory and our confidence: “The reason the Son of God appeared was to destroy the works of the devil” (CCC 394; 1 John 3:8). When the disciples rejoiced that demons were subject to them, Jesus redirected their joy: they should rejoice not over power over spirits but because their names are written in heaven (Luke 10:20). The Christian focus is not the devil but Christ. John reminds believers that the One who lives in them is stronger than the one at work in the world (1 John 4:4).",
       "Not every sin comes from the devil: St. Thomas Aquinas taught that the devil is in one sense a cause of all our sins, because he tempted our first parents and their sin left a proneness to sin in the human race; but that “all sins are not committed at the devil's instigation, but some are due to the free-will and the corruption of the flesh.” Citing Origen, he noted that even if there were no devil, people would still have desires for food, love, and other pleasures that can become disordered unless they are governed by reason (Summa Theologiae I, q. 114, a. 3).",
       "A healthy perspective: not every misfortune, illness, or bad thought comes from the devil, and fascination with demons is itself a spiritual danger. The Church warns against blaming every setback on the Devil (Directory on Popular Piety, 217). The ordinary means of resisting evil are faith, prayer, the sacraments, and a life of virtue.",
@@ -116,6 +121,7 @@ export const spiritualWarfare: Topic[] = [
     question: "Is being tempted a sin?",
     alsoKnownAs: ["Resisting temptation", "Unwanted thoughts", "Occasions of sin"],
     category: "spiritual-warfare",
+    core: 2,
     keywords: ["temptation", "is temptation a sin", "resisting temptation", "how to resist temptation", "unwanted thoughts", "intrusive thoughts", "bad thoughts", "impure thoughts", "occasion of sin", "near occasion of sin", "consent", "habits", "why do I keep sinning", "same sin", "passions", "emotions sinful", "intellect and will", "self-control", "scrupulosity"],
     summary:
       "No. Being tempted is not a sin; Jesus himself was tempted. Sin begins only when we freely consent to what we know is wrong. Thoughts and feelings that come to us unbidden, including unwanted or intrusive thoughts, are not sins in themselves. Temptation is resisted best by prayer, by avoiding situations we know lead us into sin, and by building good habits, with God's grace.",
@@ -163,6 +169,7 @@ export const spiritualWarfare: Topic[] = [
     question: "What are the seven deadly sins?",
     alsoKnownAs: ["Capital sins", "Capital vices", "Seven deadly sins"],
     category: "spiritual-warfare",
+    core: 2,
     keywords: ["seven deadly sins", "capital sins", "capital vices", "pride", "greed", "avarice", "lust", "envy", "gluttony", "wrath", "anger", "sloth", "acedia", "how to overcome pride", "how to resist lust", "how to overcome anger", "pornography", "envy and comparison", "laziness", "resentment", "unforgiveness", "how to forgive", "porn", "stop watching porn", "pornography addiction", "can't forgive", "forgive someone who hurt me", "holding a grudge"],
     summary:
       "The seven deadly sins, also called the capital sins, are pride, greed, lust, envy, gluttony, anger, and sloth. They are called “capital” (from the Latin for “head”) because they are the sources of many other sins. Each is a disordered pattern of desire that can be healed by grace and by practicing an opposing virtue. Having one of these tendencies is not the same as committing a mortal sin.",
@@ -207,6 +214,7 @@ export const spiritualWarfare: Topic[] = [
     question: "What is spiritual discernment?",
     alsoKnownAs: ["Discernment of spirits", "Consolation and desolation", "Ignatian discernment"],
     category: "spiritual-warfare",
+    core: 2,
     keywords: ["discernment", "spiritual discernment", "discernment of spirits", "consolation", "desolation", "Ignatian", "how do I know God's will", "is this thought from God", "spiritual direction", "spiritual director", "decision making"],
     summary:
       "Spiritual discernment is learning to notice how God is leading us, and what leads us away from him, in our thoughts, desires, and choices. It relies on prayer, the teaching of Scripture and the Church, honest reflection, and wise counsel. It is not about decoding signs, feelings, or coincidences, and it never requires diagnosing spiritual attacks.",
@@ -242,6 +250,7 @@ export const spiritualWarfare: Topic[] = [
     question: "What are sacramentals?",
     alsoKnownAs: ["Holy water", "Blessed medals", "Scapular", "Blessings"],
     category: "spiritual-warfare",
+    core: 2,
     keywords: ["sacramentals", "holy water", "crucifix", "medals", "blessed medal", "Miraculous Medal", "St. Benedict Medal", "Benedict medal", "Brown Scapular", "scapular", "blessings", "blessed objects", "are sacramentals magic", "superstition", "spiritual protection", "St. Michael prayer"],
     summary:
       "Sacramentals are sacred signs, such as blessings, holy water, crucifixes, medals, and the scapular, that the Church provides to help us pray and to dispose us to receive God's grace. Unlike the seven sacraments, they do not give grace by themselves; they work through the Church's prayer and our own faith. They are reminders and aids, never magic charms or guarantees against harm.",
@@ -275,6 +284,7 @@ export const spiritualWarfare: Topic[] = [
     question: "How do I build a daily spiritual life?",
     alsoKnownAs: ["Rule of life", "Morning offering", "Examination of conscience"],
     category: "spiritual-warfare",
+    core: 2,
     keywords: ["daily prayer", "daily spiritual life", "prayer routine", "rule of life", "morning offering", "morning prayer", "evening prayer", "examen", "examination of conscience", "how to grow closer to God", "spiritual discipline", "grow in holiness", "spiritual direction", "what are Catholics required to do"],
     summary:
       "A daily spiritual life does not have to be long or complicated. A few minutes of prayer in the morning, remembering God during the day, and a short examination of conscience at night, together with Sunday Mass and regular Confession for Catholics, can sustain a lifetime of growth. God's love does not depend on completing a routine; these practices are simply ways of staying close to him.",
@@ -313,6 +323,7 @@ export const spiritualWarfare: Topic[] = [
     question: "Why does the Church warn against occult practices?",
     alsoKnownAs: ["Divination", "Ouija boards", "Astrology", "Tarot"],
     category: "spiritual-warfare",
+    core: 2,
     keywords: ["occult", "occult practices", "divination", "astrology", "horoscopes", "tarot", "tarot cards", "Ouija board", "seances", "mediums", "psychics", "spiritism", "witchcraft", "magic", "talking to the dead", "fortune telling", "palm reading", "superstition", "I used a Ouija board", "past involvement in the occult"],
     summary:
       "The Church teaches that practices such as divination, astrology, tarot used for fortune-telling, mediums, Ouija boards, and magic conflict with trust in God. They seek hidden knowledge or power apart from him. If you have taken part in them, you are not beyond God's mercy: stop, bring it to Confession, and talk to a priest if you are troubled. Past involvement does not mean you are under demonic control.",
@@ -345,6 +356,7 @@ export const spiritualWarfare: Topic[] = [
     question: "What is exorcism?",
     alsoKnownAs: ["Deliverance prayer", "Possession", "Prayer for protection"],
     category: "spiritual-warfare",
+    core: 2,
     keywords: ["exorcism", "exorcist", "deliverance", "deliverance prayer", "possession", "demonic possession", "oppression", "obsession", "infestation", "demonic oppression", "am I possessed", "frightening experience", "sleep paralysis", "nightmares", "when to talk to a priest", "prayer for protection"],
     summary:
       "Exorcism is the Church's public, authoritative prayer, in the name of Jesus Christ, that a person or thing be protected from the power of the Evil One. A solemn (major) exorcism may be performed only by a priest with his bishop's express permission, after careful evaluation, including medical evaluation. Ordinary prayer for protection, such as the Our Father, is for everyone. If you are frightened by an experience, talk to a parish priest, and, where appropriate, a doctor; these forms of help work together.",

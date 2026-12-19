@@ -454,6 +454,7 @@ export const morality: Topic[] = [
     question: "What are the virtues?",
     alsoKnownAs: ["Theological virtues", "Cardinal virtues", "Holiness"],
     category: "morality",
+    core: 2, // Spiritual Warfare Phase 1 (2026-12-18): the first two paragraphs shown open.
     keywords: ["virtue", "virtues", "faith hope and charity", "faith hope and love", "cardinal virtues", "prudence", "justice", "fortitude", "courage", "temperance", "self-control", "holiness", "become a better person", "good habits", "character", "spiritual growth", "fruits of the Spirit", "works of mercy", "corporal works of mercy", "spiritual works of mercy", "feed the hungry", "visit the sick"],
     summary:
       "A virtue is a firm habit of doing good. Catholics speak of three theological virtues, faith, hope, and charity, which are God's gifts uniting us to him, and four cardinal virtues, prudence, justice, fortitude, and temperance, in which we grow by practice, strengthened by grace. Holiness is not a matter of rare heroics but of growing, day by day, in love for God and neighbor.",

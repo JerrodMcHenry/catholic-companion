@@ -102,7 +102,11 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
   const guidance = lifeGuidance[topic.slug];
   // Final refinement (2026-12-18): on these pages each labelled paragraph is shown under its label as a heading, and a
   // paragraph of practical suggestions as a list; "Practical steps" in the page menu leads to the first one.
-  const practicalId = guidance ? paragraphs.map((p, i) => (isPractical(p) ? anchors[i] : undefined)).find(Boolean) : undefined;
+  // Spiritual Warfare Phase 1 (2026-12-18): its topic pages are read the same way (headings, practical lists, the page
+  // menu), and the menu also leads to the page's pastoral safeguard, so it is never only under "Learn more".
+  const headed = Boolean(guidance) || topic.category === "spiritual-warfare";
+  const safeguard = headed ? paragraphs.map((p, i) => ({ label: paragraphLabel(p), id: anchors[i] })).find((x) => x.label && SAFEGUARDS.includes(x.label)) : undefined;
+  const practicalId = headed ? paragraphs.map((p, i) => (isPractical(p) ? anchors[i] : undefined)).find(Boolean) : undefined;
   const continueLinks = guidance && [
     ...(guidance.next ?? []),
     { href: "/today", label: "Today: the day's readings, saint and prayer" },
@@ -134,14 +138,15 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
         <p className="text-[1.1875rem] leading-[1.65] text-ink sm:text-xl">
           <Segments segments={cite(topic.summary)} />
         </p>
-        {guidance ? (
+        {headed ? (
           <nav aria-label="On this page" className="mt-3">
             <ul className="flex flex-wrap gap-2">
               {practicalId && <li><HashLink href={`#${practicalId}`} className={onPage}>Practical steps</HashLink></li>}
-              <li><HashLink href="#pray-about-this" className={onPage}>Pray about this</HashLink></li>
+              {safeguard?.id && <li><HashLink href={`#${safeguard.id}`} className={onPage}>{safeguard.label}</HashLink></li>}
+              {guidance && <li><HashLink href="#pray-about-this" className={onPage}>Pray about this</HashLink></li>}
               {media.length > 0 && <li><HashLink href="#watch" className={onPage}>Watch &amp; Learn ({media.length})</HashLink></li>}
               {(scripture.length > 0 || catechism.length > 0) && <li><HashLink href="#teaching" className={onPage}>Scripture and teaching</HashLink></li>}
-              <li><HashLink href="#continue-growing" className={onPage}>Continue growing</HashLink></li>
+              {guidance && <li><HashLink href="#continue-growing" className={onPage}>Continue growing</HashLink></li>}
             </ul>
           </nav>
         ) : media.length > 0 && (
@@ -367,13 +372,13 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
         </div>
       )}
 
-      {guidance && paragraphs.length > 0 && (
+      {headed && paragraphs.length > 0 && (
         <h2 id="understanding" className="type-h2 mt-12 scroll-mt-6 text-ink">In the light of Christ</h2>
       )}
 
       {explanation.open.length > 0 && (
         <section id="explanation" aria-label="Explanation" className="mt-8 scroll-mt-6 space-y-5 text-lg leading-[1.7] text-ink">
-          {explanation.open.map(({ text, id }, i) => guidance ? <Headed key={i} text={text} id={id} /> : (
+          {explanation.open.map(({ text, id }, i) => headed ? <Headed key={i} text={text} id={id} /> : (
             <p key={i} id={id} className={id && "scroll-mt-6"}>
               <Segments segments={cite(text)} />
             </p>
@@ -391,7 +396,7 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
             </svg>
           </summary>
           <div className="space-y-5 border-t border-line px-5 pt-5 pb-6 text-lg leading-[1.7] text-ink sm:px-6">
-            {explanation.more.map(({ text, id }, i) => guidance ? <Headed key={i} text={text} id={id} /> : (
+            {explanation.more.map(({ text, id }, i) => headed ? <Headed key={i} text={text} id={id} /> : (
               <p key={i} id={id} className={id && "scroll-mt-6"}>
                 <Segments segments={cite(text)} />
               </p>
@@ -596,7 +601,20 @@ function LinkRows({ links }: { links: { href: string; label: string }[] }) {
   );
 }
 
-// Final refinement (2026-12-18), circumstance pages only. A paragraph of practical suggestions: its label says so, and
+// Spiritual Warfare Phase 1 (2026-12-18): the paragraphs that hold a page's main pastoral safeguard, by their existing
+// labels. "On this page" links to the first one on the page.
+const SAFEGUARDS = [
+  "Vigilance, not fear", // spiritual-warfare
+  "A healthy perspective", // satan-and-demons
+  "Unwanted and intrusive thoughts", // temptation
+  "Vice is not the same as mortal sin", // capital-sins
+  "What discernment is not", // discernment
+  "Avoiding superstition", // sacramentals
+  "If you have taken part", // occult-practices
+  "Illness is a different matter", // exorcism-and-deliverance
+];
+
+// Final refinement (2026-12-18), circumstance pages (and, since Phase 1, Spiritual Warfare pages). A paragraph of practical suggestions: its label says so, and
 // its suggestions are separated by semicolons (never counting one inside a quotation).
 const PRACTICAL = /practical|suggestions|what helps|small steps|next steps/i;
 function suggestions(body: string): string[] {
