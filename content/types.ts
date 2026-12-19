@@ -174,6 +174,33 @@ export type Topic = {
   debate?: Debate; // Apologetics topics only.
   support?: "crisis"; // Shows always-visible crisis guidance under the short answer (topics where people in pain often land).
   profile?: Profile; // Saint and martyr profiles only (Mary, Saints & Martyrs). See docs/saints-and-martyrs-plan.md.
+  atMass?: AtMass; // The 41 parts of the Mass only: the moment at a glance, for the guided Order on /mass (content/topics/mass-moments.ts).
+};
+
+/**
+ * One moment of the Mass at a glance (The Holy Mass, Phase 2, 2026-12-19). Our own descriptive wording, never the
+ * official texts: a response is described ("a spoken response"), not quoted (review item 10.1). The 41 moments are
+ * an educational framework, not a transcription of every celebration; the notes carry the legitimate variations.
+ */
+export type AtMass = {
+  /** practice: before or after Mass, outside the Order of Mass; rite: a part of the Order of Mass; prayer: the
+   *  Eucharistic Prayer as a whole; element: an element within the Eucharistic Prayer (GIRM 78–79). */
+  kind: "practice" | "rite" | "prayer" | "element";
+  /** every: at every Mass; conditional: only on some days; optional: may be used; custom: a custom, not a rubric. */
+  occurs: "every" | "conditional" | "optional" | "custom";
+  occursNote?: string; // When, and the variable forms: "Sundays and solemnities (GIRM 68)".
+  posture: string; // As shown: "Stand", "Kneel (U.S.)", "No particular posture".
+  /** prescribed: by the GIRM with its U.S. adaptations (GIRM 43); custom: customary, not prescribed; gesture: a
+   *  gesture rather than a posture; none: no particular posture. */
+  postureBasis: "prescribed" | "custom" | "gesture" | "none";
+  postureNote?: string; // Qualifications and accommodations.
+  happening: string; // What is happening, in a sentence.
+  minister?: string; // What the priest or another minister does.
+  people: string; // What the congregation does.
+  response: "spoken" | "sung-or-recited" | "listen" | "silent" | "none" | "varies";
+  responseNote?: string;
+  why: string; // Why the moment matters, in a sentence or two.
+  sources: string[]; // What the wording rests on: GIRM paragraphs (USCCB edition) and the Catechism.
 };
 
 // The Church's titles on the way to canonization, in order. Only a verified title is ever shown.

@@ -4,6 +4,7 @@
 import { categories, pillars } from "./categories";
 import { resources } from "./resources";
 import { commonArguments, commonQuestions, comparisonTopics, massOrder, objectionHref, topics } from "./topics";
+import { massGuideGroups } from "./topics/mass-moments";
 export { objectionHref };
 export type { CommonArgument } from "./topics";
 export type { LifeGroup, LifeGuidance, LifeLink, LifeSeason } from "./faith-and-life";
@@ -50,6 +51,15 @@ export function massNeighbors(slug: string) {
   const i = massSteps.findIndex((t) => t.slug === slug);
   return i < 0 ? undefined : { previous: massSteps[i - 1], next: massSteps[i + 1] };
 }
+
+// The guided Order on /mass (Phase 2, 2026-12-19): the same parts in the same order, grouped as the Order of Mass is.
+export const massGuide = massGuideGroups.map((g) => ({
+  ...g,
+  parts: g.parts.map((p) => ({
+    ...p,
+    topics: massSections.find((s) => s.section === p.section)!.topics.filter((t) => !p.kinds || p.kinds.includes(t.atMass!.kind)),
+  })),
+}));
 
 // A tradition has its own page once it has an overview.
 export const hasPage = (t: Tradition) => Boolean(t.overview);
@@ -283,6 +293,10 @@ checkTopics("comparison list", comparisonTopics);
 const massSlugs = massOrder.flatMap((s) => s.slugs);
 check(new Set(massSlugs).size === massSlugs.length, "a Mass part appears twice in massOrder");
 for (const slug of massSlugs) check(topicBySlug.get(slug)?.category === "mass", `massOrder has bad Mass topic "${slug}"`);
+for (const slug of massSlugs) check(Boolean(topicBySlug.get(slug)?.atMass), `Mass part "${slug}" has no atMass entry`);
+check(topics.filter((t) => t.atMass).length === massSlugs.length, "an atMass entry belongs to a topic that is not a Mass part");
+const guideSlugs = massGuide.flatMap((g) => g.parts.flatMap((p) => p.topics.map((t) => t.slug)));
+check(guideSlugs.join() === massSlugs.join(), "the guided Order on /mass does not hold every Mass part once, in order");
 
 // Mary, Saints & Martyrs: every collection leads somewhere real, every topic in the category (including the
 // original Marian topics) is in at least one collection, and every profile carries a verified title.

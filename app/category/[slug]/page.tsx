@@ -5,15 +5,16 @@ import { ArtHeader, SectionArtHeader } from "@/components/artwork";
 import { SearchHandoffForm } from "@/components/search-handoff-form";
 import { Segments } from "@/components/segments";
 import { artFor } from "@/content/art";
-import { BackLink, CardLink, PdfGuide, SectionTitle, TopicList } from "@/components/cards";
-import { categories, cite, getCategory, getTopic, MASS_RESPONSES_GUIDE, massSections, resourcesFor, SAINTS_CATEGORY, saintCollections, topicsFor, topicsIn, type Category } from "@/content";
+import { BackLink, CardLink, SectionTitle, TopicList } from "@/components/cards";
+import { categories, cite, getCategory, getTopic, SAINTS_CATEGORY, saintCollections, topicsFor, topicsIn, type Category } from "@/content";
 import { categoryDestination, destinationPage } from "@/content/navigation";
 
 export const dynamicParams = false; // Unknown categories are a 404.
 
 // Common Questions (internally "apologetics") has its own page at /apologetics instead.
 export function generateStaticParams() {
-  return categories.filter((c) => c.pillar !== "apologetics").map((c) => ({ slug: c.slug }));
+  // The Mass has its own page, /mass; /category/mass is its alias, in app/category/mass (2026-12-19).
+  return categories.filter((c) => c.pillar !== "apologetics" && c.slug !== "mass").map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/category/[slug]">): Promise<Metadata> {
@@ -300,10 +301,8 @@ function SaintsPage({ category }: { category: Category }) {
 export default async function CategoryPage({ params }: PageProps<"/category/[slug]">) {
   const category = getCategory((await params).slug);
   if (!category) notFound();
-  // The Mass lists its main questions here; its 41 parts are followed in order from the step-by-step guide.
-  const massParts = new Set(massSections.flatMap((s) => s.topics.map((t) => t.slug)));
-  const isMass = category.slug === "mass";
-  const topics = topicsIn(category.slug).filter((t) => !isMass || !massParts.has(t.slug));
+  // The Mass is The Holy Mass (/mass, 2026-12-19); its former block here moved there with its links.
+  const topics = topicsIn(category.slug);
   if (category.slug === "spiritual-warfare") return <SpiritualWarfarePage />;
   if (category.slug === SAINTS_CATEGORY) return <SaintsPage category={category} />;
 
@@ -316,20 +315,6 @@ export default async function CategoryPage({ params }: PageProps<"/category/[slu
       </ArtHeader>
 
       <div className="mt-8">
-        {isMass && (
-          <div className="mb-6">
-            <CardLink
-              href="/topic/what-happens-at-mass"
-              eyebrow="Step by step"
-              title="Follow the Mass from beginning to end"
-              description="Every part of the Mass in order: what happens, what to say and do, and what it means."
-            />
-            <div className="mt-3">
-              <PdfGuide resource={resourcesFor([MASS_RESPONSES_GUIDE])[0]} />
-            </div>
-            <OciaNote href="/start#mass-and-sacraments">Preparing to become Catholic? See the Mass and the sacraments, step by step, in the OCIA Companion.</OciaNote>
-          </div>
-        )}
         {category.slug === "sacraments" && (
           <div className="mb-6">
             <OciaNote href="/start#mass-and-sacraments">Preparing for Baptism, Confirmation or your First Communion? See which sacraments you will receive, and how to prepare, in the OCIA Companion.</OciaNote>

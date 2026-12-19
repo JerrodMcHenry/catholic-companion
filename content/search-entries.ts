@@ -751,6 +751,7 @@ export function searchEntries(): SearchEntry[] {
       : p.id === "spiritual-warfare" ? "/category/spiritual-warfare"
       : p.id === "becoming" ? "/start"
       : p.id === "live" ? "/live"
+      : p.id === "mass" ? "/mass"
       : "/learn";
     entries.push({
       kind: "category",
@@ -767,15 +768,24 @@ export function searchEntries(): SearchEntry[] {
   }
 
   // Empty categories are left out until they have topics.
+  // The Mass category is The Holy Mass (/mass, 2026-12-19), a destination of its own; it is found by the names people
+  // give it and its guide.
   for (const c of categories.filter((c) => c.pillar !== "apologetics" && topicsIn(c.slug).length > 0)) {
+    const mass = c.slug === "mass";
     entries.push({
       kind: "category",
-      title: c.title,
-      href: `/category/${c.slug}`,
-      label: "Category",
-      description: c.description,
+      title: mass ? "The Holy Mass" : c.title,
+      href: mass ? "/mass" : `/category/${c.slug}`,
+      label: mass ? "Section" : "Category",
+      description: mass ? "Understand the Mass, prepare your heart, and participate more fully in the sacred liturgy." : c.description,
       fields: [
-        [c.title, WEIGHT.title],
+        [mass ? "The Holy Mass" : c.title, WEIGHT.title],
+        ...(mass
+          ? ["Mass", "Holy Mass", "Catholic Mass", "Order of Mass", "Order of the Mass", "Follow the Mass", "Mass guide", "guide to the Mass", "parts of the Mass"]
+              .map((a): [string, number] => [a, WEIGHT.alias])
+              // Below the pages that answer these exactly, so each stays first and The Holy Mass follows it.
+              .concat([["First time at Mass; Mass responses; Mass postures; what to say and do at Mass", WEIGHT.keyword]])
+          : []),
         [c.description, WEIGHT.summary],
       ],
     });

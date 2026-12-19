@@ -116,8 +116,8 @@ const questions: (Omit<Question, "deeper" | "answer" | "watch"> & { answer: stri
 
 // Homepage order (owner, 2026-12-14): the hero, Scripture and search; Life's Greatest Questions, visible as eight compact
 // questions (each answer opens on request); the Daily Catholic Companion; Find Your Catholic Community (the parish
-// locator); then Your Journey in the Catholic Faith: Journey to Catholicism & OCIA first, then Learn, Defend, Pray and
-// Live. The most-asked objections are direct links on the Defend card rather than a separate section.
+// locator); then Your Journey in the Catholic Faith: Journey to Catholicism & OCIA first, then The Holy Mass (2026-12-19),
+// Learn, Defend, Pray and Live. The most-asked objections are direct links on the Defend card rather than a separate section.
 // Every card leads straight to an existing page.
 const icons = {
   journey: <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14" />,
@@ -397,6 +397,22 @@ export default function HomePage() {
         {/* Columns follow the text size (2026-12-12, reflow): 45rem is exactly 768px and up at the standard text size. */}
         <div className="@container">
         <ul className="mt-3 grid items-start gap-3 @min-[45rem]:grid-cols-3">
+          {/* The Holy Mass (2026-12-19), the destination after Today, across the row. */}
+          <li className="@min-[45rem]:col-span-3">
+            <GuideCard
+              compact
+              href="/mass"
+              title="The Holy Mass"
+              description="Understand the Mass, prepare your heart, and participate more fully in the sacred liturgy."
+              icon={icons.mass}
+              links={[
+                { href: "/mass#first-time", label: "First time at Mass" },
+                { href: "/mass#follow", label: "Follow the Mass" },
+                { href: "/mass#communion", label: "Holy Communion" },
+                { href: "/mass#find", label: "Find a Mass" },
+              ]}
+            />
+          </li>
           {/* #defend and #seasons: the homepage anchors from before NE1, kept for old links. */}
           {paths.map((d) => (
             <li key={d.href} id={d.href === "/apologetics" ? "defend" : undefined} className="scroll-mt-6">

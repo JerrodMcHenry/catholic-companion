@@ -438,7 +438,7 @@ export default function LearnPage() {
                 icon={icons.mass}
                 links={[
                   topic("what-happens-at-mass", "The Mass, step by step"),
-                  { href: "/category/mass", label: "The Mass" },
+                  { href: "/mass", label: "The Holy Mass" },
                   topic("seven-sacraments", "All seven sacraments"),
                   topic("what-is-the-eucharist", "The Eucharist"),
                 ]}

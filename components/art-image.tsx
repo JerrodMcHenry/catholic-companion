@@ -67,10 +67,13 @@ export function ArtCaption({
   art: a,
   caption = "full",
   className = "",
+  note,
 }: {
   art: Artwork;
   caption?: "full" | "short" | "none";
   className?: string;
+  /** A sentence after the credit, inside the caption, that places the work (The Holy Mass, 2026-12-19). */
+  note?: React.ReactNode;
 }) {
   return (
     <figcaption
@@ -90,6 +93,7 @@ export function ArtCaption({
         About this {a.kind === "photograph" ? "photograph" : "work"}
         <span className="sr-only">: {a.title}</span>
       </Link>
+      {note && <span className="mt-1 block">{note}</span>}
     </figcaption>
   );
 }

@@ -67,7 +67,9 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
     ? { href: "/apologetics", label: "Defend the Faith" }
     : category.pillar === "life"
       ? { href: "/life", label: "Every Season of Life" } // Faith & Life topics return to the experience they came from (within Live, NE1).
-      : { href: `/category/${category.slug}`, label: category.title };
+      : category.slug === "mass"
+        ? { href: "/mass", label: "The Holy Mass" } // The Mass's 53 topics return to The Holy Mass (2026-12-19).
+        : { href: `/category/${category.slug}`, label: category.title };
   // The Defend subject an argument page is filed under (2026-12-16): offered at the top as the way back to apologetics,
   // whichever way the page was reached, since the page itself keeps one address and its home category.
   const defendSubject = topic.debate ? apologeticsSubjects.find((s) => s.key.includes(topic.slug) || s.more.includes(topic.slug)) : undefined;
@@ -433,6 +435,13 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
       {topic.slug === MASS_HUB && (
         <section aria-labelledby="steps" className="mt-12">
           <SectionTitle id="steps">The Mass, step by step</SectionTitle>
+          <p className="-mt-1 mb-5 text-ink-soft">
+            Every part at a glance, with what to do at each:{" "}
+            <Link href="/mass#follow" className="font-medium text-accent underline decoration-line underline-offset-4 hover:decoration-gold">
+              Follow the Mass
+            </Link>{" "}
+            on The Holy Mass.
+          </p>
           <div className="space-y-8">
             {massSections.map(({ section, topics: parts }) => (
               <div key={section}>
@@ -558,6 +567,9 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
                 <CardLink href={`/topic/${massStep.next.slug}`} eyebrow="Next part" title={massStep.next.title} />
               </li>
             )}
+            <li>
+              <CardLink href={`/mass#${topic.slug}`} eyebrow="The Holy Mass" title="This part in the guided Order of Mass" />
+            </li>
             <li>
               <CardLink href={`/topic/${MASS_HUB}`} eyebrow="Overview" title="All parts of the Mass, in order" />
             </li>

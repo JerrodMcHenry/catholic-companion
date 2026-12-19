@@ -344,6 +344,7 @@ if (built) {
     ["/today", "/start"],
     ["/learn", "/start#growth"],
     ["/category/mass", "/start#mass-and-sacraments"],
+    ["/mass", "/start#mass-and-sacraments"],
     ["/category/sacraments", "/start#mass-and-sacraments"],
     ["/category/spiritual-warfare", "/start#growth"],
     ["/category/becoming-catholic", "/start"],

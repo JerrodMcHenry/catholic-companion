@@ -1,8 +1,8 @@
 "use client";
 
 // Site navigation (NE1, 2026-12-11; Today and Spiritual Warfare restored as destinations at the owner's request,
-// 2026-12-12; Parishes added 2026-12-14). Eight destinations: Home, Today, Learn, Defend, Pray, Live, Spiritual Warfare
-// and Parishes (Find a Parish). Today is the Daily
+// 2026-12-12; Parishes added 2026-12-14; The Holy Mass added after Today, 2026-12-19). Nine destinations: Home, Today,
+// Mass, Learn, Defend, Pray, Live, Spiritual Warfare and Parishes (Find a Parish). Today is the Daily
 // Catholic Companion (/today) and keeps its card on the homepage; Faith Through Every Season of Life sits inside Live. Wide screens show the destinations in the header; narrower screens show a bottom
 // tab bar. Search and Saved are utilities that stay in the header at every width.
 // A client component only because it highlights the current section.
@@ -15,7 +15,8 @@ export type Section = Destination;
 // Which section each category and topic belongs to, built on the server from the content (see layout).
 export type SectionMap = { categories: Record<string, Section>; topics: Record<string, Section> };
 
-// `short` is the tab bar's visible label where it differs; the full name is still read out and contains the visible word.
+// `short` is the visible label where it differs (the header and the tab bar, since 2026-12-19); the full name is still
+// read out and contains the visible word.
 const tabs: { id: Section; label: string; short?: React.ReactNode; href: string; icon: React.ReactNode }[] = [
   { id: "home", label: "Home", href: "/", icon: <path d="M3 10.5 12 3l9 7.5M5.5 8.5V21h13V8.5M10 21v-6h4v6" /> },
   // The sun used for Today before NE1.
@@ -30,6 +31,8 @@ const tabs: { id: Section; label: string; short?: React.ReactNode; href: string;
       </>
     ),
   },
+  // The chalice used for the Mass on Live the Faith (2026-12-19).
+  { id: "mass", label: "Mass", href: "/mass", icon: <path d="M6.5 3h11c0 4.7-2.4 7.5-5.5 7.5S6.5 7.7 6.5 3zM12 10.5V18M8 21h8M9.5 18h5" /> },
   // The mortarboard used for learning paths on the homepage.
   { id: "learn", label: "Learn", href: "/learn", icon: <path d="M2.5 9 12 4.5 21.5 9 12 13.5zM6.5 11v5c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-5M21.5 9v6" /> },
   // The question-and-answer bubbles used for apologetics on the homepage.
@@ -100,11 +103,11 @@ export function HeaderNav({ map }: { map: SectionMap }) {
   const active = currentSection(pathname, map);
   return (
     <div className="flex min-w-0 flex-wrap items-center justify-end gap-1">
-      {/* All eight destinations as text links, on one line from 1024px at normal text sizes; with enlarged text they wrap
-          onto further lines rather than overflow (DL2). Icons are used in the mobile tab bar. The same eight, in the same
-          order, at every width. */}
+      {/* All nine destinations as text links, on one line from 1024px at normal text sizes; with enlarged text they wrap
+          onto further lines rather than overflow (DL2). Icons are used in the mobile tab bar. The same nine, in the same
+          order, at every width. Spiritual Warfare shows "Warfare" and keeps its full accessible name (2026-12-19). */}
       <nav aria-label="Main" className="hidden lg:block">
-        {/* Eight destinations (2026-12-14): tighter padding so they stay on the wordmark's line from 1024px; each is still at least 44px. */}
+        {/* Tighter padding (2026-12-14) so they stay on the wordmark's line from 1024px; each is still at least 44px. */}
         <ul className="flex flex-wrap items-center justify-end xl:gap-1">
           {tabs.map((tab) => {
               const on = active === tab.id;
@@ -123,7 +126,7 @@ export function HeaderNav({ map }: { map: SectionMap }) {
                         : "text-ink-soft decoration-gold decoration-2 hover:text-ink hover:underline"
                     }`}
                   >
-                    {tab.label}
+                    {tab.short ?? tab.label}
                   </Link>
                 </li>
               );
@@ -154,12 +157,12 @@ export function HeaderNav({ map }: { map: SectionMap }) {
 
 // The bar below 1024px, in three states chosen by container queries in rem (which follow the text size, so enlarged
 // text moves between them as a narrower screen would). Every destination stays visible in all three; none is hidden,
-// scrolled away, truncated or shrunk. A tab needs about 3.4rem: the widest label ("Parishes", semibold, since
-// 2026-12-14) is about 3.15rem, plus its padding.
-// - 27.5rem and wider (eight tabs fit): a fixed bar of one row. From about 440px at the standard text size, and tablets.
-// - 13.75rem to 27.5rem: a fixed bar of two rows of four. Most phones at the standard text size (320px to 430px), or
-//   a wider screen with enlarged text.
-// - Below 13.75rem (not even four fit, e.g. 320px with text at 150% or more, or 390px at 200%): a fixed bar would cover
+// scrolled away, truncated or shrunk. A tab needs about 3.45rem: the widest label ("Parishes", semibold, since
+// 2026-12-14) is about 3.15rem, plus its padding. Nine destinations since 2026-12-19:
+// - 31rem and wider (nine tabs fit): a fixed bar of one row. From about 500px at the standard text size, and tablets.
+// - 17.25rem to 31rem: a fixed bar of two rows of five (the owner's choice). Phones at the standard text size (320px to
+//   430px), or a wider screen with enlarged text.
+// - Below 17.25rem (not even five fit, e.g. 320px with text at 125% or more, or 390px at 150%): a fixed bar would cover
 //   a third of the screen or more, so the same navigation is drawn in the page instead, under the header, wrapping as
 //   needed. It scrolls away with the page and covers nothing.
 // It sits right after the header in the page (as the header's navigation does on wide screens), so it is read and
@@ -170,14 +173,14 @@ export function TabBar({ map }: { map: SectionMap }) {
     <div className="@container lg:hidden">
       <nav
         aria-label="Main"
-        className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-card pb-[env(safe-area-inset-bottom)] @max-[13.75rem]:static @max-[13.75rem]:border-t-0 @max-[13.75rem]:border-b @max-[13.75rem]:pb-0"
+        className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-card pb-[env(safe-area-inset-bottom)] @max-[17.25rem]:static @max-[17.25rem]:border-t-0 @max-[17.25rem]:border-b @max-[17.25rem]:pb-0"
       >
-        <ul className="mx-auto grid max-w-xl grid-cols-8 @max-[27.5rem]:grid-cols-4 @max-[13.75rem]:flex @max-[13.75rem]:flex-wrap @max-[13.75rem]:justify-center">
+        <ul className="mx-auto grid max-w-2xl grid-cols-9 @max-[31rem]:grid-cols-5 @max-[17.25rem]:flex @max-[17.25rem]:flex-wrap @max-[17.25rem]:justify-center">
           {tabs.map((tab) => {
             const on = active === tab.id;
             const warfare = tab.id === "warfare";
             return (
-              <li key={tab.id} className="@max-[13.75rem]:w-[3.45rem]">
+              <li key={tab.id} className="@max-[17.25rem]:w-[3.45rem]">
                 <Link
                   href={tab.href}
                   aria-current={on ? "page" : undefined}
@@ -206,7 +209,7 @@ export function TabBar({ map }: { map: SectionMap }) {
 export function TabBarSpacer() {
   return (
     <div aria-hidden="true" className="@container lg:hidden">
-      <div className="h-[calc(4rem+1px+env(safe-area-inset-bottom))] @max-[27.5rem]:h-[calc(8rem+1px+env(safe-area-inset-bottom))] @max-[13.75rem]:h-0" />
+      <div className="h-[calc(4rem+1px+env(safe-area-inset-bottom))] @max-[31rem]:h-[calc(8rem+1px+env(safe-area-inset-bottom))] @max-[17.25rem]:h-0" />
     </div>
   );
 }

@@ -6,6 +6,7 @@
 // the page's HTML, so its links can be found and followed without JavaScript (then all panels show).
 
 import {
+  useEffect,
   useId,
   useRef,
   useState,
@@ -41,6 +42,7 @@ export function Chooser({
   panelClassName = "",
   listClassName,
   back,
+  followHash = false,
 }: {
   label: string;
   items: ChooserItem[];
@@ -51,11 +53,44 @@ export function Chooser({
   listClassName?: string;
   /** A "Back to…" link after the panel that returns to the selected choice (long panels on a phone). */
   back?: string;
+  /** The Holy Mass (Phase 2, 2026-12-19): a link to `#<choice id>`, or to an anchor inside a panel (`/mass#mass-gloria`),
+   *  shows that panel and brings the anchor into view, on arrival and when the hash changes. Off by default, so the
+   *  other choosers behave as before. */
+  followHash?: boolean;
 }) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const [selected, setSelected] = useState(initial ?? items[0]?.id);
   const [changed, setChanged] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLDivElement>(null);
+  // The anchor to bring into view once its panel is shown (a new object each time, so the same anchor can repeat).
+  const [target, setTarget] = useState<{ id: string }>();
+  const keys = items.map((i) => i.id).join("|");
+  useEffect(() => {
+    if (!followHash) return;
+    const read = () => {
+      const h = decodeURIComponent(location.hash.slice(1));
+      if (!h) return;
+      if (keys.split("|").includes(h)) return setSelected(h);
+      const el = document.getElementById(h);
+      const owner = el && root.current?.contains(el) ? el.closest<HTMLElement>("[data-choice]")?.dataset.choice : undefined;
+      if (owner) {
+        setSelected(owner);
+        setTarget({ id: h });
+      }
+    };
+    read();
+    window.addEventListener("hashchange", read);
+    return () => window.removeEventListener("hashchange", read);
+  }, [followHash, keys]);
+  // Once the panel holding the anchor is shown (the same render), scroll to the anchor and move focus there.
+  useEffect(() => {
+    const el = target && document.getElementById(target.id);
+    if (!el) return;
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+    el.scrollIntoView({ block: "start" });
+    el.focus({ preventScroll: true });
+  }, [target]);
   const tabId = (id: string) => `${uid}-tab-${id}`;
   const panelId = (id: string) => `${uid}-panel-${id}`;
   const choose = (id: string, show: boolean) => {
@@ -108,7 +143,7 @@ export function Chooser({
     </div>
   );
   return (
-    <div className={className} data-chooser>
+    <div ref={root} className={className} data-chooser>
       {/* Without JavaScript every panel shows. The rule sits in Tailwind's base layer: an !important rule there outranks
           an unlayered one, so the preflight's `[hidden]{display:none!important}` would otherwise win (Phase 8B). */}
       <noscript>
@@ -132,6 +167,7 @@ export function Chooser({
             aria-labelledby={tabId(it.id)}
             tabIndex={0}
             hidden={it.id !== selected}
+            data-choice={followHash ? it.id : undefined}
             className={`rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-ink ${changed ? "explorer-fade" : ""}`}
           >
             {it.panel}

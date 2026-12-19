@@ -16,6 +16,7 @@ import { jesus } from "./jesus";
 import { maryAndSaints } from "./mary-and-saints";
 import { saintProfiles } from "./saints";
 import { mass } from "./mass";
+import { massMoments } from "./mass-moments";
 import { massOrder, massParts } from "./mass-parts";
 import { morality } from "./morality";
 import { prayerTopics } from "./prayer";
@@ -35,7 +36,7 @@ export const topics = [
   ...bibleTopics,
   ...sacraments,
   ...mass,
-  ...massParts,
+  ...massParts.map((t) => ({ ...t, atMass: massMoments[t.slug] })), // Each part at a glance, for /mass (mass-moments.ts).
   ...becomingCatholic,
   ...catholicLife,
   ...prayerTopics,

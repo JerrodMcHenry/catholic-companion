@@ -37,7 +37,8 @@ const nav = readFileSync(`${R}/components/nav.tsx`, "utf8");
 // stays a separate destination that links /today without repeating its card; the homepage keeps the card (below).
 const ids = [...nav.matchAll(/\bid: "(\w+)", label:|^\s{4}id: "(\w+)",$/gm)].map((m) => m[1] ?? m[2]);
 ok(/id: "today"[\s\S]*?href: "\/today"/.test(nav), "navigation: Today must be a destination");
-ok(JSON.stringify(ids) === JSON.stringify(["home", "today", "learn", "defend", "pray", "live", "warfare", "parishes"]), `navigation order: ${ids}`);
+// The Holy Mass added after Today at the owner's request, 2026-12-19.
+ok(JSON.stringify(ids) === JSON.stringify(["home", "today", "mass", "learn", "defend", "pray", "live", "warfare", "parishes"]), `navigation order: ${ids}`);
 const { routeDestination } = await import(`${R}/content/navigation.ts`);
 ok(routeDestination.today === "today" && routeDestination["liturgical-calendar"] === "today", "navigation: Today and the calendar should be marked under Today");
 const prayHub = readFileSync(`${R}/app/prayer/page.tsx`, "utf8");

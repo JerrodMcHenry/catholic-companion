@@ -1,5 +1,6 @@
-// Navigation regression check (NE1, 2026-12-11; Today and Spiritual Warfare restored 2026-12-12). Run after `npm run build`: npm run check:navigation
-// - The seven destinations, in order, in both the header and the mobile tab bar, on every built page.
+// Navigation regression check (NE1, 2026-12-11; Today and Spiritual Warfare restored 2026-12-12; The Holy Mass added
+// after Today, 2026-12-19). Run after `npm run build`: npm run check:navigation
+// - The nine destinations, in order, in both the header and the mobile tab bar, on every built page.
 // - The highlighted destination (aria-current) on every built page: exactly one per navigation for every topic,
 //   category and hub page; none on Search, Saved, Privacy and 404; and the expected one for representative pages.
 // - Every route and section anchor that existed before NE1 still exists, including the /explore alias.
@@ -28,11 +29,11 @@ const pages = new Map();
 })(APP);
 const html = (route) => pages.get(route);
 
-const TABS = [["/", "Home"], ["/today", "Today"], ["/learn", "Learn"], ["/apologetics", "Defend"], ["/prayer", "Pray"], ["/live", "Live"], ["/category/spiritual-warfare", "Warfare"], ["/find-a-parish", "Parishes"]];
+const TABS = [["/", "Home"], ["/today", "Today"], ["/mass", "Mass"], ["/learn", "Learn"], ["/apologetics", "Defend"], ["/prayer", "Pray"], ["/live", "Live"], ["/category/spiritual-warfare", "Warfare"], ["/find-a-parish", "Parishes"]];
 const navs = (h) => [...h.matchAll(/<nav aria-label="Main"[^>]*>([\s\S]*?)<\/nav>/g)].map((m) => m[1]);
 const current = (nav) => [...nav.matchAll(/<a [^>]*aria-current="page"[^>]*href="([^"]+)"/g)].map((m) => m[1]);
 
-// 1. The eight destinations, in order, at every width (header and tab bar), on every page.
+// 1. The nine destinations, in order, at every width (header and tab bar), on every page.
 for (const [route, h] of pages) {
   if (route.startsWith("/_")) continue; // Next's internal not-found shell
   const ns = navs(h);
@@ -40,8 +41,9 @@ for (const [route, h] of pages) {
   for (const nav of ns) {
     const hrefs = [...nav.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
     ok(JSON.stringify(hrefs) === JSON.stringify(TABS.map(([href]) => href)), `${route}: navigation destinations ${hrefs}`);
-    // Spiritual Warfare reads "Spiritual Warfare" everywhere; the tab bar shows "Warfare", with "Spiritual " for screen readers.
-    for (const [, label] of TABS) ok(nav.includes(`>${label}<`) || (label === "Warfare" && /Spiritual (<\/span>)?Warfare</.test(nav)), `${route}: navigation label "${label}"`);
+    // Spiritual Warfare reads "Spiritual Warfare" everywhere; the header and the tab bar show "Warfare" (the header since
+    // 2026-12-19), with "Spiritual " for screen readers.
+    for (const [, label] of TABS) ok(nav.includes(`>${label}<`) || (label === "Warfare" && /<span class="sr-only">Spiritual <\/span>Warfare</.test(nav)), `${route}: navigation label "${label}"`);
     ok(!/Discover|>Life</.test(nav), `${route}: a retired tab label is back`);
   }
 }
@@ -50,7 +52,7 @@ for (const [route, h] of pages) {
 for (const [route, h] of pages) ok(!/Attempted to call [^"]* from the server/.test(h), `${route}: a client-module export was rendered as text`);
 
 // 2. The highlighted destination.
-const tabFor = (d) => ({ home: "/", today: "/today", learn: "/learn", defend: "/apologetics", pray: "/prayer", live: "/live", warfare: "/category/spiritual-warfare", parishes: "/find-a-parish" })[d];
+const tabFor = (d) => ({ home: "/", today: "/today", mass: "/mass", learn: "/learn", defend: "/apologetics", pray: "/prayer", live: "/live", warfare: "/category/spiritual-warfare", parishes: "/find-a-parish" })[d];
 const expected = (route) => {
   if (route === "/") return "/";
   const [, first, second] = route.split("/");
@@ -81,7 +83,9 @@ for (const [route, want] of [
   ["/learn/scripture", "/learn"], ["/learn/scripture/genesis", "/learn"], ["/learn/scripture/revelation", "/learn"], ["/learn/scripture/how-we-got-the-bible", "/learn"], // NE4B–NE4C
   ["/learn/church-history", "/learn"], ["/learn/church-history/apostolic-church", "/learn"], ["/learn/church-history/the-church-today", "/learn"], // NE4D
   ["/apologetics/beliefs-through-history", "/apologetics"], ["/apologetics/beliefs-through-history/mary", "/apologetics"], // NE4E
-  ["/topic/real-presence", "/learn"], ["/topic/what-happens-at-mass", "/learn"], ["/category/mary-and-the-saints", "/learn"],
+  ["/topic/real-presence", "/learn"], ["/category/mary-and-the-saints", "/learn"],
+  // The Holy Mass (2026-12-19): the page, its alias, and all 53 Mass topics, the 41 parts included.
+  ["/mass", "/mass"], ["/category/mass", "/mass"], ["/topic/what-happens-at-mass", "/mass"], ["/topic/first-time-at-mass", "/mass"], ["/topic/mass-gloria", "/mass"], ["/topic/mass-great-amen", "/mass"], ["/topic/how-to-receive-communion", "/mass"],
   ["/apologetics", "/apologetics"], ["/apologetics/protestantism", "/apologetics"], ["/topic/sola-scriptura", "/apologetics"], ["/topic/does-god-exist", "/apologetics"],
   ["/live", "/live"], ["/life", "/live"], ["/find-a-parish", "/find-a-parish"],
   ["/category/spiritual-warfare", "/category/spiritual-warfare"], ["/topic/temptation", "/category/spiritual-warfare"], ["/topic/spiritual-warfare", "/category/spiritual-warfare"], ["/topic/coping-with-grief", "/live"], ["/topic/virtues", "/live"],
@@ -105,6 +109,8 @@ const anchors = {
   "/life": C.lifeGroups.map((g) => `life-${g.id}`),
   "/start": ["curious", "considering", "ocia", "becoming", "new-catholic", ...Array.from({ length: 8 }, (_, i) => `stage-${i + 1}`)],
   "/category/spiritual-warfare": ["spiritual-world", "temptation", "strengthen", "further", "ordinary-path"],
+  "/mass": ["sections", "first-time", "follow", "understand", "communion", "prepare", "find", ...C.massSections.flatMap((s) => s.topics.map((t) => t.slug))],
+  "/category/mass": ["sections", "first-time", "follow", "understand", "communion", "prepare", "find", ...C.massSections.flatMap((s) => s.topics.map((t) => t.slug))],
   "/today": ["readings", "pray", "morning", "walking", "evening", "rosary", "saint", "season", "study", "live"],
 };
 for (const [route, ids] of Object.entries(anchors)) {
@@ -112,11 +118,13 @@ for (const [route, ids] of Object.entries(anchors)) {
   ok(Boolean(h), `${route} still exists`);
   if (h) for (const id of ids) ok(h.includes(`id="${id}"`), `${route}#${id} still exists`);
 }
-for (const route of ["/", "/today", "/explore", "/learn", "/learn/foundations", "/learn/studies", "/start", "/apologetics", "/prayer", "/novenas-and-devotions", "/spiritual-journeys", "/examination-of-conscience", "/bible-study", "/liturgical-calendar", "/live", "/life", "/find-a-parish", "/resources", "/search", "/saved", "/privacy"])
+for (const route of ["/", "/today", "/mass", "/category/mass", "/explore", "/learn", "/learn/foundations", "/learn/studies", "/start", "/apologetics", "/prayer", "/novenas-and-devotions", "/spiritual-journeys", "/examination-of-conscience", "/bible-study", "/liturgical-calendar", "/live", "/life", "/find-a-parish", "/resources", "/search", "/saved", "/privacy"])
   ok(pages.has(route), `${route} still exists`);
 for (const t of C.topics) ok(pages.has(`/topic/${t.slug}`), `/topic/${t.slug} still exists`);
 const aliasNoIndex = /<meta name="robots" content="noindex, ?follow"/.test(html("/explore") ?? "");
 ok(aliasNoIndex, "/explore asks search engines not to index the alias");
+ok(/<meta name="robots" content="noindex, ?follow"/.test(html("/category/mass") ?? ""), "/category/mass asks search engines not to index the alias");
+ok(!/<meta name="robots" content="noindex/.test(html("/mass") ?? ""), "/mass may be indexed");
 
 // Live (2026-12-18): every group appears in exactly one season, and every "Pray about this" and "Continue growing" link
 // on a circumstance page leads to a built page and, where it names one, to an element with that id.
@@ -149,6 +157,8 @@ for (const c of C.categories) {
   const h = html(`/category/${c.slug}`);
   if (!h || !d) continue;
   // Spiritual Warfare is a destination itself, so its page has no back link (as before NE1).
+  // The Holy Mass likewise (/category/mass is its alias, 2026-12-19).
+  if (d === "mass") { ok(c.slug === "mass" && /<h1[^>]*>The Holy Mass<\/h1>/.test(h), `/category/${c.slug} renders The Holy Mass`); continue; }
   if (d === "warfare") { ok(!h.slice(h.indexOf("<main")).match(/<a [^>]*href="\/live"[^>]*>(?:(?!<\/a>)[\s\S])*?<\/svg>Live the Faith<\/a>/), `/category/${c.slug} is a destination and has no back link`); continue; }
   const back = c.slug === "faith-and-life" ? { href: "/life", label: "Every Season of Life" } : N.destinationPage[d];
   // The back link is the first link in the page's main content: an arrow, then the destination's name.
@@ -167,7 +177,7 @@ const codeFiles = [];
 (function w(d) { for (const f of readdirSync(`${R}/${d}`)) { const p = `${d}/${f}`; if (statSync(`${R}/${p}`).isDirectory()) w(p); else if (/\.tsx?$/.test(f)) codeFiles.push(p); } })("components");
 for (const f of codeFiles) ok(!/\bbreak-words\b/.test(src(f)), `${f}: break-words counts a long word in its box's minimum width; use wrap-anywhere`);
 const navSrc = src("components/nav.tsx"), layout = src("app/layout.tsx");
-ok(/grid-cols-8 @max-\[27\.5rem\]:grid-cols-4 @max-\[13\.75rem\]:flex/.test(navSrc) && /@max-\[13\.75rem\]:static/.test(navSrc), "tab bar: one row, two rows, or in the page, by text size");
+ok(/grid-cols-9 @max-\[31rem\]:grid-cols-5 @max-\[17\.25rem\]:flex/.test(navSrc) && /@max-\[17\.25rem\]:static/.test(navSrc), "tab bar: one row of nine, two rows of five, or in the page, by text size");
 ok(layout.indexOf("<TabBar ") > layout.indexOf("</header>") && layout.indexOf("<TabBar ") < layout.indexOf("<main") && layout.indexOf("<TabBarSpacer") > layout.indexOf("</footer>"), "layout: the tab bar follows the header, and its spacer ends the page");
 for (const [route, h] of pages) {
   if (route.startsWith("/_")) continue;

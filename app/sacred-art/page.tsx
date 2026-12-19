@@ -32,7 +32,7 @@ const pages: Record<string, [string, string]> = {
   pray: ["/prayer", "Pray"],
   live: ["/live", "Live the Faith"],
   warfare: ["/category/spiritual-warfare", "Spiritual Warfare"],
-  mass: ["/category/mass", "The Mass"],
+  mass: ["/mass", "The Holy Mass"],
   "becoming-catholic": ["/category/becoming-catholic", "Becoming Catholic"],
   studies: ["/learn/studies", "Advanced Catholic Studies"],
   "faith-journeys": ["/learn/faith-journeys", "Connected Faith Journeys"],

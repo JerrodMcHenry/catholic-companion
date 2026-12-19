@@ -57,6 +57,7 @@ export function ArtHeader({
   className = "",
   priority = true,
   compactPhone = false,
+  note,
 }: {
   at: ArtPlace;
   children: React.ReactNode;
@@ -65,6 +66,8 @@ export function ArtHeader({
   /** Pray (2026-12-18): on phones, a small square of the work beside its caption instead of a wide strip, so the
    *  work and its credit stay but the praying is not pushed down. Wider screens are unchanged. */
   compactPhone?: boolean;
+  /** A line under the caption that places the work (The Holy Mass, 2026-12-19: a historical depiction, not today's rite). */
+  note?: React.ReactNode;
 }) {
   const a = artFor(at[0], at[1]);
   if (!a) return <div className={className}>{children}</div>;
@@ -82,7 +85,7 @@ export function ArtHeader({
             className={`object-cover sm:max-h-[22rem] ${compactPhone ? "max-sm:aspect-square" : "max-sm:aspect-video"}`}
           />
         </div>
-        <ArtCaption art={a} caption="short" className={compactPhone ? "max-sm:mt-0" : ""} />
+        <ArtCaption art={a} caption="short" className={compactPhone ? "max-sm:mt-0" : ""} note={note} />
       </figure>
     </div>
   );

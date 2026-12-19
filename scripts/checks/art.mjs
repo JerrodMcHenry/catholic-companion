@@ -225,6 +225,7 @@ for (const route of [
   "/sacred-art",
   "/category/spiritual-warfare",
   "/category/mass",
+  "/mass",
 ]) {
   for (const tag of html(route).match(/<img\b[^>]*>/g) ?? []) {
     if (!tag.includes("/art/")) continue;

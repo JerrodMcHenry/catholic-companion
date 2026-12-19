@@ -125,6 +125,7 @@ function Links({ items, cols = true }: { items: { href: string; title: string; d
 }
 
 const LIVE = [
+  { href: "/mass", title: "The Holy Mass: understand, prepare and follow", glyph: "church" },
   { href: "/topic/what-happens-at-mass", title: "The Mass, step by step", glyph: "church" },
   { href: "/topic/how-to-go-to-confession", title: "How to go to Confession", glyph: "heart" },
   { href: EXAMINATION_HREF, title: "Examination of Conscience", glyph: "search" },
