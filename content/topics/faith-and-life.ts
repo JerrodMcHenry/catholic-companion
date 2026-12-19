@@ -138,7 +138,7 @@ export const faithAndLife: Topic[] = [
       ],
     },
     resources: ["schmitz-worry-anxiety", "desales-introduction-devout-life"],
-    related: ["how-to-pray", "discernment", "temptation", "money-worries-and-job-loss", "what-is-faith", "problem-of-evil", "unanswered-prayer", "therese-of-lisieux"],
+    related: ["how-to-pray", "divine-providence", "discernment", "temptation", "money-worries-and-job-loss", "what-is-faith", "problem-of-evil", "unanswered-prayer", "therese-of-lisieux"],
   },
   {
     slug: "forgiving-someone-who-hurt-you",

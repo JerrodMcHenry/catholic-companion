@@ -2,6 +2,9 @@
 // Spiritual Warfare Phase 1 (2026-12-18): two paragraphs shown open on each page (core: 2); two paragraphs labelled so
 // they get a heading and an anchor ("Saint Michael and true devotion"; "Demons and our thoughts (a theological opinion)").
 // Phase 2: two more ("When sin is serious" on temptation; "Why they are called capital" on capital-sins).
+// Phase 5B (2026-12-18): the story in Scripture on "What is spiritual warfare?", four paragraphs under Learn more (The
+// first promise, Jesus in the desert, The kingdom breaks in, The end of the story). Scripture is paraphrased, not quoted;
+// each passage was read in context, and each Catechism quotation checked against vatican.va. Pending qualified review.
 
 import type { Topic } from "../types";
 import { bible, ccc } from "./refs";
@@ -14,12 +17,16 @@ export const spiritualWarfare: Topic[] = [
     alsoKnownAs: ["Spiritual combat", "The world, the flesh, and the devil", "The armor of God"],
     category: "spiritual-warfare",
     core: 2,
-    keywords: ["spiritual warfare", "spiritual battle", "spiritual combat", "armor of God", "Ephesians 6", "world flesh and devil", "Christ's victory", "should Catholics be afraid of demons", "fear of demons", "spiritual protection", "protect my spiritual life"],
+    keywords: ["spiritual warfare", "spiritual battle", "spiritual combat", "armor of God", "Ephesians 6", "world flesh and devil", "Christ's victory", "should Catholics be afraid of demons", "fear of demons", "spiritual protection", "protect my spiritual life", "Protoevangelium", "Genesis 3:15", "first gospel", "new Adam", "Jesus tempted in the desert", "Jesus casting out demons", "kingdom of God and Satan", "Revelation 12", "Michael and the dragon", "war in heaven"],
     summary:
       "Spiritual warfare is the Christian name for the struggle every believer faces in following Christ: against sin within us, against the pull of a world that forgets God, and against the devil, who tempts. It begins with good news: Jesus Christ has already conquered sin, death, and the devil. Christians are called to vigilance, not fear, and they fight mainly through faith, prayer, the sacraments, and growing in virtue, so that they grow in holiness and in communion with God.",
     explanation: [
       "Christ's victory first: John writes that the Son of God appeared in order to destroy the works of the devil (1 John 3:8). By his cross Christ disarmed the powers of evil and exposed them openly, leading them in his triumph (Colossians 2:15), and he tells his disciples to take heart, because he has overcome the world (John 16:33). The Catechism says this victory “was won once for all at the Hour when Jesus freely gave himself up to death to give us his life” (CCC 2853). Spiritual warfare does not mean an equal contest between good and evil; it means living out a victory that is already Christ's.",
       "Why Christians still struggle: Baptism frees us from sin, but the inclination to sin remains, and the Church describes human life as “a battle” (CCC 405, 409). Christian tradition names three sources of temptation: the world (a culture that leads away from God; 1 John 2:15–16), the flesh (our own disordered desires; Galatians 5:16–17), and the devil (CCC 2851). St. Thomas Aquinas taught that not every sin comes directly from the devil: “some are due to the free-will and the corruption of the flesh” (Summa Theologiae I, q. 114, a. 3). Most of the battle is ordinary: resisting temptation, praying when we do not feel like it, forgiving, and doing what is right.",
+      "The first promise: when the first man and woman turned from God, he did not abandon them. Speaking to the serpent, God announced lasting hostility between the serpent and the woman, and between their offspring (Genesis 3:14–15). The Church calls this passage the Protoevangelium, the “first gospel”: “the first announcement of the Messiah and Redeemer, of a battle between the serpent and the Woman, and of the final victory of a descendant of hers” (CCC 410). Christian tradition sees in it the New Adam, Christ, whose obedience unto death on the cross more than makes amends for Adam's disobedience (CCC 411). The fall itself is explained in “What is original sin?”",
+      "Jesus in the desert: after his baptism the Spirit led Jesus into the desert, where he fasted for forty days and was tempted by the devil; he answered each temptation from Scripture and stayed faithful to the Father, and afterwards angels ministered to him (Matthew 4:1–11; Luke 4:1–13). The Catechism calls him “the new Adam who remained faithful just where the first Adam had given in to temptation,” and says that he fulfils Israel's vocation, faithful where the people had once tested God during forty years in the desert (CCC 538–539). His temptation shows the way he is Messiah, by obedience to the Father and not by the way Satan proposed (CCC 540). He was tested in every way as we are, yet without sin, and so Christians are not alone when they are tempted (Hebrews 4:15; see “Is being tempted a sin?”).",
+      "The kingdom breaks in: Jesus drove out demons as signs that God's kingdom was arriving. In Matthew's Gospel he says that if it is by the Spirit of God that he drives out demons, the kingdom of God has come upon his hearers (Matthew 12:28); in Luke's account of the same saying he speaks of the finger of God (Luke 11:20). The Catechism draws the conclusion: “The coming of God's kingdom means the defeat of Satan's” (CCC 550). Jesus gave the Twelve authority over demons as he sent them to proclaim the kingdom (Luke 9:1–2), and the Church has received from him “the power and office of exorcizing”; the solemn exorcism is reserved to a priest with his bishop's permission (CCC 1673). It is not a practice for individual Christians to imitate (see “What is exorcism?”).",
+      "The end of the story: the Book of Revelation is prophecy written in symbols. In one vision Michael and his angels fight the dragon, called the ancient serpent, the Devil and Satan; the dragon does not prevail and is thrown down, and a voice in heaven proclaims the salvation and kingdom of God and the authority of his Anointed (Revelation 12:7–12). Revelation is not a timetable of future events or a guide to demonic activity; it shows that the struggle is real and that its outcome is already decided. The Catechism places that victory at the Cross: it “was won once for all at the Hour when Jesus freely gave himself up to death to give us his life” (CCC 2853). The Bible's story ends not with the dragon but with God dwelling among his people and making all things new (Revelation 21:1–5).",
       "The wounds we carry: original sin left human nature “wounded in the natural powers proper to it” and “inclined to sin” (CCC 405). Fr. Chad Ripperger, a priest and Thomistic philosopher, offers his own summary of these wounds: a darkened intellect, disordered appetites, and an inclination toward evil. He writes that our perfection consists in virtue, and that disordered appetites are the first thing to be overcome in becoming holy, with the help of the sacraments, prayer, and devotion [cite:ripperger-philosophy-of-man]. This is one theologian's way of putting it, not a definition of the Church.",
       "The armor of God: Paul tells believers to put on the full armor of God so that they can stand firm against the devil's schemes (Ephesians 6:11), and he names its pieces: truth, righteousness, readiness to proclaim the Gospel of peace, faith, salvation, the word of God, and constant prayer (Ephesians 6:14–18). Every item is a gift of God or a Christian virtue; none is a technique or object.",
       "Grace and freedom: God's grace makes victory possible, and our freedom cooperates with it. The Catechism teaches that the battle against temptation is possible “only through prayer,” as Jesus overcame the tempter by prayer (CCC 2849). Paul assures believers that God is faithful and will not allow them to be tested beyond what they can bear (1 Corinthians 10:13).",
@@ -28,13 +35,21 @@ export const spiritualWarfare: Topic[] = [
     ],
     teaching: {
       catechism: [
-        { paragraphs: "405, 409", url: ccc("__P1C") },
+        { paragraphs: "405, 409–411", url: ccc("__P1C") },
+        { paragraphs: "538–540, 550", url: ccc("__P1L") },
+        { paragraphs: "1673", url: ccc("__P58") },
         { paragraphs: "2015", url: ccc("__P71") },
         { paragraphs: "2725", url: ccc("__P9O") },
         { paragraphs: "2849–2854", url: ccc("__PAC") },
       ],
       scripture: [
         { passage: "1 John 3:8", url: bible("1john/3") },
+        { passage: "Genesis 3:14–15", url: bible("genesis/3") },
+        { passage: "Matthew 4:1–11", url: bible("matthew/4") },
+        { passage: "Luke 4:1–13", url: bible("luke/4") },
+        { passage: "Matthew 12:22–28", url: bible("matthew/12") },
+        { passage: "Luke 11:14–20", url: bible("luke/11") },
+        { passage: "Revelation 12:7–12", url: bible("revelation/12") },
         { passage: "Colossians 2:13–15", url: bible("colossians/2") },
         { passage: "John 16:33", url: bible("john/16") },
         { passage: "Ephesians 6:10–18", url: bible("ephesians/6") },
@@ -44,7 +59,7 @@ export const spiritualWarfare: Topic[] = [
       documents: ["directory-popular-piety"],
     },
     resources: ["aquinas-summa-i-q114", "desales-introduction-devout-life", "ripperger-philosophy-of-man", "directory-popular-piety", "video-schmitz-prayer-is-a-battle", "video-ciy-58-spiritual-battle"],
-    related: ["temptation", "satan-and-demons", "angels", "capital-sins", "daily-spiritual-life", "virtues"],
+    related: ["temptation", "satan-and-demons", "angels", "capital-sins", "daily-spiritual-life", "virtues", "original-sin", "salvation-history"],
   },
   {
     slug: "angels",
@@ -114,7 +129,7 @@ export const spiritualWarfare: Topic[] = [
       documents: ["directory-popular-piety"],
     },
     resources: ["aquinas-summa-i-q57", "aquinas-summa-i-q114"],
-    related: ["spiritual-warfare", "angels", "temptation", "exorcism-and-deliverance", "original-sin"],
+    related: ["spiritual-warfare", "angels", "temptation", "exorcism-and-deliverance", "original-sin", "divine-providence"],
   },
   {
     slug: "temptation",

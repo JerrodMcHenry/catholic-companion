@@ -1256,7 +1256,7 @@ export const sacraments: Topic[] = [
       documents: ["canon-law-penance", "reconciliatio-et-paenitentia", "st-trent-14", "st-lateran-iv", "apostolic-penitentiary-seal", "canon-law-penal-sacraments", "misericordia-dei", "notitiae-rite-of-penance-2015"],
     },
     resources: ["aquinas-summa-iii-q86", "chrysostom-on-the-priesthood", "ce-penance", "video-cc-reconciliation", "video-ascension-need-confession", "ascension-how-to-go-to-confession", "schmitz-unbreakable-habit", "desales-introduction-devout-life", "ce-penance", "didache", "hermas-shepherd-mandates", "tertullian-on-repentance", "tertullian-on-modesty", "cyprian-on-the-lapsed", "ambrose-on-repentance", "augustine-creed-catechumens", "augustine-enchiridion", "sefaria-mishnah-yoma-8-9", "sefaria-mt-repentance-1", "vid-the-sacrament-of-reconciliation"],
-    related: ["how-to-go-to-confession", "why-confess-to-a-priest", "mortal-and-venial-sin", "returning-to-the-church", "anointing-of-the-sick", "temptation", "does-god-still-love-me", "what-is-sin", "how-are-we-saved", "why-did-jesus-die", "abuse-crisis"],
+    related: ["how-to-go-to-confession", "why-confess-to-a-priest", "repentance-and-conversion", "mortal-and-venial-sin", "returning-to-the-church", "anointing-of-the-sick", "temptation", "does-god-still-love-me", "what-is-sin", "how-are-we-saved", "why-did-jesus-die", "abuse-crisis"],
   },
   {
     slug: "why-confess-to-a-priest",

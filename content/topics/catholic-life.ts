@@ -1,4 +1,7 @@
 // Live the Faith › Catholic Life.
+// Phase 5B (2026-12-18): "What are the rules for fasting and abstinence?" now opens with why Catholics fast, and has five
+// more paragraphs (Jesus fasted, A sign of conversion, The fast God wants, Required and freely chosen, Not a formula). The
+// United States rules, exemptions and health guidance are unchanged (current USCCB guidance could not be re-checked).
 
 import type { Topic } from "../types";
 import { bible, ccc } from "./refs";
@@ -45,11 +48,16 @@ export const catholicLife: Topic[] = [
     question: "What are the rules for fasting and abstinence?",
     alsoKnownAs: ["Friday abstinence", "Lenten fasting"],
     category: "catholic-life",
-    keywords: ["fasting", "abstinence", "no meat on Fridays", "Friday abstinence", "Lenten fasting rules", "fast on Ash Wednesday", "Good Friday fast", "who has to fast", "age for fasting", "excused from fasting", "fish on Fridays", "penance"],
+    keywords: ["fasting", "abstinence", "no meat on Fridays", "Friday abstinence", "Lenten fasting rules", "fast on Ash Wednesday", "Good Friday fast", "who has to fast", "age for fasting", "excused from fasting", "fish on Fridays", "penance", "why do Catholics fast", "why fast", "purpose of fasting", "spiritual purpose of fasting", "fasting and prayer", "prayer fasting and almsgiving", "Jesus fasted", "voluntary fasting"],
     summary:
-      "In the United States, Latin Catholics fast and abstain from meat on Ash Wednesday and Good Friday, and abstain from meat on the Fridays of Lent. Fasting binds those aged 18 to 59 and allows one full meal and two smaller meals; abstinence binds those 14 and older. Every Friday of the year remains a day of penance. The sick, pregnant or nursing women, and others with serious reasons are excused.",
+      "Catholics fast as a sign of turning back to God, together with prayer and generosity to others, as Jesus himself fasted and taught. Every Catholic is called to do penance, and the Church sets common days for it. In the United States, Latin Catholics fast and abstain from meat on Ash Wednesday and Good Friday, and abstain from meat on the Fridays of Lent. Fasting binds those aged 18 to 59 and allows one full meal and two smaller meals; abstinence binds those 14 and older. Every Friday of the year remains a day of penance. The sick, pregnant or nursing women, and others with serious reasons are excused.",
     explanation: [
       "Why Catholics fast: “The divine law binds all the Christian faithful to do penance each in his or her own way,” and common penitential days unite the Church (canon 1249). These days “help us acquire mastery over our instincts and freedom of heart” (CCC 2043).",
+      "Jesus fasted: before his public ministry the Spirit led Jesus into the desert, where he fasted forty days and was tempted (Matthew 4:1–2; CCC 538). When he was asked why his disciples did not fast, he answered that wedding guests do not mourn while the bridegroom is with them, but that the days would come when the bridegroom is taken away, and then they would fast (Matthew 9:14–15). He taught that fasting, like almsgiving and prayer, is done for the Father who sees in secret, not to be seen by others (Matthew 6:1–18).",
+      "A sign of conversion: Jesus' call to conversion “does not aim first at outward works,” fasting among them, “but at the conversion of the heart”; that inner conversion then seeks expression in visible signs and works of penance (CCC 1430). Scripture and the Fathers insist above all on three such works, fasting, prayer and almsgiving, which express conversion in relation to oneself, to God and to others (CCC 1434). Pope Paul VI called the traditional triad of “prayer—fasting—charity” the fundamental means of fulfilling the divine command to do penance (Paenitemini).",
+      "The fast God wants: through Isaiah, God says that the fast he desires is freeing the oppressed, sharing bread with the hungry, sheltering the homeless and clothing the naked (Isaiah 58:6–7). Fasting belongs with justice and generosity; the Church's penitential seasons are times for voluntary self-denial such as fasting and almsgiving, and for sharing with others (CCC 1438).",
+      "Required and freely chosen: the days of fasting and abstinence the Church sets are obligations for those they bind, with the exemptions described below. Any further fasting is voluntary. It should be chosen with prudence, suited to your health and your duties, and is best undertaken with the advice of a confessor or spiritual director. See also “What does it mean to repent?”",
+      "Not a formula: fasting has no power of its own. The Church teaches that to attribute the efficacy of prayers or sacred signs “to their mere external performance, apart from the interior dispositions that they demand, is to fall into superstition” (CCC 2111). Fasting does not control spiritual powers or guarantee protection; it expresses a heart turning to God, who alone gives grace.",
       "The rules in the United States: “Ash Wednesday and Good Friday are obligatory days of fasting and abstinence for Catholics. In addition, Fridays during Lent are obligatory days of abstinence.” Fasting binds from age 18 until age 59; “a person is permitted to eat one full meal, as well as two smaller meals that together are not equal to a full meal.” Abstinence from meat binds from age 14 onwards (USCCB).",
       "What abstinence means: abstaining from meat; eggs, milk products, and condiments made from animal fat are not forbidden (Paenitemini, norm III). When a solemnity falls on a Friday, abstinence is not required (canon 1251).",
       "Fridays all year: every Friday is a penitential day (canon 1250). The U.S. bishops ended the year-round law of Friday abstinence in 1966 but said that “Friday itself remains a special day of penitential observance throughout the year,” giving “first place” to voluntary abstinence from meat while allowing other works of penance and charity (Pastoral Statement on Penance and Abstinence 22–24; canon 1253).",
@@ -58,18 +66,22 @@ export const catholicLife: Topic[] = [
     ],
     teaching: {
       catechism: [
+        { paragraphs: "538", url: ccc("__P1L") },
+        { paragraphs: "1430", url: ccc("__P4A") },
         { paragraphs: "1434–1438", url: ccc("__P4B") },
         { paragraphs: "2041–2043", url: ccc("__P75") },
+        { paragraphs: "2111", url: ccc("__P7E") },
       ],
       scripture: [
         { passage: "Matthew 6:16–18", url: bible("matthew/6") },
         { passage: "Matthew 4:1–2", url: bible("matthew/4") },
+        { passage: "Matthew 9:14–15", url: bible("matthew/9") },
         { passage: "Isaiah 58:6–7", url: bible("isaiah/58") },
       ],
       documents: ["canon-law-sunday", "paenitemini", "usccb-penance-abstinence"],
     },
     resources: ["usccb-fast-abstinence", "video-schmitz-reasons-fasting", "vid-dogma-doctrine-and-meat-on-fridays"],
-    related: ["lent", "ash-wednesday", "holy-week", "how-to-go-to-confession"],
+    related: ["repentance-and-conversion", "lent", "ash-wednesday", "holy-week", "how-to-go-to-confession"],
   },
   {
     slug: "catholic-funerals-and-grief",

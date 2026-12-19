@@ -221,6 +221,7 @@ const P = {
   michael: { href: "/prayer/essential-prayers#prayer-st-michael", label: "Prayer to St Michael" },
   ourFather: { href: "/prayer/essential-prayers#prayer-our-father", label: "The Our Father: “deliver us from evil”" },
   signOfCross: { href: "/prayer/essential-prayers#prayer-sign-of-the-cross", label: "The Sign of the Cross" },
+  ourFatherWill: { href: "/prayer/essential-prayers#prayer-our-father", label: "The Our Father: “Thy will be done”" },
   protection: { href: "/prayer/spiritual-protection", label: "Prayers for spiritual protection" },
   learning: { href: "/prayer/learning-to-pray", label: "Learning to pray" },
   lectio: { href: "/prayer/scripture#lectio", label: "Pray with Scripture (lectio divina)" },
@@ -256,6 +257,8 @@ const L = {
   grace: { href: "/topic/what-is-grace", label: "What is grace? God's own life in us" },
   trust: { href: "/topic/trusting-god-when-anxious", label: "Trusting God when you are anxious" },
   daily: { href: "/topic/daily-spiritual-life", label: "Build a simple daily spiritual life" },
+  suffering: { href: "/topic/problem-of-evil", label: "Why does God allow suffering?" },
+  examination: { href: "/examination-of-conscience", label: "Examination of conscience" },
 } satisfies Record<string, LifeLink>;
 
 export const lifeGuidance: Record<string, LifeGuidance> = {
@@ -326,6 +329,10 @@ export const lifeGuidance: Record<string, LifeGuidance> = {
     next: [L.mass, L.grace],
   },
   "occult-practices": { pray: [P.contrition, P.ourFather, P.hope], next: [L.confession, L.trust] },
+  // Phase 5B (2026-12-18): the two new Learn topics. Divine providence: the Our Father's surrender to the Father's will,
+  // hope, and thanksgiving for his care. Repentance: contrition, returning to God, and trust in his mercy.
+  "divine-providence": { pray: [P.ourFatherWill, P.hope, P.gratitude], next: [L.trust, L.suffering] },
+  "repentance-and-conversion": { pray: [P.contrition, P.returning, P.mercy], next: [L.confession, L.examination] },
   "exorcism-and-deliverance": {
     pray: [P.ourFather, P.mercy, P.protection],
     note: "Ordinary prayer for protection, such as the Our Father, is for everyone. It is not an exorcism: it does not involve speaking to, commanding or identifying spirits, and it is prayed with trust, not as a formula (CCC 2111).",

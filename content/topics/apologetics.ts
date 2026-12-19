@@ -559,7 +559,7 @@ export const apologeticsTopics: Topic[] = [
       documents: ["salvifici-doloris", "nostra-aetate"],
     },
     resources: ["ca-problem-of-evil", "augustine-enchiridion", "aquinas-summa-i-q2", "ca-horn-horrible-suffering", "barron-should-suffering-shake-our-faith", "sheen-seven-last-words", "schmitz-why-god-allows-evil", "st-augustine-city-of-god-11", "aquinas-summa-i-q48", "st-summa-i-q22", "irenaeus-against-heresies-4-38", "athanasius-on-the-incarnation", "ce-gregory-the-great", "ce-evil", "st-iep-evil-logical", "iep-evil-evidential", "sefaria-rashi-isaiah-53", "maimonides-guide-3-12", "westminster-confession", "oca-creation", "sep-divine-hiddenness"],
-    related: ["divinity-of-jesus", "satan-and-demons", "coping-with-grief", "unanswered-prayer", "creation", "original-sin", "why-did-jesus-die", "resurrection", "heaven", "anointing-of-the-sick", "what-is-catholic-social-teaching", "does-god-exist"],
+    related: ["divinity-of-jesus", "satan-and-demons", "coping-with-grief", "unanswered-prayer", "creation", "divine-providence", "original-sin", "why-did-jesus-die", "resurrection", "heaven", "anointing-of-the-sick", "what-is-catholic-social-teaching", "does-god-exist"],
     debate: {
       perspectives: [
         {

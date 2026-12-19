@@ -88,15 +88,17 @@ const warfareGroups = [
 ] as const;
 // The Ordinary Path to Holiness (Phase 4, 2026-12-18): how the struggle is ordinarily lived, linking pages that already
 // teach it (no new teaching). Four dimensions of one life, deliberately unnumbered: not steps, a routine or a checklist.
-// The order keeps the hierarchy: God's grace first, given above all in the sacraments; then prayer and Scripture; then
-// conversion, penance and virtue as our response; then charity and trust. Pages already on the hub as topic cards (the
-// Eucharist, how to pray, how to go to Confession, the virtues, daily spiritual life) are not repeated. The Catechism
-// references are the ones the linked pages themselves cite. Optional devotions, the prayers for spiritual protection
-// among them, come after, as a help and never a requirement or a formula.
+// The order keeps the hierarchy: God's grace first, given through the sacraments Christ instituted; then prayer and
+// Scripture; then conversion, penance and virtue as our response; then charity and trust. Pages already on the hub as
+// topic cards (the Eucharist, how to pray, how to go to Confession, the virtues, daily spiritual life) are not repeated.
+// The Catechism references are the ones the linked pages themselves cite. Optional devotions, the prayers for spiritual
+// protection among them, come after: a help, not an obligation, and never a formula.
+// Phase 5B (2026-12-18): the owner's approved wording corrections (grace and merit, CCC 1324, 2008–2011), and the two
+// new topics as pills: Repentance (/topic/repentance-and-conversion) and Divine Providence (/topic/divine-providence).
 const ordinaryPath: { title: string; text: string; links: { href: string; label: string }[] }[] = [
   {
     title: "Receive God\u2019s grace",
-    text: "Grace is God\u2019s free gift, never a reward we earn (CCC 1996\u20132003). Christ gives it above all in the sacraments: the Eucharist at Mass, and forgiveness in Confession (CCC 1127\u20131129).",
+    text: "Grace is God\u2019s free and undeserved gift (CCC 1996\u20132003). Christ gives us grace through the sacraments he instituted (CCC 1127\u20131129). The Eucharist is the source and summit of the Christian life (CCC 1324).",
     links: [
       { href: "/topic/what-is-grace", label: "What is grace?" },
       { href: "/topic/what-is-a-sacrament", label: "Sacraments" },
@@ -106,7 +108,7 @@ const ordinaryPath: { title: string; text: string; links: { href: string; label:
   },
   {
     title: "Remain close to God",
-    text: "Prayer and Sacred Scripture keep us close to God day by day. A few minutes are enough; no single method is required.",
+    text: "Prayer and Sacred Scripture keep us close to God day by day. A few minutes of prayer each day is a good beginning; no single method of prayer is required.",
     links: [
       { href: "/prayer/morning", label: "Morning prayer" },
       { href: "/today#readings", label: "Today\u2019s readings" },
@@ -116,8 +118,9 @@ const ordinaryPath: { title: string; text: string; links: { href: string; label:
   },
   {
     title: "Grow in holiness",
-    text: "By grace we turn from sin and grow in virtue. Penance and fasting respond to God\u2019s love; they do not earn it (CCC 1434\u20131438).",
+    text: "By grace we turn from sin and grow in virtue. Penance and fasting are responses to God\u2019s love, never a price paid for it (CCC 1434\u20131438). Even the good we do depends on his grace (CCC 2008\u20132011).",
     links: [
+      { href: "/topic/repentance-and-conversion", label: "Repentance" },
       { href: "/examination-of-conscience", label: "Examination of conscience" },
       { href: "/topic/mortal-and-venial-sin", label: "Mortal and venial sin" },
       { href: "/topic/fasting-and-abstinence", label: "Fasting" },
@@ -128,6 +131,7 @@ const ordinaryPath: { title: string; text: string; links: { href: string; label:
     text: "Love of neighbor (CCC 2447) and trust in the Father\u2019s care (CCC 302\u2013307) belong to the same life.",
     links: [
       { href: "/topic/works-of-mercy", label: "Works of mercy" },
+      { href: "/topic/divine-providence", label: "Divine Providence" },
       { href: "/topic/trusting-god-when-anxious", label: "Trusting God" },
       { href: "/topic/serving-in-your-parish", label: "Serving your parish" },
       { href: "/find-a-parish", label: "Find a parish" },
@@ -226,10 +230,11 @@ function SpiritualWarfarePage() {
           ))}
         </ul>
         <p className="mt-4 text-base leading-relaxed text-ink-soft">
-          Devotions such as the{" "}
-          <Link href="/prayer/spiritual-protection" className={textLink}>prayers for spiritual protection</Link> are a
-          help, never a requirement or a formula, and leaving one out does not put you in danger. Spiritual help does not
-          replace medical care: if you are struggling, talk with a priest and, where appropriate, a doctor (
+          Optional devotions, such as the{" "}
+          <Link href="/prayer/spiritual-protection" className={textLink}>prayers for spiritual protection</Link>, can
+          help us grow in faith, but they are not obligations, and prayers do not work as magical formulas. These prayers
+          ask God&rsquo;s help; they are not an <Link href="/topic/exorcism-and-deliverance" className={textLink}>exorcism</Link>.
+          Spiritual help does not replace medical care: if you are struggling, talk with a priest and, where appropriate, a doctor (
           <Link href="/topic/unwanted-thoughts-and-low-mood" className={textLink}>unwanted thoughts and low mood</Link>).
         </p>
       </section>

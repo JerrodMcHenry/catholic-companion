@@ -1,4 +1,7 @@
-// Learn › What Catholics Believe: creation, the purpose of human life, and original sin.
+// Learn › What Catholics Believe: creation, the purpose of human life, divine providence, and original sin.
+// Phase 5B (2026-12-18): "What is divine providence?" added after Creation (CCC 302–314 follow the creation articles).
+// Scripture is paraphrased, not quoted; each passage was read in context and each Catechism quotation checked against
+// vatican.va. Its pastoral paragraphs (suffering, trust and action) are editorial and pending qualified review.
 
 import type { Topic } from "../types";
 import { bible, ccc } from "./refs";
@@ -71,6 +74,43 @@ export const creationTopics: Topic[] = [
     },
     resources: ["nasa-universe", "video-barron-misreading-genesis", "video-ti-genesis-creation-accounts", "video-ti-creation-isnt"],
     related: ["why-did-god-create-us", "creation-and-evolution", "faith-and-science", "who-is-god", "francis-of-assisi"],
+  },
+  {
+    slug: "divine-providence",
+    core: 2,
+    title: "Divine Providence",
+    question: "What is divine providence?",
+    alsoKnownAs: ["Providence", "God's plan", "God's care for creation"],
+    category: "beliefs",
+    keywords: ["providence", "divine providence", "God's plan", "does God have a plan", "does God have a plan for my life", "God's will", "is God in control", "does God control everything", "everything happens for a reason", "God's care", "trust God's plan", "trusting God", "free will and God's plan", "does God cause evil", "does God cause suffering", "is my suffering a punishment", "is illness a punishment from God", "all things work for good", "Romans 8:28", "sparrows", "fate", "luck", "coincidence", "first cause", "secondary causes"],
+    summary:
+      "Divine providence is God's loving care for everything he has made: the ways by which he guides creation toward the good he intends for it. God cares for the smallest things and for the whole of history, and he works through his creatures, including our free choices. He is never the cause of moral evil, though he permits it, and he can bring good even out of evil. Trusting his providence does not mean expecting a particular outcome or neglecting practical care; it means doing what is ours to do and leaving the rest in his hands.",
+    explanation: [
+      "God cares for everything: creation did not come from God's hands complete; it was made “in a state of journeying” toward a perfection God intends, and providence is the name for the ways he guides it there (CCC 302). His care is “concrete and immediate,” reaching “from the least things to the great events of the world and its history” (CCC 303). Jesus says that not even a sparrow falls to the ground without the Father knowing, that the hairs of our head are counted, and so we need not be afraid (Matthew 10:29–31).",
+      "Through his creatures and our freedom: God is the master of his plan, but he carries it out with his creatures' cooperation, not out of weakness but from his greatness and goodness, giving them “the dignity of acting on their own” (CCC 306). He is at work in all that happens, and created things are real causes too: a doctor's skill, a farmer's work, our own choices (CCC 308). To human beings he even gives a free share in his providence, entrusting the earth to their care (CCC 307).",
+      "Moral evil and suffering: the Church distinguishes physical evil, such as illness and natural disaster, which exists while creation has not yet reached its perfection (CCC 310), from moral evil, the evil of sin freely chosen by angels and human beings, which is far more harmful (CCC 311). God is “in no way, directly or indirectly, the cause of moral evil.” He permits it because he respects the freedom of his creatures and, mysteriously, knows how to draw good from it (CCC 311). Why God allows evil and suffering is a question to which “no quick answer will suffice”; only the Christian faith as a whole answers it (CCC 309). A fuller treatment is in “Why does God allow suffering?”",
+      "Good from evil: Joseph told the brothers who had sold him that they had meant him harm, but God had meant it for good, to save many lives (Genesis 50:20; CCC 312). From the greatest evil ever done, the rejection and death of God's Son, God brought the greatest good, our redemption, yet “evil never becomes a good” (CCC 312). The Catechism renders Paul's words: “We know that in everything God works for good for those who love him” (Romans 8:28; CCC 313). The ways of providence are often hidden from us; we will know them fully only when we see God face to face (CCC 314).",
+      "Suffering is not a verdict: when the disciples asked whose sin had caused a man's blindness, Jesus answered that neither the man nor his parents had sinned (John 9:1–3). Illness, tragedy and hardship are not necessarily punishment for sin, a sign of the devil's activity, or proof of weak faith, and no one should claim to know God's reasons for a particular sorrow. Christians may bring their grief and their questions honestly to God, as Job and the psalmists did.",
+      "Trust and action together: trusting providence is not fatalism. Jesus tells his disciples not to be consumed by worry, because the Father knows what they need, and to seek first his kingdom (Matthew 6:25–34). The Catechism calls this “the filial trust that cooperates with our Father's providence”: Jesus “is not inviting us to idleness, but wants to relieve us from nagging worry and preoccupation” (CCC 2830). So we pray, and we also work, plan, see a doctor and take the next responsible step; God works through these means (CCC 306–308). Trust is not a guarantee of a particular earthly outcome: in Gethsemane Jesus asked that the cup might pass from him, and entrusted himself to the Father's will (Matthew 26:39).",
+      "First and secondary causes: theologians put the same truth this way. God is the first cause, who gives everything its being and acts in and through all things; creatures are secondary causes, which truly act by the powers God gives them (CCC 308). The two are not rivals: what a creature does, it does by God's power, and God's action does not crowd out the creature's own.",
+      "Providence and spiritual warfare: Satan is a creature; his power is real but not infinite, and he “cannot prevent the building up of God's reign” (CCC 395). The Catechism calls it “a great mystery that providence should permit diabolical activity,” and answers with Paul's words: “we know that in everything God works for good with those who love him” (CCC 395). Christians therefore resist evil without fear, trusting the Father's care (see “Is Satan real?”).",
+    ],
+    teaching: {
+      catechism: [
+        { paragraphs: "302–314", url: ccc("__P19") },
+        { paragraphs: "395", url: ccc("__P1C") },
+        { paragraphs: "2830", url: ccc("__PAA") },
+      ],
+      scripture: [
+        { passage: "Matthew 10:29–31", url: bible("matthew/10") },
+        { passage: "Matthew 6:25–34", url: bible("matthew/6") },
+        { passage: "Genesis 50:15–21", url: bible("genesis/50") },
+        { passage: "Romans 8:28", url: bible("romans/8") },
+        { passage: "John 9:1–3", url: bible("john/9") },
+        { passage: "Matthew 26:36–46", url: bible("matthew/26") },
+      ],
+    },
+    related: ["trusting-god-when-anxious", "problem-of-evil", "unanswered-prayer", "what-is-grace", "satan-and-demons", "creation"],
   },
   {
     slug: "original-sin",

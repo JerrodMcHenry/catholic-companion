@@ -1,4 +1,7 @@
 // Learn › Moral Life: how Catholics judge right and wrong, life and dignity, sexuality, and social teaching.
+// Phase 5B (2026-12-18): "What does it mean to repent?" added after "What is sin?" (CCC 1427–1439, 1446–1460; canons
+// 1249–1250). Scripture is paraphrased, not quoted; each passage was read in context and each Catechism quotation
+// checked against vatican.va. Its pastoral paragraphs are editorial and pending qualified review.
 
 import type { Topic } from "../types";
 import { bible, ccc } from "./refs";
@@ -264,7 +267,53 @@ export const morality: Topic[] = [
       documents: ["reconciliatio-et-paenitentia"],
     },
     resources: ["video-schmitz-what-is-sin", "video-barron-what-is-sin", "video-ti-vice-and-sin"],
-    related: ["mortal-and-venial-sin", "original-sin", "confession", "conscience"],
+    related: ["mortal-and-venial-sin", "repentance-and-conversion", "original-sin", "confession", "conscience"],
+  },
+  {
+    slug: "repentance-and-conversion",
+    core: 2,
+    title: "Repentance and Conversion",
+    question: "What does it mean to repent?",
+    alsoKnownAs: ["Conversion", "Interior conversion", "Penance", "Metanoia"],
+    category: "morality",
+    keywords: ["repent", "repentance", "how do I repent", "conversion", "conversion of heart", "ongoing conversion", "second conversion", "turning back to God", "turn my life around", "start again with God", "change my life", "sorry for my sins", "contrition", "perfect contrition", "penance", "doing penance", "acts of penance", "prayer fasting and almsgiving", "almsgiving", "metanoia", "prodigal son", "coming back to God", "can God forgive me", "making amends", "reconciliation with others"],
+    summary:
+      "To repent is to turn back to God with your whole heart: to turn away from sin and toward his mercy, with the desire to change your life. Conversion begins with God's grace, not with our own effort; he gives us a new heart and the strength to begin again. Coming to faith and Baptism is the first conversion, and for every Christian conversion continues throughout life: in prayer, fasting and generosity, in reconciliation with others, in the Eucharist and, for the baptized, in the sacrament of Confession. Penance expresses sorrow and love; it never buys God's forgiveness.",
+    explanation: [
+      "Jesus calls us to turn back: Jesus began his preaching by announcing that the time was fulfilled and the kingdom of God at hand, and by calling people to repent and believe in the gospel (Mark 1:15). The Church addresses this call first to those who do not yet know Christ, and teaches that “Baptism is the principal place for the first and fundamental conversion”: by faith in the Gospel and by Baptism one renounces evil and receives the forgiveness of all sins and new life (CCC 1427). At Pentecost, when the crowd asked Peter what they should do, he told them to repent and be baptized (Acts 2:37–38).",
+      "A lifelong conversion: Christ's call to conversion “continues to resound in the lives of Christians.” This second conversion is an uninterrupted task for the whole Church, and it is not just a human work: it is the movement of a contrite heart, “drawn and moved by grace to respond to the merciful love of God who loved us first” (CCC 1428). Peter, who had denied Jesus three times, wept when the Lord looked at him, and after the Resurrection three times affirmed his love (Luke 22:61–62; John 21:15–17; CCC 1429).",
+      "The heart first: Jesus' call, like the prophets' before him, “does not aim first at outward works,” such as fasting and mortification, “but at the conversion of the heart.” Without it, outward penances “remain sterile and false,” and yet interior conversion “urges expression in visible signs, gestures and works of penance” (CCC 1430). Through Joel, God calls his people to return with their whole heart and to rend their hearts, not their garments (Joel 2:12–13). Interior repentance is a reorientation of the whole life: a turning away from evil and the resolution to change, with hope in God's mercy and trust in his grace (CCC 1431).",
+      "God's work first: “Conversion is first of all a work of the grace of God who makes our hearts return to him” (CCC 1432). Through Ezekiel God promised to give his people a new heart and a new spirit (Ezekiel 36:26–27), and the psalmist asks God to create a clean heart within him (Psalm 51). It is in discovering how great God's love is that the heart is moved by the weight of sin (CCC 1432). Repentance responds to God's mercy; it does not earn it.",
+      "The prodigal son: Jesus pictured conversion in the parable of the son who squandered his inheritance, came to his senses and set out for home, and whose father, seeing him while he was still far off, was filled with compassion and ran to embrace him (Luke 15:11–32). The Catechism notes that the center of the parable is the merciful father (CCC 1439).",
+      "Contrition: the first act of a repentant heart is contrition, “sorrow of the soul and detestation for the sin committed, together with the resolution not to sin again” (CCC 1451). Sorrow that comes from love of God above all is called perfect contrition; it forgives venial sins, and it obtains forgiveness even of mortal sins if it includes the firm resolution to go to Confession as soon as possible (CCC 1452). Sorrow that comes from other motives, such as fear of sin's consequences, is imperfect contrition; it too is a gift of God, and it disposes a person to receive forgiveness in the sacrament (CCC 1453). An Act of Contrition puts this sorrow into words.",
+      "Confession and the Eucharist: Christ instituted the sacrament of Penance for all sinful members of his Church, “above all for those who, since Baptism, have fallen into grave sin” (CCC 1446). Catholics are bound to confess serious sins at least once a year, and someone aware of mortal sin should receive absolution before Holy Communion, apart from the rare exception the Church allows (CCC 1457). Confessing everyday faults is not strictly necessary, but it is “strongly recommended” (CCC 1458). “Daily conversion and penance find their source and nourishment in the Eucharist,” which frees us from daily faults and preserves us from mortal sin (CCC 1436). Step-by-step guidance is in “How do I go to Confession?”",
+      "Prayer, fasting and almsgiving: interior penance can be expressed in many ways, but Scripture and the Fathers insist above all on three, fasting, prayer and almsgiving, which express conversion in relation to oneself, to God and to others (CCC 1434). Jesus taught that each is done for the Father who sees in secret, not to be seen by others (Matthew 6:1–18). Conversion also happens in daily life: in gestures of reconciliation, concern for the poor, the defense of justice, admitting our faults, the examination of conscience, spiritual direction and the acceptance of suffering; “taking up one's cross each day and following Jesus is the surest way of penance” (CCC 1435). Reading Scripture and praying the Our Father renew the spirit of conversion (CCC 1437).",
+      "Reconciliation with others: many sins wrong our neighbor, and simple justice asks us to do what we can to repair the harm, such as returning what was taken or restoring someone's good name (CCC 1459). Jesus teaches that if we remember at the altar that someone has something against us, we should first go and be reconciled (Matthew 5:23–24).",
+      "What the Church asks, and what we choose: by divine law every Catholic is bound to do penance, each in his or her own way, and the Church sets common penitential days, every Friday and the season of Lent (canons 1249–1250). Who must fast or abstain, and who is excused, is explained in “What are the rules for fasting and abstinence?” Catholics are also bound to confess serious sins at least once a year (CCC 1457). Beyond these, the Church recommends other practices, such as spiritual exercises, pilgrimages, voluntary self-denial and works of charity (CCC 1438). They are chosen freely and prudently, suited to a person's health and state of life, and a confessor or spiritual director can help. The penance a confessor gives must take into account the penitent's situation and seek his or her spiritual good (CCC 1460).",
+      "Penance never buys forgiveness: forgiveness is God's gift in Christ. The penance given in Confession helps repair the harm sin has done and configures us to Christ, “who alone expiated our sins once for all” (CCC 1460). Even this satisfaction is not ours apart from him: we make it through Christ, who strengthens us (CCC 1460). See “What is Confession?”",
+      "Gentle, not harsh: conversion is not self-punishment, and penance must never harm health. People who are ill, or who have or have had an eating disorder, should follow the advice of a doctor and a priest about fasting. If worry about sin keeps troubling you, speak with one priest regularly and follow his guidance, as “What if I keep having unwanted thoughts, or I feel low and can't tell why?” explains. God's mercy is greater than our sins.",
+    ],
+    teaching: {
+      catechism: [
+        { paragraphs: "1427–1429", url: ccc("__P49") },
+        { paragraphs: "1430–1432", url: ccc("__P4A") },
+        { paragraphs: "1434–1439", url: ccc("__P4B") },
+        { paragraphs: "1446", url: ccc("__P4C") },
+        { paragraphs: "1451–1460", url: ccc("__P4D") },
+      ],
+      scripture: [
+        { passage: "Mark 1:14–15", url: bible("mark/1") },
+        { passage: "Acts 2:37–41", url: bible("acts/2") },
+        { passage: "Luke 15:11–32", url: bible("luke/15") },
+        { passage: "Joel 2:12–13", url: bible("joel/2") },
+        { passage: "Ezekiel 36:24–28", url: bible("ezekiel/36") },
+        { passage: "Psalm 51", url: bible("psalms/51") },
+        { passage: "Matthew 6:1–18", url: bible("matthew/6") },
+        { passage: "Luke 22:54–62", url: bible("luke/22") },
+      ],
+      documents: ["paenitemini"],
+    },
+    related: ["confession", "how-to-go-to-confession", "mortal-and-venial-sin", "fasting-and-abstinence", "lent", "what-is-sin", "what-is-grace"],
   },
   {
     slug: "human-life-dignity",

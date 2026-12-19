@@ -99,7 +99,7 @@ export const churchYear: Topic[] = [
       documents: ["universal-norms-liturgical-year"],
     },
     resources: ["usccb-lent", "usccb-fast-abstinence", "video-cc-lent"],
-    related: ["ash-wednesday", "fasting-and-abstinence", "holy-week", "how-to-go-to-confession", "how-the-mass-changes-through-the-year"],
+    related: ["ash-wednesday", "fasting-and-abstinence", "repentance-and-conversion", "holy-week", "how-to-go-to-confession", "how-the-mass-changes-through-the-year"],
   },
   {
     slug: "ash-wednesday",
