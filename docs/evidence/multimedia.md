@@ -1612,3 +1612,102 @@ Level 1 (supplementary; title, presenter, date and description checked on the pu
 Considered and not added: "REBUTTING Atheist Objections to the Fine-Tuning Argument" (no transcript on the page) and
 "DEBATE: God's Existence - Trent Horn Vs. Alex O'Connor" (transcript read only in part). Both have debate or rebuttal
 titles, which the review rule holds at Level 1; both wait for a full content review.
+
+## Spiritual Warfare resources (Phase 6B, 2026-12-18)
+
+Research in Phase 6A; owner's decisions carried out in Phase 6B. Every link below was opened on 2026-12-18. "Read"
+means the text was read by an AI-assisted process, not by a qualified reviewer; none of this is theological, pastoral
+or ecclesiastical review, and no item has Church approval because of it. Levels used here: **link** (the URL resolves
+to the named work), **metadata** (title, author, publisher, date checked on the publisher's page), **content** (the
+named sections were read). Qualified theological or pastoral review: none yet.
+
+### Written resources added or re-described (all external links; nothing reproduced or hosted)
+
+| Id | Work · type | URL | Verified | Sections read | Page and purpose | Rights |
+|---|---|---|---|---|---|---|
+| gaudete-et-exsultate (reused) | Pope Francis, apostolic exhortation (2018) | https://www.vatican.va/content/francesco/en/apost_exhortations/documents/papa-francesco_esortazione-ap_20180319_gaudete-et-exsultate.html | content | Ch. 5, nos. 158–175 | spiritual-warfare (combat, vigilance; no. 163: growth in the good is the counterweight to evil); discernment (nos. 166–175). Note now names ch. 3 and ch. 5 | © Libreria Editrice Vaticana; link only |
+| francis-audience-2024-01-03 (new) | Pope Francis, general audience, "The spiritual striving" | https://www.vatican.va/content/francesco/en/audiences/2024/documents/20240103-udienza-generale.html | content (whole talk) | All | temptation: everyone is tempted; mercy greater than sin. Labelled as ordinary papal teaching, not a definition | © LEV; link only |
+| francis-audience-2023-12-27 (new) | Pope Francis, general audience, "Safeguarding the heart" | https://www.vatican.va/content/francesco/en/audiences/2023/documents/20231227-udienza-generale.html | content (whole talk; Phase 6A had only skimmed it) | All | capital-sins: series introduction; pride as the beginning of evil; evil grows when entertained in thought; guard the heart. Pastoral note: the talk speaks of nursing evil in the imagination, i.e. dwelling on it, not of unwanted thoughts; the description says "dwell on" | © LEV; link only |
+| reconciliatio-et-paenitentia (reused) | St. John Paul II, apostolic exhortation (1984) | https://www.vatican.va/content/john-paul-ii/en/apost_exhortations/documents/hf_jp-ii_exh_02121984_reconciliatio-et-paenitentia.html | content (named sections) | Nos. 5–6 ("A Parable of Reconciliation": the prodigal son, the elder brother); nos. 23–31 (promoting penance: catechesis and the sacraments; ch. 2, the sacrament of Penance) | repentance-and-conversion. Note now names nos. 5–6, 17 and 23–31 | © LEV; link only |
+| st-augustine-confessions-8 (reused study entry) | St. Augustine, *Confessions* VIII, J. G. Pilkington tr. (NPNF I/1, 1887), New Advent | https://www.newadvent.org/fathers/110108.htm | content (garden scene); translator from the page's source line | Book VIII | repentance-and-conversion. Note: his story is his own; conversion does not follow the same path for everyone | 1887 translation, public domain in the US; New Advent's edition is linked, not copied |
+| augustine-enchiridion (reused) | St. Augustine, *Enchiridion*, J. F. Shaw tr. (NPNF I/3, 1887) | https://www.newadvent.org/fathers/1302.htm | content (ch. 11) | Ch. 11 | divine-providence. No chapter anchors on the page (chapters are untargeted headings), so the note names chapter 11. Existing note unchanged: God permits evil only because he can bring good out of it | as above |
+| st-summa-i-q22 (reused study entry) | St. Thomas Aquinas, *Summa* I q. 22, English Dominican tr. (1920), New Advent | https://www.newadvent.org/summa/1022.htm | content (arts. 2–4 titles; art. 3 reply) | Arts. 2–3 (everything is subject to providence; God governs through intermediaries), art. 4 | divine-providence (advanced) | 1920 translation, public domain in the US |
+| aquinas-summa-iii-q85 (new) | *Summa* III q. 85, Penance as a virtue | https://www.newadvent.org/summa/4085.htm | content (art. 1 reply; article titles) | Art. 1 | repentance-and-conversion (advanced); distinguishes the virtue from penitential practices and the sacrament (q. 84, title and art. 1 checked) | as above |
+| aquinas-summa-ii-ii-q147 (new) | *Summa* II–II q. 147, Fasting | https://www.newadvent.org/summa/3147.htm | content (art. 1 reply; article titles) | Art. 1 (three purposes) | fasting-and-abstinence (advanced); note says the later articles describe the discipline of Aquinas's time and today's obligations come from current Church law | as above |
+
+### Changed or removed (Fr. Chad Ripperger)
+
+- **ripperger-virtues, kept** on capital-sins as a supplementary study aid. The URL now points to the PDF itself
+  (https://sensustraditionis.org/wp-content/uploads/2026/07/Virtues.pdf): HTTP 200, application/pdf, 6 pages,
+  byte-identical to the copy read in Phase 6A; the author's site lists it as "List of Virtues", and each page carries
+  "Copyright© Fr. Chad Ripperger 2023". Read in full: the virtues and opposing vices in St. Thomas's classification;
+  nothing contrary to the app's safeguards (divination is listed as a vice). Title corrected to "List of Virtues"; the
+  note says it is not Church teaching. Linked, not hosted.
+- **ripperger-philosophy-of-man and ripperger-detachment-conference, removed** from spiritual-warfare and temptation
+  and deleted from the registry (no other reference in content, pages, components, tests or checks). Editorial reasons:
+  both are conference texts addressed to particular audiences (priests; a day of recollection), not introductions for
+  first-time readers; both were linked through the author's general texts page rather than the documents themselves;
+  and the 1999 text characterizes scrupulosity in moral terms, which the app leaves to its deferred, clinically
+  reviewed treatment. This is a judgment about suitability for this audience, not about the author's other work.
+- The two sentences that cited them were rewritten on Catechism text read on vatican.va: "The wounds we carry"
+  (CCC 405 on the persisting wound and the spiritual battle; CCC 1811 on grace, the sacraments and the virtues) and
+  "After a fall" (CCC 2847: "a certain usefulness to temptation", which teaches us to know ourselves). The author's own
+  formulations (three sources of self-knowledge; disordered appetites as the first thing to overcome) were dropped, not
+  re-attributed to the Catechism.
+
+### Other corrections
+
+- **directory-popular-piety**: listed under both Recommended resources and Church documents on spiritual-warfare and
+  angels; now under Church documents only. Its other placements are unchanged.
+- **ce-miraculous-medal** (Catholic Encyclopedia, 1911, J. Glass): note rewritten. Checked against the article: the
+  1830 apparitions reported by St. Catherine Labouré; the Archbishop of Paris's approval and the first medals in 1832;
+  Leo XIII's feast (1894). Supporting teaching read on vatican.va: CCC 67 (private revelations, even recognized ones,
+  do not belong to the deposit of faith), CCC 1670 and 1674 (sacramentals and medals among forms of piety), CCC 2111
+  (superstition). The note keeps the devotion optional and denies only magical efficacy, not prayer for protection.
+
+### Deferred (not attached; recorded so they can be reconsidered)
+
+Recordings, metadata-verified on each watch page on 2026-12-18 (title, channel, length, date, captions; not watched;
+transcripts not retrievable). Five were added to `held-recordings.json` so the checks keep them off every page; the
+sixth was already held.
+
+| Id | Title · channel · length | URL | Captions | Status |
+|---|---|---|---|---|
+| video-ciy-44-scandal-of-evil | Day 44: The Scandal of Evil · The Catechism in a Year · 18:01 | https://www.youtube.com/watch?v=Ha3Hsi15CQs | automatic only | held (new) |
+| video-ti-random-events-free-choices | How God Can Guide Random Events & Free Choices · Thomistic Institute · 5:57 (Fr. Dominic Legge, O.P., per description) | https://www.youtube.com/watch?v=n_HrUHPMcjk | human-made English | held (new) |
+| video-ciy-196-conversion-baptized | Day 196: Conversion of the Baptized · The Catechism in a Year · 18:43 | https://www.youtube.com/watch?v=5iBovbP21Ew | automatic only | held (new) |
+| video-ciy-197-forms-of-penance | Day 197: Forms of Penance · The Catechism in a Year · 19:10 | https://www.youtube.com/watch?v=JMlJQTvW4bY | automatic only | held (new) |
+| video-ciy-55-fall-of-the-angels | Day 55: The Fall of the Angels · The Catechism in a Year · 18:59 | https://www.youtube.com/watch?v=QiJL024zpmc | automatic only | held (new) |
+| video-ti-angels-and-demons | Angels and Demons (Aquinas 101) · Thomistic Institute · 11:25 | https://www.youtube.com/watch?v=J_xIChMDYGI | human-made English | already held since 2026-11-28 (retroactive audit (c)); Phase 6A missed this |
+
+The Catechism in a Year descriptions state conformity review by the USCCB's Institute on the Catechism. That is the
+publisher's statement, recorded as evidence; it is not this project's review of any episode, and no claim is made
+that the USCCB reviewed a particular video.
+
+Written works deferred: Paul VI, general audience of 15 November 1972 (official text in Italian and Spanish only;
+EWTN's English has no stated translator); Athanasius, *Life of Antony* (needs framing; includes a racialized depiction
+of the devil, ch. 6); de Caussade, *Abandonment to Divine Providence* (authorship and edition unverified; needs care
+with suffering and trauma); *The Way of Perfection* and *Spiritual Combat* (editions unverified); Cassian,
+*Conference* 7 (its subject includes possession); *Summa* II–II q. 92 (optional, not needed). These are decisions about
+verification and context, not judgments of the authors.
+
+### USCCB links: manual browser check needed
+
+Automated requests receive HTTP 403 from usccb.org and bible.usccb.org, which is not evidence of a broken link. The
+URLs are unchanged, and the United States fasting wording is unchanged.
+
+| URL | Expected title | Topic | Why it matters | Status |
+|---|---|---|---|---|
+| https://www.usccb.org/prayer-and-worship/liturgical-year-and-calendar/lent/catholic-information-on-lenten-fast-and-abstinence | Catholic Information on Lenten Fast and Abstinence | fasting-and-abstinence | The current US rules | not verified (403) |
+| https://www.usccb.org/prayer-and-worship/liturgical-year-and-calendar/lent/us-bishops-pastoral-statement-on-penance-and-abstinence | Pastoral Statement on Penance and Abstinence | fasting-and-abstinence | US Friday penance (1966) | not verified (403) |
+| https://www.usccb.org/beliefs-and-teachings/how-we-teach/new-evangelization/jubilee-of-mercy/the-spiritual-works-of-mercy | The Spiritual Works of Mercy | virtues | Works of mercy | not verified (403) |
+| https://www.usccb.org/prayer-and-worship/sacraments-and-sacramentals/penance/examinations-of-conscience | Examinations of Conscience | how-to-go-to-confession | Preparing for Confession | not verified (403) |
+| https://www.usccb.org/resources/real-presence-jesus-christ-sacrament-eucharist | The Real Presence of Jesus Christ in the Sacrament of the Eucharist: Basic Questions and Answers | what-is-the-eucharist | Eucharistic teaching | not verified (403) |
+| https://bible.usccb.org/daily-bible-reading | Daily Bible Readings | how-to-pray | The day's readings | not verified (403) |
+
+### Review still needed (queue)
+
+26. **Spiritual Warfare resources (Phase 6B):** a theologian or priest to confirm the replacement sentences on
+    spiritual-warfare and temptation and the Miraculous Medal note; the owner or any reviewer to check the six USCCB
+    links in a browser; Level 2 review (watched in full) of the five newly held recordings before any is attached;
+    the Paul VI audience, *Life of Antony* and de Caussade only with qualified framing.

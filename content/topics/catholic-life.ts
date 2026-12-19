@@ -80,7 +80,7 @@ export const catholicLife: Topic[] = [
       ],
       documents: ["canon-law-sunday", "paenitemini", "usccb-penance-abstinence"],
     },
-    resources: ["usccb-fast-abstinence", "video-schmitz-reasons-fasting", "vid-dogma-doctrine-and-meat-on-fridays"],
+    resources: ["usccb-fast-abstinence", "aquinas-summa-ii-ii-q147", "video-schmitz-reasons-fasting", "vid-dogma-doctrine-and-meat-on-fridays"],
     related: ["repentance-and-conversion", "lent", "ash-wednesday", "holy-week", "how-to-go-to-confession"],
   },
   {

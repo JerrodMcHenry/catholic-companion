@@ -110,6 +110,7 @@ export const creationTopics: Topic[] = [
         { passage: "Matthew 26:36–46", url: bible("matthew/26") },
       ],
     },
+    resources: ["augustine-enchiridion", "st-summa-i-q22"],
     related: ["trusting-god-when-anxious", "problem-of-evil", "unanswered-prayer", "what-is-grace", "satan-and-demons", "creation"],
   },
   {

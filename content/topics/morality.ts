@@ -311,8 +311,9 @@ export const morality: Topic[] = [
         { passage: "Matthew 6:1–18", url: bible("matthew/6") },
         { passage: "Luke 22:54–62", url: bible("luke/22") },
       ],
-      documents: ["paenitemini"],
+      documents: ["reconciliatio-et-paenitentia", "paenitemini"],
     },
+    resources: ["st-augustine-confessions-8", "aquinas-summa-iii-q85"],
     related: ["confession", "how-to-go-to-confession", "mortal-and-venial-sin", "fasting-and-abstinence", "lent", "what-is-sin", "what-is-grace"],
   },
   {

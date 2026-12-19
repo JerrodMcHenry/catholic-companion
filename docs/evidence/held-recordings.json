@@ -1,6 +1,6 @@
 {
  "description": "Recordings held from Catholic Companion (multimedia review). A held recording is removed from the resource registry and every placement; it may return only when its stated condition is met. Checked by lib/held.test.ts.",
- "updated": "2026-12-14 (NE5: audit of the NE4B and NE4D–NE4E media, 19 added)",
+ "updated": "2026-12-18 (Spiritual Warfare Phase 6B: five Phase 6A candidates deferred; Angels and Demons (Aquinas 101) was already held)",
  "recordings": [
   {
    "id": "video-horn-wacky-theories-nicaea",
@@ -1074,6 +1074,66 @@
    "levelWhenHeld": "supplementary",
    "heldOn": "2026-12-14 (NE5 audit; placed on Job in NE4B)",
    "reasonAndCondition": "Suffering: held with the homepage suffering question and the other suffering recordings until watched in full and given pastoral sign-off."
+  },
+  {
+   "id": "video-ciy-44-scandal-of-evil",
+   "title": "Day 44: The Scandal of Evil — The Catechism in a Year (with Fr. Mike Schmitz)",
+   "presenter": "Fr. Mike Schmitz",
+   "source": "The Catechism in a Year",
+   "url": "https://www.youtube.com/watch?v=Ha3Hsi15CQs",
+   "youtubeId": "Ha3Hsi15CQs",
+   "duration": "18 min",
+   "levelWhenHeld": "supplementary",
+   "heldOn": "2026-12-18 (Spiritual Warfare Phase 6B: researched in Phase 6A, deferred by the owner; never published)",
+   "reasonAndCondition": "Candidate for divine-providence (CCC 309–314, per third-party episode listings). The publisher's description states that the episode was found in conformity with the Catechism by the USCCB's Institute on the Catechism; that statement is the publisher's, and this episode itself has not been reviewed here. Condition: watched in full (Level 2 or higher) and the owner's approval to attach it."
+  },
+  {
+   "id": "video-ti-random-events-free-choices",
+   "title": "How God Can Guide Random Events & Free Choices (Aquinas 101)",
+   "presenter": "Fr. Dominic Legge, O.P.",
+   "source": "The Thomistic Institute",
+   "url": "https://www.youtube.com/watch?v=n_HrUHPMcjk",
+   "youtubeId": "n_HrUHPMcjk",
+   "duration": "6 min",
+   "levelWhenHeld": "supplementary",
+   "heldOn": "2026-12-18 (Spiritual Warfare Phase 6B: researched in Phase 6A, deferred by the owner; never published)",
+   "reasonAndCondition": "Candidate for divine-providence (first and secondary causes); presenter named in the publisher's description; human-made English captions listed. Condition: watched in full (Level 2 or higher) and the owner's approval to attach it."
+  },
+  {
+   "id": "video-ciy-196-conversion-baptized",
+   "title": "Day 196: Conversion of the Baptized — The Catechism in a Year (with Fr. Mike Schmitz)",
+   "presenter": "Fr. Mike Schmitz",
+   "source": "The Catechism in a Year",
+   "url": "https://www.youtube.com/watch?v=5iBovbP21Ew",
+   "youtubeId": "5iBovbP21Ew",
+   "duration": "19 min",
+   "levelWhenHeld": "supplementary",
+   "heldOn": "2026-12-18 (Spiritual Warfare Phase 6B: researched in Phase 6A, deferred by the owner; never published)",
+   "reasonAndCondition": "Candidate for repentance-and-conversion (CCC 1427–1433, per third-party episode listings). The publisher's description states that the episode was found in conformity with the Catechism by the USCCB's Institute on the Catechism; that statement is the publisher's, and this episode itself has not been reviewed here. Condition: watched in full (Level 2 or higher) and the owner's approval to attach it."
+  },
+  {
+   "id": "video-ciy-197-forms-of-penance",
+   "title": "Day 197: Forms of Penance — The Catechism in a Year (with Fr. Mike Schmitz)",
+   "presenter": "Fr. Mike Schmitz",
+   "source": "The Catechism in a Year",
+   "url": "https://www.youtube.com/watch?v=JMlJQTvW4bY",
+   "youtubeId": "JMlJQTvW4bY",
+   "duration": "19 min",
+   "levelWhenHeld": "supplementary",
+   "heldOn": "2026-12-18 (Spiritual Warfare Phase 6B: researched in Phase 6A, deferred by the owner; never published)",
+   "reasonAndCondition": "Candidate for repentance-and-conversion. The publisher's description states that the episode was found in conformity with the Catechism by the USCCB's Institute on the Catechism; that statement is the publisher's, and this episode itself has not been reviewed here. Condition: watched in full (Level 2 or higher) and the owner's approval to attach it."
+  },
+  {
+   "id": "video-ciy-55-fall-of-the-angels",
+   "title": "Day 55: The Fall of the Angels — The Catechism in a Year (with Fr. Mike Schmitz)",
+   "presenter": "Fr. Mike Schmitz",
+   "source": "The Catechism in a Year",
+   "url": "https://www.youtube.com/watch?v=QiJL024zpmc",
+   "youtubeId": "QiJL024zpmc",
+   "duration": "19 min",
+   "levelWhenHeld": "supplementary",
+   "heldOn": "2026-12-18 (Spiritual Warfare Phase 6B: researched in Phase 6A, deferred by the owner; never published)",
+   "reasonAndCondition": "Candidate for satan-and-demons (CCC 391–395, per third-party episode listings); a Spiritual Warfare subject, so the review should include a priest or theologian. The publisher's description states that the episode was found in conformity with the Catechism by the USCCB's Institute on the Catechism; that statement is the publisher's, and this episode itself has not been reviewed here. Condition: watched in full (Level 2 or higher) and the owner's approval to attach it."
   }
  ]
 }
