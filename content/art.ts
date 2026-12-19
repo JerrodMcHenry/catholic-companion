@@ -204,6 +204,15 @@ export const artPlacement = {
     hope: "home-christ",
     living: "proclamation",
   },
+  // Spiritual Warfare (2026-12-18): one work for each way in, already verified and used elsewhere. The risen Christ for
+  // understanding (the victory is his); Christ fasting in the wilderness for temptation; the Angelus, prayer in the midst
+  // of ordinary work, for the spiritual life; Christ the Consoler for clarity and peace. Nothing frightening is shown.
+  warfare: {
+    "spiritual-world": "resurrection",
+    temptation: "lent",
+    strengthen: "pray-hero",
+    further: "home-christ",
+  },
   journey: {
     eucharist: "institution",
     mary: "annunciation",

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArtHeader } from "@/components/artwork";
+import { ArtHeader, SectionArtHeader } from "@/components/artwork";
+import { SearchHandoffForm } from "@/components/search-handoff-form";
+import { artFor } from "@/content/art";
 import { BackLink, CardLink, PdfGuide, SectionTitle, TopicList } from "@/components/cards";
-import { categories, getCategory, MASS_RESPONSES_GUIDE, massSections, resourcesFor, SAINTS_CATEGORY, saintCollections, topicsFor, topicsIn, type Category } from "@/content";
+import { categories, getCategory, getTopic, MASS_RESPONSES_GUIDE, massSections, resourcesFor, SAINTS_CATEGORY, saintCollections, topicsFor, topicsIn, type Category } from "@/content";
 import { categoryDestination, destinationPage } from "@/content/navigation";
 
 export const dynamicParams = false; // Unknown categories are a 404.
@@ -22,67 +24,135 @@ export async function generateMetadata({ params }: PageProps<"/category/[slug]">
 const backFor = (slug: string) =>
   slug === "faith-and-life" ? { href: "/life", label: "Every Season of Life" } : destinationPage[categoryDestination[slug]];
 
-const shield = (
-  <svg aria-hidden="true" viewBox="0 0 24 24" className="size-12 shrink-0 text-feature-ink sm:size-14" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6zM12 8v7.5M9.3 10.7h5.4" />
-  </svg>
-);
-
-// Spiritual Warfare is a primary destination (a tab, as before NE1; restored 2026-12-12): its ten topics in four groups, with the practical guides
-// from elsewhere in the app (prayer, Confession, the Eucharist, virtue) linked at their own addresses.
+// Spiritual Warfare is a primary destination (a tab, as before NE1; restored 2026-12-12): its fourteen topics in four
+// groups, with the practical guides from elsewhere in the app (prayer, Confession, the Eucharist, virtue) linked at their
+// own addresses.
+// Hub Experience (Phase 3, 2026-12-18), after the Live hub: a short opening that leads with Christ's victory, the shared
+// search, and four ways in that go to the four groups. The groups keep their anchors (#spiritual-world, #temptation,
+// #strengthen, #further; linked from Live), their topics and their order, and their introductions, which carry the
+// safeguards (sacramentals are never charms; talk with a parish priest). Each topic now says in a line what it teaches,
+// in our own words from its short answer (content/topics); each group has a small credited work of art (content/art.ts).
 const warfareGroups = [
   {
     id: "spiritual-world",
-    title: "Understand the Spiritual World",
+    title: "Understand Spiritual Warfare",
+    way: "Christ's victory, the angels and the spiritual struggle",
     intro: "Christ has already won the victory over evil. Begin with what the Church teaches about the spiritual world.",
-    slugs: ["spiritual-warfare", "angels", "satan-and-demons"],
+    icon: <path d="M12 3v18M7 8.5h10" />,
+    topics: [
+      ["spiritual-warfare", "The struggle every Christian faces, why it begins with Christ's victory, and how we grow through faith, prayer and the sacraments."],
+      ["angels", "Who the angels are, how they worship God and care for us, and how devotion to them leads us to him."],
+      ["satan-and-demons", "What the Church teaches about the devil: a creature whose power is limited, already defeated by Christ."],
+    ],
   },
   {
     id: "temptation",
-    title: "Fight Temptation & Grow in Virtue",
+    title: "Overcome Temptation",
+    way: "Temptation, sin, discernment and growing in virtue",
     intro: "Being tempted is not a sin. Learn to recognize and resist temptation, and to grow in virtue by God's grace.",
-    slugs: ["temptation", "capital-sins", "discernment", "virtues"],
+    icon: <path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6zM12 8v7.5M9.3 10.7h5.4" />,
+    topics: [
+      ["temptation", "Why being tempted is not a sin, when sin begins, and practical ways to resist with God's grace."],
+      ["capital-sins", "Pride, greed, lust, envy, gluttony, anger and sloth: where many sins begin, and the virtues that heal them."],
+      ["discernment", "How to notice God's leading in your thoughts and choices, through prayer, Scripture and wise counsel."],
+      ["virtues", "Faith, hope and charity, and the four cardinal virtues: how holiness grows day by day."],
+    ],
   },
   {
     id: "strengthen",
     title: "Strengthen Your Spiritual Life",
+    way: "Prayer, Confession, the Eucharist and sacramentals",
     intro:
       "Christ strengthens us by his grace: through prayer, repentance and Confession, the Eucharist and the other sacraments, and growth in virtue. Sacramentals are aids to prayer, never charms or guarantees against harm.",
-    slugs: ["daily-spiritual-life", "how-to-pray", "how-to-go-to-confession", "what-is-the-eucharist", "sacramentals"],
+    icon: <path d="M12 2.5c1.6 1.5 1.6 3.2 0 4.5-1.6-1.3-1.6-3 0-4.5zM9 10h6v11H9zM6 21h12" />,
+    topics: [
+      ["daily-spiritual-life", "A few minutes of prayer morning and night, with Sunday Mass and Confession: simple ways of staying close to God."],
+      ["how-to-pray", "How to begin simply and regularly, and what to do with distractions and dry spells."],
+      ["how-to-go-to-confession", "What to do and say, step by step, from examining your conscience to absolution."],
+      ["what-is-the-eucharist", "Christ's Body and Blood, given at every Mass, and why it is the source and summit of the Christian life."],
+      ["sacramentals", "Blessings, holy water, medals and more: how they help us pray, and why they are never charms."],
+    ],
   },
   {
     id: "further",
-    title: "Further Understanding",
+    title: "Find Clarity & Peace",
+    way: "The occult and exorcism, with pastoral guidance",
     intro: "What the Church teaches about the occult and about exorcism. If something you have experienced worries you, talk with a parish priest.",
-    slugs: ["occult-practices", "exorcism-and-deliverance"],
+    icon: <path d="M12 3v2M4.9 5.9l1.4 1.4M19.1 5.9l-1.4 1.4M3 13h2M19 13h2M7 17a5 5 0 1 1 10 0M3 20h18" />,
+    topics: [
+      ["occult-practices", "Why fortune-telling, mediums and the like conflict with trust in God, and the way back if you have taken part."],
+      ["exorcism-and-deliverance", "What exorcism is and who may perform it, how it differs from ordinary prayer, and where to turn for help."],
+    ],
   },
-];
+] as const;
+const waySvg = { "aria-hidden": true, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+const textLink = "font-medium text-accent underline decoration-line underline-offset-4 hover:decoration-gold";
 
 function SpiritualWarfarePage() {
   return (
-    <div className="mx-auto max-w-3xl">
-      <div className="rounded-3xl border border-feature-line bg-feature p-5 sm:p-7">
-        <ArtHeader at={["page", "warfare"]}>
-          <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
-            <span className="flex size-16 shrink-0 items-center justify-center rounded-2xl border border-feature-line bg-feature-well sm:size-20">{shield}</span>
-            <div>
-              <h1 className="type-h1 text-ink">Spiritual Warfare</h1>
-              <p className="mt-1 text-lg leading-snug font-semibold text-ink sm:text-xl">Understand the battle. Grow stronger in Christ.</p>
-            </div>
-          </div>
-          <p className="mt-4 leading-relaxed text-ink-soft">
-            Understand the spiritual world, resist temptation, overcome sinful habits and grow in holiness through God&rsquo;s grace.
+    <div className="mx-auto max-w-5xl">
+      <div className="rounded-3xl border border-feature-line bg-feature p-4 sm:p-7">
+        <ArtHeader at={["page", "warfare"]} compactPhone>
+          <p className="text-sm font-semibold tracking-wide text-feature-ink uppercase">Spiritual Warfare</p>
+          <h1 className="type-h1 mt-1 text-ink">Stand Firm in Christ</h1>
+          <p className="mt-3 max-w-2xl text-ink-soft sm:text-lg">
+            Christ has already won the victory over evil. Learn what the Church teaches about the spiritual struggle,
+            and grow in grace: resist temptation, pray, and live with confidence in God&rsquo;s love.
           </p>
+
+          {/* The same in-memory search hand-off as Home and Live: no query in the address. */}
+          <SearchHandoffForm role="search" aria-label="Search Catholic Companion" className="relative mt-5 max-w-2xl">
+            <label htmlFor="warfare-search" className="sr-only">Ask a question: search Catholic Companion</label>
+            <svg {...waySvg} strokeWidth={2} className="pointer-events-none absolute top-1/2 left-5 size-5 -translate-y-1/2 text-ink-soft">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20.5 20.5-4.5-4.5" />
+            </svg>
+            <input
+              id="warfare-search"
+              type="search"
+              enterKeyHint="search"
+              autoComplete="off"
+              placeholder="Ask a question"
+              className="min-h-15 w-full rounded-2xl border border-line bg-card pr-4 pl-13 text-lg text-ink shadow-sm transition-colors placeholder:text-ink-soft focus:border-gold-ink focus:outline-none"
+            />
+          </SearchHandoffForm>
+
+          <nav aria-label="Ways into Spiritual Warfare" className="mt-5">
+            <ul className="grid gap-3 min-[22.5rem]:grid-cols-2">
+              {warfareGroups.map((g) => (
+                <li key={g.id}>
+                  <a href={`#${g.id}`} className="group flex h-full min-h-11 items-start gap-3 rounded-xl border border-line bg-card p-3 transition-colors hover:border-gold hover:bg-tint sm:p-4">
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-well text-accent max-sm:hidden">
+                      <svg {...waySvg} className="size-6">{g.icon}</svg>
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block leading-snug font-semibold text-ink group-hover:text-accent">{g.title}</span>
+                      <span className="mt-0.5 block text-[0.9375rem] leading-snug text-ink-soft">{g.way}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-base text-ink-soft">
+              New here? Begin with <Link href="/topic/spiritual-warfare" className={textLink}>What is spiritual warfare?</Link>{" "}
+              Ready to pray? <Link href="/prayer" className={textLink}>Pray</Link>
+            </p>
+          </nav>
         </ArtHeader>
       </div>
 
       <OciaNote href="/start#growth">In OCIA or newly received? Temptation, doubt, dryness, the Scrutinies and the minor exorcisms, explained for people becoming Catholic, in the OCIA Companion.</OciaNote>
 
       {warfareGroups.map((g) => (
-        <section key={g.id} id={g.id} aria-labelledby={`${g.id}-title`} className="mt-10 scroll-mt-6">
-          <SectionTitle id={`${g.id}-title`}>{g.title}</SectionTitle>
-          <p className="-mt-2 mb-4 leading-relaxed text-ink-soft">{g.intro}</p>
-          <TopicList topics={topicsFor(g.slugs)} />
+        <section key={g.id} id={g.id} aria-labelledby={`${g.id}-title`} className="mt-12 scroll-mt-6">
+          <SectionArtHeader id={g.id} title={g.title} description={g.intro} art={artFor("warfare", g.id)} />
+          <ul className="grid gap-3 md:grid-cols-2">
+            {g.topics.map(([slug, line]) => (
+              <li key={slug}>
+                <CardLink href={`/topic/${slug}`} title={getTopic(slug)!.question} description={line} />
+              </li>
+            ))}
+          </ul>
         </section>
       ))}
     </div>

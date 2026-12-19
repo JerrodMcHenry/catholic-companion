@@ -3,8 +3,9 @@
 // dimensions set so nothing shifts as it loads. The caption names the work, the artist and the date, and links to its
 // full record on the Sacred Art page. Alternative text describes what is shown; the caption says what it is.
 
+import Link from "next/link";
 import { ArtCaption, ArtImage, type ArtCrop } from "@/components/art-image";
-import { artFor, getArt, type ArtPlace } from "@/content/art";
+import { artFor, getArt, type ArtPlace, type Artwork as ArtRecord } from "@/content/art";
 
 type Props = {
   id: string;
@@ -112,5 +113,31 @@ export function ArtPlate({
       </div>
       <ArtCaption art={a} caption="full" />
     </figure>
+  );
+}
+
+/** A section's heading (Live's seasons; Spiritual Warfare's four ways in): its title and a sentence, beside a small
+ *  square of its work of art, which is credited. The picture is decorative here: the credit names it. */
+export function SectionArtHeader({ id, title, description, art }: { id: string; title: string; description: string; art?: ArtRecord }) {
+  return (
+    <div className="mb-5 flex items-start gap-4">
+      {art && (
+        <div className="w-20 shrink-0 overflow-hidden rounded-xl border border-line sm:w-28">
+          <ArtImage art={art} decorative sizes="(min-width: 40rem) 7rem, 5rem" className="aspect-square object-cover" />
+        </div>
+      )}
+      <div className="min-w-0">
+        <h2 id={`${id}-title`} className="type-h2 text-ink">{title}</h2>
+        <p className="mt-1 max-w-2xl text-ink-soft">{description}</p>
+        {art && (
+          <p className="mt-1 text-[0.875rem] text-ink-soft">
+            Art:{" "}
+            <Link href={`/sacred-art#${art.id}`} className="underline decoration-line underline-offset-4 hover:text-accent">
+              <cite className="not-italic">{art.title}</cite>, {art.artist}
+            </Link>
+          </p>
+        )}
+      </div>
+    </div>
   );
 }

@@ -4,8 +4,7 @@ import { ToSections } from "@/components/cards";
 import { CrisisNotice } from "@/components/crisis-notice";
 import { quickLink as topic } from "@/components/quick-link";
 import { getLifeGroup, lifeSeasons } from "@/content";
-import { ArtHeader } from "@/components/artwork";
-import { ArtImage } from "@/components/art-image";
+import { ArtHeader, SectionArtHeader } from "@/components/artwork";
 import { artFor } from "@/content/art";
 import { LifeGroupCard } from "@/components/life-groups";
 import { SearchHandoffForm } from "@/components/search-handoff-form";
@@ -222,7 +221,7 @@ export default function LivePage() {
       <div id="seasons" className="scroll-mt-6">
         {lifeSeasons.map((season) => (
           <section key={season.id} id={season.id} aria-labelledby={`${season.id}-title`} className="mt-12 scroll-mt-6">
-            <SeasonHeader id={season.id} title={season.title} description={season.description} art={artFor("live", season.id)} />
+            <SectionArtHeader id={season.id} title={season.title} description={season.description} art={artFor("live", season.id)} />
             <ul className="grid gap-4 md:grid-cols-2">
               {season.groups.map((id) => <li key={id}><LifeGroupCard group={getLifeGroup(id)!} /></li>)}
             </ul>
@@ -252,7 +251,7 @@ export default function LivePage() {
       </div>
 
       <section id="living" aria-labelledby="living-title" className="mt-12 scroll-mt-6">
-        <SeasonHeader
+        <SectionArtHeader
           id="living"
           title="Living your Catholic faith"
           description="The Mass and the sacraments, prayer, holiness, your parish and serving others: the life of the Church that carries us through every season."
@@ -313,31 +312,6 @@ export default function LivePage() {
         </div>
         <ToSections />
       </section>
-    </div>
-  );
-}
-
-/** A season's heading: its title and a sentence, beside a small square of its work of art, which is credited. */
-function SeasonHeader({ id, title, description, art }: { id: string; title: string; description: string; art?: ReturnType<typeof artFor> }) {
-  return (
-    <div className="mb-5 flex items-start gap-4">
-      {art && (
-        <div className="w-20 shrink-0 overflow-hidden rounded-xl border border-line sm:w-28">
-          <ArtImage art={art} decorative sizes="(min-width: 40rem) 7rem, 5rem" className="aspect-square object-cover" />
-        </div>
-      )}
-      <div className="min-w-0">
-        <h2 id={`${id}-title`} className="type-h2 text-ink">{title}</h2>
-        <p className="mt-1 max-w-2xl text-ink-soft">{description}</p>
-        {art && (
-          <p className="mt-1 text-[0.875rem] text-ink-soft">
-            Art:{" "}
-            <Link href={`/sacred-art#${art.id}`} className="underline decoration-line underline-offset-4 hover:text-accent">
-              <cite className="not-italic">{art.title}</cite>, {art.artist}
-            </Link>
-          </p>
-        )}
-      </div>
     </div>
   );
 }
