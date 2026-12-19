@@ -132,7 +132,7 @@ export function SectionArtHeader({ id, title, description, art }: { id: string; 
         {art && (
           <p className="mt-1 text-[0.875rem] text-ink-soft">
             Art:{" "}
-            <Link href={`/sacred-art#${art.id}`} className="underline decoration-line underline-offset-4 hover:text-accent">
+            <Link href={`/sacred-art#${art.id}`} className="py-3.5 underline decoration-line underline-offset-4 hover:text-accent">
               <cite className="not-italic">{art.title}</cite>, {art.artist}
             </Link>
           </p>

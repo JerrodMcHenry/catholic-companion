@@ -1698,21 +1698,45 @@ URLs are unchanged, and the United States fasting wording is unchanged.
 
 | URL | Expected title | Topic | Why it matters | Status |
 |---|---|---|---|---|
-| https://www.usccb.org/prayer-and-worship/liturgical-year-and-calendar/lent/catholic-information-on-lenten-fast-and-abstinence | Catholic Information on Lenten Fast and Abstinence | fasting-and-abstinence | The current US rules | not verified (403) |
-| https://www.usccb.org/prayer-and-worship/liturgical-year-and-calendar/lent/us-bishops-pastoral-statement-on-penance-and-abstinence | Pastoral Statement on Penance and Abstinence | fasting-and-abstinence | US Friday penance (1966) | not verified (403) |
-| https://www.usccb.org/beliefs-and-teachings/how-we-teach/new-evangelization/jubilee-of-mercy/the-spiritual-works-of-mercy | The Spiritual Works of Mercy | virtues | Works of mercy | not verified (403) |
-| https://www.usccb.org/prayer-and-worship/sacraments-and-sacramentals/penance/examinations-of-conscience | Examinations of Conscience | how-to-go-to-confession | Preparing for Confession | not verified (403) |
-| https://www.usccb.org/resources/real-presence-jesus-christ-sacrament-eucharist | The Real Presence of Jesus Christ in the Sacrament of the Eucharist: Basic Questions and Answers | what-is-the-eucharist | Eucharistic teaching | not verified (403) |
-| https://bible.usccb.org/daily-bible-reading | Daily Bible Readings | how-to-pray | The day's readings | not verified (403) |
+| https://www.usccb.org/prayer-and-worship/liturgical-year-and-calendar/lent/catholic-information-on-lenten-fast-and-abstinence | Catholic Information on Lenten Fast and Abstinence | fasting-and-abstinence | The current US rules | 403 to scripts; verified in Chrome 2026-12-19 (see below) |
+| https://www.usccb.org/prayer-and-worship/liturgical-year-and-calendar/lent/us-bishops-pastoral-statement-on-penance-and-abstinence | Pastoral Statement on Penance and Abstinence | fasting-and-abstinence | US Friday penance (1966) | 403 to scripts; verified in Chrome 2026-12-19 (see below) |
+| https://www.usccb.org/beliefs-and-teachings/how-we-teach/new-evangelization/jubilee-of-mercy/the-spiritual-works-of-mercy | The Spiritual Works of Mercy | virtues | Works of mercy | 403 to scripts; verified in Chrome 2026-12-19 (see below) |
+| https://www.usccb.org/prayer-and-worship/sacraments-and-sacramentals/penance/examinations-of-conscience | Examinations of Conscience | how-to-go-to-confession | Preparing for Confession | 403 to scripts; verified in Chrome 2026-12-19 (see below) |
+| https://www.usccb.org/resources/real-presence-jesus-christ-sacrament-eucharist | The Real Presence of Jesus Christ in the Sacrament of the Eucharist: Basic Questions and Answers | what-is-the-eucharist | Eucharistic teaching | 403 to scripts; verified in Chrome 2026-12-19 (see below) |
+| https://bible.usccb.org/daily-bible-reading | Daily Bible Readings | how-to-pray | The day's readings | 403 to scripts; verified in Chrome 2026-12-19 (see below) |
+
+**Browser verification (Spiritual Warfare Phase 8A and 8B, 2026-12-19).** The six links above refuse automated
+requests (HTTP 403), which is not evidence of a broken link. Each was opened in an ordinary Chrome session (Claude in
+Chrome), and the page title and address were read after the page had loaded. This confirms availability and the
+destination only; it is not a review of the pages' content.
+
+| Link | Destination after loading | Page title |
+|---|---|---|
+| …/lent/catholic-information-on-lenten-fast-and-abstinence | Same address | Fast & Abstinence |
+| …/lent/us-bishops-pastoral-statement-on-penance-and-abstinence | Same address | Pastoral Statement on Penance and Abstinence |
+| …/jubilee-of-mercy/the-spiritual-works-of-mercy | Same address | The Spiritual Works of Mercy |
+| …/penance/examinations-of-conscience | Same address | Examinations of Conscience |
+| …/resources/real-presence-jesus-christ-sacrament-eucharist | Same address | The Real Presence of Jesus Christ in the Sacrament of the Eucharist: Basic Questions and Answers (2001) |
+| https://bible.usccb.org/daily-bible-reading | Same address, after a short "Checking connection" page that cleared by itself (nothing was done to pass it; rechecked in Phase 8B) | Daily Bible Reading - (the day's date) |
+
+Content checked against the source, beyond availability: on `/topic/fasting-and-abstinence`, the quotations from
+"Fast & Abstinence" (the paschal fast) and from the Pastoral Statement (§§22, 24) match word for word (Phase 8A).
+In Phase 8B the "Who is excused" list on that page was traced to the USCCB "What is Lent?" page
+(https://www.usccb.org/prayer-worship/liturgical-year/lent, the FAQ "Are there exemptions other than for age…"; the
+older `…/lent/questions-and-answers-about-lent` address redirects there; the longer
+`…/questions-and-answers-about-lent-and-lenten-practices` address returns "Page not found") and is now cited to it.
+No other USCCB page was marked verified.
 
 ### Review still needed (queue)
 
 26. **Spiritual Warfare resources (Phase 6B):** a theologian or priest to confirm the replacement sentences on
     spiritual-warfare and temptation and the Miraculous Medal note; the owner or any reviewer to check the six USCCB
-    links in a browser; Level 2 review (watched in full) of the five newly held recordings before any is attached;
+    links in a browser (done in Chrome, 2026-12-19: availability and titles only, see above); Level 2 review (watched in full) of the five newly held recordings before any is attached;
     the Paul VI audience, *Life of Antony* and de Caussade only with qualified framing.
 27. **"From vice to virtue" (Spiritual Warfare Phase 7, 2026-12-19):** a theologian or priest to review the seven
     panels on capital-sins, especially the pairings and the "What it is not" lines; a pastoral or clinical reviewer
     for the gluttony, anger and sloth safeguards. The deliverance and spiritual warfare review package
     (`docs/review/packages/02-deliverance-and-spiritual-warfare.md`, item 9.4 and gating-matrix row 10) needs updating:
     its Ripperger attributions are out of date. Sources are in `docs/evidence/phase-7-faith-life-warfare.md` §12.
+    *Phase 8B (2026-12-19): the package, item 9.4 and gating-matrix row 10 were updated; the panels were corrected and
+    are now review items 2.49 and 7.24 (index SW-R6 and SW-R7 in `docs/review-packages.md`).*

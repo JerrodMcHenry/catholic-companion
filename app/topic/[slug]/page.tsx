@@ -370,7 +370,7 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
 
       {topic.slug === "virtues" && (
         <div className="mt-6">
-          <CardLink href="/topic/capital-sins#from-vice-to-virtue" eyebrow="Explore" title="From vice to virtue" description="The seven capital sins one at a time, with virtues that heal them through God's grace." />
+          <CardLink href="/topic/capital-sins#from-vice-to-virtue" eyebrow="Explore" title="From vice to virtue" description="The seven capital sins one at a time, and the virtues that oppose them, which grow through God's grace and our cooperation." />
         </div>
       )}
 
@@ -689,6 +689,7 @@ function ViceToVirtue() {
       <Hint className="mb-2">{v.hint}</Hint>
       <Chooser
         label="The seven capital sins"
+        back="Back to the seven sins"
         listClassName="flex flex-wrap gap-1.5"
         items={v.items.map((it) => ({
           id: it.id,
@@ -697,7 +698,7 @@ function ViceToVirtue() {
             <article className="mt-2 rounded-2xl border border-line bg-card px-4 py-4 sm:px-6 sm:py-5">
               <h3 className="type-h3 text-ink">
                 {it.vice} <span aria-hidden="true" className="text-gold-ink">→</span>
-                <span className="sr-only"> and the virtue that heals it:</span> {it.virtues}
+                <span className="sr-only"> and the virtues that oppose it:</span> {it.virtues}
               </h3>
               <dl className="mt-3 space-y-3 text-base">
                 {row("The vice", <Segments segments={cite(it.vicePart)} />)}

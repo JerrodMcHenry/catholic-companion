@@ -54,7 +54,7 @@ const warfareGroups = [
     icon: <path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6zM12 8v7.5M9.3 10.7h5.4" />,
     topics: [
       ["temptation", "Why being tempted is not a sin, when sin begins, and practical ways to resist with God's grace."],
-      ["capital-sins", "Pride, greed, lust, envy, gluttony, anger and sloth: where many sins begin, and the virtues that heal them."],
+      ["capital-sins", "Pride, greed, lust, envy, gluttony, anger and sloth: where many sins begin, and the virtues that oppose them."],
       ["discernment", "How to notice God's leading in your thoughts and choices, through prayer, Scripture and wise counsel."],
       ["virtues", "Faith, hope and charity, and the four cardinal virtues: how holiness grows day by day."],
     ],

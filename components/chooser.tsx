@@ -12,7 +12,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import { reveal, ScrollRow } from "@/components/explorer-ui";
+import { BackToChooser, reveal, ScrollRow } from "@/components/explorer-ui";
 
 export type ChooserItem = { id: string; tab: ReactNode; panel: ReactNode };
 type Variant = "chips" | "tiles" | "steps";
@@ -40,6 +40,7 @@ export function Chooser({
   className = "",
   panelClassName = "",
   listClassName,
+  back,
 }: {
   label: string;
   items: ChooserItem[];
@@ -48,6 +49,8 @@ export function Chooser({
   className?: string;
   panelClassName?: string;
   listClassName?: string;
+  /** A "Back to…" link after the panel that returns to the selected choice (long panels on a phone). */
+  back?: string;
 }) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const [selected, setSelected] = useState(initial ?? items[0]?.id);
@@ -106,13 +109,15 @@ export function Chooser({
   );
   return (
     <div className={className} data-chooser>
+      {/* Without JavaScript every panel shows. The rule sits in Tailwind's base layer: an !important rule there outranks
+          an unlayered one, so the preflight's `[hidden]{display:none!important}` would otherwise win (Phase 8B). */}
       <noscript>
         <style>
-          {"[data-chooser] [role=tabpanel][hidden]{display:block!important}"}
+          {"@layer base{[data-chooser] [role=tabpanel][hidden]{display:block!important}}[data-chooser] [data-back]{display:none}"}
         </style>
       </noscript>
       {variant === "chips" ? (
-        <ScrollRow className="-mx-1 overflow-x-auto px-1 pt-1 pb-2">
+        <ScrollRow className="-mx-1.5 overflow-x-auto px-1.5 pt-2 pb-2">
           {list}
         </ScrollRow>
       ) : (
@@ -133,6 +138,11 @@ export function Chooser({
           </div>
         ))}
       </div>
+      {back && (
+        <div data-back>
+          <BackToChooser id={tabId(selected)} label={back} always />
+        </div>
+      )}
     </div>
   );
 }

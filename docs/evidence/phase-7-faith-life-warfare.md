@@ -230,3 +230,69 @@ of conscience.
 - `docs/review/packages/02-deliverance-and-spiritual-warfare.md` (item 9.4, and gating-matrix row 10) still
   attributes passages to Fr. Chad Ripperger. Since Phase 6B the only Ripperger item in the app is the linked List of
   Virtues PDF, so the package needs updating. It was not rewritten in this phase.
+  *Updated in Phase 8B (2026-12-19); see §13.*
+
+## 13. Spiritual Warfare Phase 8B: final refinement (2026-12-19)
+
+The corrections from the Phase 8A audit (findings F1–F17) and the owner's decisions D1–D6. AI-assisted editing and
+automated and scripted browser checks only: nothing here is qualified theological, pastoral, canonical, clinical or
+accessibility review, and nothing is ecclesiastically approved.
+
+**Content.**
+
+| Finding | Change | Source checked |
+|---|---|---|
+| F1 | Pairings agree in the panels, the capital-sins paragraphs and Virtues: humility; generosity and detachment; chastity; charity and kindness; temperance; meekness and patience; diligence and zeal for God. "One opposing virtue" became "opposing virtues", with "not a complete or exclusive list" and charity animating all the virtues. The label "Envy, and kindness" is kept so `#envy-and-kindness` still works (D1); the charity sentence is added beneath it | CCC 1827, 2540, 2544, 2554 |
+| F2 | Sacramentals: the medal sentence now cites Directory on Popular Piety 206 only for the 1830 apparitions and "never to be regarded as a talisman", and CCC 67 for private revelation. No approval claim in the topic; the resource note (Catholic Encyclopedia) keeps the 1832 approval as that source's account | DPP 206 (vatican.va, read in Phase 8A); CCC 67 |
+| F3 | Related questions: Temptation lists Unwanted thoughts; Is Satan real? and What is spiritual warfare? list Trusting God when anxious and Unwanted thoughts, within the first four entries | Existing slugs |
+| F5 | Sloth "What it is not": the owner's approved wording; the virtue line says joy "can grow again"; the vice line explains that CCC 2733 uses "depression" in an older spiritual sense, not as a diagnosis; the capital-sins sloth paragraph says acedia is not clinical depression though the two can coexist | CCC 2094, 2733 |
+| F6 | "Heal" wording replaced where a virtue was said to heal a vice (hint, screen-reader text, Virtues card, hub card, Virtues paragraph); "healed by grace" kept | — |
+| F9 | Temptation: one passage on Confession after a fall (for serious sin); the self-knowledge paragraph no longer repeats it, and adds that a temptation or unwanted thought not consented to is not a sin | Proverbs 24:16 (paraphrase) |
+| F10 | Temptation: unwanted thoughts establish "neither personal sin nor demonic influence" and are not "a spiritual diagnosis" | — |
+| F11 | Spiritual Warfare: CCC 2851 now cited for the devil only | CCC 2851 |
+| F12 | Fasting "Who is excused": traced to the USCCB "What is Lent?" FAQ (verified in Chrome, 2026-12-19) and cited to it, with its line that the ill should not put their health at further risk | USCCB FAQ; canon 1252 unchanged |
+| F13 | CCC 2853 quoted in full once ("Christ's victory first"); "The end of the story" paraphrases it and points back | CCC 2853 |
+| F14 | Exorcism: unusual experiences "do not establish that demonic activity is occurring, and they should not be used to diagnose it" | — |
+
+**Interface.** F7: the chips row of the shared `Chooser` has `pt-2` and `px-1.5` (with `-mx-1.5`), so the 3 px ring and
+its 2 px offset are not clipped; only the chips variant uses that row (the Defend and debate choosers were tested and are
+unchanged). F8: the art credit links have a 44 px tap area without moving the layout (`-my-2.5 min-h-11` on the caption
+link; `py-3.5` on the inline section credit). Hit-testing found 44–87 px of clickable height on every tested page and
+width, and no overlap with another visible control once every `<details>` was opened. One Home credit keeps 34 px,
+because the next card (not interactive) covers the rest. The separate credit list on `/prayer` (18 px, inline in a
+sentence) was outside this change. F17: `Chooser` takes an optional `back` label and renders the existing
+`BackToChooser` after the panels; capital-sins uses "Back to the seven sins". It returns focus to the selected tab,
+keeps the selection, scrolls without animation when reduced motion is set, and is hidden without JavaScript.
+
+**Correction to earlier reports.** The `Chooser` no-JavaScript fallback did not work: its `<noscript>` rule was
+unlayered, so Tailwind's preflight `[hidden]{display:none!important}` (in the base layer, which outranks unlayered
+`!important` rules) kept every panel but the first hidden. The Phase 7 and 8A reports checked that the seven panels
+were in the static HTML, not that they were displayed. Phase 8B puts the rule in `@layer base`; a page loaded with its
+scripts removed and `<noscript>` unwrapped now shows all seven panels. The same unlayered pattern is in
+`components/ocia-journey.tsx` and `components/defend-experiences.tsx`; they were not changed (outside this phase).
+
+**Regression coverage.** `npm run check:warfare` (`scripts/checks/warfare.mjs`, new; part of `npm run check`) keeps
+the hub's topics and anchors, the Phase 5 topics, anchors, cross-links and search results, the Phase 6 Church
+documents, resources, removed resources, the direct Virtues PDF and the absence of recordings on the specialized pages,
+the Phase 7 pairings, safeguards, static panels and anchors, and each Phase 8B correction. It reads the content data and
+the built HTML. It does not test keyboard use, focus, panel switching, scrolling, back and forward, layout or tap
+targets; those were tested in a browser (below) with scripts that are not kept in the repository.
+
+**Review documents.** `docs/review-packages.md`: items 2.21, 9.2, 9.3, 9.4 and 10.6 updated with dated notes; new items
+2.49, 5.8, 7.24 and 12.23; the SW-R1 to SW-R13 index. `scripts/review/packages.mjs`: package 02's limitation no longer
+names Fr. Ripperger. `scripts/review/build-register.mjs`: a topic's source file is now taken only from a `slug:` that
+opens a line; before, the objection lists in `content/topics/index.ts` (which refer to topics) were taken as their
+definitions. Regenerating with `npm run review:register` added the four new items, updated the edited ones and
+corrected the source path of 28 other items (only that column changed). `docs/permissions-inventory.md` and
+`docs/review/gating-matrix.md`: the owner's link-only acceptance for Fr. Ripperger (D3), after confirming that no
+quotation or paraphrase remains. USCCB links: `docs/evidence/multimedia.md` ("Browser verification").
+
+**Layout (390 px, light and dark identical).** Hub: 7,106 px (Phase 8A 7,084); first "Way in" 466 and first topic
+1,483 (unchanged); Ordinary Path 4,354 (4,332). The 22 px is one more line in the capital-sins card's new wording; the
+other widths are unchanged. From vice to virtue: 2,110–2,422 px at 390 (8A 2,002–2,106) and 1,306–1,436 px at 1,440
+(8A 1,224–1,302): the "Back to the seven sins" row (52 px), 4 px of focus-ring room and the longer safeguard wording
+(sloth most).
+
+**Still outstanding.** Every item in the SW-R index (`docs/review-packages.md`). Screen-reader and switch testing was not
+performed.
+

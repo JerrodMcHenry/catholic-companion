@@ -96,7 +96,7 @@ Unchanged in F3C. Since F3C each category shows two questions and the rest in a 
     purpose: "Confirm that the Spiritual Warfare section and related prayers reflect Church teaching and practice, avoid sensationalism and superstition, keep exorcism and deliverance prayers within their proper limits, and never present illness or distress as demonic.",
     detail: "Start with `/category/spiritual-warfare`, `/prayer/spiritual-protection` (notice: lay Catholics do not use exorcism or deliverance prayers, address demons or try to \"bind\" spirits; anxiety, depression and illness are not signs of demonic activity), and the topics named in the items below. Held recordings for this area remain held (release item P1-8).",
     references: "CCC 391–395, 1673, 2115–2117, 2850–2854; the Rite of Exorcism (De Exorcismis, 1999) as described, not reproduced; the sources cited in each topic.",
-    limitations: "Some topics quote contemporary authors (for example Fr. Ripperger) whose permissions are also pending (package 10).",
+    limitations: "Some topics quote or link to contemporary authors whose permissions are also pending (package 10).",
     consequence: "Unresolved, the Spiritual Warfare section should not be shown to beta testers who are distressed or vulnerable; it blocks public release.",
   },
   {

@@ -85,7 +85,7 @@ export function ArtCaption({
       )}
       <Link
         href={artHref(a)}
-        className="inline-flex min-h-6 items-center underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent"
+        className="-my-2.5 inline-flex min-h-11 items-center underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent"
       >
         About this {a.kind === "photograph" ? "photograph" : "work"}
         <span className="sr-only">: {a.title}</span>

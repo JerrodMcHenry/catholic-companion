@@ -1,7 +1,7 @@
 # Human accessibility and usability testing
 
 **Package for:** An accessibility specialist; screen-reader users (VoiceOver and TalkBack); older adults; low-vision users; beta testers per `docs/beta-testing-plan.md`.
-**Priority:** High (P0-5 blocks public release). **Items:** 22 (High 2; Medium 20); 0 block a private beta. **Estimated time:** 15–30 hours (about 10–14 participant sessions of 45–60 minutes, plus a specialist's 6–10 hour review and analysis) (planning estimate only).
+**Priority:** High (P0-5 blocks public release). **Items:** 23 (High 2; Medium 21); 0 block a private beta. **Estimated time:** 15–30 hours (about 10–14 participant sessions of 45–60 minutes, plus a specialist's 6–10 hour review and analysis) (planning estimate only).
 **Status:** not started. This package is a request for review; it is not a review.
 **Content version:** the owner names the commit or date when sending this package; review that version (see `docs/review/feedback-process.md`).
 
@@ -45,6 +45,7 @@ Tasks: `docs/beta-testing-plan.md` (T1–T10, the F3A addendum, and F3-1 to F3-1
 | 12.20 | Medium | No / No (recommended) | Sacred Scripture: the overview, 73 book pages and How We Got the Bible (NE4B–NE4C) | A "Jump to" list of the nine groups; books numbered 1–73 with deuterocanonical marks; each book's glance list, six sections, places to begin with USCCB links, and previous / next; an "On this page" list on How We Got the Bible | With a screen reader, keyboard, real zoom and Dynamic Type: is the long overview easy to navigate? Are the glance list and the deuterocanonical note read sensibly? |
 | 12.21 | Medium | No / No (recommended) | Church History and Beliefs Through History: two overviews, 12 period pages and 9 belief pages (NE4D–NE4E) | A chip row (periods, continuity, difficult chapters, other traditions); "On this page" lists; kind labels on sections and dated items; people, primary sources and go-deeper lists with Watch and listen; previous / next | With a screen reader, keyboard, real zoom and Dynamic Type: are the long period pages easy to navigate? Are the kind labels announced sensibly? |
 | 12.22 | Medium | No / No (recommended) | Recording labels and the connections between features (NE5–NE6) | Every recording now shows its review label and, where clear, its depth; new link lists on Advanced Studies subject and lesson pages ("New to this subject? Begin with", "Where this lesson fits in Learn"), Salvation History eras 11–12, How We Got the Bible, six tradition pages and Defend's Scripture section | With a screen reader: is the label line read sensibly after each title? Are the new link lists easy to find? |
+| 12.23 | Medium | No / No (recommended) | Spiritual Warfare (Phases 1–8B): the hub's "Ways in" and group sections; the "From vice to virtue" tabs on /topic/capital-sins with the "Back to the seven sins" link; the art credit links (44 px tap area, Phase 8B) (`content/topics/spiritual-warfare.ts`) | Tabs (arrow keys, Home and End), focus moving back to the selected tab, long panels on phones | Can a screen-reader and a switch user choose a sin, read its panel and return? |
 
 **Common questions for every item:** Is anything stated as Church teaching that is only opinion? Is anything inaccurate, unfair, or likely to mislead someone in distress? What exact correction do you recommend?
 

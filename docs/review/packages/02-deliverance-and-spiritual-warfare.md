@@ -24,10 +24,10 @@ Start with `/category/spiritual-warfare`, `/prayer/spiritual-protection` (notice
 | ID | Severity | Beta / public | What and where | Content to review | Question for you |
 |---|---|---|---|---|---|
 | 9.1 | Critical | Yes / Yes | /category/spiritual-warfare (10 topics) | Whole section | Balanced, sober, faithful? |
-| 9.2 | Critical | Yes / Yes | /topic/exorcism-and-deliverance, /topic/satan-and-demons, /topic/occult-practices (`content/topics/spiritual-warfare.ts`) | Terms (oppression, obsession, infestation); when to contact a priest; no self-diagnosis | Accurate? Any instruction a layperson could misuse? |
+| 9.2 | Critical | Yes / Yes | /topic/exorcism-and-deliverance, /topic/satan-and-demons, /topic/occult-practices (`content/topics/spiritual-warfare.ts`) | Terms (oppression, obsession, infestation); when to contact a priest; no self-diagnosis. Spiritual Warfare Phase 8B, 2026-12-19: /topic/exorcism-and-deliverance now says that unusual experiences "do not establish that demonic activity is occurring, and they should not be used to diagnose it" (SW-R2) | Accurate? Any instruction a layperson could misuse? |
 | 9.6 | Critical | Yes / Yes | `/prayer/spiritual-protection` (DL3) | The lay protection prayers (Sign of the Cross, Our Father, the short St Michael antiphon, Leo XIII's prayer to St Michael in its 1925 text (DL3 closeout), Guardian Angel prayer, "Visit, we beseech Thee"), and the guidance that exorcism and deliverance formulas are reserved, and that anxiety or illness is not evidence of demonic activity | Is anything here inappropriate for lay use, or anything missing? |
-| 9.3 | Medium | No / No (recommended) | /topic/sacramentals (`content/topics/spiritual-warfare.ts`) | No "charm" language; the Miraculous Medal as private revelation | Correct? |
-| 9.4 | Medium | No / No (recommended) | Passages attributed to Fr. Chad Ripperger (/topic/temptation, /topic/capital-sins, /topic/spiritual-warfare) (`content/topics/spiritual-warfare.ts`) | One theologian's views | Is the attribution clear and balanced? |
+| 9.3 | Medium | No / No (recommended) | /topic/sacramentals (`content/topics/spiritual-warfare.ts`) | No "charm" language; the Miraculous Medal and private revelation. Spiritual Warfare Phase 8B, 2026-12-19: the medal sentence was corrected; it now cites Directory on Popular Piety 206 only for the 1830 apparitions and "never to be regarded as a talisman", and CCC 67 for private revelation (SW-R4) | Is the corrected sentence accurate and well balanced? |
+| 9.4 | Medium | No / No (recommended) | The teaching that replaced the passages formerly attributed to Fr. Chad Ripperger (/topic/spiritual-warfare, /topic/temptation), and the List of Virtues PDF on /topic/capital-sins (`content/topics/spiritual-warfare.ts`) | Until Spiritual Warfare Phase 6B (2026-12-18) this item covered two passages attributed to Fr. Ripperger. Phase 6B removed both; the replacement sentences rest on the Catechism (CCC 405, 1811, 2847). The only Ripperger item left is a link to his List of Virtues PDF, labelled as a supplementary study aid; the PDF itself has not been reviewed (SW-R5) | Is the replacement teaching sound, and is the PDF suitably framed? |
 | 9.5 | Medium | No / No (recommended) | Held candidates: the devil (2), the occult (1), exorcism (2); rejected deliverance prayers | `docs/evidence/multimedia.md`, Phase 7 | Watch; suitable? Do you agree with the rejections? |
 
 **Common questions for every item:** Is anything stated as Church teaching that is only opinion? Is anything inaccurate, unfair, or likely to mislead someone in distress? What exact correction do you recommend?
@@ -38,7 +38,7 @@ CCC 391–395, 1673, 2115–2117, 2850–2854; the Rite of Exorcism (De Exorcism
 
 ## Known limitations
 
-Some topics quote contemporary authors (for example Fr. Ripperger) whose permissions are also pending (package 10).
+Some topics quote or link to contemporary authors whose permissions are also pending (package 10).
 
 **How to record your review** (the full process is in `docs/review/feedback-process.md`; a reply by email or in a document is fine, and the owner transfers it):
 

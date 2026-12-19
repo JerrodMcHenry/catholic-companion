@@ -93,7 +93,8 @@ const blocksPublic = (it) => (p0(it.priority) ? "Yes" : "No (recommended)");
 const routes = (s) => [...new Set([...s.matchAll(/`?(\/[a-z0-9][a-z0-9\-/#[\]]*)`?/g)].map((m) => m[1]).filter((r) => !r.startsWith("//")))].slice(0, 6);
 // Topic and subject routes → source files (content is data, so reviewers can be shown exactly where text lives).
 const topicFile = new Map();
-for (const f of readdirSync(`${R}/content/topics`)) for (const m of read(`content/topics/${f}`).matchAll(/slug: "([a-z0-9-]+)"/g)) topicFile.set(m[1], `content/topics/${f}`);
+// A topic is defined where `slug:` opens a line; a `slug:` later in a line (an objection list) only refers to one.
+for (const f of readdirSync(`${R}/content/topics`)) for (const m of read(`content/topics/${f}`).matchAll(/^\s*slug: "([a-z0-9-]+)"/gm)) topicFile.set(m[1], `content/topics/${f}`);
 const sourceFor = (rs) => [...new Set(rs.map((r) => { const t = r.match(/^\/topic\/([a-z0-9-]+)/); return t ? topicFile.get(t[1]) : null; }).filter(Boolean))].join(", ");
 const PRIOR = {
   "Safety-critical": "Automated: crisis-search suite (70 cases + 66 early-index + 18 support-level), held-recording check, F3B browser tests. AI-assisted drafting and editorial checks. No clinical, safeguarding or deliverance review",

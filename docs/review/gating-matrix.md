@@ -57,7 +57,7 @@ These can be tested **during** the beta (tasks in `docs/beta-testing-plan.md`). 
 
 **Private beta:** none of the rows in `docs/permissions-inventory.md` "F4A reconciliation" is marked as blocking a beta held behind real access control. Inviting 10–15 people is a low-distribution use, but whether it is acceptable is the owner's decision, after advice.
 
-**Public release:** rows 1 (NABRE paraphrase spot-check), 3 (ICEL), 4 (LEV and Compendium), 6 (post-1929 translations), 8 (contemporary authors), 9 (Sheen), 10 (Ripperger), 14 (the displayed "Public domain" labels) and 16 (ODbL compliance) must be resolved, or the material linked only or removed. Row 15 (other traditions' texts) is recommended.
+**Public release:** rows 1 (NABRE paraphrase spot-check), 3 (ICEL), 4 (LEV and Compendium), 6 (post-1929 translations), 8 (contemporary authors), 9 (Sheen), 14 (the displayed "Public domain" labels) and 16 (ODbL compliance) must be resolved, or the material linked only or removed. Row 10 (Ripperger) now meets that condition: since Spiritual Warfare Phase 6B (2026-12-18) his work is linked only, and the owner accepted this on 2026-12-19 (Phase 8B, D3) for the reproduction requirement alone; it is not a review of the linked material. Row 15 (other traditions' texts) is recommended.
 
 ## G. Summary for the owner
 
