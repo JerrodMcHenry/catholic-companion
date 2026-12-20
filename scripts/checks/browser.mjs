@@ -649,6 +649,245 @@ await section("mobile navigation", async () => {
   await b.view(390, 844);
 });
 
+// Section navigation on phones (2026-12-20): sticky menus keep one row and add "All N"; anchor lists and short selectors
+// wrap; the Explorers' modes and long selectors open from a labelled control; the family tree scrolls with arrows below
+// it. Everything is read from the rendered page (what is on screen, what overlaps, what a tap does), not from the HTML.
+await section("section navigation", async () => {
+  const SN = `
+    const shown = (e) => vis(e) && e.getBoundingClientRect().right <= innerWidth + 1 && e.getBoundingClientRect().left >= -1;
+    const inside = (e, box) => { const r = e.getBoundingClientRect(), b = box.getBoundingClientRect(); return r.left >= b.left - 1 && r.right <= b.right + 1; };
+    const seen = (e) => { const r = e.getBoundingClientRect(); let { left, right, top, bottom } = r; for (let a = e.parentElement; a; a = a.parentElement) if (['auto', 'scroll', 'hidden', 'clip'].includes(getComputedStyle(a).overflowX)) { const q = a.getBoundingClientRect(); left = Math.max(left, q.left); right = Math.min(right, q.right); } return { left, right, top, bottom }; };
+    const hit = (a, b) => { const r = seen(a), q = seen(b); return r.left < q.right - 1 && q.left < r.right - 1 && r.top < q.bottom - 1 && q.top < r.bottom - 1; };
+    const toggleOf = (root) => [...root.querySelectorAll('button[aria-expanded]')].find(vis);
+    const panelOf = (t) => document.getElementById(t.getAttribute('aria-controls'));
+    const opts = (root) => [...root.querySelectorAll('a, button:not([aria-expanded]):not([aria-hidden])')];
+    const frame = () => new Promise((r) => requestAnimationFrame(() => r()));
+    const broken = (root) => { const out = []; for (const e of opts(root).filter(vis)) { const cs = getComputedStyle(e), room = e.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const probe = document.createElement('span'); probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap'; e.append(probe);
+      const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); for (let n; (n = w.nextNode());) { if (probe.contains(n) || n.parentElement.closest('.sr-only')) continue; for (const m of n.data.matchAll(/\\S+/g)) { const g = document.createRange(); g.setStart(n, m.index); g.setEnd(n, m.index + m[0].length); if (new Set([...g.getClientRects()].map((x) => Math.round(x.top))).size < 2) continue; probe.textContent = m[0]; if (probe.getBoundingClientRect().width <= room) out.push(m[0]); } }
+      probe.remove(); } return out; };
+    const overlaps = (root) => { const controls = [...root.querySelectorAll('button[aria-expanded], button[aria-hidden]')].filter(vis); const labels = opts(root).filter(vis); return controls.flatMap((c) => labels.filter((l) => !c.contains(l) && !l.contains(c) && hit(c, l)).map((l) => l.textContent.trim())); };
+    const tiny = (root) => [...root.querySelectorAll('a, button')].filter(vis).filter((e) => { const r = e.getBoundingClientRect(); return r.height < 44 || r.width < 44; }).map((e) => e.textContent.trim());`;
+  const STICKY = [["/today", "#today-menu"], ["/learn", 'nav[aria-label="On this page"]'], ["/topic/sola-scriptura", 'nav[aria-label="Parts of this answer"]']];
+  const ANCHORS = ["/learn/church-history", "/apologetics/protestantism", "/apologetics/subjects/church-and-papacy"];
+  const MODES = [["/learn/bible/people", "Bible Explorer modes", "Biblical People"], ["/learn/church-explorer/popes", "Church History Explorer modes", "The Popes"]];
+  const SHORT = [["/mass", '[role=tablist][aria-label="Parts of the Mass"]'], ["/learn/faith-journeys", '[aria-labelledby="journey-choose"]'], ["/learn/bible/connections", '[aria-label="Choose a theme"]'], ["/learn/bible/people", '[aria-label="Choose a family or circle"]']];
+  const LONG = [["/learn/church-explorer/beliefs", '[aria-label="Choose a belief"]'], ["/learn/church-explorer/popes", '[aria-labelledby="pope-period-label"]'], ["/learn/church-explorer/people", '[aria-labelledby="people-period-label"]']];
+  for (const [w, h] of [[320, 640], [390, 844], [430, 932]]) for (const dark of [false, true]) for (const big of [false, true]) {
+    if (dark && big) continue;
+    const tag = `${w}${dark ? " dark" : ""}${big ? " 200%" : ""}`;
+    const grow = big ? "document.documentElement.style.fontSize = '200%'; await pause(400);" : "";
+    await b.view(w, h, dark);
+    // A. Sticky menus: one row as before, and "All N" beside it that opens every section over the page.
+    for (const [p, sel] of STICKY) {
+      await b.go(p);
+      let r = await b.run(`${grow} ${SN} const nav = document.querySelector(${JSON.stringify(sel)}); nav.scrollIntoView(); await pause(200);
+        const t = toggleOf(nav), links = [...nav.querySelectorAll('ul a')].filter((a) => !a.closest('[id]') || !a.closest('[id]').id.startsWith('_'));
+        const row = [...nav.querySelectorAll(':scope ul')][0], rowLinks = [...row.querySelectorAll('a')];
+        const cur = rowLinks.find((a) => a.getAttribute('aria-current'));
+        return { n: rowLinks.length, label: t && label(t), name: t?.textContent.replace(/\\s+/g, ' ').trim(), height: Math.round(nav.getBoundingClientRect().height), overlap: overlaps(nav), small: tiny(nav), overflow: overflow(),
+          current: cur ? (shown(cur) && inside(cur, row.parentElement)) || (t && t.textContent.includes(cur.textContent.trim())) : null }`);
+      ok(r.label && new RegExp(`All ${r.n}\\b`).test(r.label) && r.overlap.length === 0 && r.small.length === 0 && r.overflow <= 0, `${tag} ${p}: "All ${r.n}" beside the row, overlapping no label`, r);
+      ok(r.height <= (big ? 124 : 64), `${tag} ${p}: the menu keeps its height (${r.height}px)`, r.height);
+      if (r.current !== null && !big) ok(r.current, `${tag} ${p}: the current section is in sight`, r);
+      r = await b.run(`${SN} const nav = document.querySelector(${JSON.stringify(sel)}); const t = toggleOf(nav); t.focus(); t.click(); await pause(250); const panel = panelOf(t);
+        const items = [...panel.querySelectorAll('a')]; const order = items.map((a) => a.getAttribute('href')).join(' '); const rowOrder = [...nav.querySelectorAll(':scope ul')][0] && [...[...nav.querySelectorAll('ul')][0].querySelectorAll('a')].map((a) => a.getAttribute('href')).join(' ');
+        const pr = panel.getBoundingClientRect(); const fits = pr.bottom <= innerHeight + 1 || panel.scrollHeight > panel.clientHeight;
+        return { open: t.getAttribute('aria-expanded'), shown: vis(panel), order: order === rowOrder, fits, marked: [...panel.querySelectorAll('[aria-current]')].map((a) => a.textContent.trim()), top: Math.round(pr.top), bottom: Math.round(pr.bottom), ih: innerHeight, broken: broken(panel), small: tiny(panel), focus: document.activeElement === t, overflow: overflow() }`);
+      ok(r.open === "true" && r.shown && r.order && r.fits && r.broken.length === 0 && r.small.length === 0 && r.focus && r.overflow <= 0, `${tag} ${p}: "All" opens every section, in order, within the screen`, r);
+      if (p === "/today") ok(r.marked.length === 1, `${tag} ${p}: the open menu marks the current section`, r.marked);
+      r = await b.run(`${SN} const nav = document.querySelector(${JSON.stringify(sel)}); const t = toggleOf(nav); const panel = panelOf(t); const last = [...panel.querySelectorAll('a')].at(-1); const href = last.getAttribute('href');
+        last.click(); await pause(700); return { open: t.getAttribute('aria-expanded'), hidden: !vis(panel), href, hash: location.hash, tv: document.documentElement.dataset.tv ?? null }`);
+      ok(r.open === "false" && r.hidden && (r.hash === r.href || r.tv === r.href.slice(1)), `${tag} ${p}: choosing a section closes the menu and goes there`, r);
+      r = await b.run(`${SN} const nav = document.querySelector(${JSON.stringify(sel)}); const t = toggleOf(nav); t.focus(); t.click(); await pause(200); document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await pause(200);
+        return { open: t.getAttribute('aria-expanded'), focus: document.activeElement === t }`);
+      ok(r.open === "false" && r.focus, `${tag} ${p}: Escape closes it and returns focus to the control`, r);
+    }
+    // B. Anchor lists: every section in sight, wrapped; nothing scrolls sideways.
+    for (const p of ANCHORS) {
+      await b.go(p);
+      const r = await b.run(`${grow} ${SN} const nav = document.querySelector('main nav[aria-label="On this page"]'); const links = [...nav.querySelectorAll('a')];
+        return { n: links.length, shown: links.filter(shown).length, scrolls: [...nav.querySelectorAll('*')].some((e) => e.scrollWidth > e.clientWidth + 2 && ['auto', 'scroll'].includes(getComputedStyle(e).overflowX)), broken: broken(nav), small: tiny(nav), height: Math.round(nav.getBoundingClientRect().height), overflow: overflow() }`);
+      ok(r.shown === r.n && !r.scrolls && r.broken.length === 0 && r.small.length === 0 && r.overflow <= 0, `${tag} ${p}: all ${r.n} sections in sight, wrapped`, r);
+      if (w === 390 && !dark && !big) notes.push(`${p} at 390px: anchor list ${r.height}px, ${r.n} of ${r.n} sections in sight`);
+    }
+    // C. Explorer modes: a labelled control names the current mode and opens them all.
+    for (const [p, nav, current] of MODES) {
+      await b.go(p);
+      let r = await b.run(`${grow} ${SN} const nav = document.querySelector('nav[aria-label=${JSON.stringify(nav)}]'); const t = toggleOf(nav);
+        return { toggle: !!t, says: t?.textContent.replace(/\\s+/g, ' ').trim(), linksShown: [...nav.querySelectorAll('a')].filter(vis).length, height: Math.round(nav.getBoundingClientRect().height), small: t ? tiny(nav) : [] }`);
+      ok(r.toggle && r.says.includes(current) && /All \d/.test(r.says) && r.linksShown === 0 && r.small.length === 0, `${tag} ${p}: a control names the current mode and how many there are`, r);
+      if (w === 390 && !dark && !big) notes.push(`${p} at 390px: modes ${r.height}px closed`);
+      r = await b.run(`${SN} const nav = document.querySelector('nav[aria-label=${JSON.stringify(nav)}]'); const t = toggleOf(nav); t.click(); await pause(250);
+        const links = [...nav.querySelectorAll('a')]; const cur = links.filter((a) => a.getAttribute('aria-current') === 'page').map((a) => a.textContent.trim());
+        return { n: links.length, shown: links.filter(shown).length, cur, broken: broken(nav), small: tiny(nav), overflow: overflow() }`);
+      ok(r.shown === r.n && r.cur.join() === current && r.broken.length === 0 && r.small.length === 0 && r.overflow <= 0, `${tag} ${p}: open, every mode is in sight, the current one marked`, r);
+    }
+    // D. Short selectors: every option in sight, wrapped.
+    for (const [p, sel] of SHORT) {
+      await b.go(p);
+      const r = await b.run(`${grow} ${SN} const g = document.querySelector(${JSON.stringify(sel)}); const o = [...g.querySelectorAll('button')];
+        return { n: o.length, shown: o.filter(shown).length, scrolls: g.scrollWidth > g.clientWidth + 2, broken: broken(g), small: tiny(g), height: Math.round(g.getBoundingClientRect().height), on: o.filter((x) => x.getAttribute('aria-pressed') === 'true' || x.getAttribute('aria-selected') === 'true').length, overflow: overflow() }`);
+      ok(r.shown === r.n && !r.scrolls && r.on === 1 && r.broken.length === 0 && r.small.length === 0 && r.overflow <= 0, `${tag} ${p}: all ${r.n} choices in sight, one selected`, r);
+      if (w === 390 && !dark && !big) notes.push(`${p} at 390px: selector ${r.height}px, ${r.n} of ${r.n} choices in sight`);
+    }
+    // E. Long selectors: a labelled control shows the choice and opens all; choosing closes it.
+    for (const [p, sel] of LONG) {
+      await b.go(p);
+      let r = await b.run(`${grow} ${SN} const g = document.querySelector(${JSON.stringify(sel)}); const t = toggleOf(g.parentElement.parentElement);
+        return { toggle: !!t, says: t?.textContent.replace(/\\s+/g, ' ').trim(), shown: [...g.querySelectorAll('button')].filter(vis).length, small: t ? tiny(t.parentElement) : [] }`);
+      ok(r.toggle && /All \d/.test(r.says) && r.shown === 0 && r.small.length === 0, `${tag} ${p}: a control shows the choice and how many there are`, r);
+      r = await b.run(`${SN} const g = document.querySelector(${JSON.stringify(sel)}); const t = toggleOf(g.parentElement.parentElement); t.focus(); t.click(); await pause(250);
+        const o = [...g.querySelectorAll('button')]; const s = { n: o.length, shown: o.filter(shown).length, broken: broken(g), small: tiny(g), overflow: overflow() };
+        const pick = o[2]; const name = pick.textContent.replace(/\\s+/g, ' ').replace('Period ', '').trim(); pick.click(); await pause(300); await frame();
+        return { ...s, closed: t.getAttribute('aria-expanded') === 'false' && !o.some(vis), says: t.textContent.replace(/\\s+/g, ' ').trim(), name, focus: document.activeElement === t }`);
+      ok(r.shown === r.n && r.broken.length === 0 && r.small.length === 0 && r.overflow <= 0, `${tag} ${p}: open, all ${r.n} choices in sight with whole labels`, r);
+      ok(r.closed && r.says.includes(r.name.split(' ').slice(0, 3).join(' ')) && r.focus, `${tag} ${p}: choosing closes it, names the choice and returns focus`, r);
+    }
+    // F. The family tree scrolls sideways; its arrows sit below it and cover nothing.
+    await b.go("/learn/bible/people");
+    const r = await b.run(`${grow} ${SN} const tree = document.querySelector('ol[aria-label$="by generation"]').closest('.overflow-x-auto'); const wrap = tree.parentElement;
+      const arrows = [...wrap.querySelectorAll(':scope > div > button[aria-hidden]')]; const cards = [...tree.querySelectorAll('button')];
+      const before = tree.scrollLeft; const next = arrows[1]; if (next && !next.disabled) { next.click(); await pause(700); }
+      return { scrolls: tree.scrollWidth > tree.clientWidth + 2, arrows: arrows.length, covered: arrows.flatMap((a) => cards.filter((c) => hit(a, c)).map((c) => c.textContent)), small: arrows.filter((a) => a.getBoundingClientRect().height < 44).length, moved: tree.scrollLeft !== before || !next || next.disabled, keyboard: cards.every((c) => c.tabIndex === 0), overflow: overflow() }`);
+    ok((!r.scrolls || (r.arrows === 2 && r.moved)) && r.covered.length === 0 && r.small === 0 && r.keyboard && r.overflow <= 0, `${tag} family tree: arrows below it, covering no person, and they scroll it`, r);
+  }
+  // Tablet and desktop: the toggles give way to the rows as before; nothing scrolls sideways on desktop.
+  for (const [w, h] of [[768, 1024], [1024, 768], [1280, 800]]) {
+    await b.view(w, h);
+    for (const [p, sel] of STICKY) {
+      await b.go(p);
+      const r = await b.run(`${SN} const nav = document.querySelector(${JSON.stringify(sel)}); const t = toggleOf(nav); const row = [...nav.querySelectorAll('ul')][0]; const links = [...row.querySelectorAll('a')];
+        return { toggle: !!t, all: links.every(shown), height: Math.round(nav.getBoundingClientRect().height), overlap: overlaps(nav) }`);
+      // The argument pages keep the reading column, where their row scrolls at every width: "All" stays there.
+      if (w >= 1024 && p !== "/topic/sola-scriptura") ok(!r.toggle && r.all && r.height <= 64, `${w} ${p}: the row as before, every section in sight, no "All"`, r);
+      else ok(r.toggle && r.overlap.length === 0 && r.height <= 64, `${w} ${p}: "All" beside the row, overlapping nothing`, r);
+    }
+    for (const [p, nav] of MODES) {
+      await b.go(p);
+      const r = await b.run(`${SN} const n = document.querySelector('nav[aria-label=${JSON.stringify(nav)}]'); const links = [...n.querySelectorAll('a')]; return { toggle: !!toggleOf(n), all: links.every(shown) }`);
+      if (w >= 1024) ok(!r.toggle && r.all, `${w} ${p}: every mode in sight, as before`, r);
+    }
+    for (const [p, sel] of LONG) {
+      await b.go(p);
+      const r = await b.run(`${SN} const g = document.querySelector(${JSON.stringify(sel)}); return { toggle: !!toggleOf(g.parentElement.parentElement), all: [...g.querySelectorAll('button')].every(shown) }`);
+      if (w >= 1024) ok(!r.toggle && r.all, `${w} ${p}: every choice in sight, as before`, r);
+    }
+  }
+  // History: a mode chosen from the control is an ordinary link; Back returns.
+  await b.view(390, 844);
+  await b.go("/learn/bible/people");
+  let r = await b.run(`const n = document.querySelector('nav[aria-label="Bible Explorer modes"]'); n.querySelector('button[aria-expanded]').click(); await pause(200); [...n.querySelectorAll('a')].find((a) => a.getAttribute('href') === '/learn/bible/books').click(); return 1`);
+  await b.wait(1500);
+  r = await b.run(`return location.pathname`);
+  ok(r === "/learn/bible/books", "modes: a mode chosen from the control opens its page", r);
+  await b.history(-1);
+  r = await b.run(`await pause(300); return location.pathname`);
+  ok(r === "/learn/bible/people", "modes: Back returns to the previous mode", r);
+  await b.go("/apologetics/protestantism");
+  r = await b.run(`const a = document.querySelector('main nav[aria-label="On this page"] a:last-of-type'); const links = [...document.querySelectorAll('main nav[aria-label="On this page"] a')]; const last = links.at(-1); last.click(); await pause(600); const t = document.querySelector(last.getAttribute('href')); return { hash: location.hash, href: last.getAttribute('href'), inView: t.getBoundingClientRect().top < innerHeight }`);
+  ok(r.hash === r.href && r.inView, "anchors: a section link goes to its section", r);
+  // Reduced motion: the control's chevron turns without animating.
+  await b.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
+  await b.go("/today");
+  r = await b.run(`const s = document.querySelector('#today-menu button[aria-expanded] svg'); return parseFloat(getComputedStyle(s).transitionDuration)`);
+  ok(r < 0.01, "reduced motion: the control does not animate", r);
+  await b.send("Emulation.setEmulatedMedia", { features: [] });
+  // The bottom bar still hides as the page scrolls, with the sticky menu in place.
+  await b.go("/today");
+  r = await b.run(`for (let i = 0; i < 40; i++) { scrollBy({ top: 10, behavior: 'instant' }); await new Promise((r) => requestAnimationFrame(() => r())); } await pause(300);
+    const bar = [...document.querySelectorAll('nav[aria-label=Main]')].find((n) => n.parentElement.classList.contains('@container')); const menu = document.querySelector('#today-menu').getBoundingClientRect();
+    return { barHidden: bar.hasAttribute('data-hidden'), menuTop: Math.round(menu.top) }`);
+  ok(r.barHidden && r.menuTop === 0, "the bottom bar still hides while reading; the sticky menu stays at the top", r);
+  // Expanded menus on short and landscape screens (2026-12-20): with the toggle low on the screen or at its top, the tab
+  // bar shown or hidden, at normal and 200% text, every option can be scrolled into view inside the menu, is the element
+  // a tap at its centre reaches (not the bar, not the page), and a real tap on the last one chooses it.
+  const tapAt = async (x, y) => { for (const type of ["mousePressed", "mouseReleased"]) await b.send("Input.dispatchMouseEvent", { type, x, y, button: "left", clickCount: 1 }); await b.wait(450); };
+  const BAR = `const bar = document.querySelector('[data-tab-bar]'); const fixedBar = () => bar.offsetHeight > 0 && getComputedStyle(bar).position === 'fixed';
+    const toggle = (nav) => [...nav.querySelectorAll('button[aria-expanded]')].find(vis);`;
+  // Dark changes no geometry, so 390 runs in dark only (light is covered above); 844×390 runs with reduced motion.
+  for (const [w, h, dark, motion] of [[320, 568], [390, 844, true], [430, 932], [568, 320], [844, 390, false, true], [932, 430]]) for (const big of [false, true]) {
+    // At normal text, only the two shortest screens come near the menu's limits (the others have room to spare).
+    if (!big && !((w === 320 && h === 568) || (w === 568 && h === 320))) continue;
+    const tag = `${w}×${h}${dark ? " dark" : ""}${motion ? " reduced motion" : ""}${big ? " 200%" : ""}`;
+    await b.view(w, h, dark);
+    if (motion) await b.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
+    for (const [p, sel] of STICKY) {
+      await b.go(p);
+      if (big) await b.run(`document.documentElement.style.fontSize = '200%'; await pause(400); return 1`);
+      for (const where of ["low", "top"]) for (const shown of [true, false]) {
+        const at = await b.run(`${BAR} const nav = document.querySelector(${JSON.stringify(sel)}); const t = toggle(nav); if (!t) return null;
+          if (${shown}) bar.removeAttribute('data-hidden'); else if (fixedBar()) bar.setAttribute('data-hidden', ''); await pause(300);
+          const floor = fixedBar() && !bar.hasAttribute('data-hidden') ? innerHeight - bar.offsetHeight : innerHeight;
+          if (${where === "top"}) { if (getComputedStyle(nav).position === 'sticky') scrollTo({ top: nav.getBoundingClientRect().top + scrollY + 600, behavior: 'instant' }); else scrollBy({ top: t.getBoundingClientRect().top - 4, behavior: 'instant' }); }
+          else scrollBy({ top: t.getBoundingClientRect().bottom - floor + 8, behavior: 'instant' });
+          await pause(150); if (${shown}) bar.removeAttribute('data-hidden'); else if (fixedBar()) bar.setAttribute('data-hidden', ''); await pause(300);
+          const r = t.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, hit: t.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)) }`);
+        if (!at) continue;
+        const state = `${tag} ${p}, toggle ${where === "low" ? "low on the screen" : "at the top"}, bar ${shown ? "shown" : "hidden"}`;
+        ok(at.hit, `${state}: the toggle itself can be tapped`, at);
+        await tapAt(at.x, at.y);
+        const r = await b.run(`${BAR} const nav = document.querySelector(${JSON.stringify(sel)}); const t = toggle(nav); const panel = document.getElementById(t.getAttribute('aria-controls'));
+          const items = [...panel.querySelectorAll('a')], blocked = [];
+          for (const a of items) { panel.scrollTop = a.offsetTop - (panel.clientHeight - a.offsetHeight) / 2; await pause(20); const q = a.getBoundingClientRect(); const x = q.left + q.width / 2, y = q.top + q.height / 2;
+            const e = y > 0 && y < innerHeight ? document.elementFromPoint(x, y) : null; if (!e || !a.contains(e)) blocked.push(a.textContent.trim() + ' → ' + (e ? (e.closest('[data-tab-bar]') ? 'tab bar' : e.tagName) : 'off screen')); }
+          const pr = panel.getBoundingClientRect(), barTop = fixedBar() && !bar.hasAttribute('data-hidden') ? innerHeight - bar.offsetHeight : innerHeight;
+          const last = items.at(-1), q = last.getBoundingClientRect();
+          return { open: t.getAttribute('aria-expanded'), n: items.length, blocked, clear: pr.bottom <= barTop + 1 && pr.top >= -1, scrolls: panel.scrollHeight > panel.clientHeight + 1, x: q.left + q.width / 2, y: q.top + q.height / 2, href: last.getAttribute('href') }`);
+        ok(r.open === "true" && r.blocked.length === 0 && r.clear, `${state}: all ${r.n} options in reach, none under the bar`, r);
+        await tapAt(r.x, r.y);
+        const c = await b.run(`const nav = document.querySelector(${JSON.stringify(sel)}); const t = [...nav.querySelectorAll('button[aria-expanded]')].find(vis);
+          return { open: t?.getAttribute('aria-expanded'), hash: location.hash, tv: document.documentElement.dataset.tv ?? null }`);
+        ok(c.open === "false" && (c.hash === r.href || c.tv === r.href.slice(1)), `${state}: a tap on the last option chooses it`, { ...c, href: r.href });
+      }
+      if (w === 568 || w === 390) {
+        // By keyboard: every option, tabbed to in turn, is on the screen and not under the bar; Escape returns focus.
+        await b.run(`window.scrollTo({ top: 0, behavior: 'instant' }); await pause(200); document.querySelector('[data-tab-bar]').removeAttribute('data-hidden'); const t = [...document.querySelector(${JSON.stringify(sel)}).querySelectorAll('button[aria-expanded]')].find(vis); t.focus(); return 1`);
+        await b.key("Enter");
+        const seen = [], count = await b.run(`return document.querySelector(${JSON.stringify(sel)}).querySelectorAll('[id] > ul a').length`);
+        for (let i = 0; i < count; i++) {
+          await b.key("Tab");
+          const f = await b.run(`${BAR} const a = document.activeElement; if (!a.closest('[id]') || a.tagName !== 'A' || !a.closest(${JSON.stringify(sel)})) return null; const q = a.getBoundingClientRect();
+            const floor = fixedBar() && !bar.hasAttribute('data-hidden') ? innerHeight - bar.offsetHeight : innerHeight; return { text: a.textContent.trim(), inView: q.top >= -1 && q.bottom <= floor + 1, inMenu: !!a.closest('[aria-expanded] + *, [id] > ul') }`);
+          if (!f) break;
+          if (f.inMenu) seen.push(f);
+        }
+        ok(seen.length === count && seen.every((f) => f.inView), `${tag} ${p}: by keyboard, each option is tabbed to on the screen, clear of the bar`, seen.filter((f) => !f.inView));
+        await b.key("Escape");
+        const e = await b.run(`const t = [...document.querySelector(${JSON.stringify(sel)}).querySelectorAll('button[aria-expanded]')].find(vis); return { open: t.getAttribute('aria-expanded'), focus: document.activeElement === t }`);
+        ok(e.open === "false" && e.focus, `${tag} ${p}: Escape closes the menu and returns focus to its toggle`, e);
+      }
+    }
+    if (motion) await b.send("Emulation.setEmulatedMedia", { features: [] });
+  }
+  // The bar the menu slid away to make room comes back when the menu closes without a choice.
+  await b.view(844, 390);
+  await b.go("/today");
+  r = await b.run(`document.documentElement.style.fontSize = '200%'; await pause(400); const bar = document.querySelector('[data-tab-bar]'); bar.removeAttribute('data-hidden');
+    const t = [...document.querySelectorAll('#today-menu button[aria-expanded]')].find(vis); t.click(); await pause(400); const hid = bar.hasAttribute('data-hidden');
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await pause(400); return { hid, back: !bar.hasAttribute('data-hidden') }`);
+  ok(r.hid && r.back, "landscape at 200%: the bar slides away for the menu and returns when it closes", r);
+
+  // The Today card (2026-12-20): where the date and title would have too little room beside the season's work, the work
+  // moves below them, whole, with its attribution; no word is split, nothing is cut off and nothing scrolls sideways.
+  for (const [w, h, dark] of [[320, 640], [390, 844], [390, 844, true], [430, 932], [568, 320], [844, 390], [768, 1024], [1024, 768], [1280, 800]]) for (const scale of [100, 200]) {
+    const tag = `${w}×${h}${dark ? " dark" : ""} ${scale}%`;
+    await b.view(w, h, dark);
+    await b.go("/today");
+    const r = await b.run(`document.documentElement.style.fontSize = '${scale}%'; await pause(500);
+      const date = [...document.querySelectorAll('main p')].find((p) => /[A-Z][a-z]+ \\d{1,2}, \\d{4}/.test(p.textContent)); const fig = document.querySelector('main figure');
+      const col = date.parentElement, d = date.getBoundingClientRect(), f = fig.getBoundingClientRect(), rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const split = []; const tw = document.createTreeWalker(col, NodeFilter.SHOW_TEXT);
+      for (let n; (n = tw.nextNode());) for (const m of n.data.matchAll(/\\S+/g)) { if (/[–—-]/.test(m[0])) continue; const g = document.createRange(); g.setStart(n, m.index); g.setEnd(n, m.index + m[0].length); if (new Set([...g.getClientRects()].map((x) => Math.round(x.top))).size > 1) split.push(m[0]); }
+      const link = fig.querySelector('a'), img = fig.querySelector('img');
+      return { beside: f.left >= d.right - 1, below: f.top >= d.bottom - 1, room: +(col.getBoundingClientRect().width / rem).toFixed(1), split, art: Math.round(f.width), inside: f.left >= 0 && f.right <= innerWidth + 1,
+        img: !!img && vis(img) && img.complete && img.naturalWidth > 0, alt: !!img?.alt, link: !!link && vis(link) && label(link).length > 0, overflow: overflow() }`);
+    ok(r.split.length === 0 && r.overflow <= 0 && (r.beside ? r.room >= 8.4 : r.below), `${tag} Today card: the date and title read whole, ${r.beside ? `beside the work (${r.room}rem)` : "the work below them"}`, r);
+    ok(r.img && r.alt && r.inside && r.art >= 90 && r.link, `${tag} Today card: the work shown whole, with its description and attribution link`, r);
+    if (scale === 100) ok(r.beside, `${tag} Today card: at normal text the work stands beside the title, as before`, r);
+  }
+});
+
 await b.close();
 
 // ——— Find a Parish ———
@@ -867,6 +1106,37 @@ await section("no-js experiences", async () => {
     await b.go("/topic/sola-scriptura");
     r = await b.run(`const p = [...document.querySelectorAll('[data-chooser] [role=tabpanel]')]; return { n: p.length, shown: p.filter(vis).length }`);
     ok(r.n > 0 && r.shown === r.n, `${tag} shared chooser: every panel shown`, r);
+  }
+  // Section navigation without JavaScript (2026-12-20): no control that needs script is shown, and every option the
+  // page offers is on screen (the sticky rows still scroll sideways, as before).
+  for (const big of [false, true]) {
+    await b.view(390, 844);
+    for (const [p, sel, all] of [["/today", "#today-menu", false], ["/learn", 'nav[aria-label="On this page"]', false], ["/topic/sola-scriptura", 'nav[aria-label="Parts of this answer"]', false],
+      ["/learn/bible/people", 'nav[aria-label="Bible Explorer modes"]', true], ["/learn/church-explorer/popes", 'nav[aria-label="Church History Explorer modes"]', true],
+      ["/learn/church-explorer/beliefs", '[aria-label="Choose a belief"]', true], ["/learn/church-explorer/popes", '[aria-labelledby="pope-period-label"]', true],
+      ["/apologetics/protestantism", 'main nav[aria-label="On this page"]', true], ["/learn/faith-journeys", '[aria-labelledby="journey-choose"]', true], ["/mass", '[role=tablist][aria-label="Parts of the Mass"]', true]]) {
+      await b.go(p);
+      if (big) { await b.run(`document.documentElement.style.fontSize = '200%'; return 1`); await b.wait(300); }
+      const r = await b.run(`const g = document.querySelector(${JSON.stringify(sel)}); const box = g.closest('nav') ?? g;
+        const o = [...(g.matches('nav') ? g.querySelector('ul') : g).querySelectorAll('a, button:not([aria-expanded])')];
+        const toggles = [...document.querySelectorAll('button[aria-expanded]')].filter((t) => box.contains(t) || document.getElementById(t.getAttribute('aria-controls'))?.contains(g)).filter(vis).length;
+        const onScreen = o.filter((e) => vis(e) && e.getBoundingClientRect().left >= -1 && e.getBoundingClientRect().right <= innerWidth + 1).length;
+        return { n: o.length, shown: o.filter(vis).length, onScreen, toggles, overflow: overflow() }`);
+      ok(r.toggles === 0 && r.shown === r.n && (!all || r.onScreen === r.n) && r.overflow <= 0, `${big ? "200% " : ""}${p} ${sel.slice(0, 40)}: without JavaScript, no script control and ${all ? "every option on screen" : "the row as before"}`, r);
+    }
+  }
+  // The Today card without JavaScript (2026-12-20): its fallback and the space kept for the work wrap at enlarged text;
+  // nothing is split letter by letter or scrolls sideways.
+  for (const [w, h] of [[320, 640], [390, 844]]) for (const scale of [100, 200]) {
+    await b.view(w, h);
+    await b.go("/today");
+    await b.run(`document.documentElement.style.fontSize = '${scale}%'; return 1`);
+    await b.wait(300);
+    const r = await b.run(`const fig = document.querySelector('main figure'); const box = fig.parentElement; const text = box.firstElementChild;
+      const split = []; const tw = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
+      for (let n; (n = tw.nextNode());) for (const m of n.data.matchAll(/\\S+/g)) { if (/[–—-]/.test(m[0])) continue; const g = document.createRange(); g.setStart(n, m.index); g.setEnd(n, m.index + m[0].length); if (new Set([...g.getClientRects()].map((x) => Math.round(x.top))).size > 1) split.push(m[0]); }
+      const f = fig.getBoundingClientRect(); return { text: text.textContent.trim().slice(0, 40), shown: vis(text), split, inside: f.left >= 0 && f.right <= innerWidth + 1, overflow: overflow() }`);
+    ok(r.shown && r.split.length === 0 && r.inside && r.overflow <= 0, `${w} ${scale}% Today card without JavaScript: its words read whole, nothing off the screen`, r);
   }
   // The mobile bar does not hide without JavaScript: it stays, fixed, as the page scrolls.
   for (const [w, h] of [[320, 640], [390, 844], [430, 932]]) {

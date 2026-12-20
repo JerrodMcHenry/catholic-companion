@@ -15,7 +15,7 @@ import { publishedSubjects, studiesParts } from "@/content/studies";
 import { artFor } from "@/content/art";
 import type { Artwork } from "@/content/art-types";
 import { ArtCaption, ArtImage } from "@/components/art-image";
-import { Glyph, ScrollRow } from "@/components/explorer-ui";
+import { Disclosure, Glyph, MenuItem, MenuList, ScrollRow } from "@/components/explorer-ui";
 import { SearchHandoffForm } from "@/components/search-handoff-form";
 
 // Counts come from the data, so they cannot go stale (NE4A A1; it read "41" while there were 47). Two different
@@ -210,9 +210,12 @@ export default function LearnPage() {
         )}
       </header>
 
-      {/* Ordinary links to the sections of this page, kept in sight while reading (when the screen is tall enough). */}
+      {/* Ordinary links to the sections of this page, kept in sight while reading (when the screen is tall enough). On a
+          phone the row scrolls sideways and "All 7" beside it lists every section (mobile section navigation, 2026-12-20). */}
       <nav aria-label="On this page" className="z-[5] -mx-4 border-b border-line bg-page px-4 sm:-mx-6 sm:px-6 [@media(min-height:36rem)]:sticky [@media(min-height:36rem)]:top-0">
-        <ScrollRow className="-mx-1 overflow-x-auto px-1 py-2 [scrollbar-width:none]">
+        <div className="@container flex items-center gap-2">
+        <div className="min-w-0 flex-1 @max-[16rem]:[@media(scripting:enabled)]:hidden">
+<ScrollRow arrows={false} className="-mx-1 overflow-x-auto px-1 py-2 [scrollbar-width:none]">
           <ul className="flex gap-1 lg:justify-between">
             {SECTIONS.map((s) => (
               <li key={s.href} className="shrink-0">
@@ -224,6 +227,17 @@ export default function LearnPage() {
             ))}
           </ul>
         </ScrollRow>
+</div>
+        <Disclosure overlay className="shrink-0 py-2 lg:hidden @max-[16rem]:flex-1" summary={<>All {SECTIONS.length}<span className="sr-only"> sections of this page</span></>}>
+          <MenuList>
+            {SECTIONS.map((s) => (
+              <MenuItem key={s.href} on={false}>
+                <a href={s.href}>{s.label}</a>
+              </MenuItem>
+            ))}
+          </MenuList>
+        </Disclosure>
+        </div>
       </nav>
 
       {/* The Overview: search, then the three ways to learn. Every program is named and one tap away. */}

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { BackLink } from "@/components/cards";
 import { SaveButton } from "@/components/save-button";
-import { ScrollRow } from "@/components/explorer-ui";
+import { Disclosure } from "@/components/explorer-ui";
 import { churchModes, type ChurchModeId } from "@/content/church-explorer-modes";
 
 // The Church History Explorer's frame (content/church-explorer.ts), the same as the Bible Explorer's: the heading, the
@@ -20,8 +20,24 @@ export function ChurchExplorerShell({ mode, intro, children }: { mode: ChurchMod
       <h1 className="type-h1 mt-1 text-ink">{current.title}</h1>
       <p className="mt-1 font-serif text-xl text-ink-soft sm:text-2xl">{current.question}</p>
       <nav aria-label="Church History Explorer modes" className="mt-4">
-        <ScrollRow className="overflow-x-auto pb-1 @min-[60rem]:overflow-visible">
-          <ul className="flex w-max gap-1.5 @min-[60rem]:w-auto @min-[60rem]:flex-wrap">
+        {/* Where the modes do not fit on a line, a labelled control shows the current mode and opens them all, wrapped;
+            wider, and without script, they are shown as before (mobile section navigation, 2026-12-20). */}
+        <Disclosure
+          wide="60"
+          summary={
+            <>
+              <span className="min-w-0 flex-[1_1_auto]">
+                <span className="block text-sm text-ink-soft">Church History Explorer<span className="sr-only">, current mode:</span></span>
+                <span className="block font-semibold text-ink">{current.title}</span>
+              </span>
+              <span className="shrink-0">
+                All {churchModes.length + 1}
+                <span className="sr-only"> ways to explore</span>
+              </span>
+            </>
+          }
+        >
+          <ul className="flex flex-wrap gap-1.5 pb-1">
             {churchModes.map((m) => {
               const on = m.id === mode;
               return (
@@ -29,7 +45,7 @@ export function ChurchExplorerShell({ mode, intro, children }: { mode: ChurchMod
                   <Link
                     href={m.href}
                     aria-current={on ? "page" : undefined}
-                    className={`inline-flex min-h-11 items-center rounded-full border px-4 text-[0.95rem] whitespace-nowrap ${on ? "border-accent bg-accent font-semibold text-on-accent" : "border-line bg-card text-ink hover:border-gold"}`}
+                    className={`inline-flex min-h-11 max-w-full items-center rounded-full border px-4 py-1 text-left text-[0.95rem] ${on ? "border-accent bg-accent font-semibold text-on-accent" : "border-line bg-card text-ink hover:border-gold"}`}
                   >
                     {m.title}
                   </Link>
@@ -39,13 +55,13 @@ export function ChurchExplorerShell({ mode, intro, children }: { mode: ChurchMod
             <li className="shrink-0">
               <Link
                 href="/learn/bible"
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-feature-line bg-feature px-4 text-[0.95rem] whitespace-nowrap text-ink hover:border-gold"
+                className="inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-full border border-feature-line bg-feature px-4 py-1 text-left text-[0.95rem] text-ink hover:border-gold"
               >
                 Bible Explorer <span aria-hidden>→</span>
               </Link>
             </li>
           </ul>
-        </ScrollRow>
+        </Disclosure>
       </nav>
       <div className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-[0.95rem]">
         <p className="text-ink">

@@ -74,8 +74,8 @@ export function TodayHeader({ art, actions }: { art?: Record<string, Artwork>; a
     // F3D: while the calendar loads, keep the height of a plain weekday so the page below does not jump (layout shift).
     return (
       <div className={`space-y-3 ${lookup ? "" : art ? "min-h-[17rem] sm:min-h-[15rem]" : "min-h-[18.75rem] sm:min-h-[16.75rem]"}`}>
-        <div className="flex items-start justify-between gap-4">
-          <div className="min-w-0 flex-1"><Fallback lookup={lookup} date={today} /></div>
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="min-w-0 flex-[1_1_10rem]"><Fallback lookup={lookup} date={today} /></div>
           {art && <SeasonArt art={art} day={null} />}
         </div>
         {lookup?.state === "unavailable" && <button type="button" onClick={retry} className={chip}>Try again</button>}
@@ -156,13 +156,17 @@ export function TodayHeader({ art, actions }: { art?: Record<string, Artwork>; a
     </>
   );
   // With art (2026-12-15): the work stands beside the date and title on a phone, and beside everything on a wider
-  // screen, in one grid, so the card is no taller than its words.
+  // screen, in one grid, so the card is no taller than its words. Where the words would have less than 8.5rem beside the
+  // work (enlarged text: 200% on a phone; 2026-12-20), the work moves below the title, whole and at the same size, its
+  // attribution with it. The card is the @container, measured in rem, so the text's own size decides, not the screen's.
   if (!art) return <div className="space-y-4">{title}{rest}</div>;
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 md:gap-x-6">
-      <div className="col-start-1 row-start-1">{title}</div>
-      <div className="col-start-2 row-start-1 md:row-span-2"><SeasonArt art={art} day={day} /></div>
-      <div className="col-span-2 mt-4 space-y-4 md:col-span-1 md:col-start-1 md:row-start-2">{rest}</div>
+    <div className="@container">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 [grid-template-areas:'title_art'_'rest_rest'] md:gap-x-6 md:[grid-template-areas:'title_art'_'rest_art'] @max-[15.5rem]:grid-cols-1 @max-[15.5rem]:[grid-template-areas:'title'_'art'_'rest'] sm:@max-[18rem]:grid-cols-1 sm:@max-[18rem]:[grid-template-areas:'title'_'art'_'rest'] md:@max-[22.5rem]:grid-cols-1 md:@max-[22.5rem]:[grid-template-areas:'title'_'art'_'rest']">
+        <div className="[grid-area:title]">{title}</div>
+        <div className="self-start [grid-area:art] @max-[15.5rem]:mt-4 sm:@max-[18rem]:mt-4 md:@max-[22.5rem]:mt-4"><SeasonArt art={art} day={day} /></div>
+        <div className="mt-4 space-y-4 [grid-area:rest]">{rest}</div>
+      </div>
     </div>
   );
 }

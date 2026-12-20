@@ -13,21 +13,21 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import { BackToChooser, reveal, ScrollRow } from "@/components/explorer-ui";
+import { BackToChooser, reveal } from "@/components/explorer-ui";
 
 export type ChooserItem = { id: string; tab: ReactNode; panel: ReactNode };
 type Variant = "chips" | "tiles" | "steps";
 
 const tabClass: Record<Variant, (on: boolean) => string> = {
   chips: (on) =>
-    `inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-[0.95rem] whitespace-nowrap transition-colors ${on ? "border-accent bg-accent font-semibold text-on-accent" : "border-line bg-card text-ink hover:border-gold"}`,
+    `inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-full border px-4 py-1 text-left text-[0.95rem] transition-colors ${on ? "border-accent bg-accent font-semibold text-on-accent" : "border-line bg-card text-ink hover:border-gold"}`,
   tiles: (on) =>
     `flex h-full min-h-14 w-full items-start gap-2.5 rounded-2xl border px-3 py-2.5 text-left transition-colors ${on ? "border-accent bg-accent text-on-accent" : "border-line bg-card text-ink hover:border-gold"}`,
   steps: (on) =>
     `group flex w-full min-h-12 items-start gap-3 rounded-xl px-2 py-2 text-left transition-colors ${on ? "bg-tint" : "hover:bg-tint/60"}`,
 };
 const listClass: Record<Variant, string> = {
-  chips: "flex w-max gap-1.5",
+  chips: "flex flex-wrap gap-1.5", // every option in sight, wrapping (mobile section navigation, 2026-12-20)
   tiles: "grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4",
   steps:
     "relative space-y-1 before:absolute before:top-5 before:bottom-5 before:left-[1.5625rem] before:w-px before:bg-line",
@@ -143,7 +143,7 @@ export function Chooser({
             aria-controls={panelId(it.id)}
             tabIndex={on ? 0 : -1}
             onClick={() => choose(it.id, true)}
-            className={`${tabClass[variant](on)} shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-ink`}
+            className={`${tabClass[variant](on)} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-ink`}
             data-selected={on ? "" : undefined}
           >
             {it.tab}
@@ -162,9 +162,7 @@ export function Chooser({
         </style>
       </noscript>
       {variant === "chips" ? (
-        <ScrollRow className="-mx-1.5 overflow-x-auto px-1.5 pt-2 pb-2">
-          {list}
-        </ScrollRow>
+        <div className="pt-2 pb-2">{list}</div>
       ) : (
         list
       )}

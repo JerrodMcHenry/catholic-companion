@@ -17,7 +17,13 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
-import { Glyph, ScrollRow } from "@/components/explorer-ui";
+import {
+  Disclosure,
+  Glyph,
+  MenuItem,
+  MenuList,
+  ScrollRow,
+} from "@/components/explorer-ui";
 
 import {
   PERIOD_IDS,
@@ -158,27 +164,67 @@ export function TodayMenu() {
       aria-label="Today's sections"
       className="z-[5] -mx-4 border-b border-line bg-page px-4 sm:-mx-6 sm:px-6 [@media(min-height:36rem)]:sticky [@media(min-height:36rem)]:top-0"
     >
-      {/* On a phone the row scrolls sideways; an arrow at its edge shows there is more (explorer-ui ScrollRow). */}
-      <ScrollRow className="-mx-1 overflow-x-auto px-1 py-2 [scrollbar-width:none]">
-        <ul className="flex gap-1 lg:justify-between">
-          {TODAY_VIEWS.map((v) => {
-            const on = (tv ?? "overview") === v.id;
-            return (
-              <li key={v.id} className="shrink-0">
-                <a
-                  href={`#${v.id}`}
-                  onClick={(e) => go(e, v.id)}
-                  aria-current={on ? "true" : undefined}
-                  className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-3.5 font-medium whitespace-nowrap transition-colors ${on ? "bg-accent text-on-accent" : "text-accent hover:bg-well"}`}
-                >
-                  <Glyph name={v.glyph} className="hidden size-5 sm:block" />
-                  {v.label}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </ScrollRow>
+      {/* On a phone the row scrolls sideways, keeping the current view in sight, and "All 8" beside it opens every view
+          (explorer-ui ScrollRow and Disclosure; mobile section navigation, 2026-12-20). */}
+      <div className="@container flex items-center gap-2">
+        <div className="min-w-0 flex-1 @max-[16rem]:[@media(scripting:enabled)]:hidden">
+          <ScrollRow
+            arrows={false}
+            className="-mx-1 overflow-x-auto px-1 py-2 [scrollbar-width:none]"
+          >
+            <ul className="flex gap-1 lg:justify-between">
+              {TODAY_VIEWS.map((v) => {
+                const on = (tv ?? "overview") === v.id;
+                return (
+                  <li key={v.id} className="shrink-0">
+                    <a
+                      href={`#${v.id}`}
+                      onClick={(e) => go(e, v.id)}
+                      aria-current={on ? "true" : undefined}
+                      className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-3.5 font-medium whitespace-nowrap transition-colors ${on ? "bg-accent text-on-accent" : "text-accent hover:bg-well"}`}
+                    >
+                      <Glyph
+                        name={v.glyph}
+                        className="hidden size-5 sm:block"
+                      />
+                      {v.label}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </ScrollRow>
+        </div>
+        <Disclosure
+          overlay
+          className="shrink-0 py-2 lg:hidden @max-[16rem]:flex-1"
+          summary={
+            <>
+              <span>
+                All {TODAY_VIEWS.length}
+                <span className="sr-only"> of Today&apos;s sections</span>
+              </span>
+            </>
+          }
+        >
+          <MenuList>
+            {TODAY_VIEWS.map((v) => {
+              const on = (tv ?? "overview") === v.id;
+              return (
+                <MenuItem key={v.id} on={on}>
+                  <a
+                    href={`#${v.id}`}
+                    onClick={(e) => go(e, v.id)}
+                    aria-current={on ? "true" : undefined}
+                  >
+                    {v.label}
+                  </a>
+                </MenuItem>
+              );
+            })}
+          </MenuList>
+        </Disclosure>
+      </div>
     </nav>
   );
 }

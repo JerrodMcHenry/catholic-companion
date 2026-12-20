@@ -67,11 +67,12 @@ export default async function TraditionPage({ params }: PageProps<"/apologetics/
       </div>
       <h1 className="type-h1 mt-4 text-ink">{tradition.name}</h1>
       {tradition.classification && <p className="mt-3 leading-relaxed text-ink-soft">{tradition.classification.note}</p>}
+      {/* Every section in sight, wrapping onto further lines (mobile section navigation, 2026-12-20). */}
       <nav aria-label="On this page" className="mt-4">
-        <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+        <ul className="flex flex-wrap gap-2 pb-1">
           {menu.filter(([, , on]) => on).map(([id, label]) => (
-            <li key={id} className="shrink-0">
-              <HashLink href={`#${id}`} className="inline-flex min-h-11 items-center rounded-full border border-line bg-card px-4 font-medium whitespace-nowrap text-accent hover:border-gold">
+            <li key={id} className="max-w-full">
+              <HashLink href={`#${id}`} className="inline-flex min-h-11 items-center rounded-full border border-line bg-card px-4 py-1 font-medium text-accent hover:border-gold">
                 {label}
               </HashLink>
             </li>

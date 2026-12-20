@@ -10,7 +10,7 @@ import { ProfileFacts, ProfileLessons, ProfilePeople, YoungMartyrNote } from "@/
 import { Segments } from "@/components/segments";
 import { OpenOnHash } from "@/components/open-on-hash";
 import { HashLink } from "@/components/hash-link";
-import { Hint, Passage, ScrollRow } from "@/components/explorer-ui";
+import { Disclosure, Hint, MenuItem, MenuList, Passage, ScrollRow } from "@/components/explorer-ui";
 import { Chooser } from "@/components/chooser";
 import { viceToVirtue } from "@/content/topics/spiritual-warfare";
 import { lessonsForTopic } from "@/content/studies";
@@ -243,32 +243,49 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
       )}
       {/* The parts of an argument page (2026-12-16), in order, kept in sight while reading so that any part, the
           objections above all, is one tap away. Only the parts this page has. */}
-      {topic.debate && (
-        <nav aria-label="Parts of this answer" className="z-[5] -mx-4 mt-4 border-b border-line bg-page px-4 sm:-mx-6 sm:px-6 [@media(min-height:36rem)]:sticky [@media(min-height:36rem)]:top-0">
-          <ScrollRow className="-mx-1 overflow-x-auto px-1 py-2 [scrollbar-width:none]">
-            <ul className="flex gap-1">
-              {[
-                ["#case", "The case"],
-                explanation.open.length > 0 ? ["#explanation", "Explanation"] : paragraphs.length > 0 ? ["#learn-more", "Explanation"] : null,
-                scripture.length > 0 || catechism.length > 0 || documents.length > 0 || fathers ? ["#teaching", "Scripture & Church"] : null,
-                fathers ? ["#from-the-fathers", "Early Church"] : null,
-                ["#objections", `Objections (${topic.debate.perspectives.reduce((n, p) => n + p.arguments.length, 0)})`],
-                media.length > 0 ? ["#watch", "Watch"] : null,
-                reading.length > 0 ? ["#deeper", "Resources"] : null,
-                deeperLessons.length > 0 ? ["#go-deeper", "Go deeper"] : null,
-              ]
-                .filter((x): x is string[] => x !== null)
-                .map(([href, label]) => (
-                  <li key={href} className="shrink-0">
-                    <HashLink href={href} className="inline-flex min-h-11 items-center rounded-full px-3 font-medium whitespace-nowrap text-accent hover:bg-well">
-                      {label}
-                    </HashLink>
-                  </li>
-                ))}
-            </ul>
-          </ScrollRow>
-        </nav>
-      )}
+      {topic.debate &&
+        (() => {
+          const parts = [
+            ["#case", "The case"],
+            explanation.open.length > 0 ? ["#explanation", "Explanation"] : paragraphs.length > 0 ? ["#learn-more", "Explanation"] : null,
+            scripture.length > 0 || catechism.length > 0 || documents.length > 0 || fathers ? ["#teaching", "Scripture & Church"] : null,
+            fathers ? ["#from-the-fathers", "Early Church"] : null,
+            ["#objections", `Objections (${topic.debate.perspectives.reduce((n, p) => n + p.arguments.length, 0)})`],
+            media.length > 0 ? ["#watch", "Watch"] : null,
+            reading.length > 0 ? ["#deeper", "Resources"] : null,
+            deeperLessons.length > 0 ? ["#go-deeper", "Go deeper"] : null,
+          ].filter((x): x is string[] => x !== null);
+          return (
+            <nav aria-label="Parts of this answer" className="z-[5] -mx-4 mt-4 border-b border-line bg-page px-4 sm:-mx-6 sm:px-6 [@media(min-height:36rem)]:sticky [@media(min-height:36rem)]:top-0">
+              {/* The row scrolls sideways (in the reading column, at every width) and "All" beside it lists every part
+                  (mobile section navigation, 2026-12-20). */}
+              <div className="@container flex items-center gap-2">
+                <div className="min-w-0 flex-1 @max-[16rem]:[@media(scripting:enabled)]:hidden">
+<ScrollRow arrows={false} className="-mx-1 overflow-x-auto px-1 py-2 [scrollbar-width:none]">
+                  <ul className="flex gap-1">
+                    {parts.map(([href, label]) => (
+                      <li key={href} className="shrink-0">
+                        <HashLink href={href} className="inline-flex min-h-11 items-center rounded-full px-3 font-medium whitespace-nowrap text-accent hover:bg-well">
+                          {label}
+                        </HashLink>
+                      </li>
+                    ))}
+                  </ul>
+                </ScrollRow>
+</div>
+                <Disclosure overlay className="shrink-0 py-2 @max-[16rem]:flex-1" summary={<>All {parts.length}<span className="sr-only"> parts of this answer</span></>}>
+                  <MenuList>
+                    {parts.map(([href, label]) => (
+                      <MenuItem key={href} on={false}>
+                        <HashLink href={href}>{label}</HashLink>
+                      </MenuItem>
+                    ))}
+                  </MenuList>
+                </Disclosure>
+              </div>
+            </nav>
+          );
+        })()}
 
       {topic.profile?.martyr && topic.profile.young && <YoungMartyrNote />}
       {topic.profile && <ProfileFacts profile={topic.profile} />}

@@ -15,6 +15,7 @@ import {
   Block,
   ChipLinks,
   ext,
+  Disclosure,
   Glyph,
   Hint,
   linkCls,
@@ -24,7 +25,6 @@ import {
   PanelTitle,
   PrevNext,
   reveal,
-  ScrollRow,
   useFade,
   useSelection,
 } from "@/components/explorer-ui";
@@ -64,6 +64,19 @@ const chip = (on: boolean, feature = false) =>
   `inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-sm transition-colors ${on ? "border-accent bg-accent font-semibold text-on-accent" : feature ? "border-feature-line bg-feature text-ink hover:border-accent" : "border-line bg-card text-ink hover:border-accent"}`;
 /** A chip in a filter box: it may wrap its words, so large text never runs past a narrow screen. */
 const filterChip = (on: boolean, feature = false) => `${chip(on, feature)} max-w-full py-1 text-left`;
+/** What a period filter's control says: the chosen period, or that none is (the filter is optional), and how many. */
+function PeriodSummary({ periods, period }: { periods: { number: number; title: string }[]; period: number | null }) {
+  const p = periods.find((x) => x.number === period);
+  return (
+    <>
+      <span className="min-w-0 flex-[1_1_auto] text-ink">
+        <span className="sr-only">Period: </span>
+        {p ? `${p.number}. ${p.title}` : "Any period"}
+      </span>
+      <span className="shrink-0">All {periods.length}<span className="sr-only"> periods</span></span>
+    </>
+  );
+}
 const Tag = ({ children, tone = "soft" }: { children: ReactNode; tone?: "solid" | "well" | "soft" | "plain" }) => (
   <span
     className={`inline-flex items-center rounded-md border px-1.5 py-0.5 text-[0.72rem] leading-4 font-semibold tracking-wide uppercase ${
@@ -551,20 +564,24 @@ export function PopesExplorer({ popes, periods }: { popes: PopeView[]; periods: 
           <p id="pope-period-label" className="text-sm font-semibold text-ink">
             When he became pope <span className="font-normal text-ink-soft">(optional)</span>
           </p>
-          <ScrollRow role="group" aria-labelledby="pope-period-label" fade="card" className="mt-1.5 flex gap-1.5 overflow-x-auto pb-1 @min-[48rem]:flex-wrap @min-[48rem]:overflow-visible">
-            {periods.map((x) => (
-              <button
-                key={x.number}
-                type="button"
-                aria-pressed={period === x.number}
-                onClick={() => setPeriod(period === x.number ? null : x.number)}
-                className={`${chip(period === x.number)} relative whitespace-nowrap @min-[48rem]:whitespace-normal`}
-              >
-                <span className="sr-only">Period </span>
-                {x.number}. {x.title}
-              </button>
-            ))}
-          </ScrollRow>
+          {/* Twelve long names: on a narrow screen a labelled control shows the choice and opens them all; wider, and
+              without script, they wrap in sight as before (mobile section navigation, 2026-12-20). */}
+          <Disclosure wide="48" className="mt-1.5" summary={<PeriodSummary periods={periods} period={period} />}>
+            <div role="group" aria-labelledby="pope-period-label" className="flex flex-wrap gap-1.5 pb-1">
+              {periods.map((x) => (
+                <button
+                  key={x.number}
+                  type="button"
+                  aria-pressed={period === x.number}
+                  onClick={() => setPeriod(period === x.number ? null : x.number)}
+                  className={`${filterChip(period === x.number)} relative`}
+                >
+                  <span className="sr-only">Period </span>
+                  {x.number}. {x.title}
+                </button>
+              ))}
+            </div>
+          </Disclosure>
           <button
             type="button"
             aria-expanded={more || saints || profiled}
@@ -955,20 +972,24 @@ export function ChurchPeopleExplorer({
           <p id="people-period-label" className="text-sm font-semibold text-ink">
             When they lived <span className="font-normal text-ink-soft">(optional)</span>
           </p>
-          <ScrollRow role="group" aria-labelledby="people-period-label" fade="card" className="mt-1.5 flex gap-1.5 overflow-x-auto pb-1 @min-[48rem]:flex-wrap @min-[48rem]:overflow-visible">
-            {periods.map((x) => (
-              <button
-                key={x.number}
-                type="button"
-                aria-pressed={period === x.number}
-                onClick={() => setPeriod(period === x.number ? null : x.number)}
-                className={`${chip(period === x.number)} relative whitespace-nowrap @min-[48rem]:whitespace-normal`}
-              >
-                <span className="sr-only">Period </span>
-                {x.number}. {x.title}
-              </button>
-            ))}
-          </ScrollRow>
+          {/* Twelve long names: on a narrow screen a labelled control shows the choice and opens them all; wider, and
+              without script, they wrap in sight as before (mobile section navigation, 2026-12-20). */}
+          <Disclosure wide="48" className="mt-1.5" summary={<PeriodSummary periods={periods} period={period} />}>
+            <div role="group" aria-labelledby="people-period-label" className="flex flex-wrap gap-1.5 pb-1">
+              {periods.map((x) => (
+                <button
+                  key={x.number}
+                  type="button"
+                  aria-pressed={period === x.number}
+                  onClick={() => setPeriod(period === x.number ? null : x.number)}
+                  className={`${filterChip(period === x.number)} relative`}
+                >
+                  <span className="sr-only">Period </span>
+                  {x.number}. {x.title}
+                </button>
+              ))}
+            </div>
+          </Disclosure>
           <button
             type="button"
             aria-expanded={open}
@@ -1139,13 +1160,28 @@ export function BeliefsExplorer({
   return (
     <div>
       <Hint className="mb-3">Choose a belief, then follow its milestones from Scripture to the Church&apos;s teaching today.</Hint>
-      <ScrollRow role="group" aria-label="Choose a belief" className="flex gap-1.5 overflow-x-auto pb-2 @min-[48rem]:flex-wrap @min-[48rem]:overflow-visible">
-        {beliefs.map((x) => (
-          <button key={x.slug} id={x.slug} type="button" aria-pressed={x.slug === b.slug} onClick={() => chooseBelief(x.slug)} className={`${chip(x.slug === b.slug)} scroll-mt-24 whitespace-nowrap`}>
-            {x.title}
-          </button>
-        ))}
-      </ScrollRow>
+      {/* Nine long names: on a narrow screen a labelled control shows the belief and opens them all; wider, and without
+          script, they wrap in sight as before (mobile section navigation, 2026-12-20). */}
+      <Disclosure
+        wide="48"
+        summary={
+          <>
+            <span className="min-w-0 flex-[1_1_auto]">
+              <span className="block text-sm text-ink-soft">Choose a belief<span className="sr-only">; chosen:</span></span>
+              <span className="block font-semibold text-ink">{b.title}</span>
+            </span>
+            <span className="shrink-0">All {beliefs.length}<span className="sr-only"> beliefs</span></span>
+          </>
+        }
+      >
+        <div role="group" aria-label="Choose a belief" className="flex flex-wrap gap-1.5 pb-2">
+          {beliefs.map((x) => (
+            <button key={x.slug} id={x.slug} type="button" aria-pressed={x.slug === b.slug} onClick={() => chooseBelief(x.slug)} className={`${filterChip(x.slug === b.slug)} scroll-mt-24`}>
+              {x.title}
+            </button>
+          ))}
+        </div>
+      </Disclosure>
       <details className="mt-1">
         <summary className="inline-flex min-h-11 cursor-pointer items-center text-[0.95rem] text-accent underline underline-offset-2">
           Looking for a subject? The Rosary, purgatory, Confession…

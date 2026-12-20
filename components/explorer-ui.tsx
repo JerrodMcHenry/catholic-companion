@@ -4,7 +4,7 @@
 // symbols, a selection kept in the address, a panel that shows the selection in words, and lines drawn between the
 // nodes of a diagram. Every picture here has a text equivalent beside it; the symbols are decorative (aria-hidden).
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState, type HTMLAttributes, type KeyboardEvent, type ReactNode, type RefObject } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type HTMLAttributes, type KeyboardEvent, type MouseEvent as ReactMouseEvent, type ReactNode, type RefObject } from "react";
 
 // ---------------------------------------------------------------------------------------------------------------
 // Symbols: simple line drawings on a 24-unit grid, in the current text color.
@@ -47,6 +47,8 @@ const paths: Record<string, ReactNode> = {
     <path d="M9 11.5V5a1.75 1.75 0 0 1 3.5 0v5.5M12.5 10V8.75a1.75 1.75 0 0 1 3.5 0V11M16 10.5a1.75 1.75 0 0 1 3.5 0V15a6.5 6.5 0 0 1-6.5 6.5h-.6a6 6 0 0 1-4.9-2.5L4.3 15.3a1.7 1.7 0 0 1 2.6-2.2L9 15" />
   ),
   next: <path d="M4 12h15M13 6l6 6-6 6" />,
+  prev: <path d="M20 12H5M11 6l-6 6 6 6" />,
+  chevron: <path d="M6 9.5l6 6 6-6" />,
   people: <path d="M9 11a3.25 3.25 0 1 0 0-6.5A3.25 3.25 0 0 0 9 11zM3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 10.5a2.75 2.75 0 1 0 0-5.5M17.5 14c2 .6 3.5 2.8 3.5 6" />,
 };
 export type GlyphName = keyof typeof paths;
@@ -70,48 +72,238 @@ export function Hint({ children, className = "" }: { children: ReactNode; classN
 }
 
 /**
- * A row that scrolls sideways on a narrow screen. While more lies off to the side, its edge fades and an arrow shows
- * there is more (a tap on the arrow scrolls on); nothing depends on hovering.
+ * A row that scrolls sideways on a narrow screen. Its controls never cover it (mobile section navigation, 2026-12-20):
+ * with `arrows`, a back and a forward button below the row, at its end, while it scrolls, each dimmed when there is
+ * nothing more that way; the sticky section menus use an "All" disclosure instead (Disclosure). The current
+ * choice (aria-current, aria-pressed or aria-selected) is kept in view, without moving the page. The arrows are a
+ * convenience for touch and pointer: keyboard users tab through the row itself, which the browser scrolls to follow.
  */
 export function ScrollRow({
   className,
-  fade = "page",
+  arrows = true,
   children,
   ...rest
-}: { className: string; fade?: "page" | "card"; children: ReactNode } & Omit<HTMLAttributes<HTMLDivElement>, "className" | "children">) {
+}: { className: string; arrows?: boolean; children: ReactNode } & Omit<HTMLAttributes<HTMLDivElement>, "className" | "children">) {
   const ref = useRef<HTMLDivElement>(null);
-  const [more, setMore] = useState(false);
+  const [edge, setEdge] = useState({ scrolls: false, start: true, end: true });
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const check = () => setMore(el.scrollWidth - el.clientWidth - el.scrollLeft > 4);
+    const check = () => {
+      const max = el.scrollWidth - el.clientWidth;
+      const next = { scrolls: max > 4, start: el.scrollLeft <= 4, end: el.scrollLeft >= max - 4 };
+      setEdge((e) => (e.scrolls === next.scrolls && e.start === next.start && e.end === next.end ? e : next));
+    };
+    const current = () => {
+      const c = el.querySelector<HTMLElement>('[aria-current]:not([aria-current="false"]), [aria-pressed="true"], [aria-selected="true"]');
+      if (!c) return;
+      const r = c.getBoundingClientRect(), box = el.getBoundingClientRect();
+      if (r.left < box.left || r.right > box.right) el.scrollLeft += r.left - box.left - (box.width - r.width) / 2;
+    };
+    current();
+    check();
     const ro = new ResizeObserver(check);
     ro.observe(el);
+    const mo = new MutationObserver(current);
+    mo.observe(el, { subtree: true, attributes: true, attributeFilter: ["aria-current", "aria-pressed", "aria-selected"] });
     el.addEventListener("scroll", check, { passive: true });
     return () => {
       ro.disconnect();
+      mo.disconnect();
       el.removeEventListener("scroll", check);
     };
   }, []);
+  const arrow = (dir: 1 | -1, off: boolean) => (
+    <button
+      type="button"
+      tabIndex={-1}
+      aria-hidden
+      disabled={off}
+      onClick={() => ref.current?.scrollBy({ left: dir * ref.current.clientWidth * 0.7, behavior: reduced() ? "auto" : "smooth" })}
+      className="grid size-11 shrink-0 place-items-center rounded-full border-2 border-accent bg-card text-accent shadow-sm disabled:border-line disabled:text-ink-soft disabled:shadow-none"
+    >
+      <Glyph name={dir < 0 ? "prev" : "next"} className="size-5" />
+    </button>
+  );
   return (
-    <div className="relative">
-      <div ref={ref} className={className} {...rest}>
+    <div className="min-w-0 flex-1">
+      {/* The edge toward more options fades, so a word cut there reads as "more this way" rather than as a fault. */}
+      <div
+        ref={ref}
+        className={`${className} ${
+          edge.scrolls && !edge.end && !edge.start
+            ? "[mask-image:linear-gradient(to_right,transparent,black_1.5rem,black_calc(100%_-_2.5rem),transparent)]"
+            : edge.scrolls && !edge.end
+              ? "[mask-image:linear-gradient(to_left,transparent,black_2.5rem)]"
+              : edge.scrolls && !edge.start
+                ? "[mask-image:linear-gradient(to_right,transparent,black_1.5rem)]"
+                : ""
+        }`}
+        {...rest}
+      >
         {children}
       </div>
-      {more && (
-        <button
-          type="button"
-          tabIndex={-1}
-          aria-hidden
-          onClick={() => ref.current?.scrollBy({ left: ref.current.clientWidth * 0.7, behavior: reduced() ? "auto" : "smooth" })}
-          className={`absolute inset-y-0 right-0 flex w-14 items-center justify-end bg-linear-to-l to-transparent pr-0.5 pb-1 text-accent ${fade === "card" ? "from-card from-40%" : "from-page from-40%"}`}
-        >
-          <span className="grid size-7 place-items-center rounded-full border border-line bg-card shadow-sm">
-            <Glyph name="next" className="size-4" />
-          </span>
-        </button>
+      {arrows && edge.scrolls && (
+        <div className="mt-1.5 flex justify-end gap-2">
+          {arrow(-1, edge.start)}
+          {arrow(1, edge.end)}
+        </div>
       )}
     </div>
+  );
+}
+
+// Where a disclosure gives way to its list always shown (the list's own wide layout): the toggle is hidden there, and
+// the list is collapsed only below it, and only when script runs. Literal class names, for Tailwind.
+const WIDE = {
+  "48": { toggle: "@min-[48rem]:hidden", closed: "@max-[48rem]:[@media(scripting:enabled)]:hidden" },
+  "52": { toggle: "@min-[52rem]:hidden", closed: "@max-[52rem]:[@media(scripting:enabled)]:hidden" },
+  "60": { toggle: "@min-[60rem]:hidden", closed: "@max-[60rem]:[@media(scripting:enabled)]:hidden" },
+} as const;
+
+/**
+ * A labelled control that shows every option of a menu or selector (mobile section navigation, 2026-12-20). The
+ * toggle names what it opens and how many options there are ("All 8"; "The Popes … All 7"); its chevron turns when
+ * open. Choosing an option closes it (a button returns focus to the toggle; a link navigates); so does Escape, which
+ * returns focus to the toggle, or moving focus out of it. Nothing traps focus.
+ * - `overlay`: the list opens over the page below the toggle (sticky section menus), scrolling inside itself if it must,
+ *   so the menu's own height never grows; a tap outside closes it. Its height is measured when it opens and whenever the
+ *   screen is resized or the tab bar is shown or hidden, never on scrolling (which only moves it) (2026-12-20): it ends above the fixed tab bar, or above the bottom safe area where the
+ *   bar is hidden or in the page, so the bar can never cover or take a tap meant for an option. Where that would leave
+ *   less than three options (short screens, landscape, enlarged text), or the toggle is partly above the screen, it is
+ *   first scrolled to the top of the screen and, if still needed, the bar slides away as it does while reading, and comes back when the menu closes. Without script
+ *   the toggle is hidden and the row it accompanies remains. In a menu narrower than 16rem (enlarged text), the toggle
+ *   fills the line, the row beside it having given way (the menu is the @container).
+ * - `wide`: in the page; at and above that container width the list is always shown, as before, and the toggle hidden.
+ *   Without script the list is always shown at every width (its options are the page's own, rendered once).
+ */
+export function Disclosure({
+  summary,
+  children,
+  overlay = false,
+  wide,
+  className = "",
+  panelClassName = "",
+}: { summary: ReactNode; children: ReactNode; overlay?: boolean; wide?: keyof typeof WIDE; className?: string; panelClassName?: string }) {
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const [room, setRoom] = useState<string>();
+  const id = useId();
+  useLayoutEffect(() => {
+    const p = panel.current, t = toggle.current;
+    if (!open || !overlay || !p || !t) return;
+    const bar = document.querySelector<HTMLElement>("[data-tab-bar]");
+    const fixed = () => !!bar && bar.offsetHeight > 0 && getComputedStyle(bar).position === "fixed";
+    const GAP = 8;
+    let hid = false, frame = 0;
+    const fit = (first: boolean) => {
+      frame = 0;
+      // Room for three options at least (or all, if fewer), measured from the rendered list.
+      const need = Math.min(p.scrollHeight, 3 * (p.querySelector("li")?.offsetHeight ?? 44) + 16);
+      // Measured from where the list itself begins (below the toggle, the menu's padding and the list's margin).
+      const below = () => innerHeight - p.getBoundingClientRect().top - GAP;
+      if (first && (below() < need || t.getBoundingClientRect().top < 0)) root.current?.scrollIntoView({ block: "start" });
+      let barH = fixed() && !bar!.hasAttribute("data-hidden") ? bar!.offsetHeight : 0;
+      if (barH && below() - barH < need) { bar!.setAttribute("data-hidden", ""); hid = true; barH = 0; }
+      // A shown bar's height includes the safe area; without it, the safe area is kept clear instead. While the menu is
+      // open, the page keeps clear for focus only what really covers its foot (normally 8.5rem, for the bar at its
+      // tallest), so tabbing through the options scrolls the list, not the page.
+      const foot = barH ? `${barH}px` : "env(safe-area-inset-bottom, 0px)";
+      document.documentElement.style.scrollPaddingBottom = foot;
+      setRoom(barH ? `${Math.max(below() - barH, 0)}px` : `max(calc(${below()}px - ${foot}), 0px)`);
+    };
+    const later = () => { if (!frame) frame = requestAnimationFrame(() => fit(false)); };
+    fit(true);
+    const watch = bar ? new MutationObserver(later) : null;
+    if (bar) watch!.observe(bar, { attributes: true, attributeFilter: ["data-hidden"] });
+    window.addEventListener("resize", later);
+    return () => {
+      cancelAnimationFrame(frame);
+      watch?.disconnect();
+      window.removeEventListener("resize", later);
+      if (hid) bar?.removeAttribute("data-hidden");
+      document.documentElement.style.removeProperty("scroll-padding-bottom");
+      setRoom(undefined);
+    };
+  }, [open, overlay]);
+  useEffect(() => {
+    if (!open) return;
+    const close = (focus: boolean) => {
+      setOpen(false);
+      if (focus && toggle.current?.offsetParent) toggle.current.focus({ preventScroll: true });
+    };
+    const key = (e: globalThis.KeyboardEvent) => e.key === "Escape" && close(true);
+    const outside = (e: PointerEvent) => overlay && !root.current?.contains(e.target as Node) && close(false);
+    const away = (e: FocusEvent) => e.relatedTarget instanceof Node && !root.current?.contains(e.relatedTarget) && close(false);
+    document.addEventListener("keydown", key);
+    document.addEventListener("pointerdown", outside);
+    const r = root.current;
+    r?.addEventListener("focusout", away);
+    return () => {
+      document.removeEventListener("keydown", key);
+      document.removeEventListener("pointerdown", outside);
+      r?.removeEventListener("focusout", away);
+    };
+  }, [open, overlay]);
+  // Choosing an option closes the list: after a button (a selection on this page) focus returns to the toggle, which
+  // now names the choice; a link navigates, and the browser moves the reading position to where it leads.
+  const chose = (e: ReactMouseEvent) => {
+    const t = (e.target as HTMLElement).closest("a, button");
+    if (!t || !open) return;
+    setOpen(false);
+    if (t.tagName === "BUTTON" && toggle.current?.offsetParent) requestAnimationFrame(() => toggle.current?.focus({ preventScroll: true }));
+  };
+  const w = wide && WIDE[wide];
+  return (
+    <div ref={root} className={`${overlay ? "relative" : ""} ${className}`}>
+      <button
+        ref={toggle}
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen(!open)}
+        className={`items-center gap-2 border border-accent bg-card font-medium text-accent hover:bg-well [@media(scripting:none)]:hidden ${
+          overlay
+            ? "inline-flex min-h-11 rounded-full px-3.5 whitespace-nowrap @max-[16rem]:flex @max-[16rem]:w-full @max-[16rem]:flex-wrap @max-[16rem]:justify-between @max-[16rem]:py-1.5 @max-[16rem]:whitespace-normal @max-[16rem]:wrap-break-word"
+            : "flex min-h-11 w-full flex-wrap rounded-xl px-4 py-1.5 text-left wrap-break-word"
+        } ${w ? w.toggle : ""}`}
+      >
+        {summary}
+        <Glyph name="chevron" className={`size-5 transition-transform ${open ? "rotate-180" : ""}`} />
+      </button>
+      <div
+        id={id}
+        ref={panel}
+        onClick={chose}
+        style={overlay && room ? { maxHeight: room } : undefined}
+        className={`${
+          overlay
+            ? `${open ? "" : "hidden"} absolute top-full right-0 z-20 mt-1.5 w-[min(22rem,calc(100vw-1rem))] overflow-y-auto overscroll-contain rounded-2xl border border-line bg-card p-2 shadow-lg`
+            : `${open ? "mt-2" : w ? w.closed : "[@media(scripting:enabled)]:hidden"}`
+        } ${panelClassName}`}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/** The options of a menu opened by Disclosure, one per line; the current one is filled and bold, as in the row. */
+export function MenuList({ children }: { children: ReactNode }) {
+  return <ul className="flex flex-col gap-0.5">{children}</ul>;
+}
+/** One option in a MenuList: its link or button fills the line (styled here, so server pages can use it too). */
+export function MenuItem({ on, children }: { on: boolean; children: ReactNode }) {
+  return (
+    <li
+      className={`[&>*]:flex [&>*]:min-h-11 [&>*]:w-full [&>*]:items-center [&>*]:gap-2 [&>*]:rounded-xl [&>*]:px-3 [&>*]:py-1.5 [&>*]:text-left [&>*]:leading-snug ${
+        on ? "[&>*]:bg-accent [&>*]:font-semibold [&>*]:text-on-accent" : "[&>*]:text-ink [&>*]:hover:bg-well"
+      }`}
+    >
+      {children}
+    </li>
   );
 }
 

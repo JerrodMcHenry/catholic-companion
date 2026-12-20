@@ -30,11 +30,12 @@ export default function ChurchHistoryPage() {
         <CardLink href="/learn/church-explorer" eyebrow="Interactive" title="Church History Explorer" description="Explore the same history by choosing: a timeline of the periods, the apostles and their successors, all 267 popes, the 21 councils, the saints and beliefs through history." />
       </div>
 
+      {/* Every section in sight, wrapping onto further lines (mobile section navigation, 2026-12-20). */}
       <nav aria-label="On this page" className="mt-6">
-        <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+        <ul className="flex flex-wrap gap-2 pb-1">
           {[["periods", "The twelve periods"], ["continuity", "Apostolic continuity"], ["difficult-chapters", "Difficult chapters"], ["other-traditions", "Other traditions"]].map(([id, label]) => (
-            <li key={id} className="shrink-0">
-              <a href={`#${id}`} className="inline-flex min-h-11 items-center rounded-full border border-line bg-card px-4 font-medium whitespace-nowrap text-accent hover:border-gold">
+            <li key={id} className="max-w-full">
+              <a href={`#${id}`} className="inline-flex min-h-11 items-center rounded-full border border-line bg-card px-4 py-1 font-medium text-accent hover:border-gold">
                 {label}
               </a>
             </li>

@@ -6,7 +6,7 @@
 // and reached from the pages it links to.
 import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { BackToChooser, ext, Glyph, Hint, linkCls, NextSteps, Panel, reveal, ScrollRow, useFade } from "@/components/explorer-ui";
+import { BackToChooser, ext, Glyph, Hint, linkCls, NextSteps, Panel, reveal, useFade } from "@/components/explorer-ui";
 import { ArtCaption, ArtImage } from "@/components/art-image";
 import type { Artwork } from "@/content/art-types";
 
@@ -92,7 +92,8 @@ export function FaithJourneys({ journeys }: { journeys: JourneyView[] }) {
       <p id="journey-choose" className="font-semibold text-ink">
         Choose a belief
       </p>
-      <ScrollRow role="group" aria-labelledby="journey-choose" className="mt-1.5 flex gap-1.5 overflow-x-auto pb-2 @min-[48rem]:flex-wrap @min-[48rem]:overflow-visible">
+      {/* Every belief in sight, wrapping onto further lines (mobile section navigation, 2026-12-20). */}
+      <div role="group" aria-labelledby="journey-choose" className="mt-1.5 flex flex-wrap gap-1.5 pb-2">
         {journeys.map((x) => {
           const on = x.id === j.id;
           return (
@@ -102,13 +103,13 @@ export function FaithJourneys({ journeys }: { journeys: JourneyView[] }) {
               type="button"
               aria-pressed={on}
               onClick={() => chooseJourney(x.id)}
-              className={`inline-flex min-h-11 shrink-0 scroll-mt-24 items-center rounded-full border px-4 text-[0.95rem] whitespace-nowrap transition-colors ${on ? "border-accent bg-accent font-semibold text-on-accent" : "border-line bg-card text-ink hover:border-accent"}`}
+              className={`inline-flex min-h-11 max-w-full scroll-mt-24 items-center rounded-full border px-4 py-1 text-left text-[0.95rem] transition-colors ${on ? "border-accent bg-accent font-semibold text-on-accent" : "border-line bg-card text-ink hover:border-accent"}`}
             >
               {x.title}
             </button>
           );
         })}
-      </ScrollRow>
+      </div>
 
       <section aria-labelledby="journey-title" className="mt-4 rounded-2xl border border-line bg-card px-3 py-4 sm:px-5">
         <div className="flex items-start gap-4">

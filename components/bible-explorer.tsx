@@ -658,7 +658,7 @@ function FamilyDiagram({ family, selected, onPick }: { family: FamilyView; selec
   }, [selected, family.id]);
   return (
     <div>
-      <ScrollRow fade="card" className="-mx-1 overflow-x-auto pb-1">
+      <ScrollRow className="-mx-1 overflow-x-auto pb-1">
         <div
           ref={box}
           className="relative mx-auto [--u:6.1rem] [--w:5.6rem] @min-[30rem]:[--u:6.6rem] @min-[30rem]:[--w:5.8rem]"
@@ -832,13 +832,14 @@ export function PeopleExplorer({
           </h2>
           <Hint className="mt-2">Select a family to explore its relationships, or choose a person to discover their story.</Hint>
           <p className="mt-1 text-sm leading-snug text-ink-soft">Each line is a relationship Scripture states.</p>
-          <ScrollRow fade="card" role="group" aria-label="Choose a family or circle" className="mt-3 flex gap-1.5 overflow-x-auto pb-1 @min-[36rem]:flex-wrap @min-[36rem]:overflow-visible">
+          {/* Every family in sight, wrapping (mobile section navigation, 2026-12-20). */}
+          <div role="group" aria-label="Choose a family or circle" className="mt-3 flex flex-wrap gap-1.5 pb-1">
             {families.map((f) => (
-              <button key={f.id} id={f.id} type="button" aria-pressed={f.id === family.id} onClick={() => openFamily(f.id)} className={chip(f.id === family.id, f.id === "family-twelve")}>
+              <button key={f.id} id={f.id} type="button" aria-pressed={f.id === family.id} onClick={() => openFamily(f.id)} className={filterChip(f.id === family.id, f.id === "family-twelve")}>
                 {f.title}
               </button>
             ))}
-          </ScrollRow>
+          </div>
           <p className="mt-3 text-[0.95rem] leading-snug text-ink">
             {family.summary} <span className="text-ink-soft @min-[36rem]:hidden">Swipe sideways to see the whole family.</span>
           </p>
@@ -1402,7 +1403,8 @@ export function ConnectionsExplorer({ themes, kinds }: { themes: ThemeView[]; ki
   return (
     <div>
       <Hint className="mb-3">Choose a belief and follow its connections through Scripture and early Christianity.</Hint>
-      <ScrollRow role="group" aria-label="Choose a theme" className="flex gap-1.5 overflow-x-auto pb-2 @min-[48rem]:flex-wrap @min-[48rem]:overflow-visible">
+      {/* Every theme in sight, wrapping (mobile section navigation, 2026-12-20). */}
+      <div role="group" aria-label="Choose a theme" className="flex flex-wrap gap-1.5 pb-2">
         {themes.map((t) => (
           <button
             key={t.id}
@@ -1410,12 +1412,12 @@ export function ConnectionsExplorer({ themes, kinds }: { themes: ThemeView[]; ki
             type="button"
             aria-pressed={t.id === theme.id}
             onClick={() => chooseTheme(t.id)}
-            className={`min-h-11 shrink-0 scroll-mt-24 rounded-full border px-4 text-sm whitespace-nowrap transition-colors ${t.id === theme.id ? "border-accent bg-accent font-semibold text-on-accent" : t.id === "jesus" ? "border-feature-line bg-feature text-ink hover:border-accent" : "border-line bg-card text-ink hover:border-accent"}`}
+            className={`min-h-11 max-w-full scroll-mt-24 rounded-full border px-4 py-1 text-left text-sm transition-colors ${t.id === theme.id ? "border-accent bg-accent font-semibold text-on-accent" : t.id === "jesus" ? "border-feature-line bg-feature text-ink hover:border-accent" : "border-line bg-card text-ink hover:border-accent"}`}
           >
             {t.title}
           </button>
         ))}
-      </ScrollRow>
+      </div>
 
       <section aria-labelledby="journey-title" className="mt-3 rounded-2xl border border-line bg-card px-3 py-4 sm:px-5">
         <h2 id="journey-title" className="type-h2 px-1 text-ink">

@@ -76,6 +76,13 @@ CHROME_PATH="/path/to/chrome" npm run check:browser   # if Chrome or Chromium is
 - **What it covers:**
   - the nine destinations, in order, at eight widths from 320 to 1440px, light and dark, with enlarged text and the
     keyboard;
+  - section navigation on phones: the sticky menus' "All" control (every section within two taps, the menu's height
+    unchanged), wrapped anchor lists and selectors, the Explorers' mode and long-selector controls, and the family tree's
+    arrows, at 320, 390 and 430px, tablet and desktop, light and dark, normal and 200% text, by keyboard, with reduced
+    motion and without JavaScript; on short portrait and landscape screens, with the tab bar shown or hidden, every
+    option of an open menu is reached by a real tap at its centre (never the bar) and by Tab;
+  - the Today card at enlarged text: the season's work moves below the date and title when they would be cramped beside
+    it, with no word split, its image, description and attribution kept, and nothing scrolling sideways;
   - the mobile tab bar hiding as the page scrolls down and returning as it scrolls up: small movements, touch, focus,
     the top and end of the page, links, history, anchors, restored positions, short pages, reduced motion, 200% text,
     desktop, and the bar staying without JavaScript;

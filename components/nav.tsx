@@ -182,6 +182,7 @@ export function TabBar({ map }: { map: SectionMap }) {
       <nav
         aria-label="Main"
         ref={nav}
+        data-tab-bar
         className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-card pb-[env(safe-area-inset-bottom)] transition-transform duration-200 ease-out data-hidden:translate-y-full motion-reduce:transition-none @max-[17.25rem]:static @max-[17.25rem]:border-t-0 @max-[17.25rem]:border-b @max-[17.25rem]:pb-0"
       >
         <ul className="mx-auto grid max-w-2xl grid-cols-9 @max-[31rem]:grid-cols-5 @max-[17.25rem]:flex @max-[17.25rem]:flex-wrap @max-[17.25rem]:justify-center">
