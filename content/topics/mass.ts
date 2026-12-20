@@ -405,7 +405,7 @@ export const mass: Topic[] = [
     category: "mass",
     keywords: ["stand sit kneel", "when to kneel", "postures", "kneeling at Mass", "why do Catholics kneel", "kneeler", "standing for the Gospel"],
     summary:
-      "In the United States, Catholics generally stand to pray and to hear the Gospel, sit to listen to the other readings and the homily, and kneel during the Eucharistic Prayer. Everyone takes the same posture as a sign that the assembly prays as one body. If you can't kneel or stand, simply sit, and when in doubt, follow the people around you.",
+      "In the United States, Catholics generally stand to pray and to hear the Gospel, sit to listen to the other readings and the homily, and kneel for the Eucharistic Prayer from after the Holy, Holy, Holy to its Amen. Everyone takes the same posture as a sign that the assembly prays as one body. If you can't kneel or stand, simply sit, and when in doubt, follow the people around you.",
     explanation: [
       "Stand from the entrance procession until the end of the opening prayer. Sit for the first reading, the psalm, and the second reading. Stand for the Alleluia and the Gospel, then sit for the homily.",
       "Stand for the Creed and the Prayer of the Faithful. Sit while the gifts are prepared. Stand again from the priest's invitation to pray before the prayer over the offerings through the Holy, Holy, Holy.",
@@ -458,7 +458,7 @@ export const mass: Topic[] = [
     explanation: [
       "Short dialogues: when the priest greets the people, they return the greeting; after the readings, they give thanks to God and praise Christ; and before the Eucharistic Prayer, a three-part exchange invites everyone to lift up their hearts and give thanks.",
       "Amen: in Hebrew, amen comes from the same root as “believe.” It is the people's “yes” after the prayers, after the Eucharistic Prayer (the Great Amen), and when receiving Communion.",
-      "Prayers said or sung by all: the prayer of confession on many Sundays, the Lord, have mercy (Kyrie), the Gloria, the Creed, the Holy, Holy, Holy (Sanctus), an acclamation after the consecration, the Lord's Prayer, and the Lamb of God.",
+      "Prayers said or sung by all: the prayer of confession on many Sundays, the Lord, have mercy (Kyrie), the Gloria and the Creed on the days they are prescribed, the Holy, Holy, Holy (Sanctus), an acclamation after the consecration, the Lord's Prayer, and the Lamb of God.",
       "Why it matters: the Second Vatican Council asked that all the faithful be led to take part in the liturgy fully, consciously, and actively (Sacrosanctum Concilium 14).",
       "Where to find the words: the official English texts come from the Roman Missal, Third Edition. Parishes print them in missals and worship aids, and the bishops of England and Wales publish a free leaflet of the people's texts in the same translation (linked below). Catholic Companion quotes short responses on each part's page and links to the official texts for longer prayers such as the Gloria and the Creed, because the translation is copyrighted.",
     ],

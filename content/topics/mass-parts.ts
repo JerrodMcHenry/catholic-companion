@@ -683,7 +683,7 @@ export const massParts: Topic[] = [
     explanation: [
       "Meaning: in the Sanctus the congregation, “joining with the heavenly powers,” sings or says this acclamation with the priest; it is part of the Eucharistic Prayer itself (GIRM 79). The Church on earth joins the unending praise of the angels and saints in heaven (CCC 1352).",
       "Scripture: the first part echoes the seraphim in Isaiah's vision, who call out that the Lord of hosts is holy, holy, holy (Isaiah 6:3), and the living creatures around God's throne in Revelation 4:8. The second part, “Blessed is he who comes in the name of the Lord. Hosanna in the highest,” is the crowds' welcome of Jesus into Jerusalem (Matthew 21:9).",
-      "Posture: everyone stands to sing it. In the United States, the people kneel after the Holy, Holy, Holy until after the Amen that ends the Eucharistic Prayer, unless prevented by health, lack of space, or another good reason; at the consecration, those who do not kneel make a profound bow when the priest genuflects after the consecration (GIRM 43).",
+      "Posture: everyone stands to sing it. In the United States, the people kneel after the Holy, Holy, Holy until after the Amen that ends the Eucharistic Prayer, unless prevented by health, lack of space, or another good reason; those who do not kneel make a profound bow when the priest genuflects after the consecration (GIRM 43).",
       "The full text is in the Order of Mass linked below.",
     ],
     teaching: {

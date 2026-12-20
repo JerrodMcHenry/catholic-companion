@@ -118,6 +118,37 @@ export default function MassPage() {
           with the Church. Prefer a page for each part?{" "}
           <Link href="/topic/what-happens-at-mass" className={textLink}>The Mass, step by step</Link>.
         </p>
+        {/* Phase 4 (2026-12-19): every moment one tap away, by liturgical section, from the same guided Order (massGuide).
+            The links are the moments' own anchors, so the Chooser's followHash shows the group and focuses the moment;
+            without JavaScript every group is open and the browser follows the anchor. Closed by default. */}
+        <details className="group mt-4 rounded-xl border border-line bg-card">
+          <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-3 rounded-xl px-4 font-medium text-accent hover:bg-tint">
+            <span>Go to a moment<span className="font-normal text-ink-soft"> ({order.size} in order)</span></span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="size-5 shrink-0 text-gold-ink transition-transform group-open:rotate-90"><path d="m9 6 6 6-6 6" /></svg>
+          </summary>
+          <nav aria-label="Moments of the Mass" className="@container space-y-3 border-t border-line px-4 pt-3 pb-4">
+            {massGuide.filter((g) => g.parts.some((p) => p.topics.length)).map((g) => (
+              <div key={g.id}>
+                <p className="text-[0.9375rem] font-semibold text-ink">{g.title}</p>
+                {g.parts.map((p) => (
+                  <div key={p.id}>
+                    {p.title && g.parts.length > 1 && <p className="mt-1 text-[0.875rem] text-ink-soft">{p.title}</p>}
+                    <ol className="grid gap-x-4 @min-[34rem]:grid-cols-2 @min-[52rem]:grid-cols-3">
+                      {p.topics.map((t) => (
+                        <li key={t.slug}>
+                          <a href={`#${t.slug}`} className="group/m flex min-h-11 items-baseline gap-1.5 py-2.5 text-base text-accent">
+                            <span className="text-ink-soft tabular-nums">{order.get(t.slug)}.</span>
+                            <span className="underline decoration-line underline-offset-4 group-hover/m:decoration-gold">{t.title}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </nav>
+        </details>
         <Chooser
           label="Parts of the Mass"
           followHash

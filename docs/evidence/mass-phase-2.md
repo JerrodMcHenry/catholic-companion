@@ -244,3 +244,209 @@ The `/mass#mass-consecration` link and each part page's strip go there directly.
 - **The blessing in the Communion line** is described as a local custom, not part of the Order of Mass and not found
   everywhere.
 - **Parishes already linked First Time at Mass** ("Your first Mass", Before you go), so that link was kept unchanged.
+
+## Phase 4: final acceptance (2026-12-19)
+
+### Sources: what was read, and how
+
+| Source | Classification | How, and what it showed |
+|---|---|---|
+| Code of Canon Law, canons 916, 917, 919 §1–3, 921 §1–3 | Directly inspected | vatican.va (`cic_lib4-cann879-958_en.html`), read by the assistant in Chrome, not through a fetching agent. The app's paraphrases match: 916 (grave sin, its one exception and perfect contrition), 917 (a second time only within a celebration one takes part in, without prejudice to 921 §2), 919 §1 (an hour, except water and medicine) and §3 (the elderly, the infirm and those who care for them), 921 (Viaticum). |
+| Redemptionis Sacramentum 90–92; GIRM 365 | Directly inspected (Phase 3) | Not reread in Phase 4. |
+| GIRM (USCCB edition), other paragraphs cited | Existing citation, not reverified in Phase 4 | Read in Phase 2 (`## Sources read`). |
+| Roman Missal, Appendix II (Rite for the Blessing and Sprinkling of Water) | Secondary reproduction (two) | Phase 3: a musicasacra.com copy of the 2011 Missal's pages. Phase 4: a diocesan worship-office copy (rcan.org, "Easter Time Introductory Rites"), read from the file itself: the rite "takes the place of the Penitential Act", and "Then, when it is prescribed, the hymn Gloria in excelsis … is sung or said". Neither mentions the Kyrie. The published Missal was not inspected, so item 4.21 stays open. |
+| ICEL, *Publication Policies* (effective 1995, amended 2008, 2010, 2013) | Directly inspected | icelweb.org/PubPolicy.PDF, read from the file. Permission is required for reproduction "whatever the means". The appendix on the Internet allows promulgated texts on a non-commercial site without written permission, on conditions: no fee, the acknowledgment on the first and last pages, the texts exactly, no implied endorsement; ICEL may end or change it. This is policy, not permission; item 10.1 stays open. |
+| ICEL copyright pages (icelweb.org/copyright.htm, copyrightICEL.htm) | Agent-reported | A summary of the same booklet and a list of works; the agent could not read the PDF, which was then read directly (above). |
+| USCCB newsletter 2019-05 (PDF) | Unresolved | The browser's PDF viewer exposed no text; not used. |
+| Catechism (CCC 1322–1419 and others cited) | Existing citation, not reverified in Phase 4 | Read in Phase 2. |
+| Sacrosanctum Concilium 56, Dei Verbum 21 | Existing citation, not reverified in Phase 4 | As cited on /topic/what-happens-at-mass. |
+| USCCB Guidelines for the Reception of Communion | Existing citation, not reverified in Phase 4 | As cited on /topic/non-catholics-at-mass and First Time at Mass. |
+
+Reading a source is AI-assisted verification. It is not a qualified, human or ecclesiastical review, and no review item
+was changed to "approved".
+
+### Consistency audit (53 Mass topics, 41 moments)
+
+Method: every sentence of the summaries, explanations and `atMass` fields of the 53 Mass topics, with What is the
+Eucharist?, The Real Presence, Who can receive Communion? and Eucharistic Adoration, was searched for each focus area
+(postures and kneeling, the Gloria and the Creed, "every Mass" and "always", the Kyrie and the sprinkling rite, where
+the Eucharistic Prayer begins, the fast, Communion in the hand and on the tongue, customs, sacrifice, Real Presence,
+Word and Eucharist) and the results read side by side with `/mass`'s introduction.
+
+Consistent across the pages: the purpose of the Mass (thanksgiving, the one sacrifice made present and not repeated,
+CCC 1366–1367), the Real Presence, the Word and the Eucharist as one act of worship (SC 56), the Eucharistic Prayer as
+one prayer from the dialogue to the Amen, its elements in varying order, the U.S. kneeling norms and their
+accommodations, Communion standing as the norm with kneeling permitted (RS 90–91), the fast and its exceptions (canon
+919), customs marked as customs (the blessing in the Communion line, holy water at the door, striking the breast at
+"Lord, I am not worthy", the recessional).
+
+Three corrections, each the smallest change:
+
+1. **/topic/mass-postures, short answer:** "kneel during the Eucharistic Prayer" became "kneel for the Eucharistic
+   Prayer from after the Holy, Holy, Holy to its Amen". The page's own explanation, the guided Order and the Sanctus,
+   Eucharistic Prayer and Great Amen pages all put the kneeling after the Sanctus (GIRM 43).
+2. **/topic/mass-responses:** the people's prayers listed "the Gloria, the Creed" without qualification; now "the Gloria
+   and the Creed on the days they are prescribed" (GIRM 53, 68), as the moments and How the Mass changes say.
+3. **/topic/mass-sanctus:** the posture sentence said "at the consecration … after the consecration" around the
+   profound bow; now said once, as on the Consecration and Eucharistic Prayer pages (GIRM 43).
+
+Checked and left unchanged: "the Gloria on most Sundays" (What happens at Mass) is accurate (no Gloria in Advent and
+Lent); the second reading "on Sundays and solemnities" is accurate; the Eucharistic Prayer overview's position after the
+Sanctus in the step-by-step order is explained on the page (Phase 3 decision).
+
+### Permissions audit
+
+- **No new official text.** The moment index lists the existing 41 part titles. No responses were added to the guided
+  Order, the strips or the index. There is no consolidated people's missal, and no existing quotation was expanded:
+  `npm run check:mass` still tests the 28 phrases.
+- **Unchanged and still documented:**
+  - the three titles that are a text's opening words, and the one rite name (10.37);
+  - the four longer quotations (10.1);
+  - the Spanish guide, still link-only (`lang="es"`);
+  - art attribution, which `npm run check:art` checks.
+- **The footer** carries the ICEL acknowledgment on every page. The 2013 booklet names the corporation differently;
+  that is recorded for the reviewer in 10.1.
+- **No gate was cleared.**
+
+### Search regression audit
+
+78 queries were compared between the Phase 2 commit (6bd7b83) and the Phase 4 tree, by their top three results:
+- the Mass queries;
+- beliefs, Scripture, the sacraments, prayer, Spiritual Warfare and the moral life;
+- OCIA, apologetics, the saints and parishes;
+- spiritual journeys and advanced studies.
+
+72 were unchanged. The six that changed are the intended Phase 3 changes:
+- "mass" and "the mass" now go to `/mass` first (navigational intent; the Mass entry's exact-name preference);
+- "mass in spanish" and "spanish mass" keep Finding a parish first (navigational: finding a Mass in Spanish), now
+  followed by the Spanish guide;
+- "misa en español" now returns only the Spanish guide, without two spurious part pages;
+- "returning to the church" keeps its topic first, with First Time at Mass second.
+
+No regression was found and no search change was made.
+
+### Direct moment navigation and the first-time journey
+
+- **"Go to a moment"** is a closed `<details>` at the start of Follow the Mass. Inside it is a
+  `<nav aria-label="Moments of the Mass">` with the 41 moments, numbered and grouped by liturgical section and by the
+  three parts of the Liturgy of the Eucharist.
+  - It is built from `massGuide`: no new registry and no new wording.
+  - Each link is the moment's own anchor (`#mass-consecration`), so the Chooser's existing `followHash` opens the group
+    and moves focus to the moment. Without JavaScript every group is open and the browser follows the anchor.
+  - One small addition to `components/chooser.tsx`: a click on a link to the anchor already in the address now follows
+    it too. The browser fires no `hashchange` in that case, for example after a different group was chosen by hand.
+- **The Home card's "First time at Mass" chip** now goes to `/topic/first-time-at-mass` itself, not to the `/mass`
+  section that lists it. The `#first-time` section and its anchor are unchanged.
+
+### Measurements at 390 × 844 (Phase 2 commit 6bd7b83, Phase 3 commit 7644174, Phase 4 working tree)
+
+Each build was made read-only from its commit (`git archive`) and measured with the same script.
+
+| /mass | Phase 2 | Phase 3 | Phase 4 |
+|---|---|---|---|
+| Total height | 9,670 | 8,353 | 8,419 |
+| Without the footer | 8,723 | 7,406 | 7,472 |
+| First actionable item (ways in) | 662 | 572 | 572 |
+| First full topic link | 1,190 | 942 | 942 |
+| Follow the Mass | 2,774 | 2,014 | 2,014 |
+| Go to a moment | — | — | 2,438 |
+| First moment | 3,563 | 2,666 | 2,732 |
+| Without JavaScript | 27,717 | 26,661 | 26,727 |
+| /topic/mass-gloria: the strip / its posture | none | 619 / 717 | 619 / 717 |
+
+The index adds 66px when closed. The part pages are unchanged.
+
+| Journey (taps / extra scroll px) | Phase 2 | Phase 3 | Phase 4 |
+|---|---|---|---|
+| Home → First Time at Mass, by the Mass tab and its row | 2 / 474 | 2 / 226 | 2 / 226 |
+| Home → First Time at Mass, by the Mass tab and the section anchor (the route reported in Phases 2–3) | 3 / 0 | 3 / 0 | 3 / 0 |
+| Home → First Time at Mass, by the first link to it on Home ("Attend Mass") | 1 / 2,823 | 1 / 2,823 | 1 / 2,823 |
+| Home → the guided Order (the Home card's Follow the Mass) | 1 / 4,071 | 1 / 4,071 | 1 / 4,071 |
+| /mass → the Consecration, by the group tabs | 2 / 3,530 | 2 / 3,492 | 2 / 3,558 |
+| /mass → the Consecration, by Go to a moment | — | — | 3 / 1,158, focused |
+| /mass → the Spanish responses | 2 / 437 | 2 / 62 | 2 / 62 |
+| /mass → how to receive Communion | 2 / 50 | 2 / 0 | 2 / 0 |
+| Gloria page → what to do there | strip absent | 0 / 0 | 0 / 0 |
+| Today → Sunday preparation | 3 / 151 (Phase 2 report) | 2 / 339 | 2 / 339 |
+| Gloria page → the guided Order → Back | 2 / 2,186 | 2 / 226 | 2 / 226; Back restores the scroll position |
+
+Notes on these numbers:
+- **Two taps from Home to First Time at Mass already existed in Phase 3:** the Mass tab, then the First Time at Mass
+  row, 226px down. The Phase 3 report counted 3 taps because it measured the route through the `#first-time` section
+  anchor. Phase 4 adds no clutter to Home. The Home card's chip now leads to the guidance itself, but on a phone the
+  card sits about 4,700px down.
+- **The Consecration by the index** takes one tap more than the tabs, with about a third of the scrolling
+  (1,158px against 3,558px), and focus lands on the moment.
+- **The Phase 2 Gloria journey** went through the "More about" link, because Phase 2 had no strip.
+- **These are simulated journeys, not research with people.**
+
+### Permanent browser checks (`npm run check:browser`)
+
+- **One new file,** `scripts/checks/browser.mjs`. It holds the driver and the checks in one readable file: a separate
+  driver module would have no other user. It is registered in `package.json` apart from `npm run check` and documented
+  in the README, under "Browser checks".
+- **It reuses the scratch suites of earlier phases,** rewritten against the app's own data (`massSections`,
+  `massGuide`) instead of copied lists:
+  - the Phase 2 navigation and group checks;
+  - the Phase 3 strip, journey, enlarged-text and no-JavaScript checks;
+  - the Warfare Phase 8B virtue-chooser and keyboard checks;
+  - the no-JavaScript maintenance suite for OCIA, Defend and the shared Chooser.
+- **New in Phase 4:**
+  - the moment index (all 41 links at 390 and 1280; keyboard; Back, Forward, reload and direct links; the same link
+    after choosing another group; 200% text);
+  - the first-time journey from Home;
+  - the shared pages at eight widths in light and dark (landmarks, one h1, unique ids, `lang`, console and hydration
+    errors);
+  - 200% text on the shared pages;
+  - focus rings reached by Tab;
+  - cross-page anchors;
+  - the Skip to content link.
+- **Result on the Phase 4 build: 1,392 of 1,392 checks passed, in 10 suites:**
+
+  | Suite | Checks |
+  |---|---|
+  | Navigation | 112 |
+  | Mass page | 183 |
+  | Moment index | 100 |
+  | Mass part pages | 375 |
+  | First-time journey | 11 |
+  | Spiritual Warfare | 50 |
+  | Defend and OCIA | 26 |
+  | Shared pages | 375 |
+  | No-JavaScript Mass | 126 |
+  | No-JavaScript experiences | 34 |
+
+- **It also reports what passing checks do not show:**
+  - **inert controls without JavaScript:** the 6 Mass group buttons, the 7 Warfare sin buttons, the 5 OCIA milestone
+    buttons and the 9 Defend comparison buttons stay visible but do nothing, while all their content is shown;
+  - **two older defects, recorded as "known, deferred",** never counted as passes and checked on every run:
+    - `/learn` gives the id `understand-title` to both its section heading and the map's h4, and
+      `/learn/faith-journeys` links to it;
+    - `/start` at 768px with 200% text has a video card (MediaCard) running a few pixels past the edge.
+- **Still manual:**
+  - screen readers (none was used);
+  - switch access;
+  - colour independence beyond the checked focus rings and current-page markers;
+  - real phones;
+  - the quality of art alt text (only its presence is checked).
+
+### Accessibility (automated and scripted only)
+
+- **Covered:**
+  - widths 320, 375, 390, 430, 768, 1024, 1280 and 1440, in light and dark, with text at 200%;
+  - one h1 and one main, header and footer, `lang="en"` and the Spanish `lang="es"`;
+  - unique ids;
+  - targets of at least 44px on /mass and the navigation;
+  - no horizontal overflow;
+  - focus rings reached by the keyboard, with focus moving to the chosen moment;
+  - the native disclosure;
+  - alt attributes on the part pages' images.
+- **Not used:** no screen reader or other assistive technology. Items 12.24 and 12.25 stay open.
+
+### Decisions kept
+
+- **App-wide canonical metadata stays deferred.** `/category/mass` remains a no-index alias without a canonical link,
+  because the app sets no `metadataBase`.
+- **No search change:** the audit found no regression.
+- **The two older defects** found by the browser checks are recorded for the owner, not fixed in passing: the `/learn`
+  duplicate id involves an existing anchor, and the `/start` card is OCIA, which is not reopened.

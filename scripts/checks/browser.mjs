@@ -1,0 +1,597 @@
+// Browser acceptance checks (npm run check:browser), kept apart from `npm run check` because they need a browser.
+//
+// What it does: serves the static export (out/) with scripts/export/serve.mjs on a free local port, starts its own
+// headless Chrome or Chromium twice (JavaScript on, then off) with a temporary profile, drives each through the Chrome
+// DevTools Protocol over Node's built-in WebSocket, and checks the rendered pages: the navigation, The Holy Mass
+// (/mass, its alias, the moment index, the guided Order, the 41 part pages), the interactive experiences in Spiritual
+// Warfare, Defend the Faith and the OCIA Companion, and the shared destination pages, at phone to desktop widths, in
+// light and dark, with enlarged text. No dependencies: Node 22 or later (for the global WebSocket) and a Chrome or
+// Chromium build.
+//
+// Usage:  npm run build && npm run check:browser
+//         CHROME_PATH=/path/to/chrome npm run check:browser   (when Chrome is not in a standard place)
+//         (directly: node --import ./scripts/checks/register.mjs scripts/checks/browser.mjs)
+//
+// It never touches your own browser or profile, stops only what it started, removes its temporary profiles, and
+// writes nothing to the repository. It exits 1 when any check fails, when the build or a browser is missing, or when
+// it ran no checks at all; it never skips silently.
+import { spawn } from "node:child_process";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { createServer } from "node:net";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+
+const root = path.resolve(import.meta.dirname, "../..");
+const out = path.join(root, "out");
+const STEP = 30_000; // one protocol command or page load
+const TOTAL = 20 * 60_000; // the whole run
+
+const owned = { procs: [], dirs: [] };
+function cleanup() {
+  for (const p of owned.procs) if (p.exitCode === null) p.kill("SIGKILL");
+  for (const d of owned.dirs) rmSync(d, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  owned.procs.length = owned.dirs.length = 0;
+}
+function abort(message) {
+  console.error(`check:browser could not run: ${message}`);
+  cleanup();
+  process.exit(1);
+}
+for (const s of ["SIGINT", "SIGTERM"]) process.on(s, () => abort(`interrupted (${s})`));
+setTimeout(() => abort(`the run took longer than ${TOTAL / 60_000} minutes`), TOTAL).unref();
+
+// Requirements, checked before anything starts.
+if (typeof WebSocket !== "function") abort(`Node ${process.versions.node} has no built-in WebSocket; use Node 22 or later.`);
+for (const f of ["index.html", "mass.html", "topic/mass-gloria.html"])
+  if (!existsSync(path.join(out, f))) abort(`out/${f} is missing; run "npm run build" first.`);
+function findChrome() {
+  if (process.env.CHROME_PATH) return existsSync(process.env.CHROME_PATH) ? process.env.CHROME_PATH : abort(`CHROME_PATH does not exist: ${process.env.CHROME_PATH}`);
+  const fixed = {
+    darwin: ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/Applications/Chromium.app/Contents/MacOS/Chromium"],
+    win32: [`${process.env.PROGRAMFILES}\\Google\\Chrome\\Application\\chrome.exe`, `${process.env["PROGRAMFILES(X86)"]}\\Google\\Chrome\\Application\\chrome.exe`, `${process.env.LOCALAPPDATA}\\Google\\Chrome\\Application\\chrome.exe`],
+  }[process.platform] ?? [];
+  const onPath = ["google-chrome", "google-chrome-stable", "chromium", "chromium-browser"].flatMap((n) => (process.env.PATH ?? "").split(path.delimiter).map((d) => path.join(d, n)));
+  return [...fixed, ...onPath].find((f) => existsSync(f)) ?? abort("no Chrome or Chromium found; set CHROME_PATH to its executable.");
+}
+const CHROME = findChrome();
+
+const freePort = () => new Promise((res, rej) => { const s = createServer(); s.unref(); s.on("error", rej); s.listen(0, "127.0.0.1", () => { const { port } = s.address(); s.close(() => res(port)); }); });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function until(what, test, ms = STEP) {
+  const end = Date.now() + ms;
+  while (Date.now() < end) { try { const v = await test(); if (v) return v; } catch {} await sleep(150); }
+  abort(`timed out waiting for ${what}`);
+}
+
+// The static server (the repository's own, which behaves like the host).
+const port = await freePort();
+const BASE = `http://127.0.0.1:${port}`;
+const server = spawn(process.execPath, [path.join(root, "scripts/export/serve.mjs"), out, String(port)], { stdio: "ignore" });
+owned.procs.push(server);
+await until("the static server", async () => (await fetch(`${BASE}/mass`)).ok);
+
+// One headless browser with its own temporary profile, driven over the DevTools Protocol.
+async function browser({ js }) {
+  const profile = mkdtempSync(path.join(tmpdir(), "cc-browser-"));
+  owned.dirs.push(profile);
+  const proc = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--no-default-browser-check", "--disable-gpu", "--hide-scrollbars", "--disable-extensions", "--disable-sync", "--disable-background-networking", "--mute-audio", ...(js ? [] : ["--blink-settings=scriptEnabled=false"]), "about:blank"], { stdio: "ignore" });
+  owned.procs.push(proc);
+  let closing = false;
+  proc.on("exit", (code) => { if (!closing) abort(`the browser exited unexpectedly (code ${code})`); });
+  const devPort = await until("the browser to start", () => readFileSync(path.join(profile, "DevToolsActivePort"), "utf8").split("\n")[0]);
+  const target = await until("a browser page", async () => (await (await fetch(`http://127.0.0.1:${devPort}/json/list`)).json()).find((t) => t.type === "page"));
+  const sock = new WebSocket(target.webSocketDebuggerUrl);
+  await new Promise((res, rej) => { sock.addEventListener("open", res); sock.addEventListener("error", () => rej(new Error("DevTools connection failed"))); });
+  let seq = 0;
+  const pending = new Map(), listeners = new Set(), errors = [];
+  sock.addEventListener("message", (e) => {
+    const m = JSON.parse(e.data);
+    if (m.id && pending.has(m.id)) { const p = pending.get(m.id); pending.delete(m.id); clearTimeout(p.t); m.error ? p.rej(new Error(`${p.method}: ${m.error.message}`)) : p.res(m.result); }
+    else if (m.method) for (const l of listeners) l(m);
+  });
+  const send = (method, params = {}) => new Promise((res, rej) => {
+    const id = ++seq;
+    const t = setTimeout(() => { pending.delete(id); rej(new Error(`${method} timed out`)); }, STEP);
+    pending.set(id, { res, rej, t, method });
+    sock.send(JSON.stringify({ id, method, params }));
+  });
+  listeners.add((m) => {
+    if (m.method === "Runtime.exceptionThrown") errors.push(m.params.exceptionDetails.exception?.description ?? m.params.exceptionDetails.text);
+    if (m.method === "Runtime.consoleAPICalled" && m.params.type === "error") errors.push(m.params.args.map((a) => a.value ?? a.description).join(" "));
+    if (m.method === "Log.entryAdded" && m.params.entry.level === "error" && !/favicon/.test(m.params.entry.url ?? "")) errors.push(`${m.params.entry.text} ${m.params.entry.url ?? ""}`);
+  });
+  const event = (name) => new Promise((res, rej) => {
+    const t = setTimeout(() => { listeners.delete(l); rej(new Error(`${name} timed out`)); }, STEP);
+    const l = (m) => { if (m.method === name) { clearTimeout(t); listeners.delete(l); res(m); } };
+    listeners.add(l);
+  });
+  await send("Page.enable"); await send("Runtime.enable"); await send("Log.enable");
+  const b = {
+    js, errors, send, wait: sleep,
+    async view(width, height, dark = false) {
+      const mobile = width < 700;
+      await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: mobile ? 2 : 1, mobile });
+      await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: dark ? "dark" : "light" }] });
+    },
+    async go(p, settle = js ? 500 : 150) {
+      // A link that changes only the hash of the current page does not load it; start from a blank page so every
+      // visit is a real load, as a direct link or bookmark is.
+      const here = (await send("Runtime.evaluate", { expression: "location.href", returnByValue: true })).result.value;
+      if (p.includes("#") && here.split("#")[0] === BASE + p.split("#")[0]) { const blank = event("Page.loadEventFired"); await send("Page.navigate", { url: "about:blank" }); await blank; }
+      const loaded = event("Page.loadEventFired");
+      const r = await send("Page.navigate", { url: BASE + p });
+      if (r.errorText) throw new Error(`${p}: ${r.errorText}`);
+      await loaded; await sleep(settle);
+    },
+    async reload() { const loaded = event("Page.loadEventFired"); await send("Page.reload"); await loaded; await sleep(js ? 700 : 150); },
+    async history(step) { const h = await send("Page.getNavigationHistory"); const loaded = sleep(900); await send("Page.navigateToHistoryEntry", { entryId: h.entries[h.currentIndex + step].id }); await loaded; },
+    // Runs `body` (a function body; may use await) in the page and returns its value.
+    async run(body) {
+      const r = await send("Runtime.evaluate", { expression: `(async () => { ${HELPERS} ${body} })()`, awaitPromise: true, returnByValue: true });
+      if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? r.exceptionDetails.text);
+      return r.result.value;
+    },
+    async key(key, opts = {}) {
+      const codes = { Tab: 9, Enter: 13, Escape: 27, End: 35, Home: 36, ArrowLeft: 37, ArrowRight: 39, " ": 32 };
+      const base = { key, code: key === " " ? "Space" : key, windowsVirtualKeyCode: codes[key] ?? 0, modifiers: opts.shift ? 8 : 0 };
+      await send("Input.dispatchKeyEvent", { type: "keyDown", ...base, ...(key === "Enter" ? { text: "\r" } : key === " " ? { text: " " } : {}) });
+      await send("Input.dispatchKeyEvent", { type: "keyUp", ...base });
+      await sleep(150);
+    },
+    async close() { closing = true; sock.close(); proc.kill(); await sleep(300); },
+  };
+  return b;
+}
+
+// In-page helpers, shared by every check.
+const HELPERS = `
+  const vis = (e) => { if (!e || !e.getClientRects().length) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden' };
+  const overflow = () => document.documentElement.scrollWidth - innerWidth;
+  const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+  const top = (e) => Math.round(e.getBoundingClientRect().top);
+  const label = (e) => { const c = e.cloneNode(true); c.querySelectorAll('.sr-only').forEach((x) => x.remove()); return c.textContent.replace(/\\s+/g, ' ').trim() };
+  const small = (scope = document.querySelector('main')) => [...scope.querySelectorAll('a, button, summary, [role=tab]')].filter(vis).filter((e) => { const r = e.getBoundingClientRect(); return !(getComputedStyle(e).display === 'inline' && e.closest('p, li, dd')) && !e.classList.contains('sr-only') && r.height < 43.5 }).map((e) => (e.getAttribute('href') || e.textContent.trim()).slice(0, 40));
+  const ring = () => { const a = document.activeElement; const s = getComputedStyle(a); return (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2) || s.boxShadow !== 'none' };
+  const dupIds = () => [...document.querySelectorAll('[id]')].map((e) => e.id).filter((x, i, a) => a.indexOf(x) !== i);
+`;
+
+// Results.
+const tally = new Map();
+let suite = "";
+let failed = 0;
+// Defects found by these checks that are older than them and outside the work that added them, recorded here (and in
+// docs/evidence/mass-phase-2.md) for the owner instead of being fixed in passing. Each is checked every run: it is
+// reported, never counted as passed, and the run says so when one no longer occurs, so it can be removed.
+const KNOWN = {
+  "learn-duplicate-id": "/learn: id \"understand-title\" is on both the section heading (from Section) and the map's h4, which /learn/faith-journeys links to; which keeps it is the owner's decision.",
+  "start-media-200": "/start at 768px with 200% text: a video card (MediaCard) runs a few pixels past the screen edge.",
+};
+const seen = new Map();
+function known(id, occurs) { seen.set(id, (seen.get(id) ?? false) || occurs); }
+const notes = [];
+function ok(cond, message, detail) {
+  const t = tally.get(suite) ?? { pass: 0, fail: 0 };
+  tally.set(suite, t);
+  if (cond) t.pass++;
+  else { t.fail++; failed++; console.log(`  FAIL [${suite}] ${message}${detail === undefined ? "" : `\n       got: ${JSON.stringify(detail)}`}`); }
+}
+async function section(name, fn) {
+  suite = name;
+  process.stdout.write(`${name} … `);
+  try { await fn(); } catch (e) { ok(false, `the suite stopped: ${e.message.split("\n")[0]}`); }
+  const t = tally.get(name) ?? { pass: 0, fail: 0 };
+  console.log(`${t.pass} passed${t.fail ? `, ${t.fail} failed` : ""}`);
+}
+
+// What the pages must contain, read from the app's own data so the checks follow it.
+// (Run with --import ./scripts/checks/register.mjs, as package.json does, so the TypeScript content loads.)
+const C = await import(pathToFileURL(path.join(root, "content/index.ts")).href);
+const MOMENTS = C.massSections.flatMap((s) => s.topics.map((t) => t.slug));
+const GROUP_OF = Object.fromEntries(C.massGuide.flatMap((g) => g.parts.flatMap((p) => p.topics.map((t) => [t.slug, g.id]))));
+const GROUPS = C.massGuide.map((g) => g.id);
+const ORDER = ["/", "/today", "/mass", "/learn", "/apologetics", "/prayer", "/live", "/category/spiritual-warfare", "/find-a-parish"];
+const SECTIONS = ["first-time", "follow", "understand", "communion", "prepare", "find"];
+const WIDTHS = [[320, 640], [375, 812], [390, 844], [430, 932], [768, 1024], [1024, 768], [1280, 800], [1440, 900]];
+const SHARED = ["/", "/today", "/learn", "/prayer", "/live", "/find-a-parish", "/apologetics", "/category/spiritual-warfare", "/start", "/mass"];
+const VIRTUES = ["Humility", "Generosity and detachment", "Chastity", "Charity and kindness", "Temperance", "Meekness and patience", "Diligence and zeal for God"];
+const NAV = `const n = [...document.querySelectorAll('nav[aria-label=Main]')].find((x) => x.getBoundingClientRect().width > 0); if (!n) return null;
+  const links = [...n.querySelectorAll('a')]; const war = links.find((a) => a.getAttribute('href') === '/category/spiritual-warfare');
+  return { order: links.map((a) => a.getAttribute('href')), rows: new Set(links.map((a) => Math.round(a.getBoundingClientRect().top))).size,
+    small: links.filter((a) => { const r = a.getBoundingClientRect(); return r.width < 44 || r.height < 44 }).map((a) => a.getAttribute('href')),
+    hidden: links.filter((a) => !vis(a)).length, current: links.filter((a) => a.getAttribute('aria-current') === 'page').map((a) => a.getAttribute('href')),
+    warShown: label(war), warName: war.textContent.replace(/\\s+/g, ' ').trim(), fixed: getComputedStyle(n).position === 'fixed', overflow: overflow() };`;
+
+// ——— JavaScript on ———
+let b = await browser({ js: true });
+
+await section("navigation", async () => {
+  for (const [w, h] of WIDTHS) for (const dark of [false, true]) {
+    const tag = `${w}${dark ? " dark" : ""}`;
+    await b.view(w, h, dark);
+    await b.go("/mass");
+    const n = await b.run(NAV);
+    ok(n && n.order.join(" ") === ORDER.join(" "), `${tag}: nine destinations in order`, n?.order);
+    ok(n && n.small.length === 0 && n.hidden === 0, `${tag}: every destination visible and at least 44×44px`, n?.small);
+    ok(n && n.current.join() === "/mass", `${tag}: The Holy Mass marked current`, n?.current);
+    ok(n && n.warShown === "Warfare" && n.warName === "Spiritual Warfare", `${tag}: Warfare shown, "Spiritual Warfare" announced`, n && [n.warShown, n.warName]);
+    ok(n && n.rows === (w < 500 ? 2 : 1), `${tag}: ${w < 500 ? "two rows" : "one row"} of destinations`, n?.rows);
+    ok(n && n.overflow <= 0, `${tag}: no horizontal overflow`, n?.overflow);
+  }
+  // Each destination marks itself current, and the alias marks Mass.
+  await b.view(390, 844);
+  for (const [p, cur] of [...ORDER.map((p) => [p, p]), ["/category/mass", "/mass"], ["/topic/mass-gloria", null]]) {
+    await b.go(p);
+    const n = await b.run(NAV);
+    ok(n && (cur ? n.current.join() === cur : true), `${p}: ${cur ?? "no destination"} marked current`, n?.current);
+  }
+  // Enlarged text: at 200% on a phone the bar gives way to a static, wrapping list at the top; nothing is cut off.
+  for (const [w, h] of [[320, 640], [390, 844]]) {
+    await b.view(w, h);
+    await b.go("/mass");
+    const n = await b.run(`document.documentElement.style.fontSize = '200%'; await pause(300); ${NAV}`);
+    ok(n && !n.fixed && n.hidden === 0 && n.small.length === 0 && n.overflow <= 0, `${w} at 200% text: static navigation, all nine reachable, no overflow`, n);
+  }
+  // Keyboard: the first Tab reaches "Skip to content", visibly; Enter moves to the main content.
+  await b.view(1280, 800);
+  await b.go("/mass");
+  await b.key("Tab");
+  let f = await b.run(`const a = document.activeElement; return { text: a.textContent.trim(), shown: vis(a) && a.getBoundingClientRect().width > 20, href: a.getAttribute('href') }`);
+  ok(f.text === "Skip to content" && f.shown, "keyboard: the first Tab shows Skip to content", f);
+  await b.key("Enter");
+  f = await b.run(`return location.hash`);
+  ok(f === "#main", "keyboard: Skip to content goes to #main", f);
+  // Desktop header: Tab through the destinations, each with a visible focus ring.
+  await b.go("/");
+  const rings = [];
+  for (let i = 0; i < 14; i++) { await b.key("Tab"); rings.push(await b.run(`const a = document.activeElement; return a.closest('nav[aria-label=Main]') ? [a.getAttribute('href'), ring()] : null`)); }
+  const navRings = rings.filter(Boolean);
+  ok(navRings.length === 9 && navRings.every(([, r]) => r), "keyboard: Tab reaches all nine destinations, each with a focus ring", navRings);
+});
+
+await section("mass page", async () => {
+  for (const [w, h] of WIDTHS) for (const dark of [false, true]) {
+    const tag = `${w}${dark ? " dark" : ""}`;
+    b.errors.length = 0;
+    await b.view(w, h, dark);
+    await b.go("/mass");
+    const r = await b.run(`const ways = document.getElementById('sections');
+      return { overflow: overflow(), h1: [...document.querySelectorAll('h1')].map((e) => e.textContent.trim()), main: document.querySelectorAll('main').length,
+        ways: [...ways.querySelectorAll('a')].filter(vis).map((a) => a.getAttribute('href')), sections: ${JSON.stringify(SECTIONS)}.map((id) => vis(document.getElementById(id))),
+        back: [...document.querySelectorAll('main a[href="#sections"]')].filter(vis).length, panels: [...document.querySelectorAll('[data-choice]')].filter(vis).map((p) => p.dataset.choice),
+        moments: [...document.querySelectorAll('li[id^="mass-"]')].filter(vis).length, guides: [...document.querySelectorAll('#first-time a[href$=".pdf"]')].filter(vis).length,
+        es: [...document.querySelectorAll('main [lang=es]')].map((e) => e.textContent.trim()), small: small(), dups: dupIds(),
+        index: (() => { const d = document.querySelector('#follow details'); return d && { open: d.open, shown: vis(d.querySelector('summary')), links: d.querySelectorAll('a').length } })(),
+        bg: getComputedStyle(document.body).backgroundColor };`);
+    ok(r.overflow <= 0, `${tag}: no horizontal overflow`, r.overflow);
+    ok(r.h1.length === 1 && r.h1[0] === "The Holy Mass" && r.main === 1, `${tag}: one main, one h1 "The Holy Mass"`, r.h1);
+    ok(r.ways.slice(0, 2).join() === "#first-time,#follow" && SECTIONS.every((s) => r.ways.includes(`#${s}`)), `${tag}: ways in, First time and Follow first, all six`, r.ways);
+    ok(r.sections.every(Boolean) && r.back === 6, `${tag}: six sections, each with Back to sections`, r);
+    ok(r.panels.join() === "before-mass" && r.moments === 4, `${tag}: one group shown (Before Mass, 4 moments), nothing duplicated`, [r.panels, r.moments]);
+    ok(r.index && !r.index.open && r.index.shown && r.index.links === 41, `${tag}: the moment index, closed, lists all 41 moments`, r.index);
+    ok(r.guides === 2 && r.es.some((t) => t.startsWith("Ordinario de la Misa")) && r.es.includes("en español"), `${tag}: both printable guides; the Spanish marked lang="es"`, r.es);
+    ok(r.small.length === 0, `${tag}: tap targets at least 44px tall`, r.small.slice(0, 6));
+    ok(r.dups.length === 0, `${tag}: no duplicate ids`, r.dups.slice(0, 6));
+    ok(!dark || r.bg !== "rgb(255, 255, 255)", `${tag}: the dark theme applies`, r.bg);
+    ok(b.errors.length === 0, `${tag}: no console or hydration errors`, b.errors.slice(0, 3));
+  }
+  // The alias renders the same page.
+  await b.view(390, 844);
+  await b.go("/category/mass");
+  const a = await b.run(`return { h1: document.querySelector('h1')?.textContent.trim(), moments: document.querySelectorAll('li[id^="mass-"]').length, robots: document.querySelector('meta[name=robots]')?.content }`);
+  ok(a.h1 === "The Holy Mass" && a.moments === 41 && /noindex/.test(a.robots), "/category/mass renders The Holy Mass, not indexed", a);
+  // Each group: its moments, one panel at a time.
+  await b.go("/mass");
+  for (const [i, g] of GROUPS.entries()) {
+    const r = await b.run(`const t = [...document.querySelectorAll('#follow [role=tab]')]; t[${i}].click(); await pause(150);
+      const p = [...document.querySelectorAll('[data-choice]')].filter(vis); return { ids: p.map((x) => x.dataset.choice), sel: t[${i}].getAttribute('aria-selected'), moments: [...p[0].querySelectorAll('li[id^="mass-"]')].map((m) => m.id) }`);
+    const want = MOMENTS.filter((s) => GROUP_OF[s] === g);
+    ok(r.ids.join() === g && r.sel === "true" && r.moments.join() === want.join(), `group ${g}: its ${want.length} moments in order`, r);
+  }
+});
+
+await section("moment index", async () => {
+  for (const [w, h] of [[390, 844], [1280, 800]]) {
+    await b.view(w, h);
+    await b.go("/mass");
+    const list = await b.run(`const d = document.querySelector('#follow details'); return { order: [...d.querySelectorAll('a')].map((a) => a.getAttribute('href').slice(1)), name: d.querySelector('nav')?.getAttribute('aria-label'),
+      groups: [...d.querySelectorAll('nav > div > p')].map((p) => p.textContent.trim()) }`);
+    ok(list.order.join() === MOMENTS.join(), `${w}: the index follows the guided Order exactly`, list.order);
+    ok(list.name === "Moments of the Mass" && list.groups.join("|") === C.massGuide.filter((g) => g.parts.some((p) => p.topics.length)).map((g) => g.title).join("|"), `${w}: a named navigation, grouped by liturgical section`, list);
+    // Every link: the right group opens, the moment is in view and has focus.
+    for (const slug of MOMENTS) {
+      const r = await b.run(`const d = document.querySelector('#follow details'); d.open = true; const a = d.querySelector('a[href="#${slug}"]'); a.scrollIntoView({ block: 'center' }); a.click(); await pause(700);
+        const e = document.getElementById('${slug}'); return { hash: location.hash, shown: vis(e), top: top(e), group: e.closest('[data-choice]')?.dataset.choice, focus: document.activeElement?.id, tab: document.querySelector('#follow [role=tab][aria-selected=true]')?.textContent.trim() }`);
+      ok(r.hash === `#${slug}` && r.shown && r.top > -10 && r.top < h * 0.6 && r.group === GROUP_OF[slug] && r.focus === slug, `${w} index → ${slug}: shown in ${GROUP_OF[slug]}, in view, focused`, r);
+    }
+  }
+  await b.view(390, 844);
+  // Keyboard: open the disclosure with Enter, Tab to a link, Enter: the moment receives focus, visibly.
+  await b.go("/mass");
+  await b.run(`const s = document.querySelector('#follow summary'); s.scrollIntoView({ block: 'center' }); const before = s.closest('details').previousElementSibling.querySelector('a:last-of-type'); before.focus(); return 1`);
+  await b.key("Tab");
+  let r = await b.run(`return { tag: document.activeElement.tagName, ring: ring() }`);
+  ok(r.tag === "SUMMARY" && r.ring, "keyboard: Tab reaches the index's disclosure, with a focus ring", r);
+  await b.key("Enter");
+  r = await b.run(`return document.querySelector('#follow details').open`);
+  ok(r === true, "keyboard: Enter opens the index");
+  for (let i = 0; i < 28; i++) await b.key("Tab");
+  r = await b.run(`const a = document.activeElement; return { href: a.getAttribute('href'), ring: ring() }`);
+  ok(r.href === "#mass-consecration" && r.ring, "keyboard: Tab moves through the moments in order to the Consecration, with a focus ring", r);
+  await b.key("Enter"); await b.wait(700);
+  r = await b.run(`const e = document.activeElement; return { id: e.id, ring: ring(), top: top(e) }`);
+  ok(r.id === "mass-consecration" && r.ring && r.top >= 0 && r.top < 500, "keyboard: Enter moves focus to the Consecration, visibly", r);
+  // Back and Forward follow the moments; reload and a direct link keep the moment.
+  await b.go("/mass");
+  for (const s of ["mass-gloria", "mass-consecration"]) await b.run(`const d = document.querySelector('#follow details'); d.open = true; d.querySelector('a[href="#${s}"]').click(); await pause(600); return 1`);
+  await b.history(-1);
+  r = await b.run(`const e = document.getElementById('mass-gloria'); return { hash: location.hash, shown: vis(e), top: top(e), group: document.querySelector('[data-choice]:not([hidden])')?.dataset.choice }`);
+  ok(r.hash === "#mass-gloria" && r.shown && r.group === "introductory-rites" && r.top < 500, "history: Back returns to the Gloria, its group shown", r);
+  await b.history(1);
+  r = await b.run(`const e = document.getElementById('mass-consecration'); return { hash: location.hash, shown: vis(e), top: top(e) }`);
+  ok(r.hash === "#mass-consecration" && r.shown && r.top < 500, "history: Forward returns to the Consecration", r);
+  await b.reload();
+  r = await b.run(`const e = document.getElementById('mass-consecration'); return { shown: vis(e), top: top(e), focus: document.activeElement?.id }`);
+  ok(r.shown && r.top > -10 && r.top < 500 && r.focus === "mass-consecration", "reload: the Consecration stays in view and focused", r);
+  for (const s of ["mass-sign-of-the-cross", "mass-homily", "mass-lords-prayer", "mass-dismissal"]) {
+    await b.go(`/mass#${s}`, 900);
+    r = await b.run(`const e = document.getElementById('${s}'); return { shown: vis(e), top: top(e), focus: document.activeElement?.id }`);
+    ok(r.shown && r.top > -10 && r.top < 500 && r.focus === s, `direct link /mass#${s}: shown, in view, focused`, r);
+  }
+  // The same link again after choosing another group by hand still goes to the moment.
+  await b.go("/mass#mass-consecration", 900);
+  r = await b.run(`document.querySelector('#follow [role=tab]').click(); await pause(150); const d = document.querySelector('#follow details'); d.open = true; d.querySelector('a[href="#mass-consecration"]').click(); await pause(700);
+    const e = document.getElementById('mass-consecration'); return { shown: vis(e), top: top(e), focus: document.activeElement?.id }`);
+  ok(r.shown && r.top < 500 && r.focus === "mass-consecration", "the same link again, after choosing another group, still goes to the moment", r);
+  // Enlarged text: the index reflows.
+  for (const [w, h] of [[390, 844], [1024, 768]]) {
+    await b.view(w, h);
+    await b.go("/mass");
+    r = await b.run(`document.documentElement.style.fontSize = '200%'; const d = document.querySelector('#follow details'); d.open = true; await pause(300);
+      return { overflow: overflow(), clipped: [...d.querySelectorAll('a')].filter((a) => a.getBoundingClientRect().right > innerWidth + 1).length }`);
+    ok(r.overflow <= 0 && r.clipped === 0, `${w} at 200% text: the open index reflows`, r);
+  }
+});
+
+await section("mass part pages", async () => {
+  for (const [w, h, dark] of [[390, 844, false], [1280, 800, true]]) {
+    await b.view(w, h, dark);
+    for (const [i, slug] of MOMENTS.entries()) {
+      b.errors.length = 0;
+      await b.go(`/topic/${slug}`, 250);
+      const r = await b.run(`const short = document.querySelector('[aria-label="Short answer"]'), strip = document.getElementById('at-this-moment');
+        const text = strip?.innerText ?? ''; const link = strip?.querySelector('a[href="/mass#${slug}"]');
+        return { count: document.querySelectorAll('#at-this-moment').length, shown: vis(strip), after: !!short && !!strip && strip.getBoundingClientRect().top >= short.getBoundingClientRect().bottom && strip.getBoundingClientRect().top - short.getBoundingClientRect().bottom < 140,
+          heading: strip?.querySelector('h2')?.textContent, n: (text.match(/part (\\d+) of 41/) ?? [])[1], terms: [...(strip?.querySelectorAll('dt') ?? [])].map((d) => d.textContent.trim()),
+          link: vis(link) && link.getBoundingClientRect().height >= 44, overflow: overflow(), h1: document.querySelectorAll('h1').length,
+          alt: [...document.querySelectorAll('main img')].filter((m) => m.getAttribute('alt') === null || (m.getAttribute('alt') === '' && !m.closest('[aria-hidden=true]') && !m.closest('figure'))).length };`);
+      const tag = `${w}${dark ? " dark" : ""} /topic/${slug}`;
+      ok(r.count === 1 && r.shown && r.after && r.heading === "At this moment" && r.n === String(i + 1), `${tag}: the strip, right after the short answer, part ${i + 1} of 41`, r);
+      ok(["Posture:", "Gesture:"].includes(r.terms[0]) && ["You:", "When:", "Response:"].every((t) => r.terms.includes(t)), `${tag}: posture or gesture, you, when, response`, r.terms);
+      ok(r.link && r.overflow <= 0 && r.h1 === 1 && r.alt === 0, `${tag}: its link to the guided Order, one h1, images with alt text, no overflow`, r);
+      ok(b.errors.length === 0, `${tag}: no console errors`, b.errors.slice(0, 2));
+    }
+  }
+  // From each strip to its moment in the guided Order, and Back.
+  await b.view(390, 844);
+  for (const [i, slug] of MOMENTS.entries()) {
+    await b.go(`/topic/${slug}`, 250);
+    await b.run(`document.querySelector('#at-this-moment a[href="/mass#${slug}"]').click(); return 1`);
+    await b.wait(1300);
+    const r = await b.run(`const e = document.getElementById('${slug}'); return { path: location.pathname + location.hash, shown: vis(e), top: top(e), group: e?.closest('[data-choice]')?.dataset.choice, focus: document.activeElement?.id }`);
+    ok(r.path === `/mass#${slug}` && r.shown && r.top > -10 && r.top < 500 && r.group === GROUP_OF[slug] && r.focus === slug, `strip → /mass#${slug}: the moment shown and focused`, r);
+    if (i % 8 === 0) {
+      await b.history(-1);
+      const back = await b.run(`return location.pathname`);
+      ok(back === `/topic/${slug}`, `Back from /mass#${slug} returns to its page`, back);
+    }
+  }
+});
+
+await section("first-time journey", async () => {
+  for (const [w, h] of [[390, 844], [1280, 800]]) {
+    await b.view(w, h);
+    await b.go("/");
+    const r = await b.run(`const a = [...document.querySelectorAll('main a[href="/topic/first-time-at-mass"]')].filter(vis); return { n: a.length, labels: a.map((x) => label(x)) }`);
+    ok(r.n >= 1 && r.labels.some((l) => /First time at Mass/.test(l)), `${w} Home: a visible "First time at Mass" link to the guidance itself`, r);
+    await b.run(`[...document.querySelectorAll('main a[href="/topic/first-time-at-mass"]')].filter(vis)[0].click(); return 1`);
+    await b.wait(1300);
+    const p = await b.run(`return { path: location.pathname, h1: document.querySelector('h1')?.textContent.trim(), open: [...document.querySelectorAll('main p')].filter(vis).some((x) => x.textContent.startsWith('Why Catholics go to Mass')),
+      next: [...(document.getElementById('first-mass-next')?.querySelectorAll('a') ?? [])].map((a) => a.getAttribute('href')), guides: [...document.querySelectorAll('main a[href$=".pdf"]')].filter(vis).length, es: !!document.querySelector('main [lang=es]') }`);
+    ok(p.path === "/topic/first-time-at-mass" && p.open && p.guides === 2 && p.es, `${w} one tap from Home: First Time at Mass, its guidance open, both guides`, p);
+    ok(p.next.join() === "/mass#follow,/topic/mass-responses,/find-a-parish,/start,/topic/returning-to-the-church", `${w}: where to go next`, p.next);
+  }
+  // The cross-links into The Holy Mass.
+  for (const [p, sel] of [["/today#study", 'main a[href="/mass#prepare"]'], ["/today#study", 'main a[href="/mass#follow"]'], ["/prayer/eucharist", 'main a[href="/mass#prepare"]'], ["/start#mass-and-sacraments", '#mass-and-sacraments a[href="/mass"]'], ["/find-a-parish", 'main a[href="/topic/first-time-at-mass"]']]) {
+    await b.go(p, 800);
+    ok(await b.run(`return vis(document.querySelector('${sel}'))`), `${p}: ${sel} shown`);
+  }
+});
+
+await section("spiritual warfare", async () => {
+  for (const [w, h] of [[320, 640], [390, 844], [1280, 800]]) for (const dark of [false, true]) {
+    const tag = `${w}${dark ? " dark" : ""}`;
+    await b.view(w, h, dark);
+    await b.go("/topic/capital-sins");
+    for (const [i, v] of VIRTUES.entries()) {
+      const r = await b.run(`const s = document.getElementById('from-vice-to-virtue'); const t = [...s.querySelectorAll('[role=tab]')]; t[${i}].click(); await pause(100);
+        const p = [...s.querySelectorAll('[role=tabpanel]')].filter(vis); return { n: p.length, h3: p[0]?.querySelector('h3')?.textContent.replace(/\\s+/g, ' ').trim(), sel: t[${i}].getAttribute('aria-selected') }`);
+      ok(r.n === 1 && r.sel === "true" && r.h3?.includes(v), `${tag} virtue chooser: ${v}`, r);
+    }
+    const back = await b.run(`const s = document.getElementById('from-vice-to-virtue'); const btn = [...s.querySelectorAll('button')].find((x) => /Back to the seven sins/.test(x.textContent));
+      btn.scrollIntoView({ block: 'end' }); await pause(150); const hgt = btn.getBoundingClientRect().height; btn.click(); await pause(900); const a = document.activeElement; const q = a.getBoundingClientRect();
+      return { h: Math.round(hgt), role: a.getAttribute('role'), sel: a.getAttribute('aria-selected'), text: a.textContent.trim(), inView: q.top >= 0 && q.bottom <= innerHeight, overflow: overflow() }`);
+    ok(back.h >= 44 && back.role === "tab" && back.sel === "true" && /Sloth/.test(back.text) && back.inView && back.overflow <= 0, `${tag}: Back to the seven sins returns focus to the chosen sin`, back);
+  }
+  await b.view(390, 844);
+  await b.go("/topic/capital-sins");
+  await b.run(`const t = document.querySelector('#from-vice-to-virtue [role=tab]'); t.click(); t.focus(); return 1`);
+  const keys = [];
+  for (const k of ["ArrowRight", "End", "Home"]) { await b.key(k); keys.push(await b.run(`const a = document.activeElement; return [a.textContent.trim().split(/\\s/)[0], a.getAttribute('aria-selected'), ring()]`)); }
+  ok(keys[0][0] === "Greed" && keys[1][0] === "Sloth" && keys[2][0] === "Pride" && keys.every((k) => k[1] === "true" && k[2]), "keyboard: arrow keys, End and Home move between sins with a focus ring", keys);
+  await b.go("/category/spiritual-warfare");
+  const n = await b.run(`return { overflow: overflow(), h1: document.querySelector('h1')?.textContent.trim() }`);
+  ok(n.overflow <= 0 && n.h1, "the Spiritual Warfare page renders without overflow", n);
+});
+
+await section("defend and ocia", async () => {
+  for (const [w, h] of [[320, 640], [390, 844], [1280, 800]]) for (const dark of [false, true]) {
+    const tag = `${w}${dark ? " dark" : ""}`;
+    await b.view(w, h, dark);
+    await b.go("/apologetics");
+    let r = await b.run(`const out = []; for (const id of ['compare', 'evidence', 'study', 'find']) { document.querySelector('nav[aria-label="Ways to use Defend the Faith"] a[href="#' + id + '"]').click(); await pause(200);
+      out.push({ id, shown: [...document.querySelectorAll('[data-experience]')].filter(vis).map((x) => x.id), cur: document.querySelector('[aria-current=true]')?.getAttribute('href') }) } return out`);
+    ok(r.every((o) => o.shown.join() === o.id && o.cur === `#${o.id}`), `${tag} Defend: one experience at a time, the chosen one marked`, r);
+    r = await b.run(`document.querySelector('nav[aria-label="Ways to use Defend the Faith"] a[href="#compare"]').click(); await pause(200); const t = document.querySelector('#compare [role=tab][aria-selected=true]'); t.focus(); return 1`);
+    await b.key("ArrowRight");
+    r = await b.run(`const a = document.activeElement; return { role: a.getAttribute('role'), sel: a.getAttribute('aria-selected'), ring: ring(), panels: [...document.querySelectorAll('#compare [role=tabpanel]')].filter(vis).length, overflow: overflow() }`);
+    ok(r.role === "tab" && r.sel === "true" && r.ring && r.panels === 1 && r.overflow <= 0, `${tag} Defend comparisons: arrow keys, one panel, focus ring`, r);
+    await b.go("/start");
+    r = await b.run(`const g = document.querySelector('[data-ocia-periods]'); const out = []; for (const x of g.querySelectorAll('[data-milestone]')) { x.click(); await pause(120); out.push([x.getAttribute('aria-pressed'), [...g.querySelectorAll('[id$="-panel"]')].filter(vis).length]) }
+      return { out, overflow: overflow() }`);
+    ok(r.out.length === 5 && r.out.every(([p, n]) => p === "true" && n === 1) && r.overflow <= 0, `${tag} OCIA: five milestones, one shown at a time`, r);
+    await b.run(`const x = document.querySelector('[data-ocia-periods] [data-milestone]'); x.click(); x.focus(); return 1`);
+    await b.key("ArrowRight");
+    r = await b.run(`const a = document.activeElement; return { id: a.id, ring: ring() }`);
+    ok(/period-/.test(r.id) && r.ring, `${tag} OCIA: arrow keys move between milestones, focus ring`, r);
+  }
+  // The shared Chooser elsewhere: one panel, arrow keys.
+  await b.view(390, 844);
+  for (const p of ["/topic/sola-scriptura", "/topic/capital-sins"]) {
+    await b.go(p);
+    await b.run(`const t = document.querySelector('[data-chooser] [role=tab][aria-selected=true]'); t.scrollIntoView({ block: 'center' }); t.focus(); return 1`);
+    await b.key("ArrowRight");
+    const r = await b.run(`const a = document.activeElement; const c = a.closest('[data-chooser]'); return { role: a.getAttribute('role'), sel: a.getAttribute('aria-selected'), ring: ring(), panels: [...c.querySelectorAll('[role=tabpanel]')].filter(vis).length }`);
+    ok(r.role === "tab" && r.sel === "true" && r.ring && r.panels === 1, `${p}: the shared chooser, arrow keys, one panel`, r);
+  }
+});
+
+await section("shared pages", async () => {
+  for (const [w, h] of WIDTHS) for (const dark of [false, true]) {
+    await b.view(w, h, dark);
+    for (const p of SHARED) {
+      b.errors.length = 0;
+      await b.go(p, 400);
+      const r = await b.run(`return { overflow: overflow(), h1: document.querySelectorAll('h1').length, main: document.querySelectorAll('main').length, header: !!document.querySelector('header'), footer: !!document.querySelector('footer'), lang: document.documentElement.lang, dups: dupIds() }`);
+      if (p === "/learn") { known("learn-duplicate-id", r.dups.includes("understand-title")); r.dups = r.dups.filter((d) => d !== "understand-title"); }
+      r.dups = r.dups.length;
+      ok(r.overflow <= 0 && r.h1 === 1 && r.main === 1 && r.header && r.footer && r.lang === "en" && r.dups === 0, `${w}${dark ? " dark" : ""} ${p}: landmarks, one h1, unique ids, no overflow`, r);
+      ok(b.errors.length === 0, `${w}${dark ? " dark" : ""} ${p}: no console or hydration errors`, b.errors.slice(0, 2));
+    }
+  }
+  // Enlarged text (200%) at phone and tablet widths, and 400%-equivalent reflow at 1280 (320 CSS px).
+  for (const [w, h] of [[390, 844], [768, 1024], [1280, 800]]) {
+    await b.view(w, h);
+    for (const p of SHARED) {
+      await b.go(p, 400);
+      const r = await b.run(`document.documentElement.style.fontSize = '200%'; await pause(300); return overflow()`);
+      if (p === "/start" && w === 768) { known("start-media-200", r > 0); continue; }
+      ok(r <= 0, `${w} at 200% text ${p}: no horizontal overflow`, r);
+    }
+  }
+  // Anchors from other pages land on their sections.
+  await b.view(390, 844);
+  for (const [p, id] of [["/#defend", "defend"], ["/today#study", "study"], ["/start#mass-and-sacraments", "mass-and-sacraments"], ["/topic/capital-sins#from-vice-to-virtue", "from-vice-to-virtue"], ["/mass#communion", "communion"], ["/mass#find", "find"]]) {
+    await b.go(p, 900);
+    const t = await b.run(`const e = document.getElementById('${id}'); return e ? top(e) : null`);
+    ok(t !== null && t > -10 && t < 300, `${p}: lands on its section`, t);
+  }
+  // Keyboard: from the page title, Tab reaches the next control with a visible focus ring, at both sizes.
+  for (const [w, h] of [[390, 844], [1280, 800]]) {
+    await b.view(w, h);
+    for (const p of SHARED) {
+      await b.go(p, 400);
+      await b.run(`const t = document.querySelector('main h1'); t.setAttribute('tabindex', '-1'); t.focus(); return 1`);
+      await b.key("Tab");
+      const r = await b.run(`const a = document.activeElement; return { what: (a.getAttribute('href') || a.textContent.trim()).slice(0, 40), inMain: !!a.closest('main'), ring: ring() }`);
+      ok(r.inMain && r.ring, `${w} ${p}: Tab from the title reaches the next control, with a focus ring`, r);
+    }
+  }
+});
+
+await b.close();
+
+// ——— JavaScript off ———
+b = await browser({ js: false });
+
+await section("no-js mass", async () => {
+  for (const [w, h] of [[320, 640], [390, 844], [768, 1024], [1440, 900]]) for (const dark of [false, true]) {
+    const tag = `${w}${dark ? " dark" : ""}`;
+    await b.view(w, h, dark);
+    await b.go("/mass");
+    const r = await b.run(`return { overflow: overflow(), sections: ${JSON.stringify(SECTIONS)}.map((id) => vis(document.getElementById(id))),
+      panels: [...document.querySelectorAll('[data-choice]')].filter(vis).map((p) => p.dataset.choice), moments: [...document.querySelectorAll('li[id^="mass-"]')].filter(vis).map((m) => m.id),
+      headings: [...document.querySelectorAll('[data-choice] h3')].filter(vis).length, index: [...document.querySelectorAll('#follow details a')].length, summary: vis(document.querySelector('#follow summary')),
+      inert: [...document.querySelectorAll('#follow [role=tab]')].filter(vis).length, guides: [...document.querySelectorAll('#first-time a[href$=".pdf"]')].filter(vis).length, dups: dupIds() }`);
+    ok(r.overflow <= 0, `${tag}: no horizontal overflow`, r.overflow);
+    ok(r.sections.every(Boolean), `${tag}: all six sections shown`, r.sections);
+    ok(r.panels.join() === GROUPS.join() && r.moments.join() === MOMENTS.join() && r.headings >= 5, `${tag}: every group and all 41 moments shown, in order`, [r.panels, r.moments.length]);
+    ok(r.summary && r.index === 41 && r.guides === 2 && r.dups.length === 0, `${tag}: the moment index and both guides work without JavaScript; no duplicate ids`, r);
+    if (w === 390 && !dark) notes.push(`without JavaScript, /mass shows every group and moment; its ${r.inert} group buttons stay visible but do nothing (inert)`);
+  }
+  await b.view(390, 844);
+  // Direct anchors and the index: the browser follows the anchor.
+  for (const s of ["mass-sign-of-the-cross", "mass-gloria", "mass-gospel", "mass-homily", "mass-creed", "mass-preparation-of-the-gifts", "mass-consecration", "mass-lords-prayer", "mass-communion", "mass-dismissal"]) {
+    await b.go(`/mass#${s}`);
+    const t = await b.run(`return top(document.getElementById('${s}'))`);
+    ok(t > -10 && t < 300, `direct link /mass#${s}: in view`, t);
+  }
+  await b.go("/mass");
+  for (const s of MOMENTS) {
+    // Timers do not run without JavaScript, so nothing here waits; following an anchor is synchronous.
+    const r = await b.run(`const d = document.querySelector('#follow details'); d.open = true; d.querySelector('a[href="#${s}"]').click(); return { hash: location.hash, top: top(document.getElementById('${s}')) }`);
+    ok(r.hash === `#${s}` && r.top > -10 && r.top < 300, `index → ${s}: the browser goes to the moment`, r);
+  }
+  await b.go("/category/mass");
+  ok(await b.run(`return [...document.querySelectorAll('li[id^="mass-"]')].filter(vis).length`) === 41, "/category/mass: all 41 moments shown");
+  for (const [i, slug] of MOMENTS.entries()) {
+    await b.go(`/topic/${slug}`);
+    const r = await b.run(`const s = document.getElementById('at-this-moment'); return { shown: vis(s), n: ((s?.innerText ?? '').match(/part (\\d+) of 41/) ?? [])[1], link: vis(s?.querySelector('a[href="/mass#${slug}"]')), overflow: overflow() }`);
+    ok(r.shown && r.n === String(i + 1) && r.link && r.overflow <= 0, `/topic/${slug}: the strip and its link shown`, r);
+  }
+  await b.go("/topic/first-time-at-mass");
+  const f = await b.run(`return { next: vis(document.getElementById('first-mass-next')), open: [...document.querySelectorAll('main p')].filter(vis).some((x) => x.textContent.startsWith('Why Catholics go to Mass')) }`);
+  ok(f.next && f.open, "/topic/first-time-at-mass: the guidance and where to go next shown", f);
+});
+
+await section("no-js experiences", async () => {
+  for (const [w, h] of [[320, 640], [390, 844], [1440, 900]]) for (const dark of [false, true]) {
+    const tag = `${w}${dark ? " dark" : ""}`;
+    await b.view(w, h, dark);
+    await b.go("/topic/capital-sins");
+    let r = await b.run(`const s = document.getElementById('from-vice-to-virtue'); const p = [...s.querySelectorAll('[role=tabpanel]')];
+      return { shown: p.filter(vis).map((x) => x.querySelector('h3')?.textContent.replace(/\\s+/g, ' ').trim()), back: [...s.querySelectorAll('[data-back]')].filter(vis).length, inert: [...s.querySelectorAll('[role=tab]')].filter(vis).length, overflow: overflow() }`);
+    if (w === 390 && !dark) notes.push(`without JavaScript, the Warfare virtue chooser shows all seven pairings; its ${r.inert} sin buttons stay visible but inert`);
+    ok(r.shown.length === 7 && VIRTUES.every((v, i) => r.shown[i]?.includes(v)) && r.back === 0 && r.overflow <= 0, `${tag} Warfare: all seven virtues shown, no inert Back`, r);
+    await b.go("/start");
+    r = await b.run(`const g = document.querySelector('[data-ocia-periods]'); return { shown: [...g.querySelectorAll('[id$="-panel"]')].filter(vis).length, inert: [...g.querySelectorAll('[data-milestone]')].filter(vis).length, overflow: overflow() }`);
+    if (w === 390 && !dark) notes.push(`without JavaScript, the OCIA journey shows all five milestones; ${r.inert} milestone buttons stay visible but inert`);
+    ok(r.shown === 5 && r.overflow <= 0, `${tag} OCIA: all five milestones shown`, r);
+    await b.go("/apologetics");
+    r = await b.run(`return { exp: [...document.querySelectorAll('[data-experience]')].filter(vis).length, cmp: [...document.querySelectorAll('#compare [role=tabpanel]')].filter(vis).length, inert: [...document.querySelectorAll('#compare [role=tab]')].filter(vis).length, overflow: overflow() }`);
+    if (w === 390 && !dark) notes.push(`without JavaScript, Defend shows all four experiences and nine comparisons; ${r.inert} comparison buttons stay visible but inert (the experience links work as anchors)`);
+    ok(r.exp === 4 && r.cmp === 9 && r.overflow <= 0, `${tag} Defend: four experiences and nine comparisons shown`, r);
+    await b.go("/topic/sola-scriptura");
+    r = await b.run(`const p = [...document.querySelectorAll('[data-chooser] [role=tabpanel]')]; return { n: p.length, shown: p.filter(vis).length }`);
+    ok(r.n > 0 && r.shown === r.n, `${tag} shared chooser: every panel shown`, r);
+  }
+  for (const p of SHARED) {
+    await b.view(390, 844);
+    await b.go(p);
+    const r = await b.run(`return { overflow: overflow(), h1: document.querySelectorAll('h1').length, text: document.querySelector('main').innerText.length }`);
+    ok(r.overflow <= 0 && r.h1 === 1 && r.text > 400, `${p}: renders its content without JavaScript`, r);
+  }
+});
+
+await b.close();
+cleanup();
+
+// Report.
+let passed = 0;
+for (const t of tally.values()) { passed += t.pass; }
+const total = passed + failed;
+if (total === 0) { console.error("check:browser ran no checks"); process.exit(1); }
+for (const n of notes) console.log(`note: ${n}`);
+for (const [id, text] of Object.entries(KNOWN)) console.log(seen.get(id) ? `known, deferred: ${text}` : `known issue no longer seen (remove it from KNOWN): ${text}`);
+console.log(failed ? `\n${failed} of ${total} browser checks FAILED` : `\n${total}/${total} browser checks passed (JavaScript on and off; ${tally.size} suites)`);
+process.exit(failed ? 1 : 0);

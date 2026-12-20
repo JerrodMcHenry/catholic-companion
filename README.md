@@ -52,6 +52,40 @@ npm run check:depth       # NE3: the teaching shown open, paragraph anchors and 
 npm run review:register   # regenerate docs/review (register, packages) from docs/review-packages.md
 ```
 
+### Browser checks
+
+`npm run check:browser` checks the rendered pages in a real browser. It is separate from `npm run check`, because it
+needs Chrome or Chromium, and it is required before accepting work on the pages it covers. From a clean checkout:
+
+```bash
+npm install
+npm run parishes:build   # once, on a fresh clone (public/parishes is not in Git)
+npm run build            # the checks use the static export in out/
+npm run check:browser    # about 8 minutes
+CHROME_PATH="/path/to/chrome" npm run check:browser   # if Chrome or Chromium is not found
+```
+
+- **Requirements:** Node.js 22 or newer (it uses Node's built-in WebSocket) and Google Chrome or Chromium. It looks for
+  them in the standard places on macOS, Windows and Linux (`google-chrome`, `chromium` on the PATH); set `CHROME_PATH`
+  otherwise. It adds no dependencies: it drives the browser through the Chrome DevTools Protocol.
+- **What it does:** serves `out/` with `scripts/export/serve.mjs` on a free local port, then runs its own headless
+  browser twice, with JavaScript on and then off, each with a new temporary profile. It never uses your own browser or
+  profile. When it finishes or is interrupted, it stops only what it started and deletes its temporary profiles. It
+  writes no screenshots or other files to the repository.
+- **What it covers:**
+  - the nine destinations, in order, at eight widths from 320 to 1440px, light and dark, with enlarged text and the
+    keyboard;
+  - The Holy Mass: `/mass` and its alias, the six sections, the moment index, the guided Order, direct links, history
+    and reload, and the 41 part pages and their strips;
+  - the First Time at Mass journey;
+  - the Spiritual Warfare virtue chooser, Defend's experiences and comparisons, and the OCIA journey;
+  - the shared pages: overflow, landmarks, console and hydration errors, focus rings, 200% text and anchors;
+  - everything above again without JavaScript.
+- **Results:** it prints a count per suite and each failure with what it found. It exits 1 when a check fails, when
+  `out/`, Node or the browser is missing, or when no checks ran. It reports known, deferred defects and inert
+  no-JavaScript controls separately; they are never counted as passes.
+- **Limits:** these are automated checks. They are not a screen-reader test or a qualified accessibility review.
+
 Each check prints a line per failure and exits with status 1 if anything fails. The held list is `docs/evidence/held-recordings.json`; the Marian baseline is `docs/evidence/marian-snapshot.json`. `scripts/checks/register.mjs` only lets Node resolve the app's extensionless imports and the `@/` alias.
 
 ## Curriculum maintenance

@@ -406,7 +406,8 @@ export default function HomePage() {
               description="Understand the Mass, prepare your heart, and participate more fully in the sacred liturgy."
               icon={icons.mass}
               links={[
-                { href: "/mass#first-time", label: "First time at Mass" },
+                // Phase 4 (2026-12-19): straight to the guidance itself, so a newcomer reaches it in one tap from Home.
+                { href: "/topic/first-time-at-mass", label: "First time at Mass" },
                 { href: "/mass#follow", label: "Follow the Mass" },
                 { href: "/mass#communion", label: "Holy Communion" },
                 { href: "/mass#find", label: "Find a Mass" },

@@ -80,8 +80,18 @@ export function Chooser({
       }
     };
     read();
+    // A link to the anchor already in the address fires no hashchange (Phase 4: the moment index on /mass, after another
+    // group was chosen by hand), so a click on such a link is followed here.
+    const same = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.("a[href^='#']");
+      if (a && a.getAttribute("href") === location.hash) read();
+    };
     window.addEventListener("hashchange", read);
-    return () => window.removeEventListener("hashchange", read);
+    document.addEventListener("click", same);
+    return () => {
+      window.removeEventListener("hashchange", read);
+      document.removeEventListener("click", same);
+    };
   }, [followHash, keys]);
   // Once the panel holding the anchor is shown (the same render), scroll to the anchor and move focus there.
   useEffect(() => {
