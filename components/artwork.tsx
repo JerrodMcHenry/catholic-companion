@@ -72,11 +72,11 @@ export function ArtHeader({
   const a = artFor(at[0], at[1]);
   if (!a) return <div className={className}>{children}</div>;
   return (
-    <div
-      className={`grid gap-4 sm:grid-cols-[minmax(0,1fr)_13rem] sm:items-start sm:gap-6 lg:grid-cols-[minmax(0,1fr)_16rem] ${className}`}
-    >
-      <div className="min-w-0">{children}</div>
-      <figure className={`min-w-0 ${compactPhone ? "max-sm:flex max-sm:items-center max-sm:gap-3" : ""}`}>
+    // The title keeps at least 18rem beside the work (it grows with enlarged text); when there is less room, the work
+    // moves below the title instead of squeezing it into fragments (final accessibility correction, 2026-12-19).
+    <div className={`flex flex-wrap items-start gap-4 sm:gap-6 ${className}`}>
+      <div className="min-w-0 flex-[1_1_18rem]">{children}</div>
+      <figure className={`w-full min-w-0 shrink-0 sm:w-52 lg:w-64 ${compactPhone ? "max-sm:flex max-sm:items-center max-sm:gap-3" : ""}`}>
         <div className={`overflow-hidden rounded-2xl border border-line ${compactPhone ? "max-sm:w-16 max-sm:shrink-0 max-sm:rounded-xl" : ""}`}>
           <ArtImage
             art={a}

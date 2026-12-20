@@ -132,13 +132,15 @@ export default function ParishMap({ churches, center, showCenter, selected, onSe
   };
 
   return (
-    <div className="relative h-full">
-      <div ref={box} className="parish-map h-full w-full overflow-hidden rounded-2xl border border-line bg-tint" role="region" aria-label="Map of the churches in the list" />
+    // "Show all results" sits below the map, not over it, so it never covers the map's attribution (which wraps to
+    // several lines on narrow screens and with enlarged text) or its controls (final stabilization, 2026-12-19).
+    <div className="flex h-full flex-col gap-2">
+      <div ref={box} className="parish-map min-h-0 w-full flex-1 overflow-hidden rounded-2xl border border-line bg-tint" role="region" aria-label="Map of the churches in the list" />
       {ready && (
         <button
           type="button"
           onClick={recenter}
-          className="absolute bottom-10 left-3 min-h-11 rounded-full border border-line bg-card px-4 text-base font-medium text-accent shadow-sm hover:border-gold"
+          className="min-h-11 shrink-0 self-start rounded-full border border-line bg-card px-4 text-base font-medium text-accent hover:border-gold"
         >
           Show all results
         </button>

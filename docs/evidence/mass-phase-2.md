@@ -423,6 +423,8 @@ Notes on these numbers:
     - `/learn` gives the id `understand-title` to both its section heading and the map's h4, and
       `/learn/faith-journeys` links to it;
     - `/start` at 768px with 200% text has a video card (MediaCard) running a few pixels past the edge.
+    - (Both were corrected on 2026-12-19 in final stabilization and are now ordinary checks; see
+      `docs/evidence/final-stabilization.md`.)
 - **Still manual:**
   - screen readers (none was used);
   - switch access;

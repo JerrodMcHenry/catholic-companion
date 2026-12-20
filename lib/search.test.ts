@@ -4,10 +4,11 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { buildIndex, normalize, search, WEIGHT, type SearchEntry } from "./search.ts";
 
+// Each entry has its own address, as real entries do: search lists each address once (see the last test).
 const entry = (title: string, fields: [string, number][]): SearchEntry => ({
   kind: "topic",
   title,
-  href: "/",
+  href: `/${normalize(title).replace(/ /g, "-")}`,
   label: "",
   fields: [[title, WEIGHT.title], ...fields],
 });
@@ -114,4 +115,12 @@ test("an exact-name preference decides only exact matches (NE2: a prayer's name 
   assert.equal(search(index, "Lord's Prayer")[0].entry.href, prayer.href);
   // Not an exact name: the teaching page, which matches more of the question, stays first.
   assert.equal(search(index, "meaning of the Our Father")[0].entry.href, about.href);
+});
+
+test("a page reached by several entries is listed once, at its best rank; deep links stay distinct", () => {
+  const section: SearchEntry = { kind: "category", title: "Spiritual Warfare", href: "/category/spiritual-warfare", label: "Section", fields: [["Spiritual Warfare", WEIGHT.title]] };
+  const category: SearchEntry = { kind: "category", title: "Spiritual Warfare", href: "/category/spiritual-warfare", label: "Category", fields: [["Spiritual Warfare", WEIGHT.title], ["temptation", WEIGHT.keyword]] };
+  const anchor: SearchEntry = { kind: "category", title: "Spiritual warfare in OCIA", href: "/start#growth", label: "Section", fields: [["Spiritual warfare", WEIGHT.alias]] };
+  const hrefs = search(buildIndex([section, category, anchor]), "spiritual warfare").map((r) => r.entry.href);
+  assert.deepEqual(hrefs, ["/category/spiritual-warfare", "/start#growth"]);
 });

@@ -151,7 +151,9 @@ function Section({ id, title, intro, children }: { id: string; title: string; in
 }
 
 /** An interactive explorer, featured: what it is, the way in, and a preview drawn from its own data. */
-function Explorer({ id, title, description, href, cta, glyph, eyebrow = "Interactive", children }: { id: string; title: string; description: string; href: string; cta: string; glyph: string; eyebrow?: string; children: React.ReactNode }) {
+// level: an explorer is a heading level below its group (h4); directly under a section, it is an h3 (final stabilization).
+function Explorer({ id, title, description, href, cta, glyph, eyebrow = "Interactive", level = 4, children }: { id: string; title: string; description: string; href: string; cta: string; glyph: string; eyebrow?: string; level?: 3 | 4; children: React.ReactNode }) {
+  const Heading = level === 3 ? "h3" : "h4";
   return (
     <section aria-labelledby={id} className="rounded-2xl border border-line bg-card p-4 sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
@@ -159,7 +161,7 @@ function Explorer({ id, title, description, href, cta, glyph, eyebrow = "Interac
           <p className="flex items-center gap-1.5 text-[0.8125rem] font-semibold tracking-wide text-gold-ink uppercase">
             <Glyph name={glyph} className="size-4" /> {eyebrow}
           </p>
-          <h4 id={id} className="type-h3 mt-0.5 text-ink">{title}</h4>
+          <Heading id={id} className="type-h3 mt-0.5 text-ink">{title}</Heading>
           <p className="mt-1 text-ink-soft">{description}</p>
         </div>
         <Link href={href} className={primaryBtn}>{cta}<span aria-hidden>→</span></Link>
@@ -191,8 +193,9 @@ export default function LearnPage() {
   const hero = artFor("page", "learn");
   return (
     <div className="mx-auto max-w-5xl">
-      <header className="flex items-start justify-between gap-4 pb-3 sm:items-end">
-        <div className="min-w-0">
+      {/* The title keeps at least 10rem beside the work; with enlarged text the work wraps below it (2026-12-19). */}
+      <header className="flex flex-wrap items-start justify-between gap-4 pb-3 sm:items-end">
+        <div className="min-w-0 flex-[1_1_10rem]">
           <h1 className="type-h1 text-ink">Learn the Faith</h1>
           <p className="mt-2 max-w-2xl text-ink-soft sm:text-lg">Discover what Catholics believe, why they believe it, and how everything connects through Jesus Christ.</p>
         </div>
@@ -381,13 +384,13 @@ export default function LearnPage() {
       <Section id="understand" title="Understand the Catholic Faith" intro="What the Church believes, where it comes from, how Catholics worship, and the people who lived it.">
         <Group id="belief-and-worship-title" title="Belief and worship">
           {/* Connected Faith Journeys (2026-12-16): one belief at a time, from Scripture to everyday life. */}
-          <section aria-labelledby="understand-title" className="rounded-2xl border border-feature-line bg-feature p-4 sm:p-5">
+          <section aria-labelledby="faith-journeys-title" className="rounded-2xl border border-feature-line bg-feature p-4 sm:p-5">
             <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
               <div className="max-w-2xl min-w-0 flex-1 basis-72">
                 <p className="flex items-center gap-1.5 text-[0.8125rem] font-semibold tracking-wide text-feature-ink uppercase">
                   <Glyph name="link" className="size-4" /> Interactive: Connected Faith Journeys
                 </p>
-                <h4 id="understand-title" className="type-h3 mt-0.5 scroll-mt-20 text-ink">How does everything in the Catholic faith fit together?</h4>
+                <h4 id="faith-journeys-title" className="type-h3 mt-0.5 scroll-mt-20 text-ink">How does everything in the Catholic faith fit together?</h4>
                 <p className="mt-1 text-ink">Follow a belief such as the Eucharist from the Bible and the first Christians to what the Church teaches today, the questions people ask, and how to live it.</p>
               </div>
               <Link href={JOURNEYS_HREF} className={primaryBtn}>Open the journeys<span aria-hidden>→</span></Link>
@@ -638,6 +641,7 @@ export default function LearnPage() {
       <Section id="deeper" title="Go Deeper" intro="For study at a university level, with Sunday's Scripture, or in the Church's own sources.">
         <Explorer
           id="studies-title"
+          level={3}
           title="Advanced Catholic Studies"
           glyph="scroll"
           eyebrow="Free and self-paced"
@@ -649,7 +653,7 @@ export default function LearnPage() {
           <div className="grid gap-x-6 gap-y-4 @min-[40rem]:grid-cols-2 @min-[60rem]:grid-cols-3">
             {studiesParts.map((part) => (
               <div key={part.id} role="group" aria-labelledby={`part-${part.id}`}>
-                <h5 id={`part-${part.id}`} className="text-[0.8125rem] font-semibold tracking-wide text-gold-ink uppercase">{part.title}</h5>
+                <h4 id={`part-${part.id}`} className="text-[0.8125rem] font-semibold tracking-wide text-gold-ink uppercase">{part.title}</h4>
                 <ul className="mt-1">
                   {publishedSubjects.filter((x) => x.part === part.id).map((x) => (
                     <li key={x.slug}>

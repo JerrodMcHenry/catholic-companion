@@ -809,7 +809,7 @@ export default function DefendPage() {
           the Temple, so that search and the four ways in are reached without scrolling. */}
       {/* Compact header (2026-12-16): the art floats beside the title, so on a phone the words use the full width below it
           and the search stays near the top. */}
-      <header className="flow-root">
+      <header className="@container flow-root">
         {hero && (
           <figure className="float-right mb-2 ml-4">
             <div className="sm:flex sm:items-end sm:gap-3">
@@ -820,7 +820,8 @@ export default function DefendPage() {
           </figure>
         )}
         <div className="max-w-3xl">
-          <h1 className="type-h1 text-ink">Defend the Faith</h1>
+          {/* Beside the work while its longest word fits there, below it when not (as on /start; 2026-12-19). */}
+          <h1 className="type-h1 flow-root text-ink [overflow-wrap:break-word] @max-[14rem]:clear-right @min-[14rem]:min-w-min">Defend the Faith</h1>
           <p className="mt-2 text-ink sm:text-lg">
             Know what you believe. Understand why you believe it. Be prepared to explain and defend the Catholic faith with truth, charity and confidence.
           </p>

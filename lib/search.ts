@@ -117,7 +117,18 @@ export function buildIndex(entries: SearchEntry[]): SearchIndex {
   return { items, vocabulary };
 }
 
+// Several entries can lead to one page (a section and its guide, one link under two titles): only the best-ranked of
+// them is listed, so a page appears once. Distinct deep links (#anchors) are different pages here.
+const once = (results: SearchResult[]) => {
+  const seen = new Set<string>();
+  return results.filter((r) => !seen.has(r.entry.href) && !!seen.add(r.entry.href));
+};
+
 export function search(index: SearchIndex, query: string): SearchResult[] {
+  return once(searchAll(index, query));
+}
+
+function searchAll(index: SearchIndex, query: string): SearchResult[] {
   const ref = parseReference(query);
   if (!ref || ref.chapter === undefined) return searchWords(index, query);
   // A Bible reference: the entries about that passage, closest first (exact verses, then passages around them, then

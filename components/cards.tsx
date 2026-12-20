@@ -63,12 +63,13 @@ export function CardLink({ href, title, description, eyebrow, external, icon: gl
   );
 }
 
-export function TopicList({ topics }: { topics: Topic[] }) {
+// eyebrows: an optional label above a topic's question, by slug (the Sacraments page names Holy Orders this way).
+export function TopicList({ topics, eyebrows }: { topics: Topic[]; eyebrows?: Record<string, string> }) {
   return (
     <ul className="space-y-3">
       {topics.map((topic) => (
         <li key={topic.slug}>
-          <CardLink href={`/topic/${topic.slug}`} title={topic.question} eyebrow={topic.profile && profileLine(topic.profile)} />
+          <CardLink href={`/topic/${topic.slug}`} title={topic.question} eyebrow={eyebrows?.[topic.slug] ?? (topic.profile && profileLine(topic.profile))} />
         </li>
       ))}
     </ul>
@@ -105,15 +106,17 @@ export function ResourceList({ resources }: { resources: Resource[] }) {
  *  deep it goes and how much of it has been reviewed. Publisher thumbnails are not copied or loaded from other sites
  *  (their reuse is not documented, and loading them would send readers' requests elsewhere), so the tile is drawn here
  *  and never stands for a particular recording. The link opens the publisher's own page; nothing is embedded. */
+// The text needs at least 3rem beside the thumbnail; with enlarged text in a narrow column the text wraps below it
+// instead of overflowing the card (final stabilization: /start at 768px with 200% text).
 export function MediaCard({ resource: r, note = true, compact = false, reserveCorner = false }: { resource: Resource; note?: boolean; compact?: boolean; reserveCorner?: boolean }) {
   const audio = r.type === "podcast";
   const kind = audio ? "Audio" : "Video";
   const byline = [r.presenter, r.source !== r.presenter && r.source].filter(Boolean).join(" · ");
   return (
-    <a href={r.url} target="_blank" rel="noopener noreferrer" className={`group flex h-full items-start gap-3 rounded-xl border border-line bg-card p-3 transition-colors hover:border-gold hover:bg-tint sm:gap-4 ${reserveCorner ? "pr-16" : ""}`}>
+    <a href={r.url} target="_blank" rel="noopener noreferrer" className={`group flex h-full flex-wrap items-start gap-3 rounded-xl border border-line bg-card p-3 transition-colors hover:border-gold hover:bg-tint sm:gap-4 ${reserveCorner ? "pr-16" : ""}`}>
       <span
         aria-hidden="true"
-        className={`relative grid aspect-video shrink-0 place-items-center overflow-hidden rounded-lg border border-line bg-gradient-to-br from-well to-tint text-accent ${compact ? "w-24" : "w-28 sm:w-40"}`}
+        className={`relative grid aspect-video max-w-full shrink-0 place-items-center overflow-hidden rounded-lg border border-line bg-gradient-to-br from-well to-tint text-accent ${compact ? "w-24" : "w-28 sm:w-40"}`}
       >
         <span className={`grid place-items-center rounded-full bg-accent text-on-accent shadow-sm transition-transform group-hover:scale-105 motion-reduce:transition-none ${compact ? "size-8" : "size-9 sm:size-11"}`}>
           <svg {...icon} strokeWidth={1.8} className={compact ? "size-4" : "size-4 sm:size-5"}>
@@ -123,7 +126,7 @@ export function MediaCard({ resource: r, note = true, compact = false, reserveCo
         <span className="absolute top-1.5 left-1.5 rounded bg-card/90 px-1.5 text-[0.6875rem] font-semibold tracking-wide text-gold-ink uppercase">{kind}</span>
         {r.duration && <span className="absolute right-1.5 bottom-1.5 rounded bg-ink/80 px-1.5 text-[0.75rem] font-semibold text-page">{r.duration}</span>}
       </span>
-      <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+      <span className="min-w-0 flex-[1_1_3rem] [overflow-wrap:anywhere]">
         <span className="sr-only">{[kind, r.duration].filter(Boolean).join(", ")}: </span>
         {byline && <span className="block text-[0.8125rem] font-semibold tracking-wide text-gold-ink uppercase">{byline}</span>}
         <span className="mt-0.5 block leading-snug font-semibold text-ink group-hover:text-accent group-hover:underline">{r.title}</span>

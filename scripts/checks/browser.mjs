@@ -4,8 +4,9 @@
 // headless Chrome or Chromium twice (JavaScript on, then off) with a temporary profile, drives each through the Chrome
 // DevTools Protocol over Node's built-in WebSocket, and checks the rendered pages: the navigation, The Holy Mass
 // (/mass, its alias, the moment index, the guided Order, the 41 part pages), the interactive experiences in Spiritual
-// Warfare, Defend the Faith and the OCIA Companion, and the shared destination pages, at phone to desktop widths, in
-// light and dark, with enlarged text. No dependencies: Node 22 or later (for the global WebSocket) and a Chrome or
+// Warfare, Defend the Faith and the OCIA Companion, the shared destination pages, and Find a Parish (with emulated
+// locations and a local stand-in for the third-party map style), at phone to desktop widths, in light and dark, with
+// enlarged text. No dependencies: Node 22 or later (for the global WebSocket) and a Chrome or
 // Chromium build.
 //
 // Usage:  npm run build && npm run check:browser
@@ -72,10 +73,10 @@ owned.procs.push(server);
 await until("the static server", async () => (await fetch(`${BASE}/mass`)).ok);
 
 // One headless browser with its own temporary profile, driven over the DevTools Protocol.
-async function browser({ js }) {
+async function browser({ js, webgl = false }) {
   const profile = mkdtempSync(path.join(tmpdir(), "cc-browser-"));
   owned.dirs.push(profile);
-  const proc = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--no-default-browser-check", "--disable-gpu", "--hide-scrollbars", "--disable-extensions", "--disable-sync", "--disable-background-networking", "--mute-audio", ...(js ? [] : ["--blink-settings=scriptEnabled=false"]), "about:blank"], { stdio: "ignore" });
+  const proc = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--no-default-browser-check", ...(webgl ? ["--enable-unsafe-swiftshader", "--use-angle=swiftshader"] : ["--disable-gpu"]), "--hide-scrollbars", "--disable-extensions", "--disable-sync", "--disable-background-networking", "--mute-audio", ...(js ? [] : ["--blink-settings=scriptEnabled=false"]), "about:blank"], { stdio: "ignore" });
   owned.procs.push(proc);
   let closing = false;
   proc.on("exit", (code) => { if (!closing) abort(`the browser exited unexpectedly (code ${code})`); });
@@ -108,7 +109,7 @@ async function browser({ js }) {
   });
   await send("Page.enable"); await send("Runtime.enable"); await send("Log.enable");
   const b = {
-    js, errors, send, wait: sleep,
+    js, errors, send, wait: sleep, on: (l) => listeners.add(l),
     async view(width, height, dark = false) {
       const mobile = width < 700;
       await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: mobile ? 2 : 1, mobile });
@@ -160,15 +161,9 @@ const HELPERS = `
 const tally = new Map();
 let suite = "";
 let failed = 0;
-// Defects found by these checks that are older than them and outside the work that added them, recorded here (and in
-// docs/evidence/mass-phase-2.md) for the owner instead of being fixed in passing. Each is checked every run: it is
-// reported, never counted as passed, and the run says so when one no longer occurs, so it can be removed.
-const KNOWN = {
-  "learn-duplicate-id": "/learn: id \"understand-title\" is on both the section heading (from Section) and the map's h4, which /learn/faith-journeys links to; which keeps it is the owner's decision.",
-  "start-media-200": "/start at 768px with 200% text: a video card (MediaCard) runs a few pixels past the screen edge.",
-};
-const seen = new Map();
-function known(id, occurs) { seen.set(id, (seen.get(id) ?? false) || occurs); }
+// Older defects found by these checks used to be listed here as "known, deferred" and reported on every run; the last
+// two (the /learn duplicate id and the /start video card at 200% text) were corrected in final stabilization
+// (2026-12-19) and are now ordinary checks.
 const notes = [];
 function ok(cond, message, detail) {
   const t = tally.get(suite) ?? { pass: 0, fail: 0 };
@@ -473,7 +468,6 @@ await section("shared pages", async () => {
       b.errors.length = 0;
       await b.go(p, 400);
       const r = await b.run(`return { overflow: overflow(), h1: document.querySelectorAll('h1').length, main: document.querySelectorAll('main').length, header: !!document.querySelector('header'), footer: !!document.querySelector('footer'), lang: document.documentElement.lang, dups: dupIds() }`);
-      if (p === "/learn") { known("learn-duplicate-id", r.dups.includes("understand-title")); r.dups = r.dups.filter((d) => d !== "understand-title"); }
       r.dups = r.dups.length;
       ok(r.overflow <= 0 && r.h1 === 1 && r.main === 1 && r.header && r.footer && r.lang === "en" && r.dups === 0, `${w}${dark ? " dark" : ""} ${p}: landmarks, one h1, unique ids, no overflow`, r);
       ok(b.errors.length === 0, `${w}${dark ? " dark" : ""} ${p}: no console or hydration errors`, b.errors.slice(0, 2));
@@ -485,7 +479,6 @@ await section("shared pages", async () => {
     for (const p of SHARED) {
       await b.go(p, 400);
       const r = await b.run(`document.documentElement.style.fontSize = '200%'; await pause(300); return overflow()`);
-      if (p === "/start" && w === 768) { known("start-media-200", r > 0); continue; }
       ok(r <= 0, `${w} at 200% text ${p}: no horizontal overflow`, r);
     }
   }
@@ -507,6 +500,206 @@ await section("shared pages", async () => {
       ok(r.inMain && r.ring, `${w} ${p}: Tab from the title reaches the next control, with a focus ring`, r);
     }
   }
+});
+
+// Page titles under enlarged text (final accessibility correction, 2026-12-19). Overflow alone does not show this
+// defect: a title squeezed beside its artwork breaks into fragments without widening the page. So the check reads the
+// rendered lines: no word of a page title may be split across lines unless the word alone is wider than the whole
+// content column (then nothing but smaller text could avoid it). Three kinds of enlargement are distinct: browser
+// zoom (emulated by its effect on layout, a CSS viewport half as wide at twice the pixel density), text-only
+// enlargement of the page (root font size 200%; breakpoints do not move), and a larger default font in the browser's
+// settings (32px; rem breakpoints move with it).
+await section("page titles", async () => {
+  const PAGES = [...ORDER, "/start", "/category/sacraments", "/learn/foundations", "/learn/studies", "/topic/baptism", "/prayer/rosary"];
+  const CONDITIONS = [
+    ["320", 320, 640, 2, "none"], ["390", 390, 844, 2, "none"], ["768", 768, 1024, 1, "none"], ["1280", 1280, 800, 1, "none"],
+    ["390 at 200% zoom", 195, 422, 4, "none"], ["768 at 200% zoom", 384, 512, 2, "none"], ["1280 at 200% zoom", 640, 400, 2, "none"],
+    ["390 with 200% text", 390, 844, 2, "root"], ["768 with 200% text", 768, 1024, 1, "root"], ["1280 with 200% text", 1280, 800, 1, "root"],
+    ["390 with a 32px default font", 390, 844, 2, "default"], ["768 with a 32px default font", 768, 1024, 1, "default"], ["1280 with a 32px default font", 1280, 800, 1, "default"],
+  ];
+  const art = {};
+  for (const [tag, w, h, dpr, text] of CONDITIONS) {
+    await b.send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: dpr, mobile: w < 700 });
+    await b.send("Page.setFontSizes", { fontSizes: { standard: text === "default" ? 32 : 16, fixed: text === "default" ? 26 : 13 } });
+    for (const p of PAGES) {
+      await b.go(p, 300);
+      const r = await b.run(`${text === "root" ? "document.documentElement.style.fontSize = '200%'; await pause(300);" : ""}
+        const h = document.querySelector('main h1'), main = document.querySelector('main'), ms = getComputedStyle(main);
+        const column = main.clientWidth - parseFloat(ms.paddingLeft) - parseFloat(ms.paddingRight);
+        const probe = document.createElement('span'); probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap'; h.append(probe);
+        const broken = [], walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
+        for (let n; (n = walker.nextNode());) {
+          if (n.parentElement.closest('.sr-only') || probe.contains(n)) continue;
+          for (const m of n.data.matchAll(/\\S+/g)) {
+            const range = document.createRange(); range.setStart(n, m.index); range.setEnd(n, m.index + m[0].length);
+            if (new Set([...range.getClientRects()].map((x) => Math.round(x.top))).size < 2) continue;
+            probe.textContent = m[0];
+            if (probe.getBoundingClientRect().width <= column) broken.push(m[0].length);
+          }
+        }
+        probe.remove();
+        const img = document.querySelector('main figure img');
+        return { broken: broken.length, column: Math.round(column), art: !!img && vis(img) && img.hasAttribute('alt'), overflow: overflow() }`);
+      ok(r.broken === 0 && r.overflow <= 0, `${tag} ${p}: the title's words stay whole (none broken that would fit the column)`, r);
+      if (!(p in art)) art[p] = r.art; // as at 320px with normal text
+      else ok(r.art === art[p], `${tag} ${p}: the header artwork and its alternative text stay as at normal size`, r);
+    }
+  }
+  await b.send("Page.setFontSizes", { fontSizes: { standard: 16, fixed: 13 } });
+  await b.view(390, 844);
+});
+
+await b.close();
+
+// ——— Find a Parish ———
+// Its own browser, with software WebGL so the real map renders. Nothing reaches a third party: the map's style
+// (OpenFreeMap) is answered with a minimal local style, or refused to test a map failure, and the location is emulated.
+// The church data is the export's own (out/parishes), refused on purpose to test failure and retry. These checks test
+// the app's behavior only; they do not verify any parish's information, which comes from OpenStreetMap and is never
+// confirmed by this app.
+b = await browser({ js: true, webgl: true });
+await section("parishes", async () => {
+  const origin = BASE;
+  const STYLE = Buffer.from(JSON.stringify({ version: 8, sources: {}, layers: [{ id: "bg", type: "background", paint: { "background-color": "#e8e6df" } }] })).toString("base64");
+  const mode = { map: "ok", data: "ok" };
+  const external = [];
+  b.on((m) => {
+    if (m.method === "Network.requestWillBeSent" && !m.params.request.url.startsWith(BASE) && !/^(data|blob|about):/.test(m.params.request.url)) external.push(m.params.request.url);
+    if (m.method !== "Fetch.requestPaused") return;
+    const { requestId, request } = m.params;
+    const reply = request.url.includes("tiles.openfreemap.org")
+      ? mode.map === "ok"
+        ? b.send("Fetch.fulfillRequest", { requestId, responseCode: 200, responseHeaders: [{ name: "Content-Type", value: "application/json" }, { name: "Access-Control-Allow-Origin", value: "*" }], body: STYLE })
+        : b.send("Fetch.failRequest", { requestId, errorReason: "Failed" })
+      : mode.data === "ok" ? b.send("Fetch.continueRequest", { requestId }) : b.send("Fetch.failRequest", { requestId, errorReason: "Failed" });
+    reply.catch(() => {});
+  });
+  await b.send("Network.enable");
+  await b.send("Fetch.enable", { patterns: [{ urlPattern: "*tiles.openfreemap.org*" }, { urlPattern: "*/parishes/*" }] });
+  const WASHINGTON = { latitude: 38.8977, longitude: -77.0365, accuracy: 30 };
+  const place = async (where) => {
+    await b.send("Browser.grantPermissions", { permissions: ["geolocation"], origin });
+    await b.send("Emulation.setGeolocationOverride", where ?? {});
+  };
+  const locate = () => b.run(`[...document.querySelectorAll('main button')].find((x) => /current location/i.test(x.textContent)).click();
+    for (let i = 0; i < 100; i++) { await pause(100); const t = [...document.querySelectorAll('main [role=status], main [role=alert]')].map((x) => x.textContent).join(' '); if (/found|could not|not available|turned off|took too long/i.test(t)) break; }
+    await pause(900); return 1`);
+  const state = () => b.run(`const m = document.querySelector('main'); const items = [...m.querySelectorAll('li[id^="church-"]')];
+    return { status: [...m.querySelectorAll('[role=status]')].map((x) => x.textContent.trim()).join(' '), alert: [...m.querySelectorAll('[role=alert]')].filter(vis).map((x) => x.textContent.trim()).join(' '),
+      items: items.length, directions: items.filter((li) => li.querySelector('summary')).length, show: items.filter((li) => [...li.querySelectorAll('button')].some((x) => /show on map/i.test(x.textContent))).length,
+      markers: document.querySelectorAll('.parish-marker').length, canvas: !!m.querySelector('canvas.maplibregl-canvas'), mapFailed: /map couldn.t load/i.test(m.innerText),
+      masstimes: !!m.querySelector('a[href="https://masstimes.org/"]'), confirm: /confirm Mass times and parish details/i.test(m.textContent), notParish: /not necessarily a parish/i.test(m.textContent),
+      notVerified: /not verified by any diocese/i.test(m.textContent), overflow: overflow() }`);
+
+  // The page before a search: the button, the honest fallback, the data disclosures.
+  await b.view(390, 844);
+  await b.go("/find-a-parish");
+  let r = await state();
+  ok(r.masstimes && r.notVerified && r.items === 0 && r.overflow <= 0, "before a search: the location button, the MassTimes.org fallback and the data disclosure", r);
+  ok(await b.run(`return /isn.t available on this site/i.test(document.querySelector('main').innerText) && !document.querySelector('main input[type=search], main form[role=search]')`), "no typed place search in production (nothing is sent to a geocoder)");
+
+  // Location allowed: results, list and markers agree, the disclosures, and nothing sent elsewhere.
+  external.length = 0;
+  await place(WASHINGTON);
+  await locate();
+  r = await state();
+  ok(/\d+ Catholic church(es)? found near your location/.test(r.status) && r.items > 0, "location allowed: churches found", r.status);
+  ok(r.canvas && !r.mapFailed && r.markers === r.items, "the map shows one numbered marker per listed church", r);
+  ok(r.directions === r.items && r.show === r.items, "every church has directions and a Show on map button", r);
+  ok(r.confirm && r.notParish && r.notVerified, "the results keep their warnings: confirm details, not necessarily a parish, not verified", r);
+  ok(external.every((u) => u.includes("tiles.openfreemap.org")) && !external.some((u) => /38\.89|-77\.03/.test(u)), "no request leaves the site except the (stand-in) map style, and none carries the location", external.slice(0, 3));
+  const d = await b.run(`return [...document.querySelectorAll('main li[id^="church-"]')].map((li) => li.textContent.match(/([\\d.]+) (mi|km)/)?.[1]).map(Number)`);
+  ok(d.every((x, i) => i === 0 || x >= d[i - 1]), "nearest first", d.slice(0, 5));
+
+  // Selection: a marker selects and focuses its list entry; Show on map highlights its marker.
+  r = await b.run(`document.querySelectorAll('.parish-marker')[2].click(); await pause(600); const a = document.activeElement; return { focused: a.id, selected: document.querySelectorAll('.parish-marker')[2].classList.contains('is-selected') }`);
+  const third = await b.run(`return document.querySelectorAll('main li[id^="church-"]')[2].id`);
+  ok(r.focused === third && r.selected, "a marker selects its church and moves focus to it in the list", r);
+  r = await b.run(`const li = document.querySelectorAll('main li[id^="church-"]')[0]; [...li.querySelectorAll('button')].find((x) => /show on map/i.test(x.textContent)).click(); await pause(500); return document.querySelectorAll('.parish-marker')[0].classList.contains('is-selected')`);
+  ok(r, "Show on map highlights the church's marker");
+
+  // Keyboard: from the results heading, every Tab stop has a visible focus ring; markers stay out of the Tab order.
+  r = await b.run(`return [...document.querySelectorAll('.parish-marker')].every((x) => x.tabIndex === -1)`);
+  ok(r, "map markers are out of the Tab order (the list has the same items)");
+  await b.run(`const h = document.querySelector('main h2[tabindex], main [tabindex="-1"]'); (h ?? document.querySelector('main h1')).focus(); return 1`);
+  const stops = [];
+  for (let i = 0; i < 12; i++) { await b.key("Tab"); stops.push(await b.run(`const a = document.activeElement; return { what: (a.getAttribute('aria-label') || a.textContent || '').trim().slice(0, 30), ring: ring(), inMain: !!a.closest('main') }`)); }
+  ok(stops.every((x) => x.ring && x.inMain), "Tab through the results: every stop in the page has a visible focus ring", stops.filter((x) => !x.ring || !x.inMain));
+  r = await b.run(`const s = document.querySelector('main li[id^="church-"] summary'); s.focus(); return 1`);
+  await b.key("Enter");
+  r = await b.run(`const d = document.querySelector('main li[id^="church-"] details'); return { open: d.open, links: [...d.querySelectorAll('a')].filter(vis).map((a) => new URL(a.href).host) }`);
+  ok(r.open && r.links.length >= 3, "Directions opens from the keyboard, with links to map apps", r);
+
+  // The map's attribution and "Show all results" never overlap, at phone and larger widths, light and dark, and with
+  // 200% text; the attribution stays whole inside the map.
+  for (const [w, h] of [[320, 640], [375, 812], [390, 844], [430, 932], [768, 1024], [1280, 800]]) for (const dark of [false, true]) {
+    await b.view(w, h, dark);
+    await b.go("/find-a-parish", 300);
+    await locate();
+    for (const big of w === 390 && !dark ? [false, true] : [false]) {
+      if (big) await b.run(`document.documentElement.style.fontSize = '200%'; await pause(700); return 1`);
+      r = await b.run(`const btn = [...document.querySelectorAll('main button')].find((x) => /show all results/i.test(x.textContent)); const at = document.querySelector('.maplibregl-ctrl-attrib'); const map = document.querySelector('.parish-map');
+        if (!btn || !at || !map) return { missing: [!btn, !at, !map] };
+        btn.scrollIntoView({ block: 'center' }); await pause(200);
+        // Probe the button's middle and the ends of its straight edges (hit-testing follows its rounded ends).
+        const B = btn.getBoundingClientRect(), A = at.getBoundingClientRect(), M = map.getBoundingClientRect();
+        const apart = B.bottom <= A.top || A.bottom <= B.top || B.right <= A.left || A.right <= B.left;
+        const hits = [[B.left + B.height / 2, B.top + 3], [B.right - B.height / 2, B.bottom - 3], [B.left + B.width / 2, B.top + B.height / 2]].every(([x, y]) => btn.contains(document.elementFromPoint(x, y)));
+        return { apart, hits, whole: A.top >= M.top - 1 && A.bottom <= M.bottom + 1 && A.left >= M.left - 1 && A.right <= M.right + 1, osm: [...at.querySelectorAll('a')].some((a) => a.href === 'https://www.openstreetmap.org/copyright'), tall: B.height >= 44, overflow: overflow() }`);
+      ok(r.apart && r.hits && r.whole && r.osm && r.tall && r.overflow <= 0, `${w}${dark ? " dark" : ""}${big ? " at 200% text" : ""}: the attribution is whole and clear of "Show all results"`, r);
+    }
+  }
+
+  // Location refused, and unavailable: a clear message, the fallback, and no results.
+  await b.view(390, 844);
+  await b.send("Browser.setPermission", { permission: { name: "geolocation" }, setting: "denied", origin });
+  await b.go("/find-a-parish");
+  await locate();
+  r = await state();
+  ok(/turned off for this site/i.test(r.alert) && /MassTimes\.org/.test(r.alert) && r.items === 0, "location refused: says how to allow it and offers MassTimes.org", r.alert);
+  await place(null);
+  await b.go("/find-a-parish");
+  await locate();
+  r = await state();
+  ok(/isn.t available right now/i.test(r.alert) && /MassTimes\.org/.test(r.alert) && r.items === 0, "location unavailable: says so and offers MassTimes.org", r.alert);
+  // A location request that times out. Waiting out the app's real 10-second limit would make the run slow and
+  // timing-dependent, so the browser's location call is replaced, for this page load only, by one that reports the
+  // standard TIMEOUT error: this tests the app's handling of a timeout, not the browser's timer.
+  const stub = await b.send("Page.addScriptToEvaluateOnNewDocument", { source: "navigator.geolocation.getCurrentPosition = (ok, fail) => setTimeout(() => fail({ code: 3, PERMISSION_DENIED: 1, POSITION_UNAVAILABLE: 2, TIMEOUT: 3, message: 'Timeout expired' }), 50);" });
+  await b.go("/find-a-parish");
+  await locate();
+  r = await state();
+  await b.send("Page.removeScriptToEvaluateOnNewDocument", { identifier: stub.identifier });
+  ok(/took too long/i.test(r.alert) && /MassTimes\.org/.test(r.alert) && r.items === 0, "location timed out: says so, invites a retry and offers MassTimes.org", r.alert);
+
+  // No churches nearby (mid-Atlantic): an honest empty result.
+  await place({ latitude: 30, longitude: -40, accuracy: 30 });
+  await b.go("/find-a-parish");
+  await locate();
+  r = await state();
+  ok(/No Catholic churches found/.test(r.status) && /doesn.t mean there are none/i.test(await b.run(`return document.querySelector('main').innerText`)) && r.items === 0, "no churches nearby: an honest empty result that does not claim there are none", r.status);
+
+  // The church data cannot load; then it can, and trying again works.
+  await place(WASHINGTON);
+  mode.data = "fail";
+  await b.go("/find-a-parish");
+  await locate();
+  r = await state();
+  ok(/could not be loaded/i.test(r.alert) && r.items === 0, "church data unavailable: says so, with no results", r.alert);
+  mode.data = "ok";
+  await locate();
+  r = await state();
+  ok(r.items > 0 && /found near your location/.test(r.status), "trying again after the data returns: churches found", r.status);
+
+  // The map cannot load: the list still has every church, with directions; no Show on map buttons.
+  mode.map = "fail";
+  await b.go("/find-a-parish");
+  await locate();
+  await b.wait(1500);
+  r = await state();
+  ok(r.mapFailed && r.items > 0 && r.directions === r.items && r.show === 0 && r.overflow <= 0, "map unavailable: the list stands alone, with every church's directions", r);
+  mode.map = "ok";
+  await b.send("Fetch.disable");
 });
 
 await b.close();
@@ -592,6 +785,5 @@ for (const t of tally.values()) { passed += t.pass; }
 const total = passed + failed;
 if (total === 0) { console.error("check:browser ran no checks"); process.exit(1); }
 for (const n of notes) console.log(`note: ${n}`);
-for (const [id, text] of Object.entries(KNOWN)) console.log(seen.get(id) ? `known, deferred: ${text}` : `known issue no longer seen (remove it from KNOWN): ${text}`);
 console.log(failed ? `\n${failed} of ${total} browser checks FAILED` : `\n${total}/${total} browser checks passed (JavaScript on and off; ${tally.size} suites)`);
 process.exit(failed ? 1 : 0);

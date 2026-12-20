@@ -170,7 +170,7 @@ export default function FaithJourneysPage() {
   return (
     <article className="@container mx-auto max-w-[72rem]">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <BackLink href="/learn#understand-title" label="Learn" />
+        <BackLink href="/learn#faith-journeys-title" label="Learn" />
         <SaveButton kind="page" id="faith-journeys" title="Connected Faith Journeys" />
       </div>
       <p className="mt-4 text-sm font-semibold tracking-wide text-gold-ink uppercase">Connected Faith Journeys</p>

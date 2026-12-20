@@ -18,6 +18,7 @@ import { apologeticsSubjects, subjectHref } from "@/content/apologetics";
 import { levelLabel } from "@/content/types";
 import { explanationAnchors, paragraphLabel, slugify, splitExplanation, TOPIC_PAGE_IDS } from "@/lib/explanation";
 import { EXAMINATION_HREF, examinationTopics } from "@/content/examination";
+import { prayerHref } from "@/content/prayers";
 import { SH_HREF, eraHref, publishedEras, salvationHistoryTopics, storyTopics } from "@/content/salvation-history";
 import { scriptureTopics } from "@/content/scripture";
 import { EXPLORER_HREF, themeForTopic } from "@/content/bible-explorer";
@@ -399,6 +400,13 @@ export default async function TopicPage({ params }: PageProps<"/topic/[slug]">) 
       {examinationTopics.linkFrom.includes(topic.slug) && (
         <div className="mt-6">
           <CardLink href={EXAMINATION_HREF} eyebrow="Guide" title="Examination of Conscience" description="A short daily Examen, how to prepare for Confession, and trusted examinations for every stage of life." />
+        </div>
+      )}
+
+      {/* Final stabilization (2026-12-19): from understanding the Creed to praying it; the text lives in Essential Prayers. */}
+      {topic.slug === "what-is-the-creed" && (
+        <div className="mt-6">
+          <CardLink href={prayerHref("apostles-creed")} eyebrow="Prayer" title="Pray the Apostles' Creed" description="The text of the Creed to pray, in Essential Catholic Prayers." />
         </div>
       )}
 

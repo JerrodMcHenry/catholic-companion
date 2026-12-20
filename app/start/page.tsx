@@ -208,7 +208,7 @@ export default function OciaCompanionPage() {
       <OpenOnHash />
       <BackLink href="/learn" label="Learn the Faith" />
       {/* The welcome: the work floats beside the words, small on a phone, so the first choices come soon. */}
-      <header className="mt-3 flow-root sm:mt-4">
+      <header className="@container mt-3 flow-root sm:mt-4">
         {headerArt && (
           <figure className="float-right mb-2 ml-3 w-28 sm:ml-6 sm:w-52 lg:w-60">
             <div className="overflow-hidden rounded-xl border border-line sm:rounded-2xl">
@@ -218,7 +218,11 @@ export default function OciaCompanionPage() {
           </figure>
         )}
         <p className="text-[0.8125rem] font-semibold tracking-wide text-gold-ink uppercase">Your Journey to Catholicism</p>
-        <h1 className="type-h1 mt-1 text-ink">The OCIA Companion</h1>
+        {/* The title stays beside the work while its longest word fits there, and moves below it when not, as with
+            enlarged text (a block that avoids the float, at least as wide as its longest word). In a column narrower than
+            14rem it always goes below, where a word longer than the whole column may still break rather than overflow
+            (final accessibility correction, 2026-12-19). */}
+        <h1 className="type-h1 mt-1 flow-root text-ink [overflow-wrap:break-word] @max-[14rem]:clear-right @min-[14rem]:min-w-min">The OCIA Companion</h1>
         <p className="mt-3 leading-relaxed text-ink sm:text-lg">
           Welcome. Whether you are curious, preparing to become Catholic or newly received into the Church, this is your companion for
           the way. At its heart is not a course but a person: Jesus Christ, who is already seeking you.

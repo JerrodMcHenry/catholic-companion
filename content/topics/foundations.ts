@@ -168,7 +168,7 @@ export const foundations: Topic[] = [
       ],
     },
     resources: ["ca-nicene-creed", "ca-which-creed-first", "video-bith-nicene-creed", "video-ciy-27-gift-of-creed", "vid-the-evangelical-power-of-the-nicene-creed"],
-    related: ["what-do-catholics-believe", "what-is-the-trinity", "divinity-of-jesus"],
+    related: ["what-do-catholics-believe", "what-is-the-trinity", "divinity-of-jesus", "mass-creed"],
   },
   {
     slug: "what-is-faith",

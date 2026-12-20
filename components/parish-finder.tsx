@@ -348,7 +348,7 @@ export function ParishFinder() {
               ))}
             </ol>
             {!mapFailed ? (
-              <div className="order-first h-52 sm:h-80 lg:sticky lg:top-4 lg:order-none lg:h-[36rem]">
+              <div className="order-first h-[16.25rem] sm:h-[23.25rem] lg:sticky lg:top-4 lg:order-none lg:h-[39.25rem]">
                 <ParishMap churches={results} center={origin} showCenter={origin.device} selected={selected} onSelect={(id) => select(id, true)} onFail={failMap} />
               </div>
             ) : (

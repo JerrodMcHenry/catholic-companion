@@ -47,8 +47,9 @@ export default async function PrayerCollectionPage({ params }: PageProps<"/praye
       <BackLink href="/prayer" label="Pray" />
       {/* The collection's work of art, where one serves the prayer (content/art.ts, prayer); small on phones. */}
       <ArtHeader at={["prayer", c.slug]} compactPhone className="mt-3 sm:mt-4">
-        <div className="flex items-start justify-between gap-3">
-          <h1 className="type-h1 min-w-0 text-ink">{c.title}</h1>
+        {/* The Save button moves below the title only when the title's longest word cannot fit beside it (2026-12-19). */}
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <h1 className="type-h1 min-w-0 grow basis-[min-content] text-ink [overflow-wrap:break-word]">{c.title}</h1>
           <SaveButton kind="prayer" id={c.slug} title={c.title} />
         </div>
         <div className="mt-3 max-w-3xl space-y-3 text-ink sm:text-lg">

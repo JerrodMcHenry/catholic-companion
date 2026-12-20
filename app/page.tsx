@@ -223,8 +223,9 @@ export default function HomePage() {
   return (
     <div className="space-y-12">
       {/* The welcome, centred on Christ (2026-12-15): beside the words on wide screens, after the search on phones. */}
-      <section className={`text-center ${heroArt ? "lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center lg:gap-10 xl:grid-cols-[minmax(0,1fr)_26rem]" : ""}`}>
-        <div className="min-w-0">
+      {/* Beside the work, the words keep at least 24rem (more with enlarged text); with less room the work wraps below. */}
+      <section className={`text-center ${heroArt ? "lg:flex lg:flex-wrap lg:items-center lg:gap-10" : ""}`}>
+        <div className="min-w-0 lg:flex-[1_1_24rem]">
         <h1 className="type-display text-ink">Discover the Catholic Faith</h1>
         <p className="type-lead mx-auto mt-4 max-w-2xl text-ink">
           You are loved by God, created with purpose, and invited into eternal life with him through Jesus Christ.
@@ -274,7 +275,7 @@ export default function HomePage() {
         </SearchHandoffForm>
         </div>
         {heroArt && (
-          <figure className="mx-auto mt-8 max-w-xl text-left lg:mt-0 lg:max-w-none">
+          <figure className="mx-auto mt-8 max-w-xl text-left lg:mt-0 lg:w-[22rem] lg:max-w-none lg:shrink-0 xl:w-[26rem]">
             <div className="overflow-hidden rounded-3xl border border-line shadow-sm">
               <ArtImage art={heroArt} priority sizes="(min-width: 80rem) 26rem, (min-width: 64rem) 22rem, (min-width: 36rem) 36rem, 100vw" className="max-lg:aspect-[4/3] max-lg:object-cover" />
             </div>

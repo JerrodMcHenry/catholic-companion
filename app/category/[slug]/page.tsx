@@ -303,6 +303,9 @@ export default async function CategoryPage({ params }: PageProps<"/category/[slu
   if (!category) notFound();
   // The Mass is The Holy Mass (/mass, 2026-12-19); its former block here moved there with its links.
   const topics = topicsIn(category.slug);
+  // Holy Orders is taught in bishops-priests-deacons, which stays in the Church category; the Sacraments page lists it
+  // too, in the Catechism's order (before Marriage), so that all seven sacraments are here (final stabilization).
+  if (category.slug === "sacraments") topics.splice(topics.findIndex((t) => t.slug === "marriage-sacrament"), 0, getTopic("bishops-priests-deacons")!);
   if (category.slug === "spiritual-warfare") return <SpiritualWarfarePage />;
   if (category.slug === SAINTS_CATEGORY) return <SaintsPage category={category} />;
 
@@ -342,7 +345,7 @@ export default async function CategoryPage({ params }: PageProps<"/category/[slu
           </div>
         )}
         {topics.length ? (
-          <TopicList topics={topics} />
+          <TopicList topics={topics} eyebrows={{ "bishops-priests-deacons": "Holy Orders" }} />
         ) : (
           <>
             <p className="rounded-2xl bg-tint px-5 py-5 leading-relaxed text-ink">

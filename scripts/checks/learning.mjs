@@ -195,5 +195,39 @@ ok(inTop("Discovering God", "/learn/foundations#unit-1"), 'search "Discovering G
 // F3D Checkpoint 5: search quality for the formation and hardship questions people actually type.
 for (const [q, href, n] of [["Why should I become Catholic?", "/topic/why-become-catholic", 1], ["What is the Rite of Sending?", "/topic/stages-of-ocia", 1], ["What is the difference between a sponsor and a godparent?", "/topic/sponsors-and-godparents", 1], ["What are the gifts of the Holy Spirit?", "/topic/gifts-of-the-holy-spirit", 1], ["What is a tabernacle?", "/topic/inside-a-catholic-church", 1], ["How do I go to Confession?", "/topic/how-to-go-to-confession", 1], ["What happens at OCIA?", "/topic/what-is-ocia", 3], ["Why do Catholics pray to Mary?", "/topic/why-honor-mary", 1], ["do Catholics pray to Mary", "/topic/why-honor-mary", 1], ["praying to Mary", "/topic/why-honor-mary", 1], ["Why do Catholics pray to Mary?", "/prayer/marian", 3], ["Marian prayers", "/prayer/marian", 1], ["prayers to Mary", "/prayer/marian", 1], ["My mom just died.", "/topic/coping-with-grief", 1], ["my dad passed away", "/topic/coping-with-grief", 1], ["I lost my job.", "/topic/money-worries-and-job-loss", 1], ["sola scriptura", "/topic/sola-scriptura", 1], ["faith alone", "/topic/faith-and-works", 1], ["Is the pope in the Bible?", "/topic/peter-the-rock", 1], ["Is purgatory biblical?", "/topic/purgatory", 1], ["Does the Mass sacrifice Jesus again?", "/topic/mass-as-sacrifice", 1], ["Is the Eucharist just a symbol?", "/topic/real-presence", 1]]) ok(inTop(q, href, n), `search "${q}" finds ${href} in the top ${n}`);
 
+// Final stabilization (2026-12-19): all seven sacraments on the Sacraments page (Holy Orders stays a Church topic),
+// unique Learn anchors, the Creed's way to prayer, and search listing each page once.
+{
+  const SEVEN = ["baptism", "confirmation", "what-is-the-eucharist", "confession", "anointing-of-the-sick", "bishops-priests-deacons", "marriage-sacrament"];
+  ok(C.getTopic("bishops-priests-deacons").category === "church", "Holy Orders (bishops-priests-deacons) keeps its Church category");
+  if (built) {
+    const sac = page("/category/sacraments");
+    const at = SEVEN.map((s) => sac.indexOf(`href="/topic/${s}"`));
+    ok(at.every((i) => i > 0) && at.every((i, k) => k === 0 || i > at[k - 1]), "/category/sacraments lists all seven sacraments, in the Catechism's order", at);
+    ok(/Holy Orders/.test(sac.slice(at[5] - 600, at[5] + 600)), "/category/sacraments names Holy Orders on its card");
+    const learn = page("/learn");
+    const ids = [...learn.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+    ok(ids.length === new Set(ids).size, "/learn: every id is unique", ids.filter((x, i) => ids.indexOf(x) !== i));
+    const levels = [...learn.split("<main")[1].matchAll(/<h([1-6])[\s>]/g)].map((m) => Number(m[1]));
+    ok(levels.every((l, i) => i === 0 || l <= levels[i - 1] + 1), "/learn: no heading level is skipped", levels.join(""));
+    ok(page("/learn/faith-journeys").includes('href="/learn#faith-journeys-title"') && resolves("/learn#faith-journeys-title"), "/learn/faith-journeys leads back to the journeys on Learn");
+    const creed = page("/topic/what-is-the-creed");
+    ok(creed.includes('href="/prayer/essential-prayers#prayer-apostles-creed"') && resolves("/prayer/essential-prayers#prayer-apostles-creed"), "the Creed links to the Apostles' Creed to pray");
+    ok(creed.includes('href="/topic/mass-creed"'), "the Creed links to the Creed at Mass");
+  }
+  const idx = buildIndex(searchEntries());
+  for (const q of ["spiritual warfare", "becoming catholic", "mass", "learn", "live the faith", "rosary", "bible", "who is jesus"]) {
+    const hrefs = search(idx, q).map((r) => r.entry.href);
+    ok(hrefs.length === new Set(hrefs).size, `search "${q}": each page is listed once`);
+  }
+  const first = (q) => search(idx, q)[0]?.entry.href;
+  for (const [q, href] of [["10 commandments", "/topic/ten-commandments"], ["Holy Orders", "/topic/bishops-priests-deacons"], ["Rosario", "/prayer/rosary"], ["Padre Nuestro", "/prayer/essential-prayers#prayer-our-father"], ["Bautismo", "/topic/baptism"], ["Virgen María", "/topic/who-is-mary"], ["Catholic vs Protestant Bible", "/topic/catholic-bible-books"]]) {
+    ok(first(q) === href, `search "${q}": ${href} first`, first(q));
+  }
+  ok(search(idx, "Misa").slice(0, 2).some((r) => r.entry.href === "/mass"), 'search "Misa": finds /mass (the Spanish guide stays first; see check:mass)');
+  const top3 = (q) => search(idx, q).slice(0, 3).map((r) => r.entry.href);
+  ok(top3("humility").includes("/topic/virtues"), 'search "humility": the virtues page in the top three');
+}
+
 console.log(`${pass}/${pass + fail} learning checks passed`);
 if (fail) process.exit(1);

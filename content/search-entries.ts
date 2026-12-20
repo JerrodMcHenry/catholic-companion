@@ -77,7 +77,7 @@ const groupLabel = { christian: "Christian tradition", religion: "Religion", wor
 
 /** NE2: other names a prayer is searched by (each is matched exactly as an alternative name). */
 const prayerAliases: Record<string, string[]> = {
-  "our-father": ["Lord's Prayer", "Pater Noster", "Our Father prayer"],
+  "our-father": ["Lord's Prayer", "Pater Noster", "Our Father prayer", "Padre Nuestro"],
   "hail-mary": ["Ave Maria", "Hail Mary prayer"],
   "glory-be": ["Glory Be to the Father", "Gloria Patri", "Glory Be prayer"],
   "apostles-creed": ["Apostles' Creed", "Apostles Creed"],
@@ -115,6 +115,19 @@ export const searchCorrections: [href: string, phrases: string[], weight: number
   // The Holy Mass, Phase 3 (2026-12-19): the Spanish participation guide (Ordinario de la Misa) for the ways people ask
   // for it in English. Finding a Mass celebrated in Spanish stays with the parish pages, which rank first for that.
   ["https://diocesefwsb.org/wp-content/uploads/2021/11/Ordinario-de-la-Misa-8.5x11.pdf", ["Mass in Spanish; Spanish Mass; Misa en español"], WEIGHT.keyword],
+  // Final stabilization (2026-12-19): everyday names that found nothing, or not the page that teaches them. "10" is
+  // matched as written; humility is taught with the virtues and against pride; the Catholic and Protestant Bibles are
+  // compared on the canon page.
+  ["/topic/ten-commandments", ["10 Commandments"], WEIGHT.alias],
+  ["/topic/virtues", ["humility"], WEIGHT.keyword],
+  ["/topic/capital-sins", ["humility", "pride and humility"], WEIGHT.keyword],
+  ["/topic/catholic-bible-books", ["Catholic Bible", "Protestant Bible", "Catholic vs Protestant Bible"], WEIGHT.alias],
+  // Spanish names of a few essentials, so a Spanish search finds the (English) page. "Misa" is weighted as context, not as a name,
+  // so the Spanish participation guide stays first for it and /mass follows.
+  ["/mass", ["Misa"], WEIGHT.context],
+  ["/prayer/rosary", ["Rosario", "Santo Rosario"], WEIGHT.alias],
+  ["/topic/baptism", ["Bautismo"], WEIGHT.alias],
+  ["/topic/who-is-mary", ["Virgen María"], WEIGHT.alias],
 ];
 
 export function searchEntries(): SearchEntry[] {

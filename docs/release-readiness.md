@@ -1376,6 +1376,9 @@ The plan is approved (`docs/educational-paths-plan.md`, with decisions). E1 is i
 | P0-12 | Qualified academic review | Owner, academic reviewers (not contacted) | Each published subject reviewed by a qualified theologian or philosopher; Church history by a historian; sensitive lessons (bioethics, sexual ethics) by pastoral and safeguarding reviewers (plan §15) | **Not started** |
 | P0-13 | Curriculum resource verification | Claude, then the owner | Every resource has the full record (plan, "Further requirements"); all links checked; prices dated; no unauthorized copies | **Not started** |
 
+- **Superseded status (noted 2026-12-19):** "framework only" above was the state at E1. Batches E2–E6 have since been
+  implemented: all 17 subjects and 216 lessons are written (see the E6 update below and the Phase 8 inventory, which
+  prevails). Their qualified academic review (P0-12) has still not started, so no subject is approved.
 - **Review packages** for E2–E6 will be prepared with each batch (plan §15); none has been sent.
 - **Foundations (E1)** adds no new article text. Its unit descriptions and "read alongside" choices join review package 1 (pastoral) and package 3 (OCIA director). The OCIA director should also confirm the Journey and Foundations split.
 - **A controlled private beta** may include E1 before E2–E6 if its existing release conditions are met (decision 7).

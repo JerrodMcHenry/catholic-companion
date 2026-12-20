@@ -49,6 +49,7 @@ npm run check:journeys    # spiritual journeys and their dates
 npm run check:scripture   # Scripture links (structural)
 npm run check:navigation  # the seven destinations, reflow rules, preserved anchors and crisis notices on the built pages
 npm run check:depth       # NE3: the teaching shown open, paragraph anchors and links into topics, Go deeper lessons, Scripture notes, Batch 0–1 corrections
+npm run check:search-benchmark # the 107 queries of the 2026-12-19 acceptance audit: none may rank its page lower than accepted
 npm run review:register   # regenerate docs/review (register, packages) from docs/review-packages.md
 ```
 
@@ -79,11 +80,18 @@ CHROME_PATH="/path/to/chrome" npm run check:browser   # if Chrome or Chromium is
     and reload, and the 41 part pages and their strips;
   - the First Time at Mass journey;
   - the Spiritual Warfare virtue chooser, Defend's experiences and comparisons, and the OCIA journey;
-  - the shared pages: overflow, landmarks, console and hydration errors, focus rings, 200% text and anchors;
+  - the shared pages: overflow, landmarks, unique ids, console and hydration errors, focus rings, 200% text and anchors;
+  - page titles under enlarged text: on the destinations and pages with header artwork, no title word is split across
+    lines unless it alone is wider than the column, at four normal widths, at 200% browser zoom (emulated by its effect
+    on layout), with 200% page text and with a 32px default font, and the header artwork stays;
+  - Find a Parish, with emulated locations (allowed, refused, unavailable, timed out, no churches nearby), the church data failing
+    and then retried, the map failing, marker and list selection, the keyboard, and the map's attribution clear of its
+    controls at phone widths. The map's third-party style is answered by a local stand-in, so nothing is sent to an
+    outside service and no test depends on one. These check the app's behavior, not any parish's information;
   - everything above again without JavaScript.
 - **Results:** it prints a count per suite and each failure with what it found. It exits 1 when a check fails, when
-  `out/`, Node or the browser is missing, or when no checks ran. It reports known, deferred defects and inert
-  no-JavaScript controls separately; they are never counted as passes.
+  `out/`, Node or the browser is missing, or when no checks ran. It reports inert no-JavaScript controls separately;
+  they are never counted as passes.
 - **Limits:** these are automated checks. They are not a screen-reader test or a qualified accessibility review.
 
 Each check prints a line per failure and exits with status 1 if anything fails. The held list is `docs/evidence/held-recordings.json`; the Marian baseline is `docs/evidence/marian-snapshot.json`. `scripts/checks/register.mjs` only lets Node resolve the app's extensionless imports and the `@/` alias.
