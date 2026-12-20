@@ -549,6 +549,106 @@ await section("page titles", async () => {
   await b.view(390, 844);
 });
 
+// The mobile tab bar hides while the reader scrolls down and returns when they scroll up (2026-12-20,
+// components/nav.tsx useAutoHide). Scrolling here is real page scrolling: in steps of one animation frame, as a finger
+// or wheel moves it, and once by an emulated touch gesture. Phones and tablets are emulated in this headless browser;
+// it says nothing about iOS Safari itself.
+await section("mobile navigation", async () => {
+  const BAR = `const bar = [...document.querySelectorAll('nav[aria-label=Main]')].find((n) => n.parentElement.classList.contains('@container'));
+    const state = () => { const r = bar.getBoundingClientRect(); return { hidden: bar.hasAttribute('data-hidden'), top: Math.round(r.top), height: Math.round(r.height), shown: r.top < innerHeight - 1, gone: r.top >= innerHeight - 1, y: Math.round(scrollY), max: document.documentElement.scrollHeight - innerHeight, fixed: getComputedStyle(bar).position === 'fixed' }; };
+    const frame = () => new Promise((r) => requestAnimationFrame(() => r()));
+    const scroll = async (dy, step = 10) => { for (let done = 0; done < Math.abs(dy); done += step) { window.scrollBy({ top: Math.sign(dy) * Math.min(step, Math.abs(dy) - done), behavior: 'instant' }); await frame(); } await pause(300); return state(); };`;
+  const LONG = "/topic/baptism";
+  for (const [w, h, dark] of [[320, 640, false], [390, 844, false], [390, 844, true], [430, 932, false], [768, 1024, false]]) {
+    const tag = `${w}${dark ? " dark" : ""}`;
+    await b.view(w, h, dark);
+    await b.go(LONG);
+    let r = await b.run(`${BAR} return state()`);
+    ok(r.shown && !r.hidden && r.fixed, `${tag}: shown when the page opens`, r);
+    const before = { reading: r.top, bar: r.height };
+    r = await b.run(`${BAR} await scroll(150); await scroll(-30); await scroll(40); await scroll(-15); await scroll(45); await scroll(-20); await scroll(40); return state()`);
+    ok(r.shown, `${tag}: small movements and changes of direction do not hide it`, r);
+    r = await b.run(`${BAR} await scroll(400); const s = state();
+      const hit = document.elementFromPoint(innerWidth / 2, innerHeight - 8); return { ...s, under: !!hit && !bar.contains(hit), overflow: overflow() }`);
+    ok(r.hidden && r.gone && r.under && r.overflow <= 0, `${tag}: scrolling down hides it entirely, leaving nothing to tap by accident`, r);
+    if (!dark) notes.push(`${w}px: the reading area grows from ${before.reading}px to ${h}px of ${h}px when the bar (${before.bar}px) hides`);
+    r = await b.run(`${BAR} await scroll(-12); return state()`);
+    ok(r.hidden, `${tag}: a slight movement back does not bring it back`, r);
+    r = await b.run(`${BAR} await scroll(-30); return state()`);
+    ok(r.shown && !r.hidden, `${tag}: a short scroll up brings it back`, r);
+    r = await b.run(`${BAR} await scroll(300); await scroll(-(scrollY - 30), 60); return state()`);
+    ok(r.shown && r.y <= 64, `${tag}: shown near the top of the page`, r);
+    r = await b.run(`${BAR} await scroll(300); window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }); await pause(50); await scroll(-1, 1); await scroll(1, 1);
+      const last = [...document.querySelectorAll('footer *')].filter(vis).at(-1).getBoundingClientRect(); return { ...state(), clear: last.bottom <= bar.getBoundingClientRect().top + 1 }`);
+    ok(r.shown && r.clear, `${tag}: shown at the end of the page, with the last content clear of it`, r);
+  }
+  await b.view(390, 844);
+  // Keyboard: never hidden while it holds focus, and tabbing into it brings it back.
+  await b.go(LONG);
+  let r = await b.run(`${BAR} await scroll(500); const s = state(); [...document.querySelectorAll('header a')].at(-1).focus(); return s`);
+  ok(r.hidden, "keyboard: hidden after scrolling down", r);
+  await b.key("Tab");
+  r = await b.run(`${BAR} return { ...state(), focus: bar.contains(document.activeElement), ring: ring() }`);
+  ok(r.shown && r.focus && r.ring, "keyboard: Tab into the navigation brings it back, with a visible focus ring", r);
+  r = await b.run(`${BAR} await scroll(400); return { ...state(), focus: bar.contains(document.activeElement) }`);
+  ok(r.shown && r.focus, "keyboard: it stays while it holds focus, even as the page scrolls down", r);
+  // A touch gesture (with momentum), as a finger scrolls.
+  await b.go(LONG);
+  await b.send("Input.synthesizeScrollGesture", { x: 195, y: 500, yDistance: -500, gestureSourceType: "touch", speed: 1200 });
+  await b.wait(600);
+  r = await b.run(`${BAR} return state()`);
+  ok(r.hidden && r.gone, "touch: a swipe up the screen hides it", r);
+  await b.send("Input.synthesizeScrollGesture", { x: 195, y: 300, yDistance: 120, gestureSourceType: "touch", speed: 800 });
+  await b.wait(600);
+  r = await b.run(`${BAR} return state()`);
+  ok(r.shown, "touch: a short swipe down brings it back", r);
+  // Leaving the page, history, restored positions and links within the page.
+  await b.go(LONG);
+  r = await b.run(`${BAR} await scroll(600); const s = state(); const a = [...document.querySelectorAll('main a[href^="/topic/"]')].find(vis); a.scrollIntoView({ block: 'center', behavior: 'instant' }); await pause(100); a.click(); return s`);
+  ok(r.hidden, "routes: hidden before following a link", r);
+  await b.wait(1200);
+  r = await b.run(`${BAR} return { ...state(), path: location.pathname }`);
+  ok(r.shown && r.path !== LONG, "routes: shown on the new page", r);
+  r = await b.run(`${BAR} await scroll(400); return state()`);
+  ok(r.hidden, "routes: hides again on the new page", r);
+  await b.history(-1);
+  r = await b.run(`${BAR} await pause(400); return { ...state(), path: location.pathname }`);
+  ok(r.shown && r.path === LONG, "history: shown after going back, at the restored position", r);
+  await b.history(1);
+  r = await b.run(`${BAR} await pause(400); return state()`);
+  ok(r.shown, "history: shown after going forward", r);
+  await b.go(LONG);
+  r = await b.run(`${BAR} await scroll(300); const s = state(); const t = [...document.querySelectorAll('main [id]')].filter((e) => e.getBoundingClientRect().top > innerHeight * 3).at(0); location.hash = t.id; await pause(700); return { before: s, after: state(), hash: location.hash }`);
+  ok(r.before.hidden && r.after.shown, "anchors: shown after a link to a part of the page", r);
+  await b.go(LONG);
+  r = await b.run(`${BAR} history.scrollRestoration = 'manual'; window.scrollTo({ top: 2500, behavior: 'instant' }); await pause(400); return state()`);
+  ok(r.shown, "restored positions: a jump of most of a screen does not hide it", r);
+  // A page too short to scroll keeps it.
+  await b.view(430, 2400);
+  await b.go("/saved");
+  r = await b.run(`${BAR} const s0 = state(); await scroll(300); return { ...state(), max0: s0.max }`);
+  ok(r.max0 <= 0 && r.shown, "short pages: a page that does not scroll keeps it", r);
+  // Reduced motion: it moves without animating.
+  await b.view(390, 844);
+  await b.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
+  await b.go(LONG);
+  r = await b.run(`${BAR} return { duration: parseFloat(getComputedStyle(bar).transitionDuration), ...(await scroll(400)) }`);
+  ok(r.duration < 0.01 && r.hidden && r.gone, "reduced motion: hides without a transition", r);
+  await b.send("Emulation.setEmulatedMedia", { features: [] });
+  r = await b.run(`${BAR} return { duration: parseFloat(getComputedStyle(bar).transitionDuration), property: getComputedStyle(bar).transitionProperty }`);
+  ok(r.duration > 0 && r.duration <= 0.25, "otherwise a short slide (at most 250ms)", r);
+  // 200% text: the navigation is in the page (static), and scrolling leaves it alone.
+  await b.go(LONG);
+  r = await b.run(`document.documentElement.style.fontSize = '200%'; await pause(300); ${BAR} const s = await scroll(500); return s`);
+  ok(!r.fixed && !r.hidden, "200% text: the navigation in the page is left alone", r);
+  // Tablet one-row and desktop: the desktop header is unchanged and nothing is hidden there.
+  await b.view(1280, 800);
+  await b.go(LONG);
+  r = await b.run(`${BAR} await scroll(600); const head = [...document.querySelectorAll('nav[aria-label=Main]')].find((n) => !n.parentElement.classList.contains('@container')); return { hidden: bar.hasAttribute('data-hidden'), header: vis(head), headerTop: Math.round(head.getBoundingClientRect().top + scrollY) }`);
+  ok(!r.hidden && r.header, "1280: the header navigation is unchanged and the bar is never marked hidden", r);
+  await b.view(390, 844);
+});
+
 await b.close();
 
 // ——— Find a Parish ———
@@ -767,6 +867,17 @@ await section("no-js experiences", async () => {
     await b.go("/topic/sola-scriptura");
     r = await b.run(`const p = [...document.querySelectorAll('[data-chooser] [role=tabpanel]')]; return { n: p.length, shown: p.filter(vis).length }`);
     ok(r.n > 0 && r.shown === r.n, `${tag} shared chooser: every panel shown`, r);
+  }
+  // The mobile bar does not hide without JavaScript: it stays, fixed, as the page scrolls.
+  for (const [w, h] of [[320, 640], [390, 844], [430, 932]]) {
+    await b.view(w, h);
+    await b.go("/topic/baptism");
+    // (Page timers do not run without JavaScript, so the page is scrolled in one step and measured after a wait.)
+    await b.run(`window.scrollTo({ top: 600, behavior: 'instant' }); return 1`);
+    await b.wait(300);
+    const r = await b.run(`const bar = [...document.querySelectorAll('nav[aria-label=Main]')].find((n) => n.parentElement.classList.contains('@container')); const t = bar.getBoundingClientRect().top;
+      return { y: Math.round(scrollY), shown: t < innerHeight - 64, hidden: bar.hasAttribute('data-hidden'), links: [...bar.querySelectorAll('a')].filter(vis).length }`);
+    ok(r.y >= 500 && r.shown && !r.hidden && r.links === 9, `${w}: the mobile navigation stays in view as the page scrolls`, r);
   }
   for (const p of SHARED) {
     await b.view(390, 844);

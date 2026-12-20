@@ -9,6 +9,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 import { routeDestination, type Destination } from "@/content/navigation";
 
 export type Section = Destination;
@@ -167,13 +168,21 @@ export function HeaderNav({ map }: { map: SectionMap }) {
 //   needed. It scrolls away with the page and covers nothing.
 // It sits right after the header in the page (as the header's navigation does on wide screens), so it is read and
 // tabbed to in the same place at every width. TabBarSpacer keeps room for the fixed bar at the end of the page.
+//
+// While reading (2026-12-20), the fixed bar slides out of view as the page scrolls down and back as it scrolls up,
+// so a phone gains its whole height (about 15% of an iPhone screen) for the text. See useAutoHide.
 export function TabBar({ map }: { map: SectionMap }) {
-  const active = currentSection(usePathname(), map);
+  const pathname = usePathname();
+  const active = currentSection(pathname, map);
+  const nav = useRef<HTMLElement>(null);
+  const reveal = useAutoHide(nav);
+  useEffect(() => reveal.current(), [pathname, reveal]); // shown on every new page
   return (
     <div className="@container lg:hidden">
       <nav
         aria-label="Main"
-        className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-card pb-[env(safe-area-inset-bottom)] @max-[17.25rem]:static @max-[17.25rem]:border-t-0 @max-[17.25rem]:border-b @max-[17.25rem]:pb-0"
+        ref={nav}
+        className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-card pb-[env(safe-area-inset-bottom)] transition-transform duration-200 ease-out data-hidden:translate-y-full motion-reduce:transition-none @max-[17.25rem]:static @max-[17.25rem]:border-t-0 @max-[17.25rem]:border-b @max-[17.25rem]:pb-0"
       >
         <ul className="mx-auto grid max-w-2xl grid-cols-9 @max-[31rem]:grid-cols-5 @max-[17.25rem]:flex @max-[17.25rem]:flex-wrap @max-[17.25rem]:justify-center">
           {tabs.map((tab) => {
@@ -202,6 +211,65 @@ export function TabBar({ map }: { map: SectionMap }) {
       </nav>
     </div>
   );
+}
+
+// Hides the fixed tab bar while the reader scrolls down and shows it again when they scroll up. It only sets or clears
+// `data-hidden` on the bar (the class list turns that into a slide of the bar's own height, safe area included), so
+// scrolling never re-renders React: one passive scroll listener, read once per animation frame.
+// - Shown: when a page opens or is returned to (route change, back and forward, a link to a part of the page); within
+//   64px of the top (about the header's height); at the end of the page, where the room kept by TabBarSpacer is
+//   otherwise empty; whenever the bar holds keyboard focus (it is never hidden while it does, and tabbing into it
+//   brings it back); and after the reader scrolls up 24px in one movement, a short flick.
+// - Hidden: only after the reader scrolls down 48px in one movement, more than a finger's settling or a toolbar's
+//   resizing. Movements are measured within the page's real scroll range, so iOS bounce at either end counts for
+//   nothing, and a jump of most of a screen at once (a restored position, a link to a far part of the page) changes
+//   nothing; nor does a resize (the iOS toolbar collapsing). A page too short to scroll never hides it.
+// - Only the fixed bar moves: in the page (very large text) and on wide screens, nothing happens. Without JavaScript
+//   the bar simply stays. Hidden, it is below the screen, so it covers nothing and cannot be tapped by accident; it
+//   stays in the reading and tabbing order, which is how keyboard and screen-reader users reach it.
+const TOP = 64, HIDE_AFTER = 48, SHOW_AFTER = 24;
+function useAutoHide(ref: React.RefObject<HTMLElement | null>) {
+  const reveal = useRef(() => {});
+  useEffect(() => {
+    const nav = ref.current;
+    if (!nav) return;
+    let last = 0, run = 0, frame = 0, quietUntil = 0;
+    const y = () => Math.min(Math.max(window.scrollY, 0), Math.max(document.documentElement.scrollHeight - window.innerHeight, 0));
+    const show = () => nav.removeAttribute("data-hidden");
+    // Shows the bar and starts measuring afresh, ignoring the scroll that a navigation or restored position brings.
+    const settle = () => { show(); last = y(); run = 0; quietUntil = performance.now() + 500; };
+    reveal.current = settle;
+    // A resize (on iOS, also the toolbar collapsing as the page scrolls) only restarts the measurement, so it never makes
+    // the bar flicker; if the bar is no longer fixed (rotation, larger text), it is shown.
+    const resized = () => { last = y(); run = 0; if (getComputedStyle(nav).position !== "fixed") show(); };
+    const update = () => {
+      frame = 0;
+      const now = y(), step = now - last;
+      last = now;
+      if (performance.now() < quietUntil || Math.abs(step) > window.innerHeight * 0.75) { run = 0; return; }
+      if (step === 0) return;
+      run = Math.sign(step) === Math.sign(run) ? run + step : step;
+      const end = now >= document.documentElement.scrollHeight - window.innerHeight - 2;
+      if (now < TOP || end || run <= -SHOW_AFTER) show();
+      else if (run >= HIDE_AFTER && !nav.contains(document.activeElement) && nav.offsetHeight > 0 && getComputedStyle(nav).position === "fixed") nav.setAttribute("data-hidden", "");
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("popstate", settle);
+    window.addEventListener("hashchange", settle);
+    window.addEventListener("resize", resized);
+    nav.addEventListener("focusin", show);
+    settle();
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("popstate", settle);
+      window.removeEventListener("hashchange", settle);
+      window.removeEventListener("resize", resized);
+      nav.removeEventListener("focusin", show);
+    };
+  }, [ref]);
+  return reveal;
 }
 
 // Room at the end of the page for the fixed bar, so it never covers the footer: one row (4rem and its border), two rows

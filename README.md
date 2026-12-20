@@ -76,6 +76,9 @@ CHROME_PATH="/path/to/chrome" npm run check:browser   # if Chrome or Chromium is
 - **What it covers:**
   - the nine destinations, in order, at eight widths from 320 to 1440px, light and dark, with enlarged text and the
     keyboard;
+  - the mobile tab bar hiding as the page scrolls down and returning as it scrolls up: small movements, touch, focus,
+    the top and end of the page, links, history, anchors, restored positions, short pages, reduced motion, 200% text,
+    desktop, and the bar staying without JavaScript;
   - The Holy Mass: `/mass` and its alias, the six sections, the moment index, the guided Order, direct links, history
     and reload, and the 41 part pages and their strips;
   - the First Time at Mass journey;
